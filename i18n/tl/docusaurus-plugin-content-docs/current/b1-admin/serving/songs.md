@@ -51,13 +51,13 @@ Pagkatapos magdagdag ng kanta, i-click ito para suriin at i-update ang mga detal
 
 ### Mga Libreng Kanta mula sa WorshipCommons {#free-songs-from-worshipcommons}
 
-Maaaring may kasama ring seksyong **WorshipCommons — free** ang iyong mga resulta ng paghahanap, sa tabi ng karaniwang resulta. Ito ay mga kantang handa na para sa Linggo mula sa [WorshipCommons](https://worshipcommons.org) na nasuri at nalisensyahan na para sa paggamit sa pagsamba. Ang bawat resulta ay nagpapakita ng review badge gaya ng **Sunday-ready** at license badge -- **Free for worship** o **Public domain** -- para malaman mo ang mga tuntunin bago mo ito idagdag.
+Maaaring may kasama ring seksyong **WorshipCommons — free** ang iyong mga resulta ng paghahanap, sa tabi ng karaniwang resulta. Ito ay mga nai-publish na kanta mula sa [WorshipCommons](https://worshipcommons.org), na nalisensyahan para sa paggamit sa pagsamba. Hanggang 20 ang nakalista, at mauuna ang mga tugmang pamagat. Ang bawat resulta ay nagpapakita ng review badge gaya ng **Sunday-ready** at license badge -- **Free for worship** o **Public domain** -- para malaman mo ang mga tuntunin bago mo ito idagdag.
 
-- I-click ang isang resulta ng WorshipCommons para idagdag ito sa iyong library, gaya ng karaniwang resulta ng paghahanap. Makakakuha ang kanta ng external link na **WorshipCommons** pabalik sa listing nito.
+- I-click ang isang resulta ng WorshipCommons para idagdag ito sa iyong library, gaya ng karaniwang resulta ng paghahanap. Ang mga salita, chord, at credit nito ay kokopyahin sa arrangement, at makakakuha ang kanta ng external link na **WorshipCommons** pabalik sa listing nito. Kung hindi mabasa ang chart, walang idinadagdag at makikita mo ang "This song could not be added. Please try again."
 - I-click ang **View on WorshipCommons** para buksan ang orihinal na listing sa bagong tab.
-- Kung susundan mo ang link mula sa WorshipCommons papunta sa B1 Admin para magdagdag ng kanta, ang pahinang **Songs** ay magbubukas ng search dialog na naglalaman lamang ng kantang iyon. Kapag may pangalan ng key ang link, ipinapakita ng resulta ang key na iyon para masuri mo ito bago i-click ang kanta para idagdag. Walang idinadagdag hangga't hindi mo ito i-click.
+- Kung susundan mo ang link mula sa WorshipCommons papunta sa B1 Admin para magdagdag ng kanta, ang pahinang **Songs** ay magbubukas ng search dialog na naglalaman lamang ng kantang iyon. Kapag may pangalan ng key ang link, ipinapakita ng resulta ang key na iyon para masuri mo ito bago i-click ang kanta para idagdag, at idinadagdag ang arrangement sa key na iyon. Walang idinadagdag hangga't hindi mo ito i-click.
 
-Tanging ang mga kantang pumasa sa proseso ng pagsusuri ng WorshipCommons ang lumalabas dito, kaya maaaring mas kaunti ang pagpipilian kaysa sa pangunahing song database.
+Ipinapakita ng badge kung gaano kakumpleto ang materyales ng isang kanta. Hindi lahat ng kanta ay **Sunday-ready**, kaya suriin ang mga salita at chord ng iba bago mo gamitin ang mga ito.
 
 Para mag-browse sa buong library ng WorshipCommons, mag-print ng chart, o mag-export ng slide, tingnan ang [WorshipCommons docs](../../worship-commons/index.md).
 

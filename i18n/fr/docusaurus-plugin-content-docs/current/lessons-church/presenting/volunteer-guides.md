@@ -28,15 +28,15 @@ Les leçons sont décomposées en **sections** (par exemple, « Accueil », « R
 - **Note** -- Informations contextuelles ou rappels pour le bénévole (à ne pas dire à voix haute).
 - **Jouer** -- Une vidéo ou une diapositive à montrer à la classe.
 
-Le fournisseur du programme attribue chaque action à un rôle (par exemple, « Animateur » ou « Animateur de petit groupe »), et les actions d'un même rôle sont regroupées au sein de la section. La page de la leçon, l'application B1 et les formats d'impression affichent les actions dans cet ordre sans imprimer les noms de rôles, de sorte que tout le lieu se lit comme un guide continu. La liste **Sections** de la barre latérale permet de passer d'une section à l'autre. Les coordonnateurs peuvent voir quel rôle possède chaque action sur la page **Customize Lesson**, qui présente les sections, les rôles et les actions sous forme d'arborescence.
+Le fournisseur du programme attribue chaque action à un rôle (par exemple, « Animateur » ou « Animateur de petit groupe »), et les actions d'un même rôle sont regroupées au sein de la section. La page de la leçon et les formats d'impression **Color Coded** et **Script** affichent le nom du rôle avec ses actions. La liste **Sections** de la barre latérale permet de passer d'une section à l'autre. Les coordonnateurs peuvent voir quel rôle possède chaque action sur la page **Customize Lesson**, qui présente les sections, les rôles et les actions sous forme d'arborescence.
 
 ## Imprimer une leçon {#printing-a-lesson}
 
 1. Ouvrez la leçon et choisissez le **Venue** (lieu) de la salle.
 2. Cliquez sur l'icône **Print** dans la barre latérale. La boîte de dialogue **Print Preview** s'ouvre.
 3. Choisissez un onglet **Format** :
-   - **Color Coded** (par défaut) -- Chaque section liste ses actions regroupées par type, avec une étiquette SAY, DO, NOTE ou PLAY à côté de chaque groupe. L'image de la leçon, les noms de l'étude et de la leçon, le lieu et la description s'impriment en haut.
-   - **Script** -- Un script compact avec l'en-tête de la leçon centré et les actions de chaque section dans l'ordre, mises en forme selon leur type.
+   - **Color Coded** (par défaut) -- Chaque section liste ses actions regroupées par type, avec une étiquette SAY, DO, NOTE ou PLAY à côté de chaque groupe. L'image de la leçon, les noms de l'étude et de la leçon, le lieu et la description s'impriment en haut, suivis d'une seule liste de fournitures pour toute la leçon.
+   - **Script** -- Un script compact avec l'en-tête de la leçon centré, suivi d'une seule liste de fournitures, et le matériel, les rôles et les actions de chaque section dans l'ordre, mis en forme selon leur type.
    - **Lessons.church** -- Les cartes de section exactement telles qu'elles apparaissent sur le site.
 4. Cliquez sur **Print** pour l'envoyer à votre imprimante ou l'enregistrer en PDF, puis sur **Close**.
 

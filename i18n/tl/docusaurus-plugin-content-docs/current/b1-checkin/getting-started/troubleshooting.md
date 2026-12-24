@@ -45,6 +45,7 @@ Kung mag-restart ang station, mag-reconnect, mag-sign in sa parehong tablet gami
 Iniuulat ng splash screen ang ginagawa nito: **Initializing...**, **Checking for updates...**, **Downloading update...**, **Logging in...**, at **Loading church data...**.
 
 - Tinitingnan ng app ang over-the-air update tuwing magsisimula ito at ini-install ito bago magpatuloy. Kung pumalya ang pagsusuri (halimbawa, walang koneksyon), magpapatuloy ito sa bersyong naka-install na.
+- Kung magsisimula ang tablet bago handa ang Wi-Fi, ipapakita nito ang **Can't connect. Retrying...** at susubukan muli bawat 5 segundo. Pinapanatili nito ang sign-in at station setup nito, kaya wala kang kailangang gawin kundi maghintay.
 - Kung hindi na valid ang naka-save na sign-in, babalik ang kiosk sa [login screen](./logging-in.md).
 
 ## Mga Mensahe sa Kiosk at Ano ang Gagawin

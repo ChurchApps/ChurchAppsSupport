@@ -139,6 +139,10 @@ Magbabalik ng bagong `access_token` at `refresh_token`. Ang **public client** (w
 
 Nagre-rotate ang mga refresh token, ngunit hindi agad itinatapon ang luma. Kung hindi kailanman natanggap ng client ang sagot ng refresh (halimbawa, TV na nawalan ng kuryente o Wi-Fi habang may request), maaari nitong subukang muli gamit ang nakaraang `refresh_token` nang hanggang **7 araw**. Magtatagumpay lamang ang retry habang hindi pa nagagamit ang kapalit na token; pagkatapos, ibinabasura ang hindi nagamit na kapalit at naglalabas ng bagong pares. Kapag na-refresh na mismo ang kapalit, magbabalik ng `invalid_grant` ang lumang token. Ang pagbawi sa isang koneksyon ay binabawi rin ang mga na-rotate na token na nasa grace window pa, at ipinapakita ng listahan ng connected apps ang bawat koneksyon nang isang beses lamang.
 
+## Ano ang Hindi Kayang Gawin ng Connected Apps {#what-connected-apps-cant-do}
+
+Hindi kailanman gumagana ang access token sa mga account route gaya ng pagpapalit ng password o email, two-step verification, pagpili ng simbahan, o pag-apruba ng ibang app o device. Ang mga ito ay nagbabalik ng `403`; tingnan ang [Mga route na nangangailangan ng totoong sign-in](./endpoints/authentication.md#session-only-routes).
+
 ## Hugis ng Token
 
 Ang access token ay isang JWT na inisyu ng B1 na kapareho ng nakukuha ng user mula sa `POST /membership/users/login` -- parehong modular permission claim, parehong `checkAccess` behavior sa bawat controller -- **maliban** na ang permission array ay sinala ayon sa mga ipinagkaloob na scope sa oras ng paglikha. Ang scoped na access token ay hindi kayang gawin ang anumang hindi kayang gawin ng katulad na scoped na API key, at walang hiwalay na "OAuth path" sa anumang controller; hindi alam ng `actionWrapper` kung ang bearer ay tao, API key, o OAuth client.

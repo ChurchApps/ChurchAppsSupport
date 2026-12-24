@@ -15,7 +15,7 @@ Die Blog-Seite teilt Neuigkeiten, Updates und Andachten aus deiner Gemeinde. Bei
 <div class="prereqs">
 <h4>Bevor du beginnst</h4>
 
-- Zum Lesen von Blogbeiträgen ist keine Anmeldung erforderlich. Die Blog-Seite ist öffentlich zugänglich.
+- Zum Lesen öffentlicher Blogbeiträge ist keine Anmeldung erforderlich. Deine Gemeinde kann einen Beitrag auf Mitglieder oder Mitarbeitende beschränken; [melde dich an](../getting-started/logging-in.md), um diese zu sehen.
 - Deine Gemeinde muss mindestens einen Beitrag veröffentlicht haben. Bis dahin zeigt die Blog-Seite "Noch keine Beiträge" an.
 
 </div>

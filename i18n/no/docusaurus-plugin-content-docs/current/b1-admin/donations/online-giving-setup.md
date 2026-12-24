@@ -69,7 +69,7 @@ Givere på den offentlige givesiden kan krysse av for **Give anonymously**. En a
 
 Når en gjentakende gave via Stripe eller Kingdom Funding mislykkes (for eksempel et utløpt eller avvist kort), vises den mislykkede belastningen under **Donations > Failed Gifts** med giveren, beløpet, datoen og årsaken gatewayen oppga. Klikk på **Retry** for å forsøke belastningen på nytt når giveren har oppdatert betalingsmetoden sin.
 
-B1 sender også giveren en e-post når belastningen mislykkes, og igjen tre og syv dager senere hvis den fortsatt ikke har gått gjennom, med en lenke for å oppdatere betalingsmetoden i B1.church. Se [Mislykkede gjentakende gaver](failed-gifts.md) for siden, e-postene og panelet **Failed events** på siden Batches.
+B1 sender også giveren en e-post når belastningen mislykkes, og igjen tre og syv dager senere hvis den fortsatt ikke har gått gjennom, med en lenke for å oppdatere betalingsmetoden i B1.church. Se [Mislykkede gaver](failed-gifts.md) for siden, e-postene og panelet **Failed events** på siden Batches.
 
 :::info
 Hvis menigheten din satte opp Stripe før denne funksjonen fantes, åpner du **Settings** > **Giving**, klikker på edit og klikker på **Save** én gang. Dette oppdaterer Stripe-webhooken slik at mislykkede belastninger rapporteres til B1. På Kingdom Funding må du kontrollere at webhooken i kontrollpanelet til Kingdom Funding sender mislykkede transaksjoner også, ikke bare vellykkede.
@@ -141,7 +141,7 @@ Stripe sender et e-postvarsel hver gang en gave mottas. For å endre varslings-e
 B1 sender egne e-poster til giveren, fra menighetens navn og med **Light Background Logo** øverst, slik at du ikke trenger en egen kvitteringsprosess for nettgaver:
 
 - **Thank You For Donating** -- sendes til e-postadressen på gaven så snart en engangsgave er gjennomført, eller en gjentakende gave er opprettet. Den lister hver **Fund** og **Amount**; når giveren har dekket behandlingsgebyret, legges en linje for **Transaction Fee** og **Total** til. For en gjentakende gave vises også **Interval** og startdato, og det finnes en lenke «Modify your subscription here!» til giverens side Giving i B1.church. Anonyme givere får den også, siden de likevel oppgir en e-post.
-- **Your Recurring Donation Needs Attention** og **Your Recurring Donation Was Canceled** -- sendes når en gjentakende belastning mislykkes, og hvis Stripe til slutt kansellerer planen. Se [Mislykkede gjentakende gaver](failed-gifts.md#what-the-donor-receives).
+- **Your Recurring Donation Needs Attention** og **Your Recurring Donation Was Canceled** -- sendes når en gjentakende belastning mislykkes, og hvis Stripe til slutt kansellerer planen. Se [Mislykkede gaver](failed-gifts.md#what-the-donor-receives).
 
 Gaver du registrerer for hånd i en batch sender ingen e-post; skriv ut en [kvittering](recording-donations.md#printing-a-receipt-for-one-gift) for dem hvis giveren ønsker en. For å takke givere med egne ord, bruk en [arbeidsflyt](../serving/workflows.md#triggers) med utløseren **Donation · Created** og en e-postmal.
 

@@ -88,12 +88,18 @@ Ihre Nachricht wird als App-Benachrichtigung an jedes andere Mitglied der Gruppe
 Sie können formatierte E-Mails an alle Mitglieder einer Gruppe senden:
 
 1. Klicken Sie auf der Detailseite der Gruppe links auf der Seite auf die Schaltfläche **E-Mail**.
-2. Der Dialog E-Mail senden öffnet sich und zeigt, wie viele Mitglieder die E-Mail erhalten und wie viele keine hinterlegte E-Mail-Adresse haben.
+2. Das Dialogfeld E-Mail senden öffnet sich und zeigt, wie viele Mitglieder die E-Mail erhalten, wie viele keine hinterlegte E-Mail-Adresse haben und wie viele sich von Gruppen-E-Mails abgemeldet haben und übersprungen werden.
 3. Wählen Sie optional eine gespeicherte E-Mail unter **Vorlage laden (optional)** oder verfassen Sie eine Nachricht von Grund auf. Mit **Vorlagen verwalten** erstellen oder bearbeiten Sie Vorlagen.
 4. Geben Sie einen **Betreff** ein. Sie können Platzhalter einfügen, indem Sie auf die Feldchips klicken: **Vorname** (`{{firstName}}`), **Nachname** (`{{lastName}}`), **Anzeigename** (`{{displayName}}`), **E-Mail** (`{{email}}`), **Name der Kirche** (`{{churchName}}`) und **Gruppenname** (`{{groupName}}`), der mit dem Namen der Gruppe ausgefüllt wird.
 5. Verfassen Sie den **E-Mail-Text** im Formateditor. Dieselben Platzhalter stehen auch hier zur Verfügung. Klicken Sie auf den Reiter **Vorschau**, um die Nachricht vor dem Senden zu prüfen.
 6. Klicken Sie auf **E-Mail senden**.
-7. Eine Zusammenfassung zeigt, wie viele E-Mails erfolgreich versendet wurden und wie viele Mitglieder übersprungen wurden (keine E-Mail-Adresse hinterlegt).
+7. Eine Zusammenfassung zeigt, wie viele E-Mails erfolgreich versendet wurden und wie viele Mitglieder übersprungen wurden (keine E-Mail-Adresse hinterlegt oder abgemeldet).
+
+Jede Gruppen-E-Mail endet mit einem Link **Unsubscribe**. Wer ihn nutzt, erhält von Ihrer Gemeinde keine Gruppen-E-Mails mehr, bekommt aber weiterhin seine übrigen B1-Benachrichtigungen. Die Option **Group Email** kann in den [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) wieder eingeschaltet werden.
+
+:::info
+Nachrichten an große Gruppen werden im Hintergrund gesendet. Das Fenster zeigt, wie viele noch übrig sind; Sie können es schließen, die übrigen werden automatisch versendet.
+:::
 
 :::tip
 Erstellen Sie wiederverwendbare E-Mail-Vorlagen für regelmäßige Mitteilungen wie Wochenupdates, Veranstaltungsankündigungen oder Gebetsanliegen. Vorlagen sparen Zeit und sorgen für einheitliche Botschaften.

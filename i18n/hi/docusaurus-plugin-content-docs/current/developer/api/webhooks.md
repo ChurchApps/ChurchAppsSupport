@@ -93,8 +93,12 @@ Content-Type: application/json
 | `group.member.added` | कोई व्यक्ति किसी समूह में जोड़ा जाता है |
 | `group.member.removed` | कोई व्यक्ति किसी समूह से हटाया जाता है |
 | `group.member.requested` | कोई सदस्य ऐसे समूह में शामिल होने का अनुरोध करता है जिसके लिए स्वीकृति चाहिए (पेलोड में `groupName` और `personName` होते हैं) |
-| `donation.created` | कोई दान दर्ज होता है, मैनुअल एंट्री या ऑनलाइन द्वारा। जो दान `pending` से शुरू होता है, वह पहली बार `status` `pending` के साथ दर्ज होने पर एक बार चलता है |
-| `donation.updated` | किसी दान रिकॉर्ड में संपादन होता है और सहेजा जाता है। केवल स्थिति में बदलाव (pending से complete, failed, refunded) कोई इवेंट नहीं चलाता |
+| `donation.created` | दान दर्ज होता है, मैनुअल एंट्री या ऑनलाइन द्वारा। जो दान `pending` से शुरू होता है, वह पहली बार `status` `pending` के साथ दर्ज होने पर एक बार चलता है; यदि वह सफल होता है तो `donation.completed` उसके बाद आता है |
+| `donation.updated` | किसी दान रिकॉर्ड में संपादन होता है और सहेजा जाता है। गेटवे द्वारा बताया गया स्थिति-बदलाव इस इवेंट को नहीं चलाता |
+| `donation.completed` | लंबित उपहार पूरा होता है, या विफल उपहार का दोबारा प्रयास से भुगतान होता है। हर उपहार के लिए एक बार चलता है। जो उपहार दर्ज होते समय पहले से complete है, वह केवल `donation.created` चलाता है |
+| `donation.refunded` | उपहार का सब या कुछ हिस्सा वापस किया जाता है, B1 में या उस गेटवे पर जो इसकी रिपोर्ट करता है (Stripe, PayPal, Paystack; Kingdom Funding केवल void की रिपोर्ट करता है)। हर रिफ़ंड के लिए एक बार चलता है। `refundAmount` वह राशि है जो इस रिफ़ंड ने वापस भेजी। आंशिक रिफ़ंड के बाद `status` `complete` ही रहता है और `amount` जो बचा है वह होता है; पूर्ण रिफ़ंड के बाद `status` `refunded` होता है और `amount` जो दिया गया था वह होता है |
+| `subscription.created` | दाता एक आवर्ती उपहार शुरू करता है (पेलोड में `amount`, `interval`, और `subscriptionFunds` होते हैं) |
+| `subscription.cancelled` | आवर्ती उपहार रुकता है: दाता या स्टाफ़ द्वारा B1 में रद्द किया जाता है, या उस गेटवे पर समाप्त होता है जो इसकी रिपोर्ट करता है (Stripe, PayPal, Paystack)। पेलोड में `subscriptionFunds` होता है। विराम देने से यह इवेंट नहीं चलता |
 | `attendance.recorded` | कोई उपस्थिति दर्ज होती है (मैनुअल एंट्री या check-in) |
 | `attendance.checkout` | चेक-इन किए गए व्यक्ति को kiosk पर checkout किया जाता है (पेलोड में `checkoutTime` और `checkedOutBy` होते हैं) |
 | `session.created` | नया उपस्थिति सत्र बनता है (मैनुअल रूप से या पहले check-in पर स्वचालित रूप से) |
@@ -138,7 +142,7 @@ Content-Type: application/json
 
 `*.destroyed` इवेंट्स के लिए `data` में केवल हटाए गए रिकॉर्ड का `id` और `churchId` होता है। `person.destroyed` में हटाए गए व्यक्ति का `email` भी होता है, यदि उनके पास एक था।
 
-जो इवेंट पेलोड दूसरे रिकॉर्ड्स को ID से संदर्भित करते हैं, उनमें इवेंट होने पर देखे गए मानव-पठनीय नाम भी होते हैं: समूह सदस्यता इवेंट्स पर `personName` और `groupName`, उपस्थिति, दान और सूची सदस्यता इवेंट्स पर `personName`, `session.created` पर `groupName`, और `form.submission.created` पर `formName` (और जब सबमिशन किसी व्यक्ति से जुड़ा हो तो `personName`)। जहाँ `personName` जुड़ता है, वहाँ `personEmail` भी जुड़ता है, यदि व्यक्ति का ईमेल पता दर्ज हो। `form.submission.created` में `submitterName` भी होता है, यानी फ़ॉर्म पर दर्ज नाम (या उसके अभाव में ईमेल)।
+ऐसे इवेंट जिनके पेलोड अन्य रिकॉर्ड को ID से संदर्भित करते हैं, उनमें इवेंट चलने पर देखे गए मानव-पठनीय नाम भी होते हैं: समूह सदस्यता इवेंट्स पर `personName` और `groupName`, उपस्थिति, दान, आवर्ती उपहार और सूची सदस्यता इवेंट्स पर `personName`, `session.created` पर `groupName`, और `form.submission.created` पर `formName` (और जब सबमिशन किसी व्यक्ति से जुड़ा हो तो `personName`)। जहाँ `personName` जुड़ता है, वहाँ `personEmail` भी जुड़ता है, यदि व्यक्ति का ईमेल पता दर्ज हो। `form.submission.created` में `submitterName` भी होता है, यानी फ़ॉर्म पर दर्ज नाम (या उसके अभाव में ईमेल)।
 
 ## कनेक्टर प्रकार
 

@@ -59,7 +59,7 @@ Dans une section, les **actions** s'enchaînent dans l'ordre. Le fournisseur att
 - **Dire** -- Script ou points de discussion à lire à voix haute, affichés dans des bulles de dialogue.
 - **Faire** -- Instructions physiques ou activités à réaliser, affichées sous forme de liste de contrôle.
 - **Note** -- Informations contextuelles ou conseils pour le bénévole, non lus à voix haute.
-- **Jouer** -- Une vidéo ou une diapositive. Elle affiche une vignette, la durée lorsqu'elle est connue, et un titre. Cliquez dessus pour l'aperçu : les vidéos s'ouvrent dans une fenêtre **Aperçu vidéo**, et les images dans une fenêtre **Aperçu de diapositive**. Cliquez sur **Fermer** pour revenir à la leçon. Les autres types de fichiers s'ouvrent directement dans le navigateur, et une action de lecture dont le fichier est manquant affiche son titre en texte simple.
+- **Jouer** -- Une vidéo ou une diapositive. Elle affiche une vignette, la durée lorsqu'elle est connue, et un titre. Cliquez dessus pour l'aperçu : les vidéos s'ouvrent dans une fenêtre **Aperçu vidéo**, et les images dans une fenêtre **Aperçu de diapositive**. Un ensemble de diapositives indique combien il en contient, et son aperçu les parcourt toutes. Cliquez sur **Fermer** pour revenir à la leçon. Les autres types de fichiers s'ouvrent directement dans le navigateur, et une action de lecture dont le fichier est manquant affiche son titre en texte simple.
 
 Une leçon dont la seule section est une vidéo ou une diapositive (plus les notes ou le script éventuels) affiche ce média en plus grand, pour qu'il se démarque.
 

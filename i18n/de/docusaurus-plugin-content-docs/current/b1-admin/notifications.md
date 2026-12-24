@@ -26,6 +26,7 @@ Klicken Sie oben rechts auf Ihr Profilbild (oder auf den Pfeil daneben). Das Men
 - **Nachrichten** und **Benachrichtigungen**, jeweils mit eigener Anzahl ungelesener Einträge
 - **Profil bearbeiten** -- **Konto bearbeiten** öffnet Ihr [Profil](./profile/managing-profile.md), und **Gemeindeprofil bearbeiten** öffnet Ihr Verzeichnisprofil auf der B1-Website Ihrer Gemeinde
 - **Designeinstellungen** -- Farben **Standard**, **Klassisch** oder **Benutzerdefiniert** sowie **Heller Modus** oder **Dunkler Modus**
+- **Mitgliederbereich öffnen** -- öffnet die B1-App Ihrer Gemeinde für Mitglieder, bereits angemeldet
 - **Abmelden**, **App wechseln** (B1.Church oder Lessons.church) und **Gemeinde wechseln** (listet die Gemeinden auf, zu denen Ihr Konto gehört)
 
 ## Benachrichtigungen {#notifications}
@@ -49,6 +50,14 @@ So lesen Sie sie:
 4. Klicken Sie auf das Papierkorbsymbol, um eine Benachrichtigung zu löschen, oder auf **Alle löschen** (und bestätigen Sie), um alle zu entfernen.
 
 Wenn nichts mehr übrig ist, lautet die Liste **Keine Benachrichtigungen -- Sie sind auf dem neuesten Stand!**
+
+### Push-Benachrichtigungen auf diesem Gerät {#push-notifications}
+
+B1 Admin kann Ihr Telefon, Tablet oder Ihren Computer über Ihnen zugewiesene Aufgaben, Formulareinreichungen und Veranstaltungsanfragen benachrichtigen, auch wenn die App geschlossen ist. Öffnen Sie **Profil bearbeiten** > **Konto bearbeiten** und aktivieren Sie unter **Benachrichtigungen auf diesem Gerät** den Schalter **Push-Benachrichtigungen**.
+
+- Der Schalter gilt nur für das Gerät, das Sie gerade verwenden, und mit der Abmeldung wird er ausgeschaltet.
+- Auf einem iPhone oder iPad [installieren Sie B1 Admin](./introduction.md#installing-b1-admin) zuerst auf Ihrem Home-Bildschirm und schalten Sie den Schalter dann dort ein.
+- Wenn die Seite meldet, dass Benachrichtigungen blockiert sind, erlauben Sie sie für B1 Admin in den Einstellungen Ihres Browsers oder Geräts und laden Sie dann die Seite neu.
 
 :::tip
 Wie Sie benachrichtigt werden (Push, E-Mail, die Glocke in der App oder SMS) und die ruhigen Stunden legen Sie in Ihren [Benachrichtigungseinstellungen](../b1-church/getting-started/notification-preferences.md) auf der B1-Website Ihrer Gemeinde oder in der B1-App fest.

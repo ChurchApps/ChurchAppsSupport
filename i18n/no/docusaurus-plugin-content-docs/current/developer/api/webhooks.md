@@ -93,8 +93,12 @@ Hendelsesnavn følger mønsteret `{entity}.{action}`. Hent den aktuelle listen f
 | `group.member.added` | En person legges til i en gruppe |
 | `group.member.removed` | En person fjernes fra en gruppe |
 | `group.member.requested` | Et medlem ber om å bli med i en gruppe som krever godkjenning (nyttelasten inneholder `groupName` og `personName`) |
-| `donation.created` | En gave registreres, enten ved manuell oppføring eller på nett. En gave som starter som ventende, utløser én gang, når den først registreres med `status` `pending` |
-| `donation.updated` | En gaveregistrering redigeres og lagres. En statusendring alene (fra ventende til fullført, mislykket, refundert) utløser ikke en hendelse |
+| `donation.created` | En gave registreres, enten manuelt eller på nett. En gave som starter som ventende, utløser én gang, når den først registreres med `status` `pending`; `donation.completed` følger hvis den går gjennom |
+| `donation.updated` | En gaveregistrering redigeres og lagres. En statusendring rapportert av betalingsgatewayen utløser ikke denne hendelsen |
+| `donation.completed` | En ventende gave går gjennom, eller en mislykket gave betales ved et nytt forsøk. Utløses én gang per gave. En gave som allerede er fullført når den registreres, utløser bare `donation.created` |
+| `donation.refunded` | Hele eller deler av en gave refunderes, i B1 eller hos en gateway som rapporterer det (Stripe, PayPal, Paystack; Kingdom Funding rapporterer bare annulleringer). Utløses én gang per refusjon. `refundAmount` er det denne refusjonen sendte tilbake. Etter en delvis refusjon forblir `status` `complete`, og `amount` er det som er igjen; etter en full refusjon er `status` `refunded`, og `amount` er det som ble gitt |
+| `subscription.created` | En giver starter en gjentakende gave (nyttelasten inneholder `amount`, `interval` og `subscriptionFunds`) |
+| `subscription.cancelled` | En gjentakende gave stopper: kansellert av giveren eller ansatte i B1, eller avsluttet hos en gateway som rapporterer det (Stripe, PayPal, Paystack). Nyttelasten inneholder `subscriptionFunds`. Pauser utløser ikke denne hendelsen |
 | `attendance.recorded` | Et besøk logges (manuell oppføring eller innsjekking) |
 | `attendance.checkout` | En innsjekket person sjekkes ut på en kiosk (nyttelasten inneholder `checkoutTime` og `checkedOutBy`) |
 | `session.created` | En ny oppmøteøkt opprettes (manuelt eller automatisk ved første innsjekking) |
@@ -138,7 +142,7 @@ Kroppen pakker den endrede ressursen inn i en liten konvolutt:
 
 For `*.destroyed`-hendelser inneholder `data` bare `id` og `churchId` for den slettede posten. `person.destroyed` inneholder også den slettede personens `email` når de hadde en.
 
-Hendelser der nyttelasten refererer til andre poster med id, inneholder også lesbare navn, slått opp når hendelsen utløses: `personName` og `groupName` på gruppemedlemskapshendelsene, `personName` på oppmøte-, gave- og listemedlemskapshendelsene, `groupName` på `session.created`, og `formName` (pluss `personName` når innsendingen er knyttet til en person) på `form.submission.created`. Der `personName` legges til, legges `personEmail` til også når personen har en e-postadresse på fil. `form.submission.created` inneholder også `submitterName`, navnet (eller, hvis det ikke finnes, e-posten) som er oppgitt i skjemaet.
+Hendelser der nyttelasten refererer til andre poster med id, inneholder også lesbare navn, slått opp når hendelsen utløses: `personName` og `groupName` på gruppemedlemskapshendelsene, `personName` på oppmøte-, gave-, gjentakende gave- og listemedlemskapshendelsene, `groupName` på `session.created`, og `formName` (pluss `personName` når innsendingen er knyttet til en person) på `form.submission.created`. Der `personName` legges til, legges `personEmail` til også når personen har en e-postadresse på fil. `form.submission.created` inneholder også `submitterName`, navnet (eller, hvis det ikke finnes, e-posten) som er oppgitt i skjemaet.
 
 ## Tilkoblingstyper {#connector-types}
 

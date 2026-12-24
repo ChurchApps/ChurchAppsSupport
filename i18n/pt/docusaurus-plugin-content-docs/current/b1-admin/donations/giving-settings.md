@@ -44,7 +44,7 @@ Os campos dependem do provedor:
 
 Os campos secretos nunca são mostrados novamente depois de salvos; aparecem como `********`. Deixe um campo secreto em branco para manter o valor salvo, ou cole uma nova chave para substituí-lo. Na primeira vez que você escolhe um provedor, e sempre que troca de um provedor para outro, a chave secreta é obrigatória, e o B1 não salva com a mensagem "Informe a chave secreta/privada deste provedor antes de salvar."
 
-Para Kingdom Funding e Paystack, uma **URL de webhook** aparece abaixo da frase do provedor, com um botão de copiar; cole-a no painel do seu provedor para que o B1 seja informado sobre doações concluídas e recorrentes. O Stripe não exige etapa manual de webhook: o B1 registra o próprio webhook no Stripe quando você salva, e é por isso que salvar de novo atualiza os eventos que o Stripe envia (veja [Contribuições recorrentes com falha](failed-gifts.md)).
+Para Kingdom Funding e Paystack, uma **URL de webhook** aparece abaixo da frase do provedor, com um botão de copiar; cole-a no painel do seu provedor para que o B1 seja informado sobre doações concluídas e recorrentes. Se a **Chave de Webhook** do Kingdom Funding estiver faltando, um aviso informa que as atualizações de pagamento estão sendo rejeitadas: informe a chave e salve, depois use **Importar ofertas faltantes** para trazer tudo o que o B1 não foi informado. O Stripe não exige etapa manual de webhook: o B1 registra o próprio webhook no Stripe quando você salva, e é por isso que salvar de novo atualiza os eventos que o Stripe envia (veja [Ofertas Não Pagas](failed-gifts.md)).
 
 ### Chave de taxa de transação {#transaction-fee-switch}
 

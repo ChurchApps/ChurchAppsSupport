@@ -37,6 +37,7 @@ Caminho base: `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Envia a cada voluntário designado em um intervalo de datas uma notificação da escala de atendimento, por e-mail, como resumo das atribuições (plano, data e posições). Corpo: `{ startDate, endDate, ministryId, planTypeId? }`; os três primeiros são obrigatórios (400). Abrange atribuições Aceitas e Não confirmadas, uma mensagem por pessoa, limitado a 200 pessoas. Retorna `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | Envia mensagem de texto a todos os voluntários designados em um intervalo de datas pelo provedor de SMS da igreja. Corpo: `{ startDate, endDate, ministryId, planTypeId?, message }` (mensagem de até 1600 caracteres; campos de mesclagem resolvidos por destinatário). Retorna as contagens da prévia, além de `recipientCount`, `successCount`, `failCount` e `error` (`no_provider` ou `insufficient_credits`) quando o envio é interrompido antes do fim |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Emite as novas atribuições Não confirmadas e ainda não notificadas do plano pelo seu fluxo de confirmação: marca cada uma como notificada e inicia um card de fluxo de trabalho por atribuição. Corpo vazio; retorna `{ issued }`. Falha, a menos que o plano esteja publicado (não `prepared`), tenha um `confirmationWorkflowId` ativo com pelo menos uma etapa, e o prazo de resposta não tenha passado |
+| POST | `/:id/sendRequests` | JWT | Plan edit | Notifica todas as pessoas de uma escala publicada que ainda não foram convidadas, com uma notificação por pessoa listando todas as suas posições. O corpo é ignorado, e as pessoas que recusaram são puladas. Retorna `{ sent, failed, unsaved }`. `400` quando a escala está como provisória ou usa um fluxo de confirmação (use `/:id/issueRequests`); `404` quando não existe tal escala |
 | POST | `/autofill/:id` | JWT | Plan edit | Preenche automaticamente as atribuições de voluntários de um plano. Corpo: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | Desfaz o preenchimento automático mais recente do plano: exclui as atribuições criadas por essa execução que ainda estão Não confirmadas e limpa o `lastAutofillRunId` do plano. Retorna `{ removed }` (0 quando não há execução para desfazer) |
 | DELETE | `/:id` | JWT | Plan edit | Exclui um plano e todos os horários, atribuições, posições e itens relacionados |
@@ -152,7 +153,7 @@ Caminho base: `/doing/times`
 
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
-| GET | `/all` | JWT | — | Lista todos os horários da igreja |
+| GET | `/all?startDate=&endDate=` | JWT | — | Lista os horários da igreja. Com `startDate` e `endDate` (timestamps ISO, ambos ou nenhum), apenas os horários que se sobrepõem a esse intervalo; `400` quando algum está ausente ou não é uma data |
 | GET | `/:id` | JWT | — | Obtém um horário pelo ID |
 | GET | `/plans?planIds=` | JWT | — | Obtém os horários de vários planos por IDs de planos separados por vírgula |
 | GET | `/plan/:planId` | JWT | — | Obtém todos os horários de um plano |
@@ -239,6 +240,7 @@ Uma tarefa com `workflowId` é um card de fluxo de trabalho (veja [Fluxos de tra
 | GET | `/` | JWT | — | Obtém as tarefas abertas do usuário atual |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Obtém uma tarefa pelo ID |
 | GET | `/:id/contact` | JWT | Can view the card | Informações de contato da pessoa a que um card de fluxo de trabalho se refere: `{ personId, displayName, mobilePhone, email }`. Permite que quem chama designado, sem acesso a Pessoas, alcance a pessoa |
+| GET | `/open` | JWT | Tasks.View | Todas as tarefas abertas da igreja que não são cartões de fluxo de trabalho, por `taskNumber` |
 | GET | `/closed` | JWT | — | Obtém as tarefas fechadas do usuário atual |
 | GET | `/timeline?taskIds=` | JWT | — | Obtém os dados de linha do tempo das tarefas por IDs separados por vírgula |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Obtém a tarefa de atualização de diretório de uma pessoa |
@@ -453,6 +455,17 @@ Telas de sinalização são os dispositivos da igreja registrados no app FreePla
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: o fuso horário em que os horários das entradas de agenda são lidos (o da igreja, senão o do campus dela, senão `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | O manifesto de reprodução que uma tela baixa: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences` é a agenda do grupo de telas para os próximos 7 dias, com sobreposições resolvidas (`[{ id, title, start, end, endBehavior, items }]`), `fallback` são os itens da playlist padrão do grupo, e `rev` é um hash do conteúdo para detectar alterações. Cada item tem `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, `headers` opcionais de requisição e `resolve` (`url`, ou `lan` para mídia que a tela encontra na rede local). Exige o header `x-device-secret` (401); 404 quando o dispositivo não está atribuído a um grupo de telas ou o grupo não existe mais |
 | POST | `/status/:deviceId` | Public | — | Relata o status de uma tela. O corpo JSON é armazenado como o `status` do dispositivo e o `lastActiveDate` é atualizado. Exige o header `x-device-secret` (401) |
+
+## Prontidão das telas {#screen-readiness}
+
+Caminho base: `/doing/screenReadiness`
+
+Configurações do e-mail opcional de sábado que lista as telas não prontas para o domingo.
+
+| Método | Caminho | Autenticação | Permissão | Descrição |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people` lista quem pode ser escolhido, como `[{ id, displayName }]`: todos com Plans.Edit, administradores da igreja e quem faz a chamada |
+| POST | `/` | JWT | Plans.Edit | Salva as configurações. Corpo: `{ enabled, personIds }`. IDs que não estão em `people` são descartados. Retorna `{ enabled, personIds }` salvos; `400` quando `enabled` é true e não sobra ninguém |
 
 ## Grupos de telas
 

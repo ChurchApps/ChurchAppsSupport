@@ -37,6 +37,7 @@ Base path: `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Send every volunteer assigned in a date range one serving-schedule notification, emailed as a summary of their assignments (plan, date, and positions). Body: `{ startDate, endDate, ministryId, planTypeId? }`; the first three are required (400). Covers Accepted and Unconfirmed assignments, one message per person, capped at 200 people. Returns `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | Text every volunteer assigned in a date range through the church's texting provider. Body: `{ startDate, endDate, ministryId, planTypeId?, message }` (message up to 1600 characters; merge fields resolved per recipient). Returns the preview counts plus `recipientCount`, `successCount`, `failCount`, and `error` (`no_provider` or `insufficient_credits`) when sending stops early |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Issue the plan's new Unconfirmed, not-yet-notified assignments through its confirmation workflow: marks each notified and starts one workflow card per assignment. Empty body; returns `{ issued }`. Fails unless the plan is published (not `prepared`), has an active `confirmationWorkflowId` with at least one step, and its response deadline hasn't passed |
+| POST | `/:id/sendRequests` | JWT | Plan edit | Notify everyone on a published plan who has not been asked yet, one notification per person listing all their positions. The body is ignored, and people who declined are skipped. Returns `{ sent, failed, unsaved }`. `400` when the plan is penciled in or uses a confirmation workflow (use `/:id/issueRequests`); `404` when there is no such plan |
 | POST | `/autofill/:id` | JWT | Plan edit | Auto-fill volunteer assignments for a plan. Body: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | Undo the plan's most recent auto-fill: deletes the assignments that run created that are still Unconfirmed and clears the plan's `lastAutofillRunId`. Returns `{ removed }` (0 when there is no run to undo) |
 | DELETE | `/:id` | JWT | Plan edit | Delete a plan and all related times, assignments, positions, and plan items |
@@ -152,7 +153,7 @@ Base path: `/doing/times`
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | List all times for the church |
+| GET | `/all?startDate=&endDate=` | JWT | — | List the church's times. With `startDate` and `endDate` (ISO timestamps, both or neither), only the times that overlap that range; `400` when either is missing or not a date |
 | GET | `/:id` | JWT | — | Get a time by ID |
 | GET | `/plans?planIds=` | JWT | — | Get times for multiple plans by comma-separated plan IDs |
 | GET | `/plan/:planId` | JWT | — | Get all times for a plan |
@@ -239,6 +240,7 @@ A task with a `workflowId` is a workflow card (see [Workflows](#workflows)). Car
 | GET | `/` | JWT | — | Get open tasks for the current user |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Get a task by ID |
 | GET | `/:id/contact` | JWT | Can view the card | Contact info for the person a workflow card is about: `{ personId, displayName, mobilePhone, email }`. Lets an assigned caller without People access reach the person |
+| GET | `/open` | JWT | Tasks.View | Every open task in the church that is not a workflow card, by `taskNumber` |
 | GET | `/closed` | JWT | — | Get closed tasks for the current user |
 | GET | `/timeline?taskIds=` | JWT | — | Get timeline data for tasks by comma-separated task IDs |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Get directory update task for a person |
@@ -453,6 +455,17 @@ Signage screens are the church's devices registered with the FreePlay app. A scr
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: the zone schedule entry times are read in (the church's, else its campus's, else `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | The playback manifest a screen downloads: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences` is the screen group's schedule for the next 7 days with overlaps resolved (`[{ id, title, start, end, endBehavior, items }]`), `fallback` is the items of the group's default playlist, and `rev` is a hash of the content for change detection. Each item has `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, optional request `headers`, and `resolve` (`url`, or `lan` for media the screen finds on its local network). Requires the `x-device-secret` header (401); 404 when the device is not assigned to a screen group or the group is gone |
 | POST | `/status/:deviceId` | Public | — | Report a screen's status. The JSON body is stored as the device's `status` and its `lastActiveDate` is updated. Requires the `x-device-secret` header (401) |
+
+## Screen Readiness {#screen-readiness}
+
+Base path: `/doing/screenReadiness`
+
+Settings for the opt-in Saturday email that lists screens not ready for Sunday.
+
+| Method | Path | Auth | Permission | Description |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people` lists who can be chosen, as `[{ id, displayName }]`: everyone with Plans.Edit, church admins, and the caller |
+| POST | `/` | JWT | Plans.Edit | Save the settings. Body: `{ enabled, personIds }`. Ids that are not in `people` are dropped. Returns the saved `{ enabled, personIds }`; `400` when `enabled` is true and nobody is left |
 
 ## Screen Groups
 

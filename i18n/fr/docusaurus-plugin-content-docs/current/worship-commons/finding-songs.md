@@ -23,6 +23,8 @@ La page d'accueil, à [worshipcommons.org](https://worshipcommons.org), sert de 
 
 Chaque carte d'album comporte un bouton de lecture (un enregistrement de démonstration lorsque l'auteur en a partagé un, sinon un aperçu au piano de la mélodie) et un signet qui enregistre la chanson dans votre compte. Il vous sera demandé de vous connecter la première fois que vous enregistrez une chanson.
 
+Pour parcourir toute la bibliothèque, cliquez plutôt sur **Songs A–Z** dans le pied de page. Elle comporte une page pour chaque lettre et une pour chaque langue comptant au moins cinq chants.
+
 ## Rechercher dans la bibliothèque
 
 1. Cliquez sur **Découvrir** (ou **Parcourir les chansons**) en haut de n'importe quelle page.

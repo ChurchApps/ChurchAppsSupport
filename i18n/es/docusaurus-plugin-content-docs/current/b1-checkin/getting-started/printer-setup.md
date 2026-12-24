@@ -19,7 +19,7 @@ B1 Church Checkin puede imprimir etiquetas de nombre y comprobantes de recogida 
 
 </div>
 
-## Impresoras y etiquetas compatibles
+## Impresoras y etiquetas compatibles {#supported-printers-and-labels}
 
 El quiosco imprime por la red local (Wi-Fi) en dos familias de impresoras:
 

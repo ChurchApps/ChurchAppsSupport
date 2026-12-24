@@ -296,6 +296,12 @@ Ils se déclenchent dès qu'un enregistrement change dans B1. Sous **Lorsque cec
 
 Quelques exemples : ajouter toute personne dont l'état passe à *Visiteur* ou *Invité* (l'état attribué aux personnes qui s'inscrivent elles-mêmes) avec **Personne · Modifiée** ; ajouter un premier don ou un don important à un flux de remerciement avec **Don · Créé** ; remercier un donateur qui s'engage dans un don régulier avec **Don récurrent · Créé** (il se déclenche une seule fois, lorsque le don récurrent est mis en place pour la première fois, et non lorsqu'il est modifié ensuite) ; ou transformer un formulaire « Je suis nouveau » en suivi avec **Formulaire · Soumis**.
 
+Un déclencheur **Don · Créé** démarre pour un don qui a un donateur et un paiement effectué :
+
+- Un don **Anonyme** ne démarre rien. Si vous le modifiez ensuite et choisissez le donateur, le déclencheur démarre à ce moment-là.
+- Un don en ligne encore en attente (un paiement par virement en attente de règlement) ou refusé ne démarre rien. Il démarre le déclencheur lorsque le paiement est effectué, y compris pour un don refusé puis réussi lors d'une nouvelle tentative.
+- Pour un don réparti entre plusieurs fonds, **Fonds** *est* (ou *est l'un de*) correspond lorsqu'un des fonds du don correspond, **Fonds** *n'est pas* (ou *n'est pas l'un de*) ne correspond que si aucun de ses fonds ne correspond, et **Montant** compare le total du don, et non la part d'un seul fonds.
+
 Sous **Seulement si**, ajoutez des conditions pour que seuls les enregistrements correspondants démarrent une carte. Chaque ligne de condition comporte un **Champ**, un **Opérateur** et une **Valeur** : les champs texte proposent *est*, *n'est pas*, *contient*, *est l'un de* et *n'est pas l'un de* ; les nombres proposent *est*, *n'est pas*, *supérieur à*, *inférieur à*, *au moins* et *au plus* ; et les champs à choix comme Fonds, Groupe ou État d'adhésion proposent *est*, *n'est pas*, *est l'un de* et *n'est pas l'un de*, avec une liste déroulante des valeurs de votre église. Choisissez **Respecter TOUTES les conditions** ou **Respecter N'IMPORTE QUELLE condition** pour déterminer la façon dont plusieurs lignes se combinent. Sans aucune ligne, le déclencheur indique *« S'exécute pour chaque événement correspondant. »*
 
 ### Déclencheurs planifiés {#schedule-triggers}
@@ -309,7 +315,7 @@ Les déclencheurs planifiés s'exécutent tôt chaque jour, dans le [fuseau hora
 ### Paramètres communs à tous les déclencheurs
 
 - L'**Étape de départ** sur laquelle la nouvelle carte atterrit (par défaut **Première étape**).
-- **Une seule fois par personne** -- afin que la même personne ne soit pas ajoutée deux fois au flux de travail par le déclencheur. Lorsque ce paramètre est activé (par défaut), toute personne ayant déjà une carte sur ce flux de travail est ignorée.
+- **Une seule fois par personne** -- afin que la même personne ne soit pas ajoutée deux fois au flux de travail par le déclencheur. Lorsque ce paramètre est activé, toute personne ayant déjà une carte sur ce flux de travail est ignorée. Il est activé par défaut pour tout nouveau déclencheur, sauf **Don · Créé**, pour lequel il est désactivé afin qu'un donateur soit remercié pour chaque don ; activez-le pour ce déclencheur dans le cas d'un flux de travail ponctuel, comme un accueil pour le premier don.
   - **Ajouter à nouveau après la fermeture de sa carte** -- apparaît lorsque **Une seule fois par personne** est activé. Cochez-le pour permettre au déclencheur d'ajouter à nouveau une personne une fois sa carte précédente sur ce flux de travail fermée. Une personne n'aura jamais deux cartes ouvertes sur le flux de travail en même temps. Utilisez ce paramètre pour des situations qui peuvent se répéter, comme un visiteur de retour ou un processus annuel.
 - **Active** -- activer ou désactiver le déclencheur sans le supprimer.
 

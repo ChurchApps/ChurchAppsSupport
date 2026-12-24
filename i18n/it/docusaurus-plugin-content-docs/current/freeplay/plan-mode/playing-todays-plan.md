@@ -53,6 +53,7 @@ FreePlay scarica anche il piano attuale in background ogni volta che l'app si av
 
 ## Se il piano non si carica
 
+- Se la TV ha già un piano salvato, ne propone quello con la nota **Impossibile verificare la presenza di un piano più recente. Questo è quello salvato su questa TV.**
 - **Impossibile caricare il piano** con **Assicurati che un piano sia pianificato per questo tipo di piano** significa che B1 Admin non ha un piano attuale per quel tipo di piano. Pianificane uno, poi seleziona **Riprova**.
 - **Sei offline** (**L'accesso a internet non è attualmente disponibile**) significa che la TV non riesce a raggiungere internet. Se il piano era stato scaricato in precedenza, premi **Riproduci contenuti scaricati** per riprodurlo comunque. Vedi [Risoluzione dei problemi di FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

@@ -51,7 +51,7 @@ Pour des instructions détaillées sur les pages et la navigation, voir [Gérer 
 :::
 
 :::tip
-Vous préférez ne pas partir d'une page vierge ? Cliquez sur **Start From a Template** sur l'écran Pages pour créer en une seule étape une page d'accueil, une page À propos et une page Visite avec la navigation, ou choisissez le type de page **AI** dans **Add Page** pour faire rédiger une page à partir d'une courte description. Voir [Modèles de site et pages IA](./site-templates.md).
+Vous préférez ne pas partir d'une page vierge ? Cliquez sur **Start From a Template** sur l'écran Pages pour créer en une seule étape un site de départ complet, avec ses pages et ses liens de navigation, ou choisissez le type de page **AI** dans **Add Page** pour faire rédiger une page à partir d'une courte description. Voir [Modèles de site et pages IA](./site-templates.md).
 :::
 
 ## Configurer l'apparence du site {#configuring-site-appearance}

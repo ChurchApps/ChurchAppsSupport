@@ -105,7 +105,7 @@ Menigheten din tar nå imot online gaver. Medlemmene kan gi via nettstedet ditt,
 
 - [Fond](../donations/funds.md) — opprett og administrer gavekategorier
 - [Referanse for gaveinnstillinger](../donations/giving-settings.md) — alle leverandører, gebyrer og oppgavefelt, inkludert bryteren **Transaksjonsgebyr** som krever at givere dekker gebyrene
-- [Mislykkede gjentakende gaver](../donations/failed-gifts.md) — hva som skjer når et gjentakende kort avvises
+- [Mislykkede gaver](../donations/failed-gifts.md) — hva som skjer når et gjentakende kort avvises
 - [Batcher](../donations/batches.md) — organiser gaver i grupper
 - [Registrere gaver](../donations/recording-donations.md) — før inn kontant- og sjekkgaver manuelt
 - [Importer manglende gaver](../donations/stripe-import.md) — hent inn nettransaksjoner i B1 Admin

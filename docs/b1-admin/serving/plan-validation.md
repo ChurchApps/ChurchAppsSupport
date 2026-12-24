@@ -17,7 +17,7 @@ B1 Admin automatically checks your plans for problems before Sunday — unfilled
 - Create a [service plan](./plans.md) and assign volunteers to positions
 - Add [service times](./plans.md) to the plan so conflict detection can check for overlaps
 - Make sure volunteers have the [B1 App installed](../../b1-church/getting-started/installing-pwa.md) to receive push notifications
-- To send notifications, your role needs the **Messaging** > **Admin** permission (see [Roles & Permissions](../settings/roles-permissions.md))
+- To send notifications, you need to be able to edit the plan: either your role has the **Plans** > **Edit** permission (see [Roles & Permissions](../settings/roles-permissions.md)), or you are a member of the ministry the plan belongs to
 
 </div>
 
@@ -59,10 +59,10 @@ Once your plan is set, you can notify all assigned volunteers at once directly f
 1. Open the plan and click **Manage serving team** (or **Review** in the plan's summary line) to see the **Validation** panel
 2. If there are unnotified volunteers, you will see a link showing how many need to be notified (e.g., *"Notify 8 volunteer(s)"*). Once everyone has been notified, the panel reads **All volunteers notified.**
 3. Click the link to send push notifications to everyone who hasn't been notified yet
-4. Volunteers receive a notification on their phone letting them know they have been scheduled and prompting them to confirm their assignment
+4. Volunteers receive a notification on their phone letting them know they have been scheduled and prompting them to confirm their assignment. Someone serving in more than one position gets a single notification that lists them all, and anyone who has already declined is not asked again
 
 :::info
-Only volunteers who have not yet been notified will be included. If you add someone to the plan later, the link will reappear so you can notify the new addition without re-notifying the rest of the team. If B1 can't send to someone, the panel names them ("Could not notify...") and they stay on the list so you can try again.
+Only volunteers who have not yet been notified will be included. If you add someone to the plan later, the link will reappear so you can notify the new addition without re-notifying the rest of the team. If B1 can't send to someone, the panel names them ("Could not notify...") and they stay on the list so you can try again. If nothing could be sent, it says *"The requests could not be sent. Please try again."*
 :::
 
 ### Publishing a Penciled-In Plan

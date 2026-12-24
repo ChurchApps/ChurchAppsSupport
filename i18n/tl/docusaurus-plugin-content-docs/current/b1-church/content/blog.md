@@ -15,7 +15,7 @@ Ibinabahagi ng pahinang Blog ang mga balita, update, at devotional mula sa iyong
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>
 
-- Hindi kailangang mag-log in para magbasa ng mga post sa blog. Bukas sa publiko ang pahinang Blog.
+- Hindi kailangang mag-log in para magbasa ng mga pampublikong post sa blog. Maaaring limitahan ng iyong simbahan ang isang post sa mga miyembro o staff lamang; [mag-log in](../getting-started/logging-in.md) para makita ang mga iyon.
 - Dapat nakapag-publish na ang iyong simbahan ng kahit isang post. Hanggang noon, magpapakita ang pahinang Blog ng "No posts yet".
 
 </div>

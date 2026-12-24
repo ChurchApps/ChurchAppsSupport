@@ -45,6 +45,7 @@ Hvis stasjonen starter på nytt, kobler til igjen, logger inn på samme nettbret
 Velkomstskjermen viser hva den gjør: **Initializing...**, **Checking for updates...**, **Downloading update...**, **Logging in...** og **Loading church data...**.
 
 - Appen ser etter en oppdatering over luften hver gang den starter, og installerer den før den fortsetter. Hvis sjekken mislykkes (for eksempel ved manglende forbindelse), fortsetter den med versjonen som allerede er installert.
+- Hvis nettbrettet starter før Wi-Fi er klart, viser det **Can't connect. Retrying...** og prøver igjen hvert 5. sekund. Det beholder innloggingen og stasjonsoppsettet sitt, så du trenger ikke å gjøre noe annet enn å vente.
 - Hvis den lagrede innloggingen ikke lenger er gyldig, går kiosken tilbake til [innloggingsskjermen](./logging-in.md).
 
 ## Meldinger på kiosken og hva du gjør

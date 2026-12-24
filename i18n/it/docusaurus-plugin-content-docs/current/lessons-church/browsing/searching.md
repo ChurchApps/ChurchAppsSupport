@@ -21,14 +21,14 @@ Quando sai quale argomento vuoi insegnare ma non sei sicuro di quale programma o
 ## Come cercare
 
 1. Nella home page, digita nella casella **Cerca lezioni e studi** e clicca su **Cerca**. Nelle altre pagine, clicca sull'icona di ricerca nell'intestazione per aprire la casella **Cerca...**.
-2. Digita una parola chiave o una frase (ad esempio "perdono", "Davide e Golia" o "preghiera"). Nella casella dell'intestazione, fino a otto risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno per andare direttamente ad esso.
-3. Premi **Invio** (oppure clicca su **Vedi tutti i risultati** nella casella dell'intestazione) per aprire la pagina completa dei risultati di ricerca.
+2. Scrivi una parola chiave o una frase (ad esempio "perdono", "Davide e Golia" o "preghiera"). Nella casella dell'intestazione, fino a otto risultati corrispondenti compaiono in un elenco sotto la casella mentre digiti -- clicca su uno, oppure usa i tasti freccia e **Invio**, per andare direttamente ad esso.
+3. Premi **Invio** senza scegliere un suggerimento per aprire la pagina completa dei risultati di ricerca.
 
 Per sfogliare una sola fascia d'età senza una parola chiave, clicca su un link per età sotto la casella di ricerca della home page.
 
 ## Come funziona la ricerca
 
-La ricerca esamina i nomi, le descrizioni, le categorie e le fasce d'età di ogni programma, studio e lezione della libreria di Lessons.church. Trova anche l'inizio di una parola, quindi "bapt" trova "baptism" (battesimo). Le corrispondenze nel nome pesano di più, e programmi e studi compaiono leggermente prima delle singole lezioni. I contenuti dei fornitori esterni non sono inclusi nei risultati di ricerca.
+La ricerca esamina i nomi, le descrizioni, le categorie e le fasce d'età di ogni programma, studio e lezione della libreria di Lessons.church. Ogni parola che digiti deve corrispondere, a parte le parole piccole come "the" e "of". Puoi cercare un versetto, ad esempio "John 3:16". Corrisponde anche all'inizio di una parola, quindi "bapt" trova "baptism" (battesimo). Le frasi esatte compaiono per prime, e le parole intere precedono quelle parziali. Le corrispondenze nel nome pesano di più, e programmi e studi compaiono leggermente prima delle singole lezioni. I contenuti dei fornitori esterni non sono inclusi nei risultati di ricerca.
 
 Se la ricerca include il nome di una fascia d'età (ad esempio "preghiera prescolare"), vengono mostrati solo i risultati di quella fascia.
 
@@ -56,7 +56,7 @@ La ricerca è più utile quando:
 - Non conosci ancora i programmi disponibili e vuoi un modo rapido per esplorare ciò che viene offerto.
 
 :::tip
-I risultati che corrispondono a più delle tue parole compaiono più in alto. Se il risultato che cerchi è sepolto, aggiungi un'altra parola specifica. Ad esempio, "Buon samaritano" porta in cima le lezioni su quella parabola.
+Se ottieni troppi risultati, aggiungi un'altra parola specifica. Se non ne ottieni nessuno, togline una. Ad esempio, "Buon samaritano" porta in cima le lezioni su quella parabola.
 :::
 
 Se sai già quale programma desideri, la navigazione per programma è solitamente più veloce. Vedi [Programmi e studi](./programs-and-studies.md) per i dettagli sulla navigazione della gerarchia dei contenuti.

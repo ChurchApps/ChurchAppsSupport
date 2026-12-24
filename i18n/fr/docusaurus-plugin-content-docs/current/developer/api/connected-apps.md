@@ -139,6 +139,10 @@ Un nouveau `access_token` et un nouveau `refresh_token` sont renvoyés. Les **cl
 
 Les jetons de rafraîchissement tournent, mais l'ancien n'est pas supprimé immédiatement. Si un client ne reçoit jamais la réponse de rafraîchissement (par exemple, un téléviseur qui a perdu l'alimentation ou le Wi-Fi en pleine requête), il peut réessayer avec le `refresh_token` précédent pendant **7 jours** au maximum. La nouvelle tentative ne réussit que tant que le jeton de remplacement n'a pas encore été utilisé ; le remplacement non utilisé est alors abandonné et une nouvelle paire est émise. Une fois le remplacement lui-même rafraîchi, l'ancien jeton renvoie `invalid_grant`. Révoquer une connexion révoque aussi les jetons tournés encore dans cette fenêtre de grâce, et la liste des applications connectées affiche chaque connexion une seule fois.
 
+## Ce que les applications connectées ne peuvent pas faire {#what-connected-apps-cant-do}
+
+Un jeton d'accès ne fonctionne jamais sur les routes de compte, comme le changement de mot de passe ou de courriel, la vérification en deux étapes, le choix d'une église, ou l'approbation d'une autre application ou d'un autre appareil. Ces routes renvoient `403` ; voir [Routes qui exigent une vraie connexion](./endpoints/authentication.md#session-only-routes).
+
 ## Forme du jeton
 
 Un jeton d'accès est un JWT émis par B1, identique à celui qu'un utilisateur obtiendrait via `POST /membership/users/login` -- même revendication d'autorisations modulaire, même comportement de `checkAccess` dans chaque contrôleur -- **à ceci près** que le tableau des autorisations a été filtré par les portées accordées au moment de la création. Un jeton d'accès limité ne peut rien faire qu'une clé d'API aux portées similaires ne puisse faire, et il n'existe aucune « voie OAuth » distincte dans un contrôleur ; `actionWrapper` ignore si le porteur est une personne, une clé d'API ou un client OAuth.

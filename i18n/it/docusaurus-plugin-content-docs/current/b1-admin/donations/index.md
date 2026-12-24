@@ -85,7 +85,7 @@ Se non conosci ancora le donazioni in B1 Admin, inizia [configurando i fondi](fu
 - [Dichiarazioni di donazione](giving-statements.md) -- genera le dichiarazioni fiscali per i donatori
 - [Configurazione delle donazioni online](online-giving-setup.md) -- collega Stripe, Kingdom Funding o Paystack
 - [Riferimento delle impostazioni di donazione](giving-settings.md) -- ogni campo sotto Impostazioni > Donazioni
-- [Donazioni ricorrenti non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e fai follow-up con i donatori
+- [Donazioni non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e fai follow-up con i donatori
 - [Supporto multi-valuta](multi-currency.md) -- donazioni e totali in più di una valuta
 - [Importa donazioni mancanti](stripe-import.md) -- importa le transazioni online
 - [Report sulle donazioni](donation-reports.md) -- visualizza e filtra i riepiloghi delle donazioni

@@ -104,7 +104,8 @@ Die Ereignisse sind nach dem Datensatz gruppiert, den sie beschreiben:
 | Gruppen | `group.created`, `group.updated`, `group.destroyed` |
 | Gruppenmitglieder | `group.member.added`, `group.member.removed`, `group.member.requested` (jemand bittet um Aufnahme in eine Gruppe) |
 | Haushalte | `household.created`, `household.updated`, `household.destroyed` |
-| Spenden | `donation.created`, `donation.updated` |
+| Spenden | `donation.created`, `donation.updated`, `donation.completed` (eine ausstehende Gabe wird verbucht), `donation.refunded` |
+| Wiederkehrende Gaben | `subscription.created`, `subscription.cancelled` |
 | Anwesenheit | `attendance.recorded`, `attendance.checkout` |
 | Sitzungen | `session.created` |
 | Formulare | `form.submission.created` |

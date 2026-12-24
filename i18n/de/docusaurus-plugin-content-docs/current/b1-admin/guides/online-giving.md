@@ -105,7 +105,7 @@ Ihre Gemeinde nimmt nun Online-Spenden an. Mitglieder können über Ihre Website
 
 - [Fonds](../donations/funds.md) -- Spendenkategorien anlegen und verwalten
 - [Referenz der Spendeneinstellungen](../donations/giving-settings.md) -- jeder Anbieter, jede Gebühr und jedes Feld der Bescheinigungen, einschließlich des Schalters **Transaktionsgebühr**, der Spender verpflichtet, die Gebühren zu übernehmen
-- [Fehlgeschlagene wiederkehrende Spenden](../donations/failed-gifts.md) -- was geschieht, wenn eine wiederkehrende Kartenzahlung abgelehnt wird
+- [Fehlgeschlagene Gaben](../donations/failed-gifts.md) — was geschieht, wenn eine wiederkehrende Kartenzahlung abgelehnt wird
 - [Stapel](../donations/batches.md) -- Spenden in Gruppen ordnen
 - [Spenden erfassen](../donations/recording-donations.md) -- Bar- und Scheckspenden manuell eintragen
 - [Fehlende Gaben importieren](../donations/stripe-import.md) -- Online-Transaktionen in B1 Admin übernehmen

@@ -177,9 +177,26 @@ L'importation Stripe (`B1Admin/src/donations/StripeImportPage.tsx`) rattrape les
 Les paiements réglés et les changements d'état d'abonnement arrivent à `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`). Le traitement est délibérément idempotent :
 
 1. **Vérifier** — `GatewayService.verifyWebhook` délègue la vérification de signature au fournisseur ; une signature invalide renvoie 401. Les événements qui n'ont pas besoin de traitement s'arrêtent avec un 200.
-2. **Dédoublonner l'événement** — `EventLogRepo.loadByProviderId` ignore un webhook déjà enregistré dans `eventLogs`.
+2. **Dédoublonner l'événement** — `EventLogRepo.loadByProviderId` ignore un webhook déjà enregistré dans `eventLogs`. L'événement est enregistré en dernier, une fois son traitement terminé, de sorte qu'une livraison interrompue en cours de route est retentée par le fournisseur au lieu d'être ignorée. Les lignes écrites entre-temps utilisent des identifiants déterministes, si bien qu'un nouvel essai ne peut pas enregistrer le don deux fois.
 3. **Dédoublonner le don** — avant de créer quoi que ce soit, `DonationRepo.loadByTransactionId` est vérifié pour chaque identifiant candidat que la charge utile peut contenir. Cela absorbe les livraisons en double, les événements ACH en plusieurs étapes (en attente → réglé), et le cas où `/donate/charge` a déjà enregistré le don de façon optimiste.
-4. **Appliquer** — `classifyWebhookEvent(eventType)` du fournisseur indique ce que signifie l'événement (don `pending`/`complete`/`refunded`, `cancel-subscription` ou `ignore`) ; les paiements réglés créent un don `complete` (ou font passer un don `pending` ou `failed` existant à l'état complet), les événements de type ACH restent `pending` jusqu'au règlement, une facture d'abonnement en échec (`invoice.payment_failed` de Stripe) crée un don `failed` identifié par l'identifiant de la facture, les événements d'annulation suppriment la ligne locale de `subscriptions`, et les événements de remboursement marquent le don correspondant `refunded`. Pour Stripe, `charge.refunded` et `charge.dispute.closed` sont tous deux classés comme `refunded` ; `verifyWebhookSignature` ignore la clôture d'un litige sauf si son statut est `lost`, et le don est retrouvé par intention de paiement ou par l'identifiant `charge` du litige, au sein de l'église du webhook (un débit inconnu ne fait rien, sans jamais créer de ligne). `charge.dispute.closed` figure dans `StripeHelper.webhookEvents` ; les points de terminaison créés auparavant ont donc besoin d'un nouvel enregistrement de la passerelle, ou de `tools/manual/stripe-webhook-events.ts --apply`. Le contrôleur n'inspecte jamais les noms d'événements propres à un fournisseur.
+4. **Appliquer** — `classifyWebhookEvent(eventType)` du fournisseur indique ce que signifie l'événement (don `pending`/`complete`/`refunded`, `cancel-subscription` ou `ignore`) ; les paiements réglés créent un don `complete` (ou font passer un don `pending` ou `failed` existant à l'état complet), les événements de type ACH restent `pending` jusqu'au règlement, une facture d'abonnement en échec (`invoice.payment_failed` de Stripe) crée un don `failed` identifié par l'identifiant de la facture, les événements d'annulation suppriment la ligne locale de `subscriptions`, et les événements de remboursement mettent à jour le don correspondant (voir [Remboursements](#refunds)). Pour Stripe, `charge.refunded` et `charge.dispute.closed` sont tous deux classés comme `refunded` ; `verifyWebhookSignature` ignore la clôture d'un litige sauf si son statut est `lost`, et le don est retrouvé par intention de paiement ou par l'identifiant `charge` du litige, au sein de l'église du webhook (un débit inconnu ne fait rien, sans jamais créer de ligne). `charge.dispute.closed` figure dans `StripeHelper.webhookEvents`, donc les points de terminaison créés auparavant ont besoin d'un nouvel enregistrement de la passerelle, ou de `tools/manual/stripe-webhook-events.ts --apply`. Le contrôleur n'inspecte jamais les noms d'événements propres à un fournisseur.
+
+### Remboursements {#refunds}
+
+Les remboursements peuvent être lancés dans B1 Admin ou dans le tableau de bord du fournisseur. Dans les deux cas, `DonationRepo.applyRefund` aligne le don sur ce que signale le fournisseur : un remboursement total fixe `status` à `refunded` ; un remboursement partiel abaisse `amount` au solde restant et ajoute des lignes `fundDonations` négatives, afin que chaque fonds porte sa part.
+
+| Fournisseur | Événement |
+|----------|-------|
+| Stripe | `charge.refunded`, et `charge.dispute.closed` lorsque le litige est perdu |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (les passerelles enregistrées avant l'ajout de ces événements doivent être enregistrées de nouveau pour s'y abonner) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | Une annulation avant le règlement uniquement (`transaction.void.success`, activée dans le portail marchand). Les remboursements après le règlement n'arrivent pas et sont saisis à la main |
+
+Les frais d'inscription sont marqués comme tels et crédités à l'inscription (voir [Inscriptions](./registrations.md)) ; le webhook ne les enregistre jamais comme des dons.
+
+### Dates des dons {#gift-dates}
+
+`donationDate` pour un don en ligne est la date civile à l'église, déterminée par `ChurchDateHelper.toChurchDate` : le fuseau horaire de l'église, puis celui de son premier campus, puis New York. Une église située hors des Amériques sans fuseau défini (ou qui n'a que la valeur par défaut de New York) est datée en UTC, car New York ferait tomber un don du matin à la veille.
 
 ### Dons récurrents en échec et relances
 

@@ -139,6 +139,10 @@ Um novo `access_token` e um novo `refresh_token` são devolvidos. **Clientes pú
 
 Os tokens de atualização são rotacionados, mas o antigo não é descartado imediatamente. Se um cliente nunca receber a resposta da atualização (por exemplo, uma TV que perdeu energia ou Wi-Fi no meio da requisição), ele pode tentar novamente com o `refresh_token` anterior por até **7 dias**. A nova tentativa só tem sucesso enquanto o token substituto ainda não tiver sido usado; o substituto não utilizado é então descartado e um novo par é emitido. Depois que o substituto for atualizado, o token antigo retorna `invalid_grant`. Revogar uma conexão também revoga os tokens rotacionados que ainda estejam dentro dessa janela de carência, e a lista de aplicativos conectados mostra cada conexão uma única vez.
 
+## O que os aplicativos conectados não podem fazer {#what-connected-apps-cant-do}
+
+Um token de acesso nunca funciona em rotas de conta, como alterar senha ou e-mail, verificação em duas etapas, escolher uma igreja ou aprovar outro aplicativo ou dispositivo. Essas rotas retornam `403`; veja [Rotas que exigem um login real](./endpoints/authentication.md#session-only-routes).
+
 ## Forma do token
 
 Um token de acesso é um JWT emitido pelo B1, idêntico ao que um usuário obtém em `POST /membership/users/login` -- a mesma claim de permissões modular, o mesmo comportamento de `checkAccess` em todos os controladores --, **exceto** que o array de permissões foi filtrado pelos escopos concedidos no momento da emissão. Um token de acesso com escopo não pode fazer nada que uma chave de API com escopo semelhante também não possa, e não existe um "caminho OAuth" separado em nenhum controlador: o `actionWrapper` não sabe se o portador é uma pessoa, uma chave de API ou um cliente OAuth.

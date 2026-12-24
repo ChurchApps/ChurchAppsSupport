@@ -80,6 +80,18 @@ Para magdagdag ng tanong na kahawig ng mayroon ka na, i-click ang copy icon (**D
 Kailangan ng uring **Payment** na naka-configure ang Stripe. Kung hindi mo pa naise-set up ang online giving, tingnan ang [Online Giving Setup](../donations/online-giving-setup.md) bago magdagdag ng payment field. Ang mga taong nagbabayad sa form nang hindi naka-sign in ay kailangang i-tick muna ang check na **I'm not a robot** bago tanggapin ang card.
 :::
 
+### Pagpapakita ng Tanong Kapag Kailangan Lamang {#conditional-questions}
+
+Maaari mong panatilihing maikli ang form sa pamamagitan ng pagpapakita ng tanong lamang pagkatapos sumagot ang isang tao ng tiyak na sagot, halimbawa ang pagtatanong ng "Ano ang mga allergy?" kapag sinagot ng **Yes** ang "May allergy ba ang anak mo?"
+
+1. Ilagay muna ang tanong na magpapasya. Tanging ang mga tanong na nasa unahan ng listahan ang maaaring gamitin bilang kondisyon.
+2. I-click ang pamagat ng tanong na gusto mong itago hanggang kailanganin (o magdagdag ng bago).
+3. Sa ilalim ng **Condition**, piliin ang naunang tanong. Hindi maaaring piliin ang mga tanong na **Heading**, **Payment**, at **File Upload**.
+4. Sa ilalim ng **Answer**, piliin ang sagot na dapat magpalabas sa tanong na ito. Para sa mga tanong na **Yes/No**, **Multiple Choice**, at **Checkbox**, maaari kang pumili ng tiyak na sagot o iwanan ito sa anumang sagot. Para sa ibang uri, gaya ng text box, lalabas ang tanong kapag may nailagay na kahit ano.
+5. I-click ang **Save**.
+
+Maaaring nakabatay sa isa't isa ang mga kondisyon: ang tanong na may sarili ring kondisyon ay maaaring magpasya kung lilitaw ang isa pang tanong sa dakong huli. Kapag nakatago ang isang tanong, nakatago rin ang bawat tanong na nakadepende rito.
+
 ### Pangongolekta ng mga File {#collecting-files}
 
 Hinahayaan ng **File Upload** na tanong ang taong nagsasagot ng form na mag-attach ng isang **PDF**, **JPG** o **PNG** na file na hanggang 10 MB, gaya ng kopya ng driver's licence o working-with-children card para sa volunteer application. Gumagana lamang ito kapag nakakonekta na ng simbahan mo ang sarili nitong **Google Drive**, **Dropbox** o **OneDrive** sa ilalim ng [Settings > File Storage](../settings/church-settings.md#file-storage), kaya lumalabas ang uring **File Upload** sa **Field Type** list kapag nakakonekta na ang storage. Pribadong sine-save ang mga file sa storage na iyon at hindi kailanman ibinabahagi sa publiko. Maaari ring mag-upload ang mga bisitang hindi naka-sign in, pagkatapos ng parehong **I'm not a robot** check na hinihingi na ng form. Pagkatapos ng **Submit**, magpapakita ng spinner ang button at mababasa itong **Submitting…**, at may progress bar na nagpapakita ng porsyento ng naipadala ang bawat File Upload na tanong hanggang sa ma-upload ang file nito.

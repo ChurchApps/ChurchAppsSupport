@@ -27,7 +27,7 @@ Per ulteriore assistenza, scrivi a [support@churchapps.org](mailto:support@churc
 2. Si aprirà la [Dashboard](./dashboard.md), la pagina iniziale di B1.church Admin. Mostra il culto di questa settimana e chi si è registrato e chi sta servendo, insieme a **I miei compiti** (i tuoi compiti aperti) e **I miei gruppi**. Usa il **menu Jump** (la barra di ricerca in alto a sinistra, vedi sotto) per raggiungere Persone, Donazioni, Sito web e il resto dell'app. Clicca sul piccolo logo della chiesa accanto per tornare alla Dashboard in qualsiasi momento.
 3. Apri il menu Jump e scegli **Impostazioni** per configurare i dati della chiesa, i ruoli amministrativi e gli altri dettagli.
 4. Clicca su **Modifica** nella sezione **Informazioni sulla chiesa** per impostare i dati della tua chiesa.
-5. Tornato sulla Dashboard, clicca sull'**icona del punto interrogativo** in alto a destra per aiuto e tutorial.
+5. Tornato sulla Dashboard, clicca sull'**icona del punto interrogativo** in alto a destra per aprire il [pannello di aiuto](#getting-help).
 6. Clicca su **Visualizza documentazione** per vedere un elenco di tutorial che ti aiuteranno a iniziare con B1.church.
 7. Torna alla Dashboard, clicca sulla **freccia accanto alla tua foto profilo** e scegli **Cambia app**. Questo stesso menu contiene le tue [Notifiche e messaggi](./notifications.md).
 8. Scegli **Lessons.church** per gestire le lezioni e il curriculum online della tua chiesa.
@@ -38,6 +38,17 @@ Per ulteriore assistenza, scrivi a [support@churchapps.org](mailto:support@churc
 Inizia dalla pagina [Impostazioni](./settings/index.md) per configurare il nome della chiesa, l'identità visiva e i permessi del team. Così tutto il resto che configuri verrà visualizzato correttamente.
 :::
 
+## Ottenere aiuto {#getting-help}
+
+Fai clic sull'**icona del punto interrogativo** in alto a destra di qualsiasi pagina per aprire il pannello di aiuto:
+
+- **Visualizza documentazione** -- apre queste pagine di aiuto.
+- **Tour delle funzioni** -- elenca gli articoli sulla pagina in cui ti trovi, quando ce ne sono.
+- **Supporto** (in alto) -- contatta la persona di supporto della tua chiesa. Compare solo se la tua chiesa ha impostato un [contatto di supporto](./settings/church-settings.md#general-support-contact).
+- **Supporto** (in basso) -- invia un'email al team di supporto di ChurchApps.
+- **Forum** -- apre le discussioni della comunità, dove puoi fare domande e proporre idee.
+- **Segnala un problema** -- apre l'elenco pubblico dei problemi su GitHub, dove puoi segnalare un problema. Ti serve un account GitHub gratuito, e chiunque può leggere quello che scrivi, quindi ometti nomi e altri dati personali.
+
 ## Installare B1 Admin come app {#installing-b1-admin}
 
 Puoi installare B1 Admin sul telefono, sul tablet o sul computer così si apre dalla schermata Home o dall'elenco app nella sua finestra, senza schede del browser. Dove il browser lo supporta, nel menu sotto la tua foto profilo e nella tua [pagina Profilo](./profile/managing-profile.md) compare un pulsante **Installa B1Admin**:
@@ -45,7 +56,7 @@ Puoi installare B1 Admin sul telefono, sul tablet o sul computer così si apre d
 - **Chrome, Edge e Android** -- fai clic su **Installa B1Admin** e conferma la richiesta di installazione del browser. Se la richiesta non si apre, B1 Admin ti indica di "Aprire il menu del browser e scegliere Installa B1Admin, se disponibile."
 - **iPhone e iPad** -- tocca **Installa B1Admin** per i passaggi: "Apri B1Admin in Safari, tocca Condividi, scegli Aggiungi a schermata Home, poi tocca Aggiungi."
 
-Il pulsante scompare una volta installato B1 Admin e quando stai già usando l'app installata. L'app installata è la stessa B1 Admin, con accesso allo stesso account.
+Il pulsante scompare una volta installato B1 Admin e quando stai già usando l'app installata. L'app installata è la stessa B1 Admin, con accesso allo stesso account. Richiede una connessione internet; senza, mostra "Sei offline." Puoi anche attivare le [notifiche push](./notifications.md#push-notifications) per il dispositivo.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

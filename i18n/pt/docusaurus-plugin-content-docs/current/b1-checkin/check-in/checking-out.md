@@ -15,7 +15,7 @@ O check-out fecha o ciclo do check-in infantil: um responsável apresenta o cód
 <h4>Antes de Começar</h4>
 
 - O check-out está disponível nas estações configuradas nos modos **Check-in assistido** ou **Checkout** nas [Configurações de Administrador](../getting-started/admin-settings.md#self-service-and-manned-stations) do quiosque
-- As crianças precisam ter feito [check-in](./completing-checkin.md) hoje. A etiqueta de retirada impressa com o código de segurança é a forma usual, mas a equipe também pode localizar a família pelo nome ou telefone
+- As crianças precisam ter feito [check-in](./completing-checkin.md) hoje, ou nas últimas 12 horas para um evento que passa da meia-noite. A etiqueta de retirada impressa com o código de segurança é a forma usual, mas a equipe também pode localizar a família pelo nome ou telefone
 
 </div>
 
@@ -32,7 +32,7 @@ Se o responsável perdeu a etiqueta de retirada ou fez check-in sem imprimir uma
 
 1. Na tela **Check Out**, toque em **Buscar por nome**.
 2. Digite pelo menos 2 letras do sobrenome da família e toque em **Buscar**. Para usar um número de telefone, toque em **Usar número de telefone** e digite pelo menos 4 dígitos.
-3. Toque em uma pessoa nos resultados. O quiosque encontra todos do domicílio dessa pessoa que fizeram check-in hoje e ainda não tiveram a saída registrada.
+3. Toque em uma pessoa nos resultados. O quiosque encontra todos do núcleo familiar dessa pessoa que fizeram check-in e ainda não tiveram a saída registrada.
 
 Se ninguém do domicílio tiver check-in, o quiosque informa **Ninguém deste domicílio fez check-in no momento.** Toque em **Nova busca** para tentar novamente, ou em **Digitar código** para voltar ao teclado de código.
 
@@ -54,9 +54,10 @@ A tela de saída pergunta quem está buscando as crianças:
 
 - As **pessoas autorizadas para retirada** do domicílio aparecem como cartões tocáveis, com foto e parentesco -- toque na pessoa que está diante de você.
 - Os **adultos do domicílio** também aparecem em uma grade de fotos.
+- Pessoas marcadas como **Não autorizado** nunca são oferecidas em nenhuma das listas.
 - **Outro** permite digitar o nome (com pelo menos 2 caracteres) de alguém que não está na lista e, em seguida, tocar em **Check Out**.
 
-Se um nome digitado corresponder a alguém marcado como **Não autorizado** para aquele núcleo familiar -- a comparação tolera diferenças de maiúsculas, ordem das palavras e pequenos erros de digitação --, o quiosque bloqueia o check-out com um aviso **Não autorizado para retirada**: *Rick Sanders está marcado como não autorizado para retirada. Siga o seu procedimento de segurança infantil.* Um membro da equipe pode escolher **Ignorar** para prosseguir mesmo assim. O registro de presença então mostra a pessoa que retirou como "OVERRIDE: " seguido do nome digitado e do ID da estação ou da conta de funcionário que o registrou, para que a exceção fique visível depois. Uma estação compartilhada não consegue saber qual voluntário a estava usando, então siga o procedimento da sua igreja para registrar quem aprovou uma substituição.
+Se um nome digitado corresponder a alguém marcado como **Não autorizado** para aquele núcleo familiar -- a comparação tolera diferenças de maiúsculas, ordem das palavras e pequenos erros de digitação, e funciona em qualquer alfabeto desde que os dois nomes estejam escritos no mesmo -- o quiosque bloqueia a saída com um aviso **Não autorizado para retirada**: *Rick Sanders está marcado como não autorizado para retirada. Siga o seu procedimento de segurança infantil.* Um membro da equipe pode escolher **Ignorar** para prosseguir mesmo assim. O registro de presença então mostra a pessoa que retirou como "OVERRIDE: " seguido do nome digitado e do ID da estação ou da conta de funcionário que o registrou, para que a exceção fique visível depois. Uma estação compartilhada não consegue saber qual voluntário a estava usando, então siga o procedimento da sua igreja para registrar quem aprovou uma substituição.
 
 Ao tocar em uma pessoa de retirada (ou digitar um nome em **Outro** e tocar em **Check Out**), abre-se **Confirmar retirada**, que lista as crianças selecionadas e *Retirando — Nome* (*Ignorar • Retirando — Nome* após uma substituição). Confira os nomes com a pessoa à sua frente e toque em **Confirmar check-out**, ou em **Cancelar** para voltar. O quiosque mostra **Check-out realizado com sucesso** e volta à tela inicial: a tela de busca em uma estação Check-in assistido, ou o teclado de código em uma estação Checkout. O horário da saída e o nome da pessoa de retirada são guardados no registro de presença de cada criança, e a equipe os vê no B1 Admin como **Check-out às** e **Retirado por**. Veja [Detalhes do check-in](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

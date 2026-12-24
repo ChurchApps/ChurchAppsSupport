@@ -1,13 +1,13 @@
 ---
-title: "Mga Pumalyang Recurring na Handog"
-description: "Hanapin sa B1 Admin ang mga recurring na handog na hindi nakolekta ng payment gateway, subukan muli ang mga ito, sundan ang mga paalala sa email na natatanggap ng mga donor, at linisin ang mga pumalyang gateway event."
+title: "Mga Pumalyang Handog"
+description: "Hanapin sa B1 Admin ang mga recurring at one-time na bank gift na hindi nakolekta ng payment gateway, subukan muli ang mga ito, sundan ang mga paalala sa email na natatanggap ng mga donor, at linisin ang mga pumalyang gateway event."
 ---
 
-# Mga Pumalyang Recurring na Handog
+# Mga Pumalyang Handog
 
 <div class="article-intro">
 
-Kapag hindi masingil ang nakatakdang handog ng isang donor -- expired na card, tinanggihang bayad, o walang laman na account -- itinatala ito ng B1 bilang pumalyang handog sa halip na tahimik na burahin. Pinagsasama-sama ng **Failed Gifts** page ang mga ito sa isang lugar para masubukan mong singilin muli o makipag-ugnayan sa donor, at nagpapadala ang B1 ng email sa donor sa ngalan mo habang hindi pa nababayaran ang handog.
+Kapag hindi masingil ang nakatakdang handog ng isang donor, o naibalik ng bangko ang one-time na bank gift -- expired na card, tinanggihang bayad, o walang laman na account -- itinatala ito ng B1 bilang pumalyang handog sa halip na tahimik na burahin. Pinagsasama-sama ng **Failed Gifts** page ang mga ito sa isang lugar para masubukan mong singilin muli o makipag-ugnayan sa donor, at nagpapadala ang B1 ng email sa donor sa ngalan mo habang hindi pa nababayaran ang handog.
 
 </div>
 
@@ -21,11 +21,11 @@ Kapag hindi masingil ang nakatakdang handog ng isang donor -- expired na card, t
 
 ## Paano Napupunta ang Handog Dito
 
-Sa tuwing susubukang kolektahin ng Stripe o Kingdom Funding ang recurring na handog at pumapalya ang bayad, sinasabi nila ito sa B1, at nagse-save ang B1 ng donasyong may status na **Failed** para sa pagsubok na iyon. Hindi isinasama sa kabuuan ng batch, sa Summary dashboard, sa kabuuan ng fund, sa progreso ng campaign, at sa giving statements ang mga pumalyang handog, kaya tanging perang dumating lamang ang binibilang ng iyong mga report. Tanging ang Stripe at Kingdom Funding ang nag-uulat ng pumalyang recurring na singil sa B1; ang one-time na handog na tinanggihan sa checkout ay hindi nagiging talaan kailanman. Sa Kingdom Funding, naitatala lamang ang pumalyang singil kapag matukoy ng B1 kung kaninong naka-save na payment method ito, dahil kung walang donor, walang taong mapapadalhan ng email at walang masusubukang muli.
+Sa tuwing susubukang kolektahin ng Stripe o Kingdom Funding ang recurring na handog at pumapalya ang bayad, sinasabi nila ito sa B1, at nagse-save ang B1 ng donasyong may status na **Failed** para sa pagsubok na iyon. Hindi isinasama sa kabuuan ng batch, sa Summary dashboard, sa kabuuan ng fund, sa progreso ng campaign, at sa giving statements ang mga pumalyang handog, kaya tanging perang dumating lamang ang binibilang ng iyong mga report. Tanging ang Stripe at Kingdom Funding ang nag-uulat ng pumalyang recurring na singil sa B1. Ang one-time na handog mula sa bank account ay nakalista rin dito kung tanggihan ito ng bangko pagkatapos ng checkout; ang one-time na handog na tinanggihan sa checkout ay hindi nagiging talaan kailanman. Sa Kingdom Funding, naitatala lamang ang pumalyang singil kapag matukoy ng B1 kung kaninong naka-save na payment method ito, dahil kung walang donor, walang taong mapapadalhan ng email at walang masusubukang muli.
 
 ## Ang Failed Gifts Page
 
-Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-expand ang **Donations**, at i-click ang **Failed Gifts** (o pumunta sa **/donations/failed**). Pinamagatang **Failed Recurring Gifts** ang page, at ibinubuod ng subtitle nito ang listahan: "3 failed · $275 at risk". Kino-convert sa currency ng iyong simbahan ang halaga kung ginawa ang mga handog sa ibang currency.
+Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-expand ang **Donations**, at i-click ang **Failed Gifts** (o pumunta sa **/donations/failed**). Ibinubuod ng subtitle sa ilalim ng pamagat ng page ang listahan: "3 failed · $275 at risk". Kino-convert sa currency ng iyong simbahan ang halaga kung ginawa ang mga handog sa ibang currency.
 
 Ipinapakita ng bawat row ang:
 
@@ -35,7 +35,7 @@ Ipinapakita ng bawat row ang:
 - **Gateway Message** -- ang dahilan na ibinigay ng gateway, gaya ng mensahe ng pagtanggi mula sa card issuer. Pinaikli ang mahahabang mensahe; i-hover para mabasa ang buong teksto
 - **Retry** -- button para sa mga may **Edit Donations**, na lumalabas kapag kayang subukan muli ng gateway (Stripe o Kingdom Funding)
 
-Kapag walang nakabinbin, sinasabi ng page na "No failed recurring gifts."
+Kapag walang nakabinbin, sinasabi ng page na "No failed gifts."
 
 ## Pag-retry ng Singil
 

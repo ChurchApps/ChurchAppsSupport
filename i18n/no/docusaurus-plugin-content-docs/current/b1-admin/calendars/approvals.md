@@ -15,7 +15,7 @@ Siden Approvals er der administratorer gjennomgår og behandler ventende booking
 <h4>Før du begynner</h4>
 
 - Konfigurer rom eller ressurser med en **Approval Group** i [Rom og ressurser](./rooms-resources.md)
-- Du trenger tillatelsen **Edit Content**, eller **Resolve Calendar Conflicts & Approvals** (begge finnes i seksjonen **Content** i [Roller og tillatelser](../settings/roles-permissions.md)). Uten **Edit Content** vises ikke menyen **Calendars** – åpne i stedet Approvals fra lenken for ventende godkjenninger på **Dashboard** eller fra godkjenningse-posten.
+- Du trenger tillatelsen **Edit Content**, eller **Resolve Calendar Conflicts & Approvals** (begge finnes i seksjonen **Content** i [Roller og tillatelser](../settings/roles-permissions.md)). Uten **Edit Content** viser menyen **Calendars** bare sidene rollen din kan åpne, for eksempel **Approvals**.
 
 </div>
 

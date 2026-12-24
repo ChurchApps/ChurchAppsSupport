@@ -27,8 +27,9 @@ O Modo Apresentador transforma a mídia de uma lição em uma apresentação de 
 
 ## Movendo-se entre os itens
 
-- Pressione a tecla **seta para a direita**, ou clique no botão de seta na borda direita da tela, para ir ao próximo vídeo ou slide.
-- Pressione a tecla **seta para a esquerda**, ou clique no botão de seta na borda esquerda, para voltar.
+- Pressione a tecla **seta para a direita**, **Page Down** ou **Espaço**, ou clique no botão de seta na borda direita da tela, para ir ao próximo vídeo ou slide.
+- Pressione a tecla **seta para a esquerda** ou **Page Up**, ou clique no botão de seta na borda esquerda, para voltar.
+- Sua posição na lição e o nome da seção aparecem brevemente quando você muda de item. Mova o mouse para que eles reapareçam.
 - A ordem segue a lição: cada ação **Reproduzir** da primeira seção até a última, incluindo cada slide de uma apresentação de slides e quaisquer vídeos de louvor adicionais. Nada mais da lição (roteiros, notas, instruções) é mostrado, então mantenha o seu roteiro aberto em outro dispositivo ou no papel.
 
 ## Encerrando a apresentação
@@ -36,7 +37,7 @@ O Modo Apresentador transforma a mídia de uma lição em uma apresentação de 
 Clique no botão **X** no canto superior direito, ou pressione **Esc** para sair da tela cheia. Em ambos os casos, você volta à página da lição.
 
 :::info
-Vídeos do Vimeo que o provedor marcou como em loop (por exemplo, uma contagem regressiva ou um fundo em repetição) se repetem até você pressionar a seta. Todo o resto é reproduzido uma vez e depois aguarda.
+Vídeos que o provedor marcou como em loop (por exemplo, uma contagem regressiva ou um fundo em repetição) se repetem até você pressionar a seta. Todo o resto é reproduzido uma vez e depois aguarda.
 :::
 
 ## Usando com FreePlay

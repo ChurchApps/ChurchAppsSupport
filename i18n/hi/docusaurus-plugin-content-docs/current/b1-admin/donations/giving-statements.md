@@ -112,6 +112,10 @@ Giving Statements पेज के शीर्ष पर **Statement format** �
 
 विवरण पर कोई उद्देश्य दिखाने के लिए, [दान रिकॉर्ड करते समय](recording-donations.md) उसे उपहार के **Memo** के रूप में दर्ज करें, या यदि आप उसका अलग योग चाहते हैं तो उसे अपना अलग [फ़ंड](funds.md) दें।
 
+## स्टेटमेंट पर इन-काइंड उपहार {#in-kind-gifts}
+
+[बिना राशि के दर्ज किया गया](recording-donations.md#in-kind-gifts) इन-काइंड उपहार स्टेटमेंट पर उसकी वस्तु के साथ **Method** कॉलम में सूचीबद्ध होता है ("In-Kind - Upright piano") और **Amount** खाली रहती है। यह **Total Contributions** में कुछ नहीं जोड़ता, और जिस फ़ंड को केवल ऐसे उपहार मिले हों, वह **Fund Breakdown** से बाहर रहता है। एक-उपहार की रसीदें और वह स्टेटमेंट जिसे कोई सदस्य B1.church में प्रिंट करता है, वैसे ही काम करते हैं। ZIP की CSV फ़ाइलों में राशि 0 होती है और वस्तु `methodDetails` कॉलम में होती है। राशि के साथ दर्ज इन-काइंड उपहार वह राशि प्रिंट करता है और कुल में गिना जाता है।
+
 ## कनाडा, ऑस्ट्रेलिया और न्यूज़ीलैंड के लिए रसीद प्रारूप {#receipt-formats-for-canada-australia-and-new-zealand}
 
 संयुक्त राज्य के बाहर के चर्च विवरण को अपने देश के आधिकारिक रसीद लेआउट में बदल सकते हैं। [विवरण सेटिंग्स](#statement-settings) खोलें और **Statement Format** (जो **Standard** से शुरू होता है) को **Canada - CRA official receipt**, **Australia**, या **New Zealand** पर सेट करें, फिर उस प्रारूप के फ़ील्ड भरें: आपका पंजीकरण नंबर (**CRA Registration Number**, **ABN**, या **NZ Charity Registration Number**), **Organization Address**, **Authorized Signatory Name**, और कनाडा के लिए **City of Issue**। **Save** पर क्लिक करें।

@@ -104,7 +104,8 @@ Gli eventi sono raggruppati in base al record che descrivono:
 | Gruppi | `group.created`, `group.updated`, `group.destroyed` |
 | Membri dei gruppi | `group.member.added`, `group.member.removed`, `group.member.requested` (qualcuno chiede di entrare in un gruppo) |
 | Nuclei familiari | `household.created`, `household.updated`, `household.destroyed` |
-| Donazioni | `donation.created`, `donation.updated` |
+| Donazioni | `donation.created`, `donation.updated`, `donation.completed` (una donazione in sospeso viene incassata), `donation.refunded` |
+| Donazioni ricorrenti | `subscription.created`, `subscription.cancelled` |
 | Presenze | `attendance.recorded`, `attendance.checkout` |
 | Sessioni | `session.created` |
 | Moduli | `form.submission.created` |

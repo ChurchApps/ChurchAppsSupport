@@ -90,11 +90,15 @@ Fanen Reports håndterer opphavsrettsrapporter og rapporter om retningslinjer/kv
 
 Fanen Assets er en søkbar nettleser over publisert innhold, med handlinger for å **Feature** en ressurs (fremhever den på produktets hjemmeside), **Unpublish**/**Republish** den, eller **Remove** den (med en grunn knyttet til opphavsrett eller retningslinjer).
 
-For sanger spesielt er dette også stedet der en sang blir **Sunday-ready** og kan vises i en kirkes søk etter sanger i B1 Admin: en gjennomgåer åpner ressursen og merker hver publiserte toneart som **Listened** når de har lyttet gjennom den og bekreftet at notene, akkordene og lysbildene er til stede. En sang blir først Sunday-ready når alle tonearter er avkrysset.
+For sanger spesielt er dette også stedet der en sang blir **Sunday-ready**, merket som kirker ser på den i B1 Admins sangsøk: en gjennomgåer åpner ressursen og merker hver publiserte toneart som **Listened** når de har lyttet gjennom den og bekreftet at notene, akkordene og lysbildene er til stede. En sang blir først Sunday-ready når alle tonearter er avkrysset.
 
 :::info
-Commons-moderering er kun for personalet — enkeltkirker ser aldri denne køen. Det ene stedet B1 Admin for en enkelt kirke berører Commons-data, er seksjonen «WorshipCommons — gratis» i [sangsøket](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), som bare viser sanger som allerede har vært gjennom denne gjennomgangsprosessen.
+Commons-moderering er kun for personalet — enkeltkirker ser aldri denne køen. Det ene stedet B1 Admin for en enkelt kirke berører Commons-data, er seksjonen «WorshipCommons — gratis» i [sangsøket](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), som bare viser publiserte sanger.
 :::
+
+### Forfattere {#writers}
+
+Fanen Writers kobler en sangskrivers ChurchApps-konto til vedkommendes WorshipCommons-forfattersside. Søk etter forfatteren, og klikk deretter **Link account** og velg kontoen, eller **Unlink** for å fjerne koblingen. Den koblede kontoen kan redigere forfatterens side med biografi, lenker og støttelenker. Bruk dette for medforfattere: en som ennå ikke har en forfatterpost, kan kobles ved sitt fulle kreditteringsnavn.
 
 Se siden [Content Commons-arkitektur](/docs/developer/architecture/commons) for den underliggende datamodellen og livssyklusen for innsendinger.
 
@@ -107,6 +111,17 @@ Kirker kan ikke sende kirkeskrevet e-post (gruppe-e-post, oppfølginger fra skje
 3. Klikk på merkelappen og bekreft for å godkjenne kirken, eller for å trekke tilbake en godkjenning.
 
 Kirkens personale ber om godkjenning med knappen **Request review** i B1 Admins dialog Send Email. Forespørselen sendes på e-post til supportadressen og lister kirkens navn, ID, registreringsdato, sted og hvem som ba om det. En kirke kan sende én forespørsel per uke. Se [Grenser for kirkeskrevet e-post](/docs/developer/architecture/notifications#church-authored-email-limits) for den daglige kvoten og den automatiske pausen ved returnerte e-poster og klager.
+
+## Rapport over nye kirker {#new-churches-report}
+
+For å se hvor mange nye kirker som fortsetter å bruke B1, åpne `/admin/report/newChurches` i B1 Admin. Det finnes ingen menypost for den. Velg en **Start Date** og en **Application**, så viser rapporten, for hver måned:
+
+- hvor mange kirker som meldte seg på
+- hvor mange som kom tilbake en annen dag
+- hvor mange som logget inn på 5 eller flere dager
+- hvor mange som logget inn i en senere måned
+
+Den siste måneden ser alltid lav ut, fordi disse kirkene har hatt lite tid til å komme tilbake.
 
 ## Databasemigreringer {#database-migrations}
 

@@ -333,7 +333,8 @@ Gère les fournisseurs de SMS, l'envoi de messages texte de groupe et le suivi d
 | GET | `/sent` | JWT | `texting.send` | Charge tous les enregistrements de textos envoyés par l'église |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Charge un texto envoyé avec les journaux de livraison par destinataire |
 | POST | `/providers` | JWT | `texting.send` | Enregistre les fournisseurs de messages texte (par lot). Chiffre les identifiants API |
-| POST | `/send` | JWT | `texting.send` | Envoie un SMS aux membres éligibles d'un groupe, ou à des personnes précises. Corps : `{ groupId, message }` ou `{ personIds, message }` (`groupId` est utilisé lorsque les deux sont envoyés). Les champs de fusion (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) sont résolus pour chaque destinataire. `400` lorsque le corps est incomplet, que l'église n'a pas de fournisseur de messages texte activé, qu'il n'y a aucun destinataire éligible, ou que chaque envoi échoue faute de crédits (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Envoie un SMS aux membres éligibles d'un groupe, ou à des personnes précises. Corps : `{ groupId, message }` ou `{ personIds, message }` (`groupId` est utilisé lorsque les deux sont envoyés). Les champs de fusion (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) sont résolus pour chaque destinataire. L'envoi se poursuit en arrière-plan lorsqu'il dure plus d'environ 10 secondes (voir [Envois qui prennent plus de temps](#sends-that-take-longer)). `400` lorsque le corps est incomplet, que l'église n'a pas de fournisseur de messages texte activé, qu'il n'y a aucun destinataire éligible, ou que chaque envoi échoue faute de crédits (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Progression d'un envoi de texto à un groupe, dans la même forme que la réponse de `/send`. `404` pour une tâche inconnue |
 | POST | `/sendPerson` | JWT | `texting.send` | Envoie un SMS à une seule personne. Corps : `{ personId, message, personName? }`. Le texte est envoyé au téléphone mobile de la fiche de la personne ; un `phoneNumber` dans le corps est ignoré. Les champs de fusion sont résolus, et c'est le texte résolu qui est journalisé. Renvoie `{ recipientCount, successCount, failCount }`, plus `error` (toujours `200`) lorsque le fournisseur ne parvient pas à envoyer. `404` lorsque la personne n'est pas trouvée ; `400` lorsque `personId` ou `message` manque, que la personne n'a pas de téléphone mobile ou s'est désabonnée des textos, que l'église n'a pas de fournisseur de messages texte activé, ou qu'elle n'a plus de crédits (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Supprime un fournisseur de messages texte |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Envois qui prennent plus de temps {#sends-that-take-longer}
+
+Ceci s'applique à `POST /messaging/texting/send` et à `POST /messaging/emailTemplates/send`. La requête envoie pendant environ 10 secondes, puis répond. Si `finished` vaut `false`, `pendingCount` personnes attendent encore et une minuterie d'une minute envoie le reste ; interrogez `GET /send/:jobId` sous le même chemin de base pour suivre la progression. Ne rappelez pas `/send`.
+
+Transmettez une `sendKey` (de 16 à 64 lettres, chiffres, `-` ou `_`), nouvelle pour chaque message, pour rendre les nouvelles tentatives sûres. Une seconde requête avec la même clé renvoie la progression de la première tâche au lieu d'envoyer à nouveau.
 
 ## Modèles de courriel {#email-templates}
 
@@ -373,10 +384,11 @@ Gère les modèles de courriel réutilisables et l'envoi de courriels à partir 
 | GET | `/mergeFields` | JWT | — | Liste les champs de fusion qu'un modèle peut utiliser : `[{ key, label }]`, par exemple `{ key: "{{firstName}}", label: "Prénom" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Le statut des courriels de groupe de l'église : `{ approved, paused, remaining, requested }`. La boîte de dialogue Envoyer un courriel de B1Admin et l'action **Envoyer un courriel** des workflows s'en servent pour avertir lorsque les courriels ne partiront pas |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Demande au support d'approuver l'église pour les courriels de groupe (au plus une fois par église et par semaine) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Prévisualise la livraison de courriels pour un groupe (nombre de destinataires éligibles, membres sans courriel) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Prévisualise la livraison de courriels à des personnes précises. Corps : `{ personIds }`. Renvoie `{ totalMembers, eligibleCount, noEmailCount }`. Rien n'est envoyé |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Aperçu de la livraison des courriels pour un groupe (nombre de destinataires éligibles, membres sans courriel, et `optedOutCount`, les membres qui se sont désabonnés des courriels du groupe) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Aperçu de la livraison des courriels à des personnes précises. Corps : `{ personIds }`. Renvoie `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Rien n'est envoyé |
 | POST | `/` | JWT | `groupMembers.edit` | Crée ou met à jour des modèles de courriel (par lot) |
-| POST | `/send` | JWT | `groupMembers.edit` | Envoie un courriel à partir d'un modèle aux membres d'un groupe, ou à des personnes précises. Corps : `{ subject, htmlContent, groupId }` ou `{ subject, htmlContent, personIds }` (`groupId` est utilisé lorsque les deux sont envoyés), avec `sendCopy` facultatif pour envoyer à l'expéditeur une copie ; la réponse inclut alors `copySent` (true ou false) dès qu'au moins un courriel est parti. `400` lorsque `subject` ou `htmlContent` manque, qu'aucun de `groupId` ou `personIds` n'est envoyé, ou qu'aucun destinataire n'a d'adresse courriel. `403` avec `code: "emailNotApproved"` lorsque l'église n'a pas été approuvée pour les courriels de groupe. `429` avec `code: "emailPaused"` lorsque les courriels de groupe sont suspendus pour l'église, et `429` lorsque l'envoi dépasserait la limite d'envoi actuelle de l'église |
+| POST | `/send` | JWT | `groupMembers.edit` | Envoie un courriel à partir d'un modèle aux membres d'un groupe, ou à des personnes précises. Corps : `{ subject, htmlContent, groupId }` ou `{ subject, htmlContent, personIds }` (`groupId` est utilisé lorsque les deux sont envoyés), avec `sendCopy` facultatif pour envoyer à l'expéditeur une copie ; la réponse inclut alors `copySent` (true ou false) dès qu'au moins un courriel est parti. `400` lorsque `subject` ou `htmlContent` manque, qu'aucun de `groupId` ou `personIds` n'est envoyé, qu'aucun destinataire n'a d'adresse courriel, ou que tous ceux qui en ont une se sont désabonnés des courriels de groupe. L'envoi se poursuit en arrière-plan lorsqu'il dure plus d'environ 10 secondes (voir [Envois qui prennent plus de temps](#sends-that-take-longer)). `403` avec `code: "emailNotApproved"` lorsque l'église n'a pas été approuvée pour les courriels de groupe. `429` avec `code: "emailPaused"` lorsque les courriels de groupe sont suspendus pour l'église, et `429` lorsque l'envoi dépasserait la limite d'envoi actuelle de l'église |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Progression d'un courriel de groupe, dans la même forme que la réponse de `/send`. `404` pour une tâche inconnue |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Supprime un modèle de courriel. Le segment `churchId` est requis dans le chemin mais n'est pas utilisé : le modèle est supprimé de l'église de l'appelant |
 
 ### Exemple : envoyer un courriel à un groupe {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Champs de fusion pris en charge :** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Désabonnement {#unsubscribe}
+
+Chemin de base : `/messaging/unsubscribe`
+
+Les pages derrière le lien **Unsubscribe** des courriels de groupe. Le jeton signé dans le chemin sert d'autorisation et n'expire pas. Seule la préférence **Group Email** du destinataire change, ainsi que celle de toute personne de l'église qui partage son adresse courriel.
+
+| Méthode | Chemin | Auth | Autorisation | Description |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | Une page HTML qui demande à la personne de confirmer. Ne change rien, car les outils d'analyse des courriels ouvrent chaque lien. `400` pour un jeton invalide |
+| POST | `/:churchId/:personId/:token` | Public | — | Se désabonner, ou se réabonner avec `?action=subscribe`. Renvoie une page HTML. Les applications de messagerie appellent cette route pour leur propre bouton de désabonnement en un clic (RFC 8058) |
 
 ## Adresses IP bloquées {#blocked-ips}
 

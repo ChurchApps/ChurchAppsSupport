@@ -29,7 +29,7 @@ As lições são as sessões individuais de ensino de um estudo. Cada lição re
    - **Ordem** -- Posição dentro do estudo.
    - **Nome da lição** -- Obrigatório. O rótulo curto, geralmente "Lição 1", "Lição 2" e assim por diante.
    - **Título** -- O título descritivo, como "Jesus alimenta 5.000". Os cartões das lições mostram os dois.
-   - **Slug da URL** -- Digite um slug e clique em **Verificar** antes de salvar. O endereço completo da lição é mostrado depois da verificação.
+   - **Slug da URL** -- Digite um slug e clique em **Verificar** antes de salvar. O endereço completo da lição é mostrado depois da verificação. Se outra lição já usar o slug, um aviso a identifica; altere o slug ou pressione **Salvar** novamente para mantê-lo.
    - **Descrição** -- Texto do catálogo para professores que navegam pelo lessons.church. Aparece no cartão da lição e abaixo do título na página da lição.
    - **Resumo para os pais** -- Veja abaixo.
    - **URL de incorporação do vídeo** -- Endereço opcional de incorporação do trailer.

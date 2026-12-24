@@ -23,6 +23,8 @@ Ang home page sa [worshipcommons.org](https://worshipcommons.org) ay isang short
 
 Bawat album card ay may play button (isang demo recording kapag ibinahagi ng manunulat, kung hindi ay piano preview ng melodiya) at bookmark na nagse-save ng kanta sa iyong account. Hihilingin sa iyong mag-sign in sa unang pag-save mo.
 
+Para basahin ang buong library sa halip, i-click ang **Songs A–Z** sa footer. May pahina ito para sa bawat titik at isa para sa bawat wikang may kahit limang awit.
+
 ## Paghahanap sa Aklatan
 
 1. I-click ang **Discover** (o **Browse Songs**) sa itaas ng alinmang pahina.

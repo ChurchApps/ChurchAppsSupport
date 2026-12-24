@@ -29,7 +29,7 @@ En haut, trois chiffres vous donnent un aperçu rapide de l'état de vos écrans
 
 - **Online now** - Écrans qui se sont signalés au cours des 15 dernières minutes
 - **Ready for Sunday** - Nombre d'écrans planifiés qui ont tout téléchargé jusqu'au dimanche à venir
-- **Needs attention** - Écrans hors ligne ou dont des fichiers sont manquants
+- **Needs attention** - Écrans hors ligne ou dont des fichiers sont manquants, ou qui lisent un contenu plus ancien parce qu'un fournisseur n'a pas pu être joint. Ces derniers indiquent combien d'événements **n'ont pas pu être mis à jour**
 
 Le sous-titre sous le titre de la page résume la situation, par exemple **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Chaque écran affiche :
 - **Last seen** - Le moment où l'écran s'est signalé pour la dernière fois, par exemple **3 min ago**. Un écran qui ne s'est pas signalé depuis 15 minutes affiche **Offline · 3 hr ago**, et un écran qui ne s'est jamais connecté affiche **Never seen**
 
 Utilisez **Present** (écrans planifiés uniquement) pour diffuser le calendrier de l'écran dans votre navigateur, ou **Edit** pour modifier ses paramètres. Cliquez sur le libellé pour ouvrir la page propre à l'écran.
+
+## Le courriel du samedi {#the-saturday-email}
+
+FreePlay peut vous envoyer un courriel le samedi lorsqu'un écran sur un calendrier n'est pas prêt pour le dimanche. Cette option est désactivée jusqu'à ce que vous l'activiez :
+
+1. Sur la page **Screens**, cliquez sur **Saturday email**.
+2. Activez **Send the email**.
+3. Sous **Who gets it**, choisissez les personnes. Seules les personnes qui peuvent gérer les écrans sont listées.
+4. Cliquez sur **Save**.
+
+Rien n'est envoyé lorsque tous les écrans sont prêts.
 
 ## Consulter un écran
 

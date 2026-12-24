@@ -45,6 +45,7 @@ Startet die Station neu, verbinden Sie sie erneut, melden Sie sich mit demselben
 Der Startbildschirm zeigt an, was er gerade tut: **Initialisierung ...**, **Suche nach Updates ...**, **Update wird heruntergeladen ...**, **Anmeldung ...** und **Gemeindedaten werden geladen ...**.
 
 - Die App prüft bei jedem Start auf ein Update über die Luft (Over-the-Air) und installiert es, bevor sie weitermacht. Schlägt die Prüfung fehl (etwa wegen fehlender Verbindung), arbeitet sie mit der bereits installierten Version weiter.
+- Startet das Tablet, bevor das WLAN bereit ist, zeigt es **Verbindung nicht möglich. Erneuter Versuch...** und versucht es alle 5 Sekunden erneut. Es behält seine Anmeldung und Stationseinrichtung, sodass Sie nichts tun müssen, außer zu warten.
 - Ist die gespeicherte Anmeldung nicht mehr gültig, kehrt das Terminal zum [Anmeldebildschirm](./logging-in.md) zurück.
 
 ## Meldungen am Terminal und was zu tun ist

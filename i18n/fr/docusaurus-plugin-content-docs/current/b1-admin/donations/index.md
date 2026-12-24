@@ -85,7 +85,7 @@ Si vous découvrez les dons dans B1 Admin, commencez par [configurer vos fonds](
 - [Relevés de dons](giving-statements.md) -- générer les relevés fiscaux des donateurs
 - [Configuration des dons en ligne](online-giving-setup.md) -- connecter Stripe, Kingdom Funding ou Paystack
 - [Référence des paramètres de dons](giving-settings.md) -- chaque champ sous Settings > Giving
-- [Dons récurrents échoués](failed-gifts.md) -- relancer les prélèvements refusés et faire le suivi auprès des donateurs
+- [Dons échoués](failed-gifts.md) -- relancer les prélèvements refusés et faire le suivi auprès des donateurs
 - [Prise en charge multi-devises](multi-currency.md) -- dons et totaux dans plusieurs devises
 - [Import Missing Gifts](stripe-import.md) -- importer les transactions en ligne
 - [Rapports sur les dons](donation-reports.md) -- consulter et filtrer les résumés de dons

@@ -21,11 +21,11 @@ Oppgaver lar deg tildele handlingspunkter til personer eller grupper i menighete
 
 ## Se oppgaver {#viewing-tasks}
 
-I Hurtigmenyen velger du **Tjeneste > Mitt arbeid** (eller søker etter «Mitt arbeid»). Listen **Oppgaver** viser tittelen og nummeret til hver oppgave (for eksempel «#42»), hvem den gjelder, hvem den er tildelt, når og av hvem den ble åpnet, og statusen. [Arbeidsflytkortene](./workflows.md) dine vises ved siden av den under **Mine kort**. Øverst på siden åpner lenken **Workflows** listen over arbeidsflyter. Mottakere kan også se og arbeide med kortene og åpne oppgavene sine fra skjermbildet **Meg** i B1-appen.
+I Hurtigmenyen velger du **Serving > My Work** (eller søker etter «My Work»). Listen **Oppgaver** viser tittelen og nummeret til hver oppgave (for eksempel «#42»), hvem den gjelder, hvem den er tildelt, når og av hvem den ble åpnet, når den forfaller, og statusen. En oppgave som har passert forfallsdatoen, merkes **Overdue**. [Arbeidsflytkortene](./workflows.md) dine vises ved siden av den under **Mine kort**. Øverst på siden åpner lenken **Workflows** listen over arbeidsflyter. Mottakere kan også se og arbeide med kortene og åpne oppgavene sine fra skjermbildet **Meg** i B1-appen.
 
 Alle innloggede ansatte kan åpne **Mitt arbeid** og se oppgavene som er tildelt dem, gruppene deres, eller som de har bedt om. Å se andres arbeidsflyttavler, redigere kort du ikke er tildelt og administrere arbeidsflyter er egne **Tasks**-tillatelser (se [Arbeidsflyter](./workflows.md#who-can-do-what)).
 
-Bruk fanene over listen for å bytte mellom oppgavene **Tildelt meg**, **Tildelt mine grupper** og **Bedt om av meg**. Hver fane viser hvor mange oppgaver den inneholder. Oppgaver og **Mine kort** listes med det nyeste først, slik at det som nettopp kom inn, står øverst. Listen viser når hver oppgave ble åpnet i kort form, for eksempel «3d ago»; hold musepekeren over den for å se nøyaktig dato og klokkeslett.
+Bruk fanene over listen for å bytte mellom oppgavene **Tildelt meg**, **Tildelt mine grupper** og **Bedt om av meg**. Personer som kan se arbeidsflyter, får også fanen **Alle åpne** med alle åpne oppgaver i menigheten. Hver fane viser hvor mange oppgaver den inneholder. Oppgaver og **Mine kort** listes med det nyeste først, slik at det som nettopp kom inn, står øverst; klikk på overskriften **Due** for å sortere oppgavene etter forfallsdato, tidligst først. Listen viser når hver oppgave ble åpnet i kort form, for eksempel «3d ago»; hold musepekeren over den for å se nøyaktig dato og klokkeslett.
 
 :::tip
 Som standard vises bare åpne oppgaver. Velg **Lukket** over listen for å se fullførte oppgaver i stedet.

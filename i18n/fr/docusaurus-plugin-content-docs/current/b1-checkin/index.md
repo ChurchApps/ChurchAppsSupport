@@ -38,7 +38,7 @@ Placez une tablette iPad ou Android dans le hall ou le coin d'accueil de votre �
 - **Connexion automatique** -- Après la première connexion, l'application se souvient de votre connexion et va directement à l'écran des services lors des lancements suivants.
 - **Prise en charge de plusieurs églises** -- Si votre compte est lié à plus d'une église, vous pouvez choisir celle où pointer.
 - **Image de marque de l'église et écran de veille** -- L'application affiche le logo de votre église et les couleurs de l'application, une image de fond facultative, et un diaporama d'économiseur d'écran lorsque la borne est inactive.
-- **Douze langues** -- La borne suit la langue des réglages de la tablette.
+- **Seize langues** -- La borne suit la langue des réglages de la tablette.
 
 ## Sections de la documentation
 

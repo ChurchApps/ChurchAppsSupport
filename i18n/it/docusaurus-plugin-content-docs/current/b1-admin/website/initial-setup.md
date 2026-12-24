@@ -51,7 +51,7 @@ Per istruzioni dettagliate su pagine e navigazione, vedi [Gestire le pagine](./m
 :::
 
 :::tip
-Preferisci non partire da una pagina vuota? Fai clic su **Inizia da un modello** nella schermata Pagine per creare in un solo passaggio una home page, una pagina chi siamo e una pagina visita con la navigazione, oppure scegli il tipo di pagina **AI** in **Aggiungi pagina** per far preparare una pagina a partire da una breve descrizione. Vedi [Modelli di sito e pagine AI](./site-templates.md).
+Preferisci non partire da una pagina vuota? Fai clic su **Inizia da un modello** nella schermata Pagine per creare un intero sito di partenza, con le sue pagine e i link di navigazione, in un solo passaggio, oppure scegli il tipo di pagina **AI** in **Aggiungi pagina** per far preparare una pagina a partire da una breve descrizione. Vedi [Modelli di sito e pagine AI](./site-templates.md).
 :::
 
 ## Configurare l'aspetto del sito {#configuring-site-appearance}

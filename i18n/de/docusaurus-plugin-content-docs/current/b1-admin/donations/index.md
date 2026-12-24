@@ -85,7 +85,7 @@ Wenn Sie neu bei den Spenden in B1 Admin sind, beginnen Sie damit, [Ihre Fonds e
 - [Giving Statements](giving-statements.md) – Steuerbescheinigungen für Spender erstellen
 - [Online-Spenden einrichten](online-giving-setup.md) – Stripe, Kingdom Funding oder Paystack verbinden
 - [Referenz der Spendeneinstellungen](giving-settings.md) – jedes Feld unter Settings > Giving
-- [Fehlgeschlagene wiederkehrende Gaben](failed-gifts.md) – abgelehnte wiederkehrende Abbuchungen erneut versuchen und Spender nachfassen
+- [Fehlgeschlagene Gaben](failed-gifts.md) – abgelehnte wiederkehrende Abbuchungen erneut versuchen und Spender nachfassen
 - [Unterstützung mehrerer Währungen](multi-currency.md) – Gaben und Summen in mehr als einer Währung
 - [Fehlende Gaben importieren](stripe-import.md) – Online-Transaktionen importieren
 - [Spendenberichte](donation-reports.md) – Spendenzusammenfassungen anzeigen und filtern

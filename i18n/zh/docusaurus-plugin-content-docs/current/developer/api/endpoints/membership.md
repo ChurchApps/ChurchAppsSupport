@@ -21,9 +21,10 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | People.View or Member | 列出教会的所有人员 |
+| GET | `/` | JWT | People.View or Member | 列出教会的所有人员。没有 People.View 或 People.Edit 权限的调用者只能获取目录字段：`id`、`name`、`contactInfo`、`photo`、`photoUpdated`、`membershipStatus`、`householdId`、`householdRole` 和 `allowDirectMessages` |
 | GET | `/list?pageSize=` | JWT | People.View or Member | 按字母顺序排列的人员（先按姓氏，再按名字）。`pageSize` 用于限制返回数量；省略或发送 `0` 则返回所有人员。没有 People.View 的调用者需要具备目录访问权限，并获得目录视图：已退订的人员以及不在教会 `directoryVisibility` 层级内的人员会被排除，调用者无权查看的联系字段会被移除 |
 | GET | `/:id` | JWT | People.View or own record | 根据 ID 获取人员（包含表单提交内容） |
+| GET | `/:id/household` | JWT | People.View or Member | 按目录所列出的该人员所在家庭：`[{ id, name: { display }, photo, photoUpdated, membershipStatus, householdRole }]`。若该人员没有家庭或未列在目录中，则返回 `[]` |
 | GET | `/ids?ids=` | JWT | People.View, Member, or People.ViewNames | 根据逗号分隔的 ID 获取多个人员。仅具有 People.ViewNames 而不具有 People.View 的调用者获得基础模型，已退订的人员会被排除（调用者本人除外） |
 | GET | `/basic?ids=` | JWT | — | 获取多个人员的基础信息（仅姓名） |
 | GET | `/names?ids=` | JWT | Any church permission | `[{ id, name: { display, first, last }, photo }]`，针对调用者已拥有的逗号分隔 ID，按姓氏再按名字排序，使没有 People.View 的角色（奉献、出勤）也能为人员添加标签。不支持搜索，也不做目录过滤 |
@@ -48,6 +49,8 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 | POST | `/household/:householdId` | JWT | People.Edit | 更新家庭成员分配 |
 | POST | `/public/email` | Public | — | 向某人发送电子邮件。请求体：`{ churchId, personId, subject, body, appName }` |
 | POST | `/duplicates` | JWT | People.View or Member | 将一组信息与现有人员进行比对，例如在创建记录之前。请求体：`{ email, phone, firstName, lastName, birthDate }`（均为可选）。最多返回 25 位人员，其电子邮件匹配、住宅/工作/手机号码数字相同，或名字、姓氏和出生日期相同。当请求体中没有电子邮件、没有电话、也没有完整的姓名和出生日期时返回 `[]`。没有 People.View 的调用者获得目录视图，与 `GET /list` 相同 |
+| POST | `/merge` | JWT | People.Edit, plus access to what moves | 合并两条记录。请求体：`{ winnerId, loserId, person? }`，其中 `person` 包含要保留的字段值。小组成员身份、出勤、奉献、表单、备注等全部转移到 `winnerId`，并删除 `loserId`，要么全部成功，要么全部不执行。调用者还需要对小组成员、出勤和奉献具有查看权限，对表单具有访问权限，并且对被删除人员拥有记录的所有位置具有编辑权限；否则返回 `401`，原因在 `error` 中说明。ID 缺失、两者相同，或 `loserId` 是调用者自己的记录时返回 `400`；任一人员不存在时返回 `404`。返回 `{ id, removedId, sharedLogin }` |
+| POST | `/stationGuest` | 站点密钥 | Attendance.Checkin | 从签到站点为现有家庭添加访客。请求体：`{ first, last, email, householdId }`。返回 `{ id }`。其他类型的凭据返回 `403`；字段缺失或家庭不存在时返回 `400` |
 | POST | `/familyMember` | JWT | People.EditSelf | 将人员添加到调用者本人所在的家庭。请求体：`{ first, last, prefix, mobilePhone, email, photo, householdRole }`；仅 `first` 为必填（缺少则返回 400）。`last` 默认为调用者的姓氏，`householdRole`（`Head`、`Spouse`、`Child` 或 `Other`）默认为 `Other`。`photo` 为不超过 5 MB 的 PNG data URL，其他格式会被忽略。若教会设置了目录审批小组（`directoryApprovalGroupId` 设置），返回 403；若调用者没有人员记录或家庭，返回 401。会发送 `person.created` |
 | POST | `/bulk-update` | JWT | People.Edit | 为多位人员设置相同的值。请求体：`{ personIds, updates }`，其中 `updates` 可包含 `membershipStatus`、`maritalStatus`、`gender`、`optedOut`、`campusId`、`grade` 和 `school`；其他键会被忽略。当 `personIds` 为空，或 `updates` 中不包含上述任何键时返回 400；当任一 ID 不属于该教会时返回 404（并附带 `missingIds`），此时不会更改任何数据。返回 `{ success, updatedIds, count, batchId }`，并为每位人员发送 `person.updated`。可通过 [批次](#batches) 撤销该 `batchId` |
 | POST | `/bulk-delete` | JWT | People.Edit | 一次删除多位人员。请求体：`{ personIds }`。列表为空时返回 400；当任一 ID 不属于该教会时返回 404（并附带 `missingIds`），此时不会删除任何数据。返回 `{ success, deletedIds, count, batchId }`，并为每位人员发送 `person.destroyed`。可通过 [批次](#batches) 撤销该 `batchId` |
@@ -379,7 +382,7 @@ Authorization: Bearer <token>
 | GET | `/my?include=questions,answers` | JWT | — | 仅限本人：最多 50 份独立表单（非人员表单）提交内容，即已登录成员提交的，或关联到其人员记录的（`contentType` 为 `person`，`contentId` 为其人员 ID，例如管理员修改人员之后），按最新在前排序，每条都包含 `form.name`。`include` 会附加每个表单的问题以及提交的答案。若用户未关联到人员，返回 `401`。为 B1 "我的" 页面中的 **My Forms**（我的表单）部分提供数据 |
 | GET | `/group/:groupId` | JWT | Leader of the group | 供小组负责人查看的答复：每个关联表单以及每个带有报名表单的小组活动各对应一条记录，每条包含 `form`、`event`（`id`、`title`、`start`；仅活动条目）、`questions` 以及 `submissions`（包含 `answers` 和 `personName`，匿名时为 `null`） |
 | GET | `/:id` | JWT | Forms.Admin, Forms.Edit, or view access | 根据 ID 获取提交内容。可添加 `?include=form,questions,answers`。表单所关联小组的负责人，以及活动报名所属小组的负责人，也可以读取该提交内容 |
-| GET | `/formId/:formId` | JWT | Form access (view) | 获取某表单的所有提交内容（包括表单、问题和答案）。表单所关联小组的负责人具有查看权限 |
+| GET | `/formId/:formId` | JWT | Form access (view) | 获取某表单的所有提交内容（包括表单、问题、答案，以及 `personName`：提交所涉及或提交者对应的人员，未知时为 null）。表单所关联小组的负责人具有查看权限 |
 | POST | `/` | JWT | — | 提交表单答案（处理受限和非受限表单，并发送电子邮件通知）。当表单设置了 `autoCreatePerson` 时，会按电子邮件查找或创建一位访客人员，并将其关联到该提交内容；若表单还设置了 `groupId`，则将该人员加入小组；当设置了 `followUpSubject`/`followUpBody` 时，会向提交人发送模板化的跟进邮件。除非调用者有权管理该表单，否则 `submittedBy` 始终设置为已登录成员的人员（匿名提交则留空） |
 | POST | `/:id/person` | JWT | Form access | 将提交内容关联到某人员，或取消关联。请求体：`{ personId }`。若提供人员 ID（该人员不属于教会时返回 400），则提交内容的 `contentType` 变为 `person`，`contentId` 变为该人员的 ID。若为 `null`，则提交内容恢复为 `contentType` `form`，`contentId` 为表单的 ID，并清除 `submittedBy`。无论哪种情况，调用者都会被记录为 `revisedBy`。返回更新后的提交内容；若提交内容不存在则返回 404 |
 | DELETE | `/:id` | JWT | Forms.Admin or Forms.Edit | 删除提交内容及其答案 |

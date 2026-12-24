@@ -29,7 +29,7 @@ In alto, tre numeri ti danno un controllo rapido dello stato:
 
 - **Online ora** - Schermi che hanno effettuato l'accesso negli ultimi 15 minuti
 - **Pronti per la domenica** - Quanti schermi programmati hanno tutto scaricato fino alla prossima domenica
-- **Richiede attenzione** - Schermi offline o con file mancanti
+- **Richiede attenzione** - Schermi offline, con file mancanti, oppure che riproducono contenuti più vecchi perché un fornitore non è raggiungibile. Questi ultimi mostrano quanti eventi **non sono stati aggiornati**
 
 Il sottotitolo sotto il titolo della pagina riassume la situazione, ad esempio **4 schermi · 2 calendari · Chiesa Centrale**.
 
@@ -45,6 +45,17 @@ Ogni schermo mostra il suo:
 - **Ultimo accesso** - Quando lo schermo ha effettuato l'accesso l'ultima volta, ad esempio **3 min fa**. Uno schermo che non effettua l'accesso da 15 minuti mostra **Offline · 3 ore fa**, e uno che non si è mai connesso mostra **Mai visto**
 
 Usa **Presenta** (solo per gli schermi programmati) per riprodurre il calendario dello schermo nel tuo browser, oppure **Modifica** per cambiarne le impostazioni. Clicca sull'etichetta per aprire la pagina dello schermo.
+
+## L'email del sabato {#the-saturday-email}
+
+FreePlay può inviarti un'email il sabato quando uno schermo collegato a un calendario non è pronto per la domenica. È disattivata finché non la attivi:
+
+1. Nella pagina **Schermi**, clicca su **Email del sabato**.
+2. Attiva **Invia l'email**.
+3. In **Chi la riceve**, scegli le persone. Sono elencate solo le persone che possono gestire gli schermi.
+4. Clicca su **Salva**.
+
+Non viene inviato nulla quando tutti gli schermi sono pronti.
 
 ## Visualizzare uno schermo
 

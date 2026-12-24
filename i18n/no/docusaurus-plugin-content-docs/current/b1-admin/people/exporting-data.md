@@ -1,6 +1,6 @@
 ---
 title: "Eksportere data"
-description: "Eksporter personer til CSV, medlemslister for grupper eller en fullstendig sikkerhetskopi av B1-databasen fra B1 Admin, og se hva B1-eksportzipen inneholder."
+description: "Eksporter personer til CSV, medlemslister for grupper eller en fullstendig sikkerhetskopi av B1-databasen fra B1 Admin, og se hva B1-sikkerhetskopifilen inneholder."
 ---
 
 # Eksportere data
@@ -69,27 +69,47 @@ For en fullstendig eksport av alle B1-dataene dine (ikke bare personer), bruk ek
 2. Klikk på lenken **Import/eksport** under kirkens navn øverst i den venstre innstillingsmenyen.
 3. Under **Choose a data source**, klikk på kortet **B1 Database**.
 4. Gå gjennom forhåndsvisningen av dataene og klikk på **Fortsett til mål**.
-5. Under **Send it to**, klikk på **B1 Export Zip**, og klikk deretter på **Start Export**.
-6. Følg fremdriften til alle elementer viser grønne haker.
-7. Eksportfilen lastes ned automatisk. Se etter filen `B1Export` i nedlastingsmappen din.
-8. Pakk ut filen for å få tilgang til de enkelte CSV-filene (for eksempel `people.csv`), som du kan åpne i Excel, Google Sheets eller Numbers.
+5. Under **Data to include**, la alle avkryssingsboksene være avkrysset for en fullstendig sikkerhetskopi.
+6. Under **Send it to**, klikk **B1 Backup**, og klikk deretter **Start Export**.
+7. Følg fremdriften til alle trinnene er ferdige.
+8. Sikkerhetskopien lastes ned automatisk som én fil med navn etter datoen, for eksempel `B1Backup-2026-12-24.sqlite`. Se etter den i nedlastingsmappen din.
 
-:::info
-B1-eksport-zipen er en fullstendig sikkerhetskopi av kirkedataene dine. Den inneholder:
+:::warning
+Sikkerhetskopifilen er ikke kryptert. Den inneholder kontaktopplysninger, gaveregistreringer og eventuelle konfidensielle notater du kan lese. Oppbevar den like forsiktig som gaveregistrene dine.
+:::
+
+### Hva sikkerhetskopien inneholder {#b1-backup-contents}
 
 - personer (med bilder) og husstander, inkludert kontakter for henting i husstander
+- notater om personer
 - kampuser, gudstjenester og gudstjenestetider
 - grupper og gruppemedlemmer
 - fond og gaver, inkludert gaver fordelt på flere fond
+- kampanjer og løfter
+- gjentakende gaver, kun som en oversikt
 - oppmøte
 - skjemaer, spørsmål, innsendinger og svar
 - egendefinerte felt og verdiene deres
 - lagrede personlister
 
-Hvis et personbilde ikke kan lastes ned eller leses under eksporten, hoppes bildet over, og eksporten fortsetter uten det. Hvis en annen del av dataene dine ikke kan leses, viser B1 Transfer en feilmelding i stedet for å lage en ufullstendig sikkerhetskopi.
+Den inneholder ikke innloggingsdata, roller, lagrede betalingsmetoder, kirke- og betalingsinnstillinger, meldinger, planer og tjenesteplaner, oppgaver, kalendere, nettstedssider, opplastede filer, arkiverte grupper og skjemaer, eller private lister laget av andre.
 
-For å gjenopprette den velger du **B1-import-zip** som kilde og **B1-database** som mål (se [Importere data](./importing-data.md)). Husstander, kontakter for henting og lagrede lister gjenskapes sammen med personene. Filtrene for lagrede lister peker til de gjenopprettede gruppene, fondene, kampusene og egendefinerte feltene.
+**Sikkerhetskopien inneholder bare det du har tillatelse til å se.** Hvis rollen din ikke dekker noe, lister B1 Transfer det under **Left out** før du eksporterer, og igjen når filen åpnes. For en fullstendig sikkerhetskopi må noen med full tilgang lage den. Et bilde som ikke kan lastes ned, hoppes over og noteres i filen.
+
+### Gjenopprette en sikkerhetskopi {#restoring-a-backup}
+
+Velg **B1 Backup** som kilde og **B1 Database** som mål (se [Importere data](./importing-data.md)). Husstander, kontakter for henting og lagrede lister gjenskapes sammen med personene. Filtrene for lagrede lister peker til de gjenopprettede gruppene, fondene, kampusene og egendefinerte feltene. Noen ting kommer tilbake på en annen måte:
+
+- **Gjentakende gaver** importeres aldri. Eksisterende planer fortsetter å kjøre hos betalingsleverandøren. Givere som flytter til en ny menighetskonto eller leverandør, må sette opp gaven sin på nytt.
+- **Notater** gjenopprettes under navnet til personen som gjør importen, med den opprinnelige forfatteren og datoen på første linje.
+
+:::info
+Eksporter laget før 23. desember 2026 var zip-filer med CSV-filer. Du kan fortsatt gjenopprette dem ved å velge **B1 Import Zip** som kilde.
 :::
+
+### Få regneark i stedet {#getting-spreadsheets-instead}
+
+Sikkerhetskopien er en databasefil, så Excel og Google Sheets kan ikke åpne den. For filer du kan åpne i et regneark, velg **Breeze Export Zip** (personer, arrangementer og gaver), **Tithe.ly Export** (personer, grupper og gaver), eller **CCB / Pushpay Export** (personer og gaver) under **Send it to**. Hvis du bare trenger personer, [eksporter fra People-siden](#exporting-from-the-people-page).
 
 ## Eksportere gruppedata {#exporting-group-data}
 

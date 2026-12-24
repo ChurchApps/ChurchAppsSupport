@@ -69,7 +69,7 @@ Il kiosk scarica le impostazioni di logo, colori, sfondo e schermata di inattivi
 
 Il kiosk mostra le sue schermate nella **lingua del tablet**. Non c'è un'impostazione della lingua dentro l'app; cambiala nelle impostazioni di sistema del tablet e riapri l'app.
 
-Le lingue supportate sono cinese, inglese, filippino (tagalog), francese, tedesco, hindi, italiano, coreano, norvegese, portoghese, russo e spagnolo. Un tablet impostato su qualsiasi altra lingua mostra l'inglese.
+Le lingue supportate sono cinese, ceco, olandese, inglese, filippino (tagalog), francese, tedesco, hindi, italiano, coreano, norvegese, portoghese, russo, spagnolo, swazi e svedese. Un tablet impostato su qualsiasi altra lingua mostra l'inglese.
 
 Alcune cose da sapere:
 

@@ -72,7 +72,7 @@ Delivery starts at a level (0 by default, or higher for reminders/explicit sends
 | 0 | **in_app / socket** | The `in_app` gate is checked first. If suppressed (muted), the row is persisted with `isNew=false` and delivery stops entirely — no socket ping, no badge, no further escalation. Otherwise the server looks up open socket connections for the person's `alerts` room and pushes a `notification` (or `privateMessage`) frame. For ordinary notifications, a successful socket delivery stops the chain here — the 30-minute timer re-checks unread items and escalates them later. Direct messages never stop at socket: an installed PWA can hold the alerts socket open in the background, which would otherwise suppress the OS-level push. |
 | 1 | **push** | Gated on `allowPush` / category opt-out / quiet hours. Sends to both Expo push tokens and Web Push subscriptions found on the person's `devices` rows, deduplicating by endpoint and pruning stale tokens along the way. |
 | 2 | **email** | Gated on `emailFrequency` and category opt-out. Immediate sends (`emailImmediate`) render right away and write a `deliveryLogs` row; otherwise the notification is left pending for the batch digest, described below. |
-| — | **sms** | Not a level in the escalation ladder. The only gated SMS producer is the reminder engine: when a definition's `channels` include `sms`, `ReminderEngine.sendSms()` texts each recipient **in addition to** the push/email notification (see [Text reminders](#text-reminders)). Bulk texting (`TextingController` / `@churchapps/texting`), the serving overview **Text Volunteers** send (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), and the workflow **Send Text** step action (`StepActionHelper.sendText` → `sendPersonText`) all text directly through the church's provider, so notification preferences and quiet hours do not apply to them — only the person's `optedOut` flag is honored. |
+| — | **sms** | Not a level in the escalation ladder. The only gated SMS producer is the reminder engine: when a definition's `channels` include `sms`, `ReminderEngine.sendSms()` texts each recipient **in addition to** the push/email notification (see [Text reminders](#text-reminders)). Bulk texting (`TextingController` / `@churchapps/texting`), the serving overview **Text Volunteers** send (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), and the workflow **Send Text** step action (`StepActionHelper.sendText` → `sendPersonText`) all text directly through the church's provider, so notification preferences and quiet hours do not apply to them — only the person's `smsOptedOut` flag is honored. |
 
 Unread notifications left at socket or push are escalated by the 30-minute timer (`NotificationHelper.escalateDelivery`). Batch email is sent by `NotificationHelper.sendEmailNotifications(frequency)`, driven by each person's `emailFrequency` preference: `individual` runs on the 30-minute timer, `daily` runs at the nightly timer. (`weekly` is a valid preference value but has no dedicated batch run yet.)
 
@@ -99,13 +99,13 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 When a definition's `channels` include `sms`, `scan()` calls `ReminderEngine.sendSms()` after the push/email notifications are created, for the same fresh recipients. Texting is opt-in per member:
 
 - Each recipient runs through `PreferenceGateHelper.evaluate(..., "sms", ...)`, so `allowSms` must be on (it defaults off and is set from B1App's **Text messages** switch) and the category's `sms` channel must not be overridden off. `event_reminders`, `serving_schedule`, and `tasks` list `sms` in both `defaultChannels` and `allowedChannels`.
-- People with no `mobilePhone` or with `optedOut` set are suppressed. If the church has no texting provider the rest of the batch is suppressed with reason `no_provider`.
+- People with no `mobilePhone` or with `smsOptedOut` set are suppressed. If the church has no texting provider the rest of the batch is suppressed with reason `no_provider`.
 - The body is built by `ReminderEngine.smsBody()`: `"<Church name>: <message> Reply STOP to opt out."`, trimmed to one 160-character segment.
 - Each recipient gets its own `reminderSentLog` row with `channel: "sms"` and status `sent` / `suppressed` / `failed`, keyed separately from the push/email row, so a failed text never re-sends the push or email.
 
 Editors only offer **Text** when `GET /messaging/texting/status` returns `{ enabled: true }` (the church's first texting provider is enabled).
 
-**STOP opt-out.** `POST /messaging/texting/inbound/:churchId/:token` is an anonymous webhook the church pastes into its provider (B1Admin shows the URL from `GET /messaging/texting/inboundUrl` in texting settings). The token is an HMAC of the church id (`SmsOptOutHelper.token`). `SmsOptOutHelper.parse` accepts Twilio-style form fields and Clearstream/TextInChurch-style JSON; if the reply is exactly a carrier stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), every non-removed person in the church whose mobile number matches gets `people.optedOut = true` and `allowSms = false`. Other replies are acknowledged and ignored.
+**STOP opt-out.** `POST /messaging/texting/inbound/:churchId/:token` is an anonymous webhook the church pastes into its provider (B1Admin shows the URL from `GET /messaging/texting/inboundUrl` in texting settings). The token is an HMAC of the church id (`SmsOptOutHelper.token`). `SmsOptOutHelper.parse` accepts Twilio-style form fields and Clearstream/TextInChurch-style JSON; if the reply is exactly a carrier stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), every non-removed person in the church whose mobile number matches gets `people.smsOptedOut = true` and `allowSms = false`. (`people.optedOut` is a different flag: it hides a person from the member directory.) Other replies are acknowledged and ignored.
 
 An internal event bus reacts to entity mutations without waiting for the nightly expansion: content events (via the webhook dispatcher) and plan/task update events trigger immediate re-expansion or cancellation for the affected entity, and a plan update also re-expands any scope definitions tied to its plan type.
 
@@ -156,6 +156,26 @@ This gate is enforced for in-app (level 0), push (level 1), and email (level 2) 
 
 A plan can opt into a `workflowType = "assignmentConfirmation"` workflow (`plans.confirmationWorkflowId`). Publish/Notify then calls `POST /doing/plans/:id/issueRequests` instead of the per-assignment notification: each new Unconfirmed assignment gets `notified` + `confirmationWorkflowId` and one workflow card (`tasks.assignmentId`, unique `followupKey`). The card sends an app-only alert (`appOnly: true` — no push/email escalation), then runs the workflow's `sendAssignmentRequest` actions, which go through `MessagingModuleGateway.sendServingWorkflowMessage`: email via `NotificationHelper.sendWorkflowEmail` (preference gate + `ChurchEmailLimiter`, metered as `workflowEmail`), SMS via `sendPersonText` only with `allowSms` and the `serving_schedule` category gate. Accept/Decline (`assignment.updated` on the event bus) closes the card; the 30-minute timer (`AssignmentWorkflowHelper.processPending`) repairs missed starts and events and turns an unanswered request at the follow-up deadline into a leader review task. Full lifecycle: `Api/docs/assignment-confirmation-workflows.md`.
 
+### Volunteer requests
+
+`POST /doing/plans/:id/sendRequests` notifies everyone on a published plan who hasn't been asked yet, through `VolunteerRequestHelper`. Anyone who can edit the plan may call it (Plans > Edit, or membership of the plan's ministry); it doesn't need a messaging permission. Each person gets one notification that lists all their positions, and people who declined are skipped. A plan with a confirmation workflow uses `issueRequests` instead.
+
+### Staff alerts in the installed B1 Admin app
+
+Devices registered with `appName: "B1AdminPwa"` belong to the installed B1 Admin app. They receive only notifications that link into B1 Admin or concern a task or form; broadcasts to members never go there. When the same browser is registered for both apps, a person gets the alert once.
+
+### Saturday screen check
+
+`ScreenReadinessHelper` sends an opt-in email on Saturday, between 9am and 8pm church time, listing screens that aren't ready for Sunday. TVs that have been off for more than 30 days are left out. Recipients are stored in a church setting managed through [`/doing/screenReadiness`](../api/endpoints/doing.md#screen-readiness).
+
+## Group email and text sends {#group-sends}
+
+A message staff write to a group or list goes through `GroupSendHelper`, not `createNotifications()`. The recipients are saved first as `deliveryLogs` rows with a null `success`, along with a job row in `scheduledNotifications`. The request then sends for up to 10 seconds, and `GroupSendHelper.processDue` on the 1-minute timer carries on with whatever is left.
+
+- **Never twice.** A row is marked before its message goes out. If a worker dies partway, the row is recorded as failed rather than sent again. Anything still waiting after 24 hours is marked failed.
+- **Double presses.** The client sends a `sendKey` per press of **Send**; a repeated request returns the first job's progress.
+- **Unsubscribe.** Every group email carries an **Unsubscribe** link and one-click `List-Unsubscribe` headers. Using it turns off the email channel of the `group_email` category (`GroupEmailOptOutHelper`); no other notification is affected. People who opted out are counted in `optedOutCount` and skipped.
+
 ## Church-authored email limits
 
 Email whose content a church wrote goes out from the shared ChurchApps SES identity, so it is metered per church by `Api/src/shared/helpers/ChurchEmailLimiter.ts`. Four paths call it: group/template sends (`EmailTemplateController`, content type `email`), form follow-up emails (`FormSubmissionController`, `formFollowUp`), workflow **Send Email** actions (`NotificationHelper` with `churchAuthored`, `workflowEmail`), and serving confirmation request emails (`NotificationHelper.sendWorkflowEmail`, `workflowEmail`). System mail (auth codes, receipts, reminders) and role and group invites (`UserController.sendInviteEmail`, a fixed template) are not metered.
@@ -172,7 +192,7 @@ Both the reminder engine and the notification digest ride existing scheduled tim
 | Timer | Schedule | Runs |
 |-------|----------|------|
 | 30-minute timer | every 30 minutes | Escalate unread notifications; send `individual`-frequency digest emails; dispatch due reminder occurrences (`ReminderEngine.scan`); approval digests; due automation executions |
-| 1-minute timer (`timerWebhooks`) | every minute | Send due scheduled push notifications (`ScheduledNotificationHelper.dispatchDue`, job `scheduledNotifications`) |
+| 1-minute timer (`timerWebhooks`) | every minute | Send due scheduled push notifications (`ScheduledNotificationHelper.dispatchDue`, job `scheduledNotifications`); continue unfinished group emails and texts (`GroupSendHelper.processDue`) |
 | Nightly timer | 05:00 UTC | Group attendance reminders; advance recurring streaming services; refresh auto-refresh lists; expand reminder occurrences for the next horizon (`ReminderEngine.expandAll`); send `daily`-frequency digest emails |
 
 Locally, the same logic can be triggered on demand with `npm run timer:30min` and `npm run timer:midnight` from the `Api` project.
@@ -185,6 +205,7 @@ Locally, the same logic can be triggered on demand with `npm run timer:30min` an
 | Shared entry | `Api/src/shared/helpers/NotificationService.ts` |
 | Transactional door | `Api/src/shared/helpers/TransactionalEmailHelper.ts`, lint rule `Api/tools/eslint-rules/email-door.cjs` |
 | Church email limits | `Api/src/shared/helpers/ChurchEmailLimiter.ts`, `Api/src/lambda/ses-feedback-handler.ts`, `Api/src/modules/messaging/repositories/DeliveryLogRepo.ts` |
+| Group sends | `Api/src/modules/messaging/helpers/GroupSendHelper.ts`, `GroupEmailOptOutHelper.ts` |
 | Reminder engine | `Api/src/modules/messaging/helpers/ReminderEngine.ts`, `ReminderBootstrap.ts`, `helpers/adapters/*`, `controllers/ReminderController.ts` |
 | Texting / STOP opt-out | `Api/src/modules/messaging/helpers/SmsOptOutHelper.ts`, `controllers/TextingController.ts` (`/status`, `/inboundUrl`, `/inbound/:churchId/:token`), `Api/src/modules/doing/helpers/MatrixTextHelper.ts` (serving overview **Text Volunteers**) |
 | Reminder repositories | `Api/src/modules/messaging/repositories/ReminderDefinitionRepo.ts`, `ReminderOccurrenceRepo.ts`, `ReminderSentLogRepo.ts` |

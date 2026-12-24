@@ -73,7 +73,7 @@ API 身份验证层会将任何以 `cak_` 开头的令牌路由到 API 密钥处
 
 ## 使用密钥 {#using-a-key}
 
-与任何 Bearer 令牌相同 -- 每个需要身份验证的端点都会像接受 JWT 一样接受 API 密钥：
+与任何 Bearer 令牌相同。经过身份验证的端点会像接受 JWT 一样接受 API 密钥，但需要[真正登录的账户路由](./endpoints/authentication.md#session-only-routes)除外，例如更改密码或批准已连接的应用。
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ curl https://api.churchapps.org/membership/people \
 
 ## 通过 API 管理密钥 {#managing-keys-via-the-api}
 
-所有端点都位于成员模块的 `/membership/apiKeys` 路径下，并且需要来自具备**编辑设置**权限的教会管理员的 JWT（而非 API 密钥）。
+所有端点都位于成员模块的 `/membership/apiKeys` 路径下，并且需要 **Edit Settings**（编辑设置）权限。受权限范围限制的凭证，不能创建比其自身权限更高的密钥（403）。
 
 | 方法与路径 | 用途 |
 |---|---|

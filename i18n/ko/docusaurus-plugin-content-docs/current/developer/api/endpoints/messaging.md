@@ -333,7 +333,8 @@ SMS 문자 제공업체, 그룹 문자 메시지, 전달 추적을 관리합니�
 | GET | `/sent` | JWT | `texting.send` | 교회의 발송된 모든 문자 기록을 조회합니다. |
 | GET | `/sent/:id/details` | JWT | `texting.send` | 수신자별 전달 로그와 함께 발송된 문자를 조회합니다. |
 | POST | `/providers` | JWT | `texting.send` | 문자 제공업체를 저장합니다(일괄). API 자격 증명을 암호화합니다. |
-| POST | `/send` | JWT | `texting.send` | 그룹의 대상 구성원 또는 특정 사람들에게 SMS를 보냅니다. 본문: `{ groupId, message }` 또는 `{ personIds, message }`(둘 다 보내면 `groupId`를 사용). 병합 필드(`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`)는 수신자마다 해석됩니다. 본문이 불완전하거나, 교회에 활성화된 문자 제공업체가 없거나, 대상 수신자가 없거나, 크레딧 부족으로 모든 발송이 실패하면 `400`(`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | 그룹의 대상 구성원 또는 특정 사람들에게 SMS를 보냅니다. 본문: `{ groupId, message }` 또는 `{ personIds, message }`(둘 다 보내면 `groupId`를 사용). 병합 필드(`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`)는 수신자마다 해석됩니다. 발송이 약 10초 넘게 걸리면 백그라운드에서 계속 진행됩니다([오래 걸리는 발송](#sends-that-take-longer) 참고). 본문이 불완전하거나, 교회에 활성화된 문자 제공업체가 없거나, 대상 수신자가 없거나, 크레딧 부족으로 모든 발송이 실패하면 `400`(`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | 그룹 문자의 진행 상황으로, `/send` 응답과 같은 형태. 알 수 없는 작업이면 `404` |
 | POST | `/sendPerson` | JWT | `texting.send` | 한 사람에게 SMS를 보냅니다. 본문: `{ personId, message, personName? }`. 문자는 사람 기록의 휴대폰 번호로 가며, 본문의 `phoneNumber`는 무시합니다. 병합 필드가 해석되며, 해석된 텍스트가 기록됩니다. `{ recipientCount, successCount, failCount }`를 반환하며, 제공업체의 발송이 실패하면 `error`를 함께 반환(여전히 `200`). 사람을 찾을 수 없으면 `404`; `personId` 또는 `message`가 없거나, 사람에게 휴대폰 번호가 없거나 문자 수신을 거부했거나, 교회에 활성화된 문자 제공업체가 없거나, 크레딧이 부족하면(`{ error: "insufficient_credits" }`) `400` |
 | DELETE | `/providers/:id` | JWT | `texting.send` | 문자 제공업체를 삭제합니다. |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### 오래 걸리는 발송 {#sends-that-take-longer}
+
+이것은 `POST /messaging/texting/send`와 `POST /messaging/emailTemplates/send`에 적용됩니다. 요청은 약 10초 동안 발송한 뒤 응답합니다. `finished`가 `false`이면 `pendingCount`명이 아직 기다리고 있으며, 1분 타이머가 나머지를 발송합니다. 진행 상황은 같은 기본 경로 아래의 `GET /send/:jobId`를 폴링하여 확인하세요. `/send`를 다시 호출하지 마세요.
+
+재시도를 안전하게 하려면 메시지마다 새로운 `sendKey`(영문자, 숫자, `-`, `_`로 이루어진 16~64자)를 전달하세요. 같은 키로 보낸 두 번째 요청은 다시 발송하지 않고 첫 번째 작업의 진행 상황을 반환합니다.
 
 ## 이메일 템플릿 {#email-templates}
 
@@ -373,10 +384,11 @@ Authorization: Bearer <token>
 | GET | `/mergeFields` | JWT | — | 템플릿에서 사용할 수 있는 병합 필드 목록: `[{ key, label }]`, 예: `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | 교회의 그룹 이메일 상태입니다: `{ approved, paused, remaining, requested }`. B1Admin의 이메일 보내기 대화상자와 워크플로의 **이메일 보내기** 동작이 이메일이 발송되지 않을 때 경고하는 데 사용합니다. |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | 지원팀에 교회의 그룹 이메일 승인을 요청합니다(교회당 주 1회 이하). |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | 그룹의 이메일 전달을 미리 봅니다(대상 수신자 수, 이메일이 없는 구성원). |
-| POST | `/preview` | JWT | `groupMembers.edit` | 특정 사람들에게 보낼 이메일 전달을 미리 봅니다. 본문: `{ personIds }`. `{ totalMembers, eligibleCount, noEmailCount }`를 반환합니다. 아무것도 보내지 않습니다 |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | 그룹의 이메일 전달 미리 보기(대상 수신자 수, 이메일이 없는 구성원, 그리고 `optedOutCount`: 그룹 이메일 수신을 거부한 구성원) |
+| POST | `/preview` | JWT | `groupMembers.edit` | 특정 사람들에게 보낼 이메일 전달 미리 보기. 본문: `{ personIds }`. `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`를 반환. 아무것도 보내지 않음 |
 | POST | `/` | JWT | `groupMembers.edit` | 이메일 템플릿을 만들거나 업데이트합니다(일괄). |
-| POST | `/send` | JWT | `groupMembers.edit` | 그룹의 구성원 또는 특정 사람들에게 템플릿 이메일을 보냅니다. 본문: `{ subject, htmlContent, groupId }` 또는 `{ subject, htmlContent, personIds }`(둘 다 보내면 `groupId`를 사용), 그리고 선택 사항인 `sendCopy`로 보낸 사람에게 사본을 이메일로 보낼 수 있습니다. 한 건 이상 발송된 뒤에는 응답에 `copySent`(true 또는 false)가 포함됩니다. `subject` 또는 `htmlContent`가 없거나, `groupId`와 `personIds`가 모두 없거나, 이메일 주소가 있는 수신자가 없으면 `400`. 교회가 그룹 이메일 승인을 받지 않았으면 `403`(`code: "emailNotApproved"`). 교회에 그룹 이메일이 일시 중지되어 있으면 `429`(`code: "emailPaused"`), 발송이 교회의 현재 발송 한도를 넘으면 `429` |
+| POST | `/send` | JWT | `groupMembers.edit` | 그룹의 구성원 또는 특정 사람들에게 템플릿 이메일을 보냅니다. 본문: `{ subject, htmlContent, groupId }` 또는 `{ subject, htmlContent, personIds }`(둘 다 보내면 `groupId`를 사용), 그리고 선택 사항인 `sendCopy`로 보낸 사람에게 사본을 이메일로 보낼 수 있습니다. 한 건 이상 발송된 뒤에는 응답에 `copySent`(true 또는 false)가 포함됩니다. `subject` 또는 `htmlContent`가 없거나, `groupId`와 `personIds`가 모두 없거나, 이메일 주소가 있는 수신자가 없거나, 이메일 주소가 있는 모든 사람이 그룹 이메일 수신을 거부했으면 `400`. 발송이 약 10초 넘게 걸리면 백그라운드에서 계속 진행됩니다([오래 걸리는 발송](#sends-that-take-longer) 참고). 교회가 그룹 이메일 승인을 받지 않았으면 `403`(`code: "emailNotApproved"`). 교회에 그룹 이메일이 일시 중지되어 있으면 `429`(`code: "emailPaused"`), 발송이 교회의 현재 발송 한도를 넘으면 `429` |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | 그룹 이메일의 진행 상황으로, `/send` 응답과 같은 형태. 알 수 없는 작업이면 `404` |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | 이메일 템플릿을 삭제합니다. `churchId` 세그먼트는 경로에 필요하지만 사용되지 않습니다. 템플릿은 호출자 자신의 교회에서 삭제됩니다 |
 
 ### 예시: 그룹에 이메일 보내기 {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **지원되는 병합 필드:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## 수신 거부 {#unsubscribe}
+
+기본 경로: `/messaging/unsubscribe`
+
+그룹 이메일의 **Unsubscribe** 링크 뒤에 있는 페이지입니다. 경로에 포함된 서명된 토큰이 인증 수단이며 만료되지 않습니다. 수신자의 **Group Email** 설정만 바뀌며, 같은 이메일 주소를 쓰는 교회 내 다른 사람의 설정도 함께 바뀝니다.
+
+| 메서드 | 경로 | 인증 | 권한 | 설명 |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | 사람에게 확인을 요청하는 HTML 페이지. 아무것도 바꾸지 않음. 메일 스캐너가 모든 링크를 열기 때문. 토큰이 잘못되면 `400` |
+| POST | `/:churchId/:personId/:token` | Public | — | 수신 거부, 또는 `?action=subscribe`로 다시 구독. HTML 페이지를 반환. 메일 앱은 자체 원클릭 Unsubscribe 버튼(RFC 8058)을 위해 이것을 호출 |
 
 ## 차단된 IP {#blocked-ips}
 

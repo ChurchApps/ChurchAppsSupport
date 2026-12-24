@@ -58,9 +58,12 @@ L'audit est **activé par défaut pour chaque verbe mutant sur chaque route**. `
 
 ### Rédaction des secrets et plafonds de taille
 
-Avant que toute charge utile `details` ne soit stockée, `AuditLogHelper.capDetails()` exécute `sanitizeValue()` dessus :
+Avant que toute charge utile `details` ne soit stockée, `AuditLogHelper.capDetails()` exécute `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) dessus :
 
-- **Les clés secrètes sont rédigées.** Tout champ dont le nom en minuscules figure dans `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) est remplacé par `"[redacted]"`.
+- **Les clés secrètes sont rédigées.** `isSensitiveName()` compare les noms de champs sans tenir compte de la casse ni des séparateurs, de sorte que `api_key`, `apiKey` et `API-KEY` désignent le même champ. Tout nom qui contient une partie sensible (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), qui se termine par un code comme `authCode` ou `securityCode`, ou qui est exactement `pin`, `otp` ou `auth`, est remplacé par `"[redacted]"`. Si vous ajoutez un champ qui contient un secret, nommez-le de façon à ce que cela corresponde, ou étendez le motif.
+- **Les paramètres secrets sont rédigés selon leur clé.** Une ligne de paramètres nomme le secret dans `keyName` et le stocke dans `value` ; `value` est donc rédigé lorsque `keyName` est sensible.
+- **Les routes de compte n'enregistrent que des identifiants.** Les routes de mot de passe, de courriel et de vérification en deux étapes ne passent pas par la ligne automatique et écrivent leurs propres lignes de sécurité ; les identifiants ne parviennent donc jamais au chemin général.
+- **Les anciennes lignes sont nettoyées.** La tâche nocturne `scrubCredentials()` applique les mêmes règles aux lignes écrites avant elles. L'annulation ignore toute valeur `[redacted]` au lieu de la réécrire.
 - **Les scalaires volumineux sont supprimés.** Tout URI `data:` ou chaîne de plus de 4 Ko (photos en base64, blobs) devient `"[stripped]"`.
 - **Les lignes surdimensionnées sont plafonnées.** Si le JSON sérialisé dépasse ~64 Ko, toute la charge utile est remplacée par `{ truncated: true }`. Les lignes tronquées restent consultables — mais **non annulables** (il n'y a pas d'image avant/après à partir de laquelle restaurer).
 

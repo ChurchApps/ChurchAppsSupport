@@ -80,6 +80,18 @@ To add a question that is similar to one you already have, click the copy icon (
 The **Payment** field type requires Stripe to be configured. If you haven't set up online giving yet, see [Online Giving Setup](../donations/online-giving-setup.md) before adding payment fields. People who pay on a form without signing in must tick the **I'm not a robot** check before the card is accepted.
 :::
 
+### Showing a Question Only When It Applies {#conditional-questions}
+
+You can keep a form short by showing a question only after someone gives a certain answer, for example asking "What are the allergies?" only when "Does your child have allergies?" is answered **Yes**.
+
+1. Put the question that decides first. Only questions earlier in the list can be used as a condition.
+2. Click the title of the question you want to hide until it's needed (or add a new one).
+3. Under **Condition**, choose the earlier question. **Heading**, **Payment**, and **File Upload** questions can't be chosen.
+4. Under **Answer**, choose the answer that should make this question appear. For **Yes/No**, **Multiple Choice**, and **Checkbox** questions you can pick a specific answer or leave it on any answer. For other types, such as a text box, the question appears once anything has been entered.
+5. Click **Save**.
+
+Conditions can build on each other: a question that is itself conditional can decide whether a later one shows. If a question is hidden, every question that depends on it is hidden too.
+
 ### Collecting Files {#collecting-files}
 
 A **File Upload** question lets the person filling in the form attach one **PDF**, **JPG** or **PNG** file of up to 10 MB, such as a copy of a driver's licence or a working-with-children card for a volunteer application. It works only when your church has connected its own **Google Drive**, **Dropbox** or **OneDrive** under [Settings > File Storage](../settings/church-settings.md#file-storage), so the **File Upload** type appears in the **Field Type** list once storage is connected. Files are saved privately to that storage and are never shared publicly. Visitors who are not signed in can upload too, after the same **I'm not a robot** check the form already asks for. After **Submit**, the button shows a spinner and reads **Submitting…**, and each File Upload question shows a progress bar with the percent sent until its file has uploaded.

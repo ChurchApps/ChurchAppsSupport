@@ -69,7 +69,7 @@ Maaaring i-check ng mga donor sa public giving page ang **Give anonymously**. An
 
 Kapag pumalya ang isang recurring na handog sa Stripe o Kingdom Funding (halimbawa, dahil sa expired o tinanggihang card), lalabas ang pumalyang singil sa ilalim ng **Donations > Failed Gifts** kasama ang donor, halaga, petsa, at dahilan na ibinigay ng gateway. I-click ang **Retry** para subukang singilin muli kapag na-update na ng donor ang kanilang payment method.
 
-Nagpapadala rin ang B1 ng email sa donor kapag pumalya ang singil, at muli pagkalipas ng tatlo at pitong araw kung hindi pa rin ito nakakalusot, kasama ang link para i-update ang payment method sa B1.church. Tingnan ang [Failed Recurring Gifts](failed-gifts.md) para sa page, mga email, at ang **Failed events** panel sa Batches page.
+Nagpapadala rin ang B1 ng email sa donor kapag pumalya ang singil, at muli pagkalipas ng tatlo at pitong araw kung hindi pa rin ito nakakalusot, kasama ang link para i-update ang payment method sa B1.church. Tingnan ang [Failed Gifts](failed-gifts.md) para sa page, mga email, at ang **Failed events** panel sa Batches page.
 
 :::info
 Kung na-set up mo ang Stripe bago umiral ang feature na ito, buksan ang **Settings** > **Giving**, i-click ang edit, at i-click ang **Save** nang isang beses. Magre-refresh ito ng Stripe webhook para maiulat sa B1 ang mga pumalyang singil. Sa Kingdom Funding, tiyaking ipinapadala rin ng webhook sa Kingdom Funding control panel ang mga pumalyang transaksyon, hindi lamang ang matagumpay.
@@ -141,7 +141,7 @@ Nagpapadala ang Stripe ng email notification sa bawat matatanggap na donasyon. P
 Nagpapadala ang B1 ng sarili nitong mga email sa donor, mula sa pangalan ng iyong simbahan at may iyong **Light Background Logo** sa itaas, kaya hindi mo na kailangan ng hiwalay na proseso ng resibo para sa mga online na handog:
 
 - **Thank You For Donating** -- ipinapadala sa email address na nakakabit sa handog sa sandaling magtagumpay ang one-time na handog o maitakda ang recurring na handog. Nakalista rito ang bawat **Fund** at **Amount**; kapag sinagot ng donor ang processing fee, nagdaragdag ito ng linyang **Transaction Fee** at ang **Total**. Para sa recurring na handog, ipinapakita rin nito ang **Interval** at petsa ng simula, at may link na "Modify your subscription here!" papunta sa Giving page ng donor sa B1.church. Nakakatanggap din nito ang mga anonymous na donor, dahil naglalagay pa rin sila ng email.
-- **Your Recurring Donation Needs Attention** at **Your Recurring Donation Was Canceled** -- ipinapadala kapag pumalya ang singil sa recurring na handog at kung sa huli ay kanselahin ng Stripe ang iskedyul. Tingnan ang [Failed Recurring Gifts](failed-gifts.md#what-the-donor-receives).
+- **Your Recurring Donation Needs Attention** at **Your Recurring Donation Was Canceled** -- ipinapadala kapag pumalya ang singil sa recurring na handog at kung sa huli ay kanselahin ng Stripe ang iskedyul. Tingnan ang [Failed Gifts](failed-gifts.md#what-the-donor-receives).
 
 Ang mga handog na manwal mong itinala sa batch ay hindi nagpapadala ng email; mag-print ng [resibo](recording-donations.md#printing-a-receipt-for-one-gift) para sa mga iyon kung gusto ito ng donor. Para magpasalamat sa mga donor gamit ang sarili mong mga salita, gumamit ng **Donation · Created** [workflow](../serving/workflows.md#triggers) na may email template.
 

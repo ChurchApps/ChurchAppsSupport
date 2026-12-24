@@ -90,11 +90,15 @@ Reports 标签页处理针对已发布资源提交的版权及政策/质量举�
 
 Assets 标签页是一个可搜索的已发布内容浏览器，提供以下操作：**Feature**（设为推荐，在产品首页突出显示）、**Unpublish**（下架）/**Republish**（重新发布），或 **Remove**（移除，并需注明版权或政策原因）。
 
-对于歌曲而言，这里也是歌曲成为**主日就绪（Sunday-ready）**并有资格出现在教会 B1 Admin 歌曲搜索结果中的地方：审核员打开资源，在听完并确认乐谱、和弦和幻灯片齐全之后，将每个已发布的调性标记为 **Listened**（已听过）。只有当所有调性都被勾选后，歌曲才会成为主日就绪。
+具体到歌曲，这也是歌曲成为**主日就绪（Sunday-ready）**的环节，教会在 B1 Admin 的歌曲搜索中会看到此徽章：审核员打开资源，在听完并确认乐谱、和弦和幻灯片齐全之后，将每个已发布的调性标记为 **Listened**（已听过）。只有当所有调性都被勾选后，歌曲才会成为主日就绪。
 
 :::info
-Commons 审核仅限工作人员使用——各个教会永远看不到这个队列。各教会的 B1 Admin 唯一会接触 Commons 数据的地方，是[歌曲搜索](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons)中的"WorshipCommons — free"板块，该板块只会展示已经通过此审核流程的歌曲。
+Commons 审核仅限工作人员使用——各个教会永远看不到这个队列。各教会的 B1 Admin 唯一会接触 Commons 数据的地方，是[歌曲搜索](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons)中的“WorshipCommons — free”板块，该板块只会展示已发布的歌曲。
 :::
+
+### 作者 {#writers}
+
+“Writers”标签页将词曲作者的 ChurchApps 账户与其 WorshipCommons 作者页面关联起来。搜索作者，然后点击 **Link account** 并选择账户，或点击 **Unlink** 取消关联。已关联的账户可以编辑作者页面的简介、链接和支持链接。此功能适用于合作作者：尚无作者记录的人，可以通过其完整署名进行关联。
 
 底层数据模型和提交生命周期，请参阅 [Content Commons 架构](/docs/developer/architecture/commons)页面。
 
@@ -107,6 +111,17 @@ Commons 审核仅限工作人员使用——各个教会永远看不到这个队
 3. 点击该标签并确认，即可批准教会，或撤销批准。
 
 教会工作人员可以在 B1 Admin 的发送电子邮件对话框中点击 **Request review**（请求审核）来申请批准。该请求会以电子邮件形式发送到支持邮箱，并列出教会名称、ID、注册日期、所在地以及申请人。每个教会每周可以提交一次请求。每日配额以及退信和投诉自动暂停的规则，请参阅[教会撰写邮件的限制](/docs/developer/architecture/notifications#church-authored-email-limits)。
+
+## 新教会报告 {#new-churches-report}
+
+要查看有多少新教会持续使用 B1，请在 B1 Admin 中打开 `/admin/report/newChurches`。该报告没有菜单入口。选择 **Start Date**（开始日期）和 **Application**（应用），报告会按月显示以下内容：
+
+- 注册的教会数量
+- 在另一天回来使用的教会数量
+- 登录天数达到 5 天或以上的教会数量
+- 在之后某个月登录过的教会数量
+
+最近一个月的数字总是偏低，因为这些教会回来使用的时间还很短。
 
 ## 数据库迁移 {#database-migrations}
 

@@ -37,6 +37,7 @@ Doing 模块负责服事计划、志愿者排班、任务、工作流和标识�
 | POST | `/notifyRange` | JWT | Ministry edit | 向日期范围内每位已分配的志愿者发送一条服事安排通知，以邮件形式汇总其安排（计划、日期和岗位）。请求体：`{ startDate, endDate, ministryId, planTypeId? }`；前三项为必填（否则返回 400）。涵盖已接受和未确认的安排，每人一条消息，最多 200 人。返回 `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | 通过教会的短信服务商，向日期范围内每位已分配的志愿者发送短信。请求体：`{ startDate, endDate, ministryId, planTypeId?, message }`（消息最多 1600 个字符；合并字段会针对每位收件人分别解析）。返回预览统计数据，以及 `recipientCount`、`successCount`、`failCount`；若发送提前中止，还会返回 `error`（`no_provider` 或 `insufficient_credits`） |
 | POST | `/:id/issueRequests` | JWT | Plan edit | 通过计划的确认工作流发出其新的、未确认且尚未通知的安排：将每项安排标记为已通知，并为每项安排启动一张工作流卡片。请求体为空；返回 `{ issued }`。除非计划已发布（不是 `prepared` 状态）、拥有处于激活状态且至少包含一个步骤的 `confirmationWorkflowId`，并且回复截止时间尚未过去，否则将失败 |
+| POST | `/:id/sendRequests` | JWT | Plan edit | 通知已发布计划中尚未被邀请的每个人，每人一条通知，列出其所有职位。请求体会被忽略，已拒绝的人员将被跳过。返回 `{ sent, failed, unsaved }`。计划为暂定安排或使用确认流程时返回 `400`（请改用 `/:id/issueRequests`）；计划不存在时返回 `404` |
 | POST | `/autofill/:id` | JWT | Plan edit | 为计划自动填充志愿者安排。请求体：`{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | 撤销计划最近一次的自动填充：删除该次运行创建的、仍为未确认状态的安排，并清除计划的 `lastAutofillRunId`。返回 `{ removed }`（若没有可撤销的运行则为 0） |
 | DELETE | `/:id` | JWT | Plan edit | 删除计划及其所有相关的时间、安排、岗位和计划项目 |
@@ -152,7 +153,7 @@ Authorization: Bearer <token>
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | 列出教会的所有时间 |
+| GET | `/all?startDate=&endDate=` | JWT | — | 列出教会的时间安排。若提供 `startDate` 和 `endDate`（ISO 时间戳，须同时提供或都不提供），则仅返回与该范围有重叠的时间；任一参数缺失或不是有效日期时返回 `400` |
 | GET | `/:id` | JWT | — | 根据 ID 获取时间 |
 | GET | `/plans?planIds=` | JWT | — | 根据逗号分隔的计划 ID 获取多个计划的时间 |
 | GET | `/plan/:planId` | JWT | — | 获取某计划的所有时间 |
@@ -239,6 +240,7 @@ Authorization: Bearer <token>
 | GET | `/` | JWT | — | 获取当前用户未完成的任务 |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | 根据 ID 获取任务 |
 | GET | `/:id/contact` | JWT | Can view the card | 工作流卡片所涉人员的联系信息：`{ personId, displayName, mobilePhone, email }`。使没有人员访问权限的被分配调用者也能联系到该人员 |
+| GET | `/open` | JWT | Tasks.View | 教会中所有未完成且不是工作流卡片的任务，按 `taskNumber` 排列 |
 | GET | `/closed` | JWT | — | 获取当前用户已关闭的任务 |
 | GET | `/timeline?taskIds=` | JWT | — | 根据逗号分隔的任务 ID 获取任务的时间线数据 |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | 获取某人员的目录更新任务 |
@@ -453,6 +455,17 @@ Authorization: Bearer <token>
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`：排期时间所使用的时区（教会的时区，否则为其校区的时区，再否则为 `America/New_York`） |
 | GET | `/manifest/:deviceId` | Public | — | 屏幕下载的播放清单：`{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`。`occurrences` 为屏幕组未来 7 天的排期，已解决重叠（`[{ id, title, start, end, endBehavior, items }]`）；`fallback` 为该组默认播放列表的项目；`rev` 为内容的哈希值，用于检测变更。每个项目包含 `cacheKey`、`title`、`mediaType`、`seconds`、`loopVideo`、`url`、可选的请求 `headers`，以及 `resolve`（`url`，或对于屏幕在本地网络中查找的媒体为 `lan`）。需要 `x-device-secret` 请求头（否则返回 401）；设备未分配到屏幕组或该组已不存在时返回 404 |
 | POST | `/status/:deviceId` | Public | — | 报告屏幕状态。JSON 请求体会被存储为设备的 `status`，并更新其 `lastActiveDate`。需要 `x-device-secret` 请求头（否则返回 401） |
+
+## 屏幕就绪情况 {#screen-readiness}
+
+基础路径：`/doing/screenReadiness`
+
+选择加入的周六邮件设置，该邮件列出未为周日做好准备的屏幕。
+
+| 方法 | 路径 | 认证 | 权限 | 说明 |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`。`people` 列出可选择的人员，格式为 `[{ id, displayName }]`：包括拥有 Plans.Edit 权限的所有人、教会管理员和调用者本人 |
+| POST | `/` | JWT | Plans.Edit | 保存设置。请求体：`{ enabled, personIds }`。不在 `people` 中的 ID 会被丢弃。返回已保存的 `{ enabled, personIds }`；当 `enabled` 为 true 且无人可选时返回 `400` |
 
 ## 屏幕组
 

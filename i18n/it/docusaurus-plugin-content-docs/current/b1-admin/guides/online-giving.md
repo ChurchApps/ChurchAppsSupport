@@ -105,7 +105,7 @@ La tua chiesa accetta ora donazioni online. I membri possono donare tramite il t
 
 - [Fondi](../donations/funds.md) — crea e gestisci le categorie di donazione
 - [Riferimento impostazioni offerte](../donations/giving-settings.md) — ogni fornitore, commissione e campo dei rendiconti, incluso l'interruttore **Commissione di transazione** che richiede ai donatori di coprire le commissioni
-- [Offerte ricorrenti non riuscite](../donations/failed-gifts.md) — cosa succede quando l'addebito di un'offerta ricorrente viene rifiutato
+- [Donazioni non riuscite](../donations/failed-gifts.md) — cosa succede quando un addebito ricorrente con carta viene rifiutato
 - [Lotti](../donations/batches.md) — organizza le donazioni in gruppi
 - [Registrare le donazioni](../donations/recording-donations.md) — inserisci manualmente contanti e assegni
 - [Importa offerte mancanti](../donations/stripe-import.md) — importa le transazioni online in B1 Admin

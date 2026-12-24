@@ -76,7 +76,7 @@ Authorization: Bearer <token>
 
 | 方法 | 路径 | 身份验证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Donations.ViewSummary or Donations.Enter | 列出所有奉献批次。仅有 Donations.Enter 而没有 Donations.ViewSummary、Donations.View 或 Donations.Edit 的调用者，只能看到开放中的批次 |
+| GET | `/?startDate=` | JWT | Donations.ViewSummary or Donations.Enter | 列出所有奉献批次；若提供 `startDate`（`YYYY-MM-DD`，否则返回 `400`），则仅列出日期在其当天或之后的批次。仅有 Donations.Enter 而没有 Donations.ViewSummary、Donations.View 或 Donations.Edit 的调用者，只能看到开放中的批次 |
 | GET | `/:id` | JWT | Donations.ViewSummary or Donations.Enter | 根据 ID 获取奉献批次。规则相同：对于仅有 Donations.Enter 的调用者，已关闭的批次返回 `404` |
 | POST | `/` | JWT | Donations.Edit or Donations.Enter | 创建或更新奉献批次。仅具有 Donations.Enter 时：更新已有批次需要该批次处于开放状态，否则返回 `403 { "error": "This batch is closed." }`。此处会忽略 `status`，因此保存批次无法将其重新开放 |
 | POST | `/:id/close` | JWT | Donations.Edit | 关闭批次：将 `status` 设为 `closed`，`closedDate` 设为当前时间，`closedBy` 设为调用者的用户 ID。返回该批次 |
@@ -101,7 +101,7 @@ Authorization: Bearer <token>
 | POST | `/log` | Public | — | 记录一笔奉献。请求体：`{ donation, fundData }` |
 | POST | `/webhook/:provider` | Public | — | 接收支付 webhook 事件（Stripe、PayPal）。需要 `?churchId=` |
 | POST | `/retry/:donationId` | JWT | Donations.Edit | 重试失败的网关付款。奉献状态必须为 `failed` 且有 `transactionId`，并且教会需要配置支持重试的网关（Stripe，且仅适用于失败的订阅账单，其交易 ID 以 `in_` 开头）。请求网关再次支付该账单，这会向捐款人扣款；付款成功后，奉献状态设为 `complete`，响应为 `{ success: true }`。奉献不存在时返回 `404`；其他拒绝情况或重试未成功时返回 `400` 及 `{ error }` |
-| POST | `/refund/:donationId` | JWT | Donations.Edit | 全额退款一笔网关奉献（不支持部分退款）。奉献状态必须为 `complete`（或未设置）且有 `transactionId`，并且教会需要配置支持退款的网关（Stripe，适用于以 `ch_` 或 `pi_` 开头的交易 ID）。在网关创建退款，款项退还给捐款人，然后将奉献状态设为 `refunded`，并返回 `{ success: true, refundId }`。奉献不存在时返回 `404`；其他拒绝情况或退款失败时返回 `400` 及 `{ error }` |
+| POST | `/refund/:donationId` | JWT | Donations.Edit | 退还网关奉献的剩余全部金额。部分退款在网关本身完成，并通过 webhook 反映到奉献记录上（参见 [退款](../../architecture/giving.md#refunds)）。奉献状态必须为 `complete`（或未设置）且有 `transactionId`，并且教会需要配置支持退款的网关（Stripe，适用于以 `ch_` 或 `pi_` 开头的交易 ID）。在网关创建退款，款项退还给捐款人，然后将奉献状态设为 `refunded`，并返回 `{ success: true, refundId }`。奉献不存在时返回 `404`；其他拒绝情况或退款失败时返回 `400` 及 `{ error }` |
 | POST | `/replay-stripe-events` | JWT | Donations.Edit | 重放某日期范围内的 Stripe 事件。请求体：`{ startDate, endDate, dryRun }` |
 | POST | `/fee` | 公开 | — | 计算交易手续费。请求体：`{ type, provider, gatewayId, amount, currency }`。需要 `?churchId=`。若提供 `provider` 或 `gatewayId`，则 `type: "ach"` 返回银行（ACH）手续费，其他或缺失的 `type` 返回信用卡手续费；两者均未提供时，`type` 必须为 `creditCard` 或 `ach` |
 | POST | `/captcha-verify` | Public | — | 验证 reCAPTCHA 令牌。请求体：`{ token, churchId? }`。通过人机验证时返回 `{ response: "human", pass }`，其中 `pass` 是一个有效期为 10 分钟的已签名访客奉献通行证（若发送了 `churchId`，则仅对该教会有效） |

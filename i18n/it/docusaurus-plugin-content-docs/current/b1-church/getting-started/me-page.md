@@ -31,7 +31,7 @@ Se non hai effettuato l'accesso, vedrai il messaggio "Accedi per vedere la tua s
 
 La sezione **In arrivo** elenca i tuoi prossimi tre elementi in ordine di data, ognuno con un'etichetta del tipo. Se ne hai di più, tocca **Tutti gli elementi in arrivo** per vedere l'elenco completo (fino a dodici elementi; passa a **Calendario** per vederli tutti), e **Torna a Me** per tornare indietro.
 
-- **Servizio** -- I tuoi incarichi di volontariato nei piani di servizio in programma, con la data e l'orario di inizio del servizio in cui sei coinvolto (l'orario in cui il tuo team è richiesto quando il piano prevede più orari di servizio, oppure solo la data se il piano non ha orari). Tocca un elemento per aprire il piano.
+- **Servizio** -- I tuoi incarichi di volontariato nei piani di servizio in programma, con la data e l'orario di inizio del servizio in cui sei coinvolto (l'orario in cui il tuo team è richiesto quando il piano prevede più orari di servizio, oppure solo la data se il piano non ha orari). Le posizioni che hai rifiutato non vengono mostrate; restano visibili nella tua pagina Servizio. Tocca un elemento per aprire il piano.
 - **Iscrizione** -- Eventi a cui ti sei [iscritto](../events/registering.md). Tocca per andare alle tue [iscrizioni](../events/my-registrations.md).
 - **Evento** -- Eventi in programma dei gruppi di cui fai parte. Tocca un elemento per aprire gli eventi del gruppo.
 

@@ -66,7 +66,7 @@ Die Karte ist ausgeblendet, wenn nichts zu tun ist.
 
 Am unteren Ende der Seite:
 
-- **Meine Aufgaben** listet bis zu vier offene [Aufgaben](./serving/tasks.md), die Ihnen zugewiesen sind; klicken Sie auf eine, um sie zu öffnen. Klicken Sie auf **Aufgabe hinzufügen**, um hier direkt eine Aufgabe anzulegen (wählen Sie, auf wen sie sich bezieht und wem sie zugewiesen ist, und geben Sie dann Titel, Fälligkeitsdatum und Notizen ein), oder auf **Alle Aufgaben**, um **Dienste > Meine Arbeit** zu öffnen.
+- **Meine Aufgaben** listet bis zu vier offene [Aufgaben](./serving/tasks.md), die Ihnen oder Ihren Gruppen zugewiesen sind, die am nächsten fälligen zuerst, mit jedem Fälligkeitsdatum; klicken Sie auf eine, um sie zu öffnen. Klicken Sie auf **Aufgabe hinzufügen**, um hier direkt eine Aufgabe anzulegen (wählen Sie, auf wen sie sich bezieht und wem sie zugewiesen ist, und geben Sie dann Titel, Fälligkeitsdatum und Notizen ein), oder auf **Alle Aufgaben**, um **Dienste > Meine Arbeit** zu öffnen.
 - **Meine Gruppen** listet die Gruppen auf, denen Sie angehören; klicken Sie auf eine, um sie zu öffnen. Wenn Sie Gruppen verwalten oder Personen anzeigen dürfen, öffnet **Alle Gruppen** die vollständige Liste der [Gruppen](./groups/index.md).
 
 ## Schnellaktionen {#quick-actions}

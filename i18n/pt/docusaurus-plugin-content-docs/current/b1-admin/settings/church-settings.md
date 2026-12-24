@@ -71,9 +71,18 @@ A lista suspensa **Fuso horário**, na seção **Informações da igreja**, defi
 
 O B1 usa esse fuso horário para os horários de toda a igreja, como os lembretes de eventos e as programações das TVs do [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md). Os [horários de check-in](../attendance/setup.md#setting-a-check-in-schedule) são medidos primeiro no fuso horário do [campus](./campuses.md) do culto, e usam o fuso horário da igreja somente quando o campus não tem um. Se todos os seus campus estiverem em um mesmo fuso horário, defina-o tanto na igreja quanto em cada campus.
 
+O fuso horário também define em qual dia as coisas acontecem:
+
+- **Check-in** -- "hoje" em um quiosque ou no aplicativo B1.church é a data em que o culto acontece.
+- **Ofertas online** -- uma oferta é datada pelo dia do calendário em que foi feita, no fuso horário da sua igreja; assim, uma oferta feita tarde de 31 de dezembro conta nesse ano. Se a igreja não tiver fuso horário, o B1 usa o do seu primeiro campus e, depois, o horário do leste dos EUA.
+
+:::tip
+Se a sua igreja estiver fora das Américas, certifique-se de definir um fuso horário. Sem ele, o B1 usa o UTC para decidir a qual dia pertence um check-in ou uma oferta online.
+:::
+
 ## Região (formato de data e telefone) {#region-date-and-phone-format}
 
-A configuração **Região** controla como datas e horários são escritos em todo o B1. Por padrão, as datas usam o formato dos Estados Unidos (por exemplo, "Sep 28, 2026" e "9/28/2026"). Igrejas fora dos EUA podem trocar para o formato local -- por exemplo, escolhendo Inglês (Reino Unido), as datas aparecem como "28 Sept 2026" e "28/09/2026".
+A configuração **Região** controla como datas e horários são escritos em todo o B1. Por padrão, as datas usam o formato dos Estados Unidos (por exemplo, "Sep 28, 2026" e "9/28/2026"); até que sua igreja escolha uma região, o B1 Admin mostra datas em holandês para a equipe cujo navegador está em holandês. Igrejas fora dos EUA podem trocar para o formato local -- por exemplo, escolhendo Inglês (Reino Unido), as datas aparecem como "28 Sept 2026" e "28/09/2026".
 
 1. Na página Configurações, clique em **Região** na lista à esquerda e depois em **Editar** na seção **Região**.
 2. Escolha sua região na lista suspensa **Região**. Cada opção mostra uma data de exemplo, para que você veja exatamente como as datas ficarão. As opções são Inglês (Estados Unidos, Reino Unido, Austrália, Canadá), Alemão (Alemanha), Francês (França), Espanhol (Espanha, México), Português (Brasil), Holandês (Países Baixos) e Húngaro (Hungria).

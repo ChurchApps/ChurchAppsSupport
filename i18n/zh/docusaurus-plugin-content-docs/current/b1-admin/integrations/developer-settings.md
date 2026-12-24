@@ -104,7 +104,8 @@ B1 只保存密钥的哈希值，因此关闭对话框后将无法再次查看�
 | 小组 | `group.created`、`group.updated`、`group.destroyed` |
 | 小组成员 | `group.member.added`、`group.member.removed`、`group.member.requested`（有人申请加入小组） |
 | 家庭 | `household.created`、`household.updated`、`household.destroyed` |
-| 奉献 | `donation.created`、`donation.updated` |
+| 奉献 | `donation.created`、`donation.updated`、`donation.completed`（待处理的奉献已结清）、`donation.refunded` |
+| 定期奉献 | `subscription.created`、`subscription.cancelled` |
 | 出席 | `attendance.recorded`、`attendance.checkout` |
 | 场次 | `session.created` |
 | 表单 | `form.submission.created` |

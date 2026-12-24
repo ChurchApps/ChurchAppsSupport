@@ -15,7 +15,7 @@ La página del Blog comparte noticias, novedades y devocionales de tu iglesia. L
 <div class="prereqs">
 <h4>Antes de comenzar</h4>
 
-- No se requiere inicio de sesión para leer las publicaciones del blog. La página del Blog es de acceso público.
+- No se requiere inicio de sesión para leer las publicaciones públicas del blog. Su iglesia puede limitar una publicación a miembros o al personal; [inicie sesión](../getting-started/logging-in.md) para verlas.
 - Tu iglesia debe haber publicado al menos una publicación. Hasta entonces, la página del Blog muestra "Aún no hay publicaciones".
 
 </div>

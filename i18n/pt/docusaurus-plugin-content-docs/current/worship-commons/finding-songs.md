@@ -23,6 +23,8 @@ A página inicial, em [worshipcommons.org](https://worshipcommons.org), é um at
 
 Cada card de álbum tem um botão de play (uma gravação de demonstração, quando o compositor compartilhou uma; caso contrário, uma prévia da melodia ao piano) e um marcador que salva a música na sua conta. Você será solicitado a entrar na primeira vez que salvar.
 
+Para ler toda a biblioteca, clique em **Músicas A–Z** no rodapé. Ela tem uma página para cada letra e uma para cada idioma com pelo menos cinco músicas.
+
 ## Pesquisando na biblioteca
 
 1. Clique em **Descobrir** (ou **Procurar músicas**) no topo de qualquer página.

@@ -88,12 +88,18 @@ Ipapadala ang iyong mensahe bilang app notification sa bawat ibang miyembro ng g
 Maaari kang magpadala ng naka-format na email sa lahat ng miyembro ng grupo:
 
 1. Mula sa group detail page, i-click ang button na **Email** sa kaliwang bahagi ng pahina.
-2. Bubukas ang dialog na Send Email, na nagpapakita kung ilang miyembro ang makakatanggap ng email at kung ilan ang walang naka-file na email address.
+2. Bubukas ang dialog na Send Email, na nagpapakita kung ilang miyembro ang makakatanggap ng email, kung ilan ang walang naka-file na email address, at kung ilan ang nag-unsubscribe sa group email at lalaktawan.
 3. Opsyonal na pumili ng naka-save na email mula sa **Load Template (optional)**, o sumulat ng mensahe mula sa simula. I-click ang **Manage Templates** para gumawa o mag-edit ng mga template.
 4. Maglagay ng **Subject**. Maaari kang magsingit ng merge field sa pamamagitan ng pag-click sa mga field chip: **First Name** (`{{firstName}}`), **Last Name** (`{{lastName}}`), **Display Name** (`{{displayName}}`), **Email** (`{{email}}`), **Church Name** (`{{churchName}}`), at **Group Name** (`{{groupName}}`), na pinupunan ng pangalan ng grupo.
 5. Sumulat ng **email body** gamit ang formatting editor. Available din dito ang parehong merge field. I-click ang tab na **Preview** para suriin ang mensahe bago ipadala.
 6. I-click ang **Send Email**.
-7. Ipinapakita ng buod kung ilang email ang matagumpay na naipadala at kung ilang miyembro ang nilaktawan (walang naka-file na email).
+7. Ipinapakita ng buod kung ilang email ang matagumpay na naipadala at kung ilang miyembro ang nilaktawan (walang naka-file na email o nag-unsubscribe).
+
+Bawat group email ay may **Unsubscribe** link sa dulo. Ang sinumang gumamit nito ay hihinto na sa pagtanggap ng group email mula sa iyong simbahan, ngunit patuloy pa rin niyang matatanggap ang iba pa niyang B1 notification. Maaari nilang i-on muli ang **Group Email** sa kanilang [notification preferences](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+Ipinapadala sa background ang mga mensahe sa malaking grupo. Ipinapakita ng window kung ilan pa ang natitira, at maaari mo itong isara; ang iba ay ipapadala nang kusa.
+:::
 
 :::tip
 Gumawa ng mga reusable na email template para sa mga paulit-ulit na komunikasyon gaya ng lingguhang update, anunsiyo ng event, o prayer request. Nakakatipid ng oras ang mga template at tinitiyak ang pare-parehong mensahe.

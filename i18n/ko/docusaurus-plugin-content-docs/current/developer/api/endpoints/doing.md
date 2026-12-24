@@ -37,6 +37,7 @@ Doing 모듈은 예배 계획, 봉사자 일정, 할 일, 워크플로, 사이�
 | POST | `/notifyRange` | JWT | Ministry edit | 날짜 범위에 배정된 모든 봉사자에게 봉사 일정 알림 하나를 보냄. 배정 내용(계획, 날짜, 자리)을 요약한 이메일. 본문: `{ startDate, endDate, ministryId, planTypeId? }`. 앞의 세 값은 필수(없으면 400). 수락됨과 미확인 배정을 포함하며, 사람마다 메시지 하나, 최대 200명. `{ sent, failed, capped }`를 반환 |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | 날짜 범위에 배정된 모든 봉사자에게 교회의 문자 제공자를 통해 문자 보내기. 본문: `{ startDate, endDate, ministryId, planTypeId?, message }`(메시지는 1,600자 이하이며, 병합 필드는 수신자마다 해석됨). 미리 보기 수치와 함께 `recipientCount`, `successCount`, `failCount`를 반환하며, 발송이 중간에 멈추면 `error`(`no_provider` 또는 `insufficient_credits`)를 반환 |
 | POST | `/:id/issueRequests` | JWT | Plan edit | 계획의 새 미확인 배정 중 아직 알림을 받지 않은 것을 확인 워크플로로 발급. 각 배정을 알림 완료로 표시하고 배정마다 워크플로 카드 하나를 시작함. 빈 본문. `{ issued }`를 반환. 계획이 게시되지 않았거나(`prepared`가 아님), 활성 `confirmationWorkflowId`가 없거나, 단계가 하나도 없거나, 응답 마감이 지났으면 실패 |
+| POST | `/:id/sendRequests` | JWT | Plan edit | 게시된 계획에서 아직 요청받지 않은 모든 사람에게 알림을 보냄. 한 사람당 한 건의 알림이며 그 사람의 모든 자리를 나열. 본문은 무시되며, 거절한 사람은 건너뜀. `{ sent, failed, unsaved }`를 반환. 계획이 잠정 배정(penciled in)이거나 확인 워크플로를 사용하면 `400`(`/:id/issueRequests`를 사용); 해당 계획이 없으면 `404` |
 | POST | `/autofill/:id` | JWT | Plan edit | 계획의 봉사자 배정을 자동으로 채움. 본문: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | 계획의 가장 최근 자동 채우기를 되돌림: 그 실행이 만든 배정 중 아직 미확인 상태인 것을 삭제하고 계획의 `lastAutofillRunId`를 지움. `{ removed }`를 반환(되돌릴 실행이 없으면 0) |
 | DELETE | `/:id` | JWT | Plan edit | 계획과 관련된 모든 시간, 배정, 자리, 계획 항목 삭제 |
@@ -152,7 +153,7 @@ Authorization: Bearer <token>
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/all` | JWT | — | 교회의 모든 시간 목록 |
+| GET | `/all?startDate=&endDate=` | JWT | — | 교회의 시간 목록. `startDate`와 `endDate`(ISO 타임스탬프, 둘 다 또는 둘 다 없음)를 주면 해당 범위와 겹치는 시간만 나열. 둘 중 하나가 없거나 날짜가 아니면 `400` |
 | GET | `/:id` | JWT | — | ID로 시간 가져오기 |
 | GET | `/plans?planIds=` | JWT | — | 쉼표로 구분된 계획 ID로 여러 계획의 시간 가져오기 |
 | GET | `/plan/:planId` | JWT | — | 계획의 모든 시간 가져오기 |
@@ -239,6 +240,7 @@ Authorization: Bearer <token>
 | GET | `/` | JWT | — | 현재 사용자의 열린 할 일 가져오기 |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | ID로 할 일 가져오기 |
 | GET | `/:id/contact` | JWT | Can view the card | 워크플로 카드가 다루는 교인의 연락처: `{ personId, displayName, mobilePhone, email }`. 교인 정보에 접근 권한이 없는 배정된 호출자도 그 교인에게 연락할 수 있게 함 |
+| GET | `/open` | JWT | Tasks.View | 워크플로 카드가 아닌 교회의 모든 열린 작업을 `taskNumber` 순으로 나열 |
 | GET | `/closed` | JWT | — | 현재 사용자의 완료된 할 일 가져오기 |
 | GET | `/timeline?taskIds=` | JWT | — | 쉼표로 구분된 할 일 ID로 할 일의 타임라인 데이터 가져오기 |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | 교인의 교인 정보 업데이트 할 일 가져오기 |
@@ -451,6 +453,17 @@ Authorization: Bearer <token>
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: 일정 항목 시각을 읽는 시간대(교회의 시간대, 없으면 캠퍼스의 시간대, 그것도 없으면 `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | 화면이 내려받는 재생 매니페스트: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences`는 겹침을 해결한 다음 7일 동안의 화면 그룹 일정(`[{ id, title, start, end, endBehavior, items }]`)이고, `fallback`은 그룹 기본 재생목록의 항목이며, `rev`는 변경 감지를 위한 콘텐츠 해시. 각 항목에는 `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, 선택 사항인 요청 `headers`, `resolve`(`url`, 또는 화면이 로컬 네트워크에서 찾는 미디어의 경우 `lan`)가 있음. `x-device-secret` 헤더가 필요(401). 기기가 화면 그룹에 배정되지 않았거나 그룹이 없어졌으면 404 |
 | POST | `/status/:deviceId` | Public | — | 화면의 상태를 보고. JSON 본문은 기기의 `status`로 저장되며 `lastActiveDate`가 업데이트됨. `x-device-secret` 헤더가 필요(401) |
+
+## 화면 준비 상태 {#screen-readiness}
+
+기본 경로: `/doing/screenReadiness`
+
+일요일 준비가 안 된 화면을 나열하는, 선택 제공 토요일 이메일의 설정입니다.
+
+| 메서드 | 경로 | 인증 | 권한 | 설명 |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people`은 선택할 수 있는 사람을 `[{ id, displayName }]`로 나열: Plans.Edit 권한이 있는 모든 사람, 교회 관리자, 호출자 본인 |
+| POST | `/` | JWT | Plans.Edit | 설정 저장. 본문: `{ enabled, personIds }`. `people`에 없는 id는 제외됨. 저장된 `{ enabled, personIds }`를 반환; `enabled`가 true이고 아무도 남지 않으면 `400` |
 
 ## 화면 그룹 {#screen-groups}
 

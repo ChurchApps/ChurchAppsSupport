@@ -29,7 +29,7 @@ Lektionen sind die einzelnen Unterrichtseinheiten innerhalb einer Studie. Jede L
    - **Reihenfolge** -- Position innerhalb der Studie.
    - **Lektionsname** -- Pflichtfeld. Die kurze Bezeichnung, meist „Lektion 1“, „Lektion 2“ und so weiter.
    - **Titel** -- Der beschreibende Titel, etwa „Jesus speist 5.000“. Auf den Lektionskarten werden beide angezeigt.
-   - **URL-Slug** -- Geben Sie einen Slug ein und klicken Sie vor dem Speichern auf **Prüfen**. Nach der Prüfung wird die vollständige Adresse der Lektion angezeigt.
+   - **URL Slug** -- Geben Sie einen Slug ein und klicken Sie vor dem Speichern auf **Prüfen**. Nach der Prüfung wird die vollständige Adresse der Lektion angezeigt. Verwendet eine andere Lektion bereits diesen Slug, wird eine Warnung mit ihrem Namen angezeigt; ändern Sie den Slug oder klicken Sie erneut auf **Save**, um ihn beizubehalten.
    - **Beschreibung** -- Katalogtext für Lehrende, die lessons.church durchsuchen. Er wird auf der Lektionskarte und unter dem Titel auf der Lektionsseite angezeigt.
    - **Elternhinweis für zu Hause** -- siehe unten.
    - **Video-Einbettungs-URL** -- Optionale Adresse zum Einbetten des Trailers.

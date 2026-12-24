@@ -72,7 +72,7 @@ createNotifications(
 | 0 | **应用内 / socket** | 首先检查 `in_app` 门控。若被抑制（已静音），则该记录会以 `isNew=false` 保存，投递完全停止 -- 不发送 socket 信号，不显示角标，也不再升级。否则，服务器会查找该人员 `alerts` 房间中已打开的 socket 连接，并推送 `notification`（或 `privateMessage`）帧。对于普通通知，socket 投递成功即在此停止 -- 30 分钟计时器会重新检查未读项目，并在之后对其进行升级。直接消息从不在 socket 处停止：已安装的 PWA 可能在后台保持 alerts socket 打开，否则会抑制操作系统级别的推送。 |
 | 1 | **推送** | 受 `allowPush`、类别退出设置和免打扰时段的门控。同时发送至该人员 `devices` 记录中的 Expo 推送令牌和 Web Push 订阅，按端点去重，并在过程中清理失效的令牌。 |
 | 2 | **电子邮件** | 受 `emailFrequency` 和类别退出设置的门控。即时发送（`emailImmediate`）会立即渲染并写入一条 `deliveryLogs` 记录；否则，该通知将保持待处理状态，等待下方所述的批量摘要。 |
-| — | **短信** | 不属于升级阶梯中的级别。唯一受门控的短信来源是提醒引擎：当某个定义的 `channels` 包含 `sms` 时，`ReminderEngine.sendSms()` 会在推送/电子邮件通知**之外**，额外向每位收件人发送短信（参见[短信提醒](#text-reminders)）。批量短信（`TextingController` / `@churchapps/texting`）、服事概览中的**短信志愿者**发送（`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`），以及工作流的**发送短信**步骤操作（`StepActionHelper.sendText` → `sendPersonText`），都会直接通过教会的服务商发送短信，因此通知偏好和免打扰时段对它们不适用 -- 仅会遵守该人员的 `optedOut` 标记。 |
+| — | **sms** | 不属于升级阶梯中的级别。唯一受门控的短信来源是提醒引擎：当某个定义的 `channels` 包含 `sms` 时，`ReminderEngine.sendSms()` 会在推送/电子邮件通知**之外**，额外向每位收件人发送短信（参见[短信提醒](#text-reminders)）。批量短信（`TextingController` / `@churchapps/texting`）、服事概览中的**短信志愿者**发送（`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`），以及工作流的**发送短信**步骤操作（`StepActionHelper.sendText` → `sendPersonText`），都会直接通过教会的服务商发送短信，因此通知偏好和免打扰时段对它们不适用——仅会遵守该人员的 `smsOptedOut` 标记。 |
 
 仍未读的、停留在 socket 或推送级别的通知，会由 30 分钟计时器（`NotificationHelper.escalateDelivery`）进行升级。批量电子邮件由 `NotificationHelper.sendEmailNotifications(frequency)` 发送，其运行频率取决于每个人的 `emailFrequency` 偏好：`individual` 在 30 分钟计时器上运行，`daily` 在夜间计时器上运行。（`weekly` 是一个有效的偏好值，但尚未有专门的批量运行任务。）
 
@@ -99,13 +99,13 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 当某个定义的 `channels` 包含 `sms` 时，`scan()` 会在为相同的新收件人创建推送/电子邮件通知之后，调用 `ReminderEngine.sendSms()`。短信发送需要每位成员主动同意：
 
 - 每位收件人都会经过 `PreferenceGateHelper.evaluate(..., "sms", ...)`，因此 `allowSms` 必须开启（默认关闭，由 B1App 的**短信**开关设置），并且该类别的 `sms` 渠道不能被显式关闭。`event_reminders`、`serving_schedule` 和 `tasks` 在 `defaultChannels` 和 `allowedChannels` 中都列有 `sms`。
-- 没有 `mobilePhone` 或设置了 `optedOut` 的人员会被抑制。如果教会没有短信服务商，则整批发送都会以原因 `no_provider` 被抑制。
+- 没有 `mobilePhone` 或设置了 `smsOptedOut` 的人员会被抑制。如果教会没有短信服务商，则整批发送都会以原因 `no_provider` 被抑制。
 - 短信内容由 `ReminderEngine.smsBody()` 构建：`"<教会名称>: <消息> Reply STOP to opt out."`，并截断为一个 160 个字符的分段。
 - 每位收件人都会获得一条单独的 `reminderSentLog` 记录，其 `channel` 为 `sms`，状态为 `sent` / `suppressed` / `failed`，并与推送/电子邮件记录分开键控，因此短信发送失败时，不会重新发送推送或电子邮件。
 
 只有当 `GET /messaging/texting/status` 返回 `{ enabled: true }`（即教会的第一个短信服务商已启用）时，编辑器才会提供**短信**选项。
 
-**STOP 退订。** `POST /messaging/texting/inbound/:churchId/:token` 是一个匿名 webhook，教会需将其粘贴到服务商处（B1Admin 会在短信设置中显示来自 `GET /messaging/texting/inboundUrl` 的 URL）。令牌是教会 ID 的 HMAC（`SmsOptOutHelper.token`）。`SmsOptOutHelper.parse` 同时接受 Twilio 风格的表单字段，以及 Clearstream/TextInChurch 风格的 JSON；如果回复恰好为运营商的停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则教会中手机号码匹配的每位未被移除的人员都会被设置 `people.optedOut = true` 和 `allowSms = false`。其他回复会被确认并忽略。
+**STOP 退订。** `POST /messaging/texting/inbound/:churchId/:token` 是一个匿名 webhook，教会需将其粘贴到服务商处（B1Admin 会在短信设置中显示来自 `GET /messaging/texting/inboundUrl` 的 URL）。令牌是教会 ID 的 HMAC（`SmsOptOutHelper.token`）。`SmsOptOutHelper.parse` 同时接受 Twilio 风格的表单字段，以及 Clearstream/TextInChurch 风格的 JSON；如果回复恰好为运营商的停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则教会中手机号码匹配的每位未被移除的人员都会被设置 `people.smsOptedOut = true` 和 `allowSms = false`。（`people.optedOut` 是另一个标记：它会将该人员从成员目录中隐藏。）其他回复会被确认并忽略。
 
 内部事件总线会对实体变更作出响应，无需等待夜间展开：内容事件（通过 webhook 分发器）以及计划/任务更新事件会立即为受影响的实体重新展开或取消，并且计划更新还会重新展开与其计划类型相关联的任何范围定义。
 
@@ -156,6 +156,26 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 计划可以选择使用 `workflowType = "assignmentConfirmation"` 的工作流（`plans.confirmationWorkflowId`）。发布/通知操作随后会调用 `POST /doing/plans/:id/issueRequests`，而不是逐个安排发送通知：每个新的未确认安排都会获得 `notified` 和 `confirmationWorkflowId`，以及一张工作流卡片（`tasks.assignmentId`，唯一的 `followupKey`）。该卡片会发送仅限应用内的提醒（`appOnly: true`，不进行推送/电子邮件升级），然后执行工作流的 `sendAssignmentRequest` 操作，这些操作通过 `MessagingModuleGateway.sendServingWorkflowMessage` 进行：电子邮件经由 `NotificationHelper.sendWorkflowEmail` 发送（偏好门控 + `ChurchEmailLimiter`，计量类型为 `workflowEmail`），短信则仅在 `allowSms` 开启且通过 `serving_schedule` 类别门控时经由 `sendPersonText` 发送。接受/拒绝（事件总线上的 `assignment.updated`）会关闭卡片；30 分钟计时器（`AssignmentWorkflowHelper.processPending`）会修复遗漏的开始和事件，并在后续截止时间到达时仍未回复的请求转为领袖审核任务。完整生命周期：`Api/docs/assignment-confirmation-workflows.md`。
 
+### 志愿者请求 {#volunteer-requests}
+
+`POST /doing/plans/:id/sendRequests` 会通过 `VolunteerRequestHelper`，通知已发布计划中尚未被邀请的每个人。凡能编辑该计划的人都可以调用它（拥有 Plans > Edit 权限，或属于该计划所属事工的成员）；它不需要任何消息发送权限。每人会收到一条列出其所有职位的通知，已拒绝的人员将被跳过。带有确认流程的计划则改用 `issueRequests`。
+
+### 已安装的 B1 Admin 应用中的工作人员提醒 {#staff-alerts-in-the-installed-b1-admin-app}
+
+使用 `appName: "B1AdminPwa"` 注册的设备属于已安装的 B1 Admin 应用。这些设备只接收链接到 B1 Admin 或与任务、表单相关的通知；面向成员的广播从不发送到这些设备。若同一浏览器同时注册了两个应用，该人员只会收到一次提醒。
+
+### 周六屏幕检查 {#saturday-screen-check}
+
+`ScreenReadinessHelper` 会在周六教会当地时间上午 9 点至晚上 8 点之间发送一封选择加入的邮件，列出未为周日做好准备的屏幕。关闭超过 30 天的电视将被排除。收件人保存在教会设置中，可通过 [`/doing/screenReadiness`](../api/endpoints/doing.md#screen-readiness) 进行管理。
+
+## 小组邮件和短信发送 {#group-sends}
+
+工作人员发给小组或列表的消息经由 `GroupSendHelper` 发送，而非 `createNotifications()`。收件人会先以 `success` 为空的 `deliveryLogs` 记录保存，同时在 `scheduledNotifications` 中写入一条任务记录。请求随后会发送最多 10 秒，之后由每分钟计时器触发的 `GroupSendHelper.processDue` 继续发送剩余内容。
+
+- **绝不重复发送。** 记录会在消息发出之前先被标记。若工作进程中途崩溃，该记录会被记为失败，而不会再次发送。超过 24 小时仍在等待的内容会被标记为失败。
+- **重复点击。** 客户端每次点击 **Send** 都会发送一个 `sendKey`；重复的请求会返回第一个任务的进度。
+- **退订。** 每封小组邮件都带有 **Unsubscribe** 链接和一键 `List-Unsubscribe` 标头。使用该链接会关闭 `group_email` 类别的邮件渠道（`GroupEmailOptOutHelper`）；其他通知不受影响。已退订的人员会计入 `optedOutCount` 并被跳过。
+
 ## 教会撰写邮件的限额 {#church-authored-email-limits}
 
 由教会撰写内容的电子邮件会从 ChurchApps 共享的 SES 身份发出，因此由 `Api/src/shared/helpers/ChurchEmailLimiter.ts` 按教会进行计量。有四条路径会调用它：小组/模板发送（`EmailTemplateController`，内容类型 `email`）、表单跟进邮件（`FormSubmissionController`，`formFollowUp`）、工作流**发送邮件**操作（`NotificationHelper`，带 `churchAuthored`，`workflowEmail`），以及服事确认请求邮件（`NotificationHelper.sendWorkflowEmail`，`workflowEmail`）。系统邮件（验证码、收据、提醒）以及角色和小组邀请（`UserController.sendInviteEmail`，固定模板）不计量。
@@ -172,7 +192,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 | 计时器 | 调度 | 运行内容 |
 |-------|----------|----------|
 | 30 分钟计时器 | 每 30 分钟 | 升级未读通知；发送 `individual` 频率的摘要邮件；分发到期的提醒发生记录（`ReminderEngine.scan`）；审批摘要；到期的自动化执行 |
-| 1 分钟计时器（`timerWebhooks`） | 每分钟 | 发送到期的定时推送通知（`ScheduledNotificationHelper.dispatchDue`，任务 `scheduledNotifications`） |
+| 1 分钟计时器（`timerWebhooks`） | 每分钟 | 发送到期的定时推送通知（`ScheduledNotificationHelper.dispatchDue`，任务 `scheduledNotifications`）；继续发送未完成的小组邮件和短信（`GroupSendHelper.processDue`） |
 | 夜间计时器 | UTC 05:00 | 小组考勤提醒；推进循环的直播服务；刷新自动刷新列表；为下一个时间范围展开提醒发生记录（`ReminderEngine.expandAll`）；发送 `daily` 频率的摘要邮件 |
 
 在本地，可以在 `Api` 项目中通过 `npm run timer:30min` 和 `npm run timer:midnight` 按需触发相同的逻辑。
@@ -185,6 +205,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 | 共享入口 | `Api/src/shared/helpers/NotificationService.ts` |
 | 事务性邮件入口 | `Api/src/shared/helpers/TransactionalEmailHelper.ts`，lint 规则 `Api/tools/eslint-rules/email-door.cjs` |
 | 教会邮件限额 | `Api/src/shared/helpers/ChurchEmailLimiter.ts`、`Api/src/lambda/ses-feedback-handler.ts`、`Api/src/modules/messaging/repositories/DeliveryLogRepo.ts` |
+| 小组发送 | `Api/src/modules/messaging/helpers/GroupSendHelper.ts`、`GroupEmailOptOutHelper.ts` |
 | 提醒引擎 | `Api/src/modules/messaging/helpers/ReminderEngine.ts`、`ReminderBootstrap.ts`、`helpers/adapters/*`、`controllers/ReminderController.ts` |
 | 短信/STOP 退订 | `Api/src/modules/messaging/helpers/SmsOptOutHelper.ts`、`controllers/TextingController.ts`（`/status`、`/inboundUrl`、`/inbound/:churchId/:token`）、`Api/src/modules/doing/helpers/MatrixTextHelper.ts`（服事概览**短信志愿者**） |
 | 提醒仓储 | `Api/src/modules/messaging/repositories/ReminderDefinitionRepo.ts`、`ReminderOccurrenceRepo.ts`、`ReminderSentLogRepo.ts` |

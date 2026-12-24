@@ -94,7 +94,8 @@ Hvis noe mangler, forteller skjemaet deg hva du må rette, for eksempel **Pick a
 ## Redigere eller slette en hendelse
 
 1. Klikk på hendelsens blokk i kalenderen. Skjemaet **Edit event** åpnes.
-2. Endre et felt og klikk **Save**, eller klikk **Delete** for å fjerne hendelsen. Å slette en ukentlig hendelse fjerner hver uke av den.
+2. Endre et felt og klikk **Save**, eller klikk **Delete** for å fjerne hendelsen.
+3. For en hendelse som gjentas, spør FreePlay Admin om du vil slette den, eller endre hva som spilles, tidspunktene, eller hvordan den spilles, for **This week only** eller **Every week**. Endringer av dagene eller datoene gjelder alltid hele hendelsen.
 
 ## Overlappende hendelser
 

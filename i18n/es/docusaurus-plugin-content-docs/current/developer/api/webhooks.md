@@ -93,8 +93,12 @@ Los nombres de eventos siguen el patrón `{entity}.{action}`. Obtén la lista en
 | `group.member.added` | Se añade una persona a un grupo |
 | `group.member.removed` | Se quita una persona de un grupo |
 | `group.member.requested` | Un miembro pide unirse a un grupo que requiere aprobación (el payload incluye `groupName` y `personName`) |
-| `donation.created` | Se registra un regalo, por entrada manual o en línea. Un regalo que empieza como pendiente se activa una vez, cuando se registra por primera vez con `status` `pending` |
-| `donation.updated` | Se edita y guarda un registro de donación. Un cambio de estado por sí solo (pendiente a completo, fallido, reembolsado) no activa ningún evento |
+| `donation.created` | Se registra un regalo, por entrada manual o en línea. Un regalo que empieza como pendiente se activa una vez, cuando se registra por primera vez con `status` `pending`; después, `donation.completed` se activa si se completa el pago |
+| `donation.updated` | Se edita y guarda un registro de donación. Un cambio de estado informado por la pasarela de pago no activa este evento |
+| `donation.completed` | Un regalo pendiente se completa, o un regalo fallido se paga con un reintento. Se activa una vez por regalo. Un regalo que ya está completo cuando se registra solo activa `donation.created` |
+| `donation.refunded` | Se reembolsa todo o parte de un regalo, en B1 o en una pasarela que lo informe (Stripe, PayPal, Paystack; Kingdom Funding informa solo anulaciones). Se activa una vez por reembolso. `refundAmount` es lo que este reembolso devolvió. Tras un reembolso parcial, `status` sigue en `complete` y `amount` es lo que queda; tras un reembolso total, `status` es `refunded` y `amount` es lo que se entregó |
+| `subscription.created` | Un donante inicia un regalo recurrente (la carga incluye `amount`, `interval` y `subscriptionFunds`) |
+| `subscription.cancelled` | Un regalo recurrente se detiene: lo cancela el donante o el personal en B1, o lo termina una pasarela que lo informa (Stripe, PayPal, Paystack). La carga incluye `subscriptionFunds`. Pausar no lo activa |
 | `attendance.recorded` | Se registra una visita (entrada manual o check-in) |
 | `attendance.checkout` | Una persona registrada se da de salida en un kiosco (el payload incluye `checkoutTime` y `checkedOutBy`) |
 | `session.created` | Se crea una nueva sesión de asistencia (manualmente o auto en el primer check-in) |
@@ -138,7 +142,7 @@ El cuerpo envuelve el recurso cambiado en una pequeña envoltura:
 
 Para eventos `*.destroyed`, `data` contiene solo el `id` y `churchId` del registro eliminado. `person.destroyed` también incluye el `email` de la persona eliminada cuando tenía uno.
 
-Los eventos cuyos payloads referencian otros registros por id también llevan nombres legibles por humanos, buscados cuando se activa el evento: `personName` y `groupName` en los eventos de membresía de grupo, `personName` en asistencia, donación y eventos de membresía de lista, `groupName` en `session.created`, y `formName` (más `personName` cuando el envío está vinculado a una persona) en `form.submission.created`. Donde se agrega `personName`, también se agrega `personEmail` cuando la persona tiene una dirección de correo registrada. `form.submission.created` también incluye `submitterName`, el nombre (o, en su defecto, el correo) escrito en el formulario.
+Los eventos cuyas cargas hacen referencia a otros registros por id también incluyen nombres legibles, que se buscan cuando se activa el evento: `personName` y `groupName` en los eventos de membresía de grupo, `personName` en asistencia, donación, regalo recurrente y eventos de membresía de lista, `groupName` en `session.created`, y `formName` (más `personName` cuando el envío está vinculado a una persona) en `form.submission.created`. Donde se agrega `personName`, también se agrega `personEmail` cuando la persona tiene una dirección de correo registrada. `form.submission.created` también incluye `submitterName`, el nombre (o, en su defecto, el correo) escrito en el formulario.
 
 ## Tipos de Conector
 

@@ -80,6 +80,18 @@ For å legge til et spørsmål som ligner på et du allerede har, klikker du på
 Feltypen **Payment** krever at Stripe er konfigurert. Hvis du ikke har satt opp nettgivning ennå, se [Oppsett av nettgivning](../donations/online-giving-setup.md) før du legger til betalingsfelt. Personer som betaler på et skjema uten å logge inn, må krysse av for **I'm not a robot** før kortet godtas.
 :::
 
+### Vise et spørsmål bare når det gjelder {#conditional-questions}
+
+Du kan holde et skjema kort ved å vise et spørsmål bare etter at noen har gitt et bestemt svar, for eksempel å spørre «Hva er allergiene?» bare når «Har barnet ditt allergier?» er besvart med **Yes**.
+
+1. Sett først spørsmålet som avgjør. Bare spørsmål tidligere i listen kan brukes som betingelse.
+2. Klikk på tittelen til spørsmålet du vil skjule til det trengs (eller legg til et nytt).
+3. Under **Condition** velger du det tidligere spørsmålet. Spørsmål av typene **Heading**, **Payment** og **File Upload** kan ikke velges.
+4. Under **Answer** velger du svaret som skal få dette spørsmålet til å vises. For **Yes/No**-, **Multiple Choice**- og **Checkbox**-spørsmål kan du velge et bestemt svar, eller la det stå på hvilket som helst svar. For andre typer, for eksempel et tekstfelt, vises spørsmålet når noe er skrevet inn.
+5. Klikk **Save**.
+
+Betingelser kan bygge på hverandre: et spørsmål som selv er betinget, kan avgjøre om et senere spørsmål vises. Hvis et spørsmål er skjult, er alle spørsmål som avhenger av det, skjult også.
+
 ### Samle inn filer {#collecting-files}
 
 Et spørsmål av typen **File Upload** lar personen som fyller ut skjemaet, legge ved én fil av typen **PDF**, **JPG** eller **PNG** på opptil 10 MB, for eksempel en kopi av et førerkort eller et politiattest for barn i et frivillig-søknad. Det fungerer kun når menigheten din har koblet til sin egen **Google Drive**, **Dropbox** eller **OneDrive** under [Settings > File Storage](../settings/church-settings.md#file-storage), slik at typen **File Upload** vises i listen **Field Type** når lagringen er tilkoblet. Filer lagres privat i den lagringen og deles aldri offentlig. Besøkende som ikke er innlogget, kan også laste opp, etter den samme kontrollen **I'm not a robot** som skjemaet allerede krever. Etter at du klikker **Send**, viser knappen en lasteindikator og teksten **Sender…**, og hvert spørsmål av typen File Upload viser en fremdriftslinje med prosentandelen som er sendt, til filen er lastet opp.

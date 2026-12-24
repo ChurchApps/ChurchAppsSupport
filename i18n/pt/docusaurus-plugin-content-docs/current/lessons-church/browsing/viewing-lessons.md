@@ -59,7 +59,7 @@ Dentro de uma seção, as **ações** são executadas em ordem. O provedor atrib
 - **Falar** -- Roteiro ou pontos para falar em voz alta, mostrados como balões de fala.
 - **Fazer** -- Instruções físicas ou atividades a realizar, mostradas como uma lista de verificação.
 - **Nota** -- Informação de contexto ou dicas para o voluntário, que não são lidas em voz alta.
-- **Reproduzir** -- Um vídeo ou slide. Ele mostra uma miniatura, a duração quando conhecida e um título. Clique para visualizar: vídeos abrem em uma janela **Pré-visualizar vídeo**, e imagens abrem em uma janela **Pré-visualização de slide**. Clique em **Fechar** para voltar à lição. Outros tipos de arquivo abrem diretamente no navegador, e uma ação de reprodução cujo arquivo esteja ausente mostra seu título como texto simples.
+- **Reproduzir** -- Um vídeo ou slide. Ele mostra uma miniatura, a duração quando conhecida e um título. Clique para visualizar: vídeos abrem em uma janela **Pré-visualizar vídeo**, e imagens abrem em uma janela **Pré-visualização de slide**. Um conjunto de slides mostra quantos slides ele contém, e sua pré-visualização percorre todos eles. Clique em **Fechar** para voltar à lição. Outros tipos de arquivo abrem diretamente no navegador, e uma ação de reprodução cujo arquivo esteja ausente mostra seu título como texto simples.
 
 Uma lição com uma única seção que é apenas um vídeo ou slide (mais quaisquer notas ou roteiro) mostra essa mídia em tamanho maior, para que se destaque.
 

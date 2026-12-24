@@ -176,9 +176,26 @@ Stripe import (`B1Admin/src/donations/StripeImportPage.tsx`) backfills gifts mad
 Settled payments and subscription state changes arrive at `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`). Processing is deliberately idempotent:
 
 1. **Verify** — `GatewayService.verifyWebhook` delegates to the provider's signature check; a failed signature returns 401. Events that don't need processing short-circuit with 200.
-2. **Dedup the event** — `EventLogRepo.loadByProviderId` skips a webhook already recorded in `eventLogs`.
+2. **Dedup the event** — `EventLogRepo.loadByProviderId` skips a webhook already recorded in `eventLogs`. The event is recorded last, after its work is done, so a delivery that fails partway is retried by the provider instead of being skipped. Rows written along the way use deterministic ids, so the retry can't save the gift twice.
 3. **Dedup the donation** — before creating anything, `DonationRepo.loadByTransactionId` is checked against every candidate id the payload might carry. This absorbs duplicate deliveries, multi-stage ACH events (pending → settled), and the case where `/donate/charge` already logged the gift optimistically.
-4. **Apply** — the provider's `classifyWebhookEvent(eventType)` says what the event means (`donation` pending/complete/refunded, `cancel-subscription`, or `ignore`); completed payments create a `complete` donation (or promote an existing `pending` or `failed` one), ACH-style events land as `pending` until settlement, a failed subscription invoice (Stripe `invoice.payment_failed`) creates a `failed` donation keyed on the invoice id, cancellation events delete the local `subscriptions` row, and refund events mark the matching gift `refunded`. For Stripe, both `charge.refunded` and `charge.dispute.closed` classify as refunded; `verifyWebhookSignature` drops a dispute close unless its status is `lost`, and the gift is matched by payment intent or the dispute's `charge` id within the webhook's church (an unknown charge is a no-op, never a new row). `charge.dispute.closed` is in `StripeHelper.webhookEvents`, so endpoints created before it need a gateway re-save or `tools/manual/stripe-webhook-events.ts --apply`. The controller never inspects provider-specific event names.
+4. **Apply** — the provider's `classifyWebhookEvent(eventType)` says what the event means (`donation` pending/complete/refunded, `cancel-subscription`, or `ignore`); completed payments create a `complete` donation (or promote an existing `pending` or `failed` one), ACH-style events land as `pending` until settlement, a failed subscription invoice (Stripe `invoice.payment_failed`) creates a `failed` donation keyed on the invoice id, cancellation events delete the local `subscriptions` row, and refund events update the matching gift (see [Refunds](#refunds)). For Stripe, both `charge.refunded` and `charge.dispute.closed` classify as refunded; `verifyWebhookSignature` drops a dispute close unless its status is `lost`, and the gift is matched by payment intent or the dispute's `charge` id within the webhook's church (an unknown charge is a no-op, never a new row). `charge.dispute.closed` is in `StripeHelper.webhookEvents`, so endpoints created before it need a gateway re-save or `tools/manual/stripe-webhook-events.ts --apply`. The controller never inspects provider-specific event names.
+
+### Refunds {#refunds}
+
+Refunds can start in B1 Admin or in the provider's own dashboard. Either way `DonationRepo.applyRefund` brings the gift in line with what the provider reports: a full refund sets `status` to `refunded`; a partial one lowers `amount` to what remains and adds negative `fundDonations` rows, so each fund carries its share.
+
+| Provider | Event |
+|----------|-------|
+| Stripe | `charge.refunded`, and `charge.dispute.closed` when the dispute is lost |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (gateways saved before these were added must be re-saved to subscribe) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | A void before settlement only (`transaction.void.success`, turned on in the merchant portal). Refunds after settlement don't arrive and are entered by hand |
+
+Registration charges are tagged as such and credited to the registration (see [Registrations](./registrations.md)); the webhook never logs them as gifts.
+
+### Gift dates
+
+`donationDate` for an online gift is the calendar day at the church, from `ChurchDateHelper.toChurchDate`: the church's own zone, then its first campus's, then New York. A church outside the Americas with no zone set (or only the New York default) is dated in UTC, since New York would put a morning gift on the day before.
 
 ### Failed recurring gifts and dunning
 

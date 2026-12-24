@@ -35,8 +35,9 @@ Hinahayaan ka ng pahinang Blog na mag-publish ng balita, update, at devotional s
 5. Pumili ng **Category** (pumili ng umiiral o mag-type ng bago) at opsyonal na **Tags** na pinaghihiwalay ng kuwit.
 6. I-click ang **Select Image** para pumili ng larawan mula sa iyong [Files](./files.md) gallery, o mag-upload ng bago. Ang mga na-upload na larawan ay nagbubukas sa built-in na crop tool na naka-lock sa 16:9 na ratio, para maayos mo ang anumang larawan para magkasya sa header ng post at sa mga card ng listahan.
 7. Itakda ang **Author** -- ikaw ang default, pero maaari kang maghanap at pumili ng sinumang tao sa iyong database.
-8. I-on ang **Published** kapag handa ka nang gawing pampubliko ang post. Lilitaw ang field na **Publish Date**, nakatakda sa araw ngayon; palitan ito kung gusto mo ng ibang petsa. Iwanan ang switch sa **Draft** para i-save ang post bilang draft.
-9. I-click ang **Save**. Kailangan ng post ng pamagat at web address na hindi pa ginagamit ng ibang post.
+8. Sa ilalim ng **Who can read this**, piliin ang **Everyone** (ang default), **Members**, o **Staff**. Ang mga post na limitado sa mga miyembro o staff ay nangangailangan ng sign-in, nagpapakita ng lock label sa listahan ng post, at hindi kasama sa RSS feed.
+9. I-on ang **Published** kapag handa ka nang basahin ng mga tao ang post. Lilitaw ang field na **Publish Date**, nakatakda sa araw ngayon; palitan ito kung gusto mo ng ibang petsa. Iwanan ang switch sa **Draft** para i-save ang post bilang draft.
+10. I-click ang **Save**. Kailangan ng post ng pamagat at web address na hindi pa ginagamit ng ibang post.
 
 :::tip
 Magtakda ng **Publish Date** sa hinaharap para mag-iskedyul ng post. Nananatili itong nakatago sa mga bisita at nagpapakita ng chip na **Scheduled** sa listahan ng Blog hanggang dumating ang petsang iyon.
@@ -48,7 +49,7 @@ Bawat post sa listahan ay nagpapakita ng isa sa tatlong estado:
 
 - **Draft** -- Hindi pa nai-publish. Nakikita lamang sa admin.
 - **Scheduled** -- Naka-on ang Published, pero nasa hinaharap ang publish date.
-- **Published** -- Live sa iyong website at kasama sa RSS feed.
+- **Published** -- Live sa iyong website, at kasama sa RSS feed kung nababasa ito ng lahat.
 
 ## Pag-edit, Pag-preview, at Pagbura ng Post {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ Hindi nagho-host ang B1 ng mga comment sa blog mismo, pero maaari kang magdagdag
 3. I-paste ang embed code at i-click ang **Save**.
 
 Lumilitaw ang code sa ibaba ng nilalaman ng bawat naka-publish na post. Ang serbisyo ng comment mo ang humahawak sa moderation at spam filtering, kaya regular itong suriin sa dashboard nito.
+
+### Pagpapakita Nito sa App {#showing-it-in-the-app}
+
+Bilang default, makikita lamang ang code sa iyong website. Para ipakita rin ito sa app ng iyong simbahan, lagyan ng check ang **Also show in the app** sa ilalim ng code box at i-click ang **Save**. Lilitaw ito sa ilalim ng bawat post na bubuksan ng miyembro mula sa **All news** sa app. Hindi ito ipinapakita sa preview ng post na bubuksan mula sa Home screen; ang preview na iyon ay nagtatapos sa **View on website**.
+
+Ang code na isinulat para sa pahina ng website ay hindi laging kasya sa screen ng telepono, kaya buksan ang isang post sa app pagkatapos mo itong i-on.
 
 :::tip
 I-clear ang kahon at i-click ang **Save** para alisin ang code sa bawat post. Tanging ang mga taong maaaring mag-edit ng church settings lamang ang nakakakita ng kahong ito.

@@ -59,7 +59,7 @@ All'interno di una sezione, le **azioni** si susseguono in ordine. Il fornitore 
 - **Dire** -- Copione o punti da leggere ad alta voce, mostrati come fumetti di conversazione.
 - **Fare** -- Istruzioni fisiche o attività da svolgere, mostrate come lista di controllo.
 - **Nota** -- Informazioni di contesto o suggerimenti per il volontario, non lette ad alta voce.
-- **Riproduci** -- Un video o una diapositiva. Mostra una miniatura, la durata quando è nota e un titolo. Cliccaci sopra per l'anteprima: i video si aprono in una finestra **Anteprima video**, le immagini in una finestra **Anteprima diapositiva**. Clicca su **Chiudi** per tornare alla lezione. Gli altri tipi di file si aprono direttamente nel browser, e un'azione di riproduzione il cui file manca mostra il titolo come testo semplice.
+- **Riproduci** -- Un video o una diapositiva. Mostra una miniatura, la durata quando è nota e un titolo. Cliccaci sopra per l'anteprima: i video si aprono in una finestra **Anteprima video**, le immagini in una finestra **Anteprima diapositiva**. Un insieme di diapositive mostra quante ne contiene, e la sua anteprima le scorre tutte. Clicca su **Chiudi** per tornare alla lezione. Gli altri tipi di file si aprono direttamente nel browser, e un'azione di riproduzione il cui file manca mostra il titolo come testo semplice.
 
 Una lezione con una sola sezione che contiene solo un video o una diapositiva (oltre a eventuali note o copioni) mostra quel contenuto multimediale più grande, così da risaltare.
 

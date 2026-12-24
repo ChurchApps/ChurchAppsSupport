@@ -51,13 +51,13 @@ description: "在 B1 Admin 中管理敬拜诗歌库：搜索并添加诗歌、�
 
 ### 来自 WorshipCommons 的免费诗歌 {#free-songs-from-worshipcommons}
 
-搜索结果中，除常规结果外，还可能出现 **WorshipCommons — free**（WorshipCommons — 免费）部分。这些是来自 [WorshipCommons](https://worshipcommons.org) 的、可直接用于主日礼拜的诗歌，已经过审核并获准用于敬拜。每个结果都会显示审核标识（例如 **Sunday-ready**（可用于主日））以及授权标识 -- **Free for worship**（免费用于敬拜）或 **Public domain**（公有领域），让你在添加之前就了解使用条款。
+搜索结果中，除常规结果外，还可能出现 **WorshipCommons — free**（WorshipCommons — 免费）部分。这些是来自 [WorshipCommons](https://worshipcommons.org) 的已发布诗歌，并已获准用于敬拜。最多列出 20 首，标题匹配的结果优先显示。每个结果都会显示审核标识（例如 **Sunday-ready**（可用于主日））以及授权标识 -- **Free for worship**（免费用于敬拜）或 **Public domain**（公有领域），让你在添加之前就了解使用条款。
 
-- 点击某个 WorshipCommons 结果即可将其添加到你的诗歌库，操作与常规搜索结果相同。添加后，该诗歌会带有一个指回其列表页的 **WorshipCommons** 外部链接。
+- 点击某个 WorshipCommons 结果即可将其添加到你的诗歌库，操作与常规搜索结果相同。其歌词、和弦和署名会被复制到编排中，并且该诗歌会带有一个指回其列表页的 **WorshipCommons** 外部链接。若无法读取乐谱，则不会添加任何内容，并显示"This song could not be added. Please try again."（无法添加此诗歌，请重试。）
 - 点击 **View on WorshipCommons**（在 WorshipCommons 上查看）可在新标签页中打开原始页面。
-- 如果您从 WorshipCommons 通过链接进入 B1 Admin 添加诗歌，**Songs** 页面会打开搜索对话框，并仅包含该诗歌。当链接中指定了调式时，结果会显示该调式，方便您在点击诗歌添加之前进行核对。在您点击诗歌之前，不会添加任何内容。
+- 如果您从 WorshipCommons 通过链接进入 B1 Admin 添加诗歌，**Songs** 页面会打开搜索对话框，并仅包含该诗歌。当链接中指定了调式时，结果会显示该调式，方便您在点击诗歌添加之前进行核对，并且编排会以该调式添加。在您点击诗歌之前，不会添加任何内容。
 
-只有通过 WorshipCommons 审核流程的诗歌才会显示在此处，因此其数量可能少于主诗歌数据库。
+该标识显示一首诗歌的资料齐全程度。并非每首诗歌都是 **Sunday-ready**（可用于主日），因此在使用其他诗歌之前，请先核对其歌词和和弦。
 
 如需浏览完整的 WorshipCommons 库、打印和弦谱或导出幻灯片，请参阅 [WorshipCommons 文档](../../worship-commons/index.md)。
 

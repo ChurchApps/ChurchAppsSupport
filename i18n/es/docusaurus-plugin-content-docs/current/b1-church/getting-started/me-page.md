@@ -31,7 +31,7 @@ Si no has iniciado sesión, verás "Inicia sesión para ver tu semana" y un bot�
 
 La sección **Próximos** muestra tus siguientes tres elementos en orden de fecha, cada uno con una etiqueta de tipo. Si tienes más, toca **Todos los próximos** para ver la lista completa (hasta doce elementos; cambia a **Calendario** para ver todo), y **Volver a Yo** para regresar.
 
-- **Servicio** -- Tus posiciones de voluntariado en los planes de servicio próximos, con la fecha y la hora de inicio del servicio en el que sirves (la hora en que se necesita a tu equipo cuando el plan tiene varios horarios de servicio, o solo la fecha si el plan no tiene horarios). Toca uno para abrir el plan.
+- **Servicio** -- Tus posiciones de voluntariado en los planes de servicio próximos, con la fecha y la hora de inicio del servicio en el que sirves (la hora en que se necesita a tu equipo cuando el plan tiene varios horarios de servicio, o solo la fecha si el plan no tiene horarios). Las posiciones que rechazaste no aparecen; siguen apareciendo en tu página Servicio. Toca una para abrir el plan.
 - **Inscripción** -- Eventos en los que te has [inscrito](../events/registering.md). Toca para ir a tus [inscripciones](../events/my-registrations.md).
 - **Evento** -- Próximos eventos de los grupos a los que perteneces. Toca uno para abrir los eventos del grupo.
 

@@ -76,7 +76,7 @@ Authorization: Bearer <token>
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/` | JWT | Donations.ViewSummary or Donations.Enter | 모든 헌금 묶음 목록. Donations.Enter만 있고 Donations.ViewSummary, Donations.View, Donations.Edit가 없으면 열린 묶음만 나열됨 |
+| GET | `/?startDate=` | JWT | Donations.ViewSummary or Donations.Enter | 모든 헌금 묶음 목록, 또는 `startDate`(`YYYY-MM-DD`, 아니면 `400`)를 주면 그 날짜 이후의 묶음만 나열. Donations.Enter만 있고 Donations.ViewSummary, Donations.View, Donations.Edit가 없으면 열린 묶음만 나열됨 |
 | GET | `/:id` | JWT | Donations.ViewSummary or Donations.Enter | ID로 헌금 묶음 가져오기. 같은 규칙: Donations.Enter만 있으면 닫힌 묶음은 `404` |
 | POST | `/` | JWT | Donations.Edit or Donations.Enter | 헌금 묶음 생성 또는 업데이트. Donations.Enter만 있는 경우 기존 묶음을 업데이트하려면 묶음이 열려 있어야 하며, 그렇지 않으면 `403 { "error": "This batch is closed." }`. 여기서 `status`는 무시되므로, 묶음을 저장해도 다시 열리지 않음 |
 | POST | `/:id/close` | JWT | Donations.Edit | 묶음 닫기: `status`를 `closed`로, `closedDate`를 현재 시각으로, `closedBy`를 호출자의 사용자 ID로 설정. 묶음을 반환 |
@@ -101,7 +101,7 @@ Authorization: Bearer <token>
 | POST | `/log` | Public | — | 헌금 기록. 본문: `{ donation, fundData }` |
 | POST | `/webhook/:provider` | Public | — | 결제 웹훅 이벤트 수신(Stripe, PayPal). `?churchId=` 필요 |
 | POST | `/retry/:donationId` | JWT | Donations.Edit | 실패한 게이트웨이 결제 다시 시도. 헌금의 상태가 `failed`이고 `transactionId`가 있어야 하며, 교회에는 재시도를 지원하는 게이트웨이(Stripe이며, 트랜잭션 ID가 `in_`으로 시작하는 실패한 구독 청구서에 한함)가 필요함. 게이트웨이에 청구서를 다시 결제하도록 요청하며, 이는 헌금자에게 청구함. 결제가 완료되면 헌금의 상태가 `complete`로 설정되고 응답은 `{ success: true }`. 헌금을 찾을 수 없으면 `404`; 그 밖의 거절이나 재시도 실패는 `{ error }`와 함께 `400` |
-| POST | `/refund/:donationId` | JWT | Donations.Edit | 게이트웨이 헌금을 전액 환불(부분 환불은 지원하지 않음). 헌금의 상태가 `complete`(또는 없음)이고 `transactionId`가 있어야 하며, 교회에는 환불을 지원하는 게이트웨이(트랜잭션 ID가 `ch_` 또는 `pi_`로 시작하는 경우 Stripe)가 필요함. 게이트웨이에 환불을 만들며, 이는 돈을 헌금자에게 돌려줌. 그다음 헌금의 상태를 `refunded`로 설정하고 `{ success: true, refundId }`를 반환. 헌금을 찾을 수 없으면 `404`; 그 밖의 거절이나 환불 실패는 `{ error }`와 함께 `400` |
+| POST | `/refund/:donationId` | JWT | Donations.Edit | 게이트웨이 헌금의 남은 금액을 모두 환불. 부분 환불은 게이트웨이 자체에서 이루어지며 웹훅을 통해 헌금에 반영됨([환불](../../architecture/giving.md#refunds) 참고). 헌금의 상태가 `complete`(또는 없음)이고 `transactionId`가 있어야 하며, 교회에는 환불을 지원하는 게이트웨이(트랜잭션 ID가 `ch_` 또는 `pi_`로 시작하는 경우 Stripe)가 필요함. 게이트웨이에 환불을 만들며, 이는 돈을 헌금자에게 돌려줌. 그다음 헌금의 상태를 `refunded`로 설정하고 `{ success: true, refundId }`를 반환. 헌금을 찾을 수 없으면 `404`; 그 밖의 거절이나 환불 실패는 `{ error }`와 함께 `400` |
 | POST | `/replay-stripe-events` | JWT | Donations.Edit | 날짜 범위의 Stripe 이벤트 다시 실행. 본문: `{ startDate, endDate, dryRun }` |
 | POST | `/fee` | Public | — | 거래 수수료 계산. 본문: `{ type, provider, gatewayId, amount, currency }`. `?churchId=` 필요. `provider` 또는 `gatewayId`가 있으면 `type: "ach"`는 은행(ACH) 수수료를, 그 밖의 `type` 또는 `type` 누락은 카드 수수료를 반환합니다. 둘 중 어느 것도 없으면 `type`은 `creditCard` 또는 `ach`여야 합니다 |
 | POST | `/captcha-verify` | Public | — | reCAPTCHA 토큰 확인. 본문: `{ token, churchId? }`. 사람으로 확인되면 `{ response: "human", pass }`를 반환하며, `pass`는 10분 동안 유효한 서명된 손님 헌금 통과 값임(`churchId`를 보내면 그 교회에만 유효) |

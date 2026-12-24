@@ -104,7 +104,8 @@ Zapier는 Zap을 켤 때 여기에서 자체 웹훅을 만들며(*Zapier — per
 | 그룹 | `group.created`, `group.updated`, `group.destroyed` |
 | 그룹 구성원 | `group.member.added`, `group.member.removed`, `group.member.requested`(누군가 그룹 가입을 요청함) |
 | 가구 | `household.created`, `household.updated`, `household.destroyed` |
-| 헌금 | `donation.created`, `donation.updated` |
+| 헌금 | `donation.created`, `donation.updated`, `donation.completed`(보류 중인 헌금이 확정될 때), `donation.refunded` |
+| 정기 헌금 | `subscription.created`, `subscription.cancelled` |
 | 출석 | `attendance.recorded`, `attendance.checkout` |
 | 세션 | `session.created` |
 | 양식 | `form.submission.created` |

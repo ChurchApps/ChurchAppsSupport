@@ -34,7 +34,7 @@ Cuando abres la página de inscripción de un evento, lo que ves depende del mom
 - **Abierta** -- Aparece el formulario de inscripción, con una barra que muestra cuántos lugares están ocupados (por ejemplo, "4 / 50 lugares ocupados") cuando el evento tiene un límite de capacidad.
 - **Inscripción no abierta** -- El período de inscripción todavía no ha comenzado. La página muestra la fecha de apertura, por ejemplo "Las inscripciones abren el 16 nov 2026". Vuelve a revisar en esa fecha.
 - **Cerrada** -- La página dice "Inscripción no abierta" y "Las inscripciones para este evento han cerrado." La fecha límite de inscripción ya pasó.
-- **Evento lleno** -- Se han ocupado todos los lugares disponibles: "Este evento ha alcanzado su capacidad de 50." (En el portal de miembros, los encabezados dicen "Inscripción no abierta" y "El evento está lleno".)
+- **Evento lleno** -- Cada persona ocupa un lugar, y se han ocupado todos los lugares disponibles: "Este evento ha alcanzado su capacidad de 50." (En el portal de miembros, los encabezados dicen "Inscripción no abierta" y "El evento está lleno".)
 - **Inscripción no disponible** -- La inscripción se desactivó para el evento ("La inscripción no está disponible para este evento.").
 
 :::tip

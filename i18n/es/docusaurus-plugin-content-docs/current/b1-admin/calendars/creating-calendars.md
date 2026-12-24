@@ -150,7 +150,7 @@ Puede habilitar la inscripción para cualquier evento del calendario para que lo
 1. Haga clic en un evento existente del calendario (créelo primero si es necesario) y haga clic en **Gestionar inscripciones**. Se abre la página de inscripción del evento. (El botón **Activar inscripción** en la página **Inscripciones** lo lleva a sus calendarios para elegir un evento.)
 2. Haga clic en **Editar configuración** y luego active **Habilitar inscripción** en la tarjeta **Configuración de inscripción**.
 3. Configure las opciones de inscripción:
-   - **Capacidad** (opcional) -- Establezca un número máximo de inscripciones. Déjelo en blanco para ilimitado.
+   - **Capacidad** (opcional) -- Establezca el número máximo de personas. Todas las personas de una inscripción cuentan, así que una familia de cuatro ocupa cuatro lugares. Déjelo en blanco para ilimitado.
    - **Se abre la inscripción** -- La fecha y hora en que la inscripción queda disponible.
    - **Se cierra la inscripción** -- La fecha y hora en que la inscripción se cierra.
    - **Etiquetas** -- Etiquetas separadas por comas (por ejemplo, "jóvenes, retiro, VBS") para ayudar a categorizar los eventos con inscripción.

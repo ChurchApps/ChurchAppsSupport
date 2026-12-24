@@ -34,7 +34,7 @@ Quando apri la pagina di iscrizione di un evento, ciò che vedi dipende dai temp
 - **Aperte** -- Compare il modulo di iscrizione, con una barra che indica quanti posti sono occupati (ad esempio, "4 / 50 posti occupati") quando l'evento ha un limite di capienza.
 - **Iscrizioni non ancora aperte** -- La finestra di iscrizione non è ancora iniziata. La pagina mostra la data di apertura, ad esempio "Le iscrizioni si aprono il 16 nov 2026". Ricontrolla in quel momento.
 - **Chiuse** -- La pagina dice "Iscrizioni non aperte" e "Le iscrizioni per questo evento sono chiuse." La scadenza per le iscrizioni è passata.
-- **Evento completo** -- Tutti i posti disponibili sono stati occupati: "Questo evento ha raggiunto la capienza di 50." (Nel portale membri i titoli dicono "Iscrizioni non aperte" ed "Evento completo".)
+- **Evento completo** -- Ogni persona occupa un posto, e tutti i posti disponibili sono stati occupati: "Questo evento ha raggiunto la capienza di 50." (Nel portale membri i titoli dicono "Iscrizioni non aperte" ed "Evento completo".)
 - **Iscrizioni non disponibili** -- Le iscrizioni sono state disattivate per l'evento ("Le iscrizioni non sono disponibili per questo evento.").
 
 :::tip

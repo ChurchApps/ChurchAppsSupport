@@ -37,6 +37,7 @@ Batayang path: `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Magpadala sa bawat boluntaryong nakatakda sa saklaw ng petsa ng isang serving-schedule notification, na ipinadala sa email bilang buod ng kanilang mga takda (plan, petsa, at mga posisyon). Body: `{ startDate, endDate, ministryId, planTypeId? }`; kailangan ang unang tatlo (400). Sakop ang Accepted at Unconfirmed na takda, isang mensahe bawat tao, hanggang 200 tao lamang. Nagbabalik ng `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | I-text ang bawat boluntaryong nakatakda sa saklaw ng petsa sa pamamagitan ng texting provider ng simbahan. Body: `{ startDate, endDate, ministryId, planTypeId?, message }` (hanggang 1600 character ang message; nireresolba ang mga merge field para sa bawat tatanggap). Nagbabalik ng mga bilang ng preview kasama ang `recipientCount`, `successCount`, `failCount`, at `error` (`no_provider` o `insufficient_credits`) kapag huminto nang maaga ang pagpapadala |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Ilabas ang mga bagong Unconfirmed at hindi pa na-notify na takda ng plan sa pamamagitan ng confirmation workflow nito: minamarkahan ang bawat isa bilang na-notify at nagsisimula ng isang workflow card bawat takda. Walang laman na body; nagbabalik ng `{ issued }`. Nabibigo maliban kung na-publish na ang plan (hindi `prepared`), may aktibong `confirmationWorkflowId` na may kahit isang hakbang, at hindi pa lumilipas ang response deadline nito |
+| POST | `/:id/sendRequests` | JWT | Plan edit | Abisuhan ang lahat sa nai-publish na plano na hindi pa natatanong, isang notification bawat tao na naglilista ng lahat ng posisyon nila. Hindi pinapansin ang body, at nilalaktawan ang mga taong tumanggi. Nagbabalik ng `{ sent, failed, unsaved }`. `400` kapag ang plano ay naka-penciled in o gumagamit ng confirmation workflow (gamitin ang `/:id/issueRequests`); `404` kapag walang ganoong plano |
 | POST | `/autofill/:id` | JWT | Plan edit | Awtomatikong punan ang mga takda ng boluntaryo para sa isang plan. Body: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | I-undo ang pinakahuling auto-fill ng plan: binubura ang mga takdang nilikha ng run na iyon na Unconfirmed pa rin at binubura ang `lastAutofillRunId` ng plan. Nagbabalik ng `{ removed }` (0 kapag walang run na ia-undo) |
 | DELETE | `/:id` | JWT | Plan edit | Burahin ang plan at lahat ng kaugnay na oras, takda, posisyon, at plan item |
@@ -152,7 +153,7 @@ Batayang path: `/doing/times`
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | Ilista ang lahat ng oras ng simbahan |
+| GET | `/all?startDate=&endDate=` | JWT | — | Ilista ang mga oras ng simbahan. Kapag may `startDate` at `endDate` (ISO timestamp, pareho o wala sa dalawa), ang mga oras lamang na nagsasapawan sa saklaw na iyon; `400` kapag alinman ang nawawala o hindi petsa |
 | GET | `/:id` | JWT | — | Kunin ang oras ayon sa ID |
 | GET | `/plans?planIds=` | JWT | — | Kunin ang mga oras para sa maraming plan ayon sa mga plan ID na pinaghihiwalay ng kuwit |
 | GET | `/plan/:planId` | JWT | — | Kunin ang lahat ng oras ng isang plan |
@@ -239,6 +240,7 @@ Ang task na may `workflowId` ay isang workflow card (tingnan ang [Workflows](#wo
 | GET | `/` | JWT | — | Kunin ang mga bukas na task ng kasalukuyang user |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Kunin ang task ayon sa ID |
 | GET | `/:id/contact` | JWT | Can view the card | Impormasyon ng contact para sa taong tinutukoy ng workflow card: `{ personId, displayName, mobilePhone, email }`. Nagpapahintulot sa nakatalagang tumatawag na walang People access na maabot ang tao |
+| GET | `/open` | JWT | Tasks.View | Bawat bukas na task sa simbahan na hindi workflow card, ayon sa `taskNumber` |
 | GET | `/closed` | JWT | — | Kunin ang mga sarado nang task ng kasalukuyang user |
 | GET | `/timeline?taskIds=` | JWT | — | Kunin ang timeline data para sa mga task ayon sa mga task ID na pinaghihiwalay ng kuwit |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Kunin ang directory update task para sa isang tao |
@@ -453,6 +455,17 @@ Ang mga signage screen ay mga device ng simbahan na nakarehistro sa FreePlay app
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: ang zone kung saan binabasa ang mga oras ng entry ng iskedyul (ng simbahan, kung wala ay ng campus nito, kung wala ay `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | Ang playback manifest na dina-download ng screen: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. Ang `occurrences` ay ang iskedyul ng screen group para sa susunod na 7 araw na may naresolbang overlap (`[{ id, title, start, end, endBehavior, items }]`), ang `fallback` ay ang mga item ng default playlist ng grupo, at ang `rev` ay hash ng content para sa pagtukoy ng pagbabago. Bawat item ay may `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, opsyonal na request `headers`, at `resolve` (`url`, o `lan` para sa media na hinahanap ng screen sa lokal nitong network). Kailangan ang header na `x-device-secret` (401); 404 kapag hindi nakatalaga ang device sa screen group o wala na ang grupo |
 | POST | `/status/:deviceId` | Public | — | Mag-ulat ng status ng screen. Ang JSON body ay iniimbak bilang `status` ng device at ina-update ang `lastActiveDate` nito. Kailangan ang header na `x-device-secret` (401) |
+
+## Screen Readiness {#screen-readiness}
+
+Base path: `/doing/screenReadiness`
+
+Mga setting para sa opt-in na Saturday email na naglilista ng mga screen na hindi handa para sa Linggo.
+
+| Paraan | Path | Auth | Permission | Paglalarawan |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. Ang `people` ay naglilista ng mga maaaring piliin, bilang `[{ id, displayName }]`: lahat ng may Plans.Edit, mga church admin, at ang tumatawag |
+| POST | `/` | JWT | Plans.Edit | I-save ang mga setting. Body: `{ enabled, personIds }`. Ang mga id na wala sa `people` ay inaalis. Nagbabalik ng na-save na `{ enabled, personIds }`; `400` kapag `enabled` ay true at wala nang natitirang tao |
 
 ## Screen Groups
 

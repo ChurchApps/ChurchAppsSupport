@@ -79,7 +79,7 @@ Exporte von der Liedseite verwenden die Originaltonart des Liedes und die Standa
 
 ## WorshipCommons-Lieder zu B1 hinzufügen
 
-Wenn deine Gemeinde Gottesdienste in B1 Admin plant, musst du nichts herunterladen. Sonntagsbereite Lieder von WorshipCommons erscheinen in der Liedsuche von B1 Admin unter **WorshipCommons — kostenlos**. Klicke auf eines, um es deiner Liedbibliothek hinzuzufügen; es bleibt mit seiner WorshipCommons-Seite verknüpft.
+Wenn deine Gemeinde Gottesdienste in B1 Admin plant, musst du nichts herunterladen. Veröffentlichte WorshipCommons-Lieder erscheinen in der Liedsuche von B1 Admin unter **WorshipCommons — kostenlos**. Klicke auf eines, um es mit Text und Akkorden deiner Liedbibliothek hinzuzufügen; es bleibt mit seiner WorshipCommons-Seite verknüpft.
 
 Die Schritte findest du unter [Lieder in B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons).
 

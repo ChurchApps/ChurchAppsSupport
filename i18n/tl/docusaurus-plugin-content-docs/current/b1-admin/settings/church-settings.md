@@ -71,9 +71,18 @@ Itinatakda ng dropdown na **Time Zone** sa seksyong **Church Information** ang t
 
 Ginagamit ng B1 ang time zone na ito para sa mga oras na sakop ng buong simbahan, gaya ng mga paalala sa event at mga iskedyul sa iyong [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md) TV. Ang [mga check-in schedule](../attendance/setup.md#setting-a-check-in-schedule) ay sinusukat muna sa time zone ng [campus](./campuses.md) ng serbisyo, at ginagamit lamang ang time zone ng simbahan kapag walang time zone ang campus na iyon. Kung nasa iisang time zone ang lahat ng campus mo, itakda ito sa simbahan at sa bawat campus.
 
+Nakakaapekto rin ang time zone sa araw kung kailan nangyayari ang mga bagay:
+
+- **Check-in** -- ang "ngayon" sa kiosk o sa B1.church app ay ang petsa kung kailan nagaganap ang serbisyo.
+- **Online gifts** -- ang handog ay tinatandaan ng petsa ng kalendaryo kung kailan ito ginawa sa time zone ng iyong simbahan, kaya ang handog na naibigay nang huli sa Disyembre 31 ay mabibilang sa taong iyon. Kung walang time zone ang simbahan, gagamitin ng B1 ang time zone ng iyong unang campus, at pagkatapos ay US Eastern time.
+
+:::tip
+Kung nasa labas ng Americas ang iyong simbahan, siguraduhing may time zone na nakatakda. Kung wala, gagamit ang B1 ng UTC para magpasya kung aling araw kabilang ang check-in o online na handog.
+:::
+
 ## Region (Format ng Petsa at Telepono) {#region-date-and-phone-format}
 
-Kinokontrol ng setting na **Region** kung paano isinusulat ang mga petsa at oras sa buong B1. Bilang default, gumagamit ang mga petsa ng format ng United States (halimbawa, "Sep 28, 2026" at "9/28/2026"). Maaaring lumipat sa sarili nilang format ang mga simbahang nasa labas ng US -- halimbawa, kung pipiliin ang English (United Kingdom), "28 Sept 2026" at "28/09/2026" ang lalabas.
+Kinokontrol ng setting na **Region** kung paano isinusulat ang mga petsa at oras sa buong B1. Bilang default, gumagamit ang mga petsa ng format ng United States (halimbawa, "Sep 28, 2026" at "9/28/2026"); hanggang pumili ang iyong simbahan ng region, ipinapakita ng B1 Admin ang mga petsang Dutch sa mga staff na nakatakda sa Dutch ang browser. Maaaring lumipat sa sarili nilang format ang mga simbahang nasa labas ng US -- halimbawa, kung pipiliin ang English (United Kingdom), "28 Sept 2026" at "28/09/2026" ang lalabas.
 
 1. Sa pahinang Settings, i-click ang **Region** sa listahan sa kaliwa, pagkatapos i-click ang **Edit** sa seksyong **Region**.
 2. Piliin ang iyong rehiyon mula sa dropdown na **Region**. Nagpapakita ang bawat opsyon ng sample na petsa para makita mo kung paano eksaktong lalabas ang mga petsa. Kabilang sa mga pagpipilian ang English (United States, United Kingdom, Australia, Canada), German (Germany), French (France), Spanish (Spain, Mexico), Portuguese (Brazil), Dutch (Netherlands), at Hungarian (Hungary).

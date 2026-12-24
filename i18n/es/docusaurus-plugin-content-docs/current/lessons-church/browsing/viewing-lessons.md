@@ -59,7 +59,7 @@ Dentro de una sección, las **acciones** se ejecutan en orden. El proveedor asig
 - **Say** -- Guion o puntos de conversación para leer en voz alta, mostrados en burbujas de diálogo.
 - **Do** -- Instrucciones o actividades físicas por realizar, mostradas como lista de verificación.
 - **Note** -- Información de contexto o consejos para el voluntario, que no se leen en voz alta.
-- **Reproducir** -- Un video o una diapositiva. Muestra una miniatura, la duración cuando se conoce y un título. Haga clic para previsualizarla: los videos se abren en una ventana **Vista previa de video**, y las imágenes en una ventana **Vista previa de diapositiva**. Haga clic en **Cerrar** para volver a la lección. Otros tipos de archivo se abren directamente en el navegador, y una acción de reproducción cuyo archivo falta muestra su título como texto sin formato.
+- **Reproducir** -- Un video o una diapositiva. Muestra una miniatura, la duración cuando se conoce y un título. Haga clic para previsualizarla: los videos se abren en una ventana **Vista previa de video**, y las imágenes en una ventana **Vista previa de diapositiva**. Un conjunto de diapositivas muestra cuántas tiene, y su vista previa recorre todas. Haga clic en **Cerrar** para volver a la lección. Otros tipos de archivo se abren directamente en el navegador, y una acción de reproducción cuyo archivo falta muestra su título como texto sin formato.
 
 Una lección con una sola sección que es solo un video o una diapositiva (más las notas o el guion) muestra ese medio más grande, para que destaque.
 

@@ -81,6 +81,18 @@ Questi account sono solo per uso locale. Non esporre mai il server di sviluppo a
 
 Arresta il server di sviluppo prima di eseguire un comando che apre gli stessi dati. Un solo processo alla volta può usarli.
 
+## Ottenere un token per gli strumenti da riga di comando {#cli-token}
+
+Per chiamare l'API ospitata da uno script o dal terminale, il repository Api include un programma di supporto autonomo che ti fa accedere tramite il browser e stampa un token di accesso. Richiede Node 20 o successivo e nessun pacchetto.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Indica gli [ambiti](./api-keys.md#scopes) di cui il tuo strumento ha bisogno, oppure passa `--full-access` per tutto ciò che puoi fare in quella chiesa. Aggiungi `--no-browser` per stampare il link di accesso invece di aprirlo. Il token è un segreto, quindi non scriverlo in un log o in un file. Per qualcosa che viene eseguito senza supervisione, usa invece una [chiave API](./api-keys.md).
+
 ## Deployment
 
 L'ambiente di staging è stato dismesso. L'API viene distribuita all'ambiente demo a ogni push su `main` e in produzione tramite il workflow manuale **Deploy Prod**. Entrambi aggiornano prima i worker del database quando una release modifica lo schema. Vedi [Deployment delle API](../deployment/apis.md) per i dettagli.

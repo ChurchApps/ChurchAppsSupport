@@ -58,9 +58,12 @@ La auditoría es **activada de forma predeterminada para cada verbo que muta en 
 
 ### Redacción de secretos y límites de tamaño
 
-Antes de que cualquier carga útil de `details` se almacene, `AuditLogHelper.capDetails()` ejecuta `sanitizeValue()` sobre ella:
+Antes de que cualquier carga útil de `details` se almacene, `AuditLogHelper.capDetails()` ejecuta `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) sobre ella:
 
-- **Las claves secretas se redactan.** Cualquier campo cuyo nombre en minúsculas esté en `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) se reemplaza con `"[redacted]"`.
+- **Las claves secretas se redactan.** `isSensitiveName()` compara los nombres de los campos sin distinguir mayúsculas ni separadores, así que `api_key`, `apiKey` y `API-KEY` son el mismo campo. Cualquier nombre que contenga una parte sensible (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), que termine en un código como `authCode` o `securityCode`, o que sea exactamente `pin`, `otp` o `auth`, se reemplaza con `"[redacted]"`. Si agregas un campo que contiene un secreto, nómbralo para que coincida, o amplía el patrón.
+- **Las configuraciones secretas se redactan según su clave.** Una fila de configuración indica el secreto en `keyName` y lo guarda en `value`, así que `value` se redacta cuando `keyName` es sensible.
+- **Las rutas de la cuenta solo registran ids.** Las rutas de contraseña, correo y MFA se excluyen de la fila automática y escriben sus propias filas de seguridad, así que las credenciales nunca llegan a la ruta genérica.
+- **Las filas antiguas se limpian.** El trabajo nocturno `scrubCredentials()` aplica las mismas reglas a las filas escritas antes de ellas. Deshacer omite cualquier valor `[redacted]` en lugar de volver a escribirlo.
 - **Los escalares enormes se eliminan.** Cualquier `data:` URI o cadena de más de 4 KB (fotos base64, blobs) se convierte en `"[stripped]"`.
 - **Las filas de tamaño excesivo se limitan.** Si el JSON serializado supera ~64 KB, toda la carga útil se reemplaza con `{ truncated: true }`. Las filas truncadas aún son visibles — pero **no se pueden deshacer** (no hay imagen anterior/posterior para restaurar).
 

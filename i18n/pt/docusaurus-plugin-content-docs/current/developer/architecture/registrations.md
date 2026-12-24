@@ -33,7 +33,7 @@ A inscrição nativa em eventos vive no módulo de conteúdo e, desde a onda de 
 Três regras valem para toda a pilha:
 
 1. **O servidor define o preço.** Os clientes enviam ids de tipos, ids de opções e quantidades; `RegistrationPricingHelper.computeTotal()` calcula o total no servidor, e os cupons são revalidados no momento da cobrança. Um valor enviado pelo cliente nunca é confiável.
-2. **A capacidade é aplicada de forma atômica no momento da inserção.** Toda inserção limitada por capacidade usa uma instrução `INSERT … SELECT … FROM dual WHERE (contagem de linhas ativas) < capacidade`, de modo que duas inscrições simultâneas não conseguem pegar a última vaga. As contagens são derivadas do status (`pending`/`confirmed`), nunca armazenadas.
+2. **A capacidade é aplicada de forma atômica no momento da inserção.** Toda inserção limitada por capacidade coloca a contagem na própria instrução `INSERT … SELECT … FROM dual WHERE …`, de modo que duas inscrições simultâneas não conseguem pegar a última vaga. A capacidade de um evento conta **pessoas**, não inscrições. As contagens são derivadas do status (`pending`/`confirmed`), nunca armazenadas.
 3. **Os pagamentos usam os trilhos de doação.** `RegistrationController` chama o `GatewayService.processCharge` compartilhado com o gateway configurado da igreja — o mesmo provedor abstrato, modelo de tokenização e tratamento de SCA das doações.
 
 ## Modelo de dados (`Api/src/modules/content`)
@@ -70,11 +70,11 @@ Tudo fica em `/content/registrations` (`controllers/RegistrationController.ts`),
 | `POST /types`, `DELETE /types/:id` (o mesmo para `/selections`, `/coupons`) | `registrations.edit` | CRUD de configurações da equipe |
 | `POST /coupons/validate` | público | Validação inline do código de desconto durante o assistente |
 | `GET /coupons/event/:eventId` | equipe | Cupons com contagens de usos |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | equipe · público | Lista de inscritos; contagem de ativos para exibir a capacidade |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | equipe · público | Lista de inscritos; `{ count }`, o número de pessoas em inscrições ativas, para exibir a capacidade |
 | `GET /event/:eventId/household` | autenticado | `{ personIds }`: quais membros do próprio domicílio do chamador já estão em uma inscrição ativa do evento (alimenta as marcas **Já inscrito** do assistente) |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | Envia e-mail a todo inscrito ativo que deve dinheiro; retorna `{ sent }` |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | autenticado | Minhas inscrições, detalhe, histórico de pagamentos |
-| `PUT /:id` | dono/equipe | Edição pós-envio — substitui os membros e as escolhas de opções com novas verificações atômicas de capacidade, recalcula `totalAmount`; nunca cobra nem reembolsa automaticamente. Um corpo somente com `formSubmissionId` ou `notes` não recalcula o preço (usado por **Responder perguntas**) |
+| `PUT /:id` | dono/equipe | Edição pós-envio — substitui os membros e as escolhas de opções com novas verificações atômicas de capacidade (409 `status: "full"` quando a edição acrescenta pessoas além da capacidade do evento), recalcula `totalAmount`; nunca cobra nem reembolsa automaticamente. Um corpo somente com `formSubmissionId` ou `notes` não recalcula o preço (usado por **Responder perguntas**) |
 | `POST /:id/pay` | dono/equipe | "Concluir pagamento": cobra `totalAmount − amountPaid` (409 enquanto `waitlisted`), confirma uma inscrição `pending` assim que paga integralmente |
 | `POST /:id/payments` | `registrations.edit` | Registra um pagamento offline (`cash` / `check` / `other`) |
 | `POST /:id/refunds` | `registrations.edit` | Registra um reembolso offline (sem chamada ao gateway) |
@@ -99,17 +99,16 @@ O assistente chama `POST /coupons/validate` para o retorno inline, mas `register
 
 ## O idioma atômico de capacidade
 
-Toda inserção limitada por capacidade é segura contra concorrência sem transações nem travas, pois a verificação de capacidade faz parte do próprio `INSERT`. No nível do evento (`RegistrationRepo.atomicInsertWithCapacityCheck`):
+Toda inserção limitada por capacidade torna a verificação de capacidade parte do próprio `INSERT`. A capacidade do evento conta pessoas: cada linha de participante, mais o inscrito quando nenhuma linha pode ser ele (`helpers/registrationPeople.ts`, com a mesma regra em SQL em `RegistrationRepo`). As linhas de participantes são salvas na mesma `withChurchTransaction` da inscrição, porque elas formam a contagem contra a qual a próxima inscrição será verificada. No nível do evento (`RegistrationRepo.atomicInsertWithCapacityCheck`):
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-Zero linhas afetadas significa "na capacidade máxima". O mesmo idioma protege as inserções por tipo (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, contando membros unidos a inscrições ativas) e as quantidades por opção (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, usando `COALESCE(SUM(quantity),0) + ? <= capacity`). Quando alguma inserção de membro ou de opção falha no meio da inscrição, o controller desfaz a inscrição parcial com `deleteCascade()` e informa qual tipo ou opção esgotou.
+Zero linhas afetadas significa que o grupo inteiro não cabe. Um evento que já está acima da capacidade mantém todos que estão nele e não admite ninguém novo até a contagem cair. O mesmo idioma protege as inserções por tipo (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, contando membros unidos a inscrições ativas) e as quantidades por opção (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, usando `COALESCE(SUM(quantity),0) + ? <= capacity`). Quando alguma inserção de membro ou de opção falha no meio da inscrição, o controller desfaz a inscrição parcial com `deleteCascade()` e informa qual tipo ou opção esgotou.
 
 ## Fluxo de pagamento {#payment-flow}
 
@@ -123,6 +122,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 ```
 
 A tokenização acontece no navegador exatamente como nas doações (veja [Doações](./giving.md)) — o assistente reutiliza o registro de provedores de pagamento do apphelper, de modo que membros conectados podem pagar com cartões salvos e convidados tokenizam um novo cartão. O controller espelha as particularidades dos provedores do `DonateController` (ids de método de pagamento `pm-{id}` do Kingdom Funding, respostas SCA `requires_action` do Stripe devolvidas ao cliente sem registrar um pagamento). Uma cobrança bem-sucedida grava uma linha em `registrationPayments` (tipo `charge`), incrementa `amountPaid` e confirma a inscrição. Reembolsos são tratados na seção Pagamentos offline e reembolsos, abaixo; uma inscrição paga cancelada mantém suas linhas de pagamento.
+
+**Cada pagamento é creditado uma vez.** A cobrança é marcada com o id da inscrição e seu tipo (`signup` ou `balance`) e enviada com uma chave de idempotência. `RegistrationCreditHelper.credit` então reivindica uma linha do livro-razão por `transactionId`, de modo que o primeiro a chegar, a resposta do checkout ou o webhook do gateway, credita a inscrição e o outro não faz nada. É assim também que um pagamento que precisou de 3-D Secure, ou cujo navegador foi fechado cedo demais, ainda conclui a inscrição. Uma reivindicação inacabada por 2 minutos pode ser assumida por outro processo.
+
+`pay` mantém uma reserva enquanto cobra: uma segunda tentativa recebe um 409 ("Outro pagamento desta inscrição está em andamento"), e um pagamento já usado em outro lugar também é recusado com 409. A moeda sempre vem do gateway da igreja, nunca da requisição.
 
 Os dois pontos de entrada passam pelo mesmo caminho de código: `register` (pagamento na inscrição) e `pay` (pagamento do saldo / conclusão da lista de espera). No cadastro, `register` cobra `computeDueNow()`, e não o total; assim, uma inscrição com tipos de sinal é confirmada com saldo ainda devido, e `pay` cobra depois o que restar.
 
@@ -154,18 +157,18 @@ Todas as três rejeitam uma linha idêntica reenviada em até 60 segundos como e
 
 ## Cancelamento, restauração e exclusão {#cancellation-restore-and-delete}
 
-- **Cancelar** (`POST /:id/cancel`). O inscrito ou a equipe com `registrations.edit`; um inscrito é recusado com 403 quando `allowSelfCancel` do evento é `false`. Linhas já canceladas retornam 400, então a transição acontece uma única vez: o status vira `cancelled`, `cancelledDate` é definido, `registration.cancelled` é emitido por `WebhookDispatcher` com a mesma forma de `registration.created` (também exposto como o gatilho de fluxo de trabalho "Evento · Inscrição cancelada" em `EventTriggerHelper`), o e-mail de cancelamento é enviado e a inscrição mais antiga da lista de espera é promovida. As linhas de pagamento são mantidas.
+- **Cancelar** (`POST /:id/cancel`). O inscrito ou a equipe com `registrations.edit`; um inscrito é recusado com 403 quando `allowSelfCancel` do evento é `false`. Linhas já canceladas retornam 400, então a transição acontece uma única vez: o status vira `cancelled`, `cancelledDate` é definido, `registration.cancelled` é emitido por `WebhookDispatcher` com a mesma forma de `registration.created` (também exposto como o gatilho de fluxo de trabalho "Event · Registration Cancelled" em `EventTriggerHelper`), o e-mail de cancelamento é enviado e as inscrições em lista de espera são promovidas para as vagas liberadas. As linhas de pagamento são mantidas.
 - **Restaurar** (`POST /:id/restore`, `registrations.edit`). Somente a partir de `cancelled`. Verifica, nesta ordem: ninguém na inscrição está em outra inscrição ativa (409 `already-registered`); capacidade do evento via `RegistrationRepo.restoreWithCapacityCheck`, uma atualização atômica no mesmo estilo do idioma de inserção (409 `event-full`); depois a capacidade por tipo e o `maxUses` do cupom, desfazendo a restauração com 409 `type-full` ou `coupon-max-uses` se algum estiver excedido. O status restaurado é `pending` quando há saldo devido e `confirmed` caso contrário, e `cancelledDate` é limpo. A restauração não promove nem envia e-mail.
 - **Excluir** (`DELETE /:id`, `registrations.edit`). Recusado com 409 `registration-has-payments` quando a inscrição tem qualquer linha em `registrationPayments`, para que o livro-razão nunca seja apagado; a equipe cancela em vez disso. Caso contrário, `deleteCascade()` e promoção da lista de espera.
 
 ## Ciclo de vida da lista de espera
 
-Quando o evento está lotado e a flag `waitlistEnabled` do evento está ativa, `register` salva o grupo como `waitlisted` (pulando as verificações de capacidade) e envia o e-mail de confirmação normal, marcado como vaga na lista de espera. A promoção acontece de três formas — `cancel`, `delete` e o endpoint de equipe `promote` — todas convergindo para `RegistrationRepo.promoteFromWaitlist`, que escolhe a linha mais antiga da lista de espera e a muda de forma atômica:
+Quando o evento não tem espaço para o grupo inteiro e a flag `waitlistEnabled` do evento está ativa, `register` salva o grupo como `waitlisted` (pulando as verificações de capacidade) e envia o e-mail de confirmação normal, marcado como vaga na lista de espera. A promoção acontece em `cancel`, `delete`, em uma edição que remove pessoas e no endpoint de equipe `promote`, todos convergindo para `RegistrationRepo.promoteFromWaitlist`, que escolhe a inscrição que está esperando há mais tempo e que cabe, e a muda de forma atômica. Cancelamentos, exclusões e edições que removem pessoas continuam promovendo até que tantas pessoas tenham entrado quanto saíram:
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…contagem ativa do evento…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 A proteção `status='waitlisted'` impede que promoções concorrentes promovam a mesma linha duas vezes, e a subconsulta de capacidade impede que uma promoção venda mais do que a capacidade. As linhas promovidas ficam em `pending` — não em `confirmed` — porque um saldo ainda pode ser devido; `RegistrationHelper.sendWaitlistAvailabilityEmail` avisa o inscrito de que a vaga abriu e, quando `totalAmount − amountPaid > 0`, leva à página `/mobile/registrations` do B1 da igreja (Minhas inscrições), montada a partir do `B1AppRoot` e do subdomínio da igreja. Pagar (ou não ter saldo) confirma a inscrição.

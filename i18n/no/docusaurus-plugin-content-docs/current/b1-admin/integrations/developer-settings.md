@@ -104,7 +104,8 @@ Hendelsene er gruppert etter posten de beskriver:
 | Grupper | `group.created`, `group.updated`, `group.destroyed` |
 | Gruppemedlemmer | `group.member.added`, `group.member.removed`, `group.member.requested` (noen ber om å bli med i en gruppe) |
 | Husstander | `household.created`, `household.updated`, `household.destroyed` |
-| Gaver | `donation.created`, `donation.updated` |
+| Gaver | `donation.created`, `donation.updated`, `donation.completed` (en ventende gave blir klarert), `donation.refunded` |
+| Gjentakende gaver | `subscription.created`, `subscription.cancelled` |
 | Oppmøte | `attendance.recorded`, `attendance.checkout` |
 | Økter | `session.created` |
 | Skjemaer | `form.submission.created` |

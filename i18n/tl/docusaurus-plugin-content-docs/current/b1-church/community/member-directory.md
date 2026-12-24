@@ -35,6 +35,10 @@ Ang mga taong may membership status na **Inactive** o **Deceased** ay hindi kail
 
 Nakapangkat ang mga miyembro sa ilalim ng mga heading ng letra (A, B, C, at iba pa) ayon sa unang letra ng kanilang apelyido (o ng huling salita ng kanilang display name kapag walang nakatalang apelyido), at inaayos ayon sa apelyido at pagkatapos ay unang pangalan sa bawat letra. Ang mga pangalang hindi nagsisimula sa letra ay nakalista sa ilalim ng **Other** sa dulo. Ipinapakita ng bawat entry ang larawan, display name, at membership status ng miyembro, kaya madali itong sulyapan sa listahan. Kung walang tumugma sa iyong paghahanap, makikita mo ang "No members found".
 
+## Pag-browse Ayon sa Household {#browsing-by-household}
+
+Gamitin ang switch na **People** / **Households** para ilista ang mga pamilya sa halip na mga indibidwal. Ipinapakita ang isang household kasama ang mga pangalan ng mga miyembro nito, gaya ng "Clark, Donald & Carol", at mahahanap ito ng search box sa pamamagitan ng pangalan ng kahit sinong miyembro. I-tap ang isa para makita ang address at mga miyembro nito, kasama ang mga link para tumawag o mag-email sa kanila. Tanging ang mga taong inilista ng iyong simbahan sa directory ang kasama. Pinipili ng iyong simbahan kung aling listahan ang unang bubukas.
+
 ## Pagtingin sa Profile ng Miyembro {#viewing-a-member-profile}
 
 I-tap ang sinumang miyembro sa listahan para buksan ang kanilang profile. Ipinapakita ng profile ang pangalan, larawan, at membership status ng miyembro, kasama ang mga button na **Message** para sa kanila, **Call** (ang kanilang mobile phone, o home phone kung walang mobile number), o magpadala ng **Text** (mobile phone lang) kapag available ang impormasyong iyon. Sa ibaba nito, ipinapakita ng seksyong **Contact Information** ang mga detalyeng pinili ng iyong simbahan at ng miyembro na ibahagi, gaya ng email, telepono, at address, at inililista ng **Household Members** ang ibang tao sa kanilang sambahayan. I-tap ang email address para sumulat ng email sa kanila, o ang address para buksan ito sa Google Maps. Kung wala silang ibinahaging detalye ng contact sa iyo, makikita mo ang "Contact info not available"; ang taong nagtago ng sarili sa directory ay magpapakita ng mensaheng iyon nang walang anumang button na **Message**, **Call**, o **Text**. Ang profile na wala na ay magsasabing "Person Not Found" kasama ang link na **Back to Community**.
@@ -48,5 +52,5 @@ Ang impormasyong nakikita sa bawat profile ay nakadepende sa mga setting ng priv
 :::
 
 :::info
-Nananatiling nakikita sa directory ang mga miyembrong nasa ilalim ng [pinakamababang edad para sa pribadong mensahe](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) ng iyong simbahan, pero hindi available ang opsyong magpadala sa kanila ng pribadong mensahe.
+Nananatiling nakikita sa directory ang mga miyembrong nasa ilalim ng [pinakamababang edad para sa pribadong mensahe](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) ng iyong simbahan, pero hindi available ang opsyong magpadala sa kanila ng pribadong mensahe. Ganoon din para sa sinumang hindi tumatanggap ng pribadong mensahe.
 :::

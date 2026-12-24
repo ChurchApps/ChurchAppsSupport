@@ -96,6 +96,10 @@ Stesso pulsante **Invia evento di prova**: Discord mostra il messaggio nel canal
 | `household.destroyed` | 🏠 Un nucleo familiare è stato rimosso |
 | `donation.created` | 💝 Nuova donazione: 50,00 $ da Jordan Rivera |
 | `donation.updated` | 💝 Donazione aggiornata: 75,00 $ da Jordan Rivera |
+| `donation.completed` | 💝 Donazione incassata: $50.00 da Jordan Rivera |
+| `donation.refunded` | ↩️ Donazione rimborsata: $50.00 da Jordan Rivera |
+| `subscription.created` | 🔁 Nuova donazione ricorrente: $50.00 da Jordan Rivera |
+| `subscription.cancelled` | 🔁 Donazione ricorrente interrotta per Jordan Rivera |
 | `attendance.recorded` | ✅ Presenza registrata per Jordan Rivera |
 | `session.created` | 📋 Nuova sessione di presenze creata per Studio biblico del martedì |
 | `form.submission.created` | 📝 Ricevuta una nuova risposta al modulo: Scheda di contatto |

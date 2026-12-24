@@ -27,7 +27,9 @@ Sobald Sie Ihren Haushalt überprüft und gegebenenfalls Gruppenzuweisungen vorg
 
 Mehr ist nicht nötig. Die Anwesenheit Ihrer Familie wurde erfasst.
 
-Wenn eine der ausgewählten Personen heute bereits für diesen Gottesdienst eingecheckt wurde, erscheint zunächst ein Fenster **Bereits eingecheckt**, das die betreffenden Personen nennt. Tippen Sie auf **Erneut einchecken**, um ihre neuen Gruppenauswahlen zu speichern, oder auf **Abbrechen**, um zum Haushaltsbildschirm zurückzukehren.
+Wenn eine der ausgewählten Personen heute bereits für diesen Gottesdienst eingecheckt wurde, erscheint zunächst ein Fenster **Bereits eingecheckt**, das die betreffenden Personen nennt. Tippen Sie auf **Erneut einchecken**, um ihre neuen Gruppenauswahlen zu speichern, oder auf **Abbrechen**, um zum Haushaltsbildschirm zurückzukehren. Erneutes Einchecken aktualisiert den bereits vorhandenen Check-in, statt einen zweiten anzulegen.
+
+Ein Kind, das bereits abgeholt wurde, kommt ohne ausgewählten Raum zurück. Wenn es zurückkehrt, wählen Sie einen Raum, um es erneut einzuchecken. Der frühere Check-in und die Abholung bleiben erfasst.
 
 ## Volle Räume und Betreuungsschlüssel {#full-rooms-and-volunteer-ratios}
 

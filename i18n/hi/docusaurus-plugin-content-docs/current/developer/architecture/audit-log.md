@@ -58,9 +58,12 @@ BaseController.actionWrapper ──▶ derive {module, entityType, category, act
 
 ### सीक्रेट रिडैक्शन और आकार सीमा
 
-किसी भी `details` payload को संग्रहीत करने से पहले, `AuditLogHelper.capDetails()` उस पर `sanitizeValue()` चलाता है:
+किसी भी `details` payload को संग्रहीत करने से पहले, `AuditLogHelper.capDetails()` उस पर `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) चलाता है:
 
-- **सीक्रेट keys रिडैक्ट किए जाते हैं।** जिस फ़ील्ड का lowercase नाम `SENSITIVE_KEYS` में है (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) उसे `"[redacted]"` से बदल दिया जाता है।
+- **गुप्त keys रिडैक्ट होती हैं।** `isSensitiveName()` फ़ील्ड नामों की तुलना केस और विभाजक चिह्नों को अनदेखा करके करता है, इसलिए `api_key`, `apiKey`, और `API-KEY` एक ही फ़ील्ड हैं। जिस नाम में कोई संवेदनशील भाग हो (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), जो `authCode` या `securityCode` जैसे कोड पर समाप्त होता हो, या ठीक `pin`, `otp`, या `auth` हो, उसे `"[redacted]"` से बदल दिया जाता है। यदि आप कोई ऐसा फ़ील्ड जोड़ते हैं जिसमें गुप्त जानकारी हो, तो उसका नाम ऐसा रखें कि यह मेल खाए, या पैटर्न बढ़ाएँ।
+- **गुप्त सेटिंग्स उनकी key से रिडैक्ट होती हैं।** सेटिंग पंक्ति गुप्त जानकारी का नाम `keyName` में रखती है और मान `value` में, इसलिए जब `keyName` संवेदनशील हो तो `value` रिडैक्ट होता है।
+- **अकाउंट रूट्स केवल ids लॉग करते हैं।** पासवर्ड, ईमेल और MFA रूट्स स्वचालित पंक्ति से बाहर रहते हैं और अपनी सुरक्षा पंक्तियाँ स्वयं लिखते हैं, इसलिए क्रेडेंशियल कभी सामान्य रास्ते तक नहीं पहुँचते।
+- **पुरानी पंक्तियाँ साफ़ की जाती हैं।** रात्रि के `scrubCredentials()` जॉब में वही नियम उन पंक्तियों पर लागू होते हैं जो उनसे पहले लिखी गई थीं। Undo `[redacted]` मान को वापस लिखे बिना छोड़ देता है।
 - **बड़े scalar हटाए जाते हैं।** कोई भी `data:` URI या 4 KB से बड़ी string (base64 फ़ोटो, blobs) `"[stripped]"` बन जाती है।
 - **बड़े रो सीमित किए जाते हैं।** यदि serialized JSON ~64 KB से बड़ा हो, तो पूरा payload `{ truncated: true }` से बदल दिया जाता है। Truncated रो फिर भी देखे जा सकते हैं, लेकिन **पूर्ववत नहीं किए जा सकते** (पुनर्स्थापित करने के लिए कोई before/after image नहीं है)।
 

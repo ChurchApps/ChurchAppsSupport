@@ -22,6 +22,17 @@ This screen appears in [Plan Mode](../plan-mode/index.md) when FreePlay can't re
 Download the week's content while the building has a good connection. Everything you download plays without internet on Sunday. See [Downloads and Storage](./downloads-and-storage.md).
 :::
 
+## "Can't connect to ..." {#cant-connect}
+
+When you open a provider and it doesn't answer, the TV shows **Can't connect to (provider)** and **Check this TV's internet connection. If other apps work, (provider) may be down. Try again in a few minutes.**
+
+- Select **Try Again** once the connection is back.
+- Select **Open Downloads** to play something already saved on the TV. This button appears only when the TV has downloads.
+
+A lesson you have already downloaded still opens from the TV's storage.
+
+On a [TV paired to a calendar](../scheduled-mode/scheduled-playback.md), the message is **Can't connect to load what's scheduled right now. This TV will keep trying.** You don't need to press anything; it picks up again when the connection returns.
+
 ## "Couldn't check for a newer plan" {#couldnt-check-for-a-newer-plan}
 
 The TV couldn't reach the plan, so it offers the one already saved on it. You can play that plan as usual. It may be missing changes made since the TV last checked.
@@ -93,6 +104,12 @@ Someone unpaired the screen in FreePlay Admin, or its pairing was removed. Pair 
 ## Finding Your FreePlay Version {#finding-your-freeplay-version}
 
 Support may ask which version of FreePlay a TV is running. Open **Settings > Providers**. The version is shown at the top right of the **Providers** screen, for example **v1.5.1**. In Plan Mode, the plan download screen shows it as well. For a TV paired to a calendar, FreePlay Admin lists **App version** in the screen's **Device** section.
+
+## When FreePlay Updates Itself {#when-freeplay-updates-itself}
+
+Most improvements to FreePlay arrive on their own. The TV checks for an update every day, downloads it in the background, and installs it only while the TV is idle: nobody has used it for a few minutes, nothing is playing or downloading, nothing is scheduled in the next 30 minutes, and it isn't the day of the plan it's paired to. FreePlay restarts for a moment and comes back to its usual screen. A TV that is never idle gets the update the next time FreePlay starts.
+
+Larger updates come through your TV's app store, so leave automatic app updates turned on there.
 
 ## Related Articles
 

@@ -44,7 +44,7 @@ Feltene avhenger av leverandøren:
 
 Hemmelige felt vises aldri igjen etter lagring; de vises som `********`. La et hemmelig felt stå tomt for å beholde den lagrede verdien, eller lim inn en ny nøkkel for å erstatte den. Første gang du velger en leverandør, og hver gang du bytter fra én leverandør til en annen, er den hemmelige nøkkelen påkrevd, og B1 nekter å lagre med meldingen «Please enter the secret/private key for this provider before saving.»
 
-For Kingdom Funding og Paystack vises en **webhook-URL** under leverandørsetningen, med en kopieringsknapp; lim den inn i leverandørens dashbord, slik at B1 får vite om fullførte og gjentakende betalinger. Stripe krever ikke noe manuelt webhook-trinn: B1 registrerer sin egen webhook hos Stripe når du lagrer, og det er også grunnen til at ny lagring oppdaterer hvilke hendelser Stripe sender (se [Mislykkede gjentakende gaver](failed-gifts.md)).
+For Kingdom Funding og Paystack vises en **webhook-URL** under leverandørsetningen, med en kopieringsknapp; lim den inn i leverandørens dashbord, slik at B1 får vite om fullførte og gjentakende betalinger. Hvis **Webhook Key** for Kingdom Funding mangler, viser en advarsel at betalingsoppdateringer blir avvist: skriv inn nøkkelen og lagre, og bruk deretter **Import Missing Gifts** for å hente inn alt B1 ikke ble informert om. Stripe krever ikke noe manuelt webhook-trinn: B1 registrerer sin egen webhook hos Stripe når du lagrer, og det er også grunnen til at ny lagring oppdaterer hvilke hendelser Stripe sender (se [Mislykkede gaver](failed-gifts.md)).
 
 ### Bryteren for transaksjonsgebyr {#transaction-fee-switch}
 

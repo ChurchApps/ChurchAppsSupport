@@ -79,7 +79,7 @@ WorshipCommons 无需安装任何软件，就能直接在浏览器中把歌曲�
 
 ## 将 WorshipCommons 歌曲添加到 B1
 
-如果您的教会在 B1 Admin 中安排礼拜，就无需下载任何文件。WorshipCommons 中适合主日使用的歌曲会出现在 B1 Admin 的歌曲搜索结果中，位于 **WorshipCommons — 免费**分类下。点击某首歌曲，即可将其添加到您的歌曲库中，并链接回它在 WorshipCommons 上的页面。
+如果您的教会在 B1 Admin 中安排礼拜，就无需下载任何文件。已发布的 WorshipCommons 歌曲会出现在 B1 Admin 的歌曲搜索结果中，位于 **WorshipCommons — 免费**分类下。点击某首歌曲，即可将其连同歌词和和弦添加到您的歌曲库中，并链接回它在 WorshipCommons 上的页面。
 
 具体步骤请参阅 [B1 Admin 中的歌曲](../b1-admin/serving/songs.md#free-songs-from-worshipcommons)。
 

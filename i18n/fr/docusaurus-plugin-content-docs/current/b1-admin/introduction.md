@@ -27,7 +27,7 @@ Pour toute assistance complémentaire, écrivez à [support@churchapps.org](mail
 2. Vous arrivez sur le [Tableau de bord](./dashboard.md), la page d'accueil de B1.church Admin. Elle affiche le culte de la semaine et les personnes pointées et en service, ainsi que **Mes tâches** (vos tâches en cours) et **Mes groupes**. Utilisez le **menu Accès rapide** (la barre de recherche en haut à gauche, voir ci-dessous) pour accéder aux Personnes, aux Dons, au Site web et au reste de l'application. Cliquez sur le petit logo de l'église à côté pour revenir au Tableau de bord à tout moment.
 3. Ouvrez le menu Accès rapide et choisissez **Paramètres** pour configurer les informations de votre église, les rôles administratifs et d'autres détails.
 4. Cliquez sur **Modifier** dans la section **Informations sur l'église** pour renseigner les informations de votre église.
-5. De retour sur le Tableau de bord, cliquez sur l'**icône du point d'interrogation** en haut à droite pour accéder à l'aide et aux tutoriels.
+5. De retour sur le Tableau de bord, cliquez sur l'**icône du point d'interrogation** en haut à droite pour ouvrir le [panneau d'aide](#getting-help).
 6. Cliquez sur **Voir la documentation** pour consulter la liste des tutoriels qui vous aideront à bien démarrer avec B1.church.
 7. Revenez au Tableau de bord, cliquez sur la **flèche à côté de votre photo de profil** et choisissez **Changer d'application**. Ce même menu donne accès à vos [Notifications et messages](./notifications.md).
 8. Choisissez **Lessons.church** pour gérer les leçons et le programme en ligne de votre église.
@@ -38,6 +38,17 @@ Pour toute assistance complémentaire, écrivez à [support@churchapps.org](mail
 Commencez par la page [Paramètres](./settings/index.md) pour configurer le nom de votre église, son image de marque et les autorisations de votre équipe. Cela garantit que tout le reste que vous configurerez s'affichera correctement.
 :::
 
+## Obtenir de l'aide {#getting-help}
+
+Cliquez sur l'**icône du point d'interrogation** en haut à droite de n'importe quelle page pour ouvrir le panneau d'aide :
+
+- **Voir la documentation** -- ouvre ces pages d'aide.
+- **Visite des fonctions** -- affiche les articles concernant la page où vous vous trouvez, lorsqu'il en existe.
+- **Support** (en haut) -- contacte la personne de soutien de votre propre église. Ce bouton n'apparaît que si votre église a défini un [contact de soutien](./settings/church-settings.md#general-support-contact).
+- **Support** (en bas) -- envoie un courriel à l'équipe de soutien de ChurchApps.
+- **Forum** -- ouvre les discussions communautaires, où vous pouvez poser des questions et proposer des idées.
+- **Signaler un problème** -- ouvre la liste publique des problèmes sur GitHub, où vous pouvez signaler un problème. Un compte GitHub gratuit est nécessaire, et toute personne peut lire ce que vous publiez ; omettez donc les noms et autres détails personnels.
+
 ## Installer B1 Admin comme application {#installing-b1-admin}
 
 Vous pouvez installer B1 Admin sur votre téléphone, votre tablette ou votre ordinateur afin qu'il s'ouvre depuis l'écran d'accueil ou la liste des applications, dans sa propre fenêtre, sans onglets de navigateur. Lorsque votre navigateur le permet, un bouton **Installer B1Admin** apparaît dans le menu sous votre photo de profil et sur votre [page de profil](./profile/managing-profile.md) :
@@ -45,7 +56,7 @@ Vous pouvez installer B1 Admin sur votre téléphone, votre tablette ou votre or
 - **Chrome, Edge et Android** -- cliquez sur **Installer B1Admin** et confirmez l'invite d'installation du navigateur. Si l'invite ne peut pas s'ouvrir, B1 Admin vous indique : « Ouvrez le menu de votre navigateur et choisissez Installer B1Admin si disponible. »
 - **iPhone et iPad** -- appuyez sur **Installer B1Admin** pour voir les étapes : « Ouvrez B1Admin dans Safari, appuyez sur Partager, choisissez Ajouter à l'écran d'accueil, puis appuyez sur Ajouter. »
 
-Le bouton est masqué une fois B1 Admin installé et lorsque vous utilisez déjà l'application installée. L'application installée est le même B1 Admin, connecté avec le même compte.
+Le bouton est masqué une fois B1 Admin installé et lorsque vous utilisez déjà l'application installée. L'application installée est le même B1 Admin, connecté avec le même compte. Elle nécessite une connexion Internet ; sans connexion, elle affiche « Vous êtes hors ligne. » Vous pouvez aussi activer les [notifications push](./notifications.md#push-notifications) pour l'appareil.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

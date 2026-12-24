@@ -85,7 +85,7 @@ B1 Admin의 헌금이 처음이라면, 먼저 [기금을 설정](funds.md)하고
 - [헌금 명세서](giving-statements.md) -- 헌금자를 위한 세금 명세서를 생성합니다.
 - [온라인 헌금 설정](online-giving-setup.md) -- Stripe, Kingdom Funding 또는 Paystack을 연결합니다.
 - [헌금 설정 참조](giving-settings.md) -- Settings > Giving 아래 모든 항목
-- [실패한 정기 헌금](failed-gifts.md) -- 거절된 정기 결제를 재시도하고 헌금자에게 후속 연락을 합니다.
+- [실패한 헌금](failed-gifts.md) -- 거절된 정기 결제를 재시도하고 헌금자에게 후속 연락을 합니다.
 - [다중 통화 지원](multi-currency.md) -- 둘 이상의 통화로 된 헌금과 합계
 - [누락된 헌금 가져오기](stripe-import.md) -- 온라인 거래를 가져옵니다.
 - [헌금 보고서](donation-reports.md) -- 헌금 요약을 보고 필터링합니다.

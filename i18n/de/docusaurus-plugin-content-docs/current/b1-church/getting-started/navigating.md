@@ -75,7 +75,7 @@ Ein Tippen auf **Mehr** öffnet die Seite Mehr unter `/mobile/more`. Sie enthäl
 - Einen Abschnitt **Konto** mit:
   - **Ich** -- deine persönliche Seite (nur angemeldet)
   - **Darstellung** -- wechsle zwischen **Heller Modus** und **Dunkler Modus**
-  - **Administratorportal** -- nur sichtbar, wenn du die Inhalte der Website deiner Gemeinde bearbeiten kannst; öffnet den B1 Admin in einem neuen Tab
+  - **Admin Portal** -- nur sichtbar, wenn du eine Mitarbeiterrolle in B1 Admin hast; öffnet B1 Admin in einem neuen Tab
   - **App installieren** -- öffnet die [Installationsanleitung](./installing-pwa.md) unter `/mobile/install` (ausgeblendet, sobald die App installiert ist)
 - **Abmelden**, oder eine Schaltfläche **Anmelden**, falls du abgemeldet bist
 - Den Namen deiner Gemeinde und einen Link zur Datenschutzerklärung
@@ -117,7 +117,7 @@ Das Mitgliederportal ist eine Progressive Web App. Rufe `/mobile/install` auf (o
 
 Außerhalb des Mitgliederportals hat die öffentliche Website deiner Gemeinde eine eigene Kopfzeilen-Navigation mit Links, die deine Administratoren eingerichtet haben -- Seiten wie [Predigten](../content/sermons.md), die [Bibel](../content/bible.md), [Live-Streaming](../content/live-streaming.md), der [Blog](../content/blog.md) und die öffentliche [Gruppenliste](../groups/browsing-groups.md). Auf dem Telefon liegen diese Links hinter dem Hamburger-Symbol oben rechts in der Kopfzeile. Klicke auf das Logo oder den Namen deiner Gemeinde, um zur Startseite zurückzukehren. Hat deine Gemeinde keine Startseite gebaut, öffnet ihre Webadresse stattdessen das Mitgliederportal.
 
-Bist du angemeldet, zeigt die Kopfzeile deinen Namen. Klicke darauf für **Mitgliederportal** (öffnet `/mobile`), **Administratorportal** (nur wenn du die Website bearbeiten darfst), **Profil bearbeiten** (mit **Konto bearbeiten** und **Gemeindeprofil bearbeiten**) und **Abmelden**. Auf dem Telefon stehen dieselben Links oben im Hamburger-Menü. Bist du abgemeldet, zeigt die Kopfzeile eine Schaltfläche **Anmelden**, falls deine Gemeinde sie aktiviert hat.
+Bist du angemeldet, zeigt die Kopfzeile deinen Namen. Klicke darauf für **Mitgliederportal** (öffnet `/mobile`), **Administratorportal** (nur wenn du eine Mitarbeiterrolle hast), **Profil bearbeiten** (mit **Konto bearbeiten** und **Gemeindeprofil bearbeiten**) und **Abmelden**. Auf dem Telefon stehen dieselben Links oben im Hamburger-Menü. Bist du abgemeldet, zeigt die Kopfzeile eine Schaltfläche **Anmelden**, falls deine Gemeinde sie aktiviert hat.
 
 Manche Seiten sind nur für Gemeindemitglieder bestimmt. Öffnest du eine davon abgemeldet, siehst du "Diese Seite ist für Gemeindemitglieder" mit einer Schaltfläche **Anmelden**; bist du angemeldet, aber die Seite ist nicht für dich freigegeben, siehst du "Du hast keinen Zugriff auf diese Seite."
 

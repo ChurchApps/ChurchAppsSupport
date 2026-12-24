@@ -35,6 +35,10 @@ Personen mit dem Mitgliedsstatus **Inaktiv** oder **Verstorben** erscheinen unab
 
 Mitglieder sind nach dem ersten Buchstaben ihres Nachnamens unter Buchstabenüberschriften (A, B, C usw.) gruppiert. Fehlt ein Nachname, wird das letzte Wort ihres Anzeigenamens verwendet. Innerhalb jedes Buchstabens sind sie nach Nachname und dann Vorname sortiert. Namen, die nicht mit einem Buchstaben beginnen, stehen am Ende unter **Sonstige**. Jeder Eintrag zeigt Foto, Anzeigenamen und Mitgliedsstatus des Mitglieds, sodass Sie die Liste leicht überfliegen können. Findet die Suche keine Treffer, sehen Sie „Keine Mitglieder gefunden“.
 
+## Nach Haushalt durchsuchen {#browsing-by-household}
+
+Verwenden Sie den Umschalter **People** / **Households**, um Familien statt einzelne Personen aufzulisten. Ein Haushalt wird mit den Namen seiner Mitglieder angezeigt, etwa „Clark, Donald & Carol“, und das Suchfeld findet ihn über den Namen jedes Mitglieds. Tippe darauf, um seine Adresse und seine Mitglieder zu sehen, mit Links zum Anrufen oder E-Mailen. Es sind nur Personen enthalten, die Ihre Gemeinde im Verzeichnis aufführt. Ihre Gemeinde legt fest, welche Liste zuerst geöffnet wird.
+
 ## Ein Mitgliederprofil ansehen {#viewing-a-member-profile}
 
 Tippen Sie auf ein beliebiges Mitglied der Liste, um sein Profil zu öffnen. Das Profil zeigt Name, Foto und Mitgliedsstatus des Mitglieds. Dazu gibt es die Schaltflächen **Nachricht** (um ihm zu schreiben), **Anrufen** (seine Mobilnummer oder, falls keine Mobilnummer vorhanden ist, seine Festnetznummer) und **SMS** (nur Mobilnummer), sofern diese Angaben verfügbar sind. Darunter zeigt der Bereich **Kontaktinformationen** die Angaben, die Ihre Gemeinde und das Mitglied zur Veröffentlichung freigegeben haben, etwa E-Mail, Telefon und Adresse. Der Bereich **Haushaltsmitglieder** listet die anderen Personen im Haushalt auf. Tippen Sie auf die E-Mail-Adresse, um dem Mitglied eine E-Mail zu schreiben, oder auf die Adresse, um sie in Google Maps zu öffnen. Hat das Mitglied keine Kontaktdaten mit Ihnen geteilt, sehen Sie „Kontaktinformationen nicht verfügbar“. Wer sich im Verzeichnis ausgeblendet hat, zeigt diese Meldung ohne jede Schaltfläche **Nachricht**, **Anrufen** oder **SMS**. Ein Profil, das nicht mehr existiert, zeigt „Person nicht gefunden“ mit einem Link **Zurück zur Gemeinschaft**.
@@ -48,5 +52,5 @@ Welche Angaben in einem Profil sichtbar sind, hängt von den Datenschutz- und Ve
 :::
 
 :::info
-Mitglieder unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) Ihrer Gemeinde bleiben im Verzeichnis sichtbar. Die Option, ihnen eine private Nachricht zu senden, steht jedoch nicht zur Verfügung.
+Mitglieder unterhalb des [Mindestalters für private Nachrichten](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) Ihrer Gemeinde bleiben im Verzeichnis sichtbar, aber die Option, ihnen eine private Nachricht zu senden, ist nicht verfügbar. Das gilt auch für alle, die keine privaten Nachrichten annehmen.
 :::

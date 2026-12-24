@@ -80,6 +80,18 @@ Per aggiungere una domanda simile a una che hai già, clicca sull'icona di copia
 Il tipo di campo **Pagamento** richiede che Stripe sia configurato. Se non hai ancora impostato le donazioni online, vedi [Configurazione delle donazioni online](../donations/online-giving-setup.md) prima di aggiungere campi di pagamento. Chi paga su un modulo senza aver effettuato l'accesso deve spuntare la casella **Non sono un robot** prima che la carta venga accettata.
 :::
 
+### Mostrare una domanda solo quando serve {#conditional-questions}
+
+Puoi rendere un modulo più breve mostrando una domanda solo dopo una certa risposta, ad esempio chiedendo "Quali sono le allergie?" solo quando alla domanda "Tuo figlio ha allergie?" si risponde **Sì**.
+
+1. Inserisci per primo la domanda che decide. Possono essere usate come condizione solo le domande precedenti nell'elenco.
+2. Fai clic sul titolo della domanda che vuoi nascondere finché non serve (oppure aggiungine una nuova).
+3. In **Condizione**, scegli la domanda precedente. Le domande di tipo **Intestazione**, **Pagamento** e **Caricamento file** non possono essere scelte.
+4. In **Risposta**, scegli la risposta che deve far comparire questa domanda. Per le domande **Sì/No**, **Scelta multipla** e **Casella di controllo** puoi scegliere una risposta specifica oppure lasciare "qualsiasi risposta". Per altri tipi, come una casella di testo, la domanda compare appena viene inserito qualcosa.
+5. Fai clic su **Salva**.
+
+Le condizioni possono basarsi l'una sull'altra: una domanda che è a sua volta condizionale può decidere se ne compare una successiva. Se una domanda è nascosta, nascoste sono anche tutte le domande che dipendono da essa.
+
 ### Raccogliere file {#collecting-files}
 
 Una domanda **Caricamento file** permette a chi compila il modulo di allegare un solo file **PDF**, **JPG** o **PNG** fino a 10 MB, ad esempio una copia della patente di guida o un certificato per lavorare con i minori per una candidatura di volontariato. Funziona solo quando la tua chiesa ha collegato il proprio **Google Drive**, **Dropbox** o **OneDrive** in [Impostazioni > Archiviazione file](../settings/church-settings.md#file-storage), quindi il tipo **Caricamento file** compare nell'elenco **Tipo di campo** solo dopo che l'archiviazione è collegata. I file vengono salvati in privato in quell'archiviazione e non vengono mai condivisi pubblicamente. Anche i visitatori che non hanno effettuato l'accesso possono caricare file, dopo la stessa verifica **Non sono un robot** che il modulo già richiede. Dopo **Invia**, il pulsante mostra una rotellina e riporta **Invio in corso…**, e ogni domanda Caricamento file mostra una barra di avanzamento con la percentuale inviata finché il file non è stato caricato.

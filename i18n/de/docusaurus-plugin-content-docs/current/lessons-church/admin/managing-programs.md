@@ -27,7 +27,7 @@ Programme sind die übergeordneten Container für Lehrpläne in Lessons.church. 
    - **Programmbild** -- Klicken Sie auf das Bildfeld, dann auf **Upload**, wählen Sie ein Bild, passen Sie den Zuschnitt im Format 16:9 an und klicken Sie auf **Update**. Das zugeschnittene Bild wird beim Speichern des Programms mit 1280x720 gespeichert.
    - **Live** -- **No** hält das Programm auf der öffentlichen Webseite verborgen, während Sie es aufbauen; wechseln Sie auf **Yes**, um es zu veröffentlichen.
    - **Program Name** -- Pflichtfeld. Der Anzeigename (z.B. „Ark Kids").
-   - **URL Slug** -- Eine URL-freundliche Kennung (z.B. „ark-kids"). Die Vorschau **Program URL** darunter zeigt die daraus entstehende Adresse.
+   - **URL-Slug** -- Eine URL-freundliche Kennung (z.B. „ark-kids“). Die Vorschau **Program URL** darunter zeigt die daraus entstehende Adresse. Verwendet ein anderes Programm bereits diesen Slug, wird eine Warnung mit dessen Namen angezeigt; ändern Sie den Slug oder klicken Sie erneut auf **Save**, um ihn beizubehalten.
    - **One-Line Description** -- Die Kurzzusammenfassung, die in Listen und auf dem Startseitenband angezeigt wird.
    - **Description** -- Die vollständige Beschreibung, die über den Studienreihen auf der Programmseite angezeigt wird. Markdown wird unterstützt.
    - **About Section** -- Informationen über den Anbieter. Sie erscheinen unter **About** in der Seitenleiste jeder Lektion des Programms.

@@ -112,6 +112,10 @@ Cada recibo lista todas as doações com a data, o método, o fundo e o valor. Q
 
 Para indicar uma finalidade no recibo, informe-a como o **Memorando** da doação ao [registrar a doação](recording-donations.md), ou crie um [fundo](funds.md) próprio se quiser que ela seja totalizada separadamente.
 
+## Ofertas em espécie nos extratos {#in-kind-gifts}
+
+Uma oferta em espécie [registrada sem valor](recording-donations.md#in-kind-gifts) aparece com o item na coluna **Método** ("In-Kind - Upright piano") e com o **Valor** vazio. Ela não soma nada ao **Total de contribuições**, e um fundo que recebeu apenas esse tipo de oferta fica fora do **Detalhamento por fundo**. Os recibos de uma única oferta e o extrato que um membro imprime no B1.church funcionam da mesma forma. Nos arquivos CSV do ZIP, o valor é 0 e o item está na coluna `methodDetails`. Uma oferta em espécie registrada com valor imprime esse valor e entra nos totais.
+
 ## Formatos de recibo para Canadá, Austrália e Nova Zelândia {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Igrejas fora dos Estados Unidos podem alterar o recibo para o layout oficial de recibo do seu país. Abra as [configurações do recibo](#statement-settings) e defina **Formato do recibo** (que começa em **Padrão**) como **Canadá - recibo oficial da CRA**, **Austrália** ou **Nova Zelândia**; em seguida, preencha os campos desse formato: o seu número de registro (**Número de registro da CRA**, **ABN** ou **Número de registro de entidade beneficente da NZ**), o **Endereço da organização**, o **Nome do signatário autorizado** e, para o Canadá, a **Cidade de emissão**. Clique em **Salvar**.

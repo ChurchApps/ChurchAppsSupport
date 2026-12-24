@@ -152,7 +152,7 @@ Puoi attivare le iscrizioni per qualsiasi evento del calendario così che i memb
 1. Fai clic su un evento esistente nel calendario (crealo prima se necessario) e fai clic su **Gestisci iscrizioni**. Si apre la pagina di iscrizione dell'evento. (Il pulsante **Attiva iscrizioni** nella pagina **Iscrizioni** ti porta ai calendari per scegliere un evento.)
 2. Fai clic su **Modifica impostazioni**, poi attiva **Abilita iscrizioni** nella scheda **Impostazioni di iscrizione**.
 3. Configura le impostazioni di iscrizione:
-   - **Capienza** (facoltativo) -- Imposta un numero massimo di iscrizioni. Lascia vuoto per nessun limite.
+   - **Capienza** (facoltativo) -- Imposta il numero massimo di persone. Ogni persona di un'iscrizione conta, quindi una famiglia di quattro persone occupa quattro posti. Lascia vuoto per nessun limite.
    - **Apertura iscrizioni** -- La data e l'ora in cui le iscrizioni diventano disponibili.
    - **Chiusura iscrizioni** -- La data e l'ora in cui le iscrizioni si chiudono.
    - **Etichette** -- Etichette separate da virgole (ad esempio "giovani, ritiro, vbs") per aiutare a classificare gli eventi a cui ci si può iscrivere.

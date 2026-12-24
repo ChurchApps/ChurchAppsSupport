@@ -93,8 +93,12 @@ I nomi degli eventi seguono il modello `{entity}.{action}`. Ottieni l'elenco agg
 | `group.member.added` | Una persona viene aggiunta a un gruppo |
 | `group.member.removed` | Una persona viene rimossa da un gruppo |
 | `group.member.requested` | Un membro chiede di unirsi a un gruppo che richiede approvazione (il payload contiene `groupName` e `personName`) |
-| `donation.created` | Un'offerta viene registrata, per inserimento manuale o online. Un'offerta che nasce in attesa si attiva una volta, quando viene registrata per la prima volta con `status` `pending` |
-| `donation.updated` | Un record di donazione viene modificato e salvato. Un cambio di stato da solo (da in attesa a completata, fallita, rimborsata) non attiva alcun evento |
+| `donation.created` | Un'offerta viene registrata, per inserimento manuale o online. Un'offerta che nasce in attesa si attiva una volta, quando viene registrata per la prima volta con `status` `pending`; `donation.completed` segue se viene saldata |
+| `donation.updated` | Un record di donazione viene modificato e salvato. Un cambio di stato segnalato dal gateway di pagamento non attiva questo evento |
+| `donation.completed` | Un'offerta in attesa viene saldata, oppure un'offerta fallita viene pagata con un nuovo tentativo. Si attiva una volta per offerta. Un'offerta già completata al momento della registrazione attiva solo `donation.created` |
+| `donation.refunded` | Tutta o parte di un'offerta viene rimborsata, in B1 oppure presso un gateway che lo segnala (Stripe, PayPal, Paystack; Kingdom Funding segnala solo gli annullamenti). Si attiva una volta per rimborso. `refundAmount` è ciò che questo rimborso ha restituito. Dopo un rimborso parziale `status` resta `complete` e `amount` è ciò che rimane; dopo un rimborso totale `status` è `refunded` e `amount` è ciò che è stato dato |
+| `subscription.created` | Un donatore avvia un'offerta ricorrente (il payload contiene `amount`, `interval` e `subscriptionFunds`) |
+| `subscription.cancelled` | Un'offerta ricorrente si interrompe: annullata dal donatore o dal personale in B1, oppure terminata presso un gateway che lo segnala (Stripe, PayPal, Paystack). Il payload contiene `subscriptionFunds`. La sospensione non lo attiva |
 | `attendance.recorded` | Una visita viene registrata (inserimento manuale o check-in) |
 | `attendance.checkout` | Una persona registrata viene fatta uscire a un chiosco (il payload contiene `checkoutTime` e `checkedOutBy`) |
 | `session.created` | Viene creata una nuova sessione di presenze (manualmente o automaticamente al primo check-in) |
@@ -138,7 +142,7 @@ Il corpo racchiude la risorsa modificata in un piccolo involucro:
 
 Per gli eventi `*.destroyed`, `data` contiene solo `id` e `churchId` del record eliminato. `person.destroyed` contiene anche la `email` della persona eliminata, se ne aveva una.
 
-Gli eventi i cui payload fanno riferimento ad altri record tramite id contengono anche nomi leggibili, calcolati al momento in cui l'evento si attiva: `personName` e `groupName` sugli eventi di appartenenza ai gruppi, `personName` sugli eventi di presenza, donazione e appartenenza alle liste, `groupName` su `session.created`, e `formName` (più `personName` quando l'invio è legato a una persona) su `form.submission.created`. Ovunque venga aggiunto `personName`, viene aggiunto anche `personEmail` quando la persona ha un indirizzo email registrato. `form.submission.created` contiene anche `submitterName`, il nome (o, in mancanza, l'email) inserito nel modulo.
+Gli eventi i cui payload fanno riferimento ad altri record tramite id contengono anche nomi leggibili, calcolati al momento in cui l'evento si attiva: `personName` e `groupName` sugli eventi di appartenenza ai gruppi, `personName` sugli eventi di presenza, donazione, offerta ricorrente e appartenenza alle liste, `groupName` su `session.created`, e `formName` (più `personName` quando l'invio è legato a una persona) su `form.submission.created`. Ovunque venga aggiunto `personName`, viene aggiunto anche `personEmail` quando la persona ha un indirizzo email registrato. `form.submission.created` contiene anche `submitterName`, il nome (o, in mancanza, l'email) inserito nel modulo.
 
 ## Tipi di Connettore
 

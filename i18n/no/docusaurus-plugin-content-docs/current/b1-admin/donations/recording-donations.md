@@ -33,10 +33,18 @@ Gaver registreres i B1 Admin gjennom batchsystemet. Du oppretter en batch som re
 
 1. På detaljsiden for batchen vises panelet for innlegging av gaver ved siden av gavelisten. Under **Select Person or Anonymous** skriver du giverens navn i søkefeltet for å finne vedkommende, eller klikker **Anonymous**. (Å klikke **Add Donation** øverst på siden hopper til dette panelet.)
 2. Etter at du har valgt en person, viser skjemaet feltene **Date** (starter på batchdatoen), **Method** (Check, Cash, Card eller In-Kind), **Fund** (vises når menigheten din har mer enn ett fond), **Memo (prints on statement)**, **Notes (internal)**, **Amount** og **Check #** (eller **Last 4 digits** for kortgaver, eller **Item** for å beskrive en gave i naturalier; kontantgaver har ikke et detaljfelt). Klikk **Change** ved siden av giverens navn for å velge noen andre.
-3. Fyll inn detaljene og klikk **Add Donation** (eller trykk Enter). Hvis beløpet er tomt eller null, ber skjemaet deg om å skrive inn et beløp større enn null i stedet for å lagre.
+3. Fyll inn detaljene og klikk **Add Donation** (eller trykk Enter). Hvis beløpet er tomt eller null, ber skjemaet deg om å skrive inn et beløp større enn null i stedet for å lagre. Det eneste unntaket er en [naturalgave](#in-kind-gifts), som kan lagres uten beløp.
 4. Gaven legges til i gavelisten, og skjemaet nullstilles slik at du kan legge inn neste. Datoen, metoden, fondet, memoet og notatene beholder verdiene du har satt, så en stabel med lignende sjekker krever bare giver, beløp og sjekknummer.
 
 Den første gaven du legger inn, starter på batchdatoen. Hvis du endrer datoen, starter neste gave på datoen du brukte, enten du legger den inn i hurtiginnleggingspanelet eller i den fullstendige donasjonseditoren, helt til du forlater batchen.
+
+### Naturalgaver uten beløp {#in-kind-gifts}
+
+Når noen gir en gjenstand i stedet for penger, for eksempel et piano eller en bil, trenger du ikke sette en verdi på den. Sett **Method** til **In-Kind**, beskriv gaven i feltet **Item**, og la beløpet stå tomt. Dette fungerer i innleggingspanelet, den fulle gaveredigeringen og **Log a gift**. Hvis både gjenstanden og beløpet er tomme, ber skjemaet deg om «Describe the item, or enter an amount.»
+
+På giverens [giveroppgave](giving-statements.md#in-kind-gifts) vises gaven som «In-Kind - Upright piano» med tomt beløp, og den legger ingenting til i summene deres. Dine egne batch- og gavelister viser den som $0.00. Hvis du legger inn et beløp, blir gaven registrert og summert som alle andre.
+
+For å fjerne et anslag fra en gave du allerede har lagt inn, klikk **Edit** på gaven, sørg for at feltet **Item** er fylt ut, tøm beløpet, og klikk **Save**.
 
 :::tip Memo eller Notes?
 **Memo** skrives ut på giverens gaveoversikt og kvittering, ved siden av gaven. Bruk det til det giveren bør se, for eksempel formålet med en øremerket gave («Ungdomstur»). **Notes** er bare for de ansatte og skrives aldri ut. Når noen gir på nett, lagres det de skriver i memo-feltet på giveskjemaet som gavens memo.
@@ -66,7 +74,7 @@ Hvis gavene dine allerede ligger i et regneark – for eksempel en eksport fra e
 
 1. Åpne batchen og klikk **Import CSV** øverst på siden. (Knappen vises når du kan endre batchen og menigheten din har minst ett [fond](funds.md).)
 2. Klikk **Choose CSV File** og velg filen. Filen må ha en overskriftsrad, og kolonnene kan stå i hvilken som helst rekkefølge:
-   - **Amount** (påkrevd; `Total` fungerer også) – valutasymboler og komma ignoreres, så `$1,250.00` er greit. Beløpet må være større enn null.
+   - **Amount** (påkrevd; `Total` fungerer også) -- valutasymboler og komma ignoreres, så `$1,250.00` er greit. Beløpet må være større enn null, også for naturalgaver.
    - **Date** – bruk et format som `2026-10-25` eller `10/25/2026`. Hvis feltet er tomt, brukes batchdatoen.
    - **Fund** – fondets navn, uten hensyn til store og små bokstaver. Hvis feltet er tomt, brukes ditt første fond.
    - **Method** – **Check**, **Cash**, **Card** eller **In-Kind**. Hvis feltet er tomt, brukes **Check**.
@@ -80,14 +88,14 @@ Hvis gavene dine allerede ligger i et regneark – for eksempel en eksport fra e
 4. Klikk **Import** (knappen viser hvor mange rader som vil bli importert). Gavene legges til i batchen.
 
 :::tip
-Etter importen bruker du **Edit** på en anonym gave for å velge riktig person. Notatet «Imported as:» forteller deg hvem filen sa at giveren var.
+Etter importen bruker du **Edit** på en anonym gave for å velge riktig person. Notatet «Imported as:» forteller deg hvem filen sa at giveren var. Når du velger personen, starter også en [arbeidsflyt-utløser](../serving/workflows.md#triggers) for **Donation · Created** for den gaven, noe en anonym gave ikke kan gjøre.
 :::
 
 ## Registrere en gave fra en persons profil {#logging-a-gift-from-a-persons-record}
 
 For å registrere én enkelt gave uten å åpne en batch, åpner du giverens post i **People** og klikker **Log a gift** (i giving-oversikten, eller i personens giving-visning).
 
-1. Angi **Date** og **Amount**.
+1. Angi **Date** og **Amount**. (En [naturalgave](#in-kind-gifts) kan lagres uten beløp.)
 2. Velg **Fund** og **Method** (Check, Cash, Card eller In-Kind), og skriv inn **Check #**, **Last 4 digits** eller **Item** (for gaver i naturalier) om nødvendig.
 3. Legg eventuelt til **Notes**, og klikk deretter **Save**.
 
@@ -97,9 +105,9 @@ Gaven lagres i batchen for den datoen. Hvis det ikke finnes noen batch for datoe
 
 Noen ganger gir en giver til flere fond i én transaksjon. Slik håndterer du det:
 
-1. Under innleggingspanelet klikker du lenken til **full donation editor** (eller klikker **Edit** på en eksisterende gaverad). En ny gave starter på batchdatoen, eller på datoen for den siste gaven du la inn, hvis du endret den.
+1. Under innleggingspanelet klikker du lenken til **full donation editor** (eller klikker **Edit** på en eksisterende gaverad). Giveren du valgte, og alt du allerede har skrevet i innleggingspanelet (beløp, fond, metode, sjekknummer, notat og merknader), følger med over til editoren. En ny gave starter på batchdatoen, eller på datoen for den siste gaven du la inn, hvis du endret den.
 2. I den fullstendige editoren legger du inn et beløp og et fond, og klikker deretter **Add More** for å legge til et nytt fond og beløp. Totalen beregnes ut fra beløpene per fond.
-3. Klikk **Save**. En gave uten beløp i noe fond lagres ikke; editoren ber deg om et beløp større enn null.
+3. Klikk **Save**. En gave uten beløp i noe fond lagres ikke, med mindre det er en [naturalgave](#in-kind-gifts); editoren ber deg om et beløp større enn null.
 
 :::info
 Å fordele gaver på flere fond er vanlig når en giver skriver én sjekk til flere formål, for eksempel Generelt fond og Misjon.
@@ -125,12 +133,14 @@ De fleste gaver har ingen merkelapp: de er fullført og telles overalt. Nettgave
 
 - **Pending** -- en banktransaksjon (ACH) som Stripe fortsatt gjør opp. Beløpet vises i oransje og er allerede inkludert i batchsummen. Den blir fullført av seg selv når betalingen er gjennomført.
 - **Refunded** -- gaven ble refundert gjennom betalingsløsningen (se nedenfor), eller giveren vant en kortomtvistelse. Beløpet er gjennomstreket og utelates fra batchsummen, fondsummene, rapporter og oppgaver.
+- **Partly refunded** -- en del av gaven ble refundert på nett. Beløpet som vises, er det som gjenstår, og det er det totaler og oversikter teller.
+- **Failed** -- betalingsløsningen kunne ikke innkreve gaven. Den er utelatt fra batchsummene, fondsummene, QuickBooks-eksporten og den utskrevne batchen.
 
-En gjentakende belastning som betalingsløsningen ikke kunne innkreve, vises ikke i en batch i det hele tatt; den havner i [Mislykkede gaver](failed-gifts.md).
+Mislykkede gaver vises også på siden [Mislykkede gaver](failed-gifts.md), der du kan prøve dem på nytt.
 
 ## Refundere en gave {#refunding-a-donation}
 
-Hvis en giver ble belastet ved en feil, eller ber om pengene tilbake, kan du refundere en fullført gave direkte fra redigeringsskjermen – uten å gå til betalingsløsningens dashbord. Refusjoner gjennom B1 Admin er tilgjengelige for **Stripe**; for andre leverandører refunderer du betalingen i leverandørens eget dashbord.
+Hvis en giver ble belastet ved en feil, eller ber om pengene tilbake, kan du refundere en fullført gave direkte fra redigeringsskjermen -- uten å gå til betalingsløsningens dashbord. Refusjoner gjennom B1 Admin er tilgjengelige for **Stripe**; for andre leverandører refunderer du betalingen i leverandørens eget dashbord (se [Refusjoner gjort i leverandørens dashbord](#refunds-in-provider-dashboard)).
 
 1. Åpne gaven og klikk **Edit**.
 2. Klikk knappen **Refund** ved siden av Delete nederst i skjemaet.
@@ -139,11 +149,24 @@ Hvis en giver ble belastet ved en feil, eller ber om pengene tilbake, kan du ref
 Gaven refunderes i sin helhet gjennom den opprinnelige betalingsløsningen og merkes **Refunded** i gavelistene dine. Hvis Stripe avslår refusjonen (for eksempel fordi belastningen allerede er refundert i Stripe-dashbordet), vises meldingen fra betalingsløsningen i rødt øverst i skjemaet, og gaven blir som den var.
 
 :::warning
-Refusjoner gjelder bare hele beløp – det finnes ingen måte å refundere et delbeløp fra B1 Admin. Refusjonen kan heller ikke angres når den er bekreftet.
+**Refund**-knappen refunderer alltid alt som gjenstår av gaven -- det finnes ingen måte å refundere et delbeløp fra B1 Admin. For å gi tilbake bare en del av en gave, gjør refusjonen i leverandørens dashbord. En refusjon kan ikke angres når den er bekreftet.
 :::
 
 :::info
 Knappen **Refund** vises bare for personer med **Edit Donations**, og bare for gaver som er betalt på nett (de har en transaksjon i betalingsløsningen) og fortsatt har status **Complete**. Manuelt registrerte gaver (kontanter, sjekk) har ingen betalingstransaksjon å refundere – rediger eller slett dem i stedet.
+:::
+
+### Refusjoner gjort i leverandørens dashbord {#refunds-in-provider-dashboard}
+
+Når du refunderer en gave i dashbordet til **Stripe**, **PayPal** eller **Paystack**, oppdaterer B1 gaven for deg:
+
+- En **full** refusjon merker gaven **Refunded**.
+- En **delvis** refusjon merker gaven **Partly refunded** og senker beløpet til det som gjenstår. Hvis gaven var fordelt på flere fond, reduseres hvert fond med sin andel.
+
+:::info
+**PayPal:** hvis menigheten din koblet til PayPal før desember 2026, åpner du [gaveinnstillingene](online-giving-setup.md) og klikker **Save** én gang, slik at PayPal begynner å informere B1 om refusjoner.
+
+**Kingdom Funding:** B1 blir bare informert når en betaling annulleres før den er avregnet, og bare hvis hendelsen `transaction.void.success` er slått på i handelsportalen din. Registrer en refusjon som er gjort etter avregning, for hånd ved å redigere gaven.
 :::
 
 ## Skrive ut en kvittering for én gave {#printing-a-receipt-for-one-gift}

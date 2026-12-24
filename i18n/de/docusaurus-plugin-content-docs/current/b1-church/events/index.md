@@ -34,7 +34,7 @@ Wenn du die Anmeldeseite einer Veranstaltung öffnest, hängt das, was du siehst
 - **Geöffnet** -- Das Anmeldeformular erscheint, mit einer Leiste, die zeigt, wie viele Plätze belegt sind (zum Beispiel "4 / 50 Plätze belegt"), sofern die Veranstaltung eine Teilnehmerbegrenzung hat.
 - **Anmeldung nicht geöffnet** -- Der Anmeldezeitraum hat noch nicht begonnen. Die Seite zeigt das Eröffnungsdatum, zum Beispiel "Anmeldung öffnet am 16. Nov. 2026". Schau dann noch einmal vorbei.
 - **Geschlossen** -- Die Seite zeigt "Anmeldung nicht geöffnet" und "Die Anmeldung für diese Veranstaltung ist geschlossen." Die Anmeldefrist ist abgelaufen.
-- **Veranstaltung ausgebucht** -- Alle verfügbaren Plätze sind vergeben: "Diese Veranstaltung hat ihre Kapazität von 50 erreicht." (Im Mitgliederportal lauten die Überschriften "Anmeldung nicht geöffnet" und "Veranstaltung ist ausgebucht".)
+- **Veranstaltung ausgebucht** -- Jede Person belegt einen Platz, und alle verfügbaren Plätze sind vergeben: „Diese Veranstaltung hat ihre Kapazität von 50 erreicht.“ (Im Mitgliederportal lauten die Überschriften „Anmeldung nicht geöffnet“ und „Veranstaltung ist ausgebucht“.)
 - **Anmeldung nicht verfügbar** -- Die Anmeldung wurde für die Veranstaltung deaktiviert ("Für diese Veranstaltung ist keine Anmeldung möglich.").
 
 :::tip

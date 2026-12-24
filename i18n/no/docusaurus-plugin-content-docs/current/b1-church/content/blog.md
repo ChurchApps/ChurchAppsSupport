@@ -15,7 +15,7 @@ Bloggsiden deler nyheter, oppdateringer og andakter fra menigheten din. Innlegge
 <div class="prereqs">
 <h4>Før du begynner</h4>
 
-- Du trenger ikke å logge inn for å lese blogginnlegg. Bloggsiden er offentlig tilgjengelig.
+- Du trenger ikke å logge inn for å lese offentlige blogginnlegg. Menigheten din kan begrense et innlegg til medlemmer eller ansatte; [logg inn](../getting-started/logging-in.md) for å se dem.
 - Menigheten din må ha publisert minst ett innlegg. Inntil da viser bloggsiden «Ingen innlegg ennå».
 
 </div>

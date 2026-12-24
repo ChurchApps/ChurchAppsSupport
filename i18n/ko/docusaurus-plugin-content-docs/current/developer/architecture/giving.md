@@ -176,9 +176,26 @@ Stripe 가져오기(`B1Admin/src/donations/StripeImportPage.tsx`)는 B1 밖에�
 정산된 결제와 구독 상태 변경은 `POST /giving/donate/webhook/:provider?churchId=…`(`DonateController.webhook`)로 도착합니다. 처리는 의도적으로 멱등성을 갖습니다.
 
 1. **검증** -- `GatewayService.verifyWebhook`이 제공자의 서명 검사에 위임합니다. 서명이 실패하면 401을 반환합니다. 처리할 필요가 없는 이벤트는 200으로 바로 끝납니다.
-2. **이벤트 중복 제거** -- `EventLogRepo.loadByProviderId`는 `eventLogs`에 이미 기록된 웹훅을 건너뜁니다.
+2. **이벤트 중복 제거** — `EventLogRepo.loadByProviderId`는 `eventLogs`에 이미 기록된 웹훅을 건너뜁니다. 이벤트는 작업이 끝난 뒤 맨 마지막에 기록되므로, 중간에 실패한 전송은 건너뛰어지지 않고 제공업체가 재시도합니다. 그 사이에 기록되는 행은 결정적 ID를 사용하므로, 재시도로 헌금이 두 번 저장되지 않습니다.
 3. **헌금 중복 제거** -- 무엇이든 만들기 전에, 페이로드가 담을 수 있는 모든 후보 ID에 대해 `DonationRepo.loadByTransactionId`를 확인합니다. 이것은 중복 전송, 여러 단계의 ACH 이벤트(대기 → 정산), 그리고 `/donate/charge`가 이미 낙관적으로 헌금을 기록한 경우를 모두 흡수합니다.
-4. **적용** -- 제공자의 `classifyWebhookEvent(eventType)`이 이벤트의 의미를 알려 줍니다(`donation` 대기/완료/환불, `cancel-subscription`, 또는 `ignore`). 완료된 결제는 `complete` 헌금을 만들며(또는 기존 `pending` 또는 `failed` 헌금을 승격함), ACH 계열 이벤트는 정산 전까지 `pending`이 됩니다. 실패한 구독 인보이스(Stripe `invoice.payment_failed`)는 인보이스 ID를 키로 하는 `failed` 헌금을 만들며, 취소 이벤트는 로컬 `subscriptions` 행을 삭제합니다. 컨트롤러는 제공자별 이벤트 이름을 직접 살펴보지 않습니다.
+4. **적용** — 제공자의 `classifyWebhookEvent(eventType)`이 이벤트의 의미를 알려 줍니다(`donation` 대기/완료/환불, `cancel-subscription`, 또는 `ignore`). 완료된 결제는 `complete` 헌금을 만들며(또는 기존 `pending` 또는 `failed` 헌금을 승격함), ACH 계열 이벤트는 정산 전까지 `pending`이 됩니다. 실패한 구독 인보이스(Stripe `invoice.payment_failed`)는 인보이스 ID를 키로 하는 `failed` 헌금을 만들며, 취소 이벤트는 로컬 `subscriptions` 행을 삭제하고, 환불 이벤트는 일치하는 헌금을 업데이트합니다([환불](#refunds) 참고). Stripe의 경우 `charge.refunded`와 `charge.dispute.closed`는 모두 환불로 분류됩니다. `verifyWebhookSignature`는 분쟁 종료의 상태가 `lost`가 아니면 이를 버리며, 헌금은 웹훅의 교회 내에서 결제 의도(payment intent) 또는 분쟁의 `charge` id로 찾습니다(알 수 없는 charge는 아무 작업도 하지 않으며, 새 행은 절대 만들지 않음). `charge.dispute.closed`는 `StripeHelper.webhookEvents`에 있으므로, 그 이전에 만든 엔드포인트는 게이트웨이를 다시 저장하거나 `tools/manual/stripe-webhook-events.ts --apply`를 실행해야 합니다. 컨트롤러는 제공업체별 이벤트 이름을 직접 살펴보지 않습니다.
+
+### 환불 {#refunds}
+
+환불은 B1 Admin에서 시작하거나 제공업체의 자체 대시보드에서 시작할 수 있습니다. 어느 쪽이든 `DonationRepo.applyRefund`가 제공업체가 보고한 내용에 맞춰 헌금을 조정합니다. 전액 환불은 `status`를 `refunded`로 설정하고, 부분 환불은 `amount`를 남은 금액으로 낮추고 음수 `fundDonations` 행을 추가하여, 각 기금이 자기 몫을 가지도록 합니다.
+
+| 제공업체 | 이벤트 |
+|----------|-------|
+| Stripe | `charge.refunded`, 그리고 분쟁이 패소로 끝난 경우 `charge.dispute.closed` |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (이 이벤트가 추가되기 전에 저장된 게이트웨이는 구독하려면 다시 저장해야 함) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | 정산 전 취소(`transaction.void.success`, 판매자 포털에서 켜야 함)만 해당. 정산 후의 환불은 도착하지 않으며 직접 입력해야 함 |
+
+등록 요금은 그렇게 태그되어 등록에 적립되며([등록](./registrations.md) 참고), 웹훅은 이를 헌금으로 기록하지 않습니다.
+
+### 헌금 날짜 {#gift-dates}
+
+온라인 헌금의 `donationDate`는 `ChurchDateHelper.toChurchDate`에 따라 교회 현지의 달력 날짜입니다. 우선순위는 교회 자체의 시간대, 그다음 첫 번째 캠퍼스의 시간대, 그다음 뉴욕입니다. 시간대가 설정되지 않은(또는 뉴욕 기본값만 있는) 아메리카 대륙 밖의 교회는 UTC 기준으로 날짜가 매겨지는데, 뉴욕 기준이면 오전 헌금이 전날로 기록되기 때문입니다.
 
 Stripe의 경우 `charge.refunded`와 `charge.dispute.closed`는 모두 환불로 분류됩니다. `verifyWebhookSignature`는 상태가 `lost`가 아니면 분쟁 종료 이벤트를 버리며, 헌금은 결제 인텐트 또는 분쟁의 `charge` ID로 웹훅의 교회 안에서 맞춥니다. 알 수 없는 charge는 아무 작업도 하지 않으며 새 행을 만들지 않습니다. `charge.dispute.closed`는 `StripeHelper.webhookEvents`에 있으므로, 그 이전에 만든 엔드포인트는 게이트웨이를 다시 저장하거나 `tools/manual/stripe-webhook-events.ts --apply`를 실행해야 합니다.
 

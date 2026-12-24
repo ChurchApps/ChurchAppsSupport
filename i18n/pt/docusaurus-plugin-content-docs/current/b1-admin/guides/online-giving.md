@@ -105,7 +105,7 @@ Sua igreja agora está aceitando doações online. Os membros podem contribuir p
 
 - [Fundos](../donations/funds.md) — criar e gerenciar categorias de doação
 - [Referência de configurações de doações](../donations/giving-settings.md) — todos os provedores, taxas e campos de extrato, incluindo a chave **Taxa de transação** que exige que o doador cubra as taxas
-- [Doações recorrentes com falha](../donations/failed-gifts.md) — o que acontece quando o cartão de uma doação recorrente é recusado
+- [Ofertas Não Pagas](../donations/failed-gifts.md) — o que acontece quando o cartão de uma doação recorrente é recusado
 - [Lotes](../donations/batches.md) — organize as doações em grupos
 - [Registrando doações](../donations/recording-donations.md) — insira manualmente doações em dinheiro e cheques
 - [Importar doações ausentes](../donations/stripe-import.md) — traga transações online para o B1 Admin

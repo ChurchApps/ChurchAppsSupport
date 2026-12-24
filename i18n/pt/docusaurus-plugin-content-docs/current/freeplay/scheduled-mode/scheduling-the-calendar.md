@@ -94,7 +94,8 @@ Se algo estiver faltando, o formulário informa o que corrigir, por exemplo **Es
 ## Editar ou excluir um evento
 
 1. Clique no bloco do evento no calendário. O formulário **Editar evento** será aberto.
-2. Altere qualquer campo e clique em **Salvar**, ou clique em **Excluir** para remover o evento. Excluir um evento semanal remove todas as semanas dele.
+2. Altere qualquer campo e clique em **Salvar**, ou clique em **Excluir** para remover o evento.
+3. Para um evento que se repete, o FreePlay Admin pergunta se ele deve ser excluído, ou se deve mudar o que é reproduzido, seus horários ou como é reproduzido, para **Somente esta semana** ou **Todas as semanas**. Alterações nos seus dias ou datas sempre se aplicam ao evento inteiro.
 
 ## Eventos sobrepostos
 

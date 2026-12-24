@@ -33,7 +33,7 @@ Nem toda lição inclui todos esses materiais. Os materiais disponíveis depende
 ## Onde encontrar os downloads
 
 1. Abra a lição e escolha o **Local** da sua sala.
-2. Na barra lateral, localize o título **Downloads**. Cada item é um pacote (um arquivo zip, como "Mídia da Lição 1" ou "Imprimíveis") ou um vídeo, com um ícone de download.
+2. Na barra lateral, localize o título **Downloads**. Cada item é um pacote (um arquivo zip, como "Mídia da Lição 1" ou "Imprimíveis") ou um vídeo, com um ícone de download. Os pacotes mostram o tamanho do arquivo.
 3. Clique em um item para baixá-lo. Descompacte os pacotes para acessar os arquivos individuais.
 
 A lista cobre os arquivos que aquela lição realmente usa. Os provedores anexam alguns pacotes a um estudo ou programa inteiro, e esses aparecem em cada lição que os utiliza; por isso, você não encontrará uma área de downloads separada nas páginas de programas ou estudos.

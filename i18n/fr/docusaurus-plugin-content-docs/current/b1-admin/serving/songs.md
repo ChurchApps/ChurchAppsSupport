@@ -51,13 +51,13 @@ Après avoir ajouté une chanson, cliquez dessus pour vérifier et mettre à jou
 
 ### Chansons libres de WorshipCommons {#free-songs-from-worshipcommons}
 
-Vos résultats de recherche peuvent aussi comprendre une section **WorshipCommons -- gratuit** à côté des résultats habituels. Il s'agit de chansons prêtes pour le dimanche provenant de [WorshipCommons](https://worshipcommons.org), qui ont été examinées et sous licence pour un usage en culte. Chaque résultat affiche un insigne d'examen tel que **Prête pour le dimanche** et un insigne de licence -- **Gratuit pour le culte** ou **Domaine public** -- afin que vous connaissiez les conditions avant de l'ajouter.
+Vos résultats de recherche peuvent aussi comprendre une section **WorshipCommons -- gratuit** à côté des résultats habituels. Il s'agit de chansons publiées provenant de [WorshipCommons](https://worshipcommons.org), sous licence pour un usage en culte. Jusqu'à 20 sont affichées, les correspondances de titre en premier. Chaque résultat affiche un insigne d'examen tel que **Prête pour le dimanche** et un insigne de licence -- **Gratuit pour le culte** ou **Domaine public** -- afin que vous connaissiez les conditions avant de l'ajouter.
 
-- Cliquez sur un résultat WorshipCommons pour l'ajouter à votre bibliothèque, comme pour un résultat de recherche habituel. La chanson reçoit un lien externe **WorshipCommons** vers sa fiche.
+- Cliquez sur un résultat WorshipCommons pour l'ajouter à votre bibliothèque, comme pour un résultat de recherche habituel. Ses paroles, accords et crédits sont copiés dans l'arrangement, et la chanson reçoit un lien externe **WorshipCommons** vers sa fiche. Si la partition ne peut pas être lue, rien n'est ajouté et vous voyez « Cette chanson n'a pas pu être ajoutée. Veuillez réessayer. »
 - Cliquez sur **Voir sur WorshipCommons** pour ouvrir la fiche d'origine dans un nouvel onglet.
-- Si vous suivez un lien de WorshipCommons vers B1 Admin pour ajouter un chant, la page **Chants** ouvre la boîte de recherche avec ce seul chant. Lorsque le lien indique une tonalité, le résultat l'affiche afin que vous puissiez la vérifier avant de cliquer sur le chant pour l'ajouter. Rien n'est ajouté tant que vous ne cliquez pas dessus.
+- Si vous suivez un lien de WorshipCommons vers B1 Admin pour ajouter un chant, la page **Chants** ouvre la boîte de recherche avec ce seul chant. Lorsque le lien indique une tonalité, le résultat l'affiche afin que vous puissiez la vérifier avant de cliquer sur le chant pour l'ajouter, et l'arrangement est ajouté dans cette tonalité. Rien n'est ajouté tant que vous ne cliquez pas dessus.
 
-Seules les chansons ayant passé le processus d'examen de WorshipCommons apparaissent ici ; la sélection peut donc être plus restreinte que la base de données principale de chansons.
+Le badge indique le degré de complétude des documents d'un chant. Tous les chants ne sont pas **Prêts pour le dimanche** ; vérifiez donc les paroles et les accords des autres avant de les utiliser.
 
 Pour parcourir l'ensemble de la bibliothèque WorshipCommons, imprimer des grilles ou exporter des diapositives, voir la [documentation WorshipCommons](../../worship-commons/index.md).
 

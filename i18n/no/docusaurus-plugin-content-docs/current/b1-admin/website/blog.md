@@ -35,8 +35,9 @@ Siden Blogg lar deg publisere nyheter, oppdateringer og andakter på menighetens
 5. Velg en **kategori** (velg en eksisterende eller skriv inn en ny) og eventuelle **emneord** separert med komma.
 6. Klikk på **Velg bilde** for å velge et bilde fra galleriet ditt under [Filer](./files.md), eller last opp et nytt. Opplastede bilder åpnes i et innebygd beskjæringsverktøy låst til et sideforhold på 16:9, slik at du kan tilpasse ethvert bilde til overskriften på innlegget og kortene i listen.
 7. Sett **forfatteren** -- den er som standard deg, men du kan søke etter og velge hvilken som helst person i databasen din.
-8. Slå på **Publisert** når du er klar til å gjøre innlegget offentlig. Et felt for **publiseringsdato** vises, satt til i dag; endre den hvis du vil ha en annen dato. La bryteren stå på **Utkast** for å lagre innlegget som et utkast.
-9. Klikk på **Lagre**. Et innlegg må ha en tittel og en webadresse som ingen andre innlegg bruker.
+8. Under **Who can read this**, velg **Everyone** (standard), **Members** eller **Staff**. Innlegg som er begrenset til medlemmer eller ansatte, krever innlogging, viser en låsmerkelapp i innleggslisten, og utelates fra RSS-feeden.
+9. Slå på **Publisert** når du er klar til at folk skal lese innlegget. Et felt for **publiseringsdato** vises, satt til i dag; endre den hvis du vil ha en annen dato. La bryteren stå på **Utkast** for å lagre innlegget som et utkast.
+10. Klikk på **Lagre**. Et innlegg må ha en tittel og en webadresse som ingen andre innlegg bruker.
 
 :::tip
 Sett en **publiseringsdato** fram i tid for å planlegge et innlegg. Det holdes skjult for besøkende og viser en brikke **Planlagt** i listen over blogginnlegg til den datoen kommer.
@@ -48,7 +49,7 @@ Hvert innlegg i listen viser en av tre statuser:
 
 - **Utkast** -- Ikke publisert. Synlig bare i administrasjonen.
 - **Planlagt** -- Publisert er slått på, men publiseringsdatoen ligger fram i tid.
-- **Publisert** -- Live på nettstedet ditt og inkludert i RSS-feeden.
+- **Publisert** -- Live på nettstedet ditt, og inkludert i RSS-feeden hvis alle kan lese det.
 
 ## Redigere, forhåndsvise og slette innlegg {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ B1 er ikke vert for blogg-kommentarer selv, men du kan legge til en kommentartje
 3. Lim inn innbyggingskoden og klikk på **Lagre**.
 
 Koden vises under innholdet i hvert publiserte innlegg. Kommentartjenesten din håndterer moderering og spamfiltrering, så sjekk dashbordet deres jevnlig.
+
+### Vise den i appen {#showing-it-in-the-app}
+
+Som standard vises koden bare på nettstedet ditt. For å vise den i menighetens app også, kryss av for **Also show in the app** under kodeboksen og klikk **Save**. Den vises da under hvert innlegg et medlem åpner fra **All news** i appen. Forhåndsvisningen av innlegget som åpnes fra startskjermen, viser den ikke; den forhåndsvisningen slutter med **View on website**.
+
+Kode skrevet for en nettside passer ikke alltid på en telefonskjerm, så åpne et innlegg i appen etter at du har slått dette på.
 
 :::tip
 Tøm boksen og klikk på **Lagre** for å fjerne koden fra alle innlegg. Bare personer som kan redigere kirkeinnstillinger ser denne boksen.

@@ -51,7 +51,7 @@ Ausführliche Anleitungen zur Arbeit mit Seiten und Navigation finden Sie unter 
 :::
 
 :::tip
-Lieber nicht mit einer leeren Seite beginnen? Klicken Sie auf dem Bildschirm Seiten auf **Mit einer Vorlage starten**, um in einem Schritt eine Startseite, eine Seite „Über uns“ und eine Seite „Besuch“ mit Navigation zu erstellen, oder wählen Sie beim Hinzufügen einer Seite den Seitentyp **KI**, damit eine Seite anhand einer kurzen Beschreibung entworfen wird. Siehe [Website-Vorlagen und KI-Seiten](./site-templates.md).
+Lieber nicht mit einer leeren Seite beginnen? Klicken Sie auf dem Bildschirm Seiten auf **Mit einer Vorlage starten**, um in einem Schritt eine komplette Starter-Website mit ihren Seiten und Navigationslinks zu erstellen, oder wählen Sie beim Hinzufügen einer Seite den Seitentyp **KI**, damit eine Seite anhand einer kurzen Beschreibung entworfen wird. Siehe [Website-Vorlagen und KI-Seiten](./site-templates.md).
 :::
 
 ## Das Erscheinungsbild der Website konfigurieren {#configuring-site-appearance}

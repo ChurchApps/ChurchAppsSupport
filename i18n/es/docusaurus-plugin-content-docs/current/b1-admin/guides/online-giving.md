@@ -105,7 +105,7 @@ Su iglesia ya acepta donaciones en línea. Los miembros pueden dar a través de 
 
 - [Fondos](../donations/funds.md) — crear y gestionar categorías de donación
 - [Referencia de configuración de donaciones](../donations/giving-settings.md) — cada proveedor, tarifa y campo de estado, incluido el interruptor **Tarifa de transacción** que exige que los donantes cubran las comisiones
-- [Donaciones recurrentes fallidas](../donations/failed-gifts.md) — qué sucede cuando se rechaza una tarjeta de donación recurrente
+- [Ofrendas fallidas](../donations/failed-gifts.md) — qué sucede cuando se rechaza una tarjeta de donación recurrente
 - [Lotes](../donations/batches.md) — organizar las donaciones en grupos
 - [Registrar donaciones](../donations/recording-donations.md) — ingresar manualmente donaciones en efectivo y cheque
 - [Importar donaciones faltantes](../donations/stripe-import.md) — traer transacciones en línea a B1 Admin

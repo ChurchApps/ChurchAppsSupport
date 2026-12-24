@@ -84,15 +84,15 @@ Two optional touches for Sunday morning: design your own nametags in the [Label 
 
 ## Step 5: Get Your Hardware
 
-You need a tablet for the kiosk and optionally a Brother label printer for name tags.
+You need a tablet for the kiosk and optionally a network label printer for name tags.
 
 At minimum:
 - **One iPad, Android, or Amazon Fire tablet** — see [recommended tablets](../attendance/check-in.md#recommended-hardware)
-- **One Brother label printer** — the QL-1110NWB is recommended for its Bluetooth and WiFi support
-- **Brother DK-1201 labels** (1-1/7" x 3-1/2")
+- **One label printer that connects to your network** — a Brother QL model such as the QL-1110NWB, or a Zebra network label printer
+- **Labels** — Brother DK-1201 (1.1" x 3.5") for a Brother printer, or 1.1" x 3.5" labels for a Zebra
 
 :::warning
-Only Brother label printers are compatible with the B1 Checkin app. Other printer brands will not work.
+The B1 Checkin app prints only to Brother QL and Zebra printers on the same network as the tablet. USB-only and Bluetooth-only printers will not work. See [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Step 6: Run a Test Check-In

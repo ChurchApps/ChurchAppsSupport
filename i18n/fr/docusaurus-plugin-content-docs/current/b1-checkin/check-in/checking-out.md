@@ -15,7 +15,7 @@ Le départ referme la boucle de l'enregistrement des enfants : un parent présen
 <h4>Avant de commencer</h4>
 
 - Le départ est disponible sur les postes en mode **Enregistrement assisté** ou **Sortie** dans les [paramètres d'administration](../getting-started/admin-settings.md#self-service-and-manned-stations) de la borne
-- Les enfants doivent avoir été [enregistrés](./completing-checkin.md) aujourd'hui. Une étiquette de retrait imprimée portant le code de sécurité est la façon habituelle d'y parvenir, mais le personnel peut aussi retrouver la famille par nom ou par téléphone
+- Les enfants doivent avoir été [enregistrés](./completing-checkin.md) aujourd'hui, ou au cours des 12 dernières heures pour un événement qui se prolonge après minuit. Une étiquette de retrait imprimée portant le code de sécurité est la façon habituelle d'y parvenir, mais le personnel peut aussi retrouver la famille par nom ou par téléphone
 
 </div>
 
@@ -32,7 +32,7 @@ Si le parent a perdu l'étiquette de retrait ou s'est enregistré sans en imprim
 
 1. Sur l'écran **Départ**, tapez **Rechercher par nom**.
 2. Entrez au moins 2 lettres du nom de famille et tapez **Rechercher**. Pour utiliser un numéro de téléphone à la place, tapez **Utiliser le numéro de téléphone** et entrez au moins 4 chiffres.
-3. Tapez une personne dans les résultats. Le kiosque trouve tous les membres du foyer de cette personne qui sont enregistrés aujourd'hui et pas encore partis.
+3. Tapez une personne dans les résultats. Le kiosque trouve tous les membres du foyer de cette personne qui sont enregistrés et pas encore partis.
 
 Si personne du foyer n'est enregistré, le kiosque affiche **Personne de ce foyer n'est enregistré pour le moment.** Tapez **Nouvelle recherche** pour réessayer, ou **Entrer un code** pour revenir au clavier de code.
 
@@ -54,9 +54,10 @@ L'écran de départ demande qui vient chercher les enfants :
 
 - Les **personnes de prise en charge de confiance** pour le ménage apparaissent comme des cartes tapables avec leur photo et relation -- tapez la personne devant vous.
 - Les **adultes du ménage** apparaissent également dans une grille de photos.
+- Les personnes marquées **Non autorisé** ne sont jamais proposées dans aucune des deux listes.
 - **Autre** vous permet de taper un nom (au moins 2 caractères) pour quelqu'un ne figurant pas sur la liste, puis de taper **Faire partir**.
 
-Si un nom tapé correspond à quelqu'un marqué comme **Non autorisé** pour ce ménage -- la correspondance tolère les différences de majuscules, l'ordre des mots et les petites fautes de frappe -- la borne bloque le départ avec un avertissement **Non autorisé à récupérer l'enfant** : *Rick Sanders est signalé comme non autorisé à récupérer un enfant. Suivez votre procédure de sécurité des enfants.* Un membre du personnel peut choisir **Passer outre** pour continuer quand même. La fiche de présence affiche alors la personne qui vient chercher sous la forme « OVERRIDE: » suivi du nom tapé et de l'identifiant du poste ou du compte du personnel qui l'a enregistré, afin que l'exception reste visible plus tard. Un poste partagé ne peut pas indiquer quel bénévole l'utilisait ; suivez la procédure de votre église pour noter qui a approuvé une dérogation.
+Si un nom tapé correspond à quelqu'un marqué comme **Non autorisé** pour ce ménage -- la correspondance tolère les différences de majuscules, l'ordre des mots et les petites fautes de frappe, et fonctionne dans n'importe quel alphabet tant que les deux noms sont écrits dans le même alphabet -- la borne bloque le départ avec un avertissement **Non autorisé à récupérer l'enfant** : *Rick Sanders est signalé comme non autorisé à récupérer un enfant. Suivez votre procédure de sécurité des enfants.* Un membre du personnel peut choisir **Passer outre** pour continuer quand même. La fiche de présence affiche alors la personne qui vient chercher sous la forme « OVERRIDE: » suivi du nom tapé et de l'identifiant du poste ou du compte du personnel qui l'a enregistré, afin que l'exception reste visible plus tard. Un poste partagé ne peut pas indiquer quel bénévole l'utilisait ; suivez la procédure de votre église pour noter qui a approuvé une dérogation.
 
 Taper une personne de retrait (ou saisir un nom sous **Autre** puis taper **Départ**) ouvre **Confirmer le retrait**, qui liste les enfants sélectionnés et *Retrait par — Nom* (*Passer outre • Retrait par — Nom* après une dérogation). Vérifiez les noms par rapport à la personne devant vous, puis tapez **Confirmer le départ**, ou **Annuler** pour revenir. La borne affiche **Départ enregistré** et revient à son écran de démarrage : l'écran de recherche sur un poste d'enregistrement assisté, ou le clavier de codes sur un poste de sortie. L'heure de départ et le nom de la personne qui vient chercher sont enregistrés avec la fiche de présence de chaque enfant, et le personnel peut les voir dans B1 Admin sous **Sorti à** et **Récupéré par**. Voir [Détails de l'enregistrement](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

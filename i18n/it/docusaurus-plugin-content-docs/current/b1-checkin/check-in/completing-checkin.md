@@ -27,7 +27,9 @@ Dopo aver verificato il tuo nucleo familiare e aver effettuato eventuali assegna
 
 Non c'è altro da fare. La presenza della tua famiglia è stata registrata.
 
-Se una delle persone selezionate ha già effettuato il check-in per questo servizio oggi, appare prima una finestra **Già registrato** che le indica per nome. Tocca **Registra di nuovo** per salvare le nuove scelte di gruppo, oppure **Annulla** per tornare alla schermata del nucleo familiare.
+Se una delle persone selezionate ha già effettuato il check-in per questo servizio oggi, appare prima una finestra **Già registrato** che le indica per nome. Tocca **Registra di nuovo** per salvare le nuove scelte di gruppo, oppure **Annulla** per tornare alla schermata del nucleo familiare. Registrarsi di nuovo aggiorna il check-in che hanno già invece di aggiungerne un secondo.
+
+Un bambino che è già stato ritirato torna con nessuna stanza selezionata. Se sta tornando, scegli una stanza per registrarlo di nuovo. Il check-in e il ritiro precedenti restano registrati.
 
 ## Stanze piene e rapporti con i volontari {#full-rooms-and-volunteer-ratios}
 

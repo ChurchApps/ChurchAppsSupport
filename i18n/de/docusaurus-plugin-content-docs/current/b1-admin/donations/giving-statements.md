@@ -112,6 +112,10 @@ Jede Bescheinigung listet jede Gabe mit Datum, Art, Fonds und Betrag auf. Hat mi
 
 Um einen Verwendungszweck auf die Bescheinigung zu bringen, geben Sie ihn beim [Erfassen der Spende](recording-donations.md) als **Memo** der Gabe ein, oder geben Sie ihm einen eigenen [Fonds](funds.md), wenn er separat summiert werden soll.
 
+## In-Kind-Gaben auf Auszügen {#in-kind-gifts}
+
+Eine Sachspende, die [ohne Betrag erfasst](recording-donations.md#in-kind-gifts) wurde, wird mit ihrem Gegenstand in der Spalte **Method** aufgeführt („In-Kind - Upright piano“) und mit leerem **Amount**. Sie trägt nichts zu **Total Contributions** bei, und ein Fonds, der nur solche Gaben erhalten hat, wird aus der **Fund Breakdown** ausgelassen. Einzelbelege und der Auszug, den ein Mitglied in B1.church druckt, funktionieren genauso. In den CSV-Dateien im ZIP ist der Betrag 0, und der Gegenstand steht in der Spalte `methodDetails`. Eine Sachspende, die mit Betrag erfasst wurde, wird mit diesem Betrag gedruckt und zählt in den Summen mit.
+
 ## Belegformate für Kanada, Australien und Neuseeland {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Kirchen außerhalb der Vereinigten Staaten können die Bescheinigung auf das offizielle Belegformat ihres Landes umstellen. Öffnen Sie die [Bescheinigungseinstellungen](#statement-settings) und setzen Sie **Bescheinigungsformat** (das mit **Standard** beginnt) auf **Kanada – CRA-offizieller Beleg**, **Australien** oder **Neuseeland**. Füllen Sie dann die Felder für dieses Format aus: Ihre Registrierungsnummer (**CRA-Registrierungsnummer**, **ABN** oder **NZ-Registrierungsnummer für Wohltätigkeitsorganisationen**), **Adresse der Organisation**, **Name des Unterzeichnungsberechtigten** und für Kanada den **Ausstellungsort**. Klicken Sie auf **Speichern**.

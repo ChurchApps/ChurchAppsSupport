@@ -90,11 +90,15 @@ La pestaña Reports gestiona los reportes de derechos de autor y de políticas o
 
 La pestaña Assets es un explorador con búsqueda del contenido publicado, con acciones para **Feature** un recurso (lo destaca en la página principal del producto), **Unpublish**/**Republish** o **Remove** (con un motivo de derechos de autor o de política).
 
-En el caso de las canciones, aquí también es donde una canción se vuelve **Sunday-ready** y puede aparecer en la búsqueda de canciones de B1 Admin de una iglesia: un revisor abre el recurso y marca cada tonalidad publicada como **Listened** una vez que la escuchó por completo y confirmó que la partitura, los acordes y las diapositivas están presentes. Una canción solo se vuelve Sunday-ready cuando todas sus tonalidades están marcadas.
+En el caso de las canciones, aquí también es donde una canción se vuelve **Sunday-ready**, la insignia que las iglesias ven en ella en la búsqueda de canciones de B1 Admin: un revisor abre el recurso y marca cada tonalidad publicada como **Listened** una vez que la escuchó por completo y confirmó que la partitura, los acordes y las diapositivas están presentes. Una canción solo se vuelve Sunday-ready cuando todas sus tonalidades están marcadas.
 
 :::info
-La moderación de Commons es solo para el personal: las iglesias individuales nunca ven esta cola. El único lugar donde B1 Admin de una iglesia individual toca los datos de Commons es la sección "WorshipCommons — gratis" de la [búsqueda de canciones](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), que solo muestra canciones que ya pasaron por este proceso de revisión.
+La moderación de Commons es solo para el personal: las iglesias individuales nunca ven esta cola. El único lugar donde B1 Admin de una iglesia individual toca los datos de Commons es la sección "WorshipCommons — gratis" de la [búsqueda de canciones](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), que solo muestra canciones publicadas.
 :::
+
+### Autores {#writers}
+
+La pestaña Writers conecta la cuenta de ChurchApps de un compositor con su página de autor en WorshipCommons. Se busca al autor y después se elige **Link account** para seleccionar la cuenta, o **Unlink** para quitar la conexión. La cuenta vinculada puede editar la biografía, los enlaces y los enlaces de apoyo de la página del autor. Sirve para coautores: quien aún no tiene un registro de autor puede vincularse con su nombre completo de crédito.
 
 Consulte la página de [arquitectura de Content Commons](/docs/developer/architecture/commons) para ver el modelo de datos subyacente y el ciclo de vida de los envíos.
 
@@ -107,6 +111,17 @@ Las iglesias no pueden enviar correo redactado por la iglesia (correo de grupo, 
 3. Haga clic en la etiqueta y confirme para aprobar la iglesia o para revocar una aprobación.
 
 El personal de la iglesia solicita la aprobación con el botón **Request review** del cuadro de diálogo Send Email de B1 Admin. La solicitud se envía por correo a la dirección de soporte e incluye el nombre de la iglesia, su ID, la fecha de registro, la ubicación y quién la pidió. Una iglesia puede enviar una solicitud por semana. Consulte [Límites de correo redactado por la iglesia](/docs/developer/architecture/notifications#church-authored-email-limits) para ver la cuota diaria y la pausa automática por rebotes y quejas.
+
+## Informe de iglesias nuevas {#new-churches-report}
+
+Para ver cuántas iglesias nuevas siguen usando B1, abrir `/admin/report/newChurches` en B1 Admin. No hay ningún elemento de menú para él. Elegir una **Start Date** y una **Application**, y el informe muestra, para cada mes:
+
+- cuántas iglesias se registraron
+- cuántas volvieron otro día
+- cuántas iniciaron sesión en 5 o más días
+- cuántas iniciaron sesión en un mes posterior
+
+El último mes siempre parece bajo, porque esas iglesias han tenido poco tiempo para volver.
 
 ## Migraciones de base de datos {#database-migrations}
 

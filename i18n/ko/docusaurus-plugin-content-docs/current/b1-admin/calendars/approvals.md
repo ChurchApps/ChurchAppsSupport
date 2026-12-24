@@ -15,7 +15,7 @@ description: "B1 Admin에서 대기 중인 공간 및 자원 예약 요청을 �
 <h4>시작하기 전에</h4>
 
 - [공간 및 자원](./rooms-resources.md)에서 공간이나 자원에 **Approval Group**을 설정하세요.
-- **Edit Content** 권한이나 **Resolve Calendar Conflicts & Approvals** 권한이 필요합니다(둘 다 [역할 및 권한](../settings/roles-permissions.md)의 **Content** 섹션에 있습니다). **Edit Content**가 없으면 **Calendars** 메뉴가 표시되지 않습니다. 이 경우 **Dashboard**의 대기 중인 승인 링크나 승인 이메일에서 Approvals를 여세요.
+- **Edit Content** 권한이나 **Resolve Calendar Conflicts & Approvals** 권한이 필요합니다(둘 다 [역할 및 권한](../settings/roles-permissions.md)의 **Content** 섹션에 있습니다). **Edit Content**가 없으면 **Calendars** 메뉴에는 역할로 열 수 있는 페이지(예: **Approvals**)만 표시됩니다.
 
 </div>
 

@@ -112,6 +112,17 @@ Churches cannot send church-written email (group email, form follow-ups, workflo
 
 Church staff ask for approval with the **Request review** button in B1 Admin's Send Email dialog. The request is emailed to the support address and lists the church's name, ID, registration date, location, and who asked. A church can send one request per week. See [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) for the daily allowance and the automatic pause on bounces and complaints.
 
+## New Churches Report {#new-churches-report}
+
+To see how many new churches keep using B1, open `/admin/report/newChurches` in B1 Admin. There is no menu item for it. Choose a **Start Date** and an **Application**, and the report shows, for each month:
+
+- how many churches signed up
+- how many came back on another day
+- how many logged in on 5 or more days
+- how many logged in during a later month
+
+The latest month always looks low, because those churches have had little time to return.
+
 ## Database Migrations {#database-migrations}
 
 The **Database Migrations** tab has nothing to manage any more. The Api stores its data in SQLite files and upgrades them itself (see [Schema Changes](/docs/developer/api/database#schema-changes)). The tab shows only the note "SQLite databases are upgraded automatically when the server opens them. No manual migration is required."

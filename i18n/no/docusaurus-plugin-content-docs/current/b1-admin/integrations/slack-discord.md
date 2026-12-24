@@ -96,6 +96,10 @@ Samme knapp **Send testhendelse**. Discord viser meldingen i den valgte kanalen,
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 Gave klarert: $50.00 fra Jordan Rivera |
+| `donation.refunded` | ↩️ Gave refundert: $50.00 fra Jordan Rivera |
+| `subscription.created` | 🔁 Ny gjentakende gave: $50.00 fra Jordan Rivera |
+| `subscription.cancelled` | 🔁 Gjentakende gave stoppet for Jordan Rivera |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

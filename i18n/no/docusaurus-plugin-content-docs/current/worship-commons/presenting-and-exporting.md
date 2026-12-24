@@ -79,7 +79,7 @@ Eksporter fra sangsiden bruker sangens opprinnelige tonart og standard rekkeføl
 
 ## Legge til WorshipCommons-sanger i B1
 
-Hvis menigheten planlegger gudstjenester i B1 Admin, trenger du ikke laste ned noe. Sanger fra WorshipCommons som er klare til søndag, vises i søket etter sanger i B1 Admin under **WorshipCommons — gratis**. Klikk på en sang for å legge den til i sangbiblioteket ditt, med en lenke tilbake til sangens side på WorshipCommons.
+Hvis menigheten planlegger gudstjenester i B1 Admin, trenger du ikke laste ned noe. Publiserte WorshipCommons-sanger vises i B1 Admins sangsøk under **WorshipCommons — gratis**. Klikk på en sang for å legge den til i sangbiblioteket ditt, med ord og akkorder, og med en lenke tilbake til sangens side på WorshipCommons.
 
 Se [Sanger i B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) for fremgangsmåten.
 

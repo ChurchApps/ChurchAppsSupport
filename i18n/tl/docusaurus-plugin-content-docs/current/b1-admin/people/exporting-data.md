@@ -1,6 +1,6 @@
 ---
 title: "Pag-export ng Datos"
-description: "I-export ang mga tao bilang CSV, mga listahan ng miyembro ng grupo, o isang buong backup ng B1 database mula sa B1 Admin, at tingnan kung ano ang laman ng B1 Export Zip."
+description: "I-export ang mga tao sa CSV, mga listahan ng miyembro ng grupo, o isang buong backup ng B1 database mula sa B1 Admin, at tingnan kung ano ang laman ng B1 Backup file."
 ---
 
 # Pag-export ng Datos
@@ -47,27 +47,47 @@ Para sa kumpletong export ng lahat ng datos mo sa B1 (hindi lang ng mga tao), ga
 2. I-click ang link na **Import/Export** sa ilalim ng pangalan ng iyong simbahan sa itaas ng kaliwang settings menu.
 3. Sa ilalim ng **Choose a data source**, i-click ang card na **B1 Database**.
 4. Suriin ang preview ng datos at i-click ang **Continue to Destination**.
-5. Sa ilalim ng **Send it to**, i-click ang **B1 Export Zip**, pagkatapos i-click ang **Start Export**.
-6. Bantayan ang progreso ng export hanggang lumitaw ang berdeng checkmark sa lahat ng item.
-7. Awtomatikong made-download ang export file. Hanapin ang file na `B1Export` sa iyong downloads folder.
-8. I-unzip ang file para ma-access ang mga indibidwal na CSV file (gaya ng `people.csv`) na mabubuksan mo sa Excel, Google Sheets, o Numbers.
+5. Sa ilalim ng **Data to include**, iwanang naka-check ang bawat kahon para sa buong backup.
+6. Sa ilalim ng **Send it to**, i-click ang **B1 Backup**, pagkatapos i-click ang **Start Export**.
+7. Bantayan ang progreso ng export hanggang matapos ang bawat hakbang.
+8. Awtomatikong made-download ang backup bilang iisang file na may petsa sa pangalan, gaya ng `B1Backup-2026-12-24.sqlite`. Hanapin ito sa iyong downloads folder.
 
-:::info
-Ang B1 Export Zip ay kumpletong backup ng datos ng iyong simbahan. Naglalaman ito ng:
+:::warning
+Ang backup file ay hindi naka-encrypt. Naglalaman ito ng contact details, mga tala ng handog, at anumang kumpidensyal na note na mababasa mo. Itago ito nang kasing-ingat ng iyong mga tala ng handog.
+:::
+
+### Ano ang Laman ng Backup {#b1-backup-contents}
 
 - mga tao (kasama ang mga larawan) at mga household, kasama ang mga pickup contact ng household
+- mga note tungkol sa mga tao
 - mga campus, service, at oras ng service
 - mga grupo at miyembro ng grupo
 - mga pondo at donasyon, kasama ang mga regalong hinati sa ilang pondo
+- mga campaign at pledge
+- mga recurring na handog, bilang talaan lamang
 - attendance
 - mga form, tanong, submission, at sagot
 - mga custom field at ang kanilang mga halaga
 - mga naka-save na listahan ng tao
 
-Kung hindi ma-download o mabasa ang larawan ng isang tao habang nag-e-export, lalaktawan ang larawang iyon at magpapatuloy ang export nang wala ito. Kung may iba pang bahagi ng iyong datos na hindi mabasa, magpapakita ang B1 Transfer ng error sa halip na gumawa ng hindi kumpletong backup.
+Hindi nito dala ang mga login, role, naka-save na payment method, mga setting ng simbahan at pagbabayad, mga mensahe, plano at iskedyul ng serving, task, calendar, pahina ng website, mga na-upload na file, mga naka-archive na grupo at form, o mga pribadong listahang gawa ng ibang tao.
 
-Para ibalik ito, piliin ang **B1 Import Zip** bilang source at ang **B1 Database** bilang destinasyon (tingnan ang [Importing Data](./importing-data.md)). Muling bubuuin ang mga household, pickup contact, at naka-save na listahan kasama ng mga tao. Ituturo sa mga naibalik na grupo, pondo, campus, at custom field ang mga filter ng naka-save na listahan.
+**Ang backup ay naglalaman lamang ng kung ano ang pinapayagan mong makita.** Kung hindi sakop ng iyong role ang isang bagay, ililista ito ng B1 Transfer sa ilalim ng **Left out** bago mag-export, at muli kapag binuksan ang file. Para sa buong backup, ipagawa ito sa taong may buong access. Ang larawang hindi ma-download ay nilalaktawan at nakasaad sa file.
+
+### Pagbabalik ng Backup {#restoring-a-backup}
+
+Piliin ang **B1 Backup** bilang source at ang **B1 Database** bilang destinasyon (tingnan ang [Importing Data](./importing-data.md)). Muling bubuuin ang mga household, pickup contact, at naka-save na listahan kasama ng mga tao. Ituturo sa mga naibalik na grupo, pondo, campus, at custom field ang mga filter ng naka-save na listahan. May ilang bagay na naibabalik nang iba:
+
+- **Hindi kailanman ini-import ang mga recurring na handog.** Patuloy na tumatakbo sa payment provider ang mga umiiral na iskedyul. Ang mga donor na lilipat sa bagong church account o provider ay kailangang i-set up muli ang kanilang handog.
+- **Ibinabalik ang mga note sa ilalim ng pangalan ng taong nagsasagawa ng import**, kasama ang orihinal na may-akda at petsa sa unang linya.
+
+:::info
+Ang mga export na ginawa bago ang Disyembre 23, 2026 ay mga zip file ng CSV. Maibabalik pa rin ang mga ito sa pamamagitan ng pagpili sa **B1 Import Zip** bilang source.
 :::
+
+### Pagkuha ng Spreadsheet sa Halip {#getting-spreadsheets-instead}
+
+Ang backup ay isang database file, kaya hindi ito mabubuksan ng Excel at Google Sheets. Para sa mga file na mabubuksan sa spreadsheet, piliin ang **Breeze Export Zip** (people, events, at giving), **Tithe.ly Export** (people, groups, at giving), o **CCB / Pushpay Export** (people at giving) sa ilalim ng **Send it to**. Kung people lang ang kailangan mo, [mag-export mula sa People page](#exporting-from-the-people-page).
 
 ## Pag-export ng Record ng Isang Tao {#exporting-one-persons-record}
 

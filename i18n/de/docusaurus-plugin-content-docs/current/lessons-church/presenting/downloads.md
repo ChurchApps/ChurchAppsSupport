@@ -33,7 +33,7 @@ Nicht jede Lektion enthält all diese Materialien. Die verfügbaren Materialien 
 ## Wo Sie Downloads finden
 
 1. Öffnen Sie die Lektion und wählen Sie den **Venue** für Ihren Raum.
-2. Suchen Sie in der Seitenleiste die Überschrift **Downloads**. Jeder Eintrag ist ein Paket (eine Zip-Datei wie „Lesson 1 Media“ oder „Printables“) oder ein Video, mit einem Download-Symbol.
+2. Suchen Sie in der Seitenleiste die Überschrift **Downloads**. Jeder Eintrag ist ein Paket (eine Zip-Datei wie „Lesson 1 Media“ oder „Printables“) oder ein Video, mit einem Download-Symbol. Pakete zeigen ihre Dateigröße an.
 3. Klicken Sie auf einen Eintrag, um ihn herunterzuladen. Entpacken Sie Pakete, um an die einzelnen Dateien zu gelangen.
 
 Die Liste enthält die Dateien, die diese Lektion tatsächlich verwendet. Manche Anbieter hängen Pakete an eine ganze Studienreihe oder ein Programm an; diese erscheinen dann bei jeder Lektion, die sie nutzt. Eigene Downloadbereiche auf Programm- oder Studienseiten gibt es daher nicht.

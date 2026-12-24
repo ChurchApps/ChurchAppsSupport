@@ -90,11 +90,15 @@ Reports 탭은 이미 공개된 자산에 접수된 저작권 및 정책/품질 
 
 Assets 탭은 공개된 콘텐츠를 검색하며 찾아볼 수 있는 목록입니다. 자산을 **Feature**(제품의 홈 페이지에 강조 표시), **Unpublish**/**Republish**, 또는 **Remove**(저작권 또는 정책 사유 입력)할 수 있습니다.
 
-특히 찬양의 경우 이곳에서 **주일 준비 완료(Sunday-ready)** 상태가 되며, 교회의 B1 Admin 찬양 검색에 나타날 수 있게 됩니다. 검토자는 자산을 열고, 각 공개된 조성(key)을 들어 보고 악보, 코드, 슬라이드가 모두 있는지 확인한 뒤 **Listened**로 표시합니다. 모든 조성이 체크되어야 비로소 주일 준비 완료 상태가 됩니다.
+찬양의 경우 이곳에서 **주일 준비 완료(Sunday-ready)** 상태가 되며, 이는 교회가 B1 Admin의 찬양 검색에서 보게 되는 배지입니다. 검토자는 자산을 열고, 각 공개된 조성(key)을 들어 보고 악보, 코드, 슬라이드가 모두 있는지 확인한 뒤 **Listened**로 표시합니다. 모든 조성이 체크되어야 비로소 주일 준비 완료 상태가 됩니다.
 
 :::info
-Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대기열을 전혀 볼 수 없습니다. 개별 교회의 B1 Admin이 Commons 데이터와 접점을 갖는 곳은 [찬양 검색](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons)의 "WorshipCommons -- free" 섹션뿐이며, 이 섹션에는 이미 이 검토 과정을 통과한 찬양만 나타납니다.
+Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대기열을 전혀 볼 수 없습니다. 개별 교회의 B1 Admin이 Commons 데이터와 접점을 갖는 곳은 [찬양 검색](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons)의 "WorshipCommons — free" 섹션뿐이며, 이 섹션에는 게시된 찬양만 나타납니다.
 :::
+
+### 작성자 {#writers}
+
+작성자 탭은 찬양 작곡자의 ChurchApps 계정을 WorshipCommons 작성자 페이지와 연결합니다. 작성자를 검색한 뒤 **Link account**를 클릭하고 계정을 고르거나, 연결을 제거하려면 **Unlink**를 클릭하세요. 연결된 계정은 작성자 페이지의 소개, 링크, 지원 링크를 편집할 수 있습니다. 공동 작곡자에게 사용하세요. 아직 작성자 기록이 없는 사람은 전체 크레딧 이름으로 연결할 수 있습니다.
 
 기반 데이터 모델과 제출 수명 주기는 [Content Commons 아키텍처](/docs/developer/architecture/commons) 페이지를 참고하세요.
 
@@ -107,6 +111,17 @@ Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대
 3. 칩을 클릭하고 확인하면 교회를 승인하거나 승인을 취소할 수 있습니다.
 
 교회 직원은 B1 Admin의 이메일 보내기 대화상자에 있는 **Request review** 버튼으로 승인을 요청합니다. 요청은 지원 주소로 이메일이 발송되며, 교회 이름, ID, 등록일, 위치, 요청자가 담깁니다. 교회는 일주일에 한 번만 요청할 수 있습니다. 일일 발송 한도와 반송 및 불만에 따른 자동 일시 중지는 [교회 작성 이메일 제한](/docs/developer/architecture/notifications#church-authored-email-limits)을 참고하세요.
+
+## 신규 교회 보고서 {#new-churches-report}
+
+B1을 계속 사용하는 신규 교회 수를 보려면 B1 Admin에서 `/admin/report/newChurches`를 여세요. 이 보고서로 가는 메뉴 항목은 없습니다. **Start Date**와 **Application**을 고르면, 보고서가 월별로 다음을 보여 줍니다:
+
+- 가입한 교회 수
+- 다른 날 다시 돌아온 교회 수
+- 5일 이상 로그인한 교회 수
+- 나중 달에 로그인한 교회 수
+
+가장 최근 달은 항상 낮게 보입니다. 그 교회들은 돌아올 시간이 거의 없었기 때문입니다.
 
 ## 데이터베이스 마이그레이션 {#database-migrations}
 

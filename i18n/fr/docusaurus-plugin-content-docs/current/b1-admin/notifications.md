@@ -26,6 +26,7 @@ Cliquez sur votre photo de profil (ou sur la flèche à côté) en haut à droit
 - **Messages** et **Notifications**, chacun avec son propre nombre d'éléments non lus
 - **Modifier le profil** -- **Modifier le compte** ouvre votre [profil](./profile/managing-profile.md), et **Modifier le profil de l'église** ouvre votre profil d'annuaire sur le site B1 de votre église
 - **Préférences de thème** -- couleurs **Par défaut**, **Classique** ou **Personnalisé**, et mode **Clair** ou **Sombre**
+- **Ouvrir l'application des membres** -- ouvre l'application B1 de votre église, déjà connectée
 - **Déconnexion**, **Changer d'application** (B1.Church ou Lessons.church) et **Changer d'église** (affiche la liste des églises auxquelles votre compte appartient)
 
 ## Notifications {#notifications}
@@ -49,6 +50,14 @@ Pour les lire :
 4. Cliquez sur l'icône de corbeille pour supprimer une notification, ou sur **Tout effacer** (puis confirmez) pour toutes les supprimer.
 
 Lorsqu'il ne reste plus rien, la liste indique **Aucune notification -- Vous êtes à jour !**
+
+### Notifications push sur cet appareil {#push-notifications}
+
+B1 Admin peut alerter votre téléphone, votre tablette ou votre ordinateur au sujet des tâches qui vous sont assignées, des soumissions de formulaires et des demandes d'événements, même lorsqu'il est fermé. Ouvrez **Modifier le profil** > **Modifier le compte** et activez **Notifications push** sous **Notifications sur cet appareil**.
+
+- L'interrupteur ne concerne que l'appareil que vous utilisez, et la déconnexion le désactive.
+- Sur un iPhone ou un iPad, [installez B1 Admin](./introduction.md#installing-b1-admin) d'abord sur votre écran d'accueil, puis activez l'interrupteur à partir de là.
+- Si la page indique que les notifications sont bloquées, autorisez-les pour B1 Admin dans les paramètres de votre navigateur ou de votre appareil, puis rechargez la page.
 
 :::tip
 La manière dont vous êtes averti (notification push, courriel, cloche dans l'application ou SMS) ainsi que les heures de silence se configurent dans vos [Préférences de notification](../b1-church/getting-started/notification-preferences.md), sur le site B1 de votre église ou dans l'application B1.

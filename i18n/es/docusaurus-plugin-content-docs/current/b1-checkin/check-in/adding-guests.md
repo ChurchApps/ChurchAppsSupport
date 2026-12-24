@@ -31,7 +31,7 @@ Si alguien visita a su familia y necesita registrarse con su hogar, puede agrega
 El invitado se agrega a su hogar y usted regresa a la pantalla de revisión del hogar. El nuevo invitado aparece en su lista de miembros junto con los demás miembros de su familia, con su tipo de registro ya establecido en **Invitado**, para que cuente hacia la capacidad de invitados de la sala e imprima como invitado en las etiquetas diseñadas para mostrar el tipo de registro. Si no se puede guardar, el formulario muestra **No se pudo agregar el invitado. Intente de nuevo.**
 
 :::info
-Si el nombre del invitado coincide con el de alguien que ya está en el sistema y que no es miembro, la aplicación vinculará ese registro existente en lugar de crear un duplicado. Esto ayuda a mantener limpia la base de datos de la iglesia. El correo electrónico solo se guarda en un registro nuevo; un registro existente no se modifica.
+Si el nombre completo del invitado coincide con el de alguien que ya está en el hogar que está registrando y no es miembro, la app usa ese registro existente en lugar de crear un duplicado. De lo contrario, crea un invitado nuevo, incluso si alguien de otra familia tiene el mismo nombre. El correo electrónico solo se guarda en un registro nuevo; un registro existente no se modifica.
 :::
 
 ## Después de agregar un invitado

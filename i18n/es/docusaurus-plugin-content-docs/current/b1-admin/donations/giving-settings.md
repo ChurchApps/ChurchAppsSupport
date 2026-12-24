@@ -44,7 +44,7 @@ Los campos dependen del proveedor:
 
 Los campos secretos no se vuelven a mostrar después de guardar; aparecen como `********`. Deje un campo secreto en blanco para conservar el valor guardado, o pegue una clave nueva para reemplazarlo. La primera vez que elija un proveedor, y cada vez que cambie de un proveedor a otro, la clave secreta es obligatoria, y B1 no guarda si falta: "Introduzca la clave secreta/privada de este proveedor antes de guardar."
 
-Para Kingdom Funding y Paystack se muestra una **URL de webhook** debajo de la frase del proveedor, con un botón para copiarla; péguela en el panel de su proveedor para que B1 se entere de los pagos completados y recurrentes. Stripe no requiere un paso manual de webhook: B1 registra su propio webhook en Stripe al guardar, y por eso volver a guardar actualiza los eventos que Stripe envía (consulte [Regalos recurrentes fallidos](failed-gifts.md)).
+Para Kingdom Funding y Paystack se muestra una **URL de webhook** debajo de la frase del proveedor, con un botón para copiarla; péguela en el panel de su proveedor para que B1 se entere de los pagos completados y recurrentes. Si falta la **Webhook Key** de Kingdom Funding, una advertencia indica que las actualizaciones de pago se están rechazando: ingrese la clave y guarde, luego use **Import Missing Gifts** para importar cualquier ofrenda de la que B1 no haya sido informada. Stripe no requiere un paso manual de webhook: B1 registra su propio webhook en Stripe al guardar, y por eso volver a guardar actualiza los eventos que Stripe envía (consulte [Ofrendas fallidas](failed-gifts.md)).
 
 ### Interruptor de comisión por transacción {#transaction-fee-switch}
 

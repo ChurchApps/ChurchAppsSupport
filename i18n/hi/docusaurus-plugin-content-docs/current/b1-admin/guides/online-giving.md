@@ -105,7 +105,7 @@ Stripe आपकी Secret Key केवल एक बार दिखाता 
 
 - [Funds](../donations/funds.md) -- दान श्रेणियाँ बनाएँ और प्रबंधित करें
 - [Giving Settings Reference](../donations/giving-settings.md) -- हर प्रदाता, शुल्क और विवरण फ़ील्ड, जिसमें **Transaction Fee** स्विच भी शामिल है जो दानदाताओं से शुल्क वहन करवाता है
-- [Failed Recurring Gifts](../donations/failed-gifts.md) -- आवर्ती कार्ड अस्वीकार होने पर क्या होता है
+- [Failed Gifts](../donations/failed-gifts.md) — आवर्ती कार्ड अस्वीकार होने पर क्या होता है
 - [Batches](../donations/batches.md) -- दानों को समूहों में व्यवस्थित करें
 - [Recording Donations](../donations/recording-donations.md) -- नकद और चेक दान मैन्युअली दर्ज करें
 - [Import Missing Gifts](../donations/stripe-import.md) -- ऑनलाइन लेन-देन B1 Admin में लाएँ

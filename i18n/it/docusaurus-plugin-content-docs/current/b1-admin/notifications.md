@@ -26,6 +26,7 @@ Clicca sulla tua foto profilo (o sulla freccia accanto) in alto a destra. Il men
 - **Messaggi** e **Notifiche**, ciascuno con il proprio conteggio di non letti
 - **Modifica profilo** -- **Modifica account** apre il tuo [profilo](./profile/managing-profile.md), e **Modifica profilo chiesa** apre il tuo profilo nell'anagrafica del sito B1 della chiesa
 - **Preferenze tema** -- colori **Predefinito**, **Classico** o **Personalizzato**, e **Modalità chiara** o **Modalità scura**
+- **Apri app dei membri** -- apre l'app B1 dei membri della tua chiesa, già con l'accesso effettuato
 - **Esci**, **Cambia app** (B1.Church o Lessons.church) e **Cambia chiesa** (elenca le chiese a cui appartiene il tuo account)
 
 ## Notifiche {#notifications}
@@ -49,6 +50,14 @@ Per leggerle:
 4. Clicca sull'icona del cestino per eliminare una notifica, oppure su **Cancella tutto** (e conferma) per eliminarle tutte.
 
 Quando non ne resta nessuna, l'elenco dice **Nessuna notifica -- Sei aggiornato!**
+
+### Notifiche push su questo dispositivo {#push-notifications}
+
+B1 Admin può avvisare il tuo telefono, tablet o computer delle attività assegnate a te, delle risposte ai moduli e delle richieste di evento, anche quando è chiuso. Apri **Modifica profilo** > **Modifica account** e attiva **Notifiche push** in **Notifiche su questo dispositivo**.
+
+- L'interruttore riguarda solo il dispositivo che stai usando, e uscendo dall'account lo disattiva.
+- Su un iPhone o iPad, [installa B1 Admin](./introduction.md#installing-b1-admin) prima nella schermata Home e attiva l'interruttore da lì.
+- Se la pagina dice che le notifiche sono bloccate, consentile per B1 Admin nelle impostazioni del browser o del dispositivo, poi ricarica la pagina.
 
 :::tip
 Il modo in cui ricevi le notifiche (push, email, campanella nell'app oppure SMS) e gli orari di silenzio si impostano nelle tue [Preferenze notifiche](../b1-church/getting-started/notification-preferences.md) sul sito B1 della chiesa o nell'app B1.

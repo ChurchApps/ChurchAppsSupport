@@ -71,9 +71,18 @@ El menú desplegable **Zona horaria** de la sección **Información de la iglesi
 
 B1 usa esta zona horaria para los horarios de toda la iglesia, como los recordatorios de eventos y los horarios de sus televisores de [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md). Los [horarios de registro](../attendance/setup.md#setting-a-check-in-schedule) se miden primero en la zona horaria del [campus](./campuses.md) al que pertenece el servicio, y usan la zona horaria de la iglesia solo cuando ese campus no tiene una. Si todos sus campus están en una misma zona horaria, configúrela tanto en la iglesia como en cada campus.
 
+La zona horaria también decide en qué día ocurren las cosas:
+
+- **Registro de entrada** -- "hoy" en un quiosco o en la app B1.church es la fecha en que se reúne el servicio.
+- **Ofrendas en línea** -- una ofrenda se fecha según el día del calendario en que se hizo, en la zona horaria de su iglesia, de modo que una ofrenda dada tarde el 31 de diciembre cuenta en ese año. Si la iglesia no tiene zona horaria, B1 usa la de su primer campus y, después, la hora del este de EE. UU.
+
+:::tip
+Si su iglesia está fuera de América, asegúrese de configurar una zona horaria. Sin ella, B1 usa UTC para decidir a qué día pertenece un registro de entrada o una ofrenda en línea.
+:::
+
 ## Región (formato de fecha y teléfono) {#region-date-and-phone-format}
 
-La configuración de **Región** controla cómo se escriben las fechas y las horas en todo B1. De forma predeterminada, las fechas usan el formato de Estados Unidos (por ejemplo, "28 sep 2026" y "9/28/2026"). Las iglesias fuera de EE. UU. pueden cambiar a su propio formato; por ejemplo, al elegir Inglés (Reino Unido) se muestra "28 Sept 2026" y "28/09/2026".
+La configuración de **Región** controla cómo se escriben las fechas y las horas en todo B1. De forma predeterminada, las fechas usan el formato de Estados Unidos (por ejemplo, "28 sep 2026" y "9/28/2026"); hasta que su iglesia elija una región, B1 Admin muestra fechas en neerlandés al personal cuyo navegador está en neerlandés. Las iglesias fuera de EE. UU. pueden cambiar a su propio formato; por ejemplo, al elegir Inglés (Reino Unido) se muestra "28 Sept 2026" y "28/09/2026" en su lugar.
 
 1. En la página de Configuración, haga clic en **Región** en la lista de la izquierda y luego en **Editar** en la sección **Región**.
 2. Elija su región en el menú desplegable **Región**. Cada opción muestra una fecha de ejemplo para que vea exactamente cómo se verán las fechas. Las opciones son Inglés (Estados Unidos, Reino Unido, Australia, Canadá), Alemán (Alemania), Francés (Francia), Español (España, México), Portugués (Brasil), Neerlandés (Países Bajos) y Húngaro (Hungría).

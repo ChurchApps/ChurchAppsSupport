@@ -27,8 +27,9 @@ Le mode présentateur transforme les médias d'une leçon en diaporama plein éc
 
 ## Passer d'un élément à l'autre
 
-- Appuyez sur la touche **flèche droite**, ou cliquez sur le bouton fléché sur le bord droit de l'écran, pour passer à la vidéo ou à la diapositive suivante.
-- Appuyez sur la touche **flèche gauche**, ou cliquez sur le bouton fléché sur le bord gauche, pour revenir en arrière.
+- Appuyez sur la touche **flèche droite**, **Page suivante** ou **Espace**, ou cliquez sur le bouton fléché sur le bord droit de l'écran, pour passer à la vidéo ou à la diapositive suivante.
+- Appuyez sur la touche **flèche gauche** ou **Page précédente**, ou cliquez sur le bouton fléché sur le bord gauche, pour revenir en arrière.
+- Votre position dans la leçon et le nom de la section s'affichent brièvement lorsque vous changez de page. Déplacez la souris pour les faire réapparaître.
 - L'ordre suit la leçon : chaque action **Jouer**, de la première section à la dernière, y compris chaque diapositive d'un diaporama et les vidéos de louange complémentaires. Rien d'autre de la leçon (scripts, notes, instructions) n'est affiché ; gardez donc votre script ouvert sur un autre appareil ou sur papier.
 
 ## Terminer la présentation
@@ -36,7 +37,7 @@ Le mode présentateur transforme les médias d'une leçon en diaporama plein éc
 Cliquez sur le bouton **X** dans le coin supérieur droit, ou appuyez sur **Échap** pour quitter le plein écran. Dans les deux cas, vous revenez à la page de la leçon.
 
 :::info
-Les vidéos Vimeo marquées en boucle par le fournisseur (par exemple un compte à rebours ou une boucle de fond) se répètent jusqu'à ce que vous appuyiez sur la touche fléchée. Tout le reste se joue une fois, puis attend.
+Les vidéos que le fournisseur a marquées comme étant en boucle (par exemple un compte à rebours ou une boucle de fond) se répètent jusqu'à ce que vous appuyiez sur la touche fléchée. Tout le reste se joue une fois, puis attend.
 :::
 
 ## Utilisation avec FreePlay

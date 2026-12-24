@@ -66,7 +66,7 @@ La scheda è nascosta quando non c'è nulla da fare.
 
 In fondo alla pagina:
 
-- **I miei compiti** elenca fino a quattro [compiti](./serving/tasks.md) aperti assegnati a te; fai clic su uno per aprirlo. Fai clic su **Aggiungi compito** per creare un compito direttamente qui (scegli a chi si riferisce e a chi è assegnato, poi inserisci un titolo, una scadenza e delle note), oppure su **Tutti i compiti** per aprire **Servizio > Il mio lavoro**.
+- **I miei compiti** elenca fino a quattro [compiti](./serving/tasks.md) aperti assegnati a te o ai tuoi gruppi, dalla scadenza più vicina, con ciascuna data di scadenza; fai clic su uno per aprirlo. Fai clic su **Aggiungi compito** per creare un compito direttamente qui (scegli a chi si riferisce e a chi è assegnato, poi inserisci un titolo, una scadenza e delle note), oppure su **Tutti i compiti** per aprire **Servizio > Il mio lavoro**.
 - **I miei gruppi** elenca i gruppi di cui fai parte; fai clic su uno per aprirlo. Se puoi gestire i gruppi oppure visualizzare le persone, **Tutti i gruppi** apre l'elenco completo dei [Gruppi](./groups/index.md).
 
 ## Azioni rapide {#quick-actions}

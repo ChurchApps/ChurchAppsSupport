@@ -112,6 +112,10 @@ Ipinapakita ng bawat statement ang bawat handog kasama ang petsa, paraan, fund, 
 
 Para ilagay ang layunin sa statement, ilagay ito bilang **Memo** ng handog kapag [itinatala ang donasyon](recording-donations.md), o bigyan ito ng sariling [fund](funds.md) kung gusto mo itong i-total nang hiwalay.
 
+## Mga In-Kind na Handog sa Statements {#in-kind-gifts}
+
+Ang in-kind na handog na [itinala nang walang halaga](recording-donations.md#in-kind-gifts) ay nakalista kasama ang item nito sa column na **Method** ("In-Kind - Upright piano") at walang laman na **Amount**. Wala itong idinadagdag sa **Total Contributions**, at ang fund na tumanggap lamang ng ganitong mga handog ay hindi isinasama sa **Fund Breakdown**. Pareho ang paraan ng pag-print sa mga resibo ng isang handog at sa statement na ipina-print ng miyembro sa B1.church. Sa mga CSV file sa ZIP, 0 ang halaga at nasa column na `methodDetails` ang item. Ang in-kind na handog na itinala na may halaga ay nagpi-print ng halagang iyon at binibilang sa mga kabuuan.
+
 ## Mga Format ng Resibo para sa Canada, Australia at New Zealand {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Maaaring lumipat ang mga simbahang nasa labas ng United States sa opisyal na layout ng resibo ng kanilang bansa. Buksan ang [statement settings](#statement-settings) at itakda ang **Statement Format** (na nagsisimula sa **Standard**) sa **Canada - CRA official receipt**, **Australia**, o **New Zealand**, pagkatapos punan ang mga field para sa format na iyon: ang iyong registration number (**CRA Registration Number**, **ABN**, o **NZ Charity Registration Number**), **Organization Address**, **Authorized Signatory Name**, at para sa Canada, ang **City of Issue**. I-click ang **Save**.

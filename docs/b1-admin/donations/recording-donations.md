@@ -140,7 +140,7 @@ Failed gifts are also listed on [Failed Gifts](failed-gifts.md), where you can r
 
 ## Refunding a Donation
 
-If a donor was charged in error or asks for their money back, you can refund a completed donation directly from its edit screen -- no need to go to your payment gateway's dashboard. Refunds through B1 Admin are available for **Stripe**; for other providers, refund the payment in the provider's own dashboard.
+If a donor was charged in error or asks for their money back, you can refund a completed donation directly from its edit screen -- no need to go to your payment gateway's dashboard. Refunds through B1 Admin are available for **Stripe**; for other providers, refund the payment in the provider's own dashboard (see [Refunds Made in Your Provider's Dashboard](#refunds-in-provider-dashboard)).
 
 1. Open the donation and click **Edit**.
 2. Click the **Refund** button next to Delete at the bottom of the form.
@@ -149,11 +149,24 @@ If a donor was charged in error or asks for their money back, you can refund a c
 The donation is refunded in full through the original payment gateway and marked **Refunded** in your donation lists. If Stripe declines the refund (for example, the charge was already refunded in the Stripe dashboard), the gateway's message appears in red at the top of the form and the gift is left as it was.
 
 :::warning
-Refunds are full refunds only -- there is no way to refund a partial amount from B1 Admin. The refund also cannot be undone once confirmed.
+The **Refund** button always returns everything that is left of the gift -- there is no way to refund a partial amount from B1 Admin. To give back only part of a gift, make the refund in your provider's dashboard. A refund cannot be undone once confirmed.
 :::
 
 :::info
 The **Refund** button only appears to people with **Edit Donations**, and only for donations that were paid online (they have a gateway transaction) and are still in **Complete** status. Manually entered donations (cash, check) do not have a gateway transaction to refund -- edit or delete those instead.
+:::
+
+### Refunds Made in Your Provider's Dashboard {#refunds-in-provider-dashboard}
+
+When you refund a gift in the **Stripe**, **PayPal**, or **Paystack** dashboard, B1 updates the gift for you:
+
+- A **full** refund marks the gift **Refunded**.
+- A **partial** refund marks it **Partly refunded** and lowers the amount to what remains. If the gift was split between funds, each fund is reduced by its share.
+
+:::info
+**PayPal:** if your church connected PayPal before December 2026, open your [giving settings](online-giving-setup.md) and click **Save** once so that PayPal starts telling B1 about refunds.
+
+**Kingdom Funding:** B1 is told only when a payment is voided before it settles, and only if the `transaction.void.success` event is turned on in your merchant portal. Enter a refund made after settlement by hand by editing the gift.
 :::
 
 ## Printing a Receipt for One Gift

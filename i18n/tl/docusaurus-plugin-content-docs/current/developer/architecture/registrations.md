@@ -33,7 +33,7 @@ Nakatira ang native na event registration sa content module at, simula ng paid-r
 Tatlong panuntunan ang nananatili sa buong stack:
 
 1. **Ang server ang may hawak ng presyo.** Ang mga client ay nagsusumite ng type id, selection id, at dami; kinukuwenta ng `RegistrationPricingHelper.computeTotal()` ang kabuuan sa panig ng server, at muling bine-validate ang mga coupon sa oras ng singil. Hindi kailanman pinagkakatiwalaan ang halagang ipinadala ng client.
-2. **Ipinapatupad ang capacity nang atomic sa oras ng insert.** Gumagamit ang bawat capacity-limited na insert ng statement na `INSERT … SELECT … FROM dual WHERE (bilang ng aktibong row) < capacity`, kaya hindi maaaring kunin ng dalawang sabay na registration ang huling puwesto. Hinango mula sa status ang mga bilang (`pending`/`confirmed`), hindi nakatago.
+2. **Tinitiyak ang capacity nang atomic sa oras ng insert.** Inilalagay ng bawat capacity-limited na insert ang bilang sa mismong `INSERT … SELECT … FROM dual WHERE …` na statement, kaya hindi maaaring kunin ng dalawang sabay na registration ang huling puwesto. Ang capacity ng event ay binibilang ang **tao**, hindi ang registration. Hinango mula sa status ang mga bilang (`pending`/`confirmed`), hindi nakatago.
 3. **Dumadaan ang mga bayad sa giving rails.** Tinatawag ng `RegistrationController` ang shared na `GatewayService.processCharge` gamit ang naka-configure na gateway ng simbahan -- ang parehong provider abstraction, modelo ng tokenization, at SCA handling gaya ng mga donasyon.
 
 ## Data model (`Api/src/modules/content`)
@@ -70,11 +70,11 @@ Lahat ay nasa ilalim ng `/content/registrations` (`controllers/RegistrationContr
 | `POST /types`, `DELETE /types/:id` (kaparehong sa `/selections`, `/coupons`) | `registrations.edit` | CRUD ng settings ng staff |
 | `POST /coupons/validate` | public | Inline na validation ng discount code habang nasa wizard |
 | `GET /coupons/event/:eventId` | staff | Mga coupon na may bilang ng paggamit |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | staff · public | Roster; `{ count }`, ang bilang ng tao sa mga aktibong registration, para sa display ng capacity |
 | `GET /event/:eventId/household` | authed | `{ personIds }`: alin sa sarili mong mga miyembro ng household ang nasa aktibong registration na para sa event (nagpapagana ng markang **Already registered** sa wizard) |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | Nag-e-email sa bawat aktibong registrant na may utang; nagbabalik ng `{ sent }` |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | staff · public | Roster; bilang ng aktibo para sa display ng capacity |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | authed | My Registrations, detalye, kasaysayan ng bayad |
-| `PUT /:id` | may-ari/staff | Pag-edit pagkatapos ng pagsusumite -- pinapalitan ang mga miyembro at pagpili ng selection ng sariwang atomic na pagsusuri ng capacity, muling kinukuwenta ang `totalAmount`; hindi kailanman awtomatikong nagsisingil o nagre-refund. Ang body na may `formSubmissionId` o `notes` lamang ay hindi nire-reprice (ginagamit ng **Answer questions**) |
+| `PUT /:id` | may-ari/staff | Pag-edit pagkatapos ng pagsusumite — pinapalitan ang mga miyembro at pagpili ng selection ng sariwang atomic na pagsusuri ng capacity (409 `status: "full"` kapag ang edit ay nagdaragdag ng tao lampas sa capacity ng event), muling kinukuwenta ang `totalAmount`; hindi kailanman awtomatikong nagsisingil o nagre-refund. Ang body na may `formSubmissionId` o `notes` lamang ay hindi nire-reprice (ginagamit ng **Answer questions**) |
 | `POST /:id/pay` | may-ari/staff | "Complete payment": sinisingil ang `totalAmount − amountPaid` (409 habang `waitlisted`), kinukumpirma ang `pending` na registration kapag bayad na nang buo |
 | `POST /:id/payments` | `registrations.edit` | Mag-record ng offline na bayad (`cash` / `check` / `other`) |
 | `POST /:id/refunds` | `registrations.edit` | Mag-record ng offline na refund (walang tawag sa gateway) |
@@ -99,17 +99,16 @@ Tinatawag ng wizard ang `POST /coupons/validate` para sa inline na feedback, per
 
 ## Ang atomic na idiom ng capacity
 
-Bawat capacity-limited na insert ay ligtas na nagkakarera nang walang transaction o lock sa pamamagitan ng paggawa ng pagsusuri ng capacity bilang bahagi ng mismong `INSERT`. Sa antas ng event (`RegistrationRepo.atomicInsertWithCapacityCheck`):
+Bawat capacity-limited na insert ay may kasamang capacity check sa mismong `INSERT`. Binibilang ng capacity ng event ang tao: bawat attendee row, at ang registrant kapag walang row na maaaring siya (`helpers/registrationPeople.ts`, na may parehong panuntunan sa SQL sa `RegistrationRepo`). Sine-save ang mga attendee row sa loob ng parehong `withChurchTransaction` ng registration, dahil bumubuo sila ng bilang na sinusuri laban sa susunod na sign-up. Sa antas ng event (`RegistrationRepo.atomicInsertWithCapacityCheck`):
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-Ang zero na apektadong row ay nangangahulugang "at capacity". Ang parehong idiom ang nagbabantay sa insert kada uri (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, na nagbibilang ng mga miyembrong naka-join sa mga aktibong registration) at sa dami kada selection (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, gamit ang `COALESCE(SUM(quantity),0) + ? <= capacity`). Kapag may pumalyang insert ng miyembro o selection sa kalagitnaan ng registration, binabawi ng controller ang bahagyang registration gamit ang `deleteCascade()` at iniuulat kung aling uri o selection ang naubos.
+Ang zero na apektadong row ay nangangahulugang hindi kasya ang buong party. Ang event na lampas na sa capacity ay pinapanatili ang lahat ng nasa loob nito at wala nang tinatanggap na bago hanggang bumaba ang bilang. Ang parehong idiom ang nagbabantay sa insert kada uri (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, na nagbibilang ng mga miyembrong naka-join sa mga aktibong registration) at sa dami kada selection (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, gamit ang `COALESCE(SUM(quantity),0) + ? <= capacity`). Kapag may pumalyang insert ng miyembro o selection sa kalagitnaan ng registration, binabawi ng controller ang bahagyang registration gamit ang `deleteCascade()` at iniuulat kung aling uri o selection ang naubos.
 
 ## Daloy ng bayad {#payment-flow}
 
@@ -123,6 +122,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 ```
 
 Nangyayari ang tokenization sa browser gaya ng sa mga donasyon (tingnan ang [Giving](./giving.md)) -- muling ginagamit ng wizard ang apphelper payment provider registry, kaya maaaring magbayad ang mga naka-log in na miyembro gamit ang mga naka-save na card at nagto-tokenize ng bagong card ang mga guest. Sinasalamin ng controller ang mga kakaibang ugali ng provider ng `DonateController` (mga payment-method id ng Kingdom Funding na `pm-{id}`, mga tugon ng Stripe SCA na `requires_action` na ibinabalik sa client nang hindi nagtatala ng bayad). Ang matagumpay na singil ay nagsusulat ng row ng `registrationPayments` (kind na `charge`), dinadagdagan ang `amountPaid`, at kinukumpirma ang registration.
+
+**Isang beses lamang nai-credit ang bawat bayad.** Minamarkahan ang charge ng registration id at uri nito (`signup` o `balance`) at ipinapadala kasama ng idempotency key. Kinukuha ng `RegistrationCreditHelper.credit` ang isang ledger row sa pamamagitan ng `transactionId`, kaya alinman ang unang dumating, ang checkout response o ang gateway webhook, iyon ang nagku-credit sa registration at walang ginagawa ang isa pa. Ito rin ang paraan kung paano pa rin natatapos ang signup ng bayad na kinailangan ng 3-D Secure, o na isinara nang maaga ang browser. Ang claim na naiwang hindi tapos nang 2 minuto ay maaaring kunin ng iba.
+
+Ang `pay` ay naglalagay ng reservation habang nagcha-charge: ang ikalawang pagtatangka ay nakakakuha ng 409 ("Another payment on this registration is in progress"), at ang bayad na nagamit na sa ibang lugar ay tinatanggihan din sa 409. Ang currency ay laging nagmumula sa gateway ng simbahan, hindi sa request.
 
 Pareho ang landas ng code ng dalawang entry point: `register` (magbayad sa pag-sign up) at `pay` (bayad ng balanse / pagkumpleto ng waitlist). Sa pag-sign up, sinisingil ng `register` ang `computeDueNow()`, hindi ang buong kabuuan, kaya ang registration na may deposit type ay kinukumpirma na may balanse pang dapat bayaran; sinisingil ng `pay` mamaya ang natitirang balanse.
 
@@ -154,18 +157,18 @@ Ipinapadala ng `RegistrationHelper` ang bawat email ng registration sa pamamagit
 
 ## Pagkansela, restore, at delete {#cancellation-restore-and-delete}
 
-- **Cancel** (`POST /:id/cancel`). Ang registrant o staff na may `registrations.edit`; tinatanggihan ng 403 ang registrant kapag `false` ang `allowSelfCancel` ng event. Ang mga row na nakansela na ay nagbabalik ng 400, kaya minsan lang nangyayari ang transisyon: nagiging `cancelled` ang status, itinatakda ang `cancelledDate`, inilalabas ang `registration.cancelled` sa pamamagitan ng `WebhookDispatcher` na may parehong hugis ng `registration.created` (inilalantad din bilang workflow trigger na "Event · Registration Cancelled" sa `EventTriggerHelper`), ipinapadala ang email ng pagkansela, at ina-promote ang pinakamatandang waitlisted na registration. Nananatili ang mga row ng bayad.
+- **Cancel** (`POST /:id/cancel`). Ang registrant o staff na may `registrations.edit`; tinatanggihan ng 403 ang registrant kapag `false` ang `allowSelfCancel` ng event. Ang mga row na nakansela na ay nagbabalik ng 400, kaya minsan lang nangyayari ang transisyon: nagiging `cancelled` ang status, itinatakda ang `cancelledDate`, inilalabas ang `registration.cancelled` sa pamamagitan ng `WebhookDispatcher` na may parehong hugis ng `registration.created` (inilalantad din bilang workflow trigger na "Event · Registration Cancelled" sa `EventTriggerHelper`), ipinapadala ang email ng pagkansela, at ang mga waitlisted na registration ay ina-promote sa mga bakanteng puwesto. Nananatili ang mga row ng bayad.
 - **Restore** (`POST /:id/restore`, `registrations.edit`). Mula lamang sa `cancelled`. Sinusuri, sa pagkakasunod: walang sinuman sa registration ang nasa ibang aktibong registration (409 `already-registered`); capacity ng event sa pamamagitan ng `RegistrationRepo.restoreWithCapacityCheck`, isang atomic na update sa estilo ng insert idiom (409 `event-full`); pagkatapos ang capacity kada uri at `maxUses` ng coupon, binabawi ang restore na may 409 `type-full` o `coupon-max-uses` kung lumampas na ang alinman. Ang ibinalik na status ay `pending` kapag may utang na balanse at `confirmed` kung wala, at nililinis ang `cancelledDate`. Hindi nagpo-promote o nagpapadala ng email ang restore.
 - **Delete** (`DELETE /:id`, `registrations.edit`). Tinatanggihan ng 409 `registration-has-payments` kapag may kahit anong row ng `registrationPayments` ang registration, para hindi kailanman mabura ang ledger; sa halip, kinakansela ito ng staff. Kung hindi, `deleteCascade()` at promosyon sa waitlist.
 
 ## Lifecycle ng waitlist
 
-Kapag puno ang event at naka-on ang flag na `waitlistEnabled` ng event, sine-save ng `register` ang party bilang `waitlisted` (nilalampasan ang pagsusuri ng capacity) at nagpapadala ng normal na email ng kumpirmasyon na minarkahang waitlist spot. Nangyayari ang pag-promote sa tatlong paraan -- `cancel`, `delete`, at ang staff na `promote` endpoint -- na lahat ay dumadaloy sa `RegistrationRepo.promoteFromWaitlist`, na pumipili ng pinakamatandang waitlisted na row at binabago ito nang atomic:
+Kapag walang puwang para sa buong party at naka-on ang flag na `waitlistEnabled` ng event, sine-save ng `register` ang party bilang `waitlisted` (nilalampasan ang capacity checks) at nagpapadala ng normal na email ng kumpirmasyon na minarkahang waitlist spot. Nangyayari ang pag-promote sa `cancel`, `delete`, sa edit na nag-aalis ng tao, at sa staff na `promote` endpoint; lahat ay dumadaloy sa `RegistrationRepo.promoteFromWaitlist`, na pumipili ng registration na pinakamatagal naghintay at kasya, at binabago ito nang atomic. Nagpapatuloy ang pag-promote sa mga cancel, delete, at edit na nag-aalis ng tao hanggang sa kasing dami ng pumasok ang kasing dami ng umalis.
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…active count for the event…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 Pinipigilan ng guard na `status='waitlisted'` ang sabay-sabay na pag-promote na mag-doble-promote ng isang row, at pinipigilan ng subquery ng capacity na lumampas sa dapat ibenta ang pag-promote. Napupunta sa `pending` -- hindi `confirmed` -- ang mga na-promote na row dahil maaaring may utang pa na balanse; sinasabi ng `RegistrationHelper.sendWaitlistAvailabilityEmail` sa registrant na nagbukas ang puwesto nila at, kapag `totalAmount − amountPaid > 0`, nagli-link sa pahina ng B1 ng simbahan na `/mobile/registrations` (My Registrations), na binuo mula sa `B1AppRoot` at sa subdomain ng simbahan. Kapag nagbayad sila (o walang babayaran), kinukumpirma sila.

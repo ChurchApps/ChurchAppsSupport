@@ -17,6 +17,7 @@ O B1 Admin verifica automaticamente seus planos antes do domingo, em busca de pr
 - Crie um [plano de culto](./plans.md) e atribua voluntários às posições
 - Adicione [horários do culto](./plans.md) ao plano para que a detecção de conflitos possa verificar sobreposições
 - Certifique-se de que os voluntários têm o [aplicativo B1 instalado](../../b1-church/getting-started/installing-pwa.md) para receber notificações push
+- Para enviar notificações, você precisa poder editar o plano: ou sua função tem a permissão **Planos** > **Editar** (veja [Funções e permissões](../settings/roles-permissions.md)), ou você é membro do ministério ao qual o plano pertence
 
 </div>
 
@@ -58,10 +59,10 @@ Quando o plano estiver definido, você pode notificar todos os voluntários esca
 1. Abra o plano e clique em **Gerenciar equipe de serviço** (ou em **Revisar** na linha de resumo do plano) para ver o painel **Validação**.
 2. Se houver voluntários não notificados, você verá um link indicando quantos precisam ser notificados (por exemplo, *"Notificar 8 voluntário(s)"*). Quando todos tiverem sido notificados, o painel exibe **Todos os voluntários foram notificados.**
 3. Clique no link para enviar notificações push a todos que ainda não foram notificados.
-4. Os voluntários recebem uma notificação no celular informando que foram escalados e pedindo que confirmem a atribuição.
+4. Os voluntários recebem uma notificação no celular informando que foram escalados e pedindo que confirmem a atribuição. Quem serve em mais de uma posição recebe uma única notificação que lista todas elas, e quem já recusou não é consultado novamente
 
 :::info
-Somente voluntários que ainda não foram notificados são incluídos. Se você adicionar alguém ao plano depois, o link reaparecerá para que você possa notificar a nova pessoa sem notificar novamente o restante da equipe.
+Somente voluntários que ainda não foram notificados são incluídos. Se você adicionar alguém ao plano depois, o link reaparecerá para que você possa notificar a nova pessoa sem notificar novamente o restante da equipe. Se o B1 não conseguir enviar para alguém, o painel informa quem é ("Não foi possível notificar..."), e essa pessoa continua na lista para que você tente novamente. Se nada puder ser enviado, aparece *"Não foi possível enviar os pedidos. Tente novamente."*
 :::
 
 ### Publicando um plano em análise {#publishing-a-penciled-in-plan}

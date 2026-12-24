@@ -19,7 +19,7 @@ B1 Church Checkin kann Namensschilder und Abholzettel für Eltern auf einem Netz
 
 </div>
 
-## Unterstützte Drucker und Etiketten
+## Unterstützte Drucker und Etiketten {#supported-printers-and-labels}
 
 Der Kiosk druckt über das lokale Netzwerk (WLAN) auf zwei Druckerfamilien:
 

@@ -71,9 +71,18 @@ Il menu a discesa **Fuso orario**, nella sezione **Informazioni sulla chiesa**, 
 
 B1 usa questo fuso orario per gli orari validi per tutta la chiesa, come i promemoria degli eventi e i calendari sulle tue TV [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md). I [calendari di check-in](../attendance/setup.md#setting-a-check-in-schedule) sono misurati nel fuso orario del [campus](./campuses.md) del servizio, e usano il fuso orario della chiesa solo quando il campus non ne ha uno. Se i tuoi campus si trovano tutti nello stesso fuso orario, impostalo sia sulla chiesa sia su ciascun campus.
 
+Il fuso orario decide anche in quale giorno avvengono le cose:
+
+- **Check-in** -- "oggi" a un chiosco o nell'app B1.church è la data in cui si tiene il servizio.
+- **Donazioni online** -- un'offerta viene datata con il giorno di calendario in cui è stata fatta nel fuso orario della tua chiesa, quindi una fatta tardi il 31 dicembre conta in quell'anno. Se la chiesa non ha un fuso orario, B1 usa quello della tua prima sede, e poi l'orario della costa orientale degli Stati Uniti.
+
+:::tip
+Se la tua chiesa si trova al di fuori delle Americhe, assicurati di impostare un fuso orario. Senza, B1 usa UTC per decidere a quale giorno appartengono un check-in o una donazione online.
+:::
+
 ## Regione (formato di data e telefono) {#region-date-and-phone-format}
 
-L'impostazione **Regione** controlla come vengono scritte date e orari in tutto B1. Per impostazione predefinita le date usano il formato statunitense (ad esempio, "Sep 28, 2026" e "9/28/2026"). Le chiese al di fuori degli Stati Uniti possono passare al proprio formato -- ad esempio, scegliendo Inglese (Regno Unito) vengono mostrate invece "28 Sept 2026" e "28/09/2026".
+L'impostazione **Regione** controlla come vengono scritte date e orari in tutto B1. Per impostazione predefinita le date usano il formato statunitense (ad esempio, "Sep 28, 2026" e "9/28/2026"); finché la tua chiesa non sceglie una regione, B1 Admin mostra le date in olandese al personale il cui browser è impostato sull'olandese. Le chiese al di fuori degli Stati Uniti possono passare al proprio formato -- ad esempio, scegliendo Inglese (Regno Unito) vengono mostrate invece "28 Sept 2026" e "28/09/2026".
 
 1. Nella pagina Impostazioni, fai clic su **Regione** nell'elenco a sinistra, poi su **Modifica** nella sezione **Regione**.
 2. Scegli la tua regione dal menu a discesa **Regione**. Ogni opzione mostra una data di esempio, così puoi vedere esattamente come appariranno le date. Le scelte sono Inglese (Stati Uniti, Regno Unito, Australia, Canada), Tedesco (Germania), Francese (Francia), Spagnolo (Spagna, Messico), Portoghese (Brasile), Olandese (Paesi Bassi) e Ungherese (Ungheria).

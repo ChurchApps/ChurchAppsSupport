@@ -139,6 +139,10 @@ Tornano un nuovo `access_token` e un nuovo `refresh_token`. I **client pubblici*
 
 I refresh token ruotano, ma quello vecchio non viene scartato subito. Se un client non riceve la risposta di refresh (ad esempio una TV che ha perso alimentazione o Wi-Fi a metà richiesta), può riprovare con il `refresh_token` precedente per un massimo di **7 giorni**. Il tentativo riesce solo finché il token sostitutivo non è stato ancora usato; il sostituto non usato viene quindi scartato e viene emessa una nuova coppia. Una volta che il sostituto è stato a sua volta aggiornato, il vecchio token restituisce `invalid_grant`. Revocare una connessione revoca anche i token ruotati ancora nella finestra di tolleranza, e l'elenco delle app connesse mostra ogni connessione una sola volta.
 
+## Cosa non possono fare le app collegate {#what-connected-apps-cant-do}
+
+Un token di accesso non funziona mai sulle rotte dell'account, come cambiare password o email, la verifica in due passaggi, scegliere una chiesa oppure approvare un'altra app o un altro dispositivo. Queste rotte restituiscono `403`; vedi [Rotte che richiedono un accesso reale](./endpoints/authentication.md#session-only-routes).
+
 ## Forma del token
 
 Un token di accesso è un JWT emesso da B1, identico a quello che un utente otterrebbe da `POST /membership/users/login` — stesso claim di permessi modulare, stesso comportamento di `checkAccess` in ogni controller — **tranne** che l'array dei permessi è stato filtrato tramite gli scope concessi al momento dell'emissione. Un token di accesso con scope non può fare nulla che una chiave API con scope simili non possa fare, e non esiste un "percorso OAuth" separato in nessun controller; `actionWrapper` non sa se il portatore è una persona, una chiave API o un client OAuth.

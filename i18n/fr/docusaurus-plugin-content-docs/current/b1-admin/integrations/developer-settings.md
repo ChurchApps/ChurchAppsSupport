@@ -104,7 +104,8 @@ Les événements sont regroupés selon l'enregistrement qu'ils décrivent :
 | Groupes | `group.created`, `group.updated`, `group.destroyed` |
 | Membres de groupe | `group.member.added`, `group.member.removed`, `group.member.requested` (quelqu'un demande à rejoindre un groupe) |
 | Foyers | `household.created`, `household.updated`, `household.destroyed` |
-| Dons | `donation.created`, `donation.updated` |
+| Dons | `donation.created`, `donation.updated`, `donation.completed` (un don en attente est encaissé), `donation.refunded` |
+| Dons récurrents | `subscription.created`, `subscription.cancelled` |
 | Présences | `attendance.recorded`, `attendance.checkout` |
 | Séances | `session.created` |
 | Formulaires | `form.submission.created` |

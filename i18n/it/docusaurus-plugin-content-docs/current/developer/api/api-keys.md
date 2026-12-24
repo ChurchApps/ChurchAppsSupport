@@ -73,7 +73,7 @@ Se userai la chiave per registrare webhook (ad esempio per un'integrazione Zapie
 
 ## Usare una chiave {#using-a-key}
 
-Come per qualsiasi token bearer: ogni endpoint autenticato accetta le chiavi API esattamente come accetta i JWT:
+Come per qualsiasi token bearer. Gli endpoint autenticati accettano le chiavi API proprio come accettano i JWT, tranne per le [rotte dell'account che richiedono un accesso reale](./endpoints/authentication.md#session-only-routes), come cambiare la password o approvare un'app collegata:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Una richiesta la cui chiave ha ambiti insufficienti risponde **403 Forbidden** c
 
 ## Gestire le chiavi tramite l'API {#managing-keys-via-the-api}
 
-Tutti gli endpoint si trovano sotto il percorso `/membership/apiKeys` del modulo Membership e richiedono un JWT (non una chiave API) di un amministratore della chiesa con **Modifica impostazioni**.
+Tutti gli endpoint si trovano sotto il percorso `/membership/apiKeys` del modulo Membership e richiedono **Modifica impostazioni**. Una credenziale limitata da ambiti non può creare una chiave con più accesso di quello che ha essa stessa (403).
 
 | Metodo e percorso | Scopo |
 |---|---|

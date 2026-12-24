@@ -97,10 +97,10 @@ Cada código mostra uma contagem de **Usos**, para que você veja quantas vezes 
 
 ## Lista de espera {#waitlist}
 
-Ative **Ativar lista de espera** no cartão Configurações de inscrição. Quando o evento atinge a capacidade:
+Ative **Ativar lista de espera** no cartão Configurações de inscrição. Quando o evento não tem espaço para todos em uma nova inscrição:
 
 - Os novos inscritos recebem uma vaga na lista de espera em vez de serem recusados. Eles completam a mesma inscrição (o pagamento é pulado enquanto estiverem na lista de espera).
-- Quando alguém cancela, a inscrição mais antiga da lista de espera é **promovida automaticamente** e recebe um e-mail informando que surgiu uma vaga. Se a pessoa tiver saldo devedor, o e-mail a direciona para [Minhas inscrições](../../b1-church/events/my-registrations.md) no site B1 da sua igreja, onde ela pode concluir o pagamento.
+- Quando alguém cancela, a inscrição que está esperando há mais tempo e cabe nas vagas abertas é **promovida automaticamente** e recebe um e-mail informando que surgiu uma vaga. Se a pessoa tiver saldo devedor, o e-mail a direciona para [Minhas inscrições](../../b1-church/events/my-registrations.md) no site B1 da sua igreja, onde ela pode concluir o pagamento.
 - Você pode promover alguém manualmente a qualquer momento com a ação **Promover** em uma linha da lista de espera — útil depois de aumentar a capacidade do evento.
 
 :::info
@@ -111,7 +111,7 @@ Inscrições promovidas permanecem *pendentes* até que qualquer saldo seja pago
 
 Esta seção trata do lado financeiro da lista de participantes. Para a página de listagem, as colunas da lista, os filtros, **Adicionar participante**, **Exportar CSV** e as ações de cancelar, restaurar, promover e excluir por completo, consulte [Gerenciar inscrições](./managing-registrations.md).
 
-Abra um evento na página Inscrições para ver todas as inscrições. O título do cartão mostra quantas inscrições ocupam uma vaga em relação à capacidade (por exemplo, *Inscrições (18 / 20)*). Somente inscrições pendentes e confirmadas contam; quando há pessoas na lista de espera, o título acrescenta a contagem (por exemplo, *· 3 na lista de espera*), e a mesma contagem aparece abaixo da barra de capacidade. O número maior acima da barra de capacidade conta **pessoas**, em vez de inscrições — todas as pessoas de cada inscrição pendente ou confirmada — então uma família de quatro conta como quatro. O limite de capacidade em si ainda conta inscrições. A tabela mostra **Nome**, **Membros**, **Tipo** (o tipo de cada participante), **Pago / Total** (com um alerta de saldo quando ainda há valor devido), **Status** e **Data**, além de chips de contagem por tipo acima da tabela.
+Abra um evento na página Inscrições para ver todas as inscrições. O título do cartão mostra quantas inscrições ocupam uma vaga (por exemplo, *Inscrições (18)*). Só contam as inscrições pendentes e confirmadas; quando há pessoas na lista de espera, o título acrescenta a contagem (por exemplo, *· 3 na lista de espera*), e a mesma contagem aparece abaixo da barra de capacidade. O número maior acima da barra de capacidade conta **pessoas** -- todas as pessoas de cada inscrição pendente ou confirmada -- então uma família de quatro conta como quatro. A capacidade limita pessoas, então este é o número a comparar com ela. A tabela mostra **Nome**, **Membros**, **Tipo** (o tipo de cada participante), **Pago / Total** (com um alerta de saldo quando ainda há valor devido), **Status** e **Data**, além de chips de contagem por tipo acima da tabela.
 
 - Clique no ícone de detalhes de uma linha para abrir a caixa de diálogo **Detalhes da inscrição** — membros com seus tipos, seleções com quantidades e preços, pago/saldo, uma tabela de **Pagamentos** listando cada pagamento e reembolso (**Valor**, **Método**, **Tipo**, **Data**) e as respostas do inscrito quando o evento tem perguntas. Reembolsos aparecem como valores negativos, e "Nenhum pagamento registrado." aparece até que haja algum.
 - **Exportar CSV** baixa a lista com colunas de membros, tipos de participante, seleções, pago/total/saldo, status e uma coluna por pergunta da inscrição. Se você tiver filtros ativados, somente as inscrições visíveis para você são exportadas.

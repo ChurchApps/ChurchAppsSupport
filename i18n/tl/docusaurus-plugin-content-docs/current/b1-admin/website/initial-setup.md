@@ -51,7 +51,7 @@ Para sa detalyadong tagubilin sa paggawa ng mga pahina at navigation, tingnan an
 :::
 
 :::tip
-Ayaw mong magsimula sa blangkong pahina? I-click ang **Start From a Template** sa Pages screen para gumawa ng home page, about page, at visit page na may navigation nang sabay-sabay, o piliin ang uri ng pahinang **AI** sa **Add Page** para ipa-draft ang pahina mula sa maikling paglalarawan. Tingnan ang [Site Templates and AI Pages](./site-templates.md).
+Ayaw mong magsimula sa blangkong pahina? I-click ang **Start From a Template** sa Pages screen para gumawa ng buong starter site, kasama ang mga pahina at navigation link nito, sa isang hakbang, o piliin ang uri ng pahinang **AI** sa **Add Page** para ipa-draft ang pahina mula sa maikling paglalarawan. Tingnan ang [Site Templates and AI Pages](./site-templates.md).
 :::
 
 ## Pag-configure ng Itsura ng Site {#configuring-site-appearance}

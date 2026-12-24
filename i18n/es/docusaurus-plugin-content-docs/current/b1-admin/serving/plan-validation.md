@@ -17,6 +17,7 @@ B1 Admin revisa automáticamente sus planes antes del domingo en busca de proble
 - Cree un [plan de servicio](./plans.md) y asigne voluntarios a los puestos
 - Agregue [horarios de servicio](./plans.md) al plan para que la detección de conflictos pueda revisar los solapamientos
 - Asegúrese de que los voluntarios tengan [instalada la aplicación B1](../../b1-church/getting-started/installing-pwa.md) para recibir notificaciones push
+- Para enviar notificaciones, necesita poder editar el plan: que su rol tenga el permiso **Plans** > **Edit** (consulte [Roles y permisos](../settings/roles-permissions.md)), o que sea miembro del ministerio al que pertenece el plan
 
 </div>
 
@@ -58,10 +59,10 @@ Cuando su plan esté listo, puede notificar a todos los voluntarios asignados a 
 1. Abra el plan y haga clic en **Administrar equipo de servicio** (o en **Revisar** en la línea de resumen del plan) para ver el panel **Validación**.
 2. Si hay voluntarios sin notificar, verá un enlace que indica cuántos deben recibir la notificación (por ejemplo, *"Notificar a 8 voluntario(s)"*). Cuando todos hayan sido notificados, el panel dice **Todos los voluntarios fueron notificados.**
 3. Haga clic en el enlace para enviar notificaciones push a todos los que todavía no han sido notificados.
-4. Los voluntarios reciben una notificación en su teléfono que les informa que han sido programados y les pide que confirmen su asignación.
+4. Los voluntarios reciben una notificación en su teléfono que les informa que han sido programados y les pide que confirmen su asignación. Quien sirva en más de una posición recibe una sola notificación que las enumera todas, y quien ya haya rechazado no vuelve a recibir la solicitud
 
 :::info
-Solo se incluyen los voluntarios que todavía no han sido notificados. Si agrega a alguien al plan más adelante, el enlace reaparecerá para que pueda notificar a la nueva persona sin volver a notificar al resto del equipo.
+Solo se incluyen los voluntarios que todavía no han sido notificados. Si agrega a alguien al plan más adelante, el enlace reaparecerá para que pueda notificar a la nueva persona sin volver a notificar al resto del equipo. Si B1 no puede enviar a alguien, el panel lo indica ("Could not notify...") y esa persona permanece en la lista para que pueda intentarlo de nuevo. Si no se pudo enviar nada, aparece *"The requests could not be sent. Please try again."*
 :::
 
 ### Publicar un plan en lápiz {#publishing-a-penciled-in-plan}

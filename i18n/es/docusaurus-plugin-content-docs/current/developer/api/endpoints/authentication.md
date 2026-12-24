@@ -384,10 +384,17 @@ Ruta base: `/membership/apiKeys`
 
 | Método | Ruta | Autenticación | Permiso | Descripción |
 |--------|------|---------------|---------|-------------|
-| GET | `/` | JWT | Settings.Edit | Enumera las claves de la iglesia, de la más reciente a la más antigua. El hash almacenado nunca se devuelve; cada entrada tiene `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` y `createdAt`, además de los `churchId`, `personId` y `userId` a los que está vinculada la clave |
+| GET | `/` | JWT | Settings.Edit | Enumera las claves de la iglesia, de la más reciente a la más antigua. Las claves de las estaciones de check-in se omiten. El hash almacenado nunca se devuelve; cada entrada tiene `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` y `createdAt`, además de los `churchId`, `personId` y `userId` a los que está vinculada la clave |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: cada nombre de ámbito que puede asignarse a una clave |
-| POST | `/` | JWT | Settings.Edit | Crea una clave vinculada al usuario, la persona y la iglesia de quien llama. Cuerpo: `{ name, scopes, expiresAt? }` (un solo objeto, no un arreglo). `scopes` es un arreglo o una cadena separada por espacios o comas; dejarlo vacío otorga a la clave todos los permisos de quien llama. La respuesta es el registro de la clave más `key`, el valor sin procesar `cak_<prefix>.<secret>`, que se devuelve solo esta vez. 400 para un nombre de ámbito desconocido |
+| POST | `/` | JWT | Settings.Edit | Crea una clave vinculada al usuario, la persona y la iglesia de quien llama. Cuerpo: `{ name, scopes, expiresAt? }` (un solo objeto, no un arreglo). `scopes` es un arreglo o una cadena separada por espacios o comas; dejarlo vacío otorga a la clave todos los permisos de quien llama. La respuesta es el registro de la clave más `key`, el valor sin procesar `cak_<prefix>.<secret>`, que se devuelve solo esta vez. 400 para un nombre de ámbito desconocido; 403 cuando la credencial que hace la solicitud está limitada y la nueva clave tendría más acceso que ella |
+| GET | `/stations` | JWT | Settings.Edit | Las estaciones de check-in de la iglesia: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | Registra una estación de check-in, o renombra o cambia una enviando su `id`. Cuerpo: `{ id?, name, mode }`. La respuesta de una estación nueva incluye `key` (`b1s_<prefix>.<secret>`), que se devuelve solo esta vez. 400 para un nombre faltante o demasiado largo (60 caracteres) o un modo desconocido; 403 cuando la credencial de quien llama está limitada por ámbitos |
+| GET | `/station` | Clave de estación | — | La estación a la que pertenece la clave: `{ id, name, mode, churchId }`. 403 para cualquier otra credencial |
 | DELETE | `/:id` | JWT | Settings.Edit | Elimina una de las claves de la iglesia. Devuelve `{}`, coincida o no el ID con una clave |
+
+### Rutas que requieren un inicio de sesión real {#session-only-routes}
+
+Algunas rutas de la cuenta aceptan solo un token de un inicio de sesión normal de B1. Una clave de API o un token de acceso de OAuth recibe `403` con `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, sin importar sus ámbitos. Son las siguientes: cambiar el nombre para mostrar, el correo electrónico o la contraseña; eliminar o suplantar una cuenta; configurar, desactivar o restablecer la verificación en dos pasos; elegir o suplantar una iglesia; y aprobar una aplicación o dispositivo de OAuth. Un token de OAuth tampoco puede canjearse por un token de inicio de sesión.
 
 ## Endpoints públicos y autenticados
 

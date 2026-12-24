@@ -121,7 +121,7 @@ Authorization: Bearer <token>
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View or group member | 모든 세션 목록 조회. `?groupId=`로 필터링(이름 포함). Attendance.View가 없으면 호출자가 속하거나 이끄는 그룹의 `groupId`를 전달해야 함 |
+| GET | `/` | JWT | Attendance.View or group member | 모든 세션 목록 조회. `?groupId=`로 필터링(이름 포함), 또는 `?serviceTimeId=&date=`로 하루의 한 예배 시간만 필터링(`date`는 `YYYY-MM-DD` 형식이어야 하며, 아니면 `400`; `groupId`가 함께 보내지면 무시됨). Attendance.View가 없으면 호출자가 속하거나 이끄는 그룹의 `groupId`를 전달해야 함 |
 | GET | `/:id` | JWT | Attendance.View | ID로 세션 조회 |
 | POST | `/` | JWT | Attendance.Edit or Group Leader | 세션 생성 또는 수정. 그룹 리더는 자신이 맡은 그룹의 세션을 저장할 수 있음 |
 | DELETE | `/:id` | JWT | Attendance.Edit | 세션 삭제 |
@@ -139,11 +139,11 @@ Authorization: Bearer <token>
 | GET | `/` | JWT | Attendance.View | 모든 방문 목록 조회. `?personId=`로 필터링 |
 | GET | `/:id` | JWT | Attendance.View | ID로 방문 조회 |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 예배에 참석한 사람들의 체크인 데이터 조회. 마지막으로 기록된 날짜의 방문 세션이 포함된 방문 정보를 반환 |
-| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 쉼표로 구분된 사람 ID 목록에 대해, 오늘 체크아웃되지 않은 방문. 각 방문에는 `visitSessions`와 각 세션의 `session`이 포함됨. `peopleIds`가 비어 있으면 `400` |
-| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 오늘 체크아웃되지 않았고 보안 코드 `code`(대소문자 무관)를 가진 방문. `visitSessions`와 그 `session`이 포함됨. 체크아웃할 때 한 코드로 체크인한 모든 사람을 찾는 데 사용 |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 쉼표로 구분된 사람 ID 목록에 대해, 체크아웃되지 않은 현재 방문([아래](#current-visits) 참고). 각 방문에는 `visitSessions`와 각 세션의 `session`이 포함됨. `peopleIds`가 비어 있으면 `400` |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 체크아웃되지 않았고 보안 코드 `code`(대소문자 무관)를 가진 현재 방문([아래](#current-visits) 참고). `visitSessions`와 그 `session`이 포함됨. 체크아웃할 때 한 코드로 체크인한 모든 사람을 찾는 데 사용 |
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | 방문 대상 사람의 가족 중 성인(역할이 `Child`가 아닌 가족 구성원): `[{ personId, name, mobilePhone }]`. 방문을 찾을 수 없으면 `[]` 반환 |
 | POST | `/` | JWT | Attendance.Edit | 방문 생성 또는 수정 |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | 체크인 데이터 제출. 방문과 방문 세션을 생성 또는 수정하고 오래된 기록은 제거. `{ streaks, securityCode }`를 반환: `streaks`는 `peopleIds`의 각 사람 ID를 이번 주까지 연속으로 참석한 주 수에 매핑하고, `securityCode`는 이 배치의 4자리 코드입니다(같은 날 재체크인하는 사람은 요청에 그 코드를 다시 보내면 이미 가진 코드를 유지) |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | 체크인 데이터 제출. 가구의 그날 방문을 제자리에서 갱신하며, 보낸 내용과 일치하도록 방문 세션을 추가, 변경, 제거합니다. 이미 체크아웃된 방문은 건드리지 않습니다. `attendance.recorded`는 새 출석에 대해서만 발생합니다. `{ streaks, securityCode }`를 반환: `streaks`는 `peopleIds`의 각 사람 ID를 이번 주까지 연속으로 참석한 주 수에 매핑하고, `securityCode`는 이 배치의 4자리 코드입니다(같은 날 재체크인하는 사람은 요청에 그 코드를 다시 보내면 이미 가진 코드를 유지) |
 | GET | `/availability?serviceId=` | JWT 또는 스테이션 키 | Attendance.Checkin 또는 Attendance.Edit | 예배 시간에 배정된 모든 그룹의 방 상태: `[{ id, closed, full }]`. 그룹에 정원이 있고 모든 예배에 걸친 오늘의 활성 체크인이 그 정원에 이르면 `full`이 true입니다. 키오스크의 방 선택 도구는 30초마다 이를 조회합니다. `serviceId`가 없으면 `400`을 반환합니다 |
 | GET | `/station?serviceId=&date=` | JWT | Attendance.View 또는 Attendance.Edit | 하루 동안 한 예배의 실시간 감독 데이터(`date`는 `YYYY-MM-DD`이며 기본값은 오늘): `{ rooms, times, visits, date, today }`. 각 방은 `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`이며, `total`과 `volunteers`는 모든 예배에 걸쳐 그 그룹의 오늘 활성 체크인 수를 셉니다. `visits`에는 그날 그 예배의 모든 방문이 체크아웃 여부와 관계없이 최신순으로 `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType`과 `visitSessions`와 함께 담깁니다. 보안 코드는 포함되지 않습니다. B1Admin의 **Live Check-in**(실시간 체크인)을 지원합니다. `serviceId`가 없거나 날짜 형식이 잘못되면 `400`을 반환합니다 |
 | POST | `/correct` | JWT | Attendance.Edit | 오늘의 활성 방문의 체크인 유형을 변경합니다. 본문: `{ visitId, personId, from, to }`, 여기서 `from`과 `to`는 `member`, `guest`, `volunteer` 중 서로 다른 값입니다(유형이 없는 방문은 `member`로 계산합니다). `{ corrected: true }`를 반환합니다. 방문이 더 이상 활성 상태가 아니거나 유형이 `from`이 아니면 `409`를 반환합니다 |
@@ -202,6 +202,10 @@ Authorization: Bearer <token>
 ```
 
 대상 예배 시간에 체크인 일정이 있고 그 기간이 닫혀 있으면(`checkinOpen`과 같은 캠퍼스 우선 시간대 순서로 측정), 아무것도 저장되지 않고 응답은 `409 { "error": "notOpen", "groups": [{ "groupId", "groupName", "reason": "notOpen" }] }`가 됩니다. 정원 및 자원봉사자 비율 위반도 409를 반환합니다(`error: "capacity"` 또는 `"ratio"`). 사람이 오늘 이미 보유하고 있는 세션(체크인할 때마다 다시 전송됨)은 기간 확인을 건너뛰므로, 한 가구가 앞선 예배 시간의 기간이 닫힌 뒤에도 열려 있는 다른 예배 시간을 추가할 수 있습니다.
+
+### 어떤 방문이 현재 방문으로 간주되나 {#current-visits}
+
+체크인 경로에서의 "오늘"은 서버의 날짜가 아니라 예배가 열리는 달력 날짜입니다(캠퍼스의 시간대, 그다음 교회의 시간대 기준). 아직 열려 있는 방문은 체크인 후 12시간 동안에도 현재 방문으로 간주되므로, 자정을 넘기는 행사에서도 자녀를 데려갈 수 있습니다.
 
 ## 방문 세션
 

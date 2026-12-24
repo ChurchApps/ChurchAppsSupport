@@ -36,7 +36,7 @@ Lorsque vous ouvrez la page d'inscription d'un événement, ce que vous voyez d�
 - **Ouvertes** -- Le formulaire d'inscription apparaît, avec une barre indiquant le nombre de places prises (par exemple, « 4 / 50 places prises ») lorsque l'événement a une limite de capacité.
 - **Inscriptions non ouvertes** -- La période d'inscription n'a pas encore commencé. La page indique la date d'ouverture, par exemple « Les inscriptions ouvrent le 16 nov. 2026. » Revenez à ce moment-là.
 - **Fermées** -- La page indique « Inscriptions non ouvertes » et « Les inscriptions à cet événement sont terminées. » La date limite d'inscription est dépassée.
-- **Événement complet** -- Toutes les places disponibles ont été prises : « Cet événement a atteint sa capacité de 50 personnes. » (Dans le portail des membres, les titres indiquent « Inscriptions non ouvertes » et « L'événement est complet ».)
+- **Événement complet** -- Chaque personne occupe une place, et toutes les places disponibles ont été prises : « Cet événement a atteint sa capacité de 50 personnes. » (Dans le portail des membres, les titres indiquent « Inscriptions non ouvertes » et « L'événement est complet ».)
 - **Inscriptions indisponibles** -- Les inscriptions ont été désactivées pour l'événement (« Les inscriptions ne sont pas disponibles pour cet événement. »).
 
 :::tip

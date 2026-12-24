@@ -1,13 +1,13 @@
 ---
-title: "Dons récurrents échoués"
-description: "Repérez dans B1 Admin les dons récurrents que la passerelle de paiement n'a pas pu encaisser, relancez-les, suivez les e-mails de rappel envoyés aux donateurs et effacez les événements de passerelle en échec."
+title: "Dons échoués"
+description: "Repérez dans B1 Admin les dons récurrents et les dons ponctuels par virement bancaire que la passerelle de paiement n'a pas pu encaisser, relancez-les, suivez les e-mails de rappel envoyés aux donateurs et effacez les événements de passerelle en échec."
 ---
 
-# Dons récurrents échoués
+# Dons échoués
 
 <div class="article-intro">
 
-Lorsqu'un don programmé d'un donateur ne peut pas être prélevé -- carte expirée, paiement refusé, compte vide -- B1 l'enregistre comme don échoué au lieu de le laisser tomber discrètement. La page **Dons échoués** les regroupe pour que vous puissiez relancer le prélèvement ou faire un suivi auprès du donateur, et B1 envoie un e-mail au donateur en votre nom tant que le don reste impayé.
+Lorsqu'un don programmé d'un donateur ne peut pas être prélevé, ou qu'un don ponctuel par virement bancaire est retourné -- carte expirée, paiement refusé, compte vide -- B1 l'enregistre comme don échoué au lieu de le laisser tomber discrètement. La page **Dons échoués** les regroupe pour que vous puissiez relancer le prélèvement ou faire un suivi auprès du donateur, et B1 envoie un e-mail au donateur en votre nom tant que le don reste impayé.
 
 </div>
 
@@ -21,11 +21,11 @@ Lorsqu'un don programmé d'un donateur ne peut pas être prélevé -- carte expi
 
 ## Comment un don aboutit ici
 
-Chaque fois que Stripe ou Kingdom Funding tente d'encaisser un don récurrent et que le paiement échoue, la passerelle le signale à B1, qui enregistre un don avec le statut **Échoué** pour cette tentative. Les dons échoués sont exclus des totaux de lots, du tableau de bord Résumé, des totaux par fonds, de la progression des campagnes et des relevés de dons, afin que vos rapports ne comptent que l'argent effectivement reçu. Seuls Stripe et Kingdom Funding signalent à B1 les prélèvements récurrents échoués ; les dons ponctuels refusés au moment du paiement ne deviennent jamais un enregistrement. Sur Kingdom Funding, un prélèvement échoué n'est enregistré que lorsque B1 peut identifier le moyen de paiement enregistré du donateur concerné, car sans donateur il n'y a personne à qui écrire et rien à relancer.
+Chaque fois que Stripe ou Kingdom Funding tente d'encaisser un don récurrent et que le paiement échoue, la passerelle le signale à B1, qui enregistre un don avec le statut **Échoué** pour cette tentative. Les dons échoués sont exclus des totaux de lots, du tableau de bord Résumé, des totaux par fonds, de la progression des campagnes et des relevés de dons, afin que vos rapports ne comptent que l'argent effectivement reçu. Seuls Stripe et Kingdom Funding signalent à B1 les prélèvements récurrents échoués. Un don ponctuel par virement bancaire figure aussi ici si la banque le rejette après le paiement ; les dons ponctuels refusés au moment du paiement ne deviennent jamais un enregistrement. Sur Kingdom Funding, un prélèvement échoué n'est enregistré que lorsque B1 peut identifier le moyen de paiement enregistré du donateur concerné, car sans donateur il n'y a personne à qui écrire et rien à relancer.
 
 ## La page Dons échoués
 
-Ouvrez le [menu de raccourcis](../introduction.md#getting-around-with-the-jump-menu), développez **Dons**, puis cliquez sur **Dons échoués** (ou accédez à **/donations/failed**). La page s'intitule **Dons récurrents échoués** et son sous-titre résume la liste : « 3 échoués · 275 $ à risque ». Le montant est converti dans la devise de votre église si les dons ont été faits dans une autre devise.
+Ouvrez le [menu de raccourcis](../introduction.md#getting-around-with-the-jump-menu), développez **Dons**, puis cliquez sur **Dons échoués** (ou accédez à **/donations/failed**). Le sous-titre sous le titre de la page résume la liste : « 3 échoués · 275 $ à risque ». Le montant est converti dans la devise de votre église si les dons ont été faits dans une autre devise.
 
 Chaque ligne affiche :
 
@@ -35,7 +35,7 @@ Chaque ligne affiche :
 - **Message de la passerelle** -- la raison donnée par la passerelle, comme le message de refus de l'émetteur de la carte. Les messages longs sont raccourcis ; survolez-les pour lire le texte complet
 - **Réessayer** -- un bouton pour les personnes disposant de **Modifier les dons**, affiché lorsque votre passerelle permet de relancer (Stripe ou Kingdom Funding)
 
-Lorsque rien n'est en attente, la page indique « Aucun don récurrent échoué. »
+Lorsque rien n'est en attente, la page indique « Aucun don échoué. »
 
 ## Relancer un prélèvement
 

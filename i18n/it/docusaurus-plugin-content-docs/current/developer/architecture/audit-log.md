@@ -58,9 +58,12 @@ L'audit è **attivo per impostazione predefinita per ogni verbo di modifica su o
 
 ### Redazione dei segreti e limiti di dimensione
 
-Prima che qualsiasi payload `details` venga memorizzato, `AuditLogHelper.capDetails()` esegue `sanitizeValue()` su di esso:
+Prima che qualsiasi payload `details` venga memorizzato, `AuditLogHelper.capDetails()` esegue `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) su di esso:
 
-- **Le chiavi segrete vengono oscurate.** Qualsiasi campo il cui nome in minuscolo è presente in `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) viene sostituito con `"[redacted]"`.
+- **Le chiavi segrete vengono oscurate.** `isSensitiveName()` confronta i nomi dei campi senza distinguere maiuscole e separatori, quindi `api_key`, `apiKey` e `API-KEY` sono lo stesso campo. Qualsiasi nome che contiene una parte sensibile (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), che termina con un codice come `authCode` o `securityCode`, oppure che è esattamente `pin`, `otp` o `auth` viene sostituito con `"[redacted]"`. Se aggiungi un campo che contiene un segreto, dagli un nome che corrisponda a questo controllo, oppure estendi il pattern.
+- **Le impostazioni segrete vengono oscurate in base alla chiave.** Una riga delle impostazioni indica il segreto in `keyName` e lo conserva in `value`, quindi `value` viene oscurato quando `keyName` è sensibile.
+- **Le rotte dell'account registrano solo gli id.** Le rotte di password, email e MFA escludono la riga automatica e scrivono le proprie righe di sicurezza, così le credenziali non passano mai dal percorso generico.
+- **Le righe più vecchie vengono ripulite.** Il job notturno `scrubCredentials()` applica le stesse regole alle righe scritte prima di esse. L'annullamento salta qualsiasi valore `[redacted]` invece di riscriverlo.
 - **I valori scalari troppo grandi vengono rimossi.** Qualsiasi URI `data:` o stringa superiore a 4 KB (foto in base64, blob) diventa `"[stripped]"`.
 - **Le righe sovradimensionate vengono limitate.** Se il JSON serializzato supera circa 64 KB, l'intero payload viene sostituito con `{ truncated: true }`. Le righe troncate restano visualizzabili, ma **non sono annullabili** (non esiste un'immagine prima/dopo da cui ripristinare).
 

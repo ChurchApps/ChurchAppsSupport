@@ -90,11 +90,15 @@ A aba Denúncias trata das denúncias de direitos autorais e de política/qualid
 
 A aba Recursos é um navegador pesquisável de conteúdo publicado, com ações para **Destacar** um recurso (ele aparece em destaque na página inicial do produto), **Despublicar**/**Republicar** ou **Remover** (com um motivo de direitos autorais ou de política).
 
-No caso específico das músicas, é também aqui que uma música se torna **pronta para o domingo** e passa a poder aparecer na busca de músicas do B1 Admin de uma igreja: o revisor abre o recurso e marca cada tom publicado como **Ouvido** depois de ouvi-lo por completo e confirmar que a partitura, os acordes e os slides estão todos presentes. Uma música só fica pronta para o domingo quando todos os tons estiverem marcados.
+Para as músicas especificamente, é também aqui que uma música se torna **pronta para o domingo**, o selo que as igrejas veem nela na busca de músicas do B1 Admin: o revisor abre o recurso e marca cada tom publicado como **Ouvido** depois de ouvi-lo por completo e confirmar que a partitura, os acordes e os slides estão todos presentes. Uma música só fica pronta para o domingo quando todos os tons estiverem marcados.
 
 :::info
-A moderação do Commons é restrita à equipe — as igrejas individuais nunca veem essa fila. O único lugar em que o B1 Admin de uma igreja toca nos dados do Commons é a seção "WorshipCommons — gratuitas" da [busca de músicas](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), que só mostra músicas que já passaram por esse processo de revisão.
+A moderação do Commons é restrita à equipe — as igrejas individuais nunca veem essa fila. O único lugar em que o B1 Admin de uma igreja toca nos dados do Commons é a seção "WorshipCommons — gratuitas" da [busca de músicas](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), que mostra apenas músicas publicadas.
 :::
+
+### Escritores {#writers}
+
+A aba Escritores conecta a conta ChurchApps de um compositor à sua página de escritor no WorshipCommons. Pesquise o escritor e clique em **Vincular conta** para escolher a conta, ou em **Desvincular** para remover a conexão. A conta vinculada pode editar a biografia, os links e os links de apoio da página do escritor. Use isto para coautores: quem ainda não tem registro de escritor pode ser vinculado pelo seu nome completo de crédito.
 
 Veja a página [Arquitetura de conteúdo do Commons](/docs/developer/architecture/commons) para o modelo de dados subjacente e o ciclo de vida dos envios.
 
@@ -107,6 +111,17 @@ As igrejas não podem enviar e-mails escritos por elas (e-mail de grupo, acompan
 3. Clique no selo e confirme para aprovar a igreja ou para revogar uma aprovação.
 
 A equipe da igreja pede a aprovação com o botão **Solicitar análise** na janela Enviar e-mail do B1 Admin. A solicitação é enviada por e-mail ao endereço de suporte e lista o nome da igreja, o ID, a data de cadastro, a localização e quem fez o pedido. Uma igreja pode enviar um pedido por semana. Veja [Limites de e-mail escrito pela igreja](/docs/developer/architecture/notifications#church-authored-email-limits) para a cota diária e a pausa automática em caso de devoluções e reclamações.
+
+## Relatório de novas igrejas {#new-churches-report}
+
+Para ver quantas igrejas novas continuam usando o B1, abra `/admin/report/newChurches` no B1 Admin. Não há item de menu para ele. Escolha uma **Data inicial** e um **Aplicativo**, e o relatório mostra, para cada mês:
+
+- quantas igrejas se cadastraram
+- quantas voltaram em outro dia
+- quantas fizeram login em 5 ou mais dias
+- quantas fizeram login em um mês posterior
+
+O mês mais recente sempre parece baixo, porque essas igrejas tiveram pouco tempo para voltar.
 
 ## Migrações do banco de dados {#database-migrations}
 

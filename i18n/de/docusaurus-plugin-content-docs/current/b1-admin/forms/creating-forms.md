@@ -80,6 +80,18 @@ Um eine Frage hinzuzufügen, die einer bestehenden ähnelt, klicken Sie in deren
 Der Feldtyp **Payment** setzt voraus, dass Stripe eingerichtet ist. Wenn Sie Online-Spenden noch nicht eingerichtet haben, lesen Sie [Online-Spenden einrichten](../donations/online-giving-setup.md), bevor Sie Zahlungsfelder hinzufügen. Personen, die auf einem Formular ohne Anmeldung bezahlen, müssen das Kästchen **I'm not a robot** ankreuzen, bevor die Karte akzeptiert wird.
 :::
 
+### Eine Frage nur bei Bedarf anzeigen {#conditional-questions}
+
+Sie können ein Formular kurz halten, indem Sie eine Frage nur dann anzeigen, wenn jemand eine bestimmte Antwort gibt, zum Beispiel die Frage „Welche Allergien bestehen?“ nur dann, wenn auf „Hat Ihr Kind Allergien?“ **Ja** geantwortet wird.
+
+1. Setzen Sie die entscheidende Frage zuerst. Nur Fragen, die weiter oben in der Liste stehen, können als Bedingung verwendet werden.
+2. Klicken Sie auf den Titel der Frage, die Sie bis zum Bedarf ausblenden möchten (oder fügen Sie eine neue hinzu).
+3. Wählen Sie unter **Condition** die frühere Frage. Fragen vom Typ **Heading**, **Payment** und **File Upload** können nicht ausgewählt werden.
+4. Wählen Sie unter **Answer** die Antwort, bei der diese Frage erscheinen soll. Bei Fragen vom Typ **Yes/No**, **Multiple Choice** und **Checkbox** können Sie eine bestimmte Antwort wählen oder die Einstellung auf jede Antwort lassen. Bei anderen Typen, etwa einem Textfeld, erscheint die Frage, sobald irgendetwas eingegeben wurde.
+5. Klicken Sie auf **Speichern**.
+
+Bedingungen können aufeinander aufbauen: Eine Frage, die selbst bedingt ist, kann entscheiden, ob eine spätere Frage erscheint. Ist eine Frage ausgeblendet, werden alle Fragen, die von ihr abhängen, ebenfalls ausgeblendet.
+
 ### Dateien einsammeln {#collecting-files}
 
 Eine **File Upload**-Frage erlaubt der ausfüllenden Person, eine einzelne Datei im Format **PDF**, **JPG** oder **PNG** mit bis zu 10 MB anzuhängen, etwa eine Kopie des Führerscheins oder eines Führungszeugnisses für eine ehrenamtliche Bewerbung. Das funktioniert nur, wenn Ihre Gemeinde ihren eigenen **Google Drive**, **Dropbox** oder **OneDrive** unter [Settings > File Storage](../settings/church-settings.md#file-storage) verbunden hat. Der Typ **File Upload** erscheint dann in der Liste **Field Type**, sobald der Speicher verbunden ist. Dateien werden privat in diesem Speicher abgelegt und niemals öffentlich geteilt. Besucher ohne Anmeldung können ebenfalls hochladen, nachdem sie dieselbe Prüfung **I'm not a robot** bestanden haben, die das Formular ohnehin verlangt. Nach einem Klick auf **Submit** zeigt die Schaltfläche einen Ladekreis und die Aufschrift **Submitting…**, und jede File-Upload-Frage zeigt einen Fortschrittsbalken mit dem Prozentsatz, der bereits hochgeladen wurde, bis ihre Datei fertig ist.

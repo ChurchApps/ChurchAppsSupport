@@ -384,10 +384,17 @@ Basispfad: `/membership/apiKeys`
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | Die Schlüssel der Gemeinde auflisten, neueste zuerst. Der gespeicherte Hash wird nie zurückgegeben; jeder Eintrag hat `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` und `createdAt`, dazu die `churchId`, `personId` und `userId`, an die der Schlüssel gebunden ist |
+| GET | `/` | JWT | Settings.Edit | Die Schlüssel der Gemeinde auflisten, neueste zuerst. Schlüssel von Check-in-Stationen sind ausgenommen. Der gespeicherte Hash wird nie zurückgegeben; jeder Eintrag hat `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` und `createdAt`, dazu die `churchId`, `personId` und `userId`, an die der Schlüssel gebunden ist |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: jeder Bereichsname, den ein Schlüssel erhalten kann |
-| POST | `/` | JWT | Settings.Edit | Einen Schlüssel erstellen, der an Benutzer, Person und Gemeinde des Aufrufers gebunden ist. Body: `{ name, scopes, expiresAt? }` (ein Objekt, kein Array). `scopes` ist ein Array oder eine durch Leerzeichen oder Kommas getrennte Zeichenfolge; bleibt es leer, erhält der Schlüssel alle Berechtigungen des Aufrufers. Die Antwort ist der Schlüsseldatensatz plus `key`, der Rohwert `cak_<prefix>.<secret>`, der nur dieses eine Mal zurückgegeben wird. 400 bei einem unbekannten Bereichsnamen |
+| POST | `/` | JWT | Settings.Edit | Einen Schlüssel erstellen, der an Benutzer, Person und Gemeinde des Aufrufers gebunden ist. Body: `{ name, scopes, expiresAt? }` (ein Objekt, kein Array). `scopes` ist ein Array oder eine durch Leerzeichen oder Kommas getrennte Zeichenfolge; bleibt es leer, erhält der Schlüssel alle Berechtigungen des Aufrufers. Die Antwort ist der Schlüsseldatensatz plus `key`, der Rohwert `cak_<prefix>.<secret>`, der nur dieses eine Mal zurückgegeben wird. 400 bei einem unbekannten Bereichsnamen; 403, wenn die anfragende Anmeldeinformation selbst eingeschränkt ist und der neue Schlüssel mehr Zugriff hätte als sie |
+| GET | `/stations` | JWT | Settings.Edit | Die Check-in-Stationen der Gemeinde: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | Eine Check-in-Station registrieren oder umbenennen bzw. ändern, indem ihre `id` gesendet wird. Body: `{ id?, name, mode }`. Die Antwort einer neuen Station enthält `key` (`b1s_<prefix>.<secret>`), der nur dieses eine Mal zurückgegeben wird. 400 bei einem fehlenden Namen, einem Namen mit mehr als 60 Zeichen oder einem unbekannten Modus; 403, wenn die Anmeldeinformation des Aufrufers durch Bereiche eingeschränkt ist |
+| GET | `/station` | Station key | — | Die Station, zu der der Schlüssel gehört: `{ id, name, mode, churchId }`. 403 bei jeder anderen Anmeldeinformation |
 | DELETE | `/:id` | JWT | Settings.Edit | Einen Schlüssel der Gemeinde löschen. Gibt `{}` zurück, unabhängig davon, ob die ID zu einem Schlüssel gepasst hat |
+
+### Routen, die eine echte Anmeldung erfordern {#session-only-routes}
+
+Einige Konto-Routen akzeptieren nur ein Token aus einer normalen B1-Anmeldung. Ein API-Schlüssel oder ein OAuth-Zugriffstoken erhält `403` mit `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, unabhängig von seinen Bereichen. Dazu gehören: Ändern des Anzeigenamens, der E-Mail-Adresse oder des Passworts; Löschen oder Identitätswechsel eines Kontos; Einrichten, Deaktivieren oder Zurücksetzen der Zwei-Faktor-Bestätigung; Auswählen oder Identitätswechsel einer Gemeinde; sowie Freigabe einer OAuth-App oder eines Geräts. Ein OAuth-Token lässt sich zudem nicht gegen ein Anmelde-Token eintauschen.
 
 ## Öffentliche und authentifizierte Endpunkte
 

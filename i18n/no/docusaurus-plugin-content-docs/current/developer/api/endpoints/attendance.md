@@ -121,7 +121,7 @@ Gruppeledere kan opprette og oppdatere økter for gruppene de leder, og en grupp
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View or group member | List alle økter. Filtrer med `?groupId=` (inkluderer navn). Uten Attendance.View må den som kaller oppgi `groupId` for en gruppe de er medlem av eller leder |
+| GET | `/` | JWT | Attendance.View eller gruppemedlem | List alle økter. Filtrer med `?groupId=` (inkluderer navn), eller med `?serviceTimeId=&date=` for ett gudstjenestetidspunkt én dag (`date` er `YYYY-MM-DD`, ellers `400`; ignoreres når `groupId` sendes). Uten Attendance.View må den som kaller oppgi `groupId` for en gruppe de er medlem av eller leder |
 | GET | `/:id` | JWT | Attendance.View | Hent en økt etter ID |
 | POST | `/` | JWT | Attendance.Edit or Group Leader | Opprett eller oppdater økter. Gruppeledere kan lagre økter for sine egne grupper |
 | DELETE | `/:id` | JWT | Attendance.Edit | Slett en økt |
@@ -139,11 +139,11 @@ En B1Checkin-nettbrett registrert som administrert stasjon autentiserer med en `
 | GET | `/` | JWT | Attendance.View | List alle besøk. Filtrer med `?personId=` |
 | GET | `/:id` | JWT | Attendance.View | Hent et besøk etter ID |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Last inn innsjekkingsdata for personer på en tjeneste. Returnerer besøk med besøksøkter fra siste loggførte dato |
-| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Dagens besøk som ikke er sjekket ut, for en kommaseparert liste med person-ID-er. Hvert besøk inkluderer `visitSessions`, hver med sin `session`. `400` når `peopleIds` er tom |
-| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Dagens besøk som ikke er sjekket ut og har sikkerhetskoden `code` (uavhengig av store og små bokstaver), med `visitSessions` og deres `session`. Brukes ved utsjekking for å finne alle som er sjekket inn under én kode |
+| GET | `/active?peopleIds=` | JWT | Attendance.View eller Attendance.Checkin | Gjeldende besøk (se [nedenfor](#current-visits)) som ikke er sjekket ut, for en kommaseparert liste med person-ID-er. Hvert besøk inkluderer `visitSessions`, hver med sin `session`. `400` når `peopleIds` er tom |
+| GET | `/code/:code` | JWT | Attendance.View eller Attendance.Checkin | Gjeldende besøk (se [nedenfor](#current-visits)) som ikke er sjekket ut og har sikkerhetskoden `code` (uavhengig av store og små bokstaver), med `visitSessions` og deres `session`. Brukes ved utsjekking for å finne alle som er sjekket inn under én kode |
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | De voksne i husstanden til besøkets person (husstandsmedlemmer hvis rolle ikke er `Child`): `[{ personId, name, mobilePhone }]`. Returnerer `[]` når besøket ikke finnes |
 | POST | `/` | JWT | Attendance.Edit | Opprett eller oppdater besøk |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Send inn innsjekkingsdata. Oppretter/oppdaterer besøk og besøksøkter, og fjerner utdaterte poster. Returnerer `{ streaks, securityCode }`: `streaks` kobler hver person-ID i `peopleIds` til antall sammenhengende uker vedkommende har deltatt, t.o.m. denne uken, og `securityCode` er den 4-tegns koden for denne batchen (en ny innsjekking beholder koden disse personene allerede har i dag, når forespørselen sender den tilbake) |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit eller Attendance.Checkin | Send inn innsjekkingsdata. Oppdaterer husstandens besøk for dagen på stedet, legger til, endrer og fjerner besøksøkter slik at de samsvarer med det som ble sendt. Besøk som allerede er sjekket ut, berøres aldri. `attendance.recorded` sendes bare for ny deltakelse. Returnerer `{ streaks, securityCode }`: `streaks` kobler hver person-ID i `peopleIds` til antall sammenhengende uker vedkommende har deltatt, t.o.m. denne uken, og `securityCode` er den 4-tegns koden for denne batchen (en ny innsjekking beholder koden disse personene allerede har i dag, når forespørselen sender den tilbake) |
 | GET | `/availability?serviceId=` | JWT eller stasjonsnøkkel | Attendance.Checkin eller Attendance.Edit | Rommenes status for hver gruppe planlagt til gudstjenestens tider: `[{ id, closed, full }]`. `full` er sann når gruppen har en kapasitet og dagens aktive innsjekkinger på tvers av alle gudstjenester når den. Romvelgeren på kiosken henter den hvert 30. sekund. `400` uten `serviceId` |
 | GET | `/station?serviceId=&date=` | JWT | Attendance.View eller Attendance.Edit | Live-tilsynsdata for én gudstjeneste på én dag (`date` er `YYYY-MM-DD`, standard i dag): `{ rooms, times, visits, date, today }`. Hvert rom er `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`, der `total` og `volunteers` teller dagens aktive innsjekkinger i gruppen på tvers av alle gudstjenester. `visits` inneholder hvert besøk for gudstjenesten den dagen, utsjekket eller ikke, nyeste først, med `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` og deres `visitSessions`; sikkerhetskoder tas aldri med. Støtter B1Admins **Live Check-in**. `400` uten `serviceId` eller med en feilformet dato |
 | POST | `/correct` | JWT | Attendance.Edit | Endre innsjekkingstypen for et aktivt besøk fra i dag. Body: `{ visitId, personId, from, to }`, der `from` og `to` er ulike verdier av `member`, `guest` eller `volunteer` (et besøk uten type regnes som `member`). Returnerer `{ corrected: true }`. `409` når besøket ikke lenger er aktivt, eller typen ikke er `from` |
@@ -202,6 +202,10 @@ Authorization: Bearer <token>
 ```
 
 Hvis en målrettet tjenestetid har en innsjekkingsplan og tidsvinduet er stengt (målt i samme campus-først tidssonerekkefølge som `checkinOpen`), lagres ingenting og svaret er `409 { "error": "notOpen", "groups": [{ "groupId", "groupName", "reason": "notOpen" }] }`. Kapasitets- og frivillig-forholdsbrudd returnerer også 409 (`error: "capacity"` eller `"ratio"`). Økter en person allerede har i dag (sendt på nytt med hver innsjekking) hopper over vindussjekken, slik at en husstand kan legge til en åpen tjenestetid etter at vinduet til en tidligere har lukket seg.
+
+### Hvilke besøk som regnes som gjeldende {#current-visits}
+
+«I dag» i innsjekkingsrutene er kalenderdatoen der gudstjenesten holdes (campusets tidssone, deretter kirkens), ikke serverens dato. Et besøk som fortsatt er åpent, regnes også som gjeldende i 12 timer etter innsjekking, slik at barn kan hentes fra et arrangement som går over midnatt.
 
 ## Besøksøkter
 

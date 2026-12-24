@@ -15,7 +15,7 @@ A página de Aprovações é onde os administradores analisam e tomam providênc
 <h4>Antes de Começar</h4>
 
 - Configure salas ou recursos com um **Grupo de Aprovação** em [Salas, Recursos e Agendamento](./rooms-resources.md)
-- Você precisa da permissão **Editar Conteúdo**, ou de **Resolver Conflitos e Aprovações de Calendário** (ambas na seção **Conteúdo** de [Funções e Permissões](../settings/roles-permissions.md)). Sem **Editar Conteúdo**, o menu **Calendários** não é exibido -- nesse caso, abra as Aprovações pelo link de aprovações pendentes no **Painel** ou pelo e-mail de aprovação.
+- Você precisa da permissão **Editar Conteúdo**, ou de **Resolver Conflitos e Aprovações de Calendário** (ambas na seção **Conteúdo** de [Funções e Permissões](../settings/roles-permissions.md)). Sem **Editar Conteúdo**, o menu **Calendários** mostra apenas as páginas que a sua função pode abrir, como **Aprovações**.
 
 </div>
 

@@ -28,15 +28,15 @@ Lektionen sind in **Abschnitte** unterteilt (zum Beispiel „Begrüßung", „Bi
 - **Note** -- Hintergrundinformationen oder Erinnerungen für den Freiwilligen (wird nicht laut gesprochen).
 - **Play** -- Ein Video oder eine Folie, die der Klasse gezeigt wird.
 
-Der Anbieter des Lehrplans weist jede Aktion einer Rolle zu (zum Beispiel „Leitung“ oder „Kleingruppenleitung“), und die Aktionen einer Rolle bleiben innerhalb des Abschnitts zusammen. Die Lektionsseite, die B1-App und die Druckformate zeigen die Aktionen in dieser Reihenfolge, drucken aber keine Rollennamen, sodass der gesamte Venue wie ein durchgehender Leitfaden liest. Die Liste **Sections** in der Seitenleiste springt zwischen den Abschnitten. Koordinierende sehen auf der Seite **Customize Lesson**, welche Rolle welche Aktion besitzt; dort werden Abschnitte, Rollen und Aktionen als Baum aufgelistet.
+Der Anbieter des Lehrplans weist jede Aktion einer Rolle zu (zum Beispiel „Leitung“ oder „Kleingruppenleitung“), und die Aktionen einer Rolle bleiben innerhalb des Abschnitts zusammen. Die Lektionsseite sowie die Druckformate **Color Coded** und **Script** zeigen den Rollennamen mit seinen Aktionen. Die Liste **Sections** in der Seitenleiste springt zwischen den Abschnitten. Koordinierende sehen auf der Seite **Customize Lesson**, welche Rolle welche Aktion besitzt; dort werden Abschnitte, Rollen und Aktionen als Baum aufgelistet.
 
 ## Eine Lektion drucken {#printing-a-lesson}
 
 1. Öffnen Sie die Lektion und wählen Sie den **Venue** für den Raum.
 2. Klicken Sie in der Seitenleiste auf das Symbol **Print**. Der Dialog **Print Preview** öffnet sich.
 3. Wählen Sie einen Reiter **Format**:
-   - **Color Coded** (Standard) -- Jeder Abschnitt listet seine Aktionen nach Typ gruppiert auf, mit einer Kennzeichnung SAY, DO, NOTE oder PLAY neben jeder Gruppe. Das Lektionsbild, die Namen von Studie und Lektion, der Venue und die Beschreibung werden oben gedruckt.
-   - **Script** -- Ein kompaktes Skript mit zentrierter Lektionskopfzeile und den Aktionen jedes Abschnitts in Reihenfolge, nach Typ gestaltet.
+   - **Color Coded** (Standard) -- Jeder Abschnitt listet seine Aktionen nach Typ gruppiert auf, mit einer Kennzeichnung SAY, DO, NOTE oder PLAY neben jeder Gruppe. Das Lektionsbild, die Namen von Studie und Lektion, der Venue und die Beschreibung werden oben gedruckt, gefolgt von einer einzigen Materialliste für die gesamte Lektion.
+   - **Script** -- Ein kompaktes Skript mit zentrierter Lektionskopfzeile, einer einzigen Materialliste und den Materialien, Rollen und Aktionen jedes Abschnitts in Reihenfolge, nach Typ gestaltet.
    - **Lessons.church** -- Die Abschnittskarten genau so, wie sie auf der Website erscheinen.
 4. Klicken Sie auf **Print**, um sie an Ihren Drucker zu senden oder als PDF zu speichern, und dann auf **Close**.
 

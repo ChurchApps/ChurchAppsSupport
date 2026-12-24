@@ -139,6 +139,10 @@ Es kommen ein neues `access_token` und ein neues `refresh_token` zurück. **Öff
 
 Refresh-Token werden rotiert, das alte wird jedoch nicht sofort verworfen. Erhält ein Client die Antwort auf die Erneuerung nie (etwa ein Fernseher, der mitten in der Anfrage den Strom oder das WLAN verliert), kann er mit dem vorherigen `refresh_token` bis zu **7 Tage** lang erneut versuchen. Der Versuch gelingt nur, solange das Ersatztoken noch nicht verwendet wurde; das ungenutzte Ersatztoken wird dann verworfen und ein neues Paar ausgestellt. Wurde das Ersatztoken selbst bereits erneuert, liefert das alte Token `invalid_grant`. Das Widerrufen einer Verbindung widerruft auch alle rotierten Token, die sich noch im Nachfristraum befinden, und die Liste der verbundenen Apps zeigt jede Verbindung nur einmal an.
 
+## Was verbundene Apps nicht können {#what-connected-apps-cant-do}
+
+Ein Zugriffstoken funktioniert nie bei Konto-Routen wie dem Ändern eines Passworts oder einer E-Mail-Adresse, der Zwei-Faktor-Bestätigung, der Auswahl einer Gemeinde oder der Freigabe einer anderen App oder eines anderen Geräts. Diese Anfragen liefern `403`; siehe [Routen, die eine echte Anmeldung erfordern](./endpoints/authentication.md#session-only-routes).
+
 ## Token-Aufbau
 
 Ein Zugriffstoken ist ein von B1 ausgestelltes JWT, das identisch ist mit dem, das ein Benutzer bei `POST /membership/users/login` erhält – dieselbe modulare Berechtigungsangabe, dasselbe `checkAccess`-Verhalten in jedem Controller –, **mit einer Ausnahme**: Das Berechtigungsfeld wurde bei der Ausstellung durch die gewährten Bereiche gefiltert. Ein eingeschränktes Zugriffstoken kann nichts tun, was ein ähnlich eingeschränkter API-Schlüssel nicht könnte, und es gibt keinen separaten „OAuth-Pfad“ in einem Controller; `actionWrapper` weiß nicht, ob der Inhaber eine Person, ein API-Schlüssel oder ein OAuth-Client ist.

@@ -94,7 +94,8 @@ Kung may kulang, sasabihin ng form kung ano ang aayusin, halimbawa **Pick at lea
 ## Pag-edit o Pagbura ng Event
 
 1. I-click ang block ng event sa calendar. Bubukas ang **Edit event** form.
-2. Baguhin ang anumang field at i-click ang **Save**, o i-click ang **Delete** para alisin ang event. Ang pagbura ng umuulit na event ay nag-aalis ng bawat linggo nito.
+2. Baguhin ang anumang field at i-click ang **Save**, o i-click ang **Delete** para alisin ang event.
+3. Para sa event na umuulit, tinatanong ka ng FreePlay Admin kung buburahin ito, o babaguhin ang ipe-play, ang mga oras nito, o kung paano ito magpe-play, para sa **This week only** o **Every week**. Ang mga pagbabago sa mga araw o petsa nito ay laging nalalapat sa buong event.
 
 ## Magkakapatong na Event
 

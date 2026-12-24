@@ -27,7 +27,7 @@ For videre støtte, send e-post til [support@churchapps.org](mailto:support@chur
 2. Da kommer du til [Dashbordet](./dashboard.md), hjemmesiden i B1.church Admin. Her vises ukens gudstjeneste og hvem som er innsjekket og tjenestegjør, sammen med **Mine oppgaver** (dine åpne oppgaver) og **Mine grupper**. Bruk **Hurtigmenyen** (søkefeltet øverst til venstre, se under) for å komme til Personer, Gaver, Nettside og resten av appen. Klikk på det lille kirkelogoen ved siden av for å komme tilbake til Dashbordet når som helst.
 3. Åpne Hurtigmenyen og velg **Innstillinger** for å sette opp kirkens informasjon, administrative roller og andre detaljer.
 4. Klikk på **Rediger** i delen **Kirkeinformasjon** for å sette opp kirkens informasjon.
-5. Tilbake på Dashbordet klikker du på **spørsmålstegnikonet** øverst til høyre for hjelp og veiledninger.
+5. Tilbake på Dashbordet klikker du på **spørsmålstegnikonet** øverst til høyre for å åpne [hjelpepanelet](#getting-help).
 6. Klikk på **Vis dokumentasjon** for å se en liste over veiledninger som hjelper deg i gang med B1.church.
 7. Gå tilbake til Dashbordet, klikk på **pilen ved siden av profilbildet ditt**, og velg **Bytt app**. Den samme menyen inneholder [Varsler og meldinger](./notifications.md).
 8. Velg **Lessons.church** for å administrere kirkens nettbaserte leksjoner og læreplan.
@@ -38,6 +38,17 @@ For videre støtte, send e-post til [support@churchapps.org](mailto:support@chur
 Start med siden [Innstillinger](./settings/index.md) for å konfigurere kirkens navn, profil og teamtillatelser. Da blir alt du setter opp senere vist riktig.
 :::
 
+## Få hjelp {#getting-help}
+
+Klikk på **spørsmålstegnikonet** øverst til høyre på en hvilken som helst side for å åpne hjelpepanelet:
+
+- **View Documentation** -- åpner disse hjelpesidene.
+- **Features Tour** -- lister artikler om siden du er på, når det finnes noen.
+- **Support** (øverst) -- kontakter din egen menighets støtteperson. Den vises bare hvis menigheten din har satt en [Support Contact](./settings/church-settings.md#general-support-contact).
+- **Support** (nederst) -- sender e-post til ChurchApps støtteteam.
+- **Forum** -- åpner fellesskapsdiskusjonene, der du kan stille spørsmål og foreslå ideer.
+- **Report an Issue** -- åpner den offentlige saksliste på GitHub, der du kan melde fra om et problem. Du trenger en gratis GitHub-konto, og alle kan lese det du skriver, så utelat navn og andre personopplysninger.
+
 ## Installere B1 Admin som app {#installing-b1-admin}
 
 Du kan installere B1 Admin på telefonen, nettbrettet eller datamaskinen din, slik at den åpnes fra startskjermen eller appoversikten i sitt eget vindu, uten nettleserfaner. Der nettleseren din støtter dette, vises en knapp **Install B1Admin** i menyen under profilbildet ditt og på [profilsiden din](./profile/managing-profile.md):
@@ -45,7 +56,7 @@ Du kan installere B1 Admin på telefonen, nettbrettet eller datamaskinen din, sl
 - **Chrome, Edge og Android** -- klikk **Install B1Admin** og bekreft installasjonsforespørselen fra nettleseren. Hvis forespørselen ikke kan åpnes, sier B1 Admin at du skal «Open your browser menu and choose Install B1Admin if available.»
 - **iPhone og iPad** -- trykk på **Install B1Admin** for stegene: «Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add.»
 
-Knappen skjules når B1 Admin er installert, og når du allerede bruker den installerte appen. Den installerte appen er den samme B1 Admin, innlogget med samme konto.
+Knappen skjules når B1 Admin er installert, og når du allerede bruker den installerte appen. Den installerte appen er den samme B1 Admin, innlogget med samme konto. Den trenger en internettforbindelse; uten en viser den «You're offline.» Du kan også slå på [push-varsler](./notifications.md#push-notifications) for enheten.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

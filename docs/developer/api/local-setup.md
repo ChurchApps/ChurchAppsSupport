@@ -81,6 +81,18 @@ These accounts are for local use only. Never expose the development server to th
 
 Stop the dev server before running a command that opens the same data. Only one process can use it at a time.
 
+## Getting a Token for Command-Line Tools {#cli-token}
+
+To call the hosted API from a script or terminal, the Api repo has a standalone helper that signs you in through the browser and prints an access token. It needs Node 20 or later and no packages.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Name the [scopes](./api-keys.md#scopes) your tool needs, or pass `--full-access` for everything you can do in that church. Add `--no-browser` to print the sign-in link instead of opening it. The token is a secret, so don't write it to a log or a file. For something that runs unattended, use an [API key](./api-keys.md) instead.
+
 ## Deployment
 
 The staging environment has been retired. The Api deploys to the demo environment on every push to `main` and to production through the manual **Deploy Prod** workflow. Both update the database workers first when a release changes the schema. See [API Deployment](../deployment/apis.md) for details.

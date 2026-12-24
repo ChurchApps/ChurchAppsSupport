@@ -26,6 +26,7 @@ B1 Admin은 알림과 개인 메시지를 모든 페이지 오른쪽 위의 사�
 - **Messages**와 **Notifications**, 각각 읽지 않은 개수가 표시됩니다
 - **Edit Profile** -- **Edit Account**는 [프로필](./profile/managing-profile.md)을 열고, **Edit Church Profile**은 교회 B1 사이트에 있는 디렉터리 프로필을 엽니다
 - **Theme Preferences** -- **Default**, **Classic** 또는 **Custom** 색상, 그리고 **Light Mode** 또는 **Dark Mode**
+- **Open member app** -- 교회의 B1 교인 앱을 이미 로그인된 상태로 엽니다.
 - **Logout**, **Switch App**(B1.Church 또는 Lessons.church), **Switch Church**(계정이 속한 교회 목록)
 
 ## 알림 {#notifications}
@@ -49,6 +50,14 @@ B1 Admin은 알림과 개인 메시지를 모든 페이지 오른쪽 위의 사�
 4. 알림 하나를 삭제하려면 휴지통 아이콘을, 모두 삭제하려면 **Clear All**(확인 후)을 클릭하세요.
 
 더 이상 알림이 없으면 목록에 **No notifications -- You're all caught up**!가 표시됩니다.
+
+### 이 기기의 푸시 알림 {#push-notifications}
+
+B1 Admin은 닫혀 있을 때도 나에게 배정된 작업, 양식 제출, 행사 요청에 대해 휴대폰, 태블릿, 컴퓨터로 알림을 보낼 수 있습니다. **Edit Profile** > **Edit Account**를 열고 **Notifications on this device**(이 기기의 알림) 아래에서 **Push notifications**(푸시 알림)를 켜세요.
+
+- 이 스위치는 현재 사용 중인 기기에만 적용되며, 로그아웃하면 꺼집니다.
+- iPhone이나 iPad에서는 먼저 홈 화면에 [B1 Admin 설치](./introduction.md#installing-b1-admin)를 하고, 그 앱에서 스위치를 켜세요.
+- 페이지에 알림이 차단되었다고 표시되면, 브라우저나 기기 설정에서 B1 Admin의 알림을 허용한 다음 새로 고치세요.
 
 :::tip
 알림을 받는 방법(푸시, 이메일, 앱 내 종 아이콘 또는 문자)과 조용한 시간은 교회 B1 사이트 또는 B1 앱의 [알림 설정](../b1-church/getting-started/notification-preferences.md)에서 설정합니다.

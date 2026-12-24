@@ -84,15 +84,15 @@ Zwei optionale Feinheiten für den Sonntagmorgen: Gestalten Sie Ihre eigenen Nam
 
 ## Schritt 5: Ihre Hardware beschaffen {#step-5-get-your-hardware}
 
-Sie benötigen ein Tablet für den Kiosk und optional einen Brother-Etikettendrucker für die Namensschilder.
+Sie benötigen ein Tablet für den Kiosk und optional einen netzwerkfähigen Etikettendrucker für die Namensschilder.
 
 Mindestens:
 - **Ein iPad, Android- oder Amazon-Fire-Tablet** – siehe [empfohlene Tablets](../attendance/check-in.md#recommended-hardware)
-- **Ein Brother-Etikettendrucker** – der QL-1110NWB wird wegen seiner Bluetooth- und WLAN-Unterstützung empfohlen
-- **Brother DK-1201-Etiketten** (1-1/7" x 3-1/2")
+- **Ein Etikettendrucker, der sich mit Ihrem Netzwerk verbindet** – ein Brother-QL-Modell wie der QL-1110NWB oder ein Zebra-Netzwerk-Etikettendrucker
+- **Etiketten** – Brother DK-1201 (1.1" x 3.5") für einen Brother-Drucker oder 1.1" x 3.5"-Etiketten für einen Zebra
 
 :::warning
-Nur Brother-Etikettendrucker sind mit der App B1 Checkin kompatibel. Drucker anderer Marken funktionieren nicht.
+Die App B1 Checkin druckt nur auf Brother-QL- und Zebra-Drucker im selben Netzwerk wie das Tablet. Drucker, die nur per USB oder nur per Bluetooth angeschlossen sind, funktionieren nicht. Siehe [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Schritt 6: Einen Testdurchlauf des Check-ins machen {#step-6-run-a-test-check-in}

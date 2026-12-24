@@ -96,6 +96,10 @@ B1 не обращается к Slack для каждой церкви отде�
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 Пожертвование зачислено: $50.00 от Jordan Rivera |
+| `donation.refunded` | ↩️ Пожертвование возвращено: $50.00 от Jordan Rivera |
+| `subscription.created` | 🔁 Новое регулярное пожертвование: $50.00 от Jordan Rivera |
+| `subscription.cancelled` | 🔁 Регулярное пожертвование прекращено для Jordan Rivera |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

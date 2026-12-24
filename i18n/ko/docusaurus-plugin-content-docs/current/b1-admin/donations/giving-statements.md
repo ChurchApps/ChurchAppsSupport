@@ -112,6 +112,10 @@ Giving Statements 페이지 상단의 **Statement format**을 클릭하거나, *
 
 명세서에 용도를 표시하려면, [헌금을 기록할](recording-donations.md) 때 헌금의 **Memo**로 입력하세요. 용도별로 따로 합계를 내고 싶다면 별도의 [기금](funds.md)을 만드세요.
 
+## 명세서의 현물 헌금 {#in-kind-gifts}
+
+금액 없이 기록된 [현물 헌금](recording-donations.md#in-kind-gifts)은 **Method** 열에 항목명과 함께 표시되며("In-Kind - Upright piano"), **Amount** 칸은 비어 있습니다. 이 헌금은 **Total Contributions**(총 헌금)에 아무것도 더하지 않으며, 이런 헌금만 받은 기금은 **Fund Breakdown**(기금별 내역)에서 빠집니다. 헌금 한 건만 있는 영수증과, 구성원이 B1.church에서 출력하는 명세서도 같은 방식으로 작동합니다. ZIP 안의 CSV 파일에서는 금액이 0이고 항목은 `methodDetails` 열에 들어 있습니다. 금액을 함께 기록한 현물 헌금은 그 금액을 출력하며 합계에 포함됩니다.
+
 ## 캐나다, 호주, 뉴질랜드의 영수증 형식 {#receipt-formats-for-canada-australia-and-new-zealand}
 
 미국 밖의 교회는 명세서를 해당 국가의 공식 영수증 양식으로 바꿀 수 있습니다. [명세서 설정](#statement-settings)을 열고 **Statement Format**(기본값은 **Standard**)을 **Canada - CRA official receipt**, **Australia**, 또는 **New Zealand**로 설정한 뒤, 그 형식에 맞는 항목을 입력합니다. 등록 번호(**CRA Registration Number**, **ABN**, 또는 **NZ Charity Registration Number**), **Organization Address**, **Authorized Signatory Name**, 캐나다의 경우 **City of Issue**입니다. **Save**를 클릭하세요.

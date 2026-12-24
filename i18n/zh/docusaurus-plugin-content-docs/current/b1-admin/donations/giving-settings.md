@@ -44,7 +44,7 @@ description: "逐项说明 B1 Admin 中“设置 > 奉献”版块的每个字�
 
 储存后，私密字段不会再次显示，会以 `********` 表示。若要保留已储存的值，请将私密字段留空；若要替换，请贴上新的密钥。首次选择服务商时，以及每当您从一个服务商切换到另一个时，都必须填写私密密钥；否则 B1 会拒绝储存，并显示"储存前请输入此服务商的私密密钥。"
 
-对于 Kingdom Funding 与 Paystack，服务商说明下方会显示 **webhook 网址**，并附有复制按钮；请将其贴到服务商的后台，以便 B1 得知已完成的付款与定期付款。Stripe 不需要手动设置 webhook：您储存设置时，B1 会自行向 Stripe 注册其 webhook，这也是为什么重新储存会更新 Stripe 所发送的事件（参见[失败的定期奉献](failed-gifts.md)）。
+对于 Kingdom Funding 与 Paystack，服务商说明下方会显示 **webhook 网址**，并附有复制按钮；请将其贴到服务商的后台，以便 B1 得知已完成的付款与定期付款。若缺少 Kingdom Funding 的 **Webhook Key**，则会出现警告，提示付款更新已被拒绝：请输入该密钥并储存，然后使用 **Import Missing Gifts**（导入缺失的奉献）导入 B1 未获通知的任何奉献。Stripe 不需要手动设置 webhook：您储存设置时，B1 会自行向 Stripe 注册其 webhook，这也是为什么重新储存会更新 Stripe 所发送的事件（参见[失败的奉献](failed-gifts.md)）。
 
 ### 交易手续费开关 {#transaction-fee-switch}
 

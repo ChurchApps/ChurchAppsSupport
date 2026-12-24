@@ -38,7 +38,7 @@ Colloca un iPad o un tablet Android nella hall o nell'area di accoglienza. I mem
 - **Accesso automatico** — Dopo il primo accesso, l'app ricorda le tue credenziali e va direttamente alla schermata dei culti nelle aperture successive.
 - **Supporto multi-chiesa** — Se il tuo account è collegato a più di una chiesa, puoi scegliere in quale effettuare il check-in.
 - **Identità visiva della chiesa e schermata di riposo** — L'app mostra il logo e i colori della chiesa, un'immagine di sfondo facoltativa e una presentazione di diapositive come salvaschermo quando il chiosco è inattivo.
-- **Dodici lingue** — Il chiosco segue l'impostazione della lingua del tablet.
+- **Sedici lingue** -- Il chiosco segue l'impostazione della lingua del tablet.
 
 ## Sezioni della documentazione
 

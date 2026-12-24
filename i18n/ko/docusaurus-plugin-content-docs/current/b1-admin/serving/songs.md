@@ -51,13 +51,13 @@ description: "B1 Admin에서 찬양곡 라이브러리를 관리하세요. 찬�
 
 ### WorshipCommons의 무료 찬양 {#free-songs-from-worshipcommons}
 
-검색 결과에는 일반 결과와 함께 **WorshipCommons — free**(WorshipCommons — 무료) 섹션이 나타날 수 있습니다. 이 찬양은 [WorshipCommons](https://worshipcommons.org)에서 제공하는 주일에 바로 쓸 수 있는 찬양으로, 검토를 거쳐 예배용으로 사용이 허가되었습니다. 각 결과에는 **Sunday-ready**(주일 준비 완료) 같은 검토 배지와 라이선스 배지가 표시됩니다. 라이선스 배지는 **Free for worship**(예배에 무료) 또는 **Public domain**(퍼블릭 도메인)이며, 추가하기 전에 이용 조건을 확인할 수 있습니다.
+검색 결과에는 일반 결과와 함께 **WorshipCommons — free**(WorshipCommons — 무료) 섹션이 나타날 수 있습니다. 이 찬양은 [WorshipCommons](https://worshipcommons.org)에서 제공하며, 예배용으로 사용이 허가된 게시 찬양입니다. 최대 20곡이 나열되며, 제목이 일치하는 곡이 먼저 나옵니다. 각 결과에는 **Sunday-ready**(주일 준비 완료) 같은 검토 배지와 라이선스 배지 — **Free for worship**(예배에 무료) 또는 **Public domain**(퍼블릭 도메인) — 가 표시되므로, 추가하기 전에 이용 조건을 확인할 수 있습니다.
 
-- WorshipCommons 결과를 클릭하면 일반 검색 결과와 마찬가지로 라이브러리에 추가됩니다. 찬양에는 목록으로 돌아가는 **WorshipCommons** 외부 링크가 붙습니다.
+- WorshipCommons 결과를 클릭하면 일반 검색 결과와 마찬가지로 라이브러리에 추가됩니다. 가사, 코드, 크레딧이 편곡에 복사되며, 찬양에는 목록으로 돌아가는 **WorshipCommons** 외부 링크가 붙습니다. 악보를 읽을 수 없으면 아무것도 추가되지 않고 "This song could not be added. Please try again."(이 찬양을 추가할 수 없습니다. 다시 시도해 주세요.)이 표시됩니다.
 - **View on WorshipCommons**(WorshipCommons에서 보기)를 클릭하면 원본 목록이 새 탭에서 열립니다.
-- WorshipCommons에서 링크를 따라 B1 Admin으로 들어와 찬양을 추가하면 **Songs** 페이지가 그 찬양만 들어 있는 검색 대화상자를 엽니다. 링크에 키가 지정되어 있으면 결과에 그 키가 표시되므로, 찬양을 클릭해 추가하기 전에 확인할 수 있습니다. 클릭하기 전까지는 아무것도 추가되지 않습니다.
+- WorshipCommons에서 링크를 따라 B1 Admin으로 들어와 찬양을 추가하면 **Songs** 페이지가 그 찬양만 들어 있는 검색 대화상자를 엽니다. 링크에 키가 지정되어 있으면 결과에 그 키가 표시되므로, 찬양을 클릭해 추가하기 전에 확인할 수 있으며, 편곡은 그 키로 추가됩니다. 클릭하기 전까지는 아무것도 추가되지 않습니다.
 
-WorshipCommons 심사 과정을 통과한 찬양만 여기에 나타나므로, 선택 항목은 주요 찬양 데이터베이스보다 적을 수 있습니다.
+배지는 찬양 자료가 얼마나 완전한지 알려 줍니다. 모든 찬양이 **Sunday-ready**인 것은 아니므로, 다른 찬양은 사용하기 전에 가사와 코드를 확인하세요.
 
 WorshipCommons 전체 라이브러리를 둘러보거나, 악보를 인쇄하거나, 슬라이드를 내보내려면 [WorshipCommons 문서](../../worship-commons/index.md)를 참고하세요.
 

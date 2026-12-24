@@ -47,6 +47,8 @@ May hanggang tatlong aksyon ang mga nakakonektang provider:
 - **Refresh** - I-renew ang sign-in ng provider at kumpirmahin gamit ang status message. Lumalabas lamang para sa mga naka-link na account
 - **Unlink** - Idiskonekta ang account pagkatapos mong kumpirmahin. Mananatili ang mga playlist na gumagamit ng mga file nito, pero hindi na makakakuha ng mga file ang mga screen hanggang muli mo itong ikonekta
 
+Kung nagpapakita ang isang provider ng **Sign-in expired · reconnect so screens can keep updating**, i-click ang **Reconnect** at mag-sign in muli. Patuloy na nagpe-play ang mga screen ng mga na-download na nila habang naghihintay.
+
 Ang mga pampublikong provider ay may **Browse** lamang, dahil walang kailangang i-sign in.
 
 :::info

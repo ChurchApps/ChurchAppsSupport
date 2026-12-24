@@ -21,14 +21,14 @@ Når du vet hvilket emne du vil undervise i, men ikke er sikker på hvilket prog
 ## Slik søker du
 
 1. På forsiden, skriv inn i boksen **Search lessons and studies** og klikk **Search**. På andre sider klikker du søkeikonet i toppteksten for å åpne boksen **Search...**.
-2. Skriv inn et nøkkelord eller en setning (for eksempel «tilgivelse», «David og Goliat» eller «bønn»). I toppboksen vises inntil åtte treff i en liste under boksen mens du skriver -- klikk på ett for å gå rett dit.
-3. Trykk **Enter** (eller klikk **View all results** i toppboksen) for å åpne den fullstendige resultatsiden.
+2. Skriv inn et nøkkelord eller en setning (for eksempel «tilgivelse», «David og Goliat» eller «bønn»). I toppboksen vises inntil åtte treff i en liste under boksen mens du skriver -- klikk på ett, eller bruk piltastene og **Enter**, for å gå rett dit.
+3. Trykk **Enter** uten å velge et forslag for å åpne den fullstendige resultatsiden.
 
 For å bla gjennom én aldersgruppe uten nøkkelord, klikk på en aldersgruppelenke under søkeboksen på forsiden.
 
 ## Hvordan søk fungerer
 
-Søket ser gjennom navnene, beskrivelsene, kategoriene og aldersgruppene til alle programmer, studier og leksjoner i Lessons.church-biblioteket. Det matcher også starten på et ord, slik at «bapt» finner «dåp». Treff i et navn teller mest, og programmer og studier rangeres litt høyere enn enkeltleksjoner. Innhold fra eksterne leverandører er ikke med i søkeresultatene.
+Søket ser gjennom navnene, beskrivelsene, kategoriene og aldersgruppene til alle programmer, studier og leksjoner i Lessons.church-biblioteket. Hvert ord du skriver, må samsvare, bortsett fra små ord som «the» og «of». Du kan søke etter et vers, for eksempel «John 3:16». Det matcher også starten på et ord, slik at «bapt» finner «dåp». Eksakte uttrykk kommer først, og hele ord rangeres over delvise. Treff i et navn teller mest, og programmer og studier rangeres litt høyere enn enkeltleksjoner. Innhold fra eksterne leverandører er ikke med i søkeresultatene.
 
 Hvis søket ditt inkluderer navnet på en aldersgruppe (for eksempel «preschool prayer»), vises bare resultatene for den aldersgruppen.
 
@@ -56,7 +56,7 @@ Søk er mest nyttig når:
 - Du ikke er kjent med de tilgjengelige programmene ennå og vil ha en rask måte å utforske hva som tilbys.
 
 :::tip
-Resultater som samsvarer med flere av ordene dine, rangeres høyere. Hvis resultatet du vil ha er begravet, legg til et annet spesifikt ord. For eksempel fører «Den barmhjertige samaritan» leksjonene om den lignelsen øverst.
+Hvis du får for mange resultater, legg til et annet spesifikt ord. Hvis du ikke får noen, fjern ett. For eksempel setter «Den barmhjertige samaritan» leksjonene om den lignelsen øverst.
 :::
 
 Hvis du allerede vet hvilket program du vil ha, er det vanligvis raskere å bla etter program. Se [Programmer og studier](./programs-and-studies.md) for detaljer om å navigere i innholdshierarkiet.

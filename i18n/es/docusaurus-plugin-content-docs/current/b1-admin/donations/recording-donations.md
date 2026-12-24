@@ -33,10 +33,18 @@ Registrar donaciones en B1 Admin se hace a través del sistema de lotes. Usted c
 
 1. En la página de detalle del lote, el panel de ingreso de donaciones aparece junto a la lista de donaciones. En **Seleccionar persona o anónimo**, escriba el nombre del donante en el campo de búsqueda para encontrarlo, o haga clic en **Anónimo**. (Al hacer clic en **Añadir donación** en la parte superior de la página, se va directamente a este panel).
 2. Después de seleccionar una persona, el formulario de ingreso muestra los campos **Fecha** (que comienza con la fecha del lote), **Método** (Cheque, Efectivo, Tarjeta o En especie), **Fondo** (se muestra cuando su iglesia tiene más de un fondo), **Memo (se imprime en el estado)**, **Notas (internas)**, **Monto** y **N.º de cheque** (o **Últimos 4 dígitos** para donativos con tarjeta, o **Artículo** para describir un donativo en especie; los donativos en efectivo no tienen campo de detalle). Haga clic en **Cambiar** junto al nombre del donante para elegir a otra persona.
-3. Complete los datos y haga clic en **Añadir donación** (o presione Enter). Si el monto está vacío o es cero, el formulario le pedirá ingresar un monto mayor que cero en lugar de guardar.
+3. Complete los datos y haga clic en **Añadir donación** (o presione Enter). Si el monto está vacío o es cero, el formulario le pedirá ingresar un monto mayor que cero en lugar de guardar. La única excepción es una [ofrenda en especie](#in-kind-gifts), que puede guardarse sin monto.
 4. La donación se añade a la lista de donaciones, y el formulario se reinicia para que pueda ingresar la siguiente. La fecha, el método, el fondo, el memo y las notas se mantienen como los configuró, así que una pila de cheques similares solo necesita el donante, el monto y el número de cheque.
 
 El primer donativo que ingrese comienza con la fecha del lote. Si cambia la fecha, el siguiente donativo comienza con la fecha que usó, ya sea que lo ingrese en el panel de ingreso rápido o en el editor completo de donaciones, hasta que salga del lote.
+
+### Ofrendas en especie sin monto {#in-kind-gifts}
+
+Cuando alguien entrega un artículo en lugar de dinero, como un piano o un automóvil, no tiene que asignarle un valor. Establezca **Method** en **In-Kind**, describa la ofrenda en el cuadro **Item** y deje el monto vacío. Esto funciona en el panel de ingreso, en el editor completo de donaciones y en **Log a gift**. Si el artículo y el monto están vacíos, el formulario le pide "Describe the item, or enter an amount."
+
+En el [estado de cuenta de la persona](giving-statements.md#in-kind-gifts), la ofrenda aparece como "In-Kind - Upright piano" con el monto vacío, y no suma nada a sus totales. Sus propias listas de lotes y de ofrendas la muestran como $0.00. Si sí ingresa un monto, la ofrenda se registra y se totaliza como cualquier otra.
+
+Para quitar una estimación de una ofrenda que ya registró, haga clic en **Edit** en la ofrenda, asegúrese de que el cuadro **Item** esté completo, borre el monto y haga clic en **Save**.
 
 ### Agregar a un donante que todavía no está en la base de datos
 
@@ -66,7 +74,7 @@ Si sus donaciones ya están en una hoja de cálculo, por ejemplo, una exportaci�
 
 1. Abra el lote y haga clic en **Importar CSV** en la parte superior de la página. (El botón aparece cuando puede modificar el lote y su iglesia tiene al menos un [fondo](funds.md)).
 2. Haga clic en **Elegir archivo CSV** y seleccione su archivo. El archivo necesita una fila de encabezado, y las columnas pueden estar en cualquier orden:
-   - **Monto** (obligatorio; `Total` también funciona): los símbolos de moneda y las comas se ignoran, así que `$1,250.00` está bien. El monto debe ser mayor que cero.
+   - **Amount** (required; `Total` also works) -- Los símbolos de moneda y las comas se ignoran, así que `$1,250.00` está bien. El monto debe ser mayor que cero, incluso en las ofrendas en especie.
    - **Fecha**: use un formato como `2026-10-25` o `10/25/2026`. Si está en blanco, se usa la fecha del lote.
    - **Fondo**: el nombre del fondo, sin distinguir mayúsculas y minúsculas. Si está en blanco, se usa su primer fondo.
    - **Método**: **Cheque**, **Efectivo**, **Tarjeta** o **En especie**. Si está en blanco, se usa **Cheque**.
@@ -80,14 +88,14 @@ Si sus donaciones ya están en una hoja de cálculo, por ejemplo, una exportaci�
 4. Haga clic en **Importar** (el botón muestra cuántas filas se importarán). Las donaciones se añaden al lote.
 
 :::tip
-Después de importar, use **Editar** en cualquier donación anónima para elegir a la persona correcta. La nota "Importado como:" le indica de quién decía el archivo que era.
+Después de importar, use **Edit** en cualquier donación anónima para elegir a la persona correcta. La nota "Importado como:" le indica de quién decía el archivo que era. Al elegir a la persona también se inicia cualquier [activador de flujo de trabajo](../serving/workflows.md#triggers) **Donation · Created** para esa ofrenda, algo que una ofrenda anónima no puede hacer.
 :::
 
 ## Registrar un donativo desde el registro de una persona {#logging-a-gift-from-a-persons-record}
 
 Para registrar un solo donativo sin abrir un lote, abra el registro del donante en **Personas** y haga clic en **Registrar un donativo** (en el resumen de donaciones, o en la vista de donaciones de la persona).
 
-1. Establezca la **Fecha** y el **Monto**.
+1. Establezca la **Fecha** y el **Monto**. (Una [ofrenda en especie](#in-kind-gifts) puede guardarse sin monto.)
 2. Elija el **Fondo** y el **Método** (Cheque, Efectivo, Tarjeta o En especie), e introduzca el **N.º de cheque**, los **Últimos 4 dígitos** o el **Artículo** (para donativos en especie) si es necesario.
 3. Opcionalmente, añada **Notas** y luego haga clic en **Guardar**.
 
@@ -97,9 +105,9 @@ El donativo se guarda en el lote de esa fecha. Si todavía no existe un lote par
 
 A veces un mismo donante da a más de un fondo en una sola transacción. Para manejarlo:
 
-1. Debajo del panel de ingreso, haga clic en el enlace del **editor completo de donaciones** (o haga clic en **Editar** en la fila de una donación existente). Un donativo nuevo comienza con la fecha del lote, o con la fecha del último donativo que ingresó si la cambió.
+1. Debajo del panel de ingreso, haga clic en el enlace del **editor completo de donaciones** (o haga clic en **Editar** en la fila de una donación existente). La persona que eligió y lo que ya escribió en el panel de ingreso (monto, fondo, método, número de cheque, memo y notas) pasan al editor. Un donativo nuevo comienza con la fecha del lote, o con la fecha del último donativo que ingresó si la cambió.
 2. En el editor completo, introduzca un monto y un fondo, luego haga clic en **Añadir más** para agregar otro fondo y monto. El total se calcula a partir de los montos de cada fondo.
-3. Haga clic en **Guardar**. Un donativo sin monto en ningún fondo no se guarda; el editor le pedirá un monto mayor que cero.
+3. Haga clic en **Guardar**. Un donativo sin monto en ningún fondo no se guarda, a menos que sea una [ofrenda en especie](#in-kind-gifts); el editor le pedirá un monto mayor que cero.
 
 :::info
 Dividir donaciones entre fondos es común cuando un donante escribe un solo cheque destinado a varios propósitos, como el Fondo General y Misiones.
@@ -125,12 +133,14 @@ La mayoría de los donativos no tienen insignia: están completos y cuentan en t
 
 - **Pendiente** -- un donativo bancario (ACH) que Stripe todavía está liquidando. El monto aparece en naranja y ya está incluido en el total del lote. Se completa por sí solo cuando el pago se acredita.
 - **Reembolsado** -- el donativo fue reembolsado a través de la pasarela (vea más abajo) o el donante ganó una disputa de tarjeta. El monto aparece tachado y se excluye del total del lote, de los totales por fondo, de los informes y de los estados de cuenta.
+- **Parcialmente reembolsada** -- parte de la ofrenda fue reembolsada en línea. El monto mostrado es lo que queda, y eso es lo que cuentan los totales y los estados de cuenta.
+- **Fallida** -- la pasarela no pudo cobrar la ofrenda. Se excluye de los totales del lote, de los subtotales por fondo, de la exportación a QuickBooks y del lote impreso.
 
-Un cobro recurrente que la pasarela no pudo cobrar no aparece en ningún lote; va a [Donativos fallidos](failed-gifts.md).
+Las ofrendas fallidas también aparecen en [Ofrendas fallidas](failed-gifts.md), donde puede reintentarlas.
 
 ## Reembolsar una donación {#refunding-a-donation}
 
-Si se le cobró a un donante por error o pide que le devuelvan su dinero, puede reembolsar una donación completada directamente desde su pantalla de edición, sin necesidad de ir al panel de su pasarela de pagos. Los reembolsos desde B1 Admin están disponibles para **Stripe**; para otros proveedores, reembolse el pago en el propio panel del proveedor.
+Si se le cobró a un donante por error o pide que le devuelvan su dinero, puede reembolsar una donación completada directamente desde su pantalla de edición, sin necesidad de ir al panel de su pasarela de pagos. Los reembolsos desde B1 Admin están disponibles para **Stripe**; para otros proveedores, reembolse el pago en el propio panel del proveedor (consulte [Reembolsos hechos en el panel de su proveedor](#refunds-in-provider-dashboard)).
 
 1. Abra la donación y haga clic en **Editar**.
 2. Haga clic en el botón **Reembolsar** junto a Eliminar, en la parte inferior del formulario.
@@ -139,11 +149,24 @@ Si se le cobró a un donante por error o pide que le devuelvan su dinero, puede 
 La donación se reembolsa en su totalidad a través de la pasarela de pagos original y se marca como **Reembolsada** en sus listas de donaciones. Si Stripe rechaza el reembolso (por ejemplo, el cobro ya se reembolsó en el panel de Stripe), el mensaje de la pasarela aparece en rojo en la parte superior del formulario y el donativo queda como estaba.
 
 :::warning
-Los reembolsos son solo totales: no hay forma de reembolsar un monto parcial desde B1 Admin. Además, el reembolso no se puede deshacer una vez confirmado.
+El botón **Refund** siempre devuelve todo lo que queda de la ofrenda; no hay forma de reembolsar un monto parcial desde B1 Admin. Para devolver solo una parte de una ofrenda, haga el reembolso en el panel de su proveedor. Un reembolso no se puede deshacer una vez confirmado.
 :::
 
 :::info
 El botón **Reembolsar** solo aparece a las personas con **Editar donaciones**, y únicamente para las donaciones pagadas en línea (que tienen una transacción en la pasarela) y que todavía están en estado **Completada**. Las donaciones ingresadas manualmente (efectivo, cheque) no tienen una transacción en la pasarela que reembolsar; edítelas o elimínelas en su lugar.
+:::
+
+### Reembolsos hechos en el panel de su proveedor {#refunds-in-provider-dashboard}
+
+Cuando reembolsa una ofrenda en el panel de **Stripe**, **PayPal** o **Paystack**, B1 actualiza la ofrenda por usted:
+
+- Un reembolso **total** marca la ofrenda como **Reembolsada**.
+- Un reembolso **parcial** la marca como **Parcialmente reembolsada** y reduce el monto a lo que queda. Si la ofrenda se dividió entre fondos, cada fondo se reduce en su parte.
+
+:::info
+**PayPal:** si su iglesia conectó PayPal antes de diciembre de 2026, abra su [configuración de ofrendas en línea](online-giving-setup.md) y haga clic en **Save** una vez para que PayPal empiece a informar a B1 sobre los reembolsos.
+
+**Kingdom Funding:** B1 solo se entera cuando un pago se anula antes de liquidarse, y solo si el evento `transaction.void.success` está activado en su portal de comerciante. Registre a mano un reembolso hecho después de la liquidación, editando la ofrenda.
 :::
 
 ## Imprimir un recibo de un solo donativo {#printing-a-receipt-for-one-gift}

@@ -384,10 +384,17 @@ TV 앱은 OAuth 리디렉션을 받을 수 없으므로, API가 대신 외부 �
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/` | JWT | Settings.Edit | 교회의 키를 최신순으로 나열. 저장된 해시는 절대 반환하지 않음. 각 항목에는 `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, `createdAt`이 있고, 키가 묶인 `churchId`, `personId`, `userId`도 포함 |
+| GET | `/` | JWT | Settings.Edit | 교회의 키를 최신순으로 나열. 체크인 스테이션 키는 제외됨. 저장된 해시는 절대 반환하지 않음. 각 항목에는 `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, `createdAt`이 있고, 키가 묶인 `churchId`, `personId`, `userId`도 포함 |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: 키에 줄 수 있는 모든 범위 이름 |
-| POST | `/` | JWT | Settings.Edit | 호출자의 사용자, 교인, 교회에 묶인 키를 생성. 본문: `{ name, scopes, expiresAt? }`(배열이 아닌 객체 하나). `scopes`는 배열이거나 공백 또는 쉼표로 구분된 문자열. 비워 두면 키는 호출자의 모든 권한을 가짐. 응답은 키 기록에 더해 원시 값 `cak_<prefix>.<secret>`인 `key`를 포함하며, 이 값은 이때 한 번만 반환됨. 알 수 없는 범위 이름이면 400 |
+| POST | `/` | JWT | Settings.Edit | 호출자의 사용자, 교인, 교회에 묶인 키를 생성. 본문: `{ name, scopes, expiresAt? }`(배열이 아닌 객체 하나). `scopes`는 배열이거나 공백 또는 쉼표로 구분된 문자열. 비워 두면 키는 호출자의 모든 권한을 가짐. 응답은 키 기록에 더해 원시 값 `cak_<prefix>.<secret>`인 `key`를 포함하며, 이 값은 이때 한 번만 반환됨. 알 수 없는 범위 이름이면 400; 요청을 보내는 자격 증명 자체가 제한되어 있고 새 키가 그보다 많은 권한을 가지게 되면 403 |
+| GET | `/stations` | JWT | Settings.Edit | 교회의 체크인 스테이션: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | 체크인 스테이션을 등록하거나, `id`를 보내 이름을 바꾸거나 변경. 본문: `{ id?, name, mode }`. 새 스테이션의 응답에는 `key`(`b1s_<prefix>.<secret>`)가 포함되며, 이 값은 한 번만 반환됨. 이름이 없거나 60자를 넘거나 알 수 없는 모드이면 400; 호출자의 자격 증명이 범위로 제한되어 있으면 403 |
+| GET | `/station` | Station key | — | 키가 속한 스테이션: `{ id, name, mode, churchId }`. 다른 자격 증명이면 403 |
 | DELETE | `/:id` | JWT | Settings.Edit | 교회의 키 하나를 삭제. ID가 키와 일치하든 말든 `{}`를 반환 |
+
+### 실제 로그인이 필요한 경로 {#session-only-routes}
+
+일부 계정 경로는 일반 B1 로그인에서 발급된 토큰만 허용합니다. API 키나 OAuth 액세스 토큰은 범위와 관계없이 `403`과 `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`를 받습니다. 해당 경로는 다음과 같습니다: 표시 이름, 이메일, 비밀번호 변경, 계정 삭제 또는 가장, 2단계 인증 설정, 해제, 재설정, 교회 선택 또는 가장, OAuth 앱이나 기기 승인. OAuth 토큰은 로그인 토큰으로 교환할 수도 없습니다.
 
 ## 공개 엔드포인트와 인증된 엔드포인트 {#public-vs-authenticated-endpoints}
 

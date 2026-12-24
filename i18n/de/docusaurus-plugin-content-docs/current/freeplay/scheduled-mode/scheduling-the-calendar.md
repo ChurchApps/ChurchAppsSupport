@@ -94,7 +94,8 @@ Fehlt etwas, teilt Ihnen das Formular mit, was zu korrigieren ist, zum Beispiel 
 ## Ein Ereignis bearbeiten oder löschen
 
 1. Klicken Sie auf den Block des Ereignisses im Kalender. Das Formular **Edit event** öffnet sich.
-2. Ändern Sie ein beliebiges Feld und klicken Sie auf **Save**, oder klicken Sie auf **Delete**, um das Ereignis zu entfernen. Beim Löschen eines wöchentlichen Ereignisses wird jede Woche davon entfernt.
+2. Ändern Sie ein beliebiges Feld und klicken Sie auf **Save**, oder klicken Sie auf **Delete**, um das Ereignis zu entfernen.
+3. Bei einem sich wiederholenden Ereignis fragt FreePlay Admin, ob Sie es löschen oder ändern möchten, was abgespielt wird, seine Zeiten oder wie es abgespielt wird, und zwar für **This week only** oder **Every week**. Änderungen an seinen Tagen oder Daten gelten immer für das gesamte Ereignis.
 
 ## Überlappende Ereignisse
 

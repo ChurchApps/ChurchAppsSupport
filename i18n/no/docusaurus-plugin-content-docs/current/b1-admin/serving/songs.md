@@ -51,13 +51,13 @@ Etter at du har lagt til en sang, klikker du på den for å gjennomgå og oppdat
 
 ### Gratis sanger fra WorshipCommons {#free-songs-from-worshipcommons}
 
-Søkeresultatene dine kan også inneholde en seksjon **WorshipCommons — gratis** ved siden av de vanlige resultatene. Dette er sanger klare for søndag fra [WorshipCommons](https://worshipcommons.org) som er gjennomgått og lisensiert for bruk i gudstjeneste. Hvert resultat viser en gjennomgangsmerkelapp, som **Sunday-ready**, og et lisensmerke — **Gratis til gudstjeneste** eller **Offentlig domene** — slik at du kjenner vilkårene før du legger det til.
+Søkeresultatene dine kan også inneholde en seksjon **WorshipCommons — gratis** ved siden av de vanlige resultatene. Dette er publiserte sanger fra [WorshipCommons](https://worshipcommons.org), lisensiert for bruk i gudstjeneste. Opptil 20 vises, med treff i tittelen først. Hvert resultat viser en gjennomgangsmerkelapp, som **Sunday-ready**, og et lisensmerke — **Gratis til gudstjeneste** eller **Offentlig domene** — slik at du kjenner vilkårene før du legger det til.
 
-- Klikk på et WorshipCommons-resultat for å legge det til i biblioteket ditt, akkurat som et vanlig søkeresultat. Sangen får en ekstern lenke **WorshipCommons** tilbake til oppføringen sin.
+- Klikk på et WorshipCommons-resultat for å legge det til i biblioteket ditt, akkurat som et vanlig søkeresultat. Ordene, akkordene og kreditteringene kopieres inn i arrangementet, og sangen får en ekstern lenke **WorshipCommons** tilbake til oppføringen sin. Kan notasjonen ikke leses, legges ingenting til, og du ser «This song could not be added. Please try again.»
 - Klikk på **Vis på WorshipCommons** for å åpne den opprinnelige oppføringen i en ny fane.
-- Hvis du følger en lenke fra WorshipCommons inn i B1 Admin for å legge til en sang, åpner siden **Songs** søkedialogen med bare den sangen i. Når lenken angir en tonart, viser resultatet den tonarten, slik at du kan kontrollere den før du klikker på sangen for å legge den til. Ingenting legges til før du klikker på den.
+- Hvis du følger en lenke fra WorshipCommons inn i B1 Admin for å legge til en sang, åpner siden **Songs** søkedialogen med bare den sangen i. Når lenken angir en tonart, viser resultatet den tonarten, slik at du kan kontrollere den før du klikker på sangen for å legge den til, og arrangementet legges til i den tonarten. Ingenting legges til før du klikker på den.
 
-Bare sanger som har bestått WorshipCommons' gjennomgangsprosess vises her, så utvalget kan være mindre enn i den største sangdatabasen.
+Merket forteller deg hvor komplett materialet til en sang er. Ikke alle sanger er **Sunday-ready**, så sjekk ordene og akkordene til de andre før du bruker dem.
 
 For å bla i hele WorshipCommons-biblioteket, skrive ut noter eller eksportere lysbilder, se [WorshipCommons-dokumentasjonen](../../worship-commons/index.md).
 

@@ -75,7 +75,7 @@ Tocar em **Mais** abre a página Mais em `/mobile/more`. Ela contém:
 - Uma seção **Conta** com:
   - **Eu** -- sua página pessoal (somente para conectados)
   - **Aparência** -- alterna entre **Modo claro** e **Modo escuro**
-  - **Portal administrativo** -- só aparece se você puder editar o conteúdo do site da sua igreja; ele abre o B1 Admin em uma nova aba
+  - **Portal administrativo** -- só aparece se você tiver uma função de equipe no B1 Admin; ele abre o B1 Admin em uma nova aba
   - **Instalar aplicativo** -- abre as [instruções de instalação](./installing-pwa.md) em `/mobile/install` (fica oculto depois que o aplicativo estiver instalado)
 - **Sair**, ou um botão **Entrar** se você não estiver conectado
 - O nome da sua igreja e um link para a política de privacidade
@@ -117,7 +117,7 @@ O portal de membros é um Progressive Web App. Acesse `/mobile/install` (ou esco
 
 Fora do portal de membros, o site público da sua igreja tem seu próprio menu de navegação no cabeçalho, com links configurados pelos administradores -- páginas como [sermões](../content/sermons.md), a [Bíblia](../content/bible.md), [transmissão ao vivo](../content/live-streaming.md), o [blog](../content/blog.md) e a lista pública de [grupos](../groups/browsing-groups.md). Em um celular, esses links ficam atrás do ícone de hambúrguer no canto superior direito do cabeçalho. Clique no logotipo ou no nome da sua igreja para voltar à página inicial. Se sua igreja não tiver criado uma página inicial, o endereço dela abre o portal de membros.
 
-Quando você está conectado, o cabeçalho mostra seu nome. Clique nele para ver **Portal de membros** (abre `/mobile`), **Portal administrativo** (somente se você puder editar o site), **Editar perfil** (com **Editar conta** e **Editar perfil da igreja**) e **Sair**. Em um celular, os mesmos links ficam no topo do menu hambúrguer. Quando você não está conectado, o cabeçalho mostra um botão **Login**, se sua igreja o tiver ativado.
+Quando você está conectado, o cabeçalho mostra seu nome. Clique nele para ver **Portal de membros** (abre `/mobile`), **Portal administrativo** (somente se você tiver uma função de equipe), **Editar perfil** (com **Editar conta** e **Editar perfil da igreja**) e **Sair**. Em um celular, os mesmos links ficam no topo do menu hambúrguer. Quando você não está conectado, o cabeçalho mostra um botão **Login**, se sua igreja o tiver ativado.
 
 Algumas páginas são apenas para membros da igreja. Se você abrir uma delas sem estar conectado, verá "Esta página é para membros da igreja" com um botão **Login**; se estiver conectado, mas a página não estiver compartilhada com você, verá "Você não tem acesso a esta página."
 

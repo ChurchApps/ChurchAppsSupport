@@ -69,7 +69,7 @@ O quiosque baixa as configurações de logotipo, cores, fundo e tela de espera q
 
 O quiosque exibe as telas no **idioma do tablet**. Não há configuração de idioma dentro do app; altere-o nas configurações do sistema do tablet e reabra o app.
 
-Os idiomas suportados são chinês, inglês, filipino (tagalo), francês, alemão, hindi, italiano, coreano, norueguês, português, russo e espanhol. Um tablet configurado em qualquer outro idioma mostra inglês.
+Os idiomas suportados são chinês, tcheco, holandês, inglês, filipino (tagalo), francês, alemão, hindi, italiano, coreano, norueguês, português, russo, espanhol, suázi e sueco. Um tablet configurado em qualquer outro idioma mostra inglês.
 
 Alguns pontos a saber:
 

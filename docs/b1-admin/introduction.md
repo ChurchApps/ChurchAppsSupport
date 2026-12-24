@@ -27,7 +27,7 @@ For further support, please email [support@churchapps.org](mailto:support@church
 2. This will take you to the [Dashboard](./dashboard.md), the B1.church Admin home page. It shows this week's service and who's checked in and serving, along with **My tasks** (your open tasks) and **My Groups**. Use the **Jump menu** (the search bar at the top-left, see below) to reach People, Donations, Website, and the rest of the app. Click the small church logo next to it to return to the Dashboard at any time.
 3. Open the Jump menu and choose **Settings** to set up your church's information, administrative roles, and other details.
 4. Click **Edit** in the **Church Information** section to set up your church information.
-5. Back on the Dashboard, click the **question mark icon** in the top right corner for help and tutorials.
+5. Back on the Dashboard, click the **question mark icon** in the top right corner to open the [help panel](#getting-help).
 6. Click **View Documentation** to see a list of tutorials to help you get started with B1.church.
 7. Navigate back to the Dashboard and click the **arrow next to your profile picture** and choose **Switch App**. The same menu holds your [Notifications & Messages](./notifications.md).
 8. Choose **Lessons.church** to manage your church's online lessons and curriculum.
@@ -37,6 +37,17 @@ For further support, please email [support@churchapps.org](mailto:support@church
 :::tip
 Start with the [Settings](./settings/index.md) page to configure your church name, branding, and team permissions. This ensures everything else you set up will display correctly.
 :::
+
+## Getting Help {#getting-help}
+
+Click the **question mark icon** at the top right of any page to open the help panel:
+
+- **View Documentation** -- opens these help pages.
+- **Features Tour** -- lists articles about the page you are on, when there are any.
+- **Support** (at the top) -- contacts your own church's support person. It appears only if your church has set a [Support Contact](./settings/church-settings.md#general-support-contact).
+- **Support** (at the bottom) -- emails the ChurchApps support team.
+- **Forum** -- opens the community discussions, where you can ask questions and suggest ideas.
+- **Report an Issue** -- opens the public issue list on GitHub, where you can report a problem. You need a free GitHub account, and anyone can read what you post, so leave out names and other personal details.
 
 ## Installing B1 Admin as an App {#installing-b1-admin}
 

@@ -72,7 +72,7 @@ Levering starter på et nivå (0 som standard, eller høyere for påminnelser og
 | 0 | **in_app / socket** | Preferansesjekken for `in_app` kjøres først. Hvis den undertrykkes (dempet), lagres raden med `isNew=false`, og leveringen stopper helt -- ingen socket-ping, ingen merke, ingen videre eskalering. Ellers slår serveren opp åpne socket-tilkoblinger til personens `alerts`-rom og sender en ramme `notification` (eller `privateMessage`). For vanlige varsler stopper kjeden her når socket-levering lykkes. Timeren på 30 minutter sjekker uleste elementer på nytt og eskalerer dem senere. Direktemeldinger stopper aldri ved socket: en installert PWA kan holde socket-tilkoblingen åpen i bakgrunnen, og det ville ellers undertrykt push på OS-nivå. |
 | 1 | **push** | Styres av `allowPush`, kategoriavslag og stille timer. Sender til både Expo-push-tokens og Web Push-abonnementer som finnes på personens `devices`-rader. Duplikater fjernes på endepunkt, og utdaterte tokens ryddes underveis. |
 | 2 | **e-post** | Styres av `emailFrequency` og kategoriavslag. Umiddelbare sendinger (`emailImmediate`) gjengis med en gang og skriver en rad i `deliveryLogs`. Ellers blir varselet liggende som ventende for oppsummeringen, som beskrives nedenfor. |
-| -- | **sms** | Ikke et nivå i eskaleringskjeden. Den eneste styrte SMS-produsenten er påminnelsesmotoren: når en definisjons `channels` inkluderer `sms`, sender `ReminderEngine.sendSms()` en tekstmelding til hver mottaker **i tillegg til** push-/e-postvarselet (se [Tekstpåminnelser](#text-reminders)). Masseutsendelse av tekst (`TextingController` / `@churchapps/texting`), tjenestepanelets **Send tekst til frivillige** (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`) og arbeidsflytens **Send tekst**-handling (`StepActionHelper.sendText` → `sendPersonText`) sender alle tekst direkte gjennom menighetens leverandør. Det betyr at varselpreferanser og stille timer ikke gjelder for dem. Bare flagget `optedOut` for personen respekteres. |
+| — | **sms** | Ikke et nivå i eskaleringskjeden. Den eneste styrte SMS-produsenten er påminnelsesmotoren: når en definisjons `channels` inkluderer `sms`, sender `ReminderEngine.sendSms()` en tekstmelding til hver mottaker **i tillegg til** push-/e-postvarselet (se [Tekstpåminnelser](#text-reminders)). Masseutsendelse av tekst (`TextingController` / `@churchapps/texting`), tjenestepanelets **Send tekst til frivillige** (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`) og arbeidsflytens **Send tekst**-handling (`StepActionHelper.sendText` → `sendPersonText`) sender alle tekst direkte gjennom menighetens leverandør, så varselpreferanser og stille timer gjelder ikke for dem. Bare personens `smsOptedOut`-flagg respekteres. |
 
 Uleste varsler som står igjen på socket eller push, eskaleres av 30-minuttstimeren (`NotificationHelper.escalateDelivery`). Samlet e-post sendes av `NotificationHelper.sendEmailNotifications(frequency)`, styrt av hver persons preferanse `emailFrequency`: `individual` kjører på 30-minuttstimeren, `daily` kjører på nattstimeren. (`weekly` er en gyldig preferanseverdi, men har ingen egen samlet kjøring ennå.)
 
@@ -99,13 +99,13 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 Når en definisjons `channels` inkluderer `sms`, kaller `scan()` `ReminderEngine.sendSms()` etter at push-/e-postvarslene er opprettet, for de samme nye mottakerne. Tekstmelding er opt-in for hvert medlem:
 
 - Hver mottaker går gjennom `PreferenceGateHelper.evaluate(..., "sms", ...)`, så `allowSms` må være på (standard er av, og settes fra bryteren **Tekstmeldinger** i B1App), og kategoriens `sms`-kanal må ikke være overstyrt til av. `event_reminders`, `serving_schedule` og `tasks` oppfører seg slik at `sms` står både i `defaultChannels` og `allowedChannels`.
-- Personer uten `mobilePhone`, eller med `optedOut` satt, undertrykkes. Hvis menigheten ikke har noen leverandør for tekst, undertrykkes resten av gruppen med årsaken `no_provider`.
+- Personer uten `mobilePhone`, eller med `smsOptedOut` satt, undertrykkes. Hvis menigheten ikke har noen leverandør for tekst, undertrykkes resten av batchen med årsaken `no_provider`.
 - Teksten bygges av `ReminderEngine.smsBody()`: `"<Church name>: <message> Reply STOP to opt out."`, trimmet til ett segment på 160 tegn.
 - Hver mottaker får en egen rad i `reminderSentLog` med `channel: "sms"` og status `sent` / `suppressed` / `failed`. Den føres separat fra push-/e-postraden, slik at en mislykket tekst aldri sender push eller e-post på nytt.
 
 Redigeringsverktøyene tilbyr bare **Tekst** når `GET /messaging/texting/status` returnerer `{ enabled: true }` (menighetens første leverandør for tekst er aktivert).
 
-**STOP-avmelding.** `POST /messaging/texting/inbound/:churchId/:token` er et anonymt webhook som menigheten limer inn hos leverandøren sin (B1Admin viser URL-en fra `GET /messaging/texting/inboundUrl` i innstillingene for tekst). Tokenet er en HMAC av menighets-id-en (`SmsOptOutHelper.token`). `SmsOptOutHelper.parse` godtar Twilio-stil skjemafelt og Clearstream/TextInChurch-stil JSON. Hvis svaret er nøyaktig et operatørstoppord (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), får hver ikke-fjernet person i menigheten hvis mobilnummer stemmer, satt `people.optedOut = true` og `allowSms = false`. Andre svar bekreftes og ignoreres.
+**STOP-avmelding.** `POST /messaging/texting/inbound/:churchId/:token` er et anonymt webhook som menigheten limer inn hos leverandøren sin (B1Admin viser URL-en fra `GET /messaging/texting/inboundUrl` i innstillingene for tekst). Tokenet er en HMAC av menighets-id-en (`SmsOptOutHelper.token`). `SmsOptOutHelper.parse` godtar Twilio-stil skjemafelt og Clearstream/TextInChurch-stil JSON. Hvis svaret er nøyaktig et operatørstoppord (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), får hver ikke-fjernet person i menigheten hvis mobilnummer stemmer, satt `people.smsOptedOut = true` og `allowSms = false`. (`people.optedOut` er et annet flagg: det skjuler en person fra medlemskatalogen.) Andre svar bekreftes og ignoreres.
 
 En intern hendelsesbuss reagerer på endringer i entiteter uten å vente på den nattlige ekspanderingen: innholdshendelser (via webhook-dispatcheren) og oppdateringshendelser for planer og oppgaver utløser umiddelbar ny ekspandering eller kansellering for den berørte entiteten. En planoppdatering ekspanderer også på nytt alle omfangsdefinisjoner som er knyttet til plantypen.
 
@@ -156,6 +156,26 @@ Dette lagt håndheves for innen-appen (nivå 0), push (nivå 1) og e-post (nivå
 
 En plan kan velge en arbeidsflyt av typen `workflowType = "assignmentConfirmation"` (`plans.confirmationWorkflowId`). Publiser/varsle kaller da `POST /doing/plans/:id/issueRequests` i stedet for varselet per oppdrag. Hvert nytt Ubekreftet-oppdrag får `notified` + `confirmationWorkflowId` og ett arbeidsflytkort (`tasks.assignmentId`, unik `followupKey`). Kortet sender et varsel som bare vises i appen (`appOnly: true`, ingen eskalering til push eller e-post), og kjører deretter arbeidsflytens `sendAssignmentRequest`-handlinger, som går gjennom `MessagingModuleGateway.sendServingWorkflowMessage`: e-post via `NotificationHelper.sendWorkflowEmail` (preferansesjekk + `ChurchEmailLimiter`, målt som `workflowEmail`), SMS via `sendPersonText` bare med `allowSms` og kategoriporten `serving_schedule`. Aksepter/Avslå (`assignment.updated` på hendelsesbussen) lukker kortet. 30-minuttstimeren (`AssignmentWorkflowHelper.processPending`) reparerer tapte starter og hendelser, og gjør en ubesvart forespørsel ved oppfølgingsfristen om til en oppgave for lederens gjennomgang. Full livssyklus: `Api/docs/assignment-confirmation-workflows.md`.
 
+### Forespørsler til frivillige {#volunteer-requests}
+
+`POST /doing/plans/:id/sendRequests` varsler alle på en publisert plan som ikke er spurt ennå, via `VolunteerRequestHelper`. Alle som kan redigere planen, kan kalle den (Plans > Edit, eller medlemskap i planens tjenesteområde); den krever ikke en meldingstillatelse. Hver person får ett varsel som lister alle vedkommendes posisjoner, og personer som har takket nei, hoppes over. En plan med en bekreftelsesarbeidsflyt bruker `issueRequests` i stedet.
+
+### Varsler til ansatte i den installerte B1 Admin-appen {#staff-alerts-in-the-installed-b1-admin-app}
+
+Enheter registrert med `appName: "B1AdminPwa"` tilhører den installerte B1 Admin-appen. De mottar bare varsler som lenker inn til B1 Admin eller gjelder en oppgave eller et skjema; kringkastinger til medlemmer kommer aldri dit. Når samme nettleser er registrert for begge appene, får en person varselet én gang.
+
+### Lørdagssjekk av skjermer {#saturday-screen-check}
+
+`ScreenReadinessHelper` sender en valgfri e-post på lørdag, mellom kl. 09 og 20 kirketid, som lister skjermer som ikke er klare til søndag. TV-er som har vært av i mer enn 30 dager, er utelatt. Mottakerne lagres i en kirkeinnstilling som administreres via [`/doing/screenReadiness`](../api/endpoints/doing.md#screen-readiness).
+
+## Gruppe-e-post og tekstutsendelser {#group-sends}
+
+En melding ansatte skriver til en gruppe eller liste, går gjennom `GroupSendHelper`, ikke `createNotifications()`. Mottakerne lagres først som `deliveryLogs`-rader med null `success`, sammen med en jobbrad i `scheduledNotifications`. Forespørselen sender deretter i opptil 10 sekunder, og `GroupSendHelper.processDue` på ett-minuttstimeren fortsetter med det som gjenstår.
+
+- **Aldri to ganger.** En rad markeres før meldingen sendes. Hvis en arbeider dør underveis, registreres raden som mislykket i stedet for å sendes på nytt. Alt som fortsatt venter etter 24 timer, markeres som mislykket.
+- **Dobbelttrykk.** Klienten sender en `sendKey` for hvert trykk på **Send**; en gjentatt forespørsel returnerer den første jobbens fremdrift.
+- **Avmelding.** All gruppe-e-post har en **Unsubscribe**-lenke og enkeltklikks-headere `List-Unsubscribe`. Å bruke den slår av e-postkanalen for kategorien `group_email` (`GroupEmailOptOutHelper`); ingen andre varsler påvirkes. Personer som har meldt seg av, telles i `optedOutCount` og hoppes over.
+
 ## E-postgrenser for menighetsskrevet e-post {#church-authored-email-limits}
 
 E-post der innholdet er skrevet av en menighet, sendes fra den delte ChurchApps SES-identiteten, og måles derfor per menighet av `Api/src/shared/helpers/ChurchEmailLimiter.ts`. Fire veier kaller den: gruppe-/malutsendelser (`EmailTemplateController`, innholdstype `email`), oppfølgings-e-post fra skjemaer (`FormSubmissionController`, `formFollowUp`), arbeidsflytens **Send Email**-handlinger (`NotificationHelper` med `churchAuthored`, `workflowEmail`), og e-post med forespørsel om bekreftelse av tjeneste (`NotificationHelper.sendWorkflowEmail`, `workflowEmail`). Systemmail (innloggingskoder, kvitteringer, påminnelser) og invitasjoner til roller og grupper (`UserController.sendInviteEmail`, en fast mal) måles ikke.
@@ -172,7 +192,7 @@ Både påminnelsesmotoren og varselsoppsummeringen kjører på eksisterende plan
 | Timer | Plan | Kjører |
 |-------|----------|------|
 | 30-minuttstimer | hvert 30. minutt | Eskalere uleste varsler; sende oppsummeringse-poster med `individual`-frekvens; sende forfalte påminnelsesforekomster (`ReminderEngine.scan`); godkjenningsoppsummeringer; forfalte automatiseringskjøringer |
-| 1-minuttstimer (`timerWebhooks`) | hvert minutt | Sende forfalte planlagte push-varsler (`ScheduledNotificationHelper.dispatchDue`, jobb `scheduledNotifications`) |
+| 1-minuttstimer (`timerWebhooks`) | hvert minutt | Sende forfalte planlagte push-varsler (`ScheduledNotificationHelper.dispatchDue`, jobb `scheduledNotifications`); fortsette ufullførte gruppe-e-poster og tekster (`GroupSendHelper.processDue`) |
 | Nattstimer | 05:00 UTC | Påminnelser om gruppeoppmøte; avansere gjentakende direktesendte gudstjenester; oppdatere lister med automatisk oppdatering; ekspandere påminnelsesforekomster for neste horisont (`ReminderEngine.expandAll`); sende oppsummeringse-poster med `daily`-frekvens |
 
 Lokalt kan den samme logikken utløses på forespørsel med `npm run timer:30min` og `npm run timer:midnight` fra `Api`-prosjektet.
@@ -185,6 +205,7 @@ Lokalt kan den samme logikken utløses på forespørsel med `npm run timer:30min
 | Felles inngang | `Api/src/shared/helpers/NotificationService.ts` |
 | Transaksjonell dør | `Api/src/shared/helpers/TransactionalEmailHelper.ts`, lint-regelen `Api/tools/eslint-rules/email-door.cjs` |
 | E-postgrenser for menigheter | `Api/src/shared/helpers/ChurchEmailLimiter.ts`, `Api/src/lambda/ses-feedback-handler.ts`, `Api/src/modules/messaging/repositories/DeliveryLogRepo.ts` |
+| Gruppeutsendelser | `Api/src/modules/messaging/helpers/GroupSendHelper.ts`, `GroupEmailOptOutHelper.ts` |
 | Påminnelsesmotor | `Api/src/modules/messaging/helpers/ReminderEngine.ts`, `ReminderBootstrap.ts`, `helpers/adapters/*`, `controllers/ReminderController.ts` |
 | Tekst / STOP-avmelding | `Api/src/modules/messaging/helpers/SmsOptOutHelper.ts`, `controllers/TextingController.ts` (`/status`, `/inboundUrl`, `/inbound/:churchId/:token`), `Api/src/modules/doing/helpers/MatrixTextHelper.ts` (tjenestepanelets **Send tekst til frivillige**) |
 | Repositories for påminnelser | `Api/src/modules/messaging/repositories/ReminderDefinitionRepo.ts`, `ReminderOccurrenceRepo.ts`, `ReminderSentLogRepo.ts` |

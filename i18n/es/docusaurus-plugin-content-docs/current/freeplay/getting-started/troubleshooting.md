@@ -22,12 +22,32 @@ Esta pantalla aparece en el [Modo Plan](../plan-mode/index.md) cuando FreePlay n
 Descargue el contenido de la semana mientras el edificio tiene una buena conexión. Todo lo que descargue se reproduce sin internet el domingo. Vea [Descargas y almacenamiento](./downloads-and-storage.md).
 :::
 
+## "No se puede conectar a ..." {#cant-connect}
+
+Cuando abre un proveedor y no responde, el televisor muestra **No se puede conectar a (proveedor)** y **Revise la conexión a internet de este televisor. Si las demás apps funcionan, es posible que (proveedor) esté caído. Intente de nuevo en unos minutos.**
+
+- Seleccione **Try Again** cuando la conexión vuelva.
+- Seleccione **Open Downloads** para reproducir algo que ya está guardado en el televisor. Este botón aparece solo cuando el televisor tiene descargas.
+
+Una lección que ya descargó sigue abriéndose desde el almacenamiento del televisor.
+
+En un [televisor emparejado con un calendario](../scheduled-mode/scheduled-playback.md), el mensaje es **No se puede conectar para cargar lo que está programado en este momento. Este televisor seguirá intentándolo.** No necesita pulsar nada; volverá a continuar cuando regrese la conexión.
+
+## "No se pudo buscar un plan más reciente" {#couldnt-check-for-a-newer-plan}
+
+El televisor no pudo acceder al plan, así que ofrece el que ya está guardado en él. Puede reproducir ese plan como de costumbre. Es posible que le falten los cambios hechos desde la última vez que el televisor lo revisó.
+
+## Algunos archivos no se descargaron {#some-files-didnt-download}
+
+Cuando fallan archivos al descargarse, la pantalla del plan o del contenido indica cuántos. Seleccione **Retry Download** para intentarlos de nuevo, o **Play Anyway** para empezar ahora. Los archivos que faltan se transmiten, así que necesitan una conexión.
+
 ## "Error al cargar el video" o "Error al cargar la imagen" {#video-failed-to-load-or-image-failed-to-load}
 
 Durante la reproducción, un archivo que no se puede abrir muestra este mensaje con **Saltando al siguiente elemento...** durante unos segundos, y luego FreePlay avanza por sí solo. Un video que no empieza en 15 segundos se trata de la misma manera.
 
 - **Una imagen descargada que falla** se elimina del almacenamiento para que la siguiente descarga obtenga una copia nueva. Descargue la lección de nuevo desde su proveedor.
-- **Un video transmitido que falla** normalmente significa una conexión lenta. Descargue el contenido en lugar de transmitirlo.
+- **Un video transmitido que pierde la conexión** muestra **Reconnecting...** y continúa donde se quedó. FreePlay sigue intentándolo durante uno o dos minutos antes de pasar al siguiente elemento.
+- **Un video transmitido que nunca empieza** normalmente significa una conexión lenta. Descargue el contenido en lugar de transmitirlo.
 - **En un TV emparejado a un calendario**, FreePlay saca el archivo defectuoso de la rotación y lo vuelve a descargar por sí solo.
 
 ## "Error de reproducción: presione atrás para volver"
@@ -84,6 +104,12 @@ Alguien desvinculó la pantalla en FreePlay Admin, o se eliminó su vinculación
 ## Cómo encontrar su versión de FreePlay {#finding-your-freeplay-version}
 
 El soporte técnico puede preguntar qué versión de FreePlay tiene un TV. Abra **Configuración > Proveedores**. La versión aparece en la esquina superior derecha de la pantalla **Proveedores**, por ejemplo **v1.5.1**. En el Modo Plan, la pantalla de descarga del plan también la muestra. Para un TV emparejado a un calendario, FreePlay Admin muestra **Versión de la aplicación** en la sección **Dispositivo** de la pantalla.
+
+## Cuando FreePlay se actualiza solo {#when-freeplay-updates-itself}
+
+La mayoría de las mejoras de FreePlay llegan por sí solas. El televisor busca una actualización cada día, la descarga en segundo plano y la instala solo cuando el televisor está inactivo: nadie lo ha usado durante unos minutos, no se está reproduciendo ni descargando nada, no hay nada programado en los próximos 30 minutos y no es el día del plan con el que está emparejado. FreePlay se reinicia por un momento y vuelve a su pantalla habitual. Un televisor que nunca está inactivo recibe la actualización la próxima vez que FreePlay se inicie.
+
+Las actualizaciones más grandes llegan por la tienda de aplicaciones de su televisor, así que deje activadas las actualizaciones automáticas de aplicaciones allí.
 
 ## Artículos relacionados
 

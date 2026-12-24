@@ -84,15 +84,15 @@ Deux ajouts facultatifs pour le dimanche matin : concevez vos propres badges dan
 
 ## Étape 5 : Se procurer le matériel {#step-5-get-your-hardware}
 
-Vous avez besoin d'une tablette pour la borne et, facultativement, d'une imprimante d'étiquettes Brother pour les badges.
+Vous avez besoin d'une tablette pour la borne et, facultativement, d'une imprimante d'étiquettes réseau pour les badges.
 
 Au minimum :
 - **Une tablette iPad, Android ou Amazon Fire** -- voir les [tablettes recommandées](../attendance/check-in.md#recommended-hardware)
-- **Une imprimante d'étiquettes Brother** -- la QL-1110NWB est recommandée pour sa prise en charge du Bluetooth et du Wi-Fi
-- **Des étiquettes Brother DK-1201** (1-1/7" x 3-1/2")
+- **Une imprimante d'étiquettes connectée à votre réseau** -- un modèle Brother QL, comme la QL-1110NWB, ou une imprimante d'étiquettes réseau Zebra
+- **Étiquettes** -- Brother DK-1201 (1,1 po x 3,5 po) pour une imprimante Brother, ou étiquettes de 1,1 po x 3,5 po pour une Zebra
 
 :::warning
-Seules les imprimantes d'étiquettes Brother sont compatibles avec l'application B1 Checkin. Les imprimantes d'autres marques ne fonctionneront pas.
+L'application B1 Checkin n'imprime que sur les imprimantes Brother QL et Zebra situées sur le même réseau que la tablette. Les imprimantes qui ne se connectent que par USB ou par Bluetooth ne fonctionneront pas. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Étape 6 : Effectuer un enregistrement test {#step-6-run-a-test-check-in}

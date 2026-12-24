@@ -75,7 +75,7 @@ Når du trykker på **Mer**, åpnes Mer-siden på `/mobile/more`. Den inneholder
 - En seksjon **Konto** med:
   - **Me** -- din personlige side (bare for innloggede)
   - **Utseende** -- bytt mellom **Lys modus** og **Mørk modus**
-  - **Administrasjonsportal** -- vises bare hvis du kan redigere menighetens nettstedinnhold. Den åpner B1 Admin i en ny fane
+  - **Administrasjonsportal** -- vises bare hvis du har en ansattrolle i B1 Admin. Den åpner B1 Admin i en ny fane
   - **Installer appen** -- åpner [installasjonsveiledningen](./installing-pwa.md) på `/mobile/install` (skjult når appen er installert)
 - **Logg ut**, eller en knapp for **Logg inn** hvis du er logget ut
 - Menighetens navn og en lenke til personvernerklæringen
@@ -117,7 +117,7 @@ Medlemsportalen er en progressiv webapp. Besøk `/mobile/install` (eller velg **
 
 Utenfor medlemsportalen har menighetens offentlige nettsted sin egen toppnavigasjon med lenker administratorene har satt opp -- sider som [preken](../content/sermons.md), [Bibelen](../content/bible.md), [direktesending](../content/live-streaming.md), [bloggen](../content/blog.md) og den offentlige [gruppelisten](../groups/browsing-groups.md). På en telefon ligger disse lenkene bak hamburgerikonet øverst til høyre i topptekstfeltet. Klikk på menighetens logo eller navn for å gå tilbake til forsiden. Hvis menigheten ikke har bygget en forside, åpner nettadressen i stedet medlemsportalen.
 
-Når du er logget inn, viser topptekstfeltet navnet ditt. Klikk på det for **Medlemsportal** (åpner `/mobile`), **Administrasjonsportal** (bare hvis du kan redigere nettstedet), **Rediger profil** (med **Rediger konto** og **Rediger menighetsprofil**) og **Logg ut**. På en telefon finner du de samme lenkene øverst i hamburgermenyen. Når du er logget ut, viser topptekstfeltet en knapp for **Logg inn** hvis menigheten har slått den på.
+Når du er logget inn, viser topptekstfeltet navnet ditt. Klikk på det for **Medlemsportal** (åpner `/mobile`), **Administrasjonsportal** (bare hvis du har en ansattrolle), **Rediger profil** (med **Rediger konto** og **Rediger menighetsprofil**) og **Logg ut**. På en telefon finner du de samme lenkene øverst i hamburgermenyen. Når du er logget ut, viser topptekstfeltet en knapp for **Logg inn** hvis menigheten har slått den på.
 
 Noen sider er bare for medlemmer av menigheten. Hvis du åpner en av dem mens du er logget ut, ser du «Denne siden er for medlemmer av menigheten» med en knapp for **Logg inn**. Hvis du er logget inn, men siden ikke er delt med deg, ser du «Du har ikke tilgang til denne siden.»
 

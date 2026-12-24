@@ -1,13 +1,13 @@
 ---
-title: "Ofertas Recorrentes Não Pagas"
-description: "Encontre no B1 Admin as ofertas recorrentes que o gateway de pagamento não conseguiu cobrar, tente novamente, acompanhe os e-mails de lembrete que os doadores recebem e limpe os eventos de gateway com falha."
+title: "Ofertas Não Pagas"
+description: "Encontre no B1 Admin as ofertas recorrentes e as ofertas únicas feitas por conta bancária que o gateway de pagamento não conseguiu cobrar, tente novamente, acompanhe os e-mails de lembrete que os doadores recebem e limpe os eventos de gateway com falha."
 ---
 
-# Ofertas Recorrentes Não Pagas
+# Ofertas Não Pagas
 
 <div class="article-intro">
 
-Quando a oferta programada de um doador não pode ser cobrada -- um cartão vencido, um pagamento recusado, uma conta sem saldo -- o B1 registra a oferta como não paga, em vez de simplesmente descartá-la. A página **Ofertas Não Pagas** reúne essas ofertas em um só lugar para que você possa tentar a cobrança novamente ou acompanhar o doador, e o B1 envia e-mails ao doador em seu nome enquanto a oferta estiver em aberto.
+Quando a oferta programada de um doador não pode ser cobrada, ou uma oferta única feita por conta bancária é devolvida -- um cartão vencido, um pagamento recusado, uma conta sem saldo -- o B1 registra a oferta como não paga, em vez de simplesmente descartá-la. A página **Ofertas Não Pagas** reúne essas ofertas em um só lugar para que você possa tentar a cobrança novamente ou acompanhar o doador, e o B1 envia e-mails ao doador em seu nome enquanto a oferta estiver em aberto.
 
 </div>
 
@@ -21,11 +21,11 @@ Quando a oferta programada de um doador não pode ser cobrada -- um cartão venc
 
 ## Como uma Oferta Chega Aqui
 
-Sempre que o Stripe ou o Kingdom Funding tenta cobrar uma oferta recorrente e o pagamento falha, ele informa o B1, e o B1 salva uma doação com o status **Falhou** para essa tentativa. As ofertas não pagas ficam fora dos totais de lotes, do painel de Resumo, dos totais de fundos, do progresso de campanhas e dos extratos de ofertas, de modo que seus relatórios contam apenas o dinheiro que efetivamente chegou. Somente o Stripe e o Kingdom Funding informam ao B1 as cobranças recorrentes com falha; ofertas únicas recusadas no checkout nunca viram registro. No Kingdom Funding, uma cobrança com falha só é registrada quando o B1 consegue identificar qual forma de pagamento salva do doador foi usada, pois sem um doador não há ninguém para receber o e-mail nem nada para tentar novamente.
+Sempre que o Stripe ou o Kingdom Funding tenta cobrar uma oferta recorrente e o pagamento falha, ele informa o B1, e o B1 salva uma doação com o status **Falhou** para essa tentativa. As ofertas não pagas ficam fora dos totais de lotes, do painel de Resumo, dos totais de fundos, do progresso de campanhas e dos extratos de ofertas, de modo que seus relatórios contam apenas o dinheiro que efetivamente chegou. Somente o Stripe e o Kingdom Funding informam ao B1 as cobranças recorrentes com falha. Uma oferta única feita por conta bancária também aparece aqui se o banco a rejeitar após o checkout; ofertas únicas recusadas no checkout nunca viram registro. No Kingdom Funding, uma cobrança com falha só é registrada quando o B1 consegue identificar qual forma de pagamento salva do doador foi usada, pois sem um doador não há ninguém para receber o e-mail nem nada para tentar novamente.
 
 ## A Página de Ofertas Não Pagas
 
-Abra o [menu de atalhos](../introduction.md#getting-around-with-the-jump-menu), expanda **Doações** e clique em **Ofertas Não Pagas** (ou acesse **/donations/failed**). A página se chama **Ofertas Recorrentes Não Pagas** e o subtítulo resume a lista: "3 não pagas · $275 em risco". O valor é convertido para a moeda da sua igreja caso as ofertas tenham sido feitas em outra moeda.
+Abra o [menu de atalhos](../introduction.md#getting-around-with-the-jump-menu), expanda **Doações** e clique em **Ofertas Não Pagas** (ou acesse **/donations/failed**). O subtítulo abaixo do título da página resume a lista: "3 não pagas · $275 em risco". O valor é convertido para a moeda da sua igreja caso as ofertas tenham sido feitas em outra moeda.
 
 Cada linha mostra:
 
@@ -35,7 +35,7 @@ Cada linha mostra:
 - **Mensagem do Gateway** -- o motivo informado pelo gateway, como a mensagem de recusa da operadora do cartão. Mensagens longas são encurtadas; passe o cursor para ler o texto completo
 - **Tentar novamente** -- um botão para quem tem **Editar Doações**, exibido quando o gateway pode repetir a cobrança (Stripe ou Kingdom Funding)
 
-Quando não há nada pendente, a página mostra "Nenhuma oferta recorrente não paga."
+Quando não há nada pendente, a página mostra "Nenhuma oferta não paga."
 
 ## Tentando Novamente uma Cobrança
 

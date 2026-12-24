@@ -103,7 +103,7 @@ Kortet **Omdirigeringer og analyse** (under panelet Stilinnstillinger) inneholde
 
 1. Klikk på **CSS og JavaScript** i panelet Stilinnstillinger.
 2. Legg til **egendefinert CSS** for å overstyre standardstiler til avansert tilpasning. For å sikte deg inn på én seksjon eller ett element, gi det en **CSS class** i [sideeditoren](./page-editor.md#section-styles) og skriv en regel for den klassen her.
-3. Legg til **Custom HTML** for sporingskoder eller andre skript. Disse skriptene lastes også i menighetens medlemsapp. For eksempel, hvis du legger til Logos RefTagger her, blir bibelhenvisninger i [Nyheter](/docs/b1-church/content/news)-innlegg som åpnes i appen, også merket.
+3. Legg til **Custom HTML** for sporingskoder eller andre skript. Disse skriptene lastes også i menighetens medlemsapp, med mindre du har lagret egne skript for appen under [App JavaScript](../settings/mobile-app.md#app-theme). For eksempel, hvis du legger til Logos RefTagger her, blir bibelhenvisninger i [Nyheter](/docs/b1-church/content/news)-innlegg som åpnes i appen, også merket.
 4. Bruk seksjonene **Vanlige CSS-eksempler** og **Vanlige JavaScript-eksempler** for ferdige utdrag, og klikk deretter på **Lagre endringer**.
 
 :::warning

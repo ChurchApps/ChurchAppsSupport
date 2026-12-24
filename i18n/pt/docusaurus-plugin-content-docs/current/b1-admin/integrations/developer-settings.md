@@ -104,7 +104,8 @@ Os eventos são agrupados pelo registro que descrevem:
 | Grupos | `group.created`, `group.updated`, `group.destroyed` |
 | Membros de grupos | `group.member.added`, `group.member.removed`, `group.member.requested` (alguém pede para entrar em um grupo) |
 | Núcleos familiares | `household.created`, `household.updated`, `household.destroyed` |
-| Doações | `donation.created`, `donation.updated` |
+| Doações | `donation.created`, `donation.updated`, `donation.completed` (uma oferta pendente é liberada), `donation.refunded` |
+| Ofertas recorrentes | `subscription.created`, `subscription.cancelled` |
 | Presença | `attendance.recorded`, `attendance.checkout` |
 | Sessões | `session.created` |
 | Formulários | `form.submission.created` |

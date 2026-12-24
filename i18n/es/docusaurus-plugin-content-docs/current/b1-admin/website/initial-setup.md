@@ -51,7 +51,7 @@ Para instrucciones detalladas sobre cómo trabajar con páginas y navegación, c
 :::
 
 :::tip
-¿Prefiere no empezar con una página en blanco? Haga clic en **Start From a Template** en la pantalla de Páginas para crear una página de inicio, una página Acerca de y una página de visitas con navegación en un solo paso, o elija el tipo de página **AI** en **Add Page** para que se redacte una página a partir de una breve descripción. Consulte [Plantillas de sitio y páginas con IA](./site-templates.md).
+¿Prefiere no empezar con una página en blanco? Haga clic en **Start From a Template** en la pantalla de Páginas para crear un sitio inicial completo, con sus páginas y enlaces de navegación, en un solo paso, o elija el tipo de página **AI** en **Add Page** para que se redacte una página a partir de una breve descripción. Consulte [Plantillas de sitio y páginas con IA](./site-templates.md).
 :::
 
 ## Configurar la apariencia del sitio {#configuring-site-appearance}

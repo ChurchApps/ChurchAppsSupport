@@ -59,7 +59,7 @@ Sa loob ng isang seksyon, tumatakbo ang mga **aksyon** ayon sa pagkakasunod-suno
 - **Say** -- Script o talking point na babasahin nang malakas, ipinapakita bilang speech bubble.
 - **Do** -- Mga pisikal na instruksiyon o aktibidad na gagawin, ipinapakita bilang checklist.
 - **Note** -- Background na impormasyon o mga tip para sa boluntaryo, hindi binabasa nang malakas.
-- **Play** -- Isang video o slide. Nagpapakita ito ng thumbnail, haba ng takbo kapag alam, at titulo. I-click ito para mag-preview: bumubukas ang mga video sa isang window na **Preview Video**, at ang mga larawan ay sa isang window na **Slide Preview**. I-click ang **Close** para bumalik sa aralin. Direktang nabubuksan sa browser ang ibang uri ng file, at ang play action na nawawala ang file ay ipinapakita ang titulo nito bilang plain text.
+- **Play** -- Isang video o slide. Nagpapakita ito ng thumbnail, haba ng takbo kapag alam, at titulo. I-click ito para mag-preview: bumubukas ang mga video sa isang window na **Preview Video**, at ang mga larawan ay sa isang window na **Slide Preview**. Ang set ng mga slide ay nagpapakita kung ilan ang laman nito, at dadaan ang preview sa lahat ng ito. I-click ang **Close** para bumalik sa aralin. Direktang nabubuksan sa browser ang ibang uri ng file, at ang play action na nawawala ang file ay ipinapakita ang titulo nito bilang plain text.
 
 Ang aralin na may iisang seksyon na isang video o slide lamang (kasama ang anumang tala o script) ay ipinapakita ang media nang mas malaki, para kitang-kita ito.
 

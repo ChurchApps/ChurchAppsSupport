@@ -58,9 +58,12 @@ BaseController.actionWrapper ──▶ derive {module, entityType, category, act
 
 ### 敏感信息脱敏与体积上限
 
-在任何 `details` 负载被存储之前，`AuditLogHelper.capDetails()` 都会对其运行 `sanitizeValue()`：
+在存储任何 `details` 负载之前，`AuditLogHelper.capDetails()` 会对其运行 `sanitizeAuditValue()`（`membership/helpers/AuditRedaction.ts`）：
 
-- **敏感键名会被脱敏。**任何字段名（小写后）出现在 `SENSITIVE_KEYS` 中的（`password`、`token`、`cvv`、`cardnumber`、`routing_number`、`accesstoken`、`clientsecret` 等）都会被替换为 `"[redacted]"`。
+- **敏感键会被脱敏。** `isSensitiveName()` 在比较字段名时忽略大小写和分隔符，因此 `api_key`、`apiKey` 和 `API-KEY` 被视为同一字段。凡名称包含敏感部分（`password`、`secret`、`token`、`credential`、`privatekey`、`accountnumber`、`cvv` 等）、以 `authCode` 或 `securityCode` 之类的代码结尾，或恰好为 `pin`、`otp` 或 `auth` 的字段，都会被替换为 `"[redacted]"`。若您新增保存机密的字段，请为其命名以便匹配，或扩展该模式。
+- **机密设置按其键名脱敏。** 设置行在 `keyName` 中指明机密，并将其保存在 `value` 中，因此当 `keyName` 为敏感时，`value` 会被脱敏。
+- **账户路由仅记录 ID。** 密码、邮箱和 MFA 路由不使用自动记录，而是写入各自的安全记录，因此凭据永远不会进入通用流程。
+- **旧记录会被清理。** 每晚运行的 `scrubCredentials()` 任务会对这些规则生效之前写入的记录应用相同规则。撤销操作会跳过任何 `[redacted]` 值，而不会将其写回。
 - **超大标量值会被剥离。**任何 `data:` URI，或超过 4 KB 的字符串（base64 照片、二进制块），都会变为 `"[stripped]"`。
 - **超大记录会被截断。**如果序列化后的 JSON 超过约 64 KB，整个负载会被替换为 `{ truncated: true }`。被截断的记录仍可查看——但**不可撤销**（没有 before/after 镜像可供还原）。
 

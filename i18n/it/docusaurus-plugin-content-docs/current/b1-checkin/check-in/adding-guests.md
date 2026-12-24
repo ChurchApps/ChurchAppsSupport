@@ -31,7 +31,7 @@ Se qualcuno sta visitando la tua famiglia e ha bisogno di fare il check-in con i
 L'ospite viene aggiunto al tuo nucleo familiare e torni alla schermata di revisione del nucleo familiare. Il nuovo ospite compare nell'elenco dei membri insieme agli altri familiari, con il tipo di check-in già impostato su **Ospite**, così conta verso l'eventuale capienza ospiti della stanza e viene stampato come ospite sulle etichette progettate per mostrare il tipo di check-in. Se il salvataggio non riesce, il modulo mostra *Impossibile aggiungere l'ospite. Riprova.*
 
 :::info
-Se il nome dell'ospite corrisponde a qualcuno già presente nel sistema che non è un membro, l'app si collegherà a quel record esistente invece di creare un duplicato. Questo aiuta a mantenere pulito il database della tua chiesa. L'email viene salvata solo su un record nuovo; un record esistente non viene modificato.
+Se il nome completo dell'ospite corrisponde a qualcuno che è già nel nucleo familiare che stai registrando e non è un membro, l'app usa quel record esistente invece di creare un duplicato. Altrimenti crea un nuovo ospite, anche se qualcuno di un'altra famiglia ha lo stesso nome. L'email viene salvata solo su un record nuovo; un record esistente non viene modificato.
 :::
 
 ## Dopo l'Aggiunta di un Ospite

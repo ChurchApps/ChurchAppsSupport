@@ -71,9 +71,18 @@ The **Time Zone** dropdown in the **Church Information** section sets your churc
 
 B1 uses this time zone for church-wide times, such as event reminders and the schedules on your [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md) TVs. [Check-in schedules](../attendance/setup.md#setting-a-check-in-schedule) are measured in the time zone of the service's [campus](./campuses.md) first, and use the church time zone only when that campus doesn't have one. If your campuses are all in one time zone, set it on both the church and each campus.
 
+The time zone also decides which day things happen on:
+
+- **Check-in** -- "today" at a kiosk or in the B1.church app is the date where the service meets.
+- **Online gifts** -- a gift is dated by the calendar day it was made in your church's time zone, so one given late on December 31 counts in that year. If the church has no time zone, B1 uses your first campus's, and then US Eastern time.
+
+:::tip
+If your church is outside the Americas, make sure a time zone is set. Without one, B1 uses UTC to decide which day a check-in or an online gift belongs to.
+:::
+
 ## Region (Date and Phone Format) {#region-date-and-phone-format}
 
-The **Region** setting controls how dates and times are written throughout B1. By default dates use the United States format (for example, "Sep 28, 2026" and "9/28/2026"). Churches outside the US can switch to their own format -- for example, choosing English (United Kingdom) shows "28 Sept 2026" and "28/09/2026" instead.
+The **Region** setting controls how dates and times are written throughout B1. By default dates use the United States format (for example, "Sep 28, 2026" and "9/28/2026"); until your church picks a region, B1 Admin shows Dutch dates to staff whose browser is set to Dutch. Churches outside the US can switch to their own format -- for example, choosing English (United Kingdom) shows "28 Sept 2026" and "28/09/2026" instead.
 
 1. On the Settings page, click **Region** in the left-hand list, then click **Edit** in the **Region** section.
 2. Choose your region from the **Region** dropdown. Each option shows a sample date so you can see exactly how dates will look. The choices are English (United States, United Kingdom, Australia, Canada), German (Germany), French (France), Spanish (Spain, Mexico), Portuguese (Brazil), Dutch (Netherlands), and Hungarian (Hungary).

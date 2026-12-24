@@ -34,7 +34,7 @@ Ao abrir a página de inscrição de um evento, o que você vê depende do prazo
 - **Aberta** -- O formulário de inscrição aparece, com uma barra mostrando quantas vagas já foram preenchidas (por exemplo, "4 / 50 vagas preenchidas") quando o evento tem limite de capacidade.
 - **Inscrições não abertas** -- O período de inscrição ainda não começou. A página mostra a data de abertura, por exemplo "As inscrições abrem em 16 nov 2026". Volte nessa data.
 - **Encerrada** -- A página diz "Inscrições não abertas" e "As inscrições para este evento foram encerradas." O prazo de inscrição já passou.
-- **Evento lotado** -- Todas as vagas disponíveis foram preenchidas: "Este evento atingiu sua capacidade de 50." (No portal de membros, os títulos dizem "Inscrições não abertas" e "Evento lotado".)
+- **Evento lotado** -- Cada pessoa ocupa uma vaga, e todas as vagas disponíveis foram preenchidas: "Este evento atingiu sua capacidade de 50." (No portal de membros, os títulos dizem "Inscrições não abertas" e "Evento lotado".)
 - **Inscrição indisponível** -- As inscrições foram desativadas para o evento ("Inscrição não disponível para este evento.").
 
 :::tip

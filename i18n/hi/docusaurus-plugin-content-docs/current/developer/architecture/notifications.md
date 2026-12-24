@@ -72,7 +72,7 @@ createNotifications(
 | 0 | **in_app / socket** | पहले `in_app` गेट जाँचा जाता है। अगर दबा हुआ है (म्यूट), तो पंक्ति `isNew=false` के साथ सहेजी जाती है और डिलीवरी पूरी तरह रुक जाती है -- कोई socket पिंग नहीं, कोई बैज नहीं, कोई और एस्केलेशन नहीं। अन्यथा सर्वर व्यक्ति के `alerts` रूम के खुले socket कनेक्शन खोजता है और `notification` (या `privateMessage`) फ़्रेम भेजता है। सामान्य सूचनाओं के लिए, socket डिलीवरी सफल होने पर श्रृंखला यहीं रुक जाती है -- 30 मिनट का टाइमर बची हुई अपठित चीज़ों को दोबारा जाँचकर बाद में एस्केलेट करता है। सीधे संदेश कभी socket पर नहीं रुकते: इंस्टॉल किया हुआ PWA पृष्ठभूमि में alerts socket खुला रख सकता है, जो अन्यथा OS-स्तर के push को दबा देगा। |
 | 1 | **push** | `allowPush` / श्रेणी से opt-out / शांत घंटों पर निर्भर। व्यक्ति की `devices` पंक्तियों में मिले Expo push टोकन और Web Push सदस्यताएँ दोनों पर भेजता है, endpoint के आधार पर डुप्लिकेट हटाता है और रास्ते में पुराने टोकन हटाता है। |
 | 2 | **email** | `emailFrequency` और श्रेणी से opt-out पर निर्भर। तत्काल भेजे गए (`emailImmediate`) ईमेल तुरंत रेंडर होते हैं और `deliveryLogs` पंक्ति लिखते हैं; अन्यथा सूचना नीचे वर्णित बैच डाइजेस्ट के लिए लंबित रहती है। |
-| — | **sms** | एस्केलेशन क्रम में कोई स्तर नहीं। एकमात्र गेटेड SMS उत्पादक रिमाइंडर इंजन है: जब किसी परिभाषा के `channels` में `sms` हो, तो `ReminderEngine.sendSms()` हर प्राप्तकर्ता को push/email सूचना **के अलावा** टेक्स्ट भेजता है (देखें [टेक्स्ट रिमाइंडर](#text-reminders))। थोक टेक्स्टिंग (`TextingController` / `@churchapps/texting`), सर्विंग अवलोकन का **Text Volunteers** भेजना (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), और वर्कफ़्लो का **Send Text** चरण क्रिया (`StepActionHelper.sendText` → `sendPersonText`) सभी सीधे चर्च के प्रदाता के माध्यम से टेक्स्ट करते हैं, इसलिए सूचना प्राथमिकताएँ और शांत घंटे इन पर लागू नहीं होते -- केवल व्यक्ति का `optedOut` फ़्लैग मान्य होता है। |
+| — | **sms** | एस्केलेशन क्रम में कोई स्तर नहीं। एकमात्र गेटेड SMS उत्पादक रिमाइंडर इंजन है: जब किसी परिभाषा के `channels` में `sms` हो, तो `ReminderEngine.sendSms()` हर प्राप्तकर्ता को push/email सूचना **के अलावा** टेक्स्ट भेजता है (देखें [टेक्स्ट रिमाइंडर](#text-reminders))। थोक टेक्स्टिंग (`TextingController` / `@churchapps/texting`), सर्विंग अवलोकन का **Text Volunteers** भेजना (`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), और वर्कफ़्लो का **Send Text** चरण क्रिया (`StepActionHelper.sendText` → `sendPersonText`) सभी सीधे चर्च के प्रदाता के माध्यम से टेक्स्ट करते हैं, इसलिए सूचना प्राथमिकताएँ और शांत घंटे इन पर लागू नहीं होते -- केवल व्यक्ति का `smsOptedOut` फ़्लैग मान्य होता है। |
 
 `socket` या `push` पर छोड़ी गई अपठित सूचनाओं को 30 मिनट का टाइमर (`NotificationHelper.escalateDelivery`) एस्केलेट करता है। बैच ईमेल `NotificationHelper.sendEmailNotifications(frequency)` द्वारा भेजा जाता है, जो हर व्यक्ति की `emailFrequency` प्राथमिकता से चलता है: `individual` 30 मिनट के टाइमर पर चलता है, `daily` रात के टाइमर पर चलता है। (`weekly` एक वैध प्राथमिकता मान है, लेकिन इसके लिए अभी कोई समर्पित बैच रन नहीं है।)
 
@@ -99,13 +99,13 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 जब किसी परिभाषा के `channels` में `sms` हो, तो push/email सूचनाएँ बनने के बाद `scan()` उन्हीं ताज़ा प्राप्तकर्ताओं के लिए `ReminderEngine.sendSms()` को कॉल करता है। टेक्स्टिंग हर सदस्य के लिए opt-in है:
 
 - हर प्राप्तकर्ता `PreferenceGateHelper.evaluate(..., "sms", ...)` से गुज़रता है, इसलिए `allowSms` चालू होना चाहिए (यह डिफ़ॉल्ट रूप से बंद होता है और B1App के **Text messages** स्विच से सेट होता है), और श्रेणी का `sms` चैनल बंद करके ओवरराइड नहीं किया गया होना चाहिए। `event_reminders`, `serving_schedule`, और `tasks` `defaultChannels` और `allowedChannels` दोनों में `sms` सूचीबद्ध करते हैं।
-- जिन लोगों के पास `mobilePhone` नहीं है या जिनका `optedOut` सेट है, उन्हें दबा दिया जाता है। अगर चर्च के पास टेक्स्टिंग प्रदाता नहीं है, तो बाकी बैच कारण `no_provider` के साथ दबा दिया जाता है।
+- जिन लोगों के पास `mobilePhone` नहीं है या जिनका `smsOptedOut` सेट है, उन्हें दबा दिया जाता है। अगर चर्च के पास टेक्स्टिंग प्रदाता नहीं है, तो बाकी बैच कारण `no_provider` के साथ दबा दिया जाता है।
 - संदेश `ReminderEngine.smsBody()` द्वारा बनता है: `"<Church name>: <message> Reply STOP to opt out."`, जिसे एक 160-अक्षर के सेगमेंट तक छोटा किया जाता है।
 - हर प्राप्तकर्ता को `channel: "sms"` और स्थिति `sent` / `suppressed` / `failed` वाली अपनी `reminderSentLog` पंक्ति मिलती है, जो push/email पंक्ति से अलग कुंजीबद्ध है, ताकि विफल टेक्स्ट push या email को कभी दोबारा न भेजे।
 
 एडिटर **Text** तभी दिखाते हैं जब `GET /messaging/texting/status` `{ enabled: true }` लौटाता है (चर्च का पहला टेक्स्टिंग प्रदाता सक्षम है)।
 
-**STOP opt-out।** `POST /messaging/texting/inbound/:churchId/:token` एक अनाम webhook है जिसे चर्च अपने प्रदाता में चिपकाता है (B1Admin टेक्स्टिंग सेटिंग्स में `GET /messaging/texting/inboundUrl` से URL दिखाता है)। टोकन चर्च id का HMAC है (`SmsOptOutHelper.token`)। `SmsOptOutHelper.parse` Twilio-शैली के फ़ॉर्म फ़ील्ड और Clearstream/TextInChurch-शैली के JSON दोनों स्वीकार करता है; यदि उत्तर बिल्कुल कैरियर स्टॉप शब्द है (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), तो चर्च में हर ऐसा गैर-हटाया गया व्यक्ति जिसका मोबाइल नंबर मेल खाता है, उसे `people.optedOut = true` और `allowSms = false` मिलता है। अन्य उत्तरों को स्वीकृति दी जाती है और अनदेखा किया जाता है।
+**STOP ऑप्ट-आउट।** `POST /messaging/texting/inbound/:churchId/:token` एक अनाम webhook है जिसे चर्च अपने प्रदाता में चिपकाता है (B1Admin टेक्स्टिंग सेटिंग्स में `GET /messaging/texting/inboundUrl` से URL दिखाता है)। टोकन चर्च id का HMAC है (`SmsOptOutHelper.token`)। `SmsOptOutHelper.parse` Twilio-शैली के फ़ॉर्म फ़ील्ड और Clearstream/TextInChurch-शैली के JSON दोनों स्वीकार करता है; यदि उत्तर बिल्कुल कैरियर स्टॉप शब्द है (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), तो चर्च में हर ऐसा गैर-हटाया गया व्यक्ति जिसका मोबाइल नंबर मेल खाता है, उसे `people.smsOptedOut = true` और `allowSms = false` मिलता है। (`people.optedOut` एक अलग फ़्लैग है: यह व्यक्ति को सदस्य डायरेक्टरी से छिपाता है।) अन्य उत्तरों को स्वीकृति दी जाती है और अनदेखा किया जाता है।
 
 एक आंतरिक इवेंट बस entity में होने वाले बदलावों पर रात के विस्तार की प्रतीक्षा किए बिना प्रतिक्रिया देती है: कंटेंट इवेंट (webhook dispatcher के माध्यम से) और प्लान/कार्य अपडेट इवेंट प्रभावित entity के लिए तुरंत पुनः-विस्तार या रद्दीकरण ट्रिगर करते हैं, और प्लान अपडेट उसके प्लान प्रकार से जुड़ी किसी भी scope परिभाषा को भी पुनः विस्तारित करता है।
 
@@ -156,6 +156,26 @@ Shadow rows notifications bell से अदृश्य रहती हैं:
 
 कोई प्लान `workflowType = "assignmentConfirmation"` वर्कफ़्लो (`plans.confirmationWorkflowId`) में शामिल हो सकता है। Publish/Notify फिर प्रति-असाइनमेंट सूचना के बजाय `POST /doing/plans/:id/issueRequests` को कॉल करता है: हर नए Unconfirmed असाइनमेंट को `notified` + `confirmationWorkflowId` मिलता है और एक वर्कफ़्लो कार्ड (`tasks.assignmentId`, अद्वितीय `followupKey`)। कार्ड एक केवल-ऐप अलर्ट भेजता है (`appOnly: true` -- कोई push/email एस्केलेशन नहीं), फिर वर्कफ़्लो की `sendAssignmentRequest` क्रियाएँ चलाता है, जो `MessagingModuleGateway.sendServingWorkflowMessage` से होकर जाती हैं: `NotificationHelper.sendWorkflowEmail` के माध्यम से ईमेल (प्राथमिकता गेट + `ChurchEmailLimiter`, `workflowEmail` के रूप में मीटर्ड), और `sendPersonText` के माध्यम से SMS केवल `allowSms` और `serving_schedule` श्रेणी गेट के साथ। Accept/Decline (इवेंट बस पर `assignment.updated`) कार्ड बंद करता है; 30 मिनट का टाइमर (`AssignmentWorkflowHelper.processPending`) छूटे हुए आरंभ और इवेंट ठीक करता है और अनुत्तरित अनुरोध को अनुवर्ती समय-सीमा पर एक लीडर समीक्षा कार्य में बदल देता है। पूरा जीवनचक्र: `Api/docs/assignment-confirmation-workflows.md`।
 
+### स्वयंसेवक अनुरोध {#volunteer-requests}
+
+`POST /doing/plans/:id/sendRequests` उस प्रकाशित योजना पर हर उस व्यक्ति को सूचित करता है जिससे अभी तक नहीं पूछा गया है, `VolunteerRequestHelper` के माध्यम से। योजना संपादित कर सकने वाला कोई भी व्यक्ति इसे कॉल कर सकता है (Plans > Edit, या योजना की सेवकाई का सदस्य होना); इसके लिए किसी messaging अनुमति की ज़रूरत नहीं। हर व्यक्ति को एक सूचना मिलती है जिसमें उसकी सभी पोज़ीशन सूचीबद्ध होती हैं, और जिन लोगों ने मना किया है उन्हें छोड़ दिया जाता है। पुष्टि वर्कफ़्लो वाली योजना इसके बजाय `issueRequests` उपयोग करती है।
+
+### इंस्टॉल किए गए B1 Admin ऐप में स्टाफ़ अलर्ट {#staff-alerts-in-the-installed-b1-admin-app}
+
+`appName: "B1AdminPwa"` के साथ पंजीकृत डिवाइस इंस्टॉल किए गए B1 Admin ऐप के होते हैं। उन्हें केवल वही सूचनाएँ मिलती हैं जो B1 Admin से जुड़ती हैं या किसी कार्य या फ़ॉर्म से संबंधित हैं; सदस्यों के लिए प्रसारण वहाँ कभी नहीं जाते। जब वही ब्राउज़र दोनों ऐप्स के लिए पंजीकृत हो, तो व्यक्ति को अलर्ट एक ही बार मिलता है।
+
+### शनिवार की स्क्रीन जाँच {#saturday-screen-check}
+
+`ScreenReadinessHelper` शनिवार को, चर्च के समय के अनुसार सुबह 9 बजे से रात 8 बजे के बीच, एक opt-in ईमेल भेजता है जिसमें वे स्क्रीन सूचीबद्ध होती हैं जो रविवार के लिए तैयार नहीं हैं। जो TV 30 दिन से अधिक बंद रहे हैं उन्हें छोड़ दिया जाता है। प्राप्तकर्ता एक चर्च सेटिंग में संग्रहीत होते हैं, जिसे [`/doing/screenReadiness`](../api/endpoints/doing.md#screen-readiness) के माध्यम से प्रबंधित किया जाता है।
+
+## समूह ईमेल और टेक्स्ट भेजना {#group-sends}
+
+जो संदेश स्टाफ़ किसी समूह या सूची को लिखता है वह `createNotifications()` के बजाय `GroupSendHelper` से गुज़रता है। प्राप्तकर्ता पहले `deliveryLogs` में `success` null के साथ पंक्तियों के रूप में सहेजे जाते हैं, साथ में `scheduledNotifications` में एक job पंक्ति। अनुरोध फिर 10 सेकंड तक भेजता है, और 1-मिनट के टाइमर पर `GroupSendHelper.processDue` जो बचा है उसे आगे बढ़ाता है।
+
+- **कभी दो बार नहीं।** संदेश जाने से पहले पंक्ति चिह्नित की जाती है। यदि कोई worker बीच में रुक जाए, तो पंक्ति विफल दर्ज होती है, दोबारा नहीं भेजी जाती। 24 घंटे बाद भी प्रतीक्षा में रही कोई भी पंक्ति विफल चिह्नित होती है।
+- **दोहरे क्लिक।** क्लाइंट **Send** के हर क्लिक के लिए एक `sendKey` भेजता है; दोहराया गया अनुरोध पहली job की प्रगति लौटाता है।
+- **सदस्यता रद्द।** हर समूह ईमेल में एक **Unsubscribe** लिंक और एक-क्लिक `List-Unsubscribe` हेडर होते हैं। इसका उपयोग करने पर `group_email` श्रेणी का ईमेल चैनल बंद होता है (`GroupEmailOptOutHelper`); कोई अन्य सूचना प्रभावित नहीं होती। जिन लोगों ने सदस्यता रद्द की है वे `optedOutCount` में गिने जाते हैं और छोड़ दिए जाते हैं।
+
 ## चर्च द्वारा लिखे ईमेल की सीमाएँ {#church-authored-email-limits}
 
 वह ईमेल जिसकी सामग्री किसी चर्च ने लिखी है, साझा ChurchApps SES पहचान से जाता है, इसलिए इसे `Api/src/shared/helpers/ChurchEmailLimiter.ts` द्वारा प्रति चर्च मीटर किया जाता है। चार पथ इसे कॉल करते हैं: समूह/टेम्पलेट भेजना (`EmailTemplateController`, सामग्री प्रकार `email`), फ़ॉर्म फ़ॉलो-अप ईमेल (`FormSubmissionController`, `formFollowUp`), वर्कफ़्लो **Send Email** क्रियाएँ (`churchAuthored` के साथ `NotificationHelper`, `workflowEmail`), और सर्विंग पुष्टि अनुरोध ईमेल (`NotificationHelper.sendWorkflowEmail`, `workflowEmail`)। सिस्टम मेल (ऑथ कोड, रसीदें, रिमाइंडर) और भूमिका और समूह आमंत्रण (`UserController.sendInviteEmail`, एक निश्चित टेम्पलेट) मीटर नहीं होते।
@@ -172,7 +192,7 @@ Shadow rows notifications bell से अदृश्य रहती हैं:
 | टाइमर | शेड्यूल | क्या चलाता है |
 |-------|----------|----------|
 | 30 मिनट का टाइमर | हर 30 मिनट | अपठित सूचनाएँ एस्केलेट करें; `individual` आवृत्ति के डाइजेस्ट ईमेल भेजें; देय रिमाइंडर occurrences डिस्पैच करें (`ReminderEngine.scan`); अनुमोदन डाइजेस्ट; देय ऑटोमेशन निष्पादन |
-| 1-मिनट का टाइमर (`timerWebhooks`) | हर मिनट | देय निर्धारित पुश सूचनाएँ भेजें (`ScheduledNotificationHelper.dispatchDue`, job `scheduledNotifications`) |
+| 1-मिनट का टाइमर (`timerWebhooks`) | हर मिनट | देय निर्धारित पुश सूचनाएँ भेजें (`ScheduledNotificationHelper.dispatchDue`, job `scheduledNotifications`); अधूरे समूह ईमेल और टेक्स्ट जारी रखें (`GroupSendHelper.processDue`) |
 | रात का टाइमर | 05:00 UTC | समूह उपस्थिति रिमाइंडर; आवर्ती स्ट्रीमिंग सेवाएँ आगे बढ़ाएँ; ऑटो-रिफ़्रेश सूचियाँ ताज़ा करें; अगले horizon के लिए रिमाइंडर occurrences विस्तारित करें (`ReminderEngine.expandAll`); `daily` आवृत्ति के डाइजेस्ट ईमेल भेजें |
 
 स्थानीय रूप से, `Api` प्रोजेक्ट से `npm run timer:30min` और `npm run timer:midnight` के साथ वही तर्क माँग पर चलाया जा सकता है।
@@ -185,6 +205,7 @@ Shadow rows notifications bell से अदृश्य रहती हैं:
 | साझा प्रवेश | `Api/src/shared/helpers/NotificationService.ts` |
 | ट्रांज़ैक्शनल द्वार | `Api/src/shared/helpers/TransactionalEmailHelper.ts`, लिंट नियम `Api/tools/eslint-rules/email-door.cjs` |
 | चर्च ईमेल सीमाएँ | `Api/src/shared/helpers/ChurchEmailLimiter.ts`, `Api/src/lambda/ses-feedback-handler.ts`, `Api/src/modules/messaging/repositories/DeliveryLogRepo.ts` |
+| समूह भेजना | `Api/src/modules/messaging/helpers/GroupSendHelper.ts`, `GroupEmailOptOutHelper.ts` |
 | रिमाइंडर इंजन | `Api/src/modules/messaging/helpers/ReminderEngine.ts`, `ReminderBootstrap.ts`, `helpers/adapters/*`, `controllers/ReminderController.ts` |
 | टेक्स्टिंग / STOP opt-out | `Api/src/modules/messaging/helpers/SmsOptOutHelper.ts`, `controllers/TextingController.ts` (`/status`, `/inboundUrl`, `/inbound/:churchId/:token`), `Api/src/modules/doing/helpers/MatrixTextHelper.ts` (सर्विंग अवलोकन **Text Volunteers**) |
 | रिमाइंडर रिपॉज़िटरी | `Api/src/modules/messaging/repositories/ReminderDefinitionRepo.ts`, `ReminderOccurrenceRepo.ts`, `ReminderSentLogRepo.ts` |

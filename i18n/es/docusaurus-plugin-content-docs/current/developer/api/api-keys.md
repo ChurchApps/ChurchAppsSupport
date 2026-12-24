@@ -73,7 +73,7 @@ Si vas a usar la clave para registrar webhooks (por ejemplo, para una integraci�
 
 ## Usar una clave {#using-a-key}
 
-Igual que cualquier token bearer: todos los endpoints autenticados aceptan claves de API exactamente como aceptan JWT:
+Igual que cualquier token bearer. Los endpoints autenticados aceptan claves de API tal como aceptan JWT, excepto las [rutas de cuenta que requieren un inicio de sesión real](./endpoints/authentication.md#session-only-routes), como cambiar una contraseña o aprobar una aplicación conectada:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Si una solicitud cuya clave no tiene alcances suficientes, responde **403 Forbid
 
 ## Administrar claves mediante la API {#managing-keys-via-the-api}
 
-Todos los endpoints están bajo la ruta `/membership/apiKeys` del módulo Membership y requieren un JWT (no una clave de API) de un administrador de la iglesia con **Editar configuración**.
+Todos los endpoints están bajo la ruta `/membership/apiKeys` del módulo Membership y requieren **Editar configuración**. Una credencial limitada por ámbitos (scopes) no puede crear una clave con más acceso del que tiene ella misma (403).
 
 | Método y ruta | Propósito |
 |---|---|

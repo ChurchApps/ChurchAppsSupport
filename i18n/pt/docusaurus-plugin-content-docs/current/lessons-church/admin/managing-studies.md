@@ -28,7 +28,7 @@ Um estudo é uma série de lições relacionadas dentro de um programa. Por exem
    - **Publicado** -- **Não** oculta o estudo do site público; **Sim** o publica.
    - **Ordem** -- Um número que controla onde o estudo aparece entre os estudos do programa na página pública.
    - **Nome do estudo** -- Obrigatório (por exemplo, "O Bom Samaritano").
-   - **Slug da URL** -- Digite um slug (por exemplo, "o-bom-samaritano") e clique em **Verificar**. O slug é ajustado e o endereço completo do estudo é exibido. Você precisa verificar o slug antes de salvar; para alterá-lo depois, clique no ícone de lápis ao lado dele.
+   - **Slug da URL** -- Digite um slug (por exemplo, "the-good-samaritan") e clique em **Verificar**. O slug é ajustado e o endereço completo do estudo é exibido. Você precisa verificar o slug antes de salvar; para alterá-lo depois, clique no ícone de lápis ao lado dele. Se outro estudo já usar o slug, um aviso o identifica; altere o slug ou pressione **Salvar** novamente para mantê-lo.
    - **Descrição em uma linha** -- O resumo curto exibido nos cartões de estudo.
    - **Descrição** -- A descrição completa exibida acima das lições na página do estudo. Markdown é suportado.
    - **URL de incorporação do vídeo** -- Endereço opcional de incorporação de um trailer.

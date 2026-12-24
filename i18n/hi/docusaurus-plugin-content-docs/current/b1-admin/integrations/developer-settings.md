@@ -104,7 +104,8 @@ Events उस रिकॉर्ड के अनुसार समूहित
 | समूह | `group.created`, `group.updated`, `group.destroyed` |
 | समूह सदस्य | `group.member.added`, `group.member.removed`, `group.member.requested` (कोई समूह में शामिल होना चाहता है) |
 | परिवार | `household.created`, `household.updated`, `household.destroyed` |
-| दान | `donation.created`, `donation.updated` |
+| दान | `donation.created`, `donation.updated`, `donation.completed` (एक लंबित उपहार साफ़ होता है), `donation.refunded` |
+| आवर्ती उपहार | `subscription.created`, `subscription.cancelled` |
 | उपस्थिति | `attendance.recorded`, `attendance.checkout` |
 | सत्र | `session.created` |
 | फ़ॉर्म | `form.submission.created` |

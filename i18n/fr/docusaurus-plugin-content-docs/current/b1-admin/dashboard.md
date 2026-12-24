@@ -66,7 +66,7 @@ La carte est masquée lorsqu'il n'y a rien à faire.
 
 Au bas de la page :
 
-- **Mes tâches** liste jusqu'à quatre [tâches](./serving/tasks.md) ouvertes qui vous sont assignées ; cliquez sur l'une d'elles pour l'ouvrir. Cliquez sur **Ajouter une tâche** pour en créer une directement ici (choisissez la personne concernée et la personne à qui elle est assignée, puis saisissez un titre, une date d'échéance et des notes), ou sur **Toutes les tâches** pour ouvrir **Service > Mon travail**.
+- **Mes tâches** liste jusqu'à quatre [tâches](./serving/tasks.md) ouvertes qui vous sont assignées ou assignées à vos groupes, par ordre d'échéance, avec chaque date d'échéance ; cliquez sur l'une d'elles pour l'ouvrir. Cliquez sur **Ajouter une tâche** pour en créer une directement ici (choisissez la personne concernée et la personne à qui elle est assignée, puis saisissez un titre, une date d'échéance et des notes), ou sur **Toutes les tâches** pour ouvrir **Service > Mon travail**.
 - **Mes groupes** liste les groupes dont vous faites partie ; cliquez sur l'un d'eux pour l'ouvrir. Si vous pouvez gérer les groupes ou consulter les personnes, **Tous les groupes** ouvre la liste complète des [Groupes](./groups/index.md).
 
 ## Actions rapides {#quick-actions}

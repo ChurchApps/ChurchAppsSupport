@@ -44,7 +44,7 @@ I campi dipendono dal fornitore:
 
 I campi segreti non vengono più mostrati dopo il salvataggio; appaiono come `********`. Lascia vuoto un campo segreto per mantenere il valore salvato, oppure incolla una nuova chiave per sostituirlo. La prima volta che scegli un fornitore, e ogni volta che passi da un fornitore a un altro, la chiave segreta è obbligatoria, e B1 rifiuta il salvataggio con "Inserisci la chiave segreta/privata per questo fornitore prima di salvare."
 
-Per Kingdom Funding e Paystack, sotto la frase del fornitore viene mostrato un **URL del webhook** con un pulsante di copia; incollalo nella dashboard del tuo fornitore così B1 viene informato dei pagamenti completati e ricorrenti. Stripe non richiede un passaggio manuale per il webhook: B1 registra il proprio webhook presso Stripe al salvataggio, ed è anche il motivo per cui salvare di nuovo aggiorna gli eventi che Stripe invia (vedi [Donazioni ricorrenti fallite](failed-gifts.md)).
+Per Kingdom Funding e Paystack, sotto la frase del fornitore viene mostrato un **URL del webhook** con un pulsante di copia; incollalo nella dashboard del tuo fornitore così B1 viene informato dei pagamenti completati e ricorrenti. Se manca la **Chiave webhook** di Kingdom Funding, un avviso segnala che gli aggiornamenti dei pagamenti vengono rifiutati: inserisci la chiave e salva, poi usa **Importa donazioni mancanti** per importare quelle di cui B1 non è stato informato. Stripe non richiede un passaggio manuale per il webhook: B1 registra il proprio webhook presso Stripe al salvataggio, ed è anche il motivo per cui salvare di nuovo aggiorna gli eventi che Stripe invia (vedi [Donazioni non riuscite](failed-gifts.md)).
 
 ### Interruttore della commissione di transazione {#transaction-fee-switch}
 

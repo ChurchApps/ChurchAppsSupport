@@ -90,11 +90,15 @@ La scheda Segnalazioni gestisce le segnalazioni di copyright e di politica/quali
 
 La scheda Risorse è un elenco ricercabile dei contenuti pubblicati, con azioni per **Mettere in evidenza** una risorsa (la mostra nella home page del prodotto), **Annullare la pubblicazione** / **Ripubblicare** oppure **Rimuovere** (indicando un motivo di copyright o di politica).
 
-Per i canti, è anche qui che un canto diventa **pronto per la domenica** e idoneo a comparire nella ricerca canti di B1 Admin di una chiesa: un revisore apre la risorsa e contrassegna ogni tonalità pubblicata come **Ascoltato** dopo averla ascoltata e aver confermato che spartito, accordi e diapositive sono presenti. Un canto diventa pronto per la domenica solo quando tutte le tonalità sono spuntate.
+Per i canti in particolare, è anche qui che un canto diventa **pronto per la domenica**, il badge che le chiese vedono su di esso nella ricerca canti di B1 Admin: un revisore apre la risorsa e contrassegna ogni tonalità pubblicata come **Ascoltato** dopo averla ascoltata e aver confermato che spartito, accordi e diapositive sono presenti. Un canto diventa pronto per la domenica solo quando tutte le tonalità sono spuntate.
 
 :::info
-La moderazione di Commons è riservata allo staff -- le singole chiese non vedono mai questa coda. L'unico punto in cui B1 Admin di una singola chiesa tocca i dati di Commons è la sezione "WorshipCommons — gratuito" della [ricerca canti](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), che mostra solo i canti già passati da questa revisione.
+La moderazione di Commons è riservata allo staff — le singole chiese non vedono mai questa coda. L'unico punto in cui B1 Admin di una singola chiesa tocca i dati di Commons è la sezione "WorshipCommons — gratuito" della [ricerca canti](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), che mostra solo i canti pubblicati.
 :::
+
+### Autori {#writers}
+
+La scheda Autori collega l'account ChurchApps di un autore di canti alla sua pagina autore su WorshipCommons. Cerca l'autore, poi clicca su **Collega account** e scegli l'account, oppure su **Scollega** per rimuovere il collegamento. L'account collegato può modificare la biografia, i link e i link di supporto della pagina dell'autore. Usalo per i coautori: chi non ha ancora un record di autore può essere collegato con il suo nome completo di crediti.
 
 Vedi la pagina [Architettura di Content Commons](/docs/developer/architecture/commons) per il modello dei dati sottostante e il ciclo di vita delle proposte.
 
@@ -107,6 +111,17 @@ Le chiese non possono inviare email scritte dalla chiesa (email di gruppo, follo
 3. Clicca sul badge e conferma per approvare la chiesa, oppure per revocare un'approvazione.
 
 Lo staff delle chiese chiede l'approvazione con il pulsante **Richiedi revisione** nella finestra Invia email di B1 Admin. La richiesta viene inviata via email all'indirizzo di supporto e riporta il nome della chiesa, l'ID, la data di registrazione, la località e chi l'ha richiesta. Una chiesa può inviare una richiesta a settimana. Vedi [Limiti delle email scritte dalla chiesa](/docs/developer/architecture/notifications#church-authored-email-limits) per il limite giornaliero e la pausa automatica in caso di rimbalzi e segnalazioni.
+
+## Report delle nuove chiese {#new-churches-report}
+
+Per vedere quante nuove chiese continuano a usare B1, apri `/admin/report/newChurches` in B1 Admin. Non esiste una voce di menu per questo. Scegli una **Data di inizio** e un'**Applicazione**, e il report mostra, per ogni mese:
+
+- quante chiese si sono registrate
+- quante sono tornate in un altro giorno
+- quante hanno effettuato l'accesso in 5 o più giorni
+- quante hanno effettuato l'accesso in un mese successivo
+
+L'ultimo mese appare sempre basso, perché a quelle chiese è rimasto poco tempo per tornare.
 
 ## Migrazioni del database {#database-migrations}
 

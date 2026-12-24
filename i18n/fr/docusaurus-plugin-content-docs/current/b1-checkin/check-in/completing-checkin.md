@@ -27,7 +27,9 @@ Une fois que vous avez vérifié votre foyer et effectué les affectations de gr
 
 C'est tout ce qu'il faut faire. La présence de votre famille a été enregistrée.
 
-Si l'une des personnes sélectionnées s'est déjà enregistrée pour ce service aujourd'hui, une fenêtre **Déjà enregistré** s'affiche en premier et les nomme. Appuyez sur **Enregistrer à nouveau** pour sauvegarder leurs nouveaux choix de groupe, ou sur **Annuler** pour revenir à l'écran du foyer.
+Si l'une des personnes sélectionnées s'est déjà enregistrée pour ce service aujourd'hui, une fenêtre **Déjà enregistré** s'affiche en premier et les nomme. Appuyez sur **Enregistrer à nouveau** pour sauvegarder leurs nouveaux choix de groupe, ou sur **Annuler** pour revenir à l'écran du foyer. Enregistrer à nouveau met à jour l'enregistrement qu'elles ont déjà, au lieu d'en ajouter un second.
+
+Un enfant qui a déjà été récupéré revient sans salle sélectionnée. S'il revient, choisissez une salle pour l'enregistrer à nouveau. L'enregistrement et la récupération précédents restent enregistrés.
 
 ## Salles complètes et ratios de bénévoles {#full-rooms-and-volunteer-ratios}
 

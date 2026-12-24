@@ -151,7 +151,7 @@ B1 앱의 **Request an Event**에서 회원이 요청한 이벤트에는 그룹�
 1. 캘린더에서 기존 이벤트를 클릭하고(필요하면 먼저 이벤트를 만드세요) **Manage Registrations**를 클릭하세요. 이벤트의 등록 페이지가 열립니다. (**Registrations** 페이지의 **Turn on registration** 버튼을 누르면 캘린더 목록으로 이동해 이벤트를 고를 수 있습니다.)
 2. **Edit settings**를 클릭한 다음 **Registration Settings** 카드에서 **Enable Registration**을 켜세요.
 3. 등록 설정을 구성하세요.
-   - **Capacity**(선택 사항) -- 최대 등록 인원을 설정합니다. 무제한으로 두려면 비워 두세요.
+   - **Capacity** (optional) -- 최대 인원 수를 설정합니다. 등록에 포함된 모든 사람이 집계되므로, 네 명의 가족은 네 자리를 차지합니다. 무제한으로 두려면 비워 두세요.
    - **Registration Opens** -- 등록을 시작하는 날짜와 시간입니다.
    - **Registration Closes** -- 등록을 마감하는 날짜와 시간입니다.
    - **Tags** -- 등록 가능한 이벤트를 분류하는 데 도움이 되는 쉼표 구분 라벨입니다(예: "youth, retreat, vbs").

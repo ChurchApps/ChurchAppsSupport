@@ -58,9 +58,12 @@ A auditoria fica **ativada por padrão para todos os verbos de escrita em todas 
 
 ### Redação de segredos e limites de tamanho
 
-Antes de qualquer payload de `details` ser armazenado, `AuditLogHelper.capDetails()` executa `sanitizeValue()` sobre ele:
+Antes de qualquer payload de `details` ser armazenado, `AuditLogHelper.capDetails()` executa `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) sobre ele:
 
-- **Chaves secretas são redigidas.** Qualquer campo cujo nome em minúsculas esteja em `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) é substituído por `"[redacted]"`.
+- **Chaves secretas são redigidas.** `isSensitiveName()` compara os nomes dos campos sem diferenciar maiúsculas e separadores, de modo que `api_key`, `apiKey` e `API-KEY` são o mesmo campo. Qualquer nome que contenha uma parte sensível (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), que termine em um código como `authCode` ou `securityCode`, ou que seja exatamente `pin`, `otp` ou `auth` é substituído por `"[redacted]"`. Se você adicionar um campo que contém um segredo, nomeie-o de forma que isso seja reconhecido, ou amplie o padrão.
+- **Configurações secretas são redigidas pela chave.** Uma linha de configuração informa o segredo em `keyName` e o guarda em `value`, então `value` é redigido quando `keyName` é sensível.
+- **Rotas de conta registram apenas ids.** Rotas de senha, e-mail e MFA não usam a linha automática e gravam suas próprias linhas de segurança, de modo que as credenciais nunca chegam ao caminho genérico.
+- **Registros antigos são limpos.** O job noturno `scrubCredentials()` aplica as mesmas regras aos registros gravados antes delas. Desfazer ignora qualquer valor `[redacted]` em vez de gravá-lo de volta.
 - **Valores escalares grandes são removidos.** Qualquer URI `data:` ou string com mais de 4 KB (fotos em base64, blobs) vira `"[stripped]"`.
 - **Linhas excessivas são limitadas.** Se o JSON serializado ultrapassar cerca de 64 KB, todo o payload é substituído por `{ truncated: true }`. Linhas truncadas continuam visíveis, mas **não podem ser desfeitas** (não há imagem anterior/posterior para restaurar).
 

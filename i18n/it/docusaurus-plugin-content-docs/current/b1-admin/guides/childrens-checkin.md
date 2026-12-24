@@ -84,15 +84,15 @@ Due ritocchi facoltativi per la domenica mattina: crea i cartellini personalizza
 
 ## Passo 5: procurati l'hardware {#step-5-get-your-hardware}
 
-Ti serve un tablet per il kiosk e, facoltativamente, una stampante per etichette Brother per i cartellini con il nome.
+Ti serve un tablet per il chiosco e, facoltativamente, una stampante di etichette di rete per i cartellini con il nome.
 
 Come minimo:
 - **Un tablet iPad, Android o Amazon Fire** -- vedi [tablet consigliati](../attendance/check-in.md#recommended-hardware)
-- **Una stampante per etichette Brother** -- la QL-1110NWB è consigliata per il supporto Bluetooth e WiFi
-- **Etichette Brother DK-1201** (1-1/7" x 3-1/2")
+- **Una stampante di etichette collegata alla rete** — un modello Brother QL come la QL-1110NWB, oppure una stampante di etichette di rete Zebra
+- **Etichette** — Brother DK-1201 (1.1" x 3.5") per una stampante Brother, oppure etichette 1.1" x 3.5" per una Zebra
 
 :::warning
-Solo le stampanti per etichette Brother sono compatibili con l'app B1 Checkin. Le altre marche non funzionano.
+L'app B1 Checkin stampa solo su stampanti Brother QL e Zebra sulla stessa rete del tablet. Le stampanti solo USB o solo Bluetooth non funzionano. Vedi [Configurazione della stampante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Passo 6: esegui una prova di check-in {#step-6-run-a-test-check-in}

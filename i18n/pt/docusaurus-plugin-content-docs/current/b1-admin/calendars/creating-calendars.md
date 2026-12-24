@@ -152,7 +152,7 @@ Você pode ativar inscrições para qualquer evento do calendário para que os m
 1. Clique em um evento existente no calendário (crie-o primeiro, se necessário) e clique em **Gerenciar inscrições**. A página de inscrições do evento abre. (O botão **Ativar inscrições** na página **Inscrições** leva você aos seus calendários para escolher um evento.)
 2. Clique em **Editar configurações** e depois ative **Ativar inscrições** no cartão **Configurações de inscrição**.
 3. Configure as opções de inscrição:
-   - **Capacidade** (opcional) -- Defina um número máximo de inscrições. Deixe em branco para ilimitado.
+   - **Capacidade** (opcional) -- Defina o número máximo de pessoas. Cada pessoa de uma inscrição conta, então uma família de quatro ocupa quatro vagas. Deixe em branco para ilimitado.
    - **Inscrições abrem** -- A data e a hora em que as inscrições ficam disponíveis.
    - **Inscrições fecham** -- A data e a hora em que as inscrições se encerram.
    - **Etiquetas** -- Rótulos separados por vírgula (por exemplo, "jovens, retiro, VBS") para ajudar a categorizar eventos com inscrição.

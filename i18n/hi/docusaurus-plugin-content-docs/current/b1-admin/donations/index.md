@@ -85,7 +85,7 @@ Donations अनुभाग तक पहुंच [Roles & Permissions](../set
 - [Giving Statements](giving-statements.md) -- दाताओं के लिए कर विवरण बनाएं
 - [Online Giving Setup](online-giving-setup.md) -- Stripe, Kingdom Funding या Paystack जोड़ें
 - [Giving Settings Reference](giving-settings.md) -- Settings > Giving के अंतर्गत हर फ़ील्ड
-- [Failed Recurring Gifts](failed-gifts.md) -- अस्वीकृत आवर्ती शुल्क फिर से आज़माएं और दाताओं से फ़ॉलो-अप करें
+- [Failed Gifts](failed-gifts.md) -- अस्वीकृत आवर्ती शुल्क फिर से आज़माएं और दाताओं से फ़ॉलो-अप करें
 - [Multi-Currency Support](multi-currency.md) -- एक से अधिक मुद्राओं में उपहार और कुल
 - [Import Missing Gifts](stripe-import.md) -- ऑनलाइन लेनदेन आयात करें
 - [Donation Reports](donation-reports.md) -- दान के सारांश देखें और फ़िल्टर करें

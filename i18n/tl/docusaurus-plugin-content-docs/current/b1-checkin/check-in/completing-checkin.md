@@ -27,7 +27,9 @@ Kapag na-review mo na ang iyong sambahayan at nagawa mo na ang anumang kinakaila
 
 Ayun lang ang kailangan. Naitala na ang attendance ng iyong pamilya.
 
-Kung may sinumang napili mo na ang nag-check in para sa serbisyong ito ngayong araw, unang lilitaw ang isang **Already Checked In** na window at ipapakita nito ang kanilang pangalan. I-tap ang **Check In Again** para i-save ang bago nilang pinili ng grupo, o ang **Cancel** para bumalik sa screen ng sambahayan.
+Kung may sinumang napili mo na ang nag-check in para sa serbisyong ito ngayong araw, unang lilitaw ang isang **Already Checked In** na window at ipapakita nito ang kanilang pangalan. I-tap ang **Check In Again** para i-save ang bago nilang pinili ng grupo, o ang **Cancel** para bumalik sa screen ng sambahayan. Ang muling pag-check in ay ina-update ang check-in na mayroon na sila sa halip na magdagdag ng pangalawa.
+
+Ang batang nasundo na ay babalik na walang napiling kuwarto. Kung babalik sila, pumili ng kuwarto para muli silang i-check in. Nananatili sa talaan ang naunang check-in at pagsundo.
 
 ## Punong Kuwarto at Ratio ng Boluntaryo {#full-rooms-and-volunteer-ratios}
 

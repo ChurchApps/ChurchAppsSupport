@@ -38,7 +38,7 @@ Lorsque votre église active les inscriptions pour un événement, vous pouvez v
 6. Cliquez sur **Continuer**. Si vous êtes connecté et déjà inscrit à cet événement, vous verrez plutôt « Vous êtes déjà inscrit à cet événement. » ; consultez [Mes inscriptions](./my-registrations.md) pour voir ou modifier votre inscription.
 
 :::info
-Si l'événement a une limite de capacité, une barre de progression indique le nombre de places restantes. Si l'événement est complet et que votre église a activé une liste d'attente, vous pouvez tout de même finaliser votre inscription pour rejoindre la liste d'attente — voir [Rejoindre une liste d'attente](#joining-a-waitlist) ci-dessous.
+Si l'événement a une limite de capacité, une barre de progression indique le nombre de places restantes. Chaque personne occupe une place. Si votre groupe est plus nombreux que les places restantes, retirez quelqu'un pour continuer ; lorsque l'événement a une liste d'attente, votre groupe entier s'y inscrit ensemble. Si l'événement est complet et que votre église a activé une liste d'attente, vous pouvez tout de même finaliser votre inscription pour rejoindre la liste d'attente — voir [Rejoindre une liste d'attente](#joining-a-waitlist) ci-dessous.
 :::
 
 ## Étape 2 : Ajouter des membres de la famille {#step-2-add-family-members}

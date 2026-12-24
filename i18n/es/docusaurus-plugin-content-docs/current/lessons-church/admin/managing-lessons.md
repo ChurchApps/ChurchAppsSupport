@@ -29,7 +29,7 @@ Las lecciones son sesiones de enseñanza individuales dentro de un estudio. Cada
    - **Orden** -- Posición dentro del estudio.
    - **Nombre de la lección** -- Obligatorio. La etiqueta corta, normalmente "Lección 1", "Lección 2", etc.
    - **Título** -- El título descriptivo, como "Jesús alimenta a 5.000". Las tarjetas de lección muestran ambos.
-   - **Slug de URL** -- Escriba un slug y haga clic en **Verificar** antes de guardar. La dirección completa de la lección se muestra una vez verificada.
+   - **URL Slug** -- Escriba un slug y haga clic en **Verificar** antes de guardar. La dirección completa de la lección se muestra una vez verificada. Si otra lección ya usa el slug, una advertencia la nombra; cambie el slug, o presione **Guardar** de nuevo para conservarlo.
    - **Descripción** -- Texto de catálogo para los maestros que navegan por lessons.church. Se muestra en la tarjeta de la lección y debajo del título en la página de la lección.
    - **Copia para llevar a casa** -- Vea más abajo.
    - **URL de incrustación de video** -- Dirección de incrustación opcional del tráiler.

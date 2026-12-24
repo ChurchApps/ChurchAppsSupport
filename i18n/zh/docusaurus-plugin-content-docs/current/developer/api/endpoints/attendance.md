@@ -121,7 +121,7 @@ Authorization: Bearer <token>
 
 | 方法 | 路径 | 认证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View or group member | 列出所有会话。可使用 `?groupId=` 筛选（包含名称）。若没有 Attendance.View 权限，调用者必须传入其所属或所负责小组的 `groupId` |
+| GET | `/` | JWT | Attendance.View or group member | 列出所有会话。可使用 `?groupId=` 筛选（包含名称），或使用 `?serviceTimeId=&date=` 筛选某一天的某个礼拜时段（`date` 为 `YYYY-MM-DD`，否则返回 `400`；传入 `groupId` 时忽略此项）。若没有 Attendance.View 权限，调用者必须传入其所属或所负责小组的 `groupId` |
 | GET | `/:id` | JWT | Attendance.View | 按 ID 获取会话 |
 | POST | `/` | JWT | Attendance.Edit or Group Leader | 创建或更新会话。小组负责人可保存其所负责小组的会话 |
 | DELETE | `/:id` | JWT | Attendance.Edit | 删除会话 |
@@ -139,11 +139,11 @@ Authorization: Bearer <token>
 | GET | `/` | JWT | Attendance.View | 列出所有访问记录。可使用 `?personId=` 筛选 |
 | GET | `/:id` | JWT | Attendance.View | 按 ID 获取访问记录 |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 加载某服务中指定人员的签到数据。返回包含最近一次记录日期的访问会话的访问记录 |
-| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 今天尚未签退的访问记录，针对以逗号分隔的人员 ID 列表。每条记录包含其 `visitSessions`，每个访问会话都包含其 `session`。`peopleIds` 为空时返回 `400` |
-| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 今天尚未签退且带有安全码 `code`（不区分大小写）的访问记录，包含 `visitSessions` 及其 `session`。用于签退时查找使用同一安全码签到的所有人 |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 当前访问记录（参见[下文](#current-visits)），针对以逗号分隔的人员 ID 列表，且尚未签退。每条记录包含其 `visitSessions`，每个访问会话都包含其 `session`。`peopleIds` 为空时返回 `400` |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 当前访问记录（参见[下文](#current-visits)），尚未签退且带有安全码 `code`（不区分大小写），包含 `visitSessions` 及其 `session`。签退时用于查找使用同一安全码签到的所有人 |
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | 访问记录所属人员的家庭中的成年人（角色不是 `Child` 的家庭成员）：`[{ personId, name, mobilePhone }]`。找不到该访问记录时返回 `[]` |
 | POST | `/` | JWT | Attendance.Edit | 创建或更新访问记录 |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | 提交签到数据。创建或更新访问记录及访问会话，并删除过期记录。返回 `{ streaks, securityCode }`：`streaks` 将 `peopleIds` 中的每个人员 ID 映射为其截至本周（含本周）的连续出勤周数，`securityCode` 是本批次的 4 个字符安全码（若重新签到的请求将该码回传，则这些人员今天已持有的安全码会保留） |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | 提交签到数据。就地更新该家庭当天的访问记录，新增、修改和删除访问会话，使其与提交的内容一致。已签退的访问记录永远不会被修改。仅对新增的出勤触发 `attendance.recorded`。返回 `{ streaks, securityCode }`：`streaks` 将 `peopleIds` 中的每个人员 ID 映射为其截至本周（含本周）的连续出勤周数，`securityCode` 是本批次的 4 个字符安全码（若重新签到的请求将该码回传，则这些人员今天已持有的安全码会保留） |
 | GET | `/availability?serviceId=` | JWT 或站点密钥 | Attendance.Checkin 或 Attendance.Edit | 服务时间所安排的每个小组的房间状态：`[{ id, closed, full }]`。当小组设有容量，且所有服务中今日有效的签到人数达到该容量时，`full` 为 true。签到亭房间选择器每 30 秒轮询一次。缺少 `serviceId` 时返回 `400` |
 | GET | `/station?serviceId=&date=` | JWT | Attendance.View 或 Attendance.Edit | 某一天某场礼拜的实时监督数据（`date` 为 `YYYY-MM-DD`，默认为今天）：`{ rooms, times, visits, date, today }`。每个房间为 `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`，其中 `total` 和 `volunteers` 统计该小组在所有服务中今日有效的签到人数。`visits` 包含当天该场礼拜的每次到访（无论是否已签出），按最新排序，包含 `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` 及其 `visitSessions`；安全码从不包含在内。支持 B1Admin 的 **Live Check-in**。缺少 `serviceId` 或日期格式错误时返回 `400` |
 | POST | `/correct` | JWT | Attendance.Edit | 更改今日有效到访的签到类型。请求体：`{ visitId, personId, from, to }`，其中 `from` 和 `to` 为 `member`、`guest` 或 `volunteer` 中两个不同的值（未设类型的到访视为 `member`）。返回 `{ corrected: true }`。若到访已不再有效或其类型不是 `from`，返回 `409` |
@@ -202,6 +202,10 @@ Authorization: Bearer <token>
 ```
 
 如果目标服务时间设有签到时间表且其时间窗口已关闭（按与 `checkinOpen` 相同的校区优先时区顺序计算），则不会保存任何数据，响应为 `409 { "error": "notOpen", "groups": [{ "groupId", "groupName", "reason": "notOpen" }] }`。容量和志愿者比例超限同样返回 409（`error: "capacity"` 或 `"ratio"`）。某人今天已持有的会话（每次签到时重新提交）会跳过时间窗口检查，因此家庭成员可以在之前某个服务时间的窗口关闭后，仍然添加一个开放中的服务时间。
+
+### 哪些访问记录算作当前 {#current-visits}
+
+签到路由中的“今天”是礼拜举行地的日历日期（先取校区时区，其次取教会时区），而非服务器的日期。仍未签退的访问记录在签到后 12 小时内也算作当前，以便孩子可以在跨过午夜的活动结束后接走。
 
 ## 访问会话
 

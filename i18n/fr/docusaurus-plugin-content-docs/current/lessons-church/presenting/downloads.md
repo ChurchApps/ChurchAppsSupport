@@ -33,7 +33,7 @@ Toutes les leçons n'incluent pas l'ensemble de ces documents. Les documents dis
 ## Où trouver les téléchargements {#where-to-find-downloads}
 
 1. Ouvrez la leçon et choisissez le **Lieu** de votre salle.
-2. Dans la barre latérale, repérez le titre **Téléchargements**. Chaque entrée est un ensemble (un fichier zip, par exemple « Médias de la leçon 1 » ou « Imprimables ») ou une vidéo, avec une icône de téléchargement.
+2. Dans la barre latérale, repérez le titre **Téléchargements**. Chaque entrée est un ensemble (un fichier zip, par exemple « Médias de la leçon 1 » ou « Imprimables ») ou une vidéo, avec une icône de téléchargement. Les ensembles indiquent leur taille.
 3. Cliquez sur une entrée pour la télécharger. Décompressez les ensembles pour accéder aux fichiers individuels.
 
 La liste couvre les fichiers qu'utilise réellement cette leçon. Les fournisseurs rattachent certains ensembles à une étude ou à un programme entier ; ceux-ci apparaissent sous chaque leçon qui s'en sert. Vous ne trouverez donc pas d'espace distinct de téléchargements sur les pages de programme ou d'étude.

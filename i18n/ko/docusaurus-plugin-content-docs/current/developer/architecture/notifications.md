@@ -72,7 +72,7 @@ createNotifications(
 | 0 | **앱 내 / 소켓** | `in_app` 게이트를 먼저 확인합니다. 억제된(음소거된) 경우 행을 `isNew=false`로 저장하고 전달을 완전히 멈춥니다. 소켓 ping도, 배지도, 추가 에스컬레이션도 없습니다. 그렇지 않으면 서버는 그 사람의 `alerts` 룸에 열려 있는 소켓 연결을 찾아 `notification`(또는 `privateMessage`) 프레임을 보냅니다. 일반 알림은 소켓 전달이 성공하면 여기서 사슬이 멈추며, 30분 타이머가 읽지 않은 항목을 다시 확인하고 나중에 에스컬레이션합니다. 직접 메시지는 소켓에서 절대 멈추지 않습니다. 설치된 PWA는 백그라운드에서 알림 소켓을 열어 둘 수 있으며, 그러면 OS 수준의 푸시가 억제되기 때문입니다. |
 | 1 | **푸시** | `allowPush` / 카테고리 수신 거부 / 조용한 시간으로 게이트됩니다. 사람의 `devices` 행에서 찾은 Expo 푸시 토큰과 웹 푸시 구독 모두에 보내며, 엔드포인트 기준으로 중복을 제거하고 오래된 토큰을 정리합니다. |
 | 2 | **이메일** | `emailFrequency`와 카테고리 수신 거부로 게이트됩니다. 즉시 발송(`emailImmediate`)은 바로 렌더링하고 `deliveryLogs` 행을 씁니다. 그 밖의 경우 알림은 아래에 설명하는 일괄 요약을 위해 대기 상태로 남습니다. |
-| — | **sms** | 에스컬레이션 사다리의 레벨이 아닙니다. 게이트가 적용되는 유일한 SMS 생산자는 알림 엔진입니다. 정의의 `channels`에 `sms`가 포함되면 `ReminderEngine.sendSms()`가 푸시/이메일 알림 **외에** 각 수신자에게 문자를 보냅니다([문자 알림](#text-reminders) 참고). 일괄 문자(`TextingController` / `@churchapps/texting`), 섬김 개요의 **자원봉사자에게 문자** 발송(`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), 워크플로의 **문자 보내기** 단계 동작(`StepActionHelper.sendText` → `sendPersonText`)은 모두 교회의 제공업체를 통해 직접 문자를 보냅니다. 따라서 알림 설정과 조용한 시간은 적용되지 않으며, 사람의 `optedOut` 플래그만 존중됩니다. |
+| — | **sms** | 에스컬레이션 사다리의 레벨이 아닙니다. 게이트가 적용되는 유일한 SMS 생산자는 알림 엔진입니다. 정의의 `channels`에 `sms`가 포함되면 `ReminderEngine.sendSms()`가 푸시/이메일 알림 **외에** 각 수신자에게 문자를 보냅니다([문자 알림](#text-reminders) 참고). 일괄 문자(`TextingController` / `@churchapps/texting`), 섬김 개요의 **자원봉사자에게 문자** 발송(`MatrixTextHelper` → `MessagingModuleGateway.sendPersonText`), 워크플로의 **문자 보내기** 단계 동작(`StepActionHelper.sendText` → `sendPersonText`)은 모두 교회의 제공업체를 통해 직접 문자를 보냅니다. 따라서 알림 설정과 조용한 시간은 적용되지 않으며, 사람의 `smsOptedOut` 플래그만 존중됩니다. |
 
 소켓이나 푸시 단계에 남은 읽지 않은 알림은 30분 타이머(`NotificationHelper.escalateDelivery`)가 에스컬레이션합니다. 일괄 이메일은 `NotificationHelper.sendEmailNotifications(frequency)`가 보내며, 각 사람의 `emailFrequency` 설정에 따라 움직입니다. `individual`은 30분 타이머에서, `daily`는 야간 타이머에서 실행됩니다. (`weekly`도 유효한 설정 값이지만, 아직 전용 일괄 실행은 없습니다.)
 
@@ -99,13 +99,13 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 정의의 `channels`에 `sms`가 포함되면, 푸시/이메일 알림이 만들어진 뒤 같은 새 수신자에 대해 `scan()`이 `ReminderEngine.sendSms()`를 호출합니다. 문자는 구성원마다 동의해야 합니다.
 
 - 각 수신자는 `PreferenceGateHelper.evaluate(..., "sms", ...)`를 거치므로, `allowSms`가 켜져 있어야 합니다(기본값은 꺼짐이며, B1App의 **문자 메시지** 스위치에서 설정합니다). 또한 카테고리의 `sms` 채널이 꺼짐으로 재정의되어 있으면 안 됩니다. `event_reminders`, `serving_schedule`, `tasks`는 `defaultChannels`와 `allowedChannels` 모두에 `sms`를 나열합니다.
-- `mobilePhone`이 없거나 `optedOut`이 설정된 사람은 억제됩니다. 교회에 문자 제공업체가 없다면, 나머지 일괄 발송은 `no_provider` 사유로 억제됩니다.
+- `mobilePhone`이 없거나 `smsOptedOut`이 설정된 사람은 억제됩니다. 교회에 문자 제공업체가 없다면, 나머지 일괄 발송은 `no_provider` 사유로 억제됩니다.
 - 본문은 `ReminderEngine.smsBody()`가 만듭니다. `"<교회 이름>: <메시지> Reply STOP to opt out."` 형식이며, 한 개의 160자 세그먼트로 잘립니다.
 - 수신자마다 `channel: "sms"`인 `reminderSentLog` 행이 하나씩 생기며, 상태는 `sent` / `suppressed` / `failed` 중 하나입니다. 이 행은 푸시/이메일 행과 따로 키가 매겨지므로, 문자가 실패해도 푸시나 이메일이 다시 발송되지 않습니다.
 
 편집기는 `GET /messaging/texting/status`가 `{ enabled: true }`를 반환할 때(교회의 첫 번째 문자 제공업체가 활성화되어 있을 때)만 **문자** 옵션을 보여 줍니다.
 
-**STOP 수신 거부.** `POST /messaging/texting/inbound/:churchId/:token`은 교회가 제공업체에 붙여넣는 익명 웹훅입니다(B1Admin은 문자 설정에서 `GET /messaging/texting/inboundUrl`의 URL을 보여 줍니다). 토큰은 교회 ID의 HMAC입니다(`SmsOptOutHelper.token`). `SmsOptOutHelper.parse`는 Twilio 스타일의 폼 필드와 Clearstream/TextInChurch 스타일의 JSON을 모두 받습니다. 답장이 정확히 통신사 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) 중 하나라면, 휴대폰 번호가 일치하는 교회 내 삭제되지 않은 모든 사람의 `people.optedOut = true`, `allowSms = false`가 됩니다. 다른 답장은 확인만 하고 무시합니다.
+**STOP 수신 거부.** `POST /messaging/texting/inbound/:churchId/:token`은 교회가 제공업체에 붙여넣는 익명 웹훅입니다(B1Admin은 문자 설정에서 `GET /messaging/texting/inboundUrl`의 URL을 보여 줍니다). 토큰은 교회 ID의 HMAC입니다(`SmsOptOutHelper.token`). `SmsOptOutHelper.parse`는 Twilio 스타일의 폼 필드와 Clearstream/TextInChurch 스타일의 JSON을 모두 받습니다. 답장이 정확히 통신사 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) 중 하나라면, 휴대폰 번호가 일치하는 교회 내 삭제되지 않은 모든 사람의 `people.smsOptedOut = true`, `allowSms = false`가 됩니다. (`people.optedOut`은 다른 플래그입니다. 교인 디렉터리에서 사람을 숨깁니다.) 다른 답장은 확인만 하고 무시합니다.
 
 내부 이벤트 버스는 야간 확장을 기다리지 않고 엔티티 변경에 반응합니다. 콘텐츠 이벤트(웹훅 디스패처를 통해)와 계획/할 일 업데이트 이벤트는 영향을 받은 엔티티에 대해 즉시 재확장이나 취소를 트리거합니다. 계획 업데이트는 그 계획 유형에 연결된 범위 정의도 다시 확장합니다.
 
@@ -156,6 +156,26 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 계획은 `workflowType = "assignmentConfirmation"` 워크플로(`plans.confirmationWorkflowId`)에 가입할 수 있습니다. 게시/알림은 배정마다 개별 알림을 보내는 대신 `POST /doing/plans/:id/issueRequests`를 호출합니다. 새로 생긴 미확정 배정마다 `notified` + `confirmationWorkflowId`와 워크플로 카드 하나(`tasks.assignmentId`, 고유한 `followupKey`)가 생깁니다. 카드는 앱 전용 알림(`appOnly: true`, 푸시/이메일 에스컬레이션 없음)을 보낸 다음, 워크플로의 `sendAssignmentRequest` 동작을 실행합니다. 이 동작은 `MessagingModuleGateway.sendServingWorkflowMessage`를 거칩니다. 이메일은 `NotificationHelper.sendWorkflowEmail`(설정 게이트 + `ChurchEmailLimiter`, `workflowEmail`로 계량됨)을 통해 보내고, SMS는 `allowSms`와 `serving_schedule` 카테고리 게이트가 모두 켜져 있을 때만 `sendPersonText`로 보냅니다. 수락/거절(이벤트 버스의 `assignment.updated`)은 카드를 닫습니다. 30분 타이머(`AssignmentWorkflowHelper.processPending`)는 놓친 시작과 이벤트를 복구하고, 후속 마감일까지 응답하지 않은 요청은 리더 검토 할 일로 바꿉니다. 전체 수명 주기는 `Api/docs/assignment-confirmation-workflows.md`를 참고하세요.
 
+### 자원봉사 요청 {#volunteer-requests}
+
+`POST /doing/plans/:id/sendRequests`는 `VolunteerRequestHelper`를 통해, 아직 요청받지 않은 게시된 계획의 모든 사람에게 알림을 보냅니다. 계획을 편집할 수 있는 사람(Plans > Edit 권한 또는 계획 사역의 구성원)은 누구나 호출할 수 있으며, 메시징 권한은 필요하지 않습니다. 각 사람은 자신의 모든 자리를 나열하는 알림 한 건을 받으며, 거절한 사람은 건너뜁니다. 확인 워크플로가 있는 계획은 대신 `issueRequests`를 사용합니다.
+
+### 설치된 B1 Admin 앱의 직원 알림 {#staff-alerts-in-the-installed-b1-admin-app}
+
+`appName: "B1AdminPwa"`로 등록된 기기는 설치된 B1 Admin 앱에 속합니다. 이 기기들은 B1 Admin으로 연결되거나 작업이나 양식에 관한 알림만 받으며, 구성원 대상 공지는 결코 가지 않습니다. 같은 브라우저가 두 앱 모두에 등록되어 있으면, 사람은 알림을 한 번만 받습니다.
+
+### 토요일 화면 점검 {#saturday-screen-check}
+
+`ScreenReadinessHelper`는 교회 시간 기준 토요일 오전 9시부터 오후 8시 사이에, 일요일 준비가 안 된 화면을 나열하는 선택 제공 이메일을 보냅니다. 30일 넘게 꺼져 있던 TV는 제외됩니다. 수신자는 [`/doing/screenReadiness`](../api/endpoints/doing.md#screen-readiness)에서 관리되는 교회 설정에 저장됩니다.
+
+## 그룹 이메일 및 문자 발송 {#group-sends}
+
+직원이 그룹이나 목록에 작성한 메시지는 `createNotifications()`가 아니라 `GroupSendHelper`를 거칩니다. 수신자는 먼저 `success`가 null인 `deliveryLogs` 행으로 저장되며, `scheduledNotifications`에 작업 행도 함께 저장됩니다. 그런 다음 요청은 최대 10초 동안 발송하고, 1분 타이머의 `GroupSendHelper.processDue`가 남은 것을 이어서 처리합니다.
+
+- **절대 두 번 보내지 않음.** 메시지가 나가기 전에 행에 표시가 됩니다. 작업자가 중간에 죽으면, 그 행은 다시 보내지지 않고 실패로 기록됩니다. 24시간 후에도 대기 중인 것은 실패로 표시됩니다.
+- **연속 클릭.** 클라이언트는 **Send**를 누를 때마다 `sendKey`를 보내며, 반복된 요청은 첫 번째 작업의 진행 상황을 반환합니다.
+- **수신 거부.** 모든 그룹 이메일에는 **Unsubscribe** 링크와 원클릭 `List-Unsubscribe` 헤더가 있습니다. 이를 사용하면 `group_email` 범주의 이메일 채널이 꺼집니다(`GroupEmailOptOutHelper`). 다른 알림은 영향을 받지 않습니다. 수신을 거부한 사람은 `optedOutCount`에 집계되고 건너뜁니다.
+
 ## 교회가 작성한 이메일 한도 {#church-authored-email-limits}
 
 교회가 작성한 내용의 이메일은 ChurchApps의 공용 SES 식별자에서 발송되므로, `Api/src/shared/helpers/ChurchEmailLimiter.ts`가 교회별로 계량합니다. 네 가지 경로가 이것을 호출합니다. 그룹/템플릿 발송(`EmailTemplateController`, 콘텐츠 유형 `email`), 양식 후속 이메일(`FormSubmissionController`, `formFollowUp`), 워크플로 **이메일 보내기** 동작(`churchAuthored`, `workflowEmail`로 `NotificationHelper`), 섬김 확인 요청 이메일(`NotificationHelper.sendWorkflowEmail`, `workflowEmail`)입니다. 시스템 메일(인증 코드, 영수증, 알림)과 역할 및 그룹 초대(`UserController.sendInviteEmail`, 고정 템플릿)는 계량되지 않습니다.
@@ -172,7 +192,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 | 타이머 | 일정 | 실행 내용 |
 |-------|----------|----------|
 | 30분 타이머 | 30분마다 | 읽지 않은 알림 에스컬레이션, `individual` 빈도 요약 이메일 발송, 기한이 된 알림 발생 발송(`ReminderEngine.scan`), 승인 요약, 기한이 된 자동화 실행 |
-| 1분 타이머(`timerWebhooks`) | 매분 | 기한이 된 예약 푸시 알림 발송(`ScheduledNotificationHelper.dispatchDue`, 작업 `scheduledNotifications`) |
+| 1분 타이머(`timerWebhooks`) | 매분 | 기한이 된 예약 푸시 알림 발송(`ScheduledNotificationHelper.dispatchDue`, 작업 `scheduledNotifications`); 끝나지 않은 그룹 이메일과 문자 계속 발송(`GroupSendHelper.processDue`) |
 | 야간 타이머 | 05:00 UTC | 그룹 출석 알림, 반복 스트리밍 서비스 진행, 자동 갱신 목록 새로 고침, 다음 범위까지 알림 발생 확장(`ReminderEngine.expandAll`), `daily` 빈도 요약 이메일 발송 |
 
 로컬에서는 `Api` 프로젝트에서 `npm run timer:30min`과 `npm run timer:midnight`으로 같은 로직을 필요할 때 실행할 수 있습니다.
@@ -185,6 +205,7 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 | 공유 진입점 | `Api/src/shared/helpers/NotificationService.ts` |
 | 거래성 문 | `Api/src/shared/helpers/TransactionalEmailHelper.ts`, 린트 규칙 `Api/tools/eslint-rules/email-door.cjs` |
 | 교회 이메일 한도 | `Api/src/shared/helpers/ChurchEmailLimiter.ts`, `Api/src/lambda/ses-feedback-handler.ts`, `Api/src/modules/messaging/repositories/DeliveryLogRepo.ts` |
+| 그룹 발송 | `Api/src/modules/messaging/helpers/GroupSendHelper.ts`, `GroupEmailOptOutHelper.ts` |
 | 알림 엔진 | `Api/src/modules/messaging/helpers/ReminderEngine.ts`, `ReminderBootstrap.ts`, `helpers/adapters/*`, `controllers/ReminderController.ts` |
 | 문자 / STOP 수신 거부 | `Api/src/modules/messaging/helpers/SmsOptOutHelper.ts`, `controllers/TextingController.ts`(`/status`, `/inboundUrl`, `/inbound/:churchId/:token`), `Api/src/modules/doing/helpers/MatrixTextHelper.ts`(섬김 개요 **자원봉사자에게 문자**) |
 | 알림 리포지토리 | `Api/src/modules/messaging/repositories/ReminderDefinitionRepo.ts`, `ReminderOccurrenceRepo.ts`, `ReminderSentLogRepo.ts` |

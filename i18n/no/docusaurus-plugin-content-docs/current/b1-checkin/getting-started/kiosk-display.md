@@ -69,7 +69,7 @@ Kiosken laster ned innstillingene for logo, farger, bakgrunn og hvilemodus når 
 
 Kiosken viser skjermene sine på **nettbrettets språk**. Det finnes ingen språkinnstilling inne i appen; endre den i nettbrettets systeminnstillinger og åpne appen på nytt.
 
-Støttede språk er kinesisk, engelsk, filippinsk (tagalog), fransk, tysk, hindi, italiensk, koreansk, norsk, portugisisk, russisk og spansk. Et nettbrett som er satt til et annet språk, viser engelsk.
+Støttede språk er kinesisk, tsjekkisk, nederlandsk, engelsk, filippinsk (tagalog), fransk, tysk, hindi, italiensk, koreansk, norsk, portugisisk, russisk, spansk, swazi og svensk. Et nettbrett som er satt til et annet språk, viser engelsk.
 
 Noen ting å vite:
 

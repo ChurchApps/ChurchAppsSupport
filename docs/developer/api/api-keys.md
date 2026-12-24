@@ -73,7 +73,7 @@ If you'll use the key to register webhooks (e.g. for a Zapier integration), the 
 
 ## Using a Key
 
-Same as any bearer token — every authenticated endpoint accepts API keys exactly as it accepts JWTs:
+Same as any bearer token. Authenticated endpoints accept API keys just as they accept JWTs, except for [account routes that need a real sign-in](./endpoints/authentication.md#session-only-routes), such as changing a password or approving a connected app:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ A request whose key has insufficient scopes responds **403 Forbidden** with the 
 
 ## Managing Keys via the API
 
-All endpoints are under the Membership module's `/membership/apiKeys` path and require a JWT (not an API key) from a church admin with **Edit Settings**.
+All endpoints are under the Membership module's `/membership/apiKeys` path and require **Edit Settings**. A credential that is limited by scopes can't create a key with more access than it has itself (403).
 
 | Method & Path | Purpose |
 |---|---|

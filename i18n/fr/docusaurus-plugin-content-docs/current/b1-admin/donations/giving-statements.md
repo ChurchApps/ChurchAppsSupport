@@ -112,6 +112,10 @@ Chaque relevé énumère chaque don avec sa date, son mode de paiement, son fond
 
 Pour indiquer une affectation sur le relevé, saisissez-la comme **Mémo** du don lors de [l'enregistrement du don](recording-donations.md), ou attribuez-lui son propre [fonds](funds.md) si vous souhaitez en obtenir le total séparément.
 
+## Dons en nature sur les relevés {#in-kind-gifts}
+
+Un don en nature [enregistré sans montant](recording-donations.md#in-kind-gifts) figure avec son article dans la colonne **Méthode** (« En nature - Piano droit ») et une cellule **Montant** vide. Il n'ajoute rien au **Total des contributions**, et un fonds n'ayant reçu que de tels dons est exclu de la **Répartition par fonds**. Les reçus d'un seul don et le relevé qu'un membre imprime dans B1.church fonctionnent de la même manière. Dans les fichiers CSV de l'archive ZIP, le montant vaut 0 et l'article figure dans la colonne `methodDetails`. Un don en nature enregistré avec un montant affiche ce montant et entre dans les totaux.
+
 ## Formats de reçus pour le Canada, l'Australie et la Nouvelle-Zélande {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Les églises situées hors des États-Unis peuvent faire passer le relevé à la mise en page officielle de reçu de leur pays. Ouvrez les [paramètres des relevés](#statement-settings) et réglez le **Format du relevé** (qui commence sur **Standard**) sur **Canada - reçu officiel de l'ARC**, **Australie** ou **Nouvelle-Zélande**, puis remplissez les champs de ce format : votre numéro d'enregistrement (**Numéro d'enregistrement ARC**, **ABN** ou **Numéro d'enregistrement d'organisme de bienfaisance NZ**), l'**Adresse de l'organisation**, le **Nom du signataire autorisé** et, pour le Canada, la **Ville de délivrance**. Cliquez sur **Enregistrer**.

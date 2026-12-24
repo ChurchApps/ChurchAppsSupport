@@ -80,7 +80,7 @@ Die Symbole in jeder Zeile hängen von Ihrem Anbieter ab:
 - **Pausieren** / **Fortsetzen** – nur bei Stripe. Pausieren stoppt die Belastungen, bis Sie fortsetzen; eine pausierte Gabe ist als **Pausiert** markiert. Beide Aktionen verlangen eine Bestätigung.
 - **Beenden** (Papierkorb) – für jeden Anbieter verfügbar. Bestätigen Sie „Möchten Sie diese wiederkehrende Spende wirklich beenden?“, dann wird der Zeitplan beim Anbieter beendet und aus der Liste entfernt.
 
-Das Ändern, Pausieren oder Beenden einer wiederkehrenden Gabe einer anderen Person erfordert **Spenden bearbeiten**. Zeitpläne von Kingdom Funding und Paystack lassen sich beenden, aber nicht bearbeiten oder pausieren. Ein Stripe-Zeitplan, den Stripe selbst nach wiederholt fehlgeschlagenen Belastungen beendet, verschwindet ebenfalls aus dieser Liste; siehe [Fehlgeschlagene wiederkehrende Gaben](failed-gifts.md).
+Das Ändern, Pausieren oder Beenden einer wiederkehrenden Gabe einer anderen Person erfordert **Spenden bearbeiten**. Zeitpläne von Kingdom Funding und Paystack lassen sich beenden, aber nicht bearbeiten oder pausieren. Ein Stripe-Zeitplan, den Stripe selbst nach wiederholt fehlgeschlagenen Belastungen beendet, verschwindet ebenfalls aus dieser Liste; siehe [Fehlgeschlagene Gaben](failed-gifts.md).
 
 ## Zahlungsmethoden eines Spenders verwalten {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Eine Karte oder ein Bankkonto, mit dem eine aktive wiederkehrende Gabe des Spend
 
 - [Spenden erfassen](recording-donations.md) – Bar-, Scheck- und Sachspenden erfassen, einschließlich **Gabe erfassen** aus dem Personendatensatz
 - [Spendenbescheinigungen](giving-statements.md) – Jahresbescheinigungen für jeden Spender und was eine Bescheinigung enthält
-- [Fehlgeschlagene wiederkehrende Gaben](failed-gifts.md) – wiederkehrende Belastungen, die der Zahlungsanbieter nicht einziehen konnte
+- [Fehlgeschlagene Gaben](failed-gifts.md) – wiederkehrende Belastungen, die der Zahlungsanbieter nicht einziehen konnte
 - [Einrichtung der Online-Spenden](online-giving-setup.md) – einen Anbieter verbinden, damit Mitglieder online geben können
 - [Spendenverlauf in B1.church](../../b1-church/giving/donation-history.md) – was der Spender auf seiner eigenen Seite Geben sieht

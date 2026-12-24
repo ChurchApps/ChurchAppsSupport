@@ -104,7 +104,8 @@ Zapier создаёт свои веб-хуки здесь, когда вы вк�
 | Groups | `group.created`, `group.updated`, `group.destroyed` |
 | Group members | `group.member.added`, `group.member.removed`, `group.member.requested` (кто-то просит добавить его в группу) |
 | Households | `household.created`, `household.updated`, `household.destroyed` |
-| Donations | `donation.created`, `donation.updated` |
+| Donations | `donation.created`, `donation.updated`, `donation.completed` (ожидающее пожертвование зачислено), `donation.refunded` |
+| Регулярные пожертвования | `subscription.created`, `subscription.cancelled` |
 | Attendance | `attendance.recorded`, `attendance.checkout` |
 | Sessions | `session.created` |
 | Forms | `form.submission.created` |

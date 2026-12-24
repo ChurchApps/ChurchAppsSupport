@@ -47,6 +47,8 @@ I provider collegati hanno fino a tre azioni:
 - **Aggiorna** - Rinnova l'accesso del provider e conferma con un messaggio di stato. Mostrato solo per gli account collegati
 - **Scollega** - Disconnetti l'account dopo la conferma. Le playlist che usano i suoi file restano invariate, ma gli schermi non possono scaricare quei file finché non lo ricolleghi
 
+Se un fornitore mostra **Accesso scaduto · riconnetti in modo che gli schermi possano continuare ad aggiornarsi**, clicca su **Riconnetti** e accedi di nuovo. Nel frattempo gli schermi continuano a riprodurre ciò che hanno già scaricato.
+
 I provider pubblici hanno solo **Sfoglia**, perché non c'è nessun accesso a cui collegarsi.
 
 :::info

@@ -15,7 +15,7 @@ Il check-out chiude il ciclo del check-in dei bambini: un genitore presenta il c
 <h4>Prima di Iniziare</h4>
 
 - Il check-out è disponibile sulle postazioni impostate sulla modalità **Check-in assistito** o **Check-out** nelle [Impostazioni di amministrazione](../getting-started/admin-settings.md#self-service-and-manned-stations) del chiosco
-- I bambini devono essere stati [controllati](./completing-checkin.md) oggi. L'etichetta di ritiro stampata con il codice di sicurezza è il modo più comune, ma il personale può anche trovare la famiglia tramite nome o telefono
+- I bambini devono essere stati [controllati](./completing-checkin.md) oggi, oppure nelle ultime 12 ore per un evento che va oltre la mezzanotte. L'etichetta di ritiro stampata con il codice di sicurezza è il modo più comune, ma il personale può anche trovare la famiglia tramite nome o telefono
 
 </div>
 
@@ -32,7 +32,7 @@ Se il genitore ha perso l'etichetta di ritiro o ha fatto il check-in senza stamp
 
 1. Nella schermata **Check Out**, tocca **Cerca per nome**.
 2. Inserisci almeno 2 lettere del cognome della famiglia e tocca **Cerca**. Per usare invece un numero di telefono, tocca **Usa numero di telefono** e inserisci almeno 4 cifre.
-3. Tocca una persona tra i risultati. Il chiosco trova tutti i membri del nucleo di quella persona che sono controllati oggi e non ancora sottoposti a check-out.
+3. Tocca una persona tra i risultati. Il chiosco trova tutti i membri del nucleo di quella persona che sono controllati e non ancora sottoposti a check-out.
 
 Se nessuno del nucleo è controllato, il chiosco mostra **Nessuno in questo nucleo è controllato al momento.** Tocca **Nuova ricerca** per riprovare, oppure **Inserisci codice** per tornare al tastierino dei codici.
 
@@ -54,9 +54,10 @@ La schermata di check-out chiede chi sta ritirando i bambini:
 
 - Le **persone di ritiro affidabili** del nucleo compaiono come schede toccabili con la loro foto e relazione -- tocca la persona che ti sta davanti.
 - Gli **adulti del nucleo** compaiono anche in una griglia di foto.
+- Le persone contrassegnate come **Non autorizzato** non vengono mai proposte in nessuna delle due liste.
 - **Altro** ti permette di digitare un nome (almeno 2 caratteri) per qualcuno che non è nell'elenco, poi tocca **Check Out**.
 
-Se un nome digitato corrisponde a qualcuno contrassegnato come **Non Autorizzato** per quel nucleo -- la corrispondenza tollera maiuscole, ordine delle parole e piccoli errori di battitura -- il chiosco blocca il check-out con un avviso **Non autorizzato al ritiro**: *Rick Sanders è segnalato come non autorizzato al ritiro. Segui la procedura di sicurezza per i bambini.* Un membro dello staff può scegliere **Ignora** per procedere comunque. Il record di presenza mostra poi la persona che ritira come "OVERRIDE: " seguito dal nome digitato e dall'ID della postazione o dell'account dello staff che lo ha registrato, così l'eccezione resta visibile in seguito. Una postazione condivisa non può dire quale volontario la stava usando, quindi segui la procedura della tua chiesa per annotare chi ha approvato un'eccezione.
+Se un nome digitato corrisponde a qualcuno contrassegnato come **Non Autorizzato** per quel nucleo -- la corrispondenza tollera maiuscole, ordine delle parole e piccoli errori di battitura, e funziona con qualsiasi alfabeto purché entrambi i nomi siano scritti nello stesso alfabeto -- il chiosco blocca il check-out con un avviso **Non autorizzato al ritiro**: *Rick Sanders è segnalato come non autorizzato al ritiro. Segui la procedura di sicurezza per i bambini.* Un membro dello staff può scegliere **Ignora** per procedere comunque. Il record di presenza mostra poi la persona che ritira come "OVERRIDE: " seguito dal nome digitato e dall'ID della postazione o dell'account dello staff che lo ha registrato, così l'eccezione resta visibile in seguito. Una postazione condivisa non può dire quale volontario la stava usando, quindi segui la procedura della tua chiesa per annotare chi ha approvato un'eccezione.
 
 Toccando una persona che ritira (oppure inserendo un nome in **Altro** e toccando **Check Out**) si apre **Conferma ritiro**, che elenca i bambini selezionati e *Ritira — Nome* (*Ignora • Ritira — Nome* dopo un'eccezione). Controlla i nomi rispetto alla persona davanti a te, poi tocca **Conferma check-out**, oppure **Annulla** per tornare indietro. Il chiosco mostra **Check-out effettuato con successo** e torna alla sua schermata iniziale: la schermata di ricerca su una postazione Check-in assistito, oppure la tastiera dei codici su una postazione Check-out. L'orario di check-out e il nome della persona che ritira vengono memorizzati nel record di presenza di ogni bambino, e il personale li vede in B1 Admin come **Check-out** e **Ritirato da**. Vedi [Dettagli del check-in](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

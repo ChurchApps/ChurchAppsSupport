@@ -1,6 +1,6 @@
 ---
 title: "Exportando dados"
-description: "Exporte pessoas para CSV, listas de membros de grupos ou um backup completo do banco de dados do B1 pelo B1 Admin, e veja o conteúdo do arquivo ZIP de exportação do B1."
+description: "Exporte pessoas para CSV, listas de membros de grupos ou um backup completo do banco de dados do B1 pelo B1 Admin, e veja o conteúdo do arquivo de backup do B1."
 ---
 
 # Exportando dados
@@ -47,27 +47,47 @@ Para uma exportação completa de todos os dados do B1 (não apenas das pessoas)
 2. Clique no link **Importar/Exportar** abaixo do nome da sua igreja, no topo do menu de configurações à esquerda.
 3. Em **Escolha uma fonte de dados**, clique no cartão **Banco de dados do B1**.
 4. Revise a prévia dos dados e clique em **Continuar para o destino**.
-5. Em **Enviar para**, clique em **B1 Export Zip** e depois em **Iniciar exportação**.
-6. Acompanhe o andamento da exportação até que todos os itens mostrem marcas de verificação verdes.
-7. O arquivo de exportação será baixado automaticamente. Procure o arquivo `B1Export` na pasta de downloads.
-8. Descompacte o arquivo para acessar os arquivos CSV individuais (como `people.csv`), que podem ser abertos no Excel, no Google Sheets ou no Numbers.
+5. Em **Dados a incluir**, deixe todas as caixas marcadas para um backup completo.
+6. Em **Enviar para**, clique em **B1 Backup** e depois em **Iniciar exportação**.
+7. Acompanhe o andamento da exportação até que todas as etapas estejam concluídas.
+8. O backup é baixado automaticamente como um único arquivo com a data no nome, por exemplo `B1Backup-2026-12-24.sqlite`. Procure-o na pasta de downloads.
 
-:::info
-O B1 Export Zip é um backup completo dos dados da sua igreja. Ele contém:
+:::warning
+O arquivo de backup não é criptografado. Ele contém dados de contato, registros de ofertas e quaisquer observações confidenciais que você possa ler. Guarde-o com o mesmo cuidado que seus registros de ofertas.
+:::
+
+### O que o backup contém {#b1-backup-contents}
 
 - pessoas (com fotos) e domicílios, incluindo os contatos de retirada dos domicílios
+- observações sobre pessoas
 - campi, cultos e horários de culto
 - grupos e membros dos grupos
 - fundos e doações, incluindo contribuições divididas entre vários fundos
+- campanhas e promessas de contribuição
+- ofertas recorrentes, apenas como registro
 - presença
 - formulários, perguntas, envios e respostas
 - campos personalizados e seus valores
 - listas salvas de pessoas
 
-Se a foto de uma pessoa não puder ser baixada ou lida durante a exportação, essa foto é ignorada e a exportação continua sem ela. Se qualquer outra parte dos seus dados não puder ser lida, o B1 Transfer mostra um erro em vez de criar um backup incompleto.
+Ele não contém logins, funções, formas de pagamento salvas, configurações da igreja e de pagamentos, mensagens, planos e escalas de culto, tarefas, calendários, páginas do site, arquivos enviados, grupos e formulários arquivados, nem listas privadas criadas por outras pessoas.
 
-Para restaurá-lo, escolha **B1 Import Zip** como origem e **Banco de dados do B1** como destino (veja [Importando dados](./importing-data.md)). Domicílios, contatos de retirada e listas salvas são recriados junto com as pessoas. Os filtros das listas salvas passam a apontar para os grupos, fundos, campi e campos personalizados restaurados.
+**O backup contém somente o que você tem permissão para ver.** Se a sua função não abrange algo, o B1 Transfer o lista em **Deixado de fora** antes de você exportar, e de novo quando o arquivo for aberto. Para um backup completo, peça a alguém com acesso total para fazê-lo. Uma foto que não puder ser baixada é ignorada e registrada no arquivo.
+
+### Restaurando um backup {#restoring-a-backup}
+
+Escolha **B1 Backup** como origem e **Banco de dados do B1** como destino (veja [Importando dados](./importing-data.md)). Núcleos familiares, contatos de retirada e listas salvas são recriados junto com as pessoas. Os filtros das listas salvas passam a apontar para os grupos, fundos, campi e campos personalizados restaurados. Algumas coisas voltam de forma diferente:
+
+- **Ofertas recorrentes nunca são importadas.** As programações existentes continuam rodando no provedor de pagamento. Doadores que mudarem para uma nova conta ou provedor da igreja precisam configurar a oferta novamente.
+- **Observações são restauradas** em nome da pessoa que fez a importação, com o autor original e a data original na primeira linha.
+
+:::info
+Exportações feitas antes de 23 de dezembro de 2026 eram arquivos zip de CSVs. Você ainda pode restaurá-las escolhendo **B1 Import Zip** como origem.
 :::
+
+### Obtendo planilhas em vez disso {#getting-spreadsheets-instead}
+
+O backup é um arquivo de banco de dados, então o Excel e o Google Sheets não conseguem abri-lo. Para arquivos que você pode abrir em uma planilha, escolha **Breeze Export Zip** (pessoas, eventos e ofertas), **Tithe.ly Export** (pessoas, grupos e ofertas) ou **CCB / Pushpay Export** (pessoas e ofertas) em **Enviar para**. Se você precisa apenas de pessoas, [exporte pela página Pessoas](#exporting-from-the-people-page).
 
 ## Exportando o registro de uma pessoa {#exporting-one-persons-record}
 

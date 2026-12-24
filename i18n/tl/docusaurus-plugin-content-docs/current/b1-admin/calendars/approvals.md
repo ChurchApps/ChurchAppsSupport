@@ -15,7 +15,7 @@ Ang Approvals page ang lugar kung saan sinusuri at inaaksyunan ng mga administra
 <h4>Bago Ka Magsimula</h4>
 
 - I-configure ang mga kuwarto o resource na may **Approval Group** sa [Rooms & Resources](./rooms-resources.md)
-- Kailangan mo ang **Edit Content** permission, o ang **Resolve Calendar Conflicts & Approvals** (parehong nasa **Content** section ng [Roles & Permissions](../settings/roles-permissions.md)). Kung walang **Edit Content**, hindi ipinapakita ang menu na **Calendars** -- buksan na lamang ang Approvals mula sa link ng mga nakabinbing approval sa **Dashboard** o sa approval email.
+- Kailangan mo ang **Edit Content** permission, o ang **Resolve Calendar Conflicts & Approvals** (parehong nasa **Content** section ng [Roles & Permissions](../settings/roles-permissions.md)). Kung walang **Edit Content**, ang menu na **Calendars** ay nagpapakita lamang ng mga pahinang mabubuksan ng iyong role, gaya ng **Approvals**.
 
 </div>
 

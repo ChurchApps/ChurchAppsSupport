@@ -81,6 +81,18 @@ Disse kontoene er bare for lokal bruk. Eksponer aldri utviklingsserveren mot int
 
 Stopp utviklingsserveren før du kjører en kommando som åpner de samme dataene. Bare én prosess kan bruke dem om gangen.
 
+## Hente et token for kommandolinjeverktøy {#cli-token}
+
+For å kalle det hostede API-et fra et skript eller en terminal, har Api-repoet en frittstående hjelper som logger deg inn via nettleseren og skriver ut et tilgangstoken. Den krever Node 20 eller nyere og ingen pakker.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Oppgi [omfangene](./api-keys.md#scopes) verktøyet ditt trenger, eller bruk `--full-access` for alt du kan gjøre i den kirken. Legg til `--no-browser` for å skrive ut innloggingslenken i stedet for å åpne den. Tokenet er en hemmelighet, så ikke skriv det til en logg eller en fil. For noe som kjører uten tilsyn, bruk en [API-nøkkel](./api-keys.md) i stedet.
+
 ## Utrulling
 
 Staging-miljøet er faset ut. API-et rulles ut til demomiljøet ved hver push til `main`, og til produksjon via den manuelle arbeidsflyten **Deploy Prod**. Begge oppdaterer databasearbeiderne først når en utgivelse endrer skjemaet. Se [API Deployment](../deployment/apis.md) for detaljer.

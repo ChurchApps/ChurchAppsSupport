@@ -27,8 +27,9 @@ Ginagawang full-screen na slideshow ng Presenter Mode ang media ng aralin. Bawat
 
 ## Paglipat sa Pagitan ng mga Item {#moving-between-items}
 
-- Pindutin ang **right arrow** key, o i-click ang arrow button sa kanang gilid ng screen, para pumunta sa susunod na video o slide.
-- Pindutin ang **left arrow** key, o i-click ang arrow button sa kaliwang gilid, para bumalik.
+- Pindutin ang **right arrow**, **Page Down**, o **Space** key, o i-click ang arrow button sa kanang gilid ng screen, para pumunta sa susunod na video o slide.
+- Pindutin ang **left arrow** o **Page Up** key, o i-click ang arrow button sa kaliwang gilid, para bumalik.
+- Panandaliang lumalabas ang iyong puwesto sa lesson at ang pangalan ng seksyon kapag gumalaw ka. Igalaw ang mouse para ibalik ang mga ito.
 - Sumusunod ang pagkakasunod sa aralin: bawat **Play** action mula sa unang seksyon hanggang sa huli, kasama ang bawat slide ng slideshow at anumang karagdagang worship video. Walang ibang bahagi ng aralin (script, note, instruksiyon) ang ipinapakita, kaya panatilihing bukas ang iyong script sa ibang device o sa papel.
 
 ## Pagtatapos ng Presentasyon {#ending-the-presentation}
@@ -36,7 +37,7 @@ Ginagawang full-screen na slideshow ng Presenter Mode ang media ng aralin. Bawat
 I-click ang button na **X** sa kanang itaas, o pindutin ang **Escape** para lumabas sa full screen. Parehong ibabalik ka nito sa pahina ng aralin.
 
 :::info
-Ang mga Vimeo video na minarkahan ng provider bilang looping (halimbawa, countdown o background loop) ay mauulit hanggang pindutin mo ang arrow key. Ang iba ay isang beses lamang na tumatakbo at pagkatapos ay naghihintay.
+Ang mga video na minarkahan ng provider bilang looping (halimbawa, countdown o background loop) ay mauulit hanggang pindutin mo ang arrow key. Ang iba ay isang beses lamang tumatakbo at pagkatapos ay naghihintay.
 :::
 
 ## Paggamit sa FreePlay {#using-with-freeplay}

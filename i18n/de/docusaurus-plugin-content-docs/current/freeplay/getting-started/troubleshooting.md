@@ -22,12 +22,32 @@ Dieser Bildschirm erscheint im [Planmodus](../plan-mode/index.md), wenn FreePlay
 Laden Sie die Inhalte der Woche herunter, solange das Gebäude eine gute Verbindung hat. Alles, was Sie herunterladen, spielt am Sonntag ohne Internet ab. Siehe [Downloads und Speicher](./downloads-and-storage.md).
 :::
 
+## „Can't connect to ...“ {#cant-connect}
+
+Wenn Sie einen Anbieter öffnen und er nicht antwortet, zeigt der Fernseher **Can't connect to (provider)** und **Check this TV's internet connection. If other apps work, (provider) may be down. Try again in a few minutes.**
+
+- Wählen Sie **Try Again**, sobald die Verbindung wieder da ist.
+- Wählen Sie **Open Downloads**, um etwas abzuspielen, das bereits auf dem Fernseher gespeichert ist. Diese Schaltfläche erscheint nur, wenn der Fernseher Downloads hat.
+
+Eine Lektion, die Sie bereits heruntergeladen haben, öffnet sich weiterhin aus dem Speicher des Fernsehers.
+
+Auf einem [Fernseher, der mit einem Kalender gekoppelt ist](../scheduled-mode/scheduled-playback.md), lautet die Meldung **Can't connect to load what's scheduled right now. This TV will keep trying.** Sie müssen nichts drücken; er nimmt die Wiedergabe wieder auf, sobald die Verbindung zurückkehrt.
+
+## „Couldn't check for a newer plan“ {#couldnt-check-for-a-newer-plan}
+
+Der Fernseher konnte den Plan nicht erreichen und bietet daher den bereits gespeicherten an. Sie können ihn wie gewohnt abspielen. Es können ihm Änderungen fehlen, die seit der letzten Prüfung durch den Fernseher vorgenommen wurden.
+
+## Einige Dateien wurden nicht heruntergeladen {#some-files-didnt-download}
+
+Wenn Dateien nicht heruntergeladen werden können, nennt die Plan- oder Inhaltsseite die Anzahl. Wählen Sie **Retry Download**, um sie erneut zu versuchen, oder **Play Anyway**, um jetzt zu starten. Die fehlenden Dateien werden gestreamt und benötigen daher eine Verbindung.
+
 ## „Video konnte nicht geladen werden“ oder „Bild konnte nicht geladen werden“ {#video-failed-to-load-or-image-failed-to-load}
 
 Während der Wiedergabe zeigt eine Datei, die sich nicht öffnen lässt, diese Meldung mit **Springe zum nächsten Element...** für einige Sekunden, danach geht FreePlay von selbst weiter. Ein Video, das nicht innerhalb von 15 Sekunden startet, wird genauso behandelt.
 
 - **Ein heruntergeladenes Bild, das fehlschlägt,** wird aus dem Speicher gelöscht, damit der nächste Download eine frische Kopie holt. Laden Sie die Lektion erneut von ihrem Anbieter herunter.
-- **Ein gestreamtes Video, das fehlschlägt,** deutet meist auf eine langsame Verbindung hin. Laden Sie die Inhalte herunter, statt sie zu streamen.
+- **Ein gestreamtes Video, das die Verbindung verliert,** zeigt **Reconnecting...** und setzt dort fort, wo es aufgehört hat. FreePlay versucht es eine oder zwei Minuten lang weiter, bevor es weitergeht.
+- **Ein gestreamtes Video, das gar nicht erst startet,** deutet meist auf eine langsame Verbindung hin. Laden Sie die Inhalte herunter, statt sie zu streamen.
 - **Auf einem Fernseher, der mit einem Kalender verbunden ist,** nimmt FreePlay die fehlerhafte Datei aus der Rotation und lädt sie selbst erneut herunter.
 
 ## „Wiedergabe fehlgeschlagen - Zum Zurückkehren Zurück drücken“
@@ -84,6 +104,12 @@ Jemand hat den Bildschirm im FreePlay-Admin entkoppelt, oder seine Kopplung wurd
 ## Ihre FreePlay-Version ermitteln {#finding-your-freeplay-version}
 
 Der Support fragt möglicherweise, welche Version von FreePlay auf einem Fernseher läuft. Öffnen Sie **Einstellungen > Anbieter**. Die Version wird oben rechts auf dem Bildschirm **Anbieter** angezeigt, zum Beispiel **v1.5.1**. Im Planmodus zeigt der Download-Bildschirm des Plans sie ebenfalls an. Für einen mit einem Kalender gekoppelten Fernseher listet das FreePlay-Admin **App-Version** im Bereich **Gerät** des Bildschirms.
+
+## Wenn FreePlay sich selbst aktualisiert {#when-freeplay-updates-itself}
+
+Die meisten Verbesserungen für FreePlay kommen von selbst an. Der Fernseher sucht täglich nach einem Update, lädt es im Hintergrund herunter und installiert es nur, wenn er im Leerlauf ist: Niemand hat ihn seit einigen Minuten benutzt, nichts wird abgespielt oder heruntergeladen, in den nächsten 30 Minuten ist nichts geplant, und heute ist nicht der Tag des Plans, mit dem er gekoppelt ist. FreePlay startet dann kurz neu und kehrt zu seinem gewohnten Bildschirm zurück. Ein Fernseher, der nie im Leerlauf ist, erhält das Update beim nächsten Start von FreePlay.
+
+Größere Updates kommen über den App-Store Ihres Fernsehers. Lassen Sie daher die automatischen App-Updates dort eingeschaltet.
 
 ## Verwandte Artikel
 

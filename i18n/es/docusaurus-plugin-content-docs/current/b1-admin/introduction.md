@@ -27,7 +27,7 @@ Para más soporte, escriba a [support@churchapps.org](mailto:support@churchapps.
 2. Llegará al [Dashboard](./dashboard.md), la página de inicio de B1.church Admin. Muestra el servicio de esta semana y quién se ha registrado y está sirviendo, junto con **My tasks** (sus tareas abiertas) y **My Groups**. Use el **menú Jump** (la barra de búsqueda en la parte superior izquierda, vea más abajo) para llegar a Personas, Donaciones, Sitio web y el resto de la aplicación. Haga clic en el pequeño logotipo de la iglesia junto a él para volver al Dashboard en cualquier momento.
 3. Abra el menú Jump y elija **Settings** para configurar la información de su iglesia, los roles administrativos y otros detalles.
 4. Haga clic en **Edit** en la sección **Church Information** para configurar la información de su iglesia.
-5. De vuelta en el Dashboard, haga clic en el **icono de signo de interrogación** de la esquina superior derecha para obtener ayuda y tutoriales.
+5. De vuelta en el Dashboard, haga clic en el **icono de signo de interrogación** de la esquina superior derecha para abrir el [panel de ayuda](#getting-help).
 6. Haga clic en **View Documentation** para ver una lista de tutoriales que le ayudarán a empezar con B1.church.
 7. Regrese al Dashboard, haga clic en la **flecha junto a su foto de perfil** y elija **Switch App**. En el mismo menú encontrará sus [Notificaciones y mensajes](./notifications.md).
 8. Elija **Lessons.church** para administrar las lecciones y el currículo en línea de su iglesia.
@@ -38,6 +38,17 @@ Para más soporte, escriba a [support@churchapps.org](mailto:support@churchapps.
 Empiece por la página de [Configuración](./settings/index.md) para configurar el nombre de su iglesia, su imagen de marca y los permisos de su equipo. Así se asegura de que todo lo demás que configure se muestre correctamente.
 :::
 
+## Obtener ayuda {#getting-help}
+
+Haga clic en el **icono de signo de interrogación** en la esquina superior derecha de cualquier página para abrir el panel de ayuda:
+
+- **View Documentation** -- abre estas páginas de ayuda.
+- **Features Tour** -- enumera artículos sobre la página en la que se encuentra, cuando los hay.
+- **Support** (arriba) -- contacta a la persona de soporte de su propia iglesia. Solo aparece si su iglesia ha configurado un [contacto de soporte](./settings/church-settings.md#general-support-contact).
+- **Support** (abajo) -- envía un correo al equipo de soporte de ChurchApps.
+- **Forum** -- abre los debates de la comunidad, donde puede hacer preguntas y proponer ideas.
+- **Report an Issue** -- abre la lista pública de incidencias en GitHub, donde puede reportar un problema. Necesita una cuenta gratuita de GitHub, y cualquiera puede leer lo que publique, así que omita nombres y otros datos personales.
+
 ## Instalar B1 Admin como aplicación {#installing-b1-admin}
 
 Puede instalar B1 Admin en su teléfono, tableta o computadora para que se abra desde la pantalla de inicio o la lista de aplicaciones en su propia ventana, sin pestañas del navegador. Cuando su navegador lo permite, aparece un botón **Install B1Admin** en el menú debajo de su foto de perfil y en su [página de Perfil](./profile/managing-profile.md):
@@ -45,7 +56,7 @@ Puede instalar B1 Admin en su teléfono, tableta o computadora para que se abra 
 - **Chrome, Edge y Android** -- haga clic en **Install B1Admin** y confirme el aviso de instalación del navegador. Si el aviso no puede abrirse, B1 Admin le indica: "Abra el menú de su navegador y elija Install B1Admin si está disponible."
 - **iPhone y iPad** -- toque **Install B1Admin** para ver los pasos: "Abra B1Admin en Safari, toque Compartir, elija Añadir a la pantalla de inicio y luego toque Añadir."
 
-El botón se oculta cuando B1 Admin ya está instalado y cuando ya usa la aplicación instalada. La aplicación instalada es la misma B1 Admin, con sesión iniciada con la misma cuenta.
+El botón se oculta cuando B1 Admin ya está instalado y cuando ya usa la aplicación instalada. La aplicación instalada es la misma B1 Admin, con sesión iniciada con la misma cuenta. Necesita conexión a internet; sin ella muestra "You're offline." También puede activar las [notificaciones push](./notifications.md#push-notifications) para el dispositivo.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

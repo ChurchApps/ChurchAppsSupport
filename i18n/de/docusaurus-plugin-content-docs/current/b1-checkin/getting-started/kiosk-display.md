@@ -69,7 +69,7 @@ Der Kiosk lädt die Einstellungen für Logo, Farben, Hintergrund und Ruhebildsch
 
 Der Kiosk zeigt seine Bildschirme in der **Sprache des Tablets** an. Es gibt keine Spracheinstellung in der App; ändern Sie sie in den Systemeinstellungen des Tablets und öffnen Sie die App erneut.
 
-Unterstützte Sprachen sind Chinesisch, Englisch, Filipino (Tagalog), Französisch, Deutsch, Hindi, Italienisch, Koreanisch, Norwegisch, Portugiesisch, Russisch und Spanisch. Ein Tablet mit einer anderen Sprache zeigt Englisch.
+Unterstützte Sprachen sind Chinesisch, Tschechisch, Niederländisch, Englisch, Filipino (Tagalog), Französisch, Deutsch, Hindi, Italienisch, Koreanisch, Norwegisch, Portugiesisch, Russisch, Spanisch, Swazi und Schwedisch. Ein Tablet mit einer anderen Sprache zeigt Englisch.
 
 Einige Dinge sollten Sie wissen:
 

@@ -15,7 +15,7 @@ Check-out closes the loop on child check-in: a parent presents the security code
 <h4>Before You Begin</h4>
 
 - Check-out is available on stations set to **Assisted Check-in** or **Checkout** mode in the kiosk [Admin Settings](../getting-started/admin-settings.md#self-service-and-manned-stations)
-- Children must have been [checked in](./completing-checkin.md) today. A printed pickup label with the security code is the usual way in, but staff can also find the family by name or phone
+- Children must have been [checked in](./completing-checkin.md) today, or within the last 12 hours for an event that runs past midnight. A printed pickup label with the security code is the usual way in, but staff can also find the family by name or phone
 
 </div>
 
@@ -32,7 +32,7 @@ If the parent lost the pickup label or checked in without printing one, staff ca
 
 1. On the **Check Out** screen, tap **Search by name**.
 2. Enter at least 2 letters of the family's last name and tap **Search**. To use a phone number instead, tap **Use phone number** and enter at least 4 digits.
-3. Tap a person in the results. The kiosk finds everyone in that person's household who is checked in today and not yet checked out.
+3. Tap a person in the results. The kiosk finds everyone in that person's household who is checked in and not yet checked out.
 
 If no one in the household is checked in, the kiosk says **No one in this household is checked in right now.** Tap **New search** to try again, or **Enter code instead** to go back to the code keypad.
 

@@ -1,6 +1,6 @@
 ---
 title: "Esportare dati"
-description: "Esporta le persone in CSV, gli elenchi dei membri dei gruppi o un backup completo del database B1 da B1 Admin, e scopri cosa contiene lo zip di esportazione B1."
+description: "Esporta le persone in CSV, gli elenchi dei membri dei gruppi o un backup completo del database B1 da B1 Admin, e scopri cosa contiene il file di backup B1."
 ---
 
 # Esportare dati
@@ -47,27 +47,47 @@ Per un'esportazione completa di tutti i dati di B1 (non solo delle persone), usa
 2. Clicca sul link **Importa/Esporta** sotto il nome della tua chiesa, in cima al menu delle impostazioni a sinistra.
 3. Nel campo **Scegli un'origine dati**, fai clic sulla scheda **Database B1**.
 4. Controlla l'anteprima dei dati e clicca su **Continua verso la destinazione**.
-5. In **Invia a**, fai clic su **Zip di esportazione B1**, poi fai clic su **Avvia esportazione**.
-6. Segui l'avanzamento dell'esportazione finché tutti gli elementi mostrano un segno di spunta verde.
-7. Il file di esportazione viene scaricato automaticamente. Cerca il file `B1Export` nella cartella dei download.
-8. Decomprimi il file per accedere ai singoli file CSV (come `people.csv`) che puoi aprire con Excel, Google Sheets o Numbers.
+5. In **Dati da includere**, lascia spuntate tutte le caselle per un backup completo.
+6. In **Invia a**, fai clic su **Backup B1**, poi fai clic su **Avvia esportazione**.
+7. Segui l'avanzamento dell'esportazione finché ogni passaggio è completato.
+8. Il backup viene scaricato automaticamente come un unico file con la data nel nome, ad esempio `B1Backup-2026-12-24.sqlite`. Cercalo nella cartella dei download.
 
-:::info
-Lo Zip di esportazione B1 è un backup completo dei dati della tua chiesa. Contiene:
+:::warning
+Il file di backup non è cifrato. Contiene recapiti, registrazioni delle donazioni e note riservate che puoi leggere. Conservalo con la stessa cura dei tuoi registri delle donazioni.
+:::
+
+### Cosa contiene il backup {#b1-backup-contents}
 
 - persone (con le foto) e nuclei familiari, inclusi i contatti per il ritiro dei bambini
+- note sulle persone
 - sedi, culti e orari dei culti
 - gruppi e membri dei gruppi
 - fondi e donazioni, incluse le offerte ripartite su più fondi
+- campagne e impegni di donazione
+- donazioni ricorrenti, solo come registro
 - presenze
 - moduli, domande, invii e risposte
 - campi personalizzati e relativi valori
 - liste di persone salvate
 
-Se la foto di una persona non può essere scaricata o letta durante l'esportazione, quella foto viene saltata e l'esportazione prosegue senza di essa. Se un'altra parte dei tuoi dati non può essere letta, B1 Transfer mostra un errore invece di creare un backup incompleto.
+Non contiene accessi, ruoli, metodi di pagamento salvati, impostazioni della chiesa e dei pagamenti, messaggi, piani e turni di servizio, compiti, calendari, pagine del sito web, file caricati, gruppi e moduli archiviati, né liste private create da altre persone.
 
-Per ripristinarlo, scegli **Zip di importazione B1** come origine e **Database B1** come destinazione (vedi [Importare dati](./importing-data.md)). Nuclei familiari, contatti per il ritiro e liste salvate vengono ricostruiti insieme alle persone. I filtri delle liste salvate vengono ricollegati ai gruppi, ai fondi, alle sedi e ai campi personalizzati ripristinati.
+**Il backup contiene solo ciò che hai il permesso di vedere.** Se il tuo ruolo non copre qualcosa, B1 Transfer lo elenca sotto **Escluso** prima dell'esportazione, e di nuovo quando il file viene aperto. Per un backup completo, fallo fare a qualcuno con pieno accesso. Una foto che non può essere scaricata viene saltata e annotata nel file.
+
+### Ripristinare un backup {#restoring-a-backup}
+
+Scegli **Backup B1** come origine e **Database B1** come destinazione (vedi [Importare dati](./importing-data.md)). Nuclei familiari, contatti per il ritiro e liste salvate vengono ricostruiti insieme alle persone. I filtri delle liste salvate vengono ricollegati ai gruppi, ai fondi, alle sedi e ai campi personalizzati ripristinati. Alcune cose tornano in modo diverso:
+
+- **Le donazioni ricorrenti non vengono mai importate.** Le pianificazioni esistenti continuano a girare presso il fornitore di pagamento. I donatori che passano a un nuovo account o fornitore della chiesa devono reimpostare la loro donazione.
+- **Le note vengono ripristinate con il nome della persona che esegue l'importazione**, con l'autore originale e la data originale sulla prima riga.
+
+:::info
+Le esportazioni fatte prima del 23 dicembre 2026 erano file zip di CSV. Puoi ancora ripristinarle scegliendo **Zip di importazione B1** come origine.
 :::
+
+### Ottenere fogli di calcolo invece {#getting-spreadsheets-instead}
+
+Il backup è un file di database, quindi Excel e Google Sheets non possono aprirlo. Per file che puoi aprire in un foglio di calcolo, scegli **Zip di esportazione Breeze** (persone, eventi e donazioni), **Esportazione Tithe.ly** (persone, gruppi e donazioni) oppure **Esportazione CCB / Pushpay** (persone e donazioni) in **Invia a**. Se ti servono solo le persone, [esporta dalla pagina Persone](#exporting-from-the-people-page).
 
 ## Esportare il record di una persona {#exporting-one-persons-record}
 

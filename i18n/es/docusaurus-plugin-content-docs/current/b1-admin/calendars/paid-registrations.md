@@ -97,10 +97,10 @@ Cada código muestra un conteo de **Uses** para que vea cuántas veces se ha can
 
 ## Lista de espera {#waitlist}
 
-Active **Enable Waitlist** en la tarjeta Registration Settings. Cuando el evento alcanza su capacidad:
+Active **Enable Waitlist** en la tarjeta Registration Settings. Cuando el evento no tiene lugar para todas las personas de una nueva inscripción:
 
 - A los nuevos inscritos se les ofrece un lugar en la lista de espera en lugar de rechazarlos. Completan la misma inscripción (se omite el pago mientras están en lista de espera).
-- Cuando alguien cancela, la inscripción en lista de espera más antigua se **promueve automáticamente** y recibe un correo electrónico avisando que se liberó un lugar. Si debe un saldo, el correo le envía al enlace de [My Registrations](../../b1-church/events/my-registrations.md) en el sitio B1 de su iglesia, donde puede completar el pago.
+- Cuando alguien cancela, la inscripción en lista de espera más antigua que quepa en los lugares libres se **promueve automáticamente** y recibe un correo electrónico avisando que se liberó un lugar. Si debe un saldo, el correo le envía al enlace de [My Registrations](../../b1-church/events/my-registrations.md) en el sitio B1 de su iglesia, donde puede completar el pago.
 - Puede promover a alguien manualmente en cualquier momento con la acción **Promote** en una fila de lista de espera; es útil después de aumentar la capacidad del evento.
 
 :::info
@@ -111,7 +111,7 @@ Las inscripciones promovidas permanecen *pending* hasta que se pague cualquier s
 
 Esta sección cubre el aspecto económico de la lista. Para la página de listado, las columnas, los filtros, **Add Attendee**, **Export CSV** y las acciones de cancelar, restaurar, promover y eliminar en detalle, consulte [Administrar inscripciones](./managing-registrations.md).
 
-Abra un evento desde la página Registrations para ver todas las inscripciones. El título de la tarjeta muestra cuántas inscripciones ocupan un lugar frente a la capacidad (por ejemplo, *Registrations (18 / 20)*). Solo cuentan las inscripciones pendientes y confirmadas; cuando hay personas en lista de espera, el título añade el conteo (por ejemplo, *· 3 waitlisted*), y ese mismo conteo aparece debajo de la barra de capacidad. El número grande encima de la barra de capacidad cuenta **personas** en lugar de inscripciones: todas las personas de cada inscripción pendiente o confirmada, de modo que una familia de cuatro cuenta como cuatro. El límite de capacidad en sí sigue contando inscripciones. La tabla muestra **Name**, **Members**, **Type** (el tipo de cada asistente), **Paid / Total** (con una advertencia de saldo cuando aún se debe dinero), **Status** y **Date**, además de fichas de conteo por tipo encima de la tabla.
+Abra un evento desde la página Registrations para ver todas las inscripciones. El título de la tarjeta muestra cuántas inscripciones ocupan un lugar (por ejemplo, *Registrations (18)*). Solo cuentan las inscripciones pendientes y confirmadas; cuando hay personas en lista de espera, el título añade el conteo (por ejemplo, *· 3 waitlisted*), y ese mismo conteo aparece debajo de la barra de capacidad. El número grande encima de la barra de capacidad cuenta **personas** -- todas las personas de cada inscripción pendiente o confirmada -- de modo que una familia de cuatro cuenta como cuatro. La capacidad limita personas, así que este es el número que debe comparar con ella. La tabla muestra **Name**, **Members**, **Type** (el tipo de cada asistente), **Paid / Total** (con una advertencia de saldo cuando aún se debe dinero), **Status** y **Date**, además de fichas de conteo por tipo encima de la tabla.
 
 - Haga clic en el icono de detalles de una fila para abrir el cuadro de diálogo **Registration Details**: miembros con sus tipos, selecciones con cantidades y precios, pagado/saldo, una tabla **Payments** con cada pago y reembolso (**Amount**, **Method**, **Kind**, **Date**), y las respuestas del inscrito cuando el evento tiene preguntas. Los reembolsos aparecen como montos negativos, y "No payments recorded." aparece hasta que haya uno.
 - **Export CSV** descarga la lista con columnas para miembros, tipos de asistente, selecciones, pagado/total/saldo, estado y una columna por cada pregunta de la inscripción. Si tiene filtros activados, solo se exportan las inscripciones que puede ver.

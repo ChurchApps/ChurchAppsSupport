@@ -31,7 +31,7 @@ Kung may bumibisita sa iyong pamilya at kailangang mag-check in kasama ng iyong 
 Ang bisita ay idadagdag sa iyong household at ibabalik ka sa household review screen. Ang bagong bisita ay lalabas sa iyong member list kasama ng iba pang miyembro ng iyong pamilya, at ang check-in type niya ay naka-set na sa **Guest** para mabilang siya sa anumang guest capacity ng kuwarto at lumabas bilang bisita sa mga label na dinisenyo para ipakita ang check-in type. Kung pumalya ang pag-save, ipinapakita ng form ang **Couldn't add the guest. Please try again.**
 
 :::info
-Kung ang pangalan ng bisita ay tumutugma sa isang tao na nasa sistema na at hindi miyembro, ili-link ng app ang existing record sa halip na gumawa ng duplicate. Nakakatulong ito na panatilihing malinis ang database ng iyong simbahan. Ang email ay sine-save lamang sa bagong record; hindi nababago ang umiiral na record.
+Kung ang buong pangalan ng bisita ay tumutugma sa isang taong nasa sambahayang ica-check in mo at hindi miyembro, ginagamit ng app ang umiiral na record na iyon sa halip na gumawa ng duplicate. Kung hindi, gumagawa ito ng bagong bisita, kahit may taong may parehong pangalan sa ibang pamilya. Ang email ay sine-save lamang sa bagong record; hindi nababago ang umiiral na record.
 :::
 
 ## Pagkatapos Magdagdag ng Bisita

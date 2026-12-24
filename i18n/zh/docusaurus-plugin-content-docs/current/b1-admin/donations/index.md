@@ -85,7 +85,7 @@ B1 Admin 与 **Stripe**、**Kingdom Funding** 和 **Paystack** 集成，用于�
 - [奉献报表](giving-statements.md)——为奉献者生成税务报表
 - [在线奉献设置](online-giving-setup.md)——连接 Stripe、Kingdom Funding 或 Paystack
 - [奉献设置参考](giving-settings.md)——Settings > Giving 下的每个字段
-- [失败的定期奉献](failed-gifts.md)——重试被拒绝的定期扣款，并跟进奉献者
+- [失败的奉献](failed-gifts.md) -- 重试被拒绝的定期扣款，并跟进奉献者
 - [多币种支持](multi-currency.md)——以多种货币记录奉献和汇总金额
 - [导入缺失的奉献](stripe-import.md)——导入在线交易
 - [奉献报告](donation-reports.md)——查看和筛选奉献摘要

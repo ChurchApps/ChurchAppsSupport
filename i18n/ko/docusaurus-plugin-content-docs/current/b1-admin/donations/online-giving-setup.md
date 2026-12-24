@@ -69,7 +69,7 @@ Google Pay는 따로 설정할 필요가 없습니다. Apple Pay는 헌금 페�
 
 Stripe나 Kingdom Funding에서 정기 헌금 청구가 실패하면(예: 만료되었거나 거절된 카드), 실패한 청구가 **Donations > Failed Gifts** 아래에 헌금자, 금액, 날짜, 결제 게이트웨이가 알려 준 사유와 함께 나타납니다. 헌금자가 결제 수단을 업데이트한 뒤 **Retry**를 클릭하면 다시 청구를 시도합니다.
 
-청구가 실패하면 B1은 헌금자에게도 이메일을 보냅니다. 여전히 결제되지 않았다면 3일과 7일 뒤에도 다시 보내며, B1.church에서 결제 수단을 업데이트할 수 있는 링크가 포함됩니다. 페이지, 이메일, 일괄 처리 페이지의 **Failed events** 패널에 대해서는 [실패한 정기 헌금](failed-gifts.md)을 참고하세요.
+청구가 실패하면 B1은 헌금자에게도 이메일을 보냅니다. 여전히 결제되지 않았다면 3일과 7일 뒤에도 다시 보내며, B1.church에서 결제 수단을 업데이트할 수 있는 링크가 포함됩니다. 페이지, 이메일, 일괄 처리 페이지의 **Failed events** 패널에 대해서는 [실패한 헌금](failed-gifts.md)을 참고하세요.
 
 :::info
 Stripe를 이 기능이 생기기 전에 설정했다면, **Settings** > **Giving**을 열고 edit를 클릭한 뒤 **Save**를 한 번 클릭하세요. 그러면 Stripe 웹훅이 새로 고쳐져 실패한 청구가 B1에 보고됩니다. Kingdom Funding의 경우, Kingdom Funding 관리 패널의 웹훅이 성공한 거래뿐 아니라 실패한 거래도 보내는지 확인하세요.
@@ -141,7 +141,7 @@ Stripe는 헌금이 들어올 때마다 이메일 알림을 보냅니다. 알림
 B1은 교회 이름으로, 상단에 **Light Background Logo**를 넣어 헌금자에게 직접 이메일을 보냅니다. 그래서 온라인 헌금에 대해 별도의 영수증 처리 절차가 필요하지 않습니다.
 
 - **Thank You For Donating** -- 일회성 헌금이 성공하거나 정기 헌금이 설정되면, 헌금 기록의 이메일 주소로 즉시 발송됩니다. 각 **Fund**와 **Amount**를 나열하며, 헌금자가 처리 수수료를 부담한 경우 **Transaction Fee** 줄과 **Total**을 추가로 표시합니다. 정기 헌금의 경우 **Interval**과 시작 날짜도 표시되며, B1.church의 헌금자 Giving 페이지로 연결되는 "Modify your subscription here!"(구독을 여기서 변경하세요!) 링크가 있습니다. 익명 헌금자도 이메일을 입력하므로 이 이메일을 받습니다.
-- **Your Recurring Donation Needs Attention**와 **Your Recurring Donation Was Canceled** -- 정기 청구가 실패했을 때, 그리고 Stripe가 결국 일정을 취소했을 때 발송됩니다. [실패한 정기 헌금](failed-gifts.md#what-the-donor-receives)을 참고하세요.
+- **Your Recurring Donation Needs Attention**와 **Your Recurring Donation Was Canceled** -- 정기 청구가 실패했을 때, 그리고 Stripe가 결국 일정을 취소했을 때 발송됩니다. [실패한 헌금](failed-gifts.md#what-the-donor-receives)을 참고하세요.
 
 일괄 처리에서 직접 기록한 헌금은 이메일을 보내지 않습니다. 헌금자가 영수증을 원한다면 [영수증](recording-donations.md#printing-a-receipt-for-one-gift)을 출력하세요. 헌금자에게 직접 감사 인사를 전하고 싶다면, 이메일 템플릿이 있는 **Donation · Created** [워크플로](../serving/workflows.md#triggers)를 사용하세요.
 

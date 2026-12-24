@@ -27,8 +27,9 @@ Der Presenter-Modus verwandelt die Medien einer Lektion in eine Vollbild-Diashow
 
 ## Zwischen Elementen wechseln
 
-- Drücken Sie die **Rechtstaste**, oder klicken Sie auf die Pfeilschaltfläche am rechten Bildschirmrand, um zum nächsten Video oder zur nächsten Folie zu gelangen.
-- Drücken Sie die **Linkstaste**, oder klicken Sie auf die Pfeilschaltfläche am linken Rand, um zurückzugehen.
+- Drücken Sie die **Rechtstaste**, **Bild ab** oder die **Leertaste**, oder klicken Sie auf die Pfeilschaltfläche am rechten Bildschirmrand, um zum nächsten Video oder zur nächsten Folie zu gelangen.
+- Drücken Sie die **Linkstaste** oder **Bild auf**, oder klicken Sie auf die Pfeilschaltfläche am linken Rand, um zurückzugehen.
+- Ihre Position in der Lektion und der Abschnittsname werden kurz eingeblendet, wenn Sie weiterblättern. Bewegen Sie die Maus, damit sie wieder erscheinen.
 - Die Reihenfolge folgt der Lektion: jede Abspielaktion vom ersten bis zum letzten Abschnitt, einschließlich jeder Folie einer Diashow und zusätzlicher Anbetungsvideos. Anderes aus der Lektion (Skripte, Hinweise, Anweisungen) wird nicht angezeigt; halten Sie Ihr Skript daher auf einem anderen Gerät oder auf Papier bereit.
 
 ## Die Präsentation beenden
@@ -36,7 +37,7 @@ Der Presenter-Modus verwandelt die Medien einer Lektion in eine Vollbild-Diashow
 Klicken Sie auf die Schaltfläche **X** in der oberen rechten Ecke oder drücken Sie **Esc**, um den Vollbildmodus zu verlassen. In beiden Fällen kehren Sie zur Lektionsseite zurück.
 
 :::info
-Vimeo-Videos, die der Anbieter als wiederholend markiert hat (zum Beispiel ein Countdown oder eine Hintergrundschleife), wiederholen sich, bis Sie die Pfeiltaste drücken. Alles andere wird einmal abgespielt und wartet dann.
+Videos, die der Anbieter als wiederholend markiert hat (zum Beispiel ein Countdown oder eine Hintergrundschleife), wiederholen sich, bis Sie die Pfeiltaste drücken. Alles andere wird einmal abgespielt und wartet dann.
 :::
 
 ## Verwendung mit FreePlay

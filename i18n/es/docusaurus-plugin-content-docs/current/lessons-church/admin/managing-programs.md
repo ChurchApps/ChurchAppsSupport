@@ -27,7 +27,7 @@ Los programas son los contenedores de nivel superior para el currículo en Lesso
    - **Imagen del programa** -- Haga clic en el cuadro de imagen, haga clic en **Subir**, elija una imagen, ajuste el recorte 16:9 y haga clic en **Actualizar**. La imagen recortada se guarda a 1280x720 al guardar el programa.
    - **En vivo** -- **No** mantiene el programa oculto del sitio público mientras lo construye; cambie a **Sí** para publicarlo.
    - **Nombre del programa** -- Obligatorio. El nombre que se muestra (por ejemplo, "Ark Kids").
-   - **Slug de URL** -- Un identificador compatible con URL (por ejemplo, "ark-kids"). La vista previa **URL del programa** debajo muestra la dirección resultante.
+   - **URL Slug** -- Un identificador compatible con URL (por ejemplo, "ark-kids"). La vista previa **URL del programa** debajo muestra la dirección resultante. Si otro programa ya usa el slug, una advertencia lo nombra; cambie el slug, o presione **Guardar** de nuevo para conservarlo.
    - **Descripción en una línea** -- El resumen breve que se muestra en los listados y en la franja de la página de inicio.
    - **Descripción** -- La descripción completa que se muestra encima de los estudios en la página del programa. Se admite Markdown.
    - **Sección Acerca de** -- Información sobre el proveedor. Aparece bajo **Acerca de** en la barra lateral de cada lección del programa.

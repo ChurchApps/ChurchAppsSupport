@@ -93,8 +93,12 @@ Os nomes dos eventos seguem o padrão `{entity}.{action}`. Obtenha a lista atual
 | `group.member.added` | Uma pessoa é adicionada a um grupo |
 | `group.member.removed` | Uma pessoa é removida de um grupo |
 | `group.member.requested` | Uma pessoa pede para entrar em um grupo que exige aprovação (o payload traz `groupName` e `personName`) |
-| `donation.created` | Uma doação é registrada, por lançamento manual ou online. Uma doação que começa pendente dispara uma vez, quando é registrada pela primeira vez com `status` `pending` |
-| `donation.updated` | Um registro de doação é editado e salvo. Uma mudança de situação isolada (pendente para concluída, falhou, reembolsada) não dispara evento |
+| `donation.created` | Uma doação é registrada, por lançamento manual ou online. Uma doação que começa pendente dispara uma vez, quando é registrada pela primeira vez com `status` `pending`; `donation.completed` vem depois, se ela for quitada |
+| `donation.updated` | Um registro de doação é editado e salvo. Uma mudança de situação informada pelo gateway de pagamento não dispara este evento |
+| `donation.completed` | Uma doação pendente é quitada, ou uma doação com falha é paga em uma nova tentativa. Dispara uma vez por doação. Uma doação que já está concluída quando é registrada dispara apenas `donation.created` |
+| `donation.refunded` | Toda ou parte de uma doação é estornada, na B1 ou em um gateway que informe isso (Stripe, PayPal, Paystack; a Kingdom Funding informa apenas cancelamentos). Dispara uma vez por estorno. `refundAmount` é o valor que este estorno devolveu. Após um estorno parcial, `status` continua `complete` e `amount` é o que restou; após um estorno total, `status` é `refunded` e `amount` é o valor que foi dado |
+| `subscription.created` | Um doador inicia uma oferta recorrente (o payload traz `amount`, `interval` e `subscriptionFunds`) |
+| `subscription.cancelled` | Uma oferta recorrente é interrompida: cancelada pelo doador ou pela equipe na B1, ou encerrada em um gateway que informe isso (Stripe, PayPal, Paystack). O payload traz `subscriptionFunds`. Pausar não dispara este evento |
 | `attendance.checkout` | Uma pessoa com check-in é retirada em um quiosque (o payload traz `checkoutTime` e `checkedOutBy`) |
 | `registration.created` | Alguém se inscreve em um evento (o payload inclui os `members` da inscrição) |
 | `registration.cancelled` | Uma inscrição é cancelada pelo membro ou pela equipe; dispara uma vez por inscrição, não de novo quando uma inscrição cancelada é restaurada |
@@ -138,7 +142,7 @@ O corpo envolve o recurso alterado em um pequeno envelope:
 
 Para eventos `*.destroyed`, `data` contém apenas o `id` e o `churchId` do registro excluído. `person.destroyed` também traz o `email` da pessoa excluída, quando ela tinha um.
 
-Eventos cujos payloads referenciam outros registros por id também incluem nomes legíveis, buscados no momento em que o evento é disparado: `personName` e `groupName` nos eventos de associação a grupos, `personName` nos eventos de presença, doação e associação a listas, `groupName` em `session.created`, e `formName` (além de `personName`, quando o envio está vinculado a uma pessoa) em `form.submission.created`. Sempre que `personName` é incluído, `personEmail` também é incluído, quando a pessoa tem um endereço de e-mail cadastrado. `form.submission.created` também traz `submitterName`, o nome (ou, na falta dele, o e-mail) informado no formulário.
+Eventos cujos payloads referenciam outros registros por id também trazem nomes legíveis, buscados quando o evento é disparado: `personName` e `groupName` nos eventos de participação em grupos, `personName` nas presenças, doações, ofertas recorrentes e eventos de participação em listas, `groupName` em `session.created`, e `formName` (além de `personName`, quando o envio está vinculado a uma pessoa) em `form.submission.created`. Sempre que `personName` é incluído, `personEmail` também é incluído, quando a pessoa tem um endereço de e-mail cadastrado. `form.submission.created` também traz `submitterName`, o nome (ou, na falta dele, o e-mail) informado no formulário.
 
 ## Tipos de conector
 

@@ -29,7 +29,7 @@ Siden **Screens** i FreePlay Admin lister opp hver TV som er koblet til menighet
 
 - **Online now** - Skjermer som har meldt seg de siste 15 minuttene
 - **Ready for Sunday** - Hvor mange planlagte skjermer som har alt lastet ned frem til neste søndag
-- **Needs attention** - Skjermer som er frakoblet eller mangler filer
+- **Needs attention** - Skjermer som er frakoblet, mangler filer, eller spiller eldre innhold fordi en leverandør ikke kunne nås. De to siste viser hvor mange hendelser som **couldn't be updated**
 
 Undertittelen under sidetittelen oppsummerer det, for eksempel **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Hver skjerm viser sin:
 - **Last seen** - Når skjermen sist meldte seg, for eksempel **3 min ago**. En skjerm som ikke har meldt seg på 15 minutter, viser **Offline · 3 hr ago**, og en som aldri har koblet til, viser **Never seen**
 
 Bruk **Present** (bare planlagte skjermer) for å spille skjermens kalender i nettleseren din, eller **Edit** for å endre innstillingene. Klikk på etiketten for å åpne skjermens egen side.
+
+## Lørdags-e-posten {#the-saturday-email}
+
+FreePlay kan sende deg en e-post på lørdag når en skjerm på en kalender ikke er klar til søndag. Den er av til du slår den på:
+
+1. På siden **Screens** klikker du **Saturday email**.
+2. Slå på **Send the email**.
+3. Under **Who gets it** velger du personene. Bare personer som kan administrere skjermer, er oppført.
+4. Klikk **Save**.
+
+Ingenting sendes når alle skjermene er klare.
 
 ## Vise en skjerm
 

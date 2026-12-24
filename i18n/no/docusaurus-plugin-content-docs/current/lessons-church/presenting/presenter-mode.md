@@ -27,8 +27,9 @@ Presentasjonsmodus gjør en leksjons medieinnhold om til et lysbildeshow i fulls
 
 ## Gå mellom elementene
 
-- Trykk på **høyre piltast**, eller klikk på pilknappen på høyre kant av skjermen, for å gå til neste video eller lysbilde.
-- Trykk på **venstre piltast**, eller klikk på pilknappen på venstre kant, for å gå tilbake.
+- Trykk på **høyre piltast**, **Page Down** eller **mellomromstasten**, eller klikk på pilknappen på høyre kant av skjermen, for å gå til neste video eller lysbilde.
+- Trykk på **venstre piltast** eller **Page Up**, eller klikk på pilknappen på venstre kant, for å gå tilbake.
+- Din plass i leksjonen og navnet på seksjonen vises kort når du flytter deg. Flytt musen for å vise dem igjen.
 - Rekkefølgen følger leksjonen: hver **Play**-handling fra første til siste seksjon, inkludert hvert lysbilde i et lysbildeshow og eventuelle ekstra lovsangsvideoer. Ingenting annet fra leksjonen (manuskript, notater, instruksjoner) vises, så hold manuskriptet åpent på en annen enhet eller på papir.
 
 ## Avslutte presentasjonen
@@ -36,7 +37,7 @@ Presentasjonsmodus gjør en leksjons medieinnhold om til et lysbildeshow i fulls
 Klikk på **X**-knappen øverst til høyre, eller trykk **Escape** for å forlate fullskjerm. Begge deler sender deg tilbake til leksjonssiden.
 
 :::info
-Vimeo-videoer som leverandøren har merket som loop (for eksempel en nedtelling eller en bakgrunnsloop) gjentas til du trykker på piltasten. Alt annet spilles én gang og venter deretter.
+Videoer leverandøren har merket som loop (for eksempel en nedtelling eller en bakgrunnsloop), gjentas til du trykker på piltasten. Alt annet spilles én gang og venter deretter.
 :::
 
 ## Bruke med FreePlay

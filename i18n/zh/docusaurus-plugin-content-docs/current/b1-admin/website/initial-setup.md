@@ -51,7 +51,7 @@ description: "设置你的 B1 Admin 教会网站：指向子域名或自定义�
 :::
 
 :::tip
-不想从空白页面开始？请在页面屏幕上点击 **Start From a Template**（从模板开始），一步即可创建带导航的首页、关于页和来访页；或在 **Add Page**（添加页面）中选择 **AI** 页面类型，根据简短描述生成页面草稿。参见[网站模板与 AI 页面](./site-templates.md)。
+不想从空白页面开始？请在页面屏幕上点击 **Start From a Template**（从模板开始），一步即可创建包含页面和导航链接的完整入门网站；或在 **Add Page**（添加页面）中选择 **AI** 页面类型，根据简短描述生成页面草稿。参见[网站模板与 AI 页面](./site-templates.md)。
 :::
 
 ## 配置网站外观 {#configuring-site-appearance}

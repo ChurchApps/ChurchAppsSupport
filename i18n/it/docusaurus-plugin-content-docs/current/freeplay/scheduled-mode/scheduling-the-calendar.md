@@ -94,7 +94,8 @@ Se manca qualcosa, il modulo ti dice cosa correggere, ad esempio **Seleziona alm
 ## Modificare o eliminare un evento
 
 1. Clicca sul blocco dell'evento nel calendario. Si apre il modulo **Modifica evento**.
-2. Cambia qualsiasi campo e clicca su **Salva**, oppure clicca su **Elimina** per rimuovere l'evento. Eliminare un evento settimanale rimuove tutte le sue settimane.
+2. Cambia qualsiasi campo e clicca su **Salva**, oppure clicca su **Elimina** per rimuovere l'evento.
+3. Per un evento che si ripete, FreePlay Admin chiede se eliminarlo, oppure se cambiare cosa viene riprodotto, i suoi orari o come viene riprodotto, per **Solo questa settimana** o **Ogni settimana**. Le modifiche ai suoi giorni o alle sue date si applicano sempre a tutto l'evento.
 
 ## Eventi sovrapposti
 

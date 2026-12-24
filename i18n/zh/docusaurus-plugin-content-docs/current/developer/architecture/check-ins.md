@@ -63,8 +63,8 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 1. **审核提交者。** 非工作人员（成员自助签到）只能为自己的家庭签到，任何非 `member` 的 `checkinType` 都会被清除，且 `checkedInById` 会被强制设为其自身的 `au.personId`。工作人员/自助机的调用者只有在 `CheckedInByHelper.keepChurchPeopleOnly()`（`helpers/CheckedInByHelper.ts`）确认提交的 `checkedInById` 是教会中当前的人员时才会保留该值；其他情况一律清除，因此客户端无法将签到归因于外部人员。
 2. **在任何写入之前先检查容量和比例。** `evaluateGates()` → `CheckinGateHelper.evaluate()` 会根据当前的在场人数，检查每个目标房间的容量、访客容量、关闭标志以及志愿者比例。postCheckin **不是事务性的**，因此门控必须在第一次保存之前运行——一旦出现严重违规，将返回 409，指出违规的房间，且不会保存任何内容。参见[容量与志愿者比例门控](#capacity-and-volunteer-ratio-gates)。
-3. **惰性解析场次。** `getSessionId()` 会为 `(groupId, serviceTimeId, today)` 查找或创建 `sessions` 行——场次 ID 按日期在进程内缓存。新建的场次会触发 `session.created` webhook。该循环是一个被等待的 `for..of`——早先使用的非等待 `forEach(async …)` 与保存操作产生了竞争，导致首个场次创建时写入了 NULL 的 sessionId（已修复；循环处附有代码注释说明）。
-4. **替换当天的记录。** 该服务当天这些人员已有的所有到访记录（连同其 visitSessions）会被删除，然后保存提交的整组记录。因此，重新为一个家庭签到是一个幂等的"当前状态"操作，而不是追加。如果传入 `?checkDuplicates=true`，则会返回 `{ duplicates: [personId…] }` 而不写入任何内容，这正是自助机在覆盖前发出警告的方式。
+3. **惰性解析场次。** `getSessionId()` 会为 `(groupId, serviceTimeId, today)` 查找或创建 `sessions` 行——场次 ID 按日期在进程内缓存。“今天”始终是礼拜举行地的日历日期，而非服务器的日期：`CheckinDays`（`helpers/CheckinDays.ts`）根据 `CheckinTimeZoneHelper` 加载的时区（先取校区，其次取教会）解析该日期；若美洲以外且从未设置时区的教会，则保持使用 UTC。新建的场次会触发 `session.created` webhook。该循环是一个被等待的 `for..of`——早先使用的非等待 `forEach(async …)` 与保存操作产生了竞争，导致首个场次创建时写入了 NULL 的 sessionId（已修复；循环处附有代码注释说明）。
+4. **就地更新当天的记录。** `CheckinPlanHelper.plan` 会将提交的集合与这些人员今天在该礼拜时段已有的访问记录进行比较，计算出需要新增、修改和删除的内容；这些更改会在 `withAttendanceTransaction` 内一并写入。为某个家庭重新签到是一个幂等的“当前状态”操作，而非追加，访问记录 ID 在此过程中保持不变。已带有 `checkoutTime` 的访问记录永远不会被修改：为已被接走的孩子再次签到会创建新的访问记录。传入 `?checkDuplicates=true` 则会返回 `{ duplicates: [personId…] }` 而不写入任何内容，自助机正是借此在覆盖前发出警告。
 5. **为每批次生成一个安全码。** `SecurityCodeHelper.generate()` 使用字符集 `23456789BCDFGHJKLMNPQRSTVWXYZ` 生成 4 位安全码（不含元音字母和易混淆字符，因此安全码不会拼成单词，也不易被误读）。服务器会针对同一教会当天未签离的到访记录进行碰撞重试，并将该安全码盖在批次中的每一条到访记录上。
 6. **返回 `{ streaks, securityCode }`。** `streaks` 将 personId 映射到连续出勤周数；自助机会在里程碑（每 5 周）时以彩纸效果庆祝。
 
@@ -82,14 +82,14 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
 
 B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checkinDetails.ts`（`checkinDetailColumns`：Checked In、Checked In By、Checked Out、Picked Up By）。`visibleCheckinColumns()` 始终显示 Checked In，并且仅当某一行有值时才加入其他列。它被以下页面共用：场次名册（`groups/components/SessionAttendance.tsx`，同时会将这些列加入 CSV，将时间格式化为时钟格式，并将 `checkedOutBy` 重命名为 `pickedUpBy`）、人员历史（`people/components/PersonAttendance.tsx`），以及出勤页面的**今日**房间名册（`attendance/components/RoomRosterDialog.tsx`）。名册会加载 `GET /attendance/sessions?groupId=`，保留日期为今天（以浏览器本地日期为准）的场次，获取每个场次的 visitSessions，通过 `GET /membership/people/ids` 解析姓名，按 `checkinTime` 排序，并根据没有 `checkoutTime` 的行汇总出 `"{checkedIn} checked in, {stillHere} not picked up yet"`；只有当今天的场次跨越多个礼拜时间时，才会出现礼拜时间列。
 
-每条保存的到访记录还会触发一个 `attendance.recorded` webhook。读取端 `GET /attendance/visits/checkin` 会返回这些人员自**最近一次记录日期**起的到访记录——如果该日期是上一周，则会去掉 ID，因此客户端收到的是上周房间选择的预填副本，保存后将作为新记录写入。`VisitController.dropClosedTemplateSessions()` 会先从这些较早日期的模板中剔除其小组为 `checkinClosed` 状态、或其礼拜时段的签到窗口当前已关闭的场次，以免一条记住的选择导致整批签到被拒绝。当天的到访记录则保持完整。
+每条带有新出勤的访问记录也会触发 `attendance.recorded` webhook；重新提交相同的房间不会再次触发。读取端 `GET /attendance/visits/checkin` 会返回这些人员自**最近一次记录日期**起的访问记录——若该日期为上一周，则会去掉 ID，因此客户端收到的是上周房间选择的预填副本，保存后将作为新记录写入。`VisitController.dropClosedTemplateSessions()` 会先从这些较早日期的模板中剔除以下场次：其小组为 `checkinClosed`，或其礼拜时段的签到窗口当前已关闭，以免一条记住的选择导致整批签到被拒绝。当天的访问记录保持完整，但已被接走的记录会在返回时去掉 ID 和房间，因此该人员必须重新选择房间才能再次签到。
 
 ### 离场
 
 两个端点完成整个流程（`VisitController`）：
 
-- `GET /attendance/visits/code/:code` —— 返回今天尚未签离、带有该安全码的到访记录，并填充其场次。
-- `GET /attendance/visits/active?peopleIds=a,b,c`：列出指定人员今天尚未签离的到访记录（包括人员 ID 和场次）（`VisitRepo.loadActiveTodayByPeople`，即带有 `personId IN (...)` 条件的 `loadByCodeToday` 查询）。其权限检查与 `code/:code` 相同（`attendance.view` 或 `attendance.checkin`）。用于在没有打印安全码时，通过姓名或电话办理签离。
+- `GET /attendance/visits/code/:code` — 带有该安全码、尚未签退的当前访问记录，并填充其场次。“当前”（`CheckinDays.isCurrent`）指在礼拜举行地日期为今天，或在过去 12 小时内签到，以便孩子仍可在跨过午夜的活动结束后被接走。
+- `GET /attendance/visits/active?peopleIds=a,b,c`：列出指定人员当前尚未签退的访问记录（适用同一规则）（ID 和场次）（`VisitRepo.loadActiveTodayByPeople`，即带有 `personId IN (...)` 条件的 `loadByCodeToday` 查询）。权限检查与 `code/:code` 相同（`attendance.view` 或 `attendance.checkin`）。在没有打印安全码时，支持通过姓名或电话办理签退。
 - `POST /attendance/visits/checkout` —— 请求体为 `{ visitIds, checkedOutBy?, checkedOutById? }`；盖上 `checkoutTime` 以及接走人的信息，并为每条到访记录触发一个 `attendance.checkout` webhook。只有列出的到访记录会被更新，这正是逐个儿童签离得以实现的原因：自助机只发送其中的一部分，其余记录则仍在同一安全码下保持开放。
 
 权限：自助机使用 `attendance.checkin` 进行身份验证，该权限恰好授予签到/签离/标签模板相关的接口，外加自助机所需的、无需 `people.view` 的家庭查询（电话/姓名搜索、签到模型中的家庭成员，以及家庭接送人名单）。B1Checkin 的 `SessionHelper.filterChurches` 只会提供账号拥有 `Attendance/Checkin` 或 `Attendance/Edit` 权限的教会。`Checkin` 已不再属于 Everyone（null 角色）的权限（`RoleHelper` 以及迁移脚本 `2026-11-01_remove_everyone_checkin`），因此必须通过真正的角色授予；`attendance.view`/`attendance.edit` 涵盖报表和手动录入；礼拜结构（礼拜、礼拜时间、小组分配）则需要 `services.edit`。成员自助签到（B1App）无需任何权限：任何在本教会拥有已关联人员的已登录用户，都可以调用 `GET`/`POST /attendance/visits/checkin`，服务器会将提交的 `personId` 限制在调用者自己的家庭范围内（否则返回 403——正是这一限制防止了其他家庭的 `securityCode` 被读取）。成员资格即是授权；成员是否能看到该功能，则由教会的 B1App 导航标签页控制。其他签到端点（`code/:code`、`checkout`、`guardians`、`CheckinController`）仍仅限自助机/工作人员使用。
@@ -231,7 +231,7 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 
 有两种途径可以在签到过程中创建人员：
 
-- **在签到亭上** —— 家庭界面上的 "Add guest"（添加访客）会打开 `B1Checkin/app/addGuest.tsx`，它首先通过 `GET /membership/people/search?term=` 搜索是否有现存的非会员匹配项；若没有，则通过 `POST /membership/people` 创建一个人员（在已注册站点上则使用 `POST /membership/people/stationGuest`，它只能在现有家庭中创建人员），并关联到当前家庭（若填写了可选的电子邮件字段，则一并保存 `contactInfo.email`；匹配到的记录不会被更新）。之后，该访客会像普通成员一样进行小组分配。
+- **在签到亭上** —— 家庭界面中的“Add guest”（添加访客）会打开 `B1Checkin/app/addGuest.tsx`，它首先在当前家庭中查找全名相同的非会员；若找不到，则通过 `POST /membership/people` 创建一个人员（在已注册站点上则使用 `POST /membership/people/stationGuest`，它只能在现有家庭中创建人员），并关联到当前家庭（若填写了可选的电子邮件字段，则一并保存 `contactInfo.email`；匹配到的记录不会被更新）。之后，该访客会像普通成员一样进行小组分配。
 - **通过二维码自助登记** —— 当教会设置 `enableQRGuestRegistration` 开启时（在 B1Admin 的签到设置中配置，并通过 `GET /membership/settings/public/{churchId}` 读取），自助机的 lookup 屏幕会显示一个二维码，链接到 `https://{subdomain}.b1.church/guest-register?serviceId=`。该 B1App 页面（`src/app/[sdSlug]/(public)/guest-register/page.tsx`）允许前来的家庭通过匿名的 `POST /membership/people/guest-register` 端点，在自己的手机上完成登记，从而保持自助机队伍的顺畅。二维码面板上还有一个 **Register here**（在此登记）按钮，它会在自助机上以无痕模式、禁用缓存的 `WebView` 打开同一页面（`app/guestRegister.tsx`）；`src/helpers/GuestRegisterHelper.ts` 为二维码和 WebView 构建 URL，并阻止导航至 `https://{subdomain}.b1.church/guest-register` 之外的地址。点击 **Done**（完成）、返回，或 120 秒无操作（表单输入会从 WebView 中转发为活动信号）后，屏幕会返回 lookup，并卸载 WebView，以确保一个家庭的输入内容不会泄露给下一个家庭。
 
 二维码登记由 B1Admin 的 **QR Guest Registration**（二维码访客登记）卡片（`src/mobile/CheckInPage.tsx`）保存的教会设置驱动：

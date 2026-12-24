@@ -45,6 +45,7 @@ Si la estación se reinicia, vuelva a conectarse, inicie sesión en la misma tab
 La pantalla de inicio informa lo que está haciendo: **Inicializando...**, **Buscando actualizaciones...**, **Descargando actualización...**, **Iniciando sesión...** y **Cargando datos de la iglesia...**.
 
 - La aplicación busca una actualización por aire cada vez que arranca y la instala antes de continuar. Si la búsqueda falla (por ejemplo, sin conexión), sigue con la versión ya instalada.
+- Si la tableta se inicia antes de que el Wi-Fi esté listo, muestra **Can't connect. Retrying...** y vuelve a intentarlo cada 5 segundos. Conserva su inicio de sesión y la configuración de la estación, así que no tiene que hacer nada más que esperar.
 - Si el inicio de sesión guardado ya no es válido, el kiosco regresa a la [pantalla de inicio de sesión](./logging-in.md).
 
 ## Mensajes en el kiosco y qué hacer

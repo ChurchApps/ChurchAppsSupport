@@ -296,6 +296,12 @@ Si attivano non appena un record cambia in B1. In **Quando succede questo**, sce
 
 Alcuni esempi: aggiungere chiunque il cui stato diventa *Visitatore* o *Ospite* (lo stato assegnato alle persone che si registrano da sole) con **Persona · Aggiornata**; aggiungere un primo dono o un dono importante a un flusso di ringraziamento con **Donazione · Creata**; ringraziare un donatore che si impegna in una donazione regolare con **Donazione ricorrente · Creata** (si attiva una sola volta, quando la donazione ricorrente viene impostata per la prima volta, non quando viene modificata in seguito); oppure trasformare un modulo "Sono nuovo" in un follow-up con **Modulo · Inviato**.
 
+Un attivatore **Donazione · Creata** parte per un'offerta che ha un donatore e un pagamento completato:
+
+- Un'offerta **Anonima** non avvia nulla. Se in seguito la modifichi e scegli il donatore, l'attivatore parte in quel momento.
+- Un'offerta online ancora in sospeso (un pagamento bancario in attesa di regolamento) o rifiutata non avvia nulla. Avvia l'attivatore quando il pagamento viene completato, anche per un'offerta rifiutata e poi riprovata con successo.
+- Per un'offerta ripartita su più fondi, **Fondo** *è* (o *è uno di*) corrisponde se un fondo qualsiasi dell'offerta corrisponde, **Fondo** *non è* (o *non è uno di*) corrisponde solo se nessuno dei suoi fondi corrisponde, e **Importo** confronta il totale dell'offerta, non la quota di un fondo.
+
 Sotto **Solo se**, aggiungi condizioni in modo che solo i record corrispondenti avviino una scheda. Ogni riga di condizione è composta da un **Campo**, un **Operatore** e un **Valore**: i campi di testo offrono *è*, *non è*, *contiene*, *è uno di*, e *non è uno di*; i numeri offrono *è*, *non è*, *maggiore di*, *minore di*, *almeno* e *al massimo*; i campi a scelta come Fondo, Gruppo o Stato di membro offrono *è*, *non è*, *è uno di* e *non è uno di*, con un menu a tendina dei valori della tua chiesa. Scegli **Corrispondi a TUTTE le condizioni** oppure **Corrispondi a ALMENO UNA condizione** per decidere come si combinano più righe. Senza righe, l'attivatore *"Si attiva per ogni evento corrispondente."*
 
 ### Attivatori programmati {#schedule-triggers}
@@ -309,7 +315,7 @@ Gli attivatori programmati vengono eseguiti all'inizio di ogni giorno nel [fuso 
 ### Impostazioni per ogni attivatore
 
 - Il **Passaggio iniziale** su cui atterra la nuova scheda (predefinito **Primo passaggio**).
-- **Solo una volta per persona** -- così la stessa persona non viene aggiunta due volte al flusso di lavoro dall'attivatore. Con questa opzione attiva (predefinita), chiunque abbia già una scheda su questo flusso di lavoro viene saltato.
+- **Solo una volta per persona** -- così la stessa persona non viene aggiunta due volte al flusso di lavoro dall'attivatore. Con questa opzione attiva, chiunque abbia già una scheda su questo flusso di lavoro viene saltato. È attiva per ogni nuovo attivatore tranne **Donazione · Creata**, dove è disattiva così un donatore viene ringraziato per ogni offerta; attivala lì per un flusso di lavoro una tantum, come un benvenuto per la prima offerta.
   - **Aggiungi di nuovo dopo la chiusura della scheda** -- compare quando **Solo una volta per persona** è attiva. Selezionala per permettere all'attivatore di aggiungere di nuovo una persona una volta chiusa la sua scheda precedente su questo flusso di lavoro. Una persona non avrà comunque mai due schede aperte contemporaneamente sul flusso di lavoro. Usala per situazioni che possono accadere più volte, come un ospite che ritorna o un processo annuale.
 - **Attivo** -- attiva o disattiva l'attivatore senza eliminarlo.
 

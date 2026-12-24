@@ -15,7 +15,7 @@ Isinasara ng check-out ang siklo ng check-in ng bata: ipinapakita ng magulang an
 <h4>Bago Magsimula</h4>
 
 - Available ang check-out sa mga station na nakatakda sa **Assisted Check-in** o **Checkout** mode sa kiosk [Admin Settings](../getting-started/admin-settings.md#self-service-and-manned-stations)
-- Dapat ay na-[check in](./completing-checkin.md) na ngayong araw ang mga bata. Ang karaniwang paraan ay ang naka-print na pickup label na may security code, pero maaari ring hanapin ng staff ang pamilya gamit ang pangalan o telepono
+- Dapat ay na-[check in](./completing-checkin.md) na ngayong araw ang mga bata, o sa loob ng nakaraang 12 oras para sa event na lumalampas sa hatinggabi. Ang karaniwang paraan ay ang naka-print na pickup label na may security code, pero maaari ring hanapin ng staff ang pamilya gamit ang pangalan o telepono
 
 </div>
 
@@ -32,7 +32,7 @@ Kung nawala ng magulang ang pickup label o nag-check in nang hindi nagpi-print n
 
 1. Sa screen na **Check Out**, i-tap ang **Search by name**.
 2. Ilagay ang hindi bababa sa 2 letra ng apelyido ng pamilya at i-tap ang **Search**. Para gumamit ng numero ng telepono, i-tap ang **Use phone number** at maglagay ng hindi bababa sa 4 na digit.
-3. I-tap ang isang tao sa resulta. Hahanapin ng kiosk ang lahat ng nasa sambahayan ng taong iyon na naka-check in ngayong araw at hindi pa naka-check out.
+3. I-tap ang isang tao sa resulta. Hahanapin ng kiosk ang lahat ng nasa sambahayan ng taong iyon na naka-check in at hindi pa naka-check out.
 
 Kung walang nasa sambahayan na naka-check in, sasabihin ng kiosk na **No one in this household is checked in right now.** I-tap ang **New search** para subukan muli, o ang **Enter code instead** para bumalik sa code keypad.
 
@@ -54,9 +54,10 @@ Itinatanong ng check-out screen kung sino ang susundo sa mga bata:
 
 - Ang **mga pinagkakatiwalaang sundo** ng sambahayan ay lumalabas bilang mga card na maaaring i-tap, kasama ang kanilang larawan at relasyon — i-tap ang taong nasa harap mo.
 - Lumalabas din sa isang photo grid ang **mga nasa hustong gulang ng sambahayan**.
+- Ang mga taong minarkahang **Not Authorized** ay hindi kailanman inaalok sa alinmang listahan.
 - Hinahayaan ka ng **Other** na mag-type ng pangalan (hindi bababa sa 2 karakter) ng taong wala sa listahan, pagkatapos ay i-tap ang **Check Out**.
 
-Kung ang pangalang tinype ay tumutugma sa isang taong minarkahang **Not Authorized** para sa sambahayang iyon -- maluwag ang pagtutugma sa malaki/maliit na titik, ayos ng salita, at maliliit na typo -- haharangin ng kiosk ang check-out at magpapakita ng babalang **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Maaaring piliin ng staff ang **Override** para ituloy pa rin. Ipapakita ng attendance record ang sundo bilang "OVERRIDE: " kasunod ng tinype na pangalan at ang ID ng station o staff account na nagtala nito, para makita pa rin ang eksepsiyon sa hinaharap. Hindi matukoy ng shared station kung aling boluntaryo ang gumamit nito, kaya sundin ang pamamaraan ng iyong simbahan sa pagtala kung sino ang nag-apruba ng override.
+Kung ang pangalang tinype ay tumutugma sa isang taong minarkahang **Not Authorized** para sa sambahayang iyon -- maluwag ang pagtutugma sa malaki/maliit na titik, ayos ng salita, at maliliit na typo, at gumagana sa anumang alpabeto basta parehong nakasulat sa iisang alpabeto ang dalawang pangalan -- haharangin ng kiosk ang check-out at magpapakita ng babalang **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Maaaring piliin ng staff ang **Override** para ituloy pa rin. Ipapakita ng attendance record ang sundo bilang "OVERRIDE: " kasunod ng tinype na pangalan at ang ID ng station o staff account na nagtala nito, para makita pa rin ang eksepsiyon sa hinaharap. Hindi matukoy ng shared station kung aling boluntaryo ang gumamit nito, kaya sundin ang pamamaraan ng iyong simbahan sa pagtala kung sino ang nag-apruba ng override.
 
 Ang pag-tap sa isang sundo (o pag-ilagay ng pangalan sa ilalim ng **Other** at pag-tap sa **Check Out**) ay nagbubukas ng **Confirm pickup**, na naglilista ng mga piniling bata at *Picking up — Name* (*Override • Picking up — Name* pagkatapos ng override). Itugma ang mga pangalan sa taong nasa harapan mo, pagkatapos i-tap ang **Confirm checkout**, o **Cancel** para bumalik. Ipinapakita ng kiosk ang **Checked out successfully** at bumabalik sa start screen nito: ang lookup screen sa Assisted Check-in station, o ang code keypad sa Checkout station. Ang oras ng check-out at pangalan ng sundo ay nakaimbak kasama ng attendance record ng bawat bata, at makikita ito ng staff sa B1 Admin bilang **Checked Out** at **Picked Up By**. Tingnan ang [Check-In Details](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

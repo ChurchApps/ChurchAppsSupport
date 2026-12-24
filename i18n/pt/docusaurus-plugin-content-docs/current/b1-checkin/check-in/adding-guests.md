@@ -31,7 +31,7 @@ Se alguém está visitando sua família e precisa fazer check-in com seu domicí
 O visitante é adicionado ao seu domicílio e você retorna à tela de revisão do domicílio. O novo visitante aparece na sua lista de membros junto com os outros membros da família, com o tipo de check-in já definido como **Visitante**, para que conte para a capacidade de visitantes da sala e seja impresso como visitante em etiquetas feitas para mostrar o tipo de check-in. Se o salvamento falhar, o formulário mostra **Não foi possível adicionar o visitante. Tente novamente.**
 
 :::info
-Se o nome do visitante corresponder a alguém que já está no sistema e não é membro, o aplicativo vinculará ao registro existente em vez de criar um duplicado. Isso ajuda a manter o banco de dados da sua igreja limpo. O e-mail só é salvo em um novo registro; um registro existente não é alterado.
+Se o nome completo do visitante corresponder a alguém que já está no núcleo familiar que você está registrando e não é membro, o aplicativo usa esse registro existente em vez de criar um duplicado. Caso contrário, ele cria um novo visitante, mesmo que alguém de outra família tenha o mesmo nome. O e-mail só é salvo em um novo registro; um registro existente não é alterado.
 :::
 
 ## Após Adicionar um Visitante

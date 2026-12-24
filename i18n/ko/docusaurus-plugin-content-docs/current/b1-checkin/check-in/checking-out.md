@@ -15,7 +15,7 @@ description: "B1 Checkin의 Assisted Check-in 또는 Checkout 스테이션에서
 <h4>시작하기 전에</h4>
 
 - 체크아웃은 키오스크 [관리 설정](../getting-started/admin-settings.md#self-service-and-manned-stations)에서 **Assisted Check-in** 또는 **Checkout** 모드로 설정된 스테이션에서 사용할 수 있습니다
-- 어린이는 오늘 [체크인](./completing-checkin.md)되어 있어야 합니다. 보안 코드가 있는 인쇄된 픽업 라벨이 보통의 방법이지만, 직원이 이름이나 전화번호로도 가족을 찾을 수 있습니다
+- 어린이는 오늘 [체크인](./completing-checkin.md)되어 있어야 합니다. 자정을 넘기는 행사의 경우에는 최근 12시간 이내에 체크인되어 있어도 됩니다. 보안 코드가 있는 인쇄된 픽업 라벨이 보통의 방법이지만, 직원이 이름이나 전화번호로도 가족을 찾을 수 있습니다
 
 </div>
 
@@ -32,7 +32,7 @@ description: "B1 Checkin의 Assisted Check-in 또는 Checkout 스테이션에서
 
 1. **체크아웃** 화면에서 **Search by name**(이름으로 검색)을 탭합니다.
 2. 가족의 성을 두 글자 이상 입력하고 **Search**를 탭합니다. 대신 전화번호를 쓰려면 **Use phone number**(전화번호 사용)를 탭하고 네 자리 이상을 입력합니다.
-3. 결과에서 사람을 탭합니다. 키오스크는 그 사람의 가구에서 오늘 체크인되어 있고 아직 체크아웃하지 않은 모든 사람을 찾습니다.
+3. 결과에서 사람을 탭합니다. 키오스크는 그 사람의 가구에서 체크인되어 있고 아직 체크아웃하지 않은 모든 사람을 찾습니다.
 
 가구의 누구도 체크인되어 있지 않다면 키오스크는 **No one in this household is checked in right now.**(이 가구에서 지금 체크인된 사람이 없습니다.)라고 표시합니다. 다시 시도하려면 **New search**(새 검색)를 탭하고, 코드 키패드로 돌아가려면 **Enter code instead**(대신 코드 입력)를 탭합니다.
 
@@ -54,9 +54,10 @@ description: "B1 Checkin의 Assisted Check-in 또는 Checkout 스테이션에서
 
 - 가구의 **신뢰할 수 있는 픽업 사람들**은 사진과 관계가 있는 탭 가능한 카드로 나타납니다. 당신 앞에 있는 사람을 탭합니다.
 - **가구 성인**도 사진 그리드에 나타납니다.
+- **Not Authorized**로 표시된 사람은 어느 목록에도 나타나지 않습니다.
 - **기타**를 사용하면 목록에 없는 사람의 이름(두 글자 이상)을 입력한 다음 **Check Out**(체크아웃)을 탭할 수 있습니다.
 
-입력한 이름이 해당 가구에 대해 **Not authorized**로 표시된 사람과 일치하면(일치 판단은 대소문자, 단어 순서, 작은 오타에 관대합니다) 키오스크는 **Not authorized for pickup** 경고와 함께 체크아웃을 차단합니다. *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* 직원은 그래도 진행하기 위해 **Override**를 선택할 수 있습니다. 그러면 출석 기록에는 픽업 인원이 "OVERRIDE: "와 입력한 이름, 그리고 이를 기록한 스테이션 또는 직원 계정의 ID로 표시되므로, 예외가 나중에도 드러납니다. 공용 스테이션은 누가 사용했는지 알 수 없으므로, 재정의를 누가 승인했는지 기록하는 교회 절차를 따르세요.
+입력한 이름이 해당 가구에 대해 **Not authorized**로 표시된 사람과 일치하면(일치 판단은 대소문자, 단어 순서, 작은 오타에 관대하며, 두 이름이 같은 문자로 쓰여 있다면 모든 문자 체계에서 작동합니다) 키오스크는 **Not authorized for pickup** 경고와 함께 체크아웃을 차단합니다. *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* 직원은 그래도 진행하기 위해 **Override**를 선택할 수 있습니다. 그러면 출석 기록에는 픽업 인원이 "OVERRIDE: "와 입력한 이름, 그리고 이를 기록한 스테이션 또는 직원 계정의 ID로 표시되므로, 예외가 나중에도 드러납니다. 공용 스테이션은 누가 사용했는지 알 수 없으므로, 재정의를 누가 승인했는지 기록하는 교회 절차를 따르세요.
 
 픽업 인원을 탭하면(또는 **Other**에 이름을 입력하고 **Check Out**을 탭하면) **Confirm pickup** 화면이 열립니다. 이 화면에는 선택한 어린이와 *Picking up — Name*(재정의 후에는 *Override • Picking up — Name*)이 표시됩니다. 이름이 눈앞의 사람과 맞는지 확인한 다음 **Confirm checkout**을 탭하거나, 돌아가려면 **Cancel**을 탭하세요. 키오스크는 **Checked out successfully**를 표시하고 시작 화면으로 돌아갑니다. Assisted Check-in 스테이션에서는 조회 화면, Checkout 스테이션에서는 코드 키패드로 돌아갑니다. 체크아웃 시각과 픽업 인원의 이름은 각 어린이의 출석 기록과 함께 저장되며, 직원은 B1 Admin에서 **Checked Out**과 **Picked Up By**로 볼 수 있습니다. [체크인 세부 정보](../../b1-admin/attendance/recording-attendance.md#check-in-details)를 참조하세요.
 

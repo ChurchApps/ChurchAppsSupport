@@ -17,6 +17,7 @@ B1 Admin vérifie automatiquement vos plans avant le dimanche : postes non pourv
 - Créez un [plan de service](./plans.md) et affectez des bénévoles à des postes
 - Ajoutez des [horaires de service](./plans.md) au plan afin que la détection des conflits puisse vérifier les chevauchements
 - Assurez-vous que les bénévoles ont [installé l'application B1](../../b1-church/getting-started/installing-pwa.md) pour recevoir les notifications push
+- Pour envoyer des notifications, vous devez pouvoir modifier le plan : soit votre rôle dispose de l'autorisation **Plans** > **Modifier** (voir [Rôles et autorisations](../settings/roles-permissions.md)), soit vous êtes membre du ministère auquel appartient le plan
 
 </div>
 
@@ -58,10 +59,10 @@ Une fois votre plan établi, vous pouvez avertir tous les bénévoles affectés 
 1. Ouvrez le plan et cliquez sur **Gérer l'équipe de service** (ou sur **Examiner** dans la ligne de résumé du plan) pour voir le panneau **Validation**.
 2. S'il y a des bénévoles non avisés, un lien indique combien doivent l'être (par exemple, *« Aviser 8 bénévole(s) »*). Lorsque tout le monde a été averti, le panneau affiche **Tous les bénévoles ont été avisés.**
 3. Cliquez sur le lien pour envoyer des notifications push à tous ceux qui n'ont pas encore été avisés.
-4. Les bénévoles reçoivent une notification sur leur téléphone les informant qu'ils ont été planifiés et les invitant à confirmer leur affectation.
+4. Les bénévoles reçoivent une notification sur leur téléphone les informant qu'ils ont été planifiés et les invitant à confirmer leur affectation. Une personne qui sert à plusieurs postes reçoit une seule notification qui les énumère tous, et les personnes ayant déjà décliné ne sont pas sollicitées de nouveau
 
 :::info
-Seuls les bénévoles qui n'ont pas encore été avisés sont inclus. Si vous ajoutez quelqu'un au plan plus tard, le lien réapparaîtra afin que vous puissiez avertir la nouvelle personne sans avertir de nouveau le reste de l'équipe.
+Seuls les bénévoles qui n'ont pas encore été avisés sont inclus. Si vous ajoutez quelqu'un au plan plus tard, le lien réapparaîtra afin que vous puissiez avertir la nouvelle personne sans avertir de nouveau le reste de l'équipe. Si B1 ne peut pas envoyer à quelqu'un, le panneau le nomme (« Impossible d'avertir... ») et cette personne reste sur la liste afin que vous puissiez réessayer. Si rien n'a pu être envoyé, il indique *« Les demandes n'ont pas pu être envoyées. Veuillez réessayer. »*
 :::
 
 ### Publier un plan provisoire {#publishing-a-penciled-in-plan}

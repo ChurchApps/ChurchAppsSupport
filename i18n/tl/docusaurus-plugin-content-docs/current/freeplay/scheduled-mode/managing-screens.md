@@ -29,7 +29,7 @@ Sa itaas, tatlong numero ang nagbibigay ng mabilisang pagsusuri ng kalusugan:
 
 - **Online now** - Mga screen na nag-check in sa huling 15 minuto
 - **Ready for Sunday** - Ilang nakaiskedyul na screen ang may lahat ng na-download hanggang sa darating na Linggo
-- **Needs attention** - Mga screen na offline o kulang ang file
+- **Needs attention** - Mga screen na offline, kulang ang file, o nagpe-play ng mas lumang content dahil hindi maabot ang isang provider. Ang huling ito ay nagpapakita kung ilang event ang **couldn't be updated**
 
 Ang subtitle sa ilalim ng pamagat ng page ang bumubuod nito, halimbawa **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Bawat screen ay nagpapakita ng:
 - **Last seen** - Kailan huling nag-check in ang screen, halimbawa **3 min ago**. Ang screen na hindi nag-check in nang 15 minuto ay nagpapakita ng **Offline · 3 hr ago**, at ang hindi pa nakakonekta kailanman ay nagpapakita ng **Never seen**
 
 Gamitin ang **Present** (para sa nakaiskedyul na screen lamang) para patugtugin ang calendar ng screen sa browser mo, o ang **Edit** para baguhin ang mga setting nito. I-click ang label para buksan ang sariling page ng screen.
+
+## Ang Saturday Email {#the-saturday-email}
+
+Maaaring mag-email sa iyo ang FreePlay tuwing Sabado kapag hindi handa para sa Linggo ang isang screen sa isang calendar. Naka-off ito hanggang buksan mo:
+
+1. Sa pahinang **Screens**, i-click ang **Saturday email**.
+2. I-on ang **Send the email**.
+3. Sa ilalim ng **Who gets it**, piliin ang mga tao. Mga taong may pahintulot na mamahala ng mga screen lamang ang nakalista.
+4. I-click ang **Save**.
+
+Walang ipinapadala kapag handa na ang lahat ng screen.
 
 ## Pagtingin sa Isang Screen
 

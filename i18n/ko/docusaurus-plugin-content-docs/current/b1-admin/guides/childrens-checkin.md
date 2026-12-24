@@ -84,15 +84,15 @@ description: "B1 Admin에서 어린이 체크인을 설정하세요. 가족을 �
 
 ## 5단계: 하드웨어 준비하기 {#step-5-get-your-hardware}
 
-키오스크용 태블릿이 필요하며, 이름표를 인쇄하려면 선택 사항으로 Brother 라벨 프린터가 필요합니다.
+키오스크용 태블릿이 필요하며, 이름표를 인쇄하려면 선택 사항으로 네트워크 라벨 프린터가 필요합니다.
 
 최소한 다음이 필요합니다.
 - **iPad, Android, 또는 Amazon Fire 태블릿 한 대** — [권장 태블릿](../attendance/check-in.md#recommended-hardware)을 참조하세요.
-- **Brother 라벨 프린터 한 대** — 블루투스와 WiFi를 지원하므로 QL-1110NWB를 권장합니다.
-- **Brother DK-1201 라벨**(1-1/7" x 3-1/2")
+- **네트워크에 연결되는 라벨 프린터 한 대** — QL-1110NWB 같은 Brother QL 모델 또는 Zebra 네트워크 라벨 프린터
+- **라벨** — Brother 프린터에는 Brother DK-1201(1.1" x 3.5"), Zebra에는 1.1" x 3.5" 라벨
 
 :::warning
-B1 Checkin 앱과 호환되는 것은 Brother 라벨 프린터뿐입니다. 다른 브랜드의 프린터는 작동하지 않습니다.
+B1 Checkin 앱은 태블릿과 같은 네트워크에 있는 Brother QL 및 Zebra 프린터에만 인쇄합니다. USB 전용 또는 블루투스 전용 프린터는 작동하지 않습니다. [프린터 설정](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)을 참고하세요.
 :::
 
 ## 6단계: 체크인 시험 실행하기 {#step-6-run-a-test-check-in}

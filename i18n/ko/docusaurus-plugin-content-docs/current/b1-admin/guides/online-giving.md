@@ -105,7 +105,7 @@ Stripe는 Secret Key를 한 번만 보여 줍니다. Stripe 대시보드를 떠�
 
 - [기금](../donations/funds.md) — 헌금 분류 만들기 및 관리
 - [헌금 설정 참조](../donations/giving-settings.md) — 모든 제공업체, 수수료, 명세서 항목(헌금자가 수수료를 부담하도록 하는 **Transaction Fee** 스위치 포함)
-- [실패한 정기 헌금](../donations/failed-gifts.md) — 정기 결제 카드가 거절되었을 때 일어나는 일
+- [실패한 헌금](../donations/failed-gifts.md) — 정기 결제 카드가 거절되었을 때 일어나는 일
 - [배치](../donations/batches.md) — 헌금을 그룹으로 정리하기
 - [헌금 기록하기](../donations/recording-donations.md) — 현금과 수표 헌금을 직접 입력하기
 - [누락된 헌금 가져오기](../donations/stripe-import.md) — 온라인 거래를 B1 Admin으로 가져오기

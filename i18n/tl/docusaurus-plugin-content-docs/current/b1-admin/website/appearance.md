@@ -103,7 +103,7 @@ Ang card na **Redirects & analytics** (sa ibaba ng Style Settings) ay naglalaman
 
 1. I-click ang **CSS & Javascript** sa panel na Style Settings.
 2. Magdagdag ng **Custom CSS** para i-override ang mga karaniwang style para sa advanced na pag-customize. Para i-target ang isang section o element, bigyan ito ng **CSS class** sa [page editor](./page-editor.md#section-styles) at isulat dito ang rule para sa class na iyon.
-3. Magdagdag ng **Custom HTML** para sa mga tracking code o iba pang script. Tumatakbo rin ang mga script na ito sa member app ng iyong simbahan. Halimbawa, kung idaragdag mo rito ang Logos RefTagger, mamarkahan din ang mga Bible reference sa mga post ng [News](/docs/b1-church/content/news) na binubuksan sa app.
+3. Magdagdag ng **Custom HTML** para sa mga tracking code o iba pang script. Tumatakbo rin ang mga script na ito sa member app ng iyong simbahan, maliban kung nag-save ka ng hiwalay na script para sa app sa ilalim ng [App JavaScript](../settings/mobile-app.md#app-theme). Halimbawa, kung idaragdag mo rito ang Logos RefTagger, mamarkahan din ang mga Bible reference sa mga post ng [News](/docs/b1-church/content/news) na binubuksan sa app.
 4. Gamitin ang mga seksyong **Common CSS Examples** at **Common JavaScript Examples** para sa mga handang snippet, pagkatapos i-click ang **Save Changes**.
 
 :::warning

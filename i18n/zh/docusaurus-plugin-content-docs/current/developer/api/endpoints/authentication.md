@@ -384,10 +384,17 @@ API 支持 OAuth 2.0，用于第三方集成。提供两种授权类型。
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | 列出教会的密钥，按最新在前排序。存储的哈希值从不返回；每项包含 `id`、`name`、`prefix`、`scopes`、`lastUsedAt`、`expiresAt` 和 `createdAt`，以及该密钥绑定的 `churchId`、`personId` 和 `userId` |
+| GET | `/` | JWT | Settings.Edit | 列出教会的密钥，按最新在前排序。不包括签到站点密钥。存储的哈希值从不返回；每项包含 `id`、`name`、`prefix`、`scopes`、`lastUsedAt`、`expiresAt` 和 `createdAt`，以及该密钥绑定的 `churchId`、`personId` 和 `userId` |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`：可分配给密钥的所有范围名称 |
-| POST | `/` | JWT | Settings.Edit | 创建一个绑定到调用者的用户、人员和教会的密钥。请求体：`{ name, scopes, expiresAt? }`（单个对象，而非数组）。`scopes` 为数组，或以空格或逗号分隔的字符串；留空则密钥拥有调用者的全部权限。响应为密钥记录，另加 `key`，即原始的 `cak_<prefix>.<secret>` 值，仅返回这一次。范围名称未知时返回 400 |
+| POST | `/` | JWT | Settings.Edit | 创建一个绑定到调用者的用户、人员和教会的密钥。请求体：`{ name, scopes, expiresAt? }`（单个对象，而非数组）。`scopes` 为数组，或以空格或逗号分隔的字符串；留空则密钥拥有调用者的全部权限。响应为密钥记录，另加 `key`，即原始的 `cak_<prefix>.<secret>` 值，仅返回这一次。范围名称未知时返回 400；若发出请求的凭据本身受到限制，而新密钥的权限会超过它，则返回 403 |
+| GET | `/stations` | JWT | Settings.Edit | 教会的签到站点：`[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | 登记签到站点，或通过发送其 `id` 重命名或修改站点。请求体：`{ id?, name, mode }`。新站点的响应包含 `key`（`b1s_<prefix>.<secret>`），仅返回这一次。名称缺失或超过 60 个字符，或模式未知时返回 400；调用者的凭据受范围限制时返回 403 |
+| GET | `/station` | 站点密钥 | — | 该密钥所属的站点：`{ id, name, mode, churchId }`。其他任何凭据返回 403 |
 | DELETE | `/:id` | JWT | Settings.Edit | 删除教会的某个密钥。无论该 ID 是否匹配到密钥，都返回 `{}` |
+
+### 需要真实登录的路由 {#session-only-routes}
+
+部分账户路由只接受来自普通 B1 登录的令牌。API 密钥或 OAuth 访问令牌无论拥有何种范围，都会收到 `403`，并返回 `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`。这些路由包括：修改显示名称、邮箱或密码；删除账户或冒充账户；设置、关闭或重置两步验证；选择或冒充教会；以及批准 OAuth 应用或设备。OAuth 令牌也无法换取登录令牌。
 
 ## 公开端点与需身份验证的端点
 

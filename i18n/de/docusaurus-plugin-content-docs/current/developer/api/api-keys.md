@@ -73,7 +73,7 @@ Wenn du den Schlüssel zum Registrieren von Webhooks verwenden willst (z. B. fü
 
 ## Einen Schlüssel verwenden {#using-a-key}
 
-Wie bei jedem Bearer-Token -- jeder authentifizierte Endpunkt akzeptiert API-Schlüssel genauso wie JWTs:
+Wie bei jedem Bearer-Token. Authentifizierte Endpunkte akzeptieren API-Schlüssel genauso wie JWTs, außer bei [Kontorouten, die eine echte Anmeldung erfordern](./endpoints/authentication.md#session-only-routes), etwa beim Ändern eines Passworts oder beim Genehmigen einer verbundenen App:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Antwortet eine Anfrage mit einem Schlüssel, dessen Scopes nicht ausreichen, mit
 
 ## Schlüssel über die API verwalten {#managing-keys-via-the-api}
 
-Alle Endpunkte liegen unter dem Pfad `/membership/apiKeys` des Membership-Moduls und erfordern ein JWT (keinen API-Schlüssel) eines Gemeindeadministrators mit **Einstellungen bearbeiten**.
+Alle Endpunkte liegen unter dem Pfad `/membership/apiKeys` des Membership-Moduls und erfordern **Einstellungen bearbeiten**. Ein durch Scopes beschränkter Zugangsschlüssel kann keinen Schlüssel mit mehr Rechten erstellen, als er selbst hat (403).
 
 | Methode und Pfad | Zweck |
 |---|---|

@@ -27,7 +27,7 @@ Für weitere Unterstützung schreiben Sie bitte an [support@churchapps.org](mail
 2. Dies bringt Sie zum [Dashboard](./dashboard.md), der Startseite von B1.church Admin. Dort sehen Sie den Gottesdienstablauf dieser Woche und wer eingecheckt ist und dient, außerdem **Meine Aufgaben** (Ihre offenen Aufgaben) und **Meine Gruppen**. Nutzen Sie das **Sprungmenü** (die Suchleiste oben links, siehe unten), um zu Personen, Spenden, Website und den übrigen Bereichen der App zu gelangen. Klicken Sie jederzeit auf das kleine Gemeindelogo daneben, um zum Dashboard zurückzukehren.
 3. Öffnen Sie das Sprungmenü und wählen Sie **Einstellungen**, um die Informationen Ihrer Gemeinde, die Verwaltungsrollen und weitere Angaben einzurichten.
 4. Klicken Sie im Abschnitt **Gemeindeinformationen** auf **Bearbeiten**, um die Informationen Ihrer Gemeinde einzurichten.
-5. Klicken Sie im Dashboard oben rechts auf das **Fragezeichen-Symbol** für Hilfe und Anleitungen.
+5. Klicken Sie im Dashboard oben rechts auf das **Fragezeichen-Symbol**, um das [Hilfe-Panel](#getting-help) zu öffnen.
 6. Klicken Sie auf **Dokumentation anzeigen**, um eine Liste mit Anleitungen zu sehen, die Ihnen den Einstieg in B1.church erleichtern.
 7. Kehren Sie zum Dashboard zurück, klicken Sie auf den **Pfeil neben Ihrem Profilbild** und wählen Sie **App wechseln**. Im selben Menü finden Sie auch Ihre [Benachrichtigungen und Nachrichten](./notifications.md).
 8. Wählen Sie **Lessons.church**, um die Online-Lektionen und den Lehrplan Ihrer Gemeinde zu verwalten.
@@ -38,6 +38,17 @@ Für weitere Unterstützung schreiben Sie bitte an [support@churchapps.org](mail
 Beginnen Sie mit der Seite [Einstellungen](./settings/index.md), um Ihren Gemeindenamen, das Erscheinungsbild und die Berechtigungen des Teams festzulegen. So werden alle weiteren Einstellungen korrekt angezeigt.
 :::
 
+## Hilfe erhalten {#getting-help}
+
+Klicken Sie auf das **Fragezeichen-Symbol** oben rechts auf einer beliebigen Seite, um das Hilfe-Panel zu öffnen:
+
+- **Dokumentation anzeigen** -- öffnet diese Hilfeseiten.
+- **Funktionsrundgang** -- listet Artikel zu der Seite auf, auf der Sie sich befinden, sofern welche vorhanden sind.
+- **Support** (oben) -- kontaktiert die Supportperson Ihrer eigenen Gemeinde. Die Schaltfläche erscheint nur, wenn Ihre Gemeinde einen [Support-Kontakt](./settings/church-settings.md#general-support-contact) festgelegt hat.
+- **Support** (unten) -- sendet eine E-Mail an das Support-Team von ChurchApps.
+- **Forum** -- öffnet die Community-Diskussionen, in denen Sie Fragen stellen und Ideen vorschlagen können.
+- **Problem melden** -- öffnet die öffentliche Problemliste auf GitHub, auf der Sie ein Problem melden können. Sie benötigen ein kostenloses GitHub-Konto, und jeder kann lesen, was Sie schreiben; lassen Sie Namen und andere persönliche Angaben daher weg.
+
 ## B1 Admin als App installieren {#installing-b1-admin}
 
 Sie können B1 Admin auf Ihrem Telefon, Tablet oder Computer installieren, damit es über Ihren Startbildschirm oder Ihre App-Liste in einem eigenen Fenster ohne Browser-Tabs geöffnet wird. Wo Ihr Browser das unterstützt, erscheint im Menü unter Ihrem Profilbild und auf Ihrer [Profilseite](./profile/managing-profile.md) eine Schaltfläche **Install B1Admin**:
@@ -45,7 +56,7 @@ Sie können B1 Admin auf Ihrem Telefon, Tablet oder Computer installieren, damit
 - **Chrome, Edge und Android** – Klicken Sie auf **Install B1Admin** und bestätigen Sie die Installationsabfrage des Browsers. Kann die Abfrage nicht geöffnet werden, weist B1 Admin Sie an: "Open your browser menu and choose Install B1Admin if available."
 - **iPhone und iPad** – Tippen Sie auf **Install B1Admin** für die Schritte: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
 
-Die Schaltfläche wird ausgeblendet, sobald B1 Admin installiert ist, und wenn Sie bereits die installierte App verwenden. Die installierte App ist dieselbe B1 Admin, angemeldet mit demselben Konto.
+Die Schaltfläche wird ausgeblendet, sobald B1 Admin installiert ist, und wenn Sie bereits die installierte App verwenden. Die installierte App ist dieselbe B1 Admin, angemeldet mit demselben Konto. Sie benötigt eine Internetverbindung; ohne sie erscheint „Sie sind offline.“ Außerdem können Sie [Push-Benachrichtigungen](./notifications.md#push-notifications) für das Gerät aktivieren.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

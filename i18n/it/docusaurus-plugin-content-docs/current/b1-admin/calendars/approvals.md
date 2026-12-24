@@ -15,7 +15,7 @@ La pagina Approvazioni è dove gli amministratori esaminano e gestiscono le rich
 <h4>Prima di iniziare</h4>
 
 - Configura sale o risorse con un **Gruppo di approvazione** in [Sale e risorse](./rooms-resources.md)
-- Ti serve il permesso **Modifica contenuti**, oppure **Risolvi conflitti e approvazioni del calendario** (entrambi nella sezione **Contenuti** di [Ruoli e permessi](../settings/roles-permissions.md)). Senza **Modifica contenuti**, il menu **Calendari** non viene mostrato: apri invece Approvazioni dal collegamento alle approvazioni in attesa nella **Dashboard** o dall'email di approvazione.
+- Ti serve il permesso **Modifica contenuti**, oppure **Risolvi conflitti e approvazioni del calendario** (entrambi nella sezione **Contenuti** di [Ruoli e permessi](../settings/roles-permissions.md)). Senza **Modifica contenuti**, il menu **Calendari** mostra solo le pagine che il tuo ruolo può aprire, come **Approvazioni**.
 
 </div>
 

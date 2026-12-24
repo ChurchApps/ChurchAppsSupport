@@ -103,7 +103,7 @@ O cartão **Redirecionamentos e análises** (abaixo das Configurações de estil
 
 1. Clique em **CSS e JavaScript** no painel Configurações de estilo.
 2. Adicione **CSS personalizado** para sobrescrever os estilos padrão em personalizações avançadas. Para direcionar uma seção ou elemento, dê a ele uma **Classe CSS** no [editor de páginas](./page-editor.md#section-styles) e escreva uma regra para essa classe aqui.
-3. Adicione **HTML personalizado** para códigos de rastreamento ou outros scripts. Esses scripts também são carregados no aplicativo do membro da sua igreja. Por exemplo, se você adicionar o Logos RefTagger aqui, as referências bíblicas nas publicações de [Notícias](/docs/b1-church/content/news) abertas no aplicativo também serão marcadas.
+3. Adicione **HTML personalizado** para códigos de rastreamento ou outros scripts. Esses scripts também são carregados no aplicativo do membro da sua igreja, a menos que você tenha salvado scripts separados para o aplicativo em [JavaScript do aplicativo](../settings/mobile-app.md#app-theme). Por exemplo, se você adicionar o Logos RefTagger aqui, as referências bíblicas nas publicações de [Notícias](/docs/b1-church/content/news) abertas no aplicativo também serão marcadas.
 4. Use as seções **Exemplos comuns de CSS** e **Exemplos comuns de JavaScript** para trechos prontos, depois clique em **Salvar alterações**.
 
 :::warning

@@ -296,6 +296,12 @@ Disparam assim que um registro muda no B1. Em **Quando isto acontecer**, escolha
 
 Alguns exemplos: adicionar qualquer pessoa cujo status passe a ser *Visitante* ou *Convidado* (o status dado a pessoas que se cadastram sozinhas) com **Pessoa · Atualizada**; adicionar uma contribuição de primeira vez ou de valor alto a um fluxo de agradecimento com **Doação · Criada**; agradecer a um doador que assume uma contribuição regular com **Contribuição recorrente · Criada** (ele dispara uma vez, quando a contribuição recorrente é configurada pela primeira vez, e não quando é alterada depois); ou transformar um formulário "Sou novo" em acompanhamento com **Formulário · Enviado**.
 
+Um gatilho **Doação · Criada** é iniciado para uma oferta que tem um doador e um pagamento concluído:
+
+- Uma oferta **Anônima** não inicia nada. Se você editá-la depois e escolher o doador, o gatilho é iniciado nesse momento.
+- Uma oferta online que ainda está pendente (um pagamento bancário aguardando liquidação) ou foi recusada não inicia nada. O gatilho é iniciado quando o pagamento é concluído, inclusive para uma oferta recusada que é repetida com sucesso.
+- Para uma oferta dividida entre vários fundos, **Fundo** *é* (ou *é um dos*) corresponde quando qualquer fundo da oferta corresponde; **Fundo** *não é* (ou *não é um dos*) corresponde somente quando nenhum dos seus fundos corresponde; e **Valor** compara o total da oferta, não a parte de um fundo.
+
 Em **Somente se**, adicione condições para que apenas os registros correspondentes iniciem um cartão. Cada linha de condição é um **Campo**, um **Operador** e um **Valor**: campos de texto oferecem *é*, *não é*, *contém*, *é um de*, e *não é um de*; números oferecem *é*, *não é*, *maior que*, *menor que*, *pelo menos* e *no máximo*; e campos de escolha, como Fundo, Grupo ou Status de membresia, oferecem *é*, *não é*, *é um de* e *não é um de*, com uma lista suspensa dos valores da sua igreja. Escolha **Atender TODAS as condições** ou **Atender QUALQUER condição** para decidir como várias linhas se combinam. Sem linhas, o gatilho *"Executa para cada evento correspondente."*
 
 ### Gatilhos de agendamento {#schedule-triggers}
@@ -309,7 +315,7 @@ Os gatilhos de agendamento são executados no início de cada dia, no [fuso hor�
 ### Configurações de todos os gatilhos
 
 - A **Etapa inicial** onde o novo cartão aparece (o padrão é **Primeira etapa**).
-- **Apenas uma vez por pessoa** -- para que a mesma pessoa não seja adicionada ao fluxo de trabalho duas vezes pelo gatilho. Com essa opção ativada (o padrão), quem já tiver um cartão neste fluxo de trabalho é ignorado.
+- **Apenas uma vez por pessoa** -- para que a mesma pessoa não seja adicionada ao fluxo de trabalho duas vezes pelo gatilho. Com essa opção ativada, quem já tiver um cartão neste fluxo de trabalho é ignorado. Ela começa ativada para todo novo gatilho, exceto **Doação · Criada**, em que começa desativada para que um doador seja agradecido por cada oferta; ative-a ali para um fluxo de trabalho único, como uma boas-vindas à primeira oferta.
   - **Adicionar novamente depois que o cartão for fechado** -- aparece quando **Apenas uma vez por pessoa** está ativada. Marque-a para permitir que o gatilho adicione alguém novamente depois que o cartão anterior dela neste fluxo de trabalho for fechado. Uma pessoa ainda nunca tem dois cartões abertos no fluxo de trabalho ao mesmo tempo. Use isso para situações que podem acontecer mais de uma vez, como um visitante que retorna ou um processo anual.
 - **Ativo** -- liga ou desliga o gatilho sem excluí-lo.
 

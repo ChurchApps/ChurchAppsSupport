@@ -96,6 +96,10 @@ Use o mesmo botão **Enviar evento de teste** -- o Discord mostra a mensagem no 
 | `household.destroyed` | 🏠 Um núcleo familiar foi removido |
 | `donation.created` | 💝 Nova doação: $50.00 de Jordan Rivera |
 | `donation.updated` | 💝 Doação atualizada: $75.00 de Jordan Rivera |
+| `donation.completed` | 💝 Doação liberada: $50.00 de Jordan Rivera |
+| `donation.refunded` | ↩️ Doação estornada: $50.00 de Jordan Rivera |
+| `subscription.created` | 🔁 Nova oferta recorrente: $50.00 de Jordan Rivera |
+| `subscription.cancelled` | 🔁 Oferta recorrente interrompida para Jordan Rivera |
 | `attendance.recorded` | ✅ Presença registrada para Jordan Rivera |
 | `session.created` | 📋 Nova sessão de presença criada para Estudo bíblico de terça |
 | `form.submission.created` | 📝 Novo envio de formulário recebido: Cartão de conexão |

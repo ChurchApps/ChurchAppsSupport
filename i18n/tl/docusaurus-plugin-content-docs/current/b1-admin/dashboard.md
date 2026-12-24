@@ -66,7 +66,7 @@ Nakatago ang card kapag walang dapat gawin.
 
 Sa ibaba ng pahina:
 
-- Inililista ng **My tasks** ang hanggang apat na bukas na [gawain](./serving/tasks.md) na naka-assign sa iyo; i-click ang isa para buksan ito. I-click ang **Add Task** para gumawa ng gawain dito mismo (piliin kung tungkol kanino at kung sino ang naka-assign, pagkatapos ilagay ang title, due date, at notes), o ang **All tasks** para buksan ang **Serving > My Work**.
+- Inililista ng **My tasks** ang hanggang apat na bukas na [gawain](./serving/tasks.md) na naka-assign sa iyo o sa mga grupo mo, ang pinakamalapit ang due muna, kasama ang bawat due date; i-click ang isa para buksan ito. I-click ang **Add Task** para gumawa ng gawain dito mismo (piliin kung tungkol kanino at kung sino ang naka-assign, pagkatapos ilagay ang title, due date, at notes), o ang **All tasks** para buksan ang **Serving > My Work**.
 - Inililista ng **My Groups** ang mga grupong kinabibilangan mo; i-click ang isa para buksan ito. Kung maaari mong pamahalaan ang mga grupo o tingnan ang mga tao, bubukas ang **All groups** sa buong listahan ng [Groups](./groups/index.md).
 
 ## Mga Mabilisang Aksyon {#quick-actions}

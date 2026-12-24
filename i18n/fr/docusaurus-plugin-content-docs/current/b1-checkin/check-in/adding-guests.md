@@ -31,7 +31,7 @@ Si quelqu'un accompagne votre famille en visite et doit s'enregistrer avec votre
 Le visiteur est ajouté à votre foyer et vous êtes ramené à l'écran de vérification du foyer. Le nouveau visiteur apparaît dans votre liste de membres aux côtés de vos autres membres de famille, avec son type d'enregistrement déjà réglé sur **Guest** : il compte ainsi dans la capacité des visiteurs de la salle et s'imprime comme visiteur sur les étiquettes conçues pour afficher le type d'enregistrement. Si l'enregistrement échoue, le formulaire affiche **Couldn't add the guest. Please try again.**
 
 :::info
-Si le nom du visiteur correspond à une personne déjà dans le système qui n'est pas membre, l'application se liera à cet enregistrement existant au lieu de créer un doublon. Cela permet de maintenir la base de données de votre église propre. L'adresse courriel n'est enregistrée que pour une nouvelle fiche ; une fiche existante n'est pas modifiée.
+Si le nom complet du visiteur correspond à quelqu'un qui fait déjà partie du foyer que vous enregistrez et qui n'est pas membre, l'application utilise cette fiche existante au lieu de créer un doublon. Sinon, elle crée un nouveau visiteur, même si une personne d'une autre famille porte le même nom. L'adresse courriel n'est enregistrée que pour une nouvelle fiche ; une fiche existante n'est pas modifiée.
 :::
 
 ## Après l'ajout d'un visiteur

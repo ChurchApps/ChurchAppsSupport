@@ -28,15 +28,15 @@ As lições são divididas em **seções** (por exemplo, "Boas-vindas", "Histór
 - **Nota** -- Informação de contexto ou lembretes para o voluntário (não falada em voz alta).
 - **Reproduzir** -- Um vídeo ou slide a ser mostrado para a turma.
 
-O provedor do currículo atribui cada ação a uma função (por exemplo, "Líder" ou "Líder de Pequeno Grupo"), e as ações de uma mesma função ficam agrupadas dentro da seção. A página da lição, o aplicativo B1 e os formatos de impressão mostram as ações nessa ordem, mas não imprimem os nomes das funções, de modo que todo o ambiente se lê como um guia contínuo. A lista **Seções**, na barra lateral, pula entre as seções. Os coordenadores podem ver qual função é responsável por cada ação na página **Personalizar Lição**, que lista seções, funções e ações em forma de árvore.
+O provedor do currículo atribui cada ação a uma função (por exemplo, "Líder" ou "Líder de Pequeno Grupo"), e as ações de uma mesma função ficam agrupadas dentro da seção. A página da lição e os formatos de impressão **Color Coded** e **Script** mostram o nome da função junto com suas ações. A lista **Seções**, na barra lateral, pula entre as seções. Os coordenadores podem ver qual função é responsável por cada ação na página **Personalizar Lição**, que lista seções, funções e ações em forma de árvore.
 
 ## Imprimindo uma Lição {#printing-a-lesson}
 
 1. Abra a lição e escolha o **Local** da sala.
 2. Clique no ícone **Imprimir** na barra lateral. A caixa de diálogo **Visualização de Impressão** abre.
 3. Escolha uma aba de **Formato**:
-   - **Color Coded** (o padrão) -- Cada seção lista suas ações agrupadas por tipo, com um rótulo FALAR, FAZER, NOTA ou REPRODUZIR ao lado de cada grupo. A imagem da lição, os nomes do estudo e da lição, o local e a descrição são impressos no topo.
-   - **Script** -- Um roteiro compacto, com o cabeçalho da lição centralizado e as ações de cada seção em ordem, estilizadas por tipo.
+   - **Color Coded** (o padrão) -- Cada seção lista suas ações agrupadas por tipo, com um rótulo FALAR, FAZER, NOTA ou REPRODUZIR ao lado de cada grupo. A imagem da lição, os nomes do estudo e da lição, o local e a descrição são impressos no topo, seguidos por uma única lista de materiais para toda a lição.
+   - **Script** -- Um roteiro compacto, com o cabeçalho da lição centralizado e uma única lista de materiais, e os materiais, funções e ações de cada seção em ordem, estilizados por tipo.
    - **Lessons.church** -- Os cartões de seção exatamente como aparecem no site.
 4. Clique em **Imprimir** para enviá-la à impressora ou salvá-la como PDF e depois em **Fechar**.
 

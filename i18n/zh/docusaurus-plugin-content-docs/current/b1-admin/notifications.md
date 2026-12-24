@@ -26,6 +26,7 @@ B1 Admin 会将你的通知与私人消息保存在每个页面右上角的用�
 - **Messages**与**Notifications**，各自带有未读数量
 - **Edit Profile**——**Edit Account**会打开你的[个人资料](./profile/managing-profile.md)，**Edit Church Profile**则会打开你在教会 B1 网站上的通讯录资料
 - **Theme Preferences**——**Default**、**Classic**或**Custom**颜色，以及**Light Mode**或**Dark Mode**
+- **Open member app**（打开会员应用）-- 打开贵教会的 B1 会员应用，且已登录
 - **Logout**、**Switch App**（B1.Church 或 Lessons.church），以及**Switch Church**（列出你的账户所属的教会）
 
 ## 通知 {#notifications}
@@ -49,6 +50,14 @@ B1 Admin 会将你的通知与私人消息保存在每个页面右上角的用�
 4. 点击垃圾桶图标即可删除单则通知，或点击**Clear All**（并确认）以删除全部通知。
 
 当没有任何通知时，列表会显示**No notifications -- You're all caught up!**
+
+### 此设备上的推送通知 {#push-notifications}
+
+即使 B1 Admin 处于关闭状态，它也能就分配给您的任务、表单提交和活动申请，向您的手机、平板电脑或电脑发出提醒。打开 **Edit Profile** > **Edit Account**，并在 **Notifications on this device**（此设备上的通知）下开启 **Push notifications**（推送通知）。
+
+- 该开关仅适用于您当前使用的设备；退出登录后即会关闭。
+- 在 iPhone 或 iPad 上，请先将 [B1 Admin 安装](./introduction.md#installing-b1-admin)到主屏幕，然后在该处开启此开关。
+- 如果页面显示通知已被阻止，请在浏览器或设备设置中允许 B1 Admin 发送通知，然后重新加载页面。
 
 :::tip
 你要以何种方式接收通知（推送、电子邮件、应用程序内的铃铛或短信），以及勿扰时段，都可以在教会 B1 网站或 B1 应用程序中的[通知偏好设置](../b1-church/getting-started/notification-preferences.md)中设置。

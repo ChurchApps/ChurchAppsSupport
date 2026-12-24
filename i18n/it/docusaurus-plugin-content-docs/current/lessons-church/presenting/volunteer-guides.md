@@ -28,15 +28,15 @@ Le lezioni sono suddivise in **sezioni** (ad esempio, "Benvenuto", "Storia bibli
 - **Nota** -- Informazioni di contesto o promemoria per il volontario (non da leggere ad alta voce).
 - **Riprodurre** -- Un video o una diapositiva da mostrare alla classe.
 
-Il fornitore del programma assegna ogni azione a un ruolo (ad esempio, "Conduttore" o "Conduttore di piccolo gruppo"), e le azioni di un ruolo restano raggruppate all'interno della sezione. La pagina della lezione, l'app B1 e i formati di stampa mostrano le azioni in quell'ordine ma non stampano i nomi dei ruoli, così l'intera sede si legge come un'unica guida continua. L'elenco **Sezioni** nella barra laterale permette di saltare da una sezione all'altra. I coordinatori possono vedere quale ruolo è responsabile di ogni azione nella pagina **Personalizza lezione**, che elenca sezioni, ruoli e azioni come un albero.
+Il fornitore del programma assegna ogni azione a un ruolo (ad esempio, "Conduttore" o "Conduttore di piccolo gruppo"), e le azioni di un ruolo restano raggruppate all'interno della sezione. La pagina della lezione e i formati di stampa **Colori** e **Copione** mostrano il nome del ruolo insieme alle sue azioni. L'elenco **Sezioni** nella barra laterale permette di saltare da una sezione all'altra. I coordinatori possono vedere quale ruolo è responsabile di ogni azione nella pagina **Personalizza lezione**, che elenca sezioni, ruoli e azioni come un albero.
 
 ## Stampare una lezione {#printing-a-lesson}
 
 1. Apri la lezione e scegli la **Sede** per l'aula.
 2. Clicca sull'icona **Stampa** nella barra laterale. Si apre la finestra **Anteprima di stampa**.
 3. Scegli una scheda **Formato**:
-   - **Colori** (predefinito) -- Ogni sezione elenca le sue azioni raggruppate per tipo, con un'etichetta DIRE, FARE, NOTA o RIPRODURRE accanto a ogni gruppo. L'immagine della lezione, i nomi di studio e lezione, la sede e la descrizione vengono stampati in cima.
-   - **Copione** -- Un copione compatto con l'intestazione della lezione centrata e le azioni di ogni sezione in ordine, con uno stile per tipo.
+   - **Colori** (predefinito) -- Ogni sezione elenca le sue azioni raggruppate per tipo, con un'etichetta DIRE, FARE, NOTA o RIPRODURRE accanto a ogni gruppo. L'immagine della lezione, i nomi di studio e lezione, la sede e la descrizione vengono stampati in cima, seguiti da un'unica lista del materiale necessario per l'intera lezione.
+   - **Copione** -- Un copione compatto con l'intestazione della lezione centrata, un'unica lista del materiale, e i materiali, i ruoli e le azioni di ogni sezione in ordine, con uno stile per tipo.
    - **Lessons.church** -- Le schede delle sezioni esattamente come appaiono sul sito.
 4. Clicca su **Stampa** per inviarla alla stampante o salvarla come PDF, poi su **Chiudi**.
 

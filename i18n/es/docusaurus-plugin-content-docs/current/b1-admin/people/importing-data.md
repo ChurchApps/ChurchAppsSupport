@@ -13,7 +13,7 @@ La herramienta B1 Transfer facilita traer tus datos existentes a B1, ya sea que 
 
 ## Video de capacitación
 
-<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="5oxL7aHosrw" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>Antes de empezar</h4>
@@ -37,10 +37,11 @@ La herramienta de transferencia le guía por cuatro pasos: Origen, Vista previa,
 
 ## Paso 1: Elige tu origen
 
-Selecciona de dónde vienen tus datos. Hay siete opciones:
+Selecciona de dónde vienen tus datos. Hay ocho opciones:
 
 - **Base de datos de B1**: obtiene datos directamente de tu iglesia en B1. Es útil para hacer una copia de seguridad o convertir tus datos a otro formato. Debes haber iniciado sesión para usar esta opción.
-- **Archivo ZIP de importación de B1**: un archivo zip en el formato propio de B1. Se usa principalmente para restaurar una exportación anterior de B1. Cargar un archivo ZIP de exportación de B1 en la **Base de datos de B1** restaura todo lo que contiene la exportación (consulta [Exportar datos](./exporting-data.md#full-data-export-from-settings)). Si el archivo no se puede leer, la herramienta muestra el error en lugar de empezar de nuevo.
+- **Copia de seguridad de B1** — El archivo `.sqlite` de una exportación de copia de seguridad de B1. Al cargarlo en la **Base de datos de B1** se restaura lo que contiene la copia de seguridad, excepto las ofrendas recurrentes (consulte [Qué contiene la copia de seguridad](./exporting-data.md#b1-backup-contents)). Si el archivo está dañado o no es una copia de seguridad de B1, la herramienta lo indica y no se importa nada.
+- **Archivo ZIP de importación de B1** — Un archivo zip de CSV en el formato anterior de B1. Úselo para restaurar una exportación hecha antes de que las copias de seguridad pasaran a ser un solo archivo `.sqlite` el 23 de diciembre de 2026. Estos zip no tienen notas, campañas, compromisos ni ofrendas recurrentes.
 - **Archivo ZIP de importación de Breeze**: un archivo zip que contiene archivos exportados desde Breeze ChMS.
 - **Archivo ZIP de Planning Center**: un archivo zip o CSV exportado desde Planning Center.
 - **CSV / Excel personalizado**: cualquier archivo CSV o Excel que contenga datos de personas. Después de cargarlo, asignarás tus columnas a los campos de B1 antes de continuar con la importación.
@@ -63,6 +64,8 @@ Los campos disponibles de B1 incluyen:
 - Correo electrónico, Teléfono de casa, Teléfono móvil, Teléfono del trabajo
 - Dirección línea 1, Dirección línea 2, Ciudad, Estado, Código postal
 - Fecha de nacimiento, Aniversario, Género, Estado civil, Estado de membresía
+- Rol en el hogar (Head, Spouse, Child), Grade
+- Notas para etiqueta de nombre: alergias y otras notas breves que se imprimen en las etiquetas de nombre, de hasta 20 caracteres. Las notas más largas se cortan, y la vista previa le avisa y muestra lo que quedará.
 - Nombre del hogar o de la familia — las personas con el mismo valor en este campo se agrupan en un mismo hogar. Asigne esta columna si desea mantener juntas a las familias; compartir un apellido no basta, y quien no tenga valor recibe un hogar propio
 - Nombre del grupo: asigna a la persona a un grupo por nombre
 - **Campo personalizado (coincidir por nombre)**: guarda la columna en uno de tus [campos personalizados de personas](../settings/custom-fields.md) de la iglesia. Aparece un cuadro de **Nombre del campo de B1**, con el encabezado de la columna ya escrito. Cámbialo por el nombre del campo exactamente como aparece en B1 (no importan las mayúsculas).
@@ -90,7 +93,7 @@ Después de cargar el archivo, la herramienta muestra una vista previa de todo l
 - **Donaciones**: lotes, fondos, donantes y montos.
 - **Formularios**: nombres de formularios y tipos de contenido.
 
-Encima de las pestañas, la herramienta cuenta las **People**, **Households**, **Groups**, **Gifts**, **Attendance** y **Forms** que leyó, y ejecuta un conjunto de comprobaciones. Un cuadro verde significa que nada bloquea la transferencia; un cuadro amarillo enumera las comprobaciones que requieren atención (por ejemplo, regalos cuyo donante no está en el archivo) y cuántas personas parecen posibles duplicados entre sí. Si el archivo tiene regalos, **Giving summary** muestra los totales por moneda para que pueda compararlos con su sistema anterior.
+Encima de las pestañas, la herramienta cuenta las **People**, **Households**, **Groups**, **Gifts**, **Attendance** y **Forms** que leyó, y ejecuta un conjunto de comprobaciones. Un cuadro verde significa que nada bloquea la transferencia; un cuadro amarillo enumera las comprobaciones que requieren atención (por ejemplo, regalos cuyo donante no está en el archivo) y cuántas personas parecen posibles duplicados entre sí. También indica las columnas que contienen datos que B1 no guardará, así que conserve su archivo original. Si el archivo tiene regalos, **Giving summary** muestra los totales por moneda para que pueda compararlos con su sistema anterior.
 
 Abra **Review and repair records** para corregir problemas sin editar su archivo. Los cambios aquí afectan solo a esta transferencia:
 
@@ -101,7 +104,9 @@ Abra **Review and repair records** para corregir problemas sin editar su archivo
 - Para los regalos cuyo donante no está en el archivo, elija una persona en **Assign all gifts for missing donor** para asignarle esos regalos.
 - **Reset review edits** deshace todo lo anterior.
 
-Para comprobar que los datos sobrevivirán al traslado, haga clic en **Test B1 archive**. La herramienta escribe un zip de B1 en su navegador, lo vuelve a leer e informa cualquier diferencia en los conteos o en los totales de donaciones. Haga clic en **Download test archive** para conservar ese zip.
+Para una iglesia muy grande, cada pestaña muestra solo el inicio de los registros. Todos ellos siguen incluidos en la transferencia.
+
+Para comprobar que los datos sobrevivirán al traslado, haga clic en **Test B1 backup**. La herramienta escribe un archivo de copia de seguridad de B1 en su navegador, lo vuelve a leer e informa cualquier diferencia en los conteos o en los totales de donaciones. Haga clic en **Download test backup** para conservar ese archivo.
 
 Revisa esto con cuidado antes de continuar. Si algo no se ve bien, haz clic en **Empezar de nuevo** y corrige tu archivo de origen.
 
@@ -109,10 +114,10 @@ Revisa esto con cuidado antes de continuar. Si algo no se ve bien, haz clic en *
 
 ## Paso 3: Elige tu destino
 
-Selecciona a dónde quieres que vayan los datos:
+En **Data to include**, desmarque lo que no quiera transferir: **People & Households**, **Groups & Members**, **Attendance**, **Donations** o **Forms & Submissions**. Luego, en **Send it to**, seleccione a dónde quiere que vayan los datos:
 
 - **B1 Database** — Importa directamente a la base de datos B1 de su iglesia. Después de seleccionar esta opción, la herramienta revisa sus registros actuales de B1 y muestra **Review changes to** el nombre de su iglesia (consulte [Revisar coincidencias con personas existentes](#reviewing-matches)), y luego un conteo final de los registros que se agregarán. Haga clic en **Iniciar transferencia** para confirmar.
-- **Archivo ZIP de exportación de B1**: descarga tus datos como un archivo zip en formato B1 que más adelante puedes restaurar con **Archivo ZIP de importación de B1**. Es útil para copias de seguridad.
+- **Copia de seguridad de B1** — Descarga sus datos, incluidas las fotos, como un solo archivo `.sqlite` que puede restaurarse después. El archivo no está cifrado, así que manténgalo privado. Consulte [Exportar datos](./exporting-data.md#full-data-export-from-settings).
 - **Exportación ZIP de Breeze**: convierte tus datos al formato de Breeze.
 - **Exportación ZIP de Planning Center**: convierte tus datos al formato de Planning Center.
 - **Tithe.ly Export** y **CCB / Pushpay Export** — Convierta sus datos al formato que usan esos sistemas.
@@ -124,7 +129,7 @@ Una donación dividida entre varios fondos se escribe como una fila por fondo en
 Cuando importa a la **B1 Database**, la herramienta compara cada persona entrante con las personas que ya están en B1 y enumera las coincidencias probables en **Review possible duplicates**. Cada una muestra a la persona entrante y a la existente lado a lado (nombre, correo electrónico, teléfonos, dirección, cumpleaños y hogar) y en qué coincidieron. Un cumpleaños que no coincide se marca en naranja. Para cada persona entrante, elija:
 
 - **Keep both** (el predeterminado) — agrega a la persona entrante como alguien nuevo.
-- **Link existing** — usa la persona y el hogar existentes en B1 en lugar de crear uno nuevo. Sus regalos, asistencia y demás registros se asocian a esa persona.
+- **Link existing** — usa la persona y el hogar existentes en B1 en lugar de crear uno nuevo. Sus regalos, asistencia y demás registros se asocian a esa persona, y cualquier familiar nuevo y contacto de recogida del archivo se une al hogar de esa persona. Si los familiares vinculados están en hogares distintos de B1, elija cuál usar.
 - **Merge blank fields** — vincula como **Link existing** y además completa el teléfono, correo electrónico o cumpleaños de la persona existente donde B1 no tenga dato. No se sobrescribe nada que ya esté en B1, y los valores de campos personalizados no cambian.
 - **Skip and exclude related records** — deja fuera a la persona, junto con sus regalos y demás registros.
 
@@ -143,24 +148,25 @@ La herramienta procesa la transferencia y muestra el progreso de cada paso:
 - Campus, servicios y horarios
 - Personas
 - Fotos
+- Notas
 - Grupos y miembros de grupos
-- Donaciones
+- Donaciones, campañas y compromisos
 - Asistencia
 - Formularios, preguntas, respuestas y envíos de formularios
 - Campos personalizados (cuando asignaste columnas de Campo personalizado)
-- Compresión (solo para destinos de archivo zip)
+- Finalizar el archivo o Compresión (cuando el destino es un archivo)
 
-Cuando el destino es **Base de datos de B1**, la tarjeta de progreso se titula **Progreso de importación** y termina con **¡Importación completada!** (o **La importación se completó con errores**). Para destinos de archivo zip, los mismos mensajes dicen **Exportación**.
+Cuando el destino es **Base de datos de B1**, la tarjeta de progreso se titula **Progreso de importación** y termina con **¡Importación completada!** (o **La importación se completó con errores**). Para destinos de archivo, los mismos mensajes dicen **Exportación**.
 
 :::info
-Al restaurar un **Archivo ZIP de importación de B1**, los registros que apuntan a algo que ya no está en el archivo se omiten en lugar de detener la importación: membresías de grupo de personas o grupos que no están en el zip, asistencia de grupos o personas eliminados, y vínculos entre grupos y horarios de servicio eliminados. Las sesiones de asistencia que nunca estuvieron asociadas a un horario de servicio sí se restauran. Del mismo modo, al exportar, una foto que no se puede descargar o leer se omite para que el paso de **Fotos** continúe.
+Al restaurar una **Copia de seguridad de B1** o un **Archivo ZIP de importación de B1**, los registros que apuntan a algo que ya no está en el archivo se omiten en lugar de detener la importación: membresías de grupo de personas o grupos que no están en el archivo, asistencia de grupos o personas eliminados, y vínculos entre grupos y horarios de servicio eliminados. Las sesiones de asistencia que nunca estuvieron asociadas a un horario de servicio sí se restauran. Del mismo modo, al exportar, una foto que no se puede descargar o leer se omite para que el paso de **Fotos** continúe.
 :::
 
 Después de que termine una importación a la **B1 Database**, **Verify the transfer** compara lo que ahora está en B1 con lo que había antes y con lo que seleccionó. Haga clic en **Check database counts** para ver el conteo esperado y el actual de cada tipo de registro, y los totales de donaciones por moneda, año, donante, fondo, lote y estado. Un resultado verde indica que los conteos, las relaciones y los totales de donaciones coinciden; de lo contrario, revise las diferencias antes de cambiar nada más. **Download count report** guarda la comparación como archivo JSON; incluye IDs de registros y totales de donaciones, así que manténgalo en privado.
 
 **Recent activity on this browser** enumera hasta 20 transferencias recientes (formato, hora y resultado). Es solo un registro: no puede reanudar ni deshacer una ejecución.
 
-Si un paso falla, la transferencia se detiene ahí. En una importación, el mensaje le indica que es posible que algunos registros se hayan guardado y qué lote debe revisar. Revise ese lote en **Configuración > Lotes** de B1 Admin, y deshágalo si es necesario, antes de volver a ejecutar la importación. De lo contrario, podría incorporar personas o donaciones dos veces.
+Si un paso falla, la transferencia se detiene ahí. En una importación, el mensaje le indica que es posible que algunos registros se hayan guardado y qué lote debe revisar. Revise ese lote en **Configuración > Lotes** de B1 Admin, y deshágalo si es necesario, antes de volver a ejecutar la importación. De lo contrario, podría incorporar personas o donaciones dos veces. **Undo Import** también se ofrece en pantalla para los registros que B1 confirmó antes del fallo.
 
 :::warning
 No cierres tu navegador mientras la transferencia está en curso. Espera hasta que todos los pasos aparezcan como completados.
@@ -221,7 +227,7 @@ Una vez completada la transferencia, tómate unos minutos para verificar tus dat
 
 1. Revisa la página de [Personas](../people/adding-people.md) y verifica algunos perfiles al azar.
 2. Confirma que los nombres, correos electrónicos, números de teléfono y direcciones se importaron correctamente.
-3. Verifica que las conexiones de los hogares sigan intactas. El rol de cada persona en el hogar (Jefe de familia, Cónyuge, Hijo u Otro) se conserva cuando el origen lo tiene: la columna **householdRole** en un Archivo ZIP de importación de B1, **Family Role** en Breeze o Tithe.ly, y **Family Position** en CCB / Pushpay. Roles como "Head of Household", "Primary", "Wife" o "Son" se convierten al rol de B1 correspondiente. Las importaciones de Planning Center y de CSV / Excel personalizado no tienen columna de rol, así que esas personas se asignan a **Otro**; puedes cambiar el rol desde el hogar de la persona en la página de [Personas](../people/adding-people.md#managing-households).
+3. Verifica que las conexiones de los hogares sigan intactas. El rol de cada persona en el hogar (Jefe de familia, Cónyuge, Hijo u Otro) se conserva cuando el origen lo tiene: una copia de seguridad de B1, la columna **householdRole** en un Archivo ZIP de importación de B1, **Family Role** en Breeze o Tithe.ly, **Family Position** en CCB / Pushpay, y la columna que asigne a **Household Role** en un archivo CSV / Excel personalizado. Roles como "Head of Household", "Primary", "Wife" o "Son" se convierten al rol de B1 correspondiente. Las personas sin rol en el archivo se asignan a **Otro**, salvo que un niño marcado como tal en la exportación sigue siendo un hijo; puede cambiar el rol desde el hogar de la persona en la página de [Personas](../people/adding-people.md#managing-households).
 4. Revisa los grupos y los registros de ofrendas importados.
 
 Si notas problemas, puedes editar perfiles individuales desde la página de Personas. También puedes volver a ejecutar la herramienta de transferencia para [exportar tus datos](exporting-data.md) como respaldo.

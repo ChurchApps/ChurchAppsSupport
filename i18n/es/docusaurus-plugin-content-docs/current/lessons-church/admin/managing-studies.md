@@ -28,7 +28,7 @@ Un estudio es una serie de lecciones relacionadas dentro de un programa. Por eje
    - **En vivo**: **No** oculta el estudio del sitio público; **Sí** lo publica.
    - **Orden**: un número que controla dónde aparece el estudio entre los estudios del programa en la página pública.
    - **Nombre del estudio**: obligatorio (p. ej., "El buen samaritano").
-   - **Slug de URL**: escriba un slug (p. ej., "el-buen-samaritano") y haga clic en **Check**. El slug se limpia y se muestra la dirección completa del estudio. Debe verificar el slug antes de guardar; para cambiarlo más adelante, haga clic en el icono de lápiz junto a él.
+   - **URL Slug** -- Escriba un slug (p. ej., "el-buen-samaritano") y haga clic en **Check**. El slug se limpia y se muestra la dirección completa del estudio. Debe verificar el slug antes de guardar; para cambiarlo más adelante, haga clic en el icono de lápiz junto a él. Si otro estudio ya usa el slug, una advertencia lo nombra; cambie el slug, o presione **Save** de nuevo para conservarlo.
    - **Descripción en una línea**: el resumen breve que aparece en las tarjetas de estudio.
    - **Descripción**: la descripción completa que se muestra encima de las lecciones en la página del estudio. Se admite Markdown.
    - **URL para incrustar video**: dirección opcional para incrustar un tráiler.

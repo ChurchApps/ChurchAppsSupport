@@ -51,13 +51,13 @@ Klicken Sie nach dem Hinzufügen eines Liedes darauf, um seine Angaben zu prüfe
 
 ### Kostenlose Lieder von WorshipCommons {#free-songs-from-worshipcommons}
 
-Ihre Suchergebnisse können neben den regulären Ergebnissen auch einen Abschnitt **WorshipCommons – kostenlos** enthalten. Dabei handelt es sich um sonntagstaugliche Lieder von [WorshipCommons](https://worshipcommons.org), die für den Gebrauch im Gottesdienst geprüft und lizenziert wurden. Jedes Ergebnis zeigt ein Prüfabzeichen wie **Sonntagstauglich** und ein Lizenzabzeichen – **Kostenlos für den Gottesdienst** oder **Gemeinfrei** –, damit Sie die Bedingungen kennen, bevor Sie es hinzufügen.
+Ihre Suchergebnisse können neben den regulären Ergebnissen auch einen Abschnitt **WorshipCommons — kostenlos** enthalten. Dabei handelt es sich um veröffentlichte Lieder von [WorshipCommons](https://worshipcommons.org), die für den Gebrauch im Gottesdienst lizenziert sind. Bis zu 20 werden angezeigt, wobei Titeltreffer zuerst stehen. Jedes Ergebnis zeigt ein Prüfabzeichen wie **Sonntagstauglich** und ein Lizenzabzeichen – **Kostenlos für den Gottesdienst** oder **Gemeinfrei** –, damit Sie die Bedingungen kennen, bevor Sie es hinzufügen.
 
-- Klicken Sie auf ein WorshipCommons-Ergebnis, um es wie jedes reguläre Suchergebnis zu Ihrer Bibliothek hinzuzufügen. Das Lied erhält einen externen Link **WorshipCommons**, der zurück zu seinem Eintrag führt.
+- Klicken Sie auf ein WorshipCommons-Ergebnis, um es wie jedes reguläre Suchergebnis zu Ihrer Bibliothek hinzuzufügen. Seine Texte, Akkorde und Angaben werden in das Arrangement kopiert, und das Lied erhält einen externen Link **WorshipCommons** zurück zu seinem Eintrag. Kann die Vorlage nicht gelesen werden, wird nichts hinzugefügt, und Sie sehen: „Dieses Lied konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.“
 - Klicken Sie auf **Auf WorshipCommons ansehen**, um den Originaleintrag in einem neuen Tab zu öffnen.
-- Wenn Sie einem Link von WorshipCommons in B1 Admin folgen, um ein Lied hinzuzufügen, öffnet die Seite **Songs** den Suchdialog mit genau diesem Lied. Gibt der Link eine Tonart an, zeigt das Ergebnis diese Tonart, damit Sie sie prüfen können, bevor Sie auf das Lied klicken, um es hinzuzufügen. Es wird erst etwas hinzugefügt, wenn Sie darauf klicken.
+- Wenn Sie einem Link von WorshipCommons in B1 Admin folgen, um ein Lied hinzuzufügen, öffnet die Seite **Songs** den Suchdialog mit genau diesem Lied. Gibt der Link eine Tonart an, zeigt das Ergebnis diese Tonart, damit Sie sie prüfen können, bevor Sie auf das Lied klicken, um es hinzuzufügen, und das Arrangement wird in dieser Tonart hinzugefügt. Es wird erst etwas hinzugefügt, wenn Sie darauf klicken.
 
-Hier erscheinen nur Lieder, die den Prüfprozess von WorshipCommons bestanden haben. Die Auswahl ist daher möglicherweise kleiner als die Hauptdatenbank der Lieder.
+Das Abzeichen zeigt, wie vollständig die Unterlagen eines Liedes sind. Nicht jedes Lied ist **Sonntagstauglich**, prüfen Sie daher Texte und Akkorde der anderen, bevor Sie sie verwenden.
 
 Um die vollständige WorshipCommons-Bibliothek zu durchsuchen, Akkorde zu drucken oder Folien zu exportieren, lesen Sie die [WorshipCommons-Dokumentation](../../worship-commons/index.md).
 

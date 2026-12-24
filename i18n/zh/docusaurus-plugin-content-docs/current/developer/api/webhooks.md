@@ -93,8 +93,12 @@ Content-Type: application/json
 | `group.member.added` | 人员被添加到团体 |
 | `group.member.removed` | 人员被从团体中移除 |
 | `group.member.requested` | 成员申请加入需要审批的团体（负载包含 `groupName` 和 `personName`） |
-| `donation.created` | 礼物被记录（手动输入或在线）。开始时即为待定状态的礼物，会在首次以 `status` 为 `pending` 记录时触发一次 |
-| `donation.updated` | 捐赠记录被编辑并保存。仅状态变化（待定转为完成、失败、退款）不会触发事件 |
+| `donation.created` | 礼物被记录（手动输入或在线）。开始时即为待定状态的礼物，会在首次以 `status` 为 `pending` 记录时触发一次；若其后完成，则随后触发 `donation.completed` |
+| `donation.updated` | 捐赠记录被编辑并保存。支付网关报告的状态变化不会触发此事件 |
+| `donation.completed` | 待定礼物完成，或失败的礼物通过重试得以支付。每笔礼物触发一次。记录时即已完成的礼物只会触发 `donation.created` |
+| `donation.refunded` | 礼物的全部或部分金额在 B1 中退款，或在会报告退款的网关中退款（Stripe、PayPal、Paystack；Kingdom Funding 仅报告作废）。每次退款触发一次。`refundAmount` 为本次退还的金额。部分退款后，`status` 保持为 `complete`，`amount` 为剩余金额；全额退款后，`status` 为 `refunded`，`amount` 为原始捐出的金额 |
+| `subscription.created` | 捐赠者开始一笔定期礼物（负载包含 `amount`、`interval` 和 `subscriptionFunds`） |
+| `subscription.cancelled` | 定期礼物停止：由捐赠者或工作人员在 B1 中取消，或在会报告此事件的网关中结束（Stripe、PayPal、Paystack）。负载包含 `subscriptionFunds`。暂停不会触发此事件 |
 | `attendance.recorded` | 访问被记录（手动输入或签到） |
 | `attendance.checkout` | 已签到的人员在自助设备上被签出（负载包含 `checkoutTime` 和 `checkedOutBy`） |
 | `session.created` | 新的出席会话被创建（手动或在第一次签到时自动） |
@@ -138,7 +142,7 @@ Content-Type: application/json
 
 对于 `*.destroyed` 事件，`data` 仅包含已删除记录的 `id` 和 `churchId`。`person.destroyed` 还会携带已删除人员的 `email`（如果有）。
 
-其负载按 id 引用其他记录的事件也携带人类可读的名称，在事件触发时查找：组成员事件上的 `personName` 和 `groupName`、出席、捐赠和列表成员事件上的 `personName`、`session.created` 上的 `groupName`，以及 `form.submission.created` 上的 `formName`（加上提交与人员绑定时的 `personName`）。凡添加 `personName` 的地方，若该人员档案中有电子邮件地址，也会添加 `personEmail`。`form.submission.created` 还携带 `submitterName`，即在表单上填写的姓名（若没有则为电子邮件）。
+负载通过 id 引用其他记录的事件，还会携带便于阅读的名称，这些名称在事件触发时查询得到：组成员事件上的 `personName` 和 `groupName`、出勤、奉献、定期礼物和列表成员事件上的 `personName`、`session.created` 上的 `groupName`，以及 `form.submission.created` 上的 `formName`（若提交与某人员关联，还包括 `personName`）。凡添加 `personName` 的地方，若该人员档案中有电子邮件地址，也会添加 `personEmail`。`form.submission.created` 还携带 `submitterName`，即在表单上填写的姓名（若没有则为电子邮件）。
 
 ## 连接器类型
 
