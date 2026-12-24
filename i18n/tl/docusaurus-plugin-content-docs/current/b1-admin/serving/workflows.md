@@ -296,6 +296,12 @@ Tumatakbo agad kapag nagbago ang isang record sa B1. Sa ilalim ng **When this ha
 
 Ilang halimbawa: idagdag ang sinumang nagiging *Visitor* o *Guest* (ang status na ibinibigay sa mga taong nagparehistro mismo) gamit ang **Person · Updated**; idagdag ang unang beses na nagbigay o malaking handog sa workflow ng pasasalamat gamit ang **Donation · Created**; pasalamatan ang donor na nagpasyang magbigay nang regular gamit ang **Recurring gift · Created** (tumatakbo ito minsan, sa unang pag-set up ng recurring gift, at hindi kapag binago ito sa bandang huli); o gawing follow-up ang isang form na "I'm New" gamit ang **Form · Submitted**.
 
+Nagsisimula ang trigger na **Donation · Created** para sa handog na may donor at kumpletong bayad:
+
+- Ang **Anonymous** na handog ay walang sinisimulan. Kung i-edit mo ito sa dakong huli at piliin ang donor, doon magsisimula ang trigger.
+- Ang online na handog na nakabinbin pa (isang bank payment na naghihintay ma-settle) o tinanggihan ay walang sinisimulan. Sisimulan nito ang trigger kapag natapos ang bayad, kasama ang tinanggihang handog na matagumpay na sinubukang muli.
+- Para sa handog na hinati sa ilang fund, ang **Fund** *is* (o *is one of*) ay tumutugma kapag may anumang fund sa handog na tumugma, ang **Fund** *is not* (o *is not one of*) ay tumutugma lamang kapag wala sa mga fund nito ang tumugma, at ang **Amount** ay inihahambing ang kabuuang halaga ng handog, hindi ang bahagi ng isang fund.
+
 Sa ilalim ng **Only if**, magdagdag ng mga kondisyon para ang mga tumutugmang record lamang ang magsimula ng card. Ang bawat hilera ng kondisyon ay may **Field**, **Operator**, at **Value**: nag-aalok ang mga text field ng *is*, *is not*, *contains*, *is one of*, at *is not one of*; ang mga numero ay may *is*, *is not*, *greater than*, *less than*, *at least*, at *at most*; at ang mga choice field tulad ng Fund, Group, o Membership Status ay may *is*, *is not*, *is one of*, at *is not one of*, na may dropdown ng mga halaga ng simbahan mo. Piliin ang **Match ALL conditions** o **Match ANY condition** para pagpasyahan kung paano pinagsasama ang ilang hilera. Kapag walang hilera, sinasabi ng trigger na *"Runs for every matching event."*
 
 ### Mga schedule trigger {#schedule-triggers}
@@ -309,7 +315,7 @@ Tumatakbo ang mga schedule trigger nang maaga sa bawat araw sa [time zone](../se
 ### Mga setting para sa bawat trigger
 
 - Ang **Starting step** na lalapagan ng bagong card (default ay **First step**).
-- **Only once per person** -- para hindi maidagdag ang parehong tao sa workflow nang dalawang beses ng trigger. Kapag naka-on ito (ang default), nilalaktawan ang sinumang may card na sa workflow na ito.
+- **Only once per person** -- para hindi maidagdag ang parehong tao sa workflow nang dalawang beses ng trigger. Kapag naka-on ito, nilalaktawan ang sinumang may card na sa workflow na ito. Naka-on ito para sa bawat bagong trigger maliban sa **Donation · Created**, kung saan naka-off ito para mapasalamatan ang donor sa bawat handog; i-on ito roon para sa isang beses na workflow gaya ng welcome sa unang handog.
   - **Add again after their card is closed** -- lumalabas kapag naka-on ang **Only once per person**. Lagyan ng check para payagan ang trigger na idagdag muli ang isang tao kapag nasara na ang naunang card niya sa workflow na ito. Hindi pa rin magkakaroon ng dalawang bukas na card sa workflow ang isang tao nang sabay. Gamitin ito para sa mga bagay na maaaring mangyari nang higit sa isang beses, tulad ng bumabalik na bisita o taunang proseso.
 - **Active** -- i-on o i-off ang trigger nang hindi ito binubura.
 

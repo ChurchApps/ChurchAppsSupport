@@ -51,7 +51,7 @@ For detailed instructions on working with pages and navigation, see [Managing Pa
 :::
 
 :::tip
-Prefer not to start from a blank page? Click **Start From a Template** on the Pages screen to create a home page, about page, and visit page with navigation in one step, or choose the **AI** page type in **Add Page** to have a page drafted from a short description. See [Site Templates and AI Pages](./site-templates.md).
+Prefer not to start from a blank page? Click **Start From a Template** on the Pages screen to create a whole starter site, with its pages and navigation links, in one step, or choose the **AI** page type in **Add Page** to have a page drafted from a short description. See [Site Templates and AI Pages](./site-templates.md).
 :::
 
 ## Configuring Site Appearance

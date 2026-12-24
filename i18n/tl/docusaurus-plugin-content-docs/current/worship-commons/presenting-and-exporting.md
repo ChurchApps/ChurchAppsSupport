@@ -79,7 +79,7 @@ Ang mga export mula sa pahina ng kanta ay gumagamit ng orihinal na susi ng kanta
 
 ## Pagdaragdag ng mga Kanta mula sa WorshipCommons sa B1
 
-Kung nagpaplano ng mga serbisyo ang iyong simbahan sa B1 Admin, hindi mo na kailangang mag-download ng anuman. Lumalabas sa paghahanap ng kanta sa B1 Admin, sa ilalim ng **WorshipCommons — free**, ang mga kantang handa na para sa Linggo mula sa WorshipCommons. I-click ang isa para idagdag ito sa iyong song library, na naka-link pabalik sa pahina nito sa WorshipCommons.
+Kung nagpaplano ng mga serbisyo ang iyong simbahan sa B1 Admin, hindi mo na kailangang mag-download ng anuman. Lumalabas sa paghahanap ng awit sa B1 Admin, sa ilalim ng **WorshipCommons — free**, ang mga nai-publish na awit ng WorshipCommons. I-click ang isa para idagdag ito sa iyong song library, kasama ang mga salita at chords nito, at naka-link pabalik sa pahina nito sa WorshipCommons.
 
 Tingnan ang [Mga Kanta sa B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) para sa mga hakbang.
 

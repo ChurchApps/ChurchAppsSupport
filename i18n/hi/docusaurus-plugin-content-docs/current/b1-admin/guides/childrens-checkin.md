@@ -84,15 +84,15 @@ description: "B1 Admin में बच्चों का चेक-इन स�
 
 ## चरण 5: अपना हार्डवेयर प्राप्त करें {#step-5-get-your-hardware}
 
-आपको कियोस्क के लिए एक टैबलेट और नेम टैग के लिए वैकल्पिक रूप से एक Brother लेबल प्रिंटर चाहिए।
+आपको कियोस्क के लिए एक टैबलेट और नेम टैग के लिए वैकल्पिक रूप से एक नेटवर्क लेबल प्रिंटर चाहिए।
 
 कम से कम:
 - **एक iPad, Android, या Amazon Fire टैबलेट** -- [अनुशंसित टैबलेट](../attendance/check-in.md#recommended-hardware) देखें
-- **एक Brother लेबल प्रिंटर** -- ब्लूटूथ और WiFi समर्थन के लिए QL-1110NWB अनुशंसित है
-- **Brother DK-1201 लेबल** (1-1/7" x 3-1/2")
+- **एक लेबल प्रिंटर जो आपके नेटवर्क से जुड़ता है** -- एक Brother QL मॉडल जैसे QL-1110NWB, या एक Zebra नेटवर्क लेबल प्रिंटर
+- **लेबल** -- Brother प्रिंटर के लिए Brother DK-1201 (1.1" x 3.5"), या Zebra के लिए 1.1" x 3.5" लेबल
 
 :::warning
-केवल Brother लेबल प्रिंटर B1 Checkin ऐप के साथ संगत हैं। अन्य ब्रांड के प्रिंटर काम नहीं करेंगे।
+B1 Checkin ऐप केवल टैबलेट के समान नेटवर्क पर मौजूद Brother QL और Zebra प्रिंटर पर प्रिंट करता है। केवल USB या केवल Bluetooth वाले प्रिंटर काम नहीं करेंगे। देखें [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)।
 :::
 
 ## चरण 6: एक परीक्षण चेक-इन करें {#step-6-run-a-test-check-in}

@@ -69,7 +69,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 
 当 Stripe 或 Kingdom Funding 上的定期奉献失败（例如银行卡过期、付款被拒或账户余额不足），失败的扣款会出现在 **Donations > Failed Gifts** 下，并附有捐赠者、金额、日期以及网关给出的原因。待捐赠者更新付款方式后，点击 **Retry** 即可再次尝试扣款。
 
-扣款失败时，B1 也会向捐赠者发送电子邮件；如果仍未成功，会在三天和七天后再次发送提醒，邮件中附有在 B1.church 中更新付款方式的链接。有关页面、邮件以及批次页面上的 **Failed events** 面板的详情，请参阅[失败的定期奉献](failed-gifts.md)。
+扣款失败时，B1 也会向捐赠者发送电子邮件；如果仍未成功，会在三天和七天后再次发送提醒，邮件中附有在 B1.church 中更新付款方式的链接。有关页面、邮件以及批次页面上的 **Failed events** 面板的详情，请参阅[失败的奉献](failed-gifts.md)。
 
 :::info
 如果您的教会是在此功能推出之前设置的 Stripe，请打开 **Settings** > **Giving**，点击编辑，然后点击一次 **Save**。这将刷新 Stripe Webhook，使失败的扣款能够报告给 B1。对于 Kingdom Funding，请检查 Kingdom Funding 控制面板中的 Webhook 是否同时发送失败的交易，而不仅是成功的交易。
@@ -141,7 +141,7 @@ Google Pay 无需设置。Apple Pay 要求您的奉献页面域名已在 Stripe 
 B1 会以您教会的名义向捐赠者发送自己的邮件，邮件顶部带有您的 **Light Background Logo**，因此您无需为在线奉献单独处理收据：
 
 - **Thank You For Donating**（感谢您的奉献）-- 一次性奉献成功或定期奉献设置完成后，会立即发送到奉献记录中的电子邮件地址。邮件会列出每个 **Fund**（基金）和 **Amount**（金额）；如果捐赠者承担了手续费，邮件还会增加 **Transaction Fee**（手续费）一行和 **Total**（总计）。对于定期奉献，邮件还会显示 **Interval**（间隔）和开始日期，并附有一个“Modify your subscription here!”（在此修改您的订阅！）链接，指向捐赠者在 B1.church 中的奉献页面。匿名捐赠者同样会收到此邮件，因为他们仍需填写电子邮件地址。
-- **Your Recurring Donation Needs Attention**（您的定期奉献需要关注）和 **Your Recurring Donation Was Canceled**（您的定期奉献已取消）-- 在定期扣款失败时发送，以及在 Stripe 最终取消该计划时发送。请参阅[失败的定期奉献](failed-gifts.md#what-the-donor-receives)。
+- **Your Recurring Donation Needs Attention**（您的定期奉献需要关注）和 **Your Recurring Donation Was Canceled**（您的定期奉献已取消）-- 在定期扣款失败时发送，以及在 Stripe 最终取消该计划时发送。请参阅[失败的奉献](failed-gifts.md#what-the-donor-receives)。
 
 您在批次中手动录入的奉献不会发送电子邮件；如果捐赠者需要，请为其打印[收据](recording-donations.md#printing-a-receipt-for-one-gift)。如果您想用自己的语言感谢捐赠者，请使用带有电子邮件模板的 **Donation · Created** [工作流](../serving/workflows.md#triggers)。
 

@@ -31,7 +31,7 @@ Hvis du er logget ut, ser du i stedet «Logg inn for å se uken din» og en knap
 
 Seksjonen **Kommende** viser de neste tre elementene dine i datorekkefølge, hver med et type-merke. Hvis du har flere, trykker du på **Alle kommende** for å se hele listen (opptil tolv elementer; bytt til **Kalender** for å se alt), og **Tilbake til Me** for å gå tilbake.
 
-- **Tjeneste** -- Dine frivillige verv i kommende tjenesteplaner, med dato og starttid for gudstjenesten du tjenestegjør i (tidspunktet teamet ditt trengs når planen har flere gudstjenestetider, eller bare datoen hvis planen ikke har tidspunkter). Trykk på en for å åpne planen.
+- **Tjeneste** -- Dine frivillige verv i kommende tjenesteplaner, med dato og starttid for gudstjenesten du tjenestegjør i (tidspunktet teamet ditt trengs når planen har flere gudstjenestetider, eller bare datoen hvis planen ikke har tidspunkter). Posisjoner du har takket nei til, er utelatt; de vises fortsatt på Tjeneste-siden din. Trykk på en for å åpne planen.
 - **Påmelding** -- Arrangementer du har [meldt deg på](../events/registering.md). Trykk for å gå til [påmeldingene](../events/my-registrations.md) dine.
 - **Arrangement** -- Kommende arrangementer fra grupper du er med i. Trykk på et for å åpne gruppens arrangementer.
 

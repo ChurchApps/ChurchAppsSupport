@@ -26,6 +26,7 @@ B1 Admin आपकी सूचनाएँ और निजी संदेश 
 - **Messages** और **Notifications**, हर एक की अपनी अपठित गिनती के साथ
 - **Edit Profile** -- **Edit Account** आपकी [प्रोफ़ाइल](./profile/managing-profile.md) खोलता है, और **Edit Church Profile** आपके चर्च की B1 साइट पर आपकी directory प्रोफ़ाइल खोलता है
 - **Theme Preferences** -- **Default**, **Classic** या **Custom** रंग, और **Light Mode** या **Dark Mode**
+- **Open member app** -- आपके चर्च का B1 सदस्य ऐप पहले से साइन इन होकर खोलता है
 - **Logout**, **Switch App** (B1.Church या Lessons.church) और **Switch Church** (वे चर्च दिखाता है जिनसे आपका account जुड़ा है)
 
 ## सूचनाएँ {#notifications}
@@ -49,6 +50,14 @@ B1 Admin आपकी सूचनाएँ और निजी संदेश 
 4. किसी एक सूचना को हटाने के लिए ट्रैश आइकन पर क्लिक करें, या सभी हटाने के लिए **Clear All** (और पुष्टि करें) पर क्लिक करें।
 
 जब कुछ नहीं बचता, तो सूची में लिखा आता है **No notifications -- You're all caught up!**
+
+### इस डिवाइस पर पुश सूचनाएँ {#push-notifications}
+
+B1 Admin बंद होने पर भी आपके फ़ोन, टैबलेट, या कंप्यूटर को आपको सौंपे गए कार्यों, फ़ॉर्म सबमिशन और इवेंट अनुरोधों के बारे में सूचित कर सकता है। **Edit Profile** > **Edit Account** खोलें और **Notifications on this device** के अंतर्गत **Push notifications** चालू करें।
+
+- यह स्विच केवल उसी डिवाइस पर लागू होता है जिसे आप उपयोग कर रहे हैं, और साइन आउट करने पर यह बंद हो जाता है।
+- iPhone या iPad पर, पहले अपनी होम स्क्रीन पर [B1 Admin इंस्टॉल करें](./introduction.md#installing-b1-admin), और स्विच वहीं से चालू करें।
+- यदि पेज कहता है कि सूचनाएँ ब्लॉक हैं, तो अपने ब्राउज़र या डिवाइस सेटिंग में B1 Admin के लिए उन्हें अनुमति दें, फिर पेज रीलोड करें।
 
 :::tip
 आपको सूचना कैसे मिले (push, email, ऐप की घंटी या text) और quiet hours कैसे हों, यह आपके चर्च की B1 साइट या B1 ऐप पर आपकी [Notification Preferences](../b1-church/getting-started/notification-preferences.md) में सेट होता है।

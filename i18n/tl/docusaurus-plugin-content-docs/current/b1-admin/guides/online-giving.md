@@ -105,7 +105,7 @@ Tumatanggap na ng online na donasyon ang iyong simbahan. Maaaring mag-give ang m
 
 - [Funds](../donations/funds.md) -- gumawa at mamahala ng mga kategorya ng donasyon
 - [Giving Settings Reference](../donations/giving-settings.md) -- bawat provider, bayarin, at field ng statement, kasama ang **Transaction Fee** switch na nagpapakailangan sa mga donor na sagutin ang bayarin
-- [Failed Recurring Gifts](../donations/failed-gifts.md) -- ang nangyayari kapag na-decline ang card ng paulit-ulit na regalo
+- [Failed Gifts](../donations/failed-gifts.md) — ang nangyayari kapag na-decline ang card ng paulit-ulit na regalo
 - [Batches](../donations/batches.md) -- ayusin ang mga donasyon sa mga grupo
 - [Recording Donations](../donations/recording-donations.md) -- mano-manong ilagay ang cash at check na donasyon
 - [Import Missing Gifts](../donations/stripe-import.md) -- ihatid ang mga online na transaksyon sa B1 Admin

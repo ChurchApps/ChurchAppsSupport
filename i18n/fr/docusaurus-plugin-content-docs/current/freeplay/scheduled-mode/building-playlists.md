@@ -47,6 +47,8 @@ Les fournisseurs connectés proposent jusqu'à trois actions :
 - **Actualiser** - Renouveler la connexion au fournisseur et confirmer par un message d'état. Affiché uniquement pour les comptes liés
 - **Délier** - Déconnecter le compte après confirmation. Les listes de lecture qui utilisent ses fichiers restent telles quelles, mais les écrans ne peuvent plus récupérer ces fichiers tant que vous ne le reconnectez pas
 
+Si un fournisseur affiche **Connexion expirée · reconnectez-vous pour que les écrans puissent continuer de se mettre à jour**, cliquez sur **Reconnect** et reconnectez-vous. Les écrans continuent de lire ce qu'ils ont déjà téléchargé entre-temps.
+
 Les fournisseurs publics ne proposent que **Parcourir**, car il n'y a rien à connecter.
 
 :::info

@@ -41,7 +41,7 @@ Mobilmenyen inneholder også **App Theme**, **Member portal**, **B1 CheckIn**, *
 2. Fyll inn detaljene for fanen:
    - **Tab Name** -- Teksten som vises på fanen (for eksempel «Sermons» eller «Give»).
    - **Icon** -- Klikk på ikonknappen til høyre i feltet **Tab Name** (merket **Change**) for å åpne ikonvelgeren og velge et ikon. En ny fane starter med et lenkeikon; velg et annet hvis du vil.
-   - **Image** -- Klikk på **Select Image** (eller **Change Image**) for å gi fanen et bilde. Faner med bilde vises som bildeflis på appens startskjerm -- se [Fliser på startskjermen](#home-screen-tiles). Hvis du vil fjerne bildet, klikker du på **Remove Image** og lagrer; fanen vises da som en vanlig fane, ikke som en flis på startskjermen.
+   - **Image** -- Klikk på **Select Image** (eller **Change Image**) for å gi fanen et bilde. Bildet beskjæres til 16:9 når du velger det, og lagres i opptil 1280 × 720 piksler, så start med et bilde som er minst like stort, og hold ord og logoer unna kantene. Faner med bilde vises som bildeflis på appens startskjerm -- se [Fliser på startskjermen](#home-screen-tiles). Hvis du vil fjerne bildet, klikker du på **Remove Image** og lagrer; fanen vises da som en vanlig fane, ikke som en flis på startskjermen.
    - **Tab Type** -- **Bible**, **Live Stream**, **Verse of the Day**, **Sermons**, **Check-in**, **Donation**, **Member Directory**, **My Groups**, **Volunteer Opportunities**, **Serving Plans**, **Songs**, **Registrations**, **Requests**, **External URL**, **Internal Page** eller **Folder**. **Songs** åpner en søkbar liste over alle sanger i biblioteket ditt (fra **Serving > Songs**); når man trykker på en tone, vises tekst og akkorder, filer og lyd, den samme visningen som en plan åpner (se [Sangbiblioteket](/docs/b1-church/plans/songs) for hva medlemmene ser). **Registrations** åpner medlemmets påmeldinger til arrangementer; **Requests** åpner Mine forespørsler, der et medlem kan be om et arrangement og se status på tidligere forespørsler. Sett Visibility til Logged-in Users eller Members & Staff for disse, siden de krever at medlemmet er innlogget. For **Songs** kan du velge Serving Team Members eller Specific Groups (for eksempel worshipteamet ditt) for å begrense hvem som ser sangbiblioteket.
    - **URL** -- Vises for faner av typen **External URL**: adressen til nettsiden fanen åpner.
    - **Page** -- Vises for faner av typen **Internal Page**: velg en av sidene på nettstedet ditt.
@@ -80,6 +80,8 @@ Klikk på **Reset to Defaults** for å sette standardfargene tilbake i skjemaet,
 
 For å style medlemsappen utover disse fargene, utvid **App CSS**, skriv inn CSS-en din, og klikk **Lagre**. Den gjelder bare inne i medlemsappen, ikke på nettstedet ditt eller innsjekkingskiosken. Nettstedets **Custom CSS** (under **Website > Appearance**) gjelder ikke i appen, så stiler for appen hører hjemme her. Start hver regel med `.mobileAppRoot` (for eksempel `.mobileAppRoot h1 { font-family: Georgia, serif; }`). Tøm boksen og klikk **Lagre** for å fjerne den. **Reset to Defaults** tømmer den ikke.
 
+For å kjøre egne skript i medlemsappen, utvid **App JavaScript**. Helt til du endrer boksen og lagrer den, viser den nettstedets **Custom HTML** (under **Website > Appearance**), og appen fortsetter å kjøre den, som den alltid har gjort. Når du endrer boksen og klikker **Save**, kjører appen bare det som står i denne boksen, og kjører ikke lenger nettstedets Custom HTML, så de to kan være forskjellige. Bruk samme format som Custom HTML, med kode inne i `<script>`-tagger. Det kjører bare i medlemsappen, ikke på nettstedet ditt. Hvis boksen lagres tom, kjører ingen skript i appen. Skript som endrer appskjermer, avhenger av hvordan disse skjermene er bygget, noe som kan endre seg når appen forbedres, så skriv dem slik at de ikke gjør noe når et element mangler.
+
 ## Dele installasjonslenken {#sharing-the-install-link}
 
 Siden **Member portal** (`/mobile/b1-mobile`) åpnes med en boks for **Install link** som inneholder lenken til menighetens installasjonsside for appen. Medlemmene åpner den på telefonen sin for å få appen.
@@ -100,6 +102,7 @@ Elementet **Member portal** i samme mobilseksjon (`/mobile/b1-mobile`, med titte
 
 - **Directory Approval Group** -- Gruppen som godkjenner oppdateringer i medlemskatalogen og [forespørsler om sletting av konto](../profile/account-deletion.md), før de trer i kraft.
 - **Show in Directory** -- Hvem som kan åpne medlemskatalogen og hvem som er oppført i den: **Admins Only**, **Members and Above** (standard), **Regular Attendees and Above** eller **Visitors and Above**. Personer hvis medlemsstatus er lavere enn nivået du velger, ser ikke katalogen og er ikke oppført i den. **Admins Only** stenger katalogen for alle unntatt ansatte med tillatelsen People > View (en medlemsstatus som Staff alene er ikke nok); disse kan alltid åpne katalogen og se alle, uavhengig av denne innstillingen. Gjester tas aldri med, siden den som registrerer seg selv på nettet, begynner som gjest.
+- **Directory Opens To** -- Om katalogen først lister **People** (standard) eller **Households**. Medlemmer kan bytte mellom de to.
 - **Visibility Preference** -- Angir standarden for hele menigheten for medlemmer som ikke har valgt sin egen innstilling ennå. **Address**, **Phone Number** og **Email** har hver sin nedtrekksmeny (alle starter på **Members**), med de samme fem nivåene som brukes overalt der synlighet kan settes:
   - **Everyone** -- synlig for alle, også anonyme besøkende
   - **Members** -- synlig kun for personer med en medlems- eller stabsoppføring
@@ -136,6 +139,8 @@ Klikk på **Save** for å ta endringene i bruk. Selve forespørslene behandles u
 ### Fliser på startskjermen {#home-screen-tiles}
 
 Faner som har et bilde (se **Image** under [Legge til en ny fane](#adding-a-new-tab)) vises på appens [startskjerm](/docs/b1-church/getting-started/navigating#home) som bildefliser, i en seksjon med menighetens navn som overskrift. Dette gjelder også en fane for Verse of the Day, hvis du gir den et bilde. Fanene med bilder vises også i fanelinjen.
+
+På telefoner viser rutenettoppsettene og bildefanene inne i en mappe hele 16:9-bildet, akkurat som forhåndsvisningen i B1 Admin gjør. Oppsett med rulling bruker litt smalere fliser, så det kuttes litt fra venstre og høyre. Faner som vises i en liste, har en liten kvadratisk miniatyr fra midten av bildet.
 
 Innstillingen **Home screen tiles** på samme side for Member portal (`/mobile/b1-mobile`) styrer hvordan disse fliser er plassert. Velg en **Layout**:
 

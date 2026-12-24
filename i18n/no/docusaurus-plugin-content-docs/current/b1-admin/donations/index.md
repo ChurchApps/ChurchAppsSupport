@@ -85,7 +85,7 @@ Hvis du er ny med gaver i B1 Admin, start med å [sette opp fondene dine](funds.
 - [Giving Statements](giving-statements.md) -- generer skattegrunnlag for givere
 - [Online Giving Setup](online-giving-setup.md) -- koble til Stripe, Kingdom Funding eller Paystack
 - [Giving Settings Reference](giving-settings.md) -- alle feltene under Settings > Giving
-- [Failed Recurring Gifts](failed-gifts.md) -- prøv avviste gjentakende belastninger på nytt og følg opp givere
+- [Mislykkede gaver](failed-gifts.md) -- prøv avviste gjentakende belastninger på nytt og følg opp givere
 - [Multi-Currency Support](multi-currency.md) -- gaver og totaler i mer enn én valuta
 - [Import Missing Gifts](stripe-import.md) -- importer nettransaksjoner
 - [Donation Reports](donation-reports.md) -- vis og filtrer gaveoversikter

@@ -96,6 +96,10 @@ Ang parehong button na **Send Test Event** — ipinapakita ng Discord ang mensah
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 Na-clear ang donasyon: $50.00 mula kay Jordan Rivera |
+| `donation.refunded` | ↩️ Na-refund ang donasyon: $50.00 mula kay Jordan Rivera |
+| `subscription.created` | 🔁 Bagong recurring na handog: $50.00 mula kay Jordan Rivera |
+| `subscription.cancelled` | 🔁 Itinigil ang recurring na handog ni Jordan Rivera |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

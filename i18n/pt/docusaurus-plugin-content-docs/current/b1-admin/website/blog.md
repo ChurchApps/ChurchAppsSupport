@@ -35,8 +35,9 @@ A página Blog permite publicar notícias, atualizações e devocionais no site 
 5. Escolha uma **Categoria** (selecione uma existente ou digite uma nova) e, opcionalmente, **Tags** separadas por vírgula.
 6. Clique em **Selecionar imagem** para escolher uma foto da galeria de [Arquivos](./files.md), ou envie uma nova. As fotos enviadas abrem em uma ferramenta de recorte integrada, travada na proporção 16:9, para que você enquadre qualquer foto no cabeçalho da postagem e nos cards da listagem.
 7. Defina o **Autor** -- o padrão é você, mas você pode pesquisar e selecionar qualquer pessoa do seu banco de dados.
-8. Ative **Publicada** quando estiver pronto para tornar a postagem pública. Um campo **Data de publicação** aparece, definido como hoje; altere-o se quiser outra data. Deixe o botão em **Rascunho** para salvar a postagem como rascunho.
-9. Clique em **Salvar**. Uma postagem precisa de um título e de um endereço web que nenhuma outra postagem use.
+8. Em **Quem pode ler isto**, escolha **Todos** (o padrão), **Membros** ou **Equipe**. Publicações limitadas a membros ou equipe exigem login, mostram um rótulo de cadeado na lista de publicações e ficam de fora do feed RSS.
+9. Ative **Publicada** quando estiver pronto para que as pessoas leiam a publicação. Um campo **Data de publicação** aparece, definido como hoje; altere-o se quiser outra data. Deixe o botão em **Rascunho** para salvar a publicação como rascunho.
+10. Clique em **Salvar**. Uma publicação precisa de um título e de um endereço web que nenhuma outra publicação use.
 
 :::tip
 Defina uma **Data de publicação** no futuro para agendar uma postagem. Ela fica oculta dos visitantes e exibe um selo **Agendada** na lista do Blog até que essa data chegue.
@@ -48,7 +49,7 @@ Cada postagem na lista mostra um destes três estados:
 
 - **Rascunho** -- Não publicada. Visível somente no painel administrativo.
 - **Agendada** -- A opção Publicada está ativada, mas a data de publicação está no futuro.
-- **Publicada** -- No ar no seu site e incluída no feed RSS.
+- **Publicada** -- No ar no seu site e, se todos puderem lê-la, incluída no feed RSS.
 
 ## Editando, visualizando e excluindo postagens {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ O B1 não hospeda comentários de blog por conta própria, mas você pode adicio
 3. Cole o código de incorporação e clique em **Salvar**.
 
 O código aparece abaixo do conteúdo de todas as postagens publicadas. O seu serviço de comentários cuida da moderação e do filtro de spam, então verifique o painel dele regularmente.
+
+### Mostrando no aplicativo {#showing-it-in-the-app}
+
+Por padrão, o código aparece apenas no seu site. Para mostrá-lo também no aplicativo da sua igreja, marque **Também mostrar no aplicativo** abaixo da caixa de código e clique em **Salvar**. Ele então aparece abaixo de cada publicação que um membro abre em **Todas as notícias** no aplicativo. A prévia da publicação que se abre pela tela Início não mostra o código; essa prévia termina com **Ver no site**.
+
+O código escrito para uma página do site nem sempre cabe na tela de um celular; por isso, abra uma publicação no aplicativo depois de ativar esta opção.
 
 :::tip
 Limpe a caixa e clique em **Salvar** para remover o código de todas as postagens. Somente quem pode editar as configurações da igreja vê esta caixa.

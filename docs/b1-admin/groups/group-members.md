@@ -95,6 +95,8 @@ You can send formatted emails to all members of a group:
 6. Click **Send Email**.
 7. A summary shows how many emails were sent successfully and how many members were skipped (no email on file or unsubscribed).
 
+Every group email ends with an **Unsubscribe** link. Someone who uses it stops getting group emails from your church, but still gets their other B1 notifications. They can turn **Group Email** back on in their [notification preferences](../../b1-church/getting-started/notification-preferences.md).
+
 :::info
 Messages to a large group are sent in the background. The window shows how many are left, and you can close it; the rest go out on their own.
 :::

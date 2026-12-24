@@ -17,6 +17,7 @@ B1 Admin prüft Ihre Pläne vor dem Sonntag automatisch auf Probleme – unbeset
 - Erstellen Sie einen [Dienstplan](./plans.md) und weisen Sie Freiwillige Positionen zu
 - Fügen Sie dem Plan [Gottesdienstzeiten](./plans.md) hinzu, damit die Konfliktprüfung Überschneidungen erkennen kann
 - Stellen Sie sicher, dass Freiwillige die [B1-App installiert](../../b1-church/getting-started/installing-pwa.md) haben, um Push-Nachrichten zu erhalten
+- Um Benachrichtigungen zu senden, müssen Sie den Plan bearbeiten können: Entweder hat Ihre Rolle die Berechtigung **Plans** > **Edit** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)), oder Sie sind Mitglied des Dienstbereichs, zu dem der Plan gehört
 
 </div>
 
@@ -58,10 +59,10 @@ Sobald Ihr Plan steht, können Sie alle zugewiesenen Freiwilligen auf einmal dir
 1. Öffnen Sie den Plan und klicken Sie auf **Dienst-Team verwalten** (oder auf **Prüfen** in der Zusammenfassungszeile des Plans), um den Bereich **Prüfung** zu sehen.
 2. Gibt es Freiwillige, die noch nicht benachrichtigt wurden, sehen Sie einen Link mit der Anzahl, die benachrichtigt werden müssen (z. B. *„8 Freiwillige benachrichtigen“*). Sobald alle benachrichtigt wurden, lautet die Anzeige im Bereich **Alle Freiwilligen benachrichtigt.**
 3. Klicken Sie auf den Link, um Push-Nachrichten an alle zu senden, die noch nicht benachrichtigt wurden.
-4. Freiwillige erhalten eine Benachrichtigung auf ihrem Telefon, die ihnen mitteilt, dass sie eingeplant wurden, und sie auffordert, ihre Zuweisung zu bestätigen.
+4. Freiwillige erhalten eine Benachrichtigung auf ihrem Telefon, die ihnen mitteilt, dass sie eingeplant wurden, und sie auffordert, ihre Zuweisung zu bestätigen. Wer an mehreren Positionen dient, erhält eine einzige Benachrichtigung, die alle aufführt, und wer bereits abgelehnt hat, wird nicht erneut gefragt
 
 :::info
-Es werden nur Freiwillige berücksichtigt, die noch nicht benachrichtigt wurden. Fügen Sie später jemanden zum Plan hinzu, erscheint der Link erneut, sodass Sie nur die neue Person benachrichtigen können, ohne das übrige Team erneut anzuschreiben.
+Es werden nur Freiwillige berücksichtigt, die noch nicht benachrichtigt wurden. Fügen Sie später jemanden zum Plan hinzu, erscheint der Link erneut, sodass Sie nur die neue Person benachrichtigen können, ohne das übrige Team erneut anzuschreiben. Kann B1 an jemanden nicht senden, nennt das Panel die Person („Konnte nicht benachrichtigt werden ...“), und sie bleibt auf der Liste, damit Sie es erneut versuchen können. Konnte nichts gesendet werden, heißt es *„Die Anfragen konnten nicht gesendet werden. Bitte versuchen Sie es erneut.“*
 :::
 
 ### Einen vorläufig eingeplanten Plan veröffentlichen {#publishing-a-penciled-in-plan}

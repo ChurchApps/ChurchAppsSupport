@@ -31,7 +31,7 @@ Kung naka-sign out ka, makikita mo ang "Sign in to see your week" at button na *
 
 Inililista ng seksyong **Upcoming** ang iyong susunod na tatlong item ayon sa petsa, bawat isa ay may badge ng uri. Kung may higit pa, i-tap ang **All upcoming** para makita ang buong listahan (hanggang labindalawang item; lumipat sa **Calendar** para makita ang lahat), at ang **Back to Me** para bumalik.
 
-- **Serving** -- Ang iyong mga posisyon sa pagboboluntaryo sa mga paparating na service plan, kasama ang petsa at oras ng pagsisimula ng serbisyong pinaglilingkuran mo (ang oras na kailangan ang iyong team kapag may ilang oras ng serbisyo ang plano, o petsa lamang kung walang oras ang plano). I-tap ang isa para buksan ang plano.
+- **Serving** -- Ang iyong mga posisyon sa pagboboluntaryo sa mga paparating na service plan, kasama ang petsa at oras ng pagsisimula ng serbisyong pinaglilingkuran mo (ang oras na kailangan ang iyong team kapag may ilang oras ng serbisyo ang plano, o petsa lamang kung walang oras ang plano). Hindi kasama ang mga posisyong tinanggihan mo; makikita pa rin ang mga ito sa iyong Serving page. I-tap ang isa para buksan ang plano.
 - **Registration** -- Mga event na [pinagpatalaan mo](../events/registering.md). I-tap para pumunta sa iyong [mga pagpaparehistro](../events/my-registrations.md).
 - **Event** -- Mga paparating na event mula sa mga grupong kinabibilangan mo. I-tap ang isa para buksan ang mga event ng grupo.
 

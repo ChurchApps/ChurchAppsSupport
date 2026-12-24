@@ -29,7 +29,7 @@ Le lezioni sono le singole sessioni di insegnamento di uno studio. Ogni lezione 
    - **Ordine** -- Posizione all'interno dello studio.
    - **Nome della lezione** -- Obbligatorio. L'etichetta breve, di solito "Lezione 1", "Lezione 2" e così via.
    - **Titolo** -- Il titolo descrittivo, come "Gesù sazia 5.000". Le schede delle lezioni mostrano entrambi.
-   - **Slug URL** -- Digita uno slug e clicca su **Verifica** prima di salvare. L'indirizzo completo della lezione viene mostrato dopo la verifica.
+   - **Slug URL** -- Digita uno slug e clicca su **Verifica** prima di salvare. L'indirizzo completo della lezione viene mostrato dopo la verifica. Se un'altra lezione usa già lo slug, un avviso ne indica il nome; cambia lo slug, oppure premi di nuovo **Salva** per mantenerlo.
    - **Descrizione** -- Testo di catalogo per gli insegnanti che sfogliano lessons.church. Compare sulla scheda della lezione e sotto il titolo nella pagina della lezione.
    - **Riepilogo per i genitori** -- Vedi sotto.
    - **URL di incorporamento del video** -- Indirizzo facoltativo di incorporamento del trailer.

@@ -38,7 +38,7 @@ Cuando tu iglesia habilita las inscripciones para un evento, puedes registrarte 
 6. Haz clic en **Continuar**. Si has iniciado sesión y ya estás inscrito en este evento, verás "Ya estás inscrito en este evento." en su lugar; consulta [Mis inscripciones](./my-registrations.md) para ver o cambiar tu inscripción.
 
 :::info
-Si el evento tiene un límite de capacidad, una barra de progreso muestra cuántos lugares quedan. Si el evento está lleno y tu iglesia ha habilitado una lista de espera, aún puedes completar la inscripción para unirte a la lista de espera; consulta [Unirse a la lista de espera](#joining-a-waitlist) más abajo.
+Si el evento tiene un límite de capacidad, una barra de progreso muestra cuántos lugares quedan. Cada persona ocupa un lugar. Si su grupo es más grande que los lugares libres, quite a alguien para continuar; cuando el evento tiene lista de espera, todo su grupo se une a ella junto. Si el evento está lleno y su iglesia ha habilitado una lista de espera, aún puede completar la inscripción para unirse a la lista de espera; consulte [Unirse a la lista de espera](#joining-a-waitlist) más abajo.
 :::
 
 ## Paso 2: Agrega miembros de la familia {#step-2-add-family-members}

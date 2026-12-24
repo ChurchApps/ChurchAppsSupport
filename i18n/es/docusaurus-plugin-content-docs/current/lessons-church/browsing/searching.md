@@ -21,14 +21,14 @@ Cuando sabe qué tema desea enseñar pero no está seguro de qué programa o est
 ## Cómo buscar
 
 1. En la página de inicio, escriba en el cuadro **Buscar lecciones y estudios** y haga clic en **Buscar**. En las demás páginas, haga clic en el icono de búsqueda del encabezado para abrir el cuadro **Search...**.
-2. Escriba una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). En el cuadro del encabezado, hasta ocho resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno para ir directamente a él.
-3. Presione **Enter** (o haga clic en **View all results** en el cuadro del encabezado) para abrir la página completa de resultados de búsqueda.
+2. Escriba una palabra clave o frase (por ejemplo, "perdón", "David y Goliat" o "oración"). En el cuadro del encabezado, hasta ocho resultados coincidentes aparecen en una lista debajo del cuadro mientras escribe; haga clic en uno, o use las teclas de flecha y **Enter**, para ir directamente a él.
+3. Presione **Enter** sin elegir una sugerencia para abrir la página completa de resultados de búsqueda.
 
 Para explorar un grupo de edad sin palabra clave, haga clic en un enlace de edad debajo del cuadro de búsqueda de la página de inicio.
 
 ## Cómo funciona la búsqueda
 
-La búsqueda revisa los nombres, descripciones, categorías y grupos de edad de cada programa, estudio y lección de la biblioteca de Lessons.church. También coincide con el inicio de una palabra, así que "bapt" encuentra "baptism". Las coincidencias en un nombre cuentan más, y los programas y estudios aparecen un poco antes que las lecciones individuales. El contenido de proveedores externos no se incluye en los resultados de búsqueda.
+La búsqueda revisa los nombres, descripciones, categorías y grupos de edad de cada programa, estudio y lección de la biblioteca de Lessons.church. Cada palabra que escriba debe coincidir, salvo palabras pequeñas como "el" y "de". Puede buscar un versículo, como "Juan 3:16". También coincide con el inicio de una palabra, así que "bapt" encuentra "baptism". Las frases exactas aparecen primero, y las palabras completas se ordenan por encima de las parciales. Las coincidencias en un nombre cuentan más, y los programas y estudios aparecen un poco antes que las lecciones individuales. El contenido de proveedores externos no se incluye en los resultados de búsqueda.
 
 Si su búsqueda incluye el nombre de un grupo de edad (por ejemplo, "preschool prayer"), solo se muestran los resultados de ese grupo de edad.
 
@@ -56,7 +56,7 @@ La búsqueda es más útil cuando:
 - Aún no está familiarizado con los programas disponibles y desea una forma rápida de explorar lo que se ofrece.
 
 :::tip
-Los resultados que coinciden con más de sus palabras aparecen primero. Si el resultado que busca queda enterrado, agregue otra palabra específica. Por ejemplo, "El buen samaritano" lleva al principio las lecciones sobre esa parábola.
+Si obtiene demasiados resultados, agregue otra palabra específica. Si no obtiene ninguno, quite una. Por ejemplo, "El buen samaritano" lleva al principio las lecciones sobre esa parábola.
 :::
 
 Si ya sabe qué programa desea, explorar por programa suele ser más rápido. Consulte [Programas y estudios](./programs-and-studies.md) para detalles sobre cómo navegar por la jerarquía de contenido.

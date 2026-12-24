@@ -58,9 +58,12 @@ Auditing ist **standardmäßig an für jedes mutieren Verb auf jeder Route**. `a
 
 ### Geheimnisses Redaktion und Größenkappen
 
-Bevor irgendeine `details` Nutzlast gespeichert wird, führt `AuditLogHelper.capDetails()` `sanitizeValue()` über sie aus:
+Bevor irgendeine `details`-Nutzlast gespeichert wird, führt `AuditLogHelper.capDetails()` `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) über sie aus:
 
-- **Geheimnisvollen Schlüssel werden redigiert.** Jedes Feld, dessen Kleinbuchstabenname in `SENSITIVE_KEYS` ist (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …), wird durch `"[redacted]"` ersetzt.
+- **Geheime Schlüssel werden redigiert.** `isSensitiveName()` vergleicht Feldnamen ohne Groß-/Kleinschreibung und ohne Trennzeichen, daher sind `api_key`, `apiKey` und `API-KEY` dasselbe Feld. Jedes Feld, dessen Name einen sensiblen Bestandteil enthält (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), auf einen Code wie `authCode` oder `securityCode` endet oder genau `pin`, `otp` oder `auth` lautet, wird durch `"[redacted]"` ersetzt. Wenn Sie ein Feld hinzufügen, das ein Geheimnis enthält, benennen Sie es so, dass dies zutrifft, oder erweitern Sie das Muster.
+- **Geheime Einstellungen werden über ihren Schlüssel redigiert.** Eine Einstellungszeile nennt das Geheimnis in `keyName` und hält es in `value`, daher wird `value` redigiert, wenn `keyName` sensibel ist.
+- **Kontorouten protokollieren nur IDs.** Passwort-, E-Mail- und MFA-Routen verzichten auf die automatische Zeile und schreiben eigene Sicherheitszeilen, sodass Zugangsdaten nie den allgemeinen Pfad erreichen.
+- **Ältere Zeilen werden bereinigt.** Der nächtliche Job `scrubCredentials()` wendet dieselben Regeln auf Zeilen an, die davor geschrieben wurden. Das Rückgängigmachen überspringt jeden `[redacted]`-Wert, statt ihn zurückzuschreiben.
 - **Riesige Skalare werden entfernt.** Jede `data:` URI oder String über 4 KB (Base64-Fotos, Blobs) wird zu `"[stripped]"`.
 - **Überdimensionierte Zeilen sind gekürzt.** Wenn der serialisierte JSON ~64 KB überschreitet, wird die gesamte Nutzlast durch `{ truncated: true }` ersetzt. Gekürzte Zeilen sind immer noch einsehbar – aber **nicht rückgängig machbar** (es gibt kein Vor-/Nachher-Bild, um es wiederherzustellen).
 

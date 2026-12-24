@@ -73,7 +73,7 @@ API 인증 계층은 `cak_`로 시작하는 모든 토큰을 API 키 경로로 �
 
 ## 키 사용하기 {#using-a-key}
 
-다른 Bearer 토큰과 같습니다. 인증이 필요한 모든 엔드포인트는 JWT를 받는 것과 똑같이 API 키를 받습니다.
+다른 Bearer 토큰과 같습니다. 인증이 필요한 엔드포인트는 JWT를 받는 것과 똑같이 API 키를 받습니다. 다만 비밀번호 변경이나 연결된 앱 승인처럼 실제 로그인이 필요한 [계정 경로](./endpoints/authentication.md#session-only-routes)는 예외입니다.
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ curl https://api.churchapps.org/membership/people \
 
 ## API로 키 관리하기 {#managing-keys-via-the-api}
 
-모든 엔드포인트는 Membership 모듈의 `/membership/apiKeys` 경로 아래에 있으며, **설정 편집** 권한이 있는 교회 관리자의 JWT(API 키가 아님)가 필요합니다.
+모든 엔드포인트는 Membership 모듈의 `/membership/apiKeys` 경로 아래에 있으며, **Edit Settings**(설정 편집) 권한이 필요합니다. 범위(scope)로 제한된 자격 증명은 자신이 가진 것보다 더 많은 권한의 키를 만들 수 없습니다(403).
 
 | 메서드와 경로 | 용도 |
 |---|---|

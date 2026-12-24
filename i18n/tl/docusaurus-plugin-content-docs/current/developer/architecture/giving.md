@@ -176,9 +176,26 @@ Ang Stripe import (`B1Admin/src/donations/StripeImportPage.tsx`) ay nagbabalik n
 Ang mga settled na bayad at pagbabago ng estado ng subscription ay dumarating sa `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`). Sadyang idempotent ang pagproseso:
 
 1. **I-verify** -- ang `GatewayService.verifyWebhook` ay dinadaan sa signature check ng provider; ang pumalyang signature ay nagbabalik ng 401. Ang mga event na hindi kailangang iproseso ay agad na nagbabalik ng 200.
-2. **I-dedup ang event** -- nilalaktawan ng `EventLogRepo.loadByProviderId` ang webhook na naitala na sa `eventLogs`.
+2. **I-dedup ang event** — nilalaktawan ng `EventLogRepo.loadByProviderId` ang webhook na naitala na sa `eventLogs`. Ang event ay itinatala huli, pagkatapos matapos ang gawain nito, kaya ang delivery na pumalya sa kalagitnaan ay muling susubukan ng provider sa halip na laktawan. Ang mga row na naisulat sa daan ay gumagamit ng deterministic na id, kaya hindi maisa-save nang dalawang beses ng retry ang regalo.
 3. **I-dedup ang donasyon** -- bago gumawa ng anuman, sinusuri ang `DonationRepo.loadByTransactionId` laban sa bawat posibleng id na maaaring dala ng payload. Sumisipsip ito ng mga duplicate na delivery, mga multi-stage na ACH event (pending → settled), at ang kasong naitala na ng `/donate/charge` ang regalo nang optimistic.
-4. **Ilapat** -- sinasabi ng `classifyWebhookEvent(eventType)` ng provider kung ano ang ibig sabihin ng event (`donation` pending/complete/refunded, `cancel-subscription`, o `ignore`); ang mga natapos na bayad ay gumagawa ng donasyong `complete` (o nagpo-promote ng umiiral na `pending` o `failed`), ang mga event na tulad ng ACH ay napupunta bilang `pending` hanggang ma-settle, ang nabigong subscription invoice (Stripe `invoice.payment_failed`) ay gumagawa ng donasyong `failed` na naka-key sa invoice id, ang mga event ng pagkansela ay nagbubura ng lokal na row ng `subscriptions`, at ang mga event ng refund ay minamarkahang `refunded` ang tugmang regalo. Para sa Stripe, parehong nagiging refunded ang `charge.refunded` at `charge.dispute.closed`; inaalis ng `verifyWebhookSignature` ang pagsara ng dispute maliban kung `lost` ang status nito, at ang regalo ay tinutugma sa pamamagitan ng payment intent o `charge` id ng dispute sa loob ng simbahan ng webhook (ang hindi kilalang charge ay walang gagawin, hindi gagawa ng bagong row). Nasa `StripeHelper.webhookEvents` ang `charge.dispute.closed`, kaya ang mga endpoint na nagawa bago iyon ay nangangailangan ng gateway re-save o `tools/manual/stripe-webhook-events.ts --apply`. Hindi kailanman sinusuri ng controller ang mga pangalan ng event na partikular sa provider.
+4. **Ilapat** — sinasabi ng `classifyWebhookEvent(eventType)` ng provider kung ano ang ibig sabihin ng event (`donation` pending/complete/refunded, `cancel-subscription`, o `ignore`); ang mga natapos na bayad ay gumagawa ng donasyong `complete` (o nagpo-promote ng umiiral na `pending` o `failed`), ang mga event na tulad ng ACH ay napupunta bilang `pending` hanggang ma-settle, ang nabigong subscription invoice (Stripe `invoice.payment_failed`) ay gumagawa ng donasyong `failed` na naka-key sa invoice id, ang mga event ng pagkansela ay nagbubura ng lokal na row ng `subscriptions`, at ang mga event ng refund ay ina-update ang tugmang regalo (tingnan ang [Refunds](#refunds)). Para sa Stripe, parehong nagiging refunded ang `charge.refunded` at `charge.dispute.closed`; inaalis ng `verifyWebhookSignature` ang pagsara ng dispute maliban kung `lost` ang status nito, at ang regalo ay tinutugma sa pamamagitan ng payment intent o `charge` id ng dispute sa loob ng simbahan ng webhook (ang hindi kilalang charge ay walang gagawin, hindi gagawa ng bagong row). Nasa `StripeHelper.webhookEvents` ang `charge.dispute.closed`, kaya ang mga endpoint na nagawa bago iyon ay nangangailangan ng gateway re-save o `tools/manual/stripe-webhook-events.ts --apply`. Hindi kailanman sinusuri ng controller ang mga pangalan ng event na partikular sa provider.
+
+### Mga refund {#refunds}
+
+Maaaring magsimula ang mga refund sa B1 Admin o sa sariling dashboard ng provider. Sa alinmang paraan, inihahanay ng `DonationRepo.applyRefund` ang regalo sa kung ano ang iniulat ng provider: ang full refund ay nagtatakda ng `status` sa `refunded`; ang partial refund ay nagpapababa ng `amount` sa natitira at nagdaragdag ng negatibong `fundDonations` row, kaya dala ng bawat fund ang bahagi nito.
+
+| Provider | Event |
+|----------|-------|
+| Stripe | `charge.refunded`, at `charge.dispute.closed` kapag natalo ang dispute |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (dapat i-re-save ang mga gateway na na-save bago idinagdag ang mga ito para makapag-subscribe) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | Void bago ang settlement lamang (`transaction.void.success`, naka-on sa merchant portal). Hindi dumarating ang mga refund pagkatapos ng settlement at inilalagay ang mga ito nang manu-mano |
+
+Ang mga bayad sa registration ay minamarkahan bilang ganoon at ikinakredito sa registration (tingnan ang [Registrations](./registrations.md)); hindi kailanman itinatala ng webhook ang mga ito bilang regalo.
+
+### Mga petsa ng regalo {#gift-dates}
+
+Ang `donationDate` para sa online na regalo ay ang kalendaryong araw sa simbahan, mula sa `ChurchDateHelper.toChurchDate`: ang sariling zone ng simbahan, pagkatapos ang zone ng unang campus nito, at pagkatapos New York. Ang simbahang nasa labas ng Americas na walang nakatakdang zone (o New York default lamang) ay tinutukoy sa UTC, dahil ilalagay ng New York ang regalong pang-umaga sa araw bago.
 
 ### Mga nabigong paulit-ulit na regalo at dunning
 

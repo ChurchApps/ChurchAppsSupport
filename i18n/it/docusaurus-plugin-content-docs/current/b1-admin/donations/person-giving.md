@@ -80,7 +80,7 @@ Le icone su ogni riga dipendono dal fornitore:
 - **Pausa** / **Riprendi** -- solo Stripe. La pausa interrompe gli addebiti finché non riprendi; una donazione in pausa è contrassegnata **In pausa**. Entrambe chiedono conferma.
 - **Annulla** (cestino) -- disponibile per ogni fornitore. Conferma "Sei sicuro di voler annullare questa donazione ricorrente?" e la pianificazione viene annullata presso il fornitore e rimossa dall'elenco.
 
-Modificare, mettere in pausa o annullare la donazione ricorrente di un'altra persona richiede **Modifica donazioni**. Le pianificazioni di Kingdom Funding e Paystack possono essere annullate ma non modificate o messe in pausa. Una pianificazione Stripe che Stripe stesso annulla dopo ripetuti addebiti falliti scompare anche da questo elenco; vedi [Donazioni ricorrenti non riuscite](failed-gifts.md).
+Modificare, mettere in pausa o annullare la donazione ricorrente di un'altra persona richiede **Modifica donazioni**. Le pianificazioni di Kingdom Funding e Paystack possono essere annullate ma non modificate o messe in pausa. Una pianificazione Stripe che Stripe stesso annulla dopo ripetuti addebiti falliti scompare anche da questo elenco; vedi [Donazioni non riuscite](failed-gifts.md).
 
 ## Gestire i metodi di pagamento di un donatore {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Una carta o un conto bancario a cui è addebitata una delle donazioni ricorrenti
 
 - [Registrare le donazioni](recording-donations.md) -- registra donazioni in contanti, con assegno e in natura, incluso **Registra un dono** dalla scheda persona
 - [Estratti conto delle donazioni](giving-statements.md) -- estratti conto di fine anno per ogni donatore e cosa contiene un estratto conto
-- [Donazioni ricorrenti non riuscite](failed-gifts.md) -- addebiti ricorrenti che il gateway non è riuscito a incassare
+- [Donazioni non riuscite](failed-gifts.md) -- addebiti ricorrenti che il gateway non è riuscito a incassare
 - [Configurazione delle donazioni online](online-giving-setup.md) -- collega un fornitore perché i membri possano donare online
 - [Cronologia delle donazioni in B1.church](../../b1-church/giving/donation-history.md) -- ciò che il donatore vede nella propria pagina Donazioni

@@ -38,7 +38,7 @@ Coloque un iPad o una tableta Android en el vestíbulo o en el área de bienveni
 - **Inicio de sesión automático**: después del primer inicio de sesión, la aplicación recuerda su inicio de sesión y va directamente a la pantalla de servicios en los siguientes inicios.
 - **Compatibilidad con varias iglesias**: si su cuenta está vinculada a más de una iglesia, puede elegir en cuál registrar entradas.
 - **Identidad visual de la iglesia y pantalla de reposo**: la aplicación muestra el logotipo y los colores de su iglesia, una imagen de fondo opcional, y un protector de pantalla con presentación de diapositivas cuando el quiosco está inactivo.
-- **Doce idiomas**: el quiosco sigue la configuración de idioma de la tableta.
+- **Dieciséis idiomas** -- El quiosco sigue la configuración de idioma de la tableta.
 
 ## Secciones de la documentación
 

@@ -22,12 +22,32 @@ Questa schermata compare in [Modalità piano](../plan-mode/index.md) quando Free
 Scarica i contenuti della settimana mentre l'edificio ha una buona connessione. Tutto ciò che scarichi viene riprodotto senza internet la domenica. Vedi [Download e archiviazione](./downloads-and-storage.md).
 :::
 
+## "Impossibile connettersi a ..." {#cant-connect}
+
+Quando apri un fornitore e non risponde, la TV mostra **Impossibile connettersi a (fornitore)** e **Controlla la connessione internet di questa TV. Se le altre app funzionano, (fornitore) potrebbe essere non disponibile. Riprova tra qualche minuto.**
+
+- Seleziona **Riprova** quando la connessione è tornata.
+- Seleziona **Apri i download** per riprodurre qualcosa già salvato sulla TV. Questo pulsante compare solo quando la TV ha dei download.
+
+Una lezione già scaricata si apre ancora dalla memoria della TV.
+
+Su una [TV associata a un calendario](../scheduled-mode/scheduled-playback.md), il messaggio è **Impossibile connettersi per caricare ciò che è programmato in questo momento. Questa TV continuerà a riprovare.** Non devi premere nulla; riprende quando la connessione torna.
+
+## "Impossibile verificare la presenza di un piano più recente" {#couldnt-check-for-a-newer-plan}
+
+La TV non è riuscita a raggiungere il piano, quindi offre quello già salvato. Puoi riprodurre quel piano come al solito. Potrebbe mancare di modifiche fatte dall'ultima volta in cui la TV ha controllato.
+
+## Alcuni file non sono stati scaricati {#some-files-didnt-download}
+
+Quando alcuni file non riescono a essere scaricati, la schermata del piano o dei contenuti dice quanti sono. Seleziona **Riprova download** per riprovare, oppure **Riproduci comunque** per iniziare subito. I file mancanti vengono trasmessi in streaming, quindi richiedono una connessione.
+
 ## "Impossibile caricare il video" o "Impossibile caricare l'immagine" {#video-failed-to-load-or-image-failed-to-load}
 
 Durante la riproduzione, un file che non si apre mostra questo messaggio con **Passaggio all'elemento successivo...** per qualche secondo, poi FreePlay passa da solo al successivo. Un video che non è partito entro 15 secondi viene trattato allo stesso modo.
 
 - **Un'immagine scaricata che non si apre** viene eliminata dalla memoria, così il prossimo download ne recupera una copia nuova. Scarica di nuovo la lezione dal suo provider.
-- **Un video in streaming che non si apre** di solito indica una connessione lenta. Scarica il contenuto invece di riprodurlo in streaming.
+- **Un video in streaming che perde la connessione** mostra **Riconnessione in corso...** e riprende da dove si era fermato. FreePlay continua a riprovare per uno o due minuti prima di passare oltre.
+- **Un video in streaming che non parte mai** di solito indica una connessione lenta. Scarica il contenuto invece di riprodurlo in streaming.
 - **Su una TV abbinata a un calendario**, FreePlay toglie il file problematico dalla rotazione e lo scarica di nuovo da solo.
 
 ## "Riproduzione non riuscita - Premi indietro per tornare"
@@ -84,6 +104,12 @@ Qualcuno ha disabbinato lo schermo in FreePlay Admin, oppure il suo abbinamento 
 ## Trovare la versione di FreePlay {#finding-your-freeplay-version}
 
 Il supporto potrebbe chiederti quale versione di FreePlay sta usando una TV. Apri **Impostazioni > Provider**. La versione è mostrata in alto a destra della schermata **Provider**, per esempio **v1.5.1**. In Modalità piano, anche la schermata di download del piano la mostra. Per una TV abbinata a un calendario, FreePlay Admin elenca **Versione app** nella sezione **Dispositivo** dello schermo.
+
+## Quando FreePlay si aggiorna da solo {#when-freeplay-updates-itself}
+
+La maggior parte dei miglioramenti a FreePlay arriva da sola. La TV controlla un aggiornamento ogni giorno, lo scarica in background e lo installa solo mentre la TV è inattiva: nessuno l'ha usata per qualche minuto, non è in riproduzione né in download, nulla è programmato nei successivi 30 minuti, e non è il giorno del piano a cui è associata. FreePlay si riavvia per un momento e torna alla sua schermata abituale. Una TV che non è mai inattiva riceve l'aggiornamento la volta successiva in cui FreePlay si avvia.
+
+Gli aggiornamenti più grandi arrivano tramite lo store delle app della TV, quindi lascia attivi gli aggiornamenti automatici delle app.
 
 ## Articoli correlati
 

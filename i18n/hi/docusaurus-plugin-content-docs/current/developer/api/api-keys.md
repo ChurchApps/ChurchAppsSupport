@@ -73,7 +73,7 @@ API प्रमाणीकरण परत `cak_` से शुरू हो�
 
 ## कुंजी का उपयोग {#using-a-key}
 
-यह किसी भी bearer टोकन जैसा ही है -- हर प्रमाणित एंडपॉइंट API कुंजियों को ठीक वैसे ही स्वीकार करता है जैसे JWT को:
+किसी भी bearer टोकन जैसा ही। प्रमाणित एंडपॉइंट API कुंजियों को वैसे ही स्वीकार करते हैं जैसे JWT को, सिवाय उन [खाता रूटों](./endpoints/authentication.md#session-only-routes) के जिन्हें असली साइन-इन चाहिए, जैसे पासवर्ड बदलना या कनेक्टेड ऐप को स्वीकृत करना:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ curl https://api.churchapps.org/membership/people \
 
 ## API के माध्यम से कुंजियाँ प्रबंधित करना {#managing-keys-via-the-api}
 
-सभी एंडपॉइंट Membership मॉड्यूल के `/membership/apiKeys` पथ के अंतर्गत हैं और उन्हें **Edit Settings** वाले चर्च प्रशासक से JWT (API कुंजी नहीं) चाहिए।
+सभी एंडपॉइंट Membership मॉड्यूल के `/membership/apiKeys` पथ के अंतर्गत हैं और उन्हें **Edit Settings** चाहिए। स्कोप द्वारा सीमित क्रेडेंशियल ऐसी कुंजी नहीं बना सकता जिसके पास उससे अधिक पहुँच हो जितनी उसके अपने पास है (403)।
 
 | मेथड और पथ | उद्देश्य |
 |---|---|

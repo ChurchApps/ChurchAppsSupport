@@ -21,7 +21,7 @@ description: "B1 Admin에서 ChurchApps 계정을 업데이트하세요. 이름,
 
 ## 프로필 열기 {#opening-your-profile}
 
-B1 Admin 오른쪽 위의 프로필 사진을 클릭하고 **Edit Profile**을 선택하세요. 프로필 페이지 왼쪽에는 이름과 이메일이 있고, 오른쪽에는 **Linked Accounts**, **Two-Factor Sign-In**, **Account Deletion** 섹션이 있습니다. 브라우저가 B1 Admin을 앱으로 설치할 수 있다면 **Linked Accounts** 위에 **Install B1Admin** 버튼이 나타납니다([B1 Admin을 앱으로 설치하기](../introduction.md#installing-b1-admin) 참조).
+B1 Admin 오른쪽 위의 프로필 사진을 클릭하고 **Edit Profile**을 선택하세요. 프로필 페이지 왼쪽에는 이름과 이메일이 있고, 오른쪽에는 **Linked Accounts**, **Two-Factor Sign-In**, **Account Deletion** 섹션이 있습니다. 브라우저가 B1 Admin을 앱으로 설치할 수 있다면 **Linked Accounts** 위에 **Install B1Admin** 버튼이 나타납니다([B1 Admin을 앱으로 설치하기](../introduction.md#installing-b1-admin) 참조). 기기에서 지원되는 경우 **Notifications on this device**(이 기기의 알림) 섹션에 **Push notifications**(푸시 알림) 스위치가 있습니다([이 기기의 푸시 알림](../notifications.md#push-notifications) 참조).
 
 ## 프로필 정보 {#profile-information}
 

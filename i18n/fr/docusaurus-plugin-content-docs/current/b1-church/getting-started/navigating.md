@@ -75,7 +75,7 @@ Appuyer sur **Plus** ouvre la page Plus, à l'adresse `/mobile/more`. Elle conti
 - Une section **Compte** comprenant :
   - **Moi** -- votre page personnelle (connectés seulement)
   - **Apparence** -- basculez entre le **mode clair** et le **mode sombre**
-  - **Portail d'administration** -- affiché seulement si vous pouvez modifier le contenu du site web de votre église ; il ouvre B1 Admin dans un nouvel onglet
+  - **Portail d'administration** -- affiché seulement si vous avez un rôle de personnel dans B1 Admin ; il ouvre B1 Admin dans un nouvel onglet
   - **Installer l'application** -- ouvre les [instructions d'installation](./installing-pwa.md) à l'adresse `/mobile/install` (masqué une fois l'application installée)
 - **Se déconnecter**, ou un bouton **Se connecter** si vous êtes déconnecté
 - Le nom de votre église et un lien vers la politique de confidentialité
@@ -117,7 +117,7 @@ Le portail des membres est une application web progressive. Visitez `/mobile/ins
 
 En dehors du portail des membres, le site public de votre église dispose de sa propre navigation d'en-tête, avec des liens configurés par vos administrateurs -- pages comme les [sermons](../content/sermons.md), la [Bible](../content/bible.md), la [diffusion en direct](../content/live-streaming.md), le [blog](../content/blog.md) et la [liste publique des groupes](../groups/browsing-groups.md). Sur téléphone, ces liens se trouvent derrière l'icône hamburger en haut à droite de l'en-tête. Cliquez sur le logo ou le nom de votre église pour revenir à la page d'accueil. Si votre église n'a pas créé de page d'accueil, son adresse web ouvre plutôt le portail des membres.
 
-Lorsque vous êtes connecté, l'en-tête affiche votre nom. Cliquez dessus pour accéder à **Portail des membres** (ouvre `/mobile`), **Portail d'administration** (uniquement si vous pouvez modifier le site web), **Modifier le profil** (avec **Modifier le compte** et **Modifier le profil d'église**) et **Déconnexion**. Sur téléphone, les mêmes liens se trouvent en haut du menu hamburger. Lorsque vous êtes déconnecté, l'en-tête affiche un bouton **Connexion** si votre église l'a activé.
+Lorsque vous êtes connecté, l'en-tête affiche votre nom. Cliquez dessus pour accéder à **Portail des membres** (ouvre `/mobile`), **Portail d'administration** (uniquement si vous avez un rôle de personnel), **Modifier le profil** (avec **Modifier le compte** et **Modifier le profil d'église**) et **Déconnexion**. Sur téléphone, les mêmes liens se trouvent en haut du menu hamburger. Lorsque vous êtes déconnecté, l'en-tête affiche un bouton **Connexion** si votre église l'a activé.
 
 Certaines pages ne sont réservées qu'aux membres de l'église. Si vous en ouvrez une sans être connecté, vous verrez « Cette page est réservée aux membres de l'église » avec un bouton **Connexion** ; si vous êtes connecté mais que la page ne vous est pas accessible, vous verrez « Vous n'avez pas accès à cette page. »
 

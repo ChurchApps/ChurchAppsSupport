@@ -15,7 +15,7 @@ La página de Aprobaciones es donde los administradores revisan y actúan sobre 
 <h4>Antes de comenzar</h4>
 
 - Configure las salas o recursos con un **Grupo de aprobación** en [Salas y recursos](./rooms-resources.md)
-- Necesita el permiso **Editar contenido**, o **Resolver conflictos de calendario y aprobaciones** (ambos en la sección **Contenido** de [Roles y permisos](../settings/roles-permissions.md)). Sin **Editar contenido**, el menú **Calendarios** no se muestra; en ese caso, abra Aprobaciones desde el enlace de aprobaciones pendientes del **Panel** o desde el correo de aprobación.
+- Necesita el permiso **Editar contenido**, o **Resolver conflictos de calendario y aprobaciones** (ambos en la sección **Contenido** de [Roles y permisos](../settings/roles-permissions.md)). Sin **Editar contenido**, el menú **Calendarios** muestra solo las páginas a las que su rol puede acceder, como **Aprobaciones**.
 
 </div>
 

@@ -139,6 +139,10 @@ Du får tilbake et nytt `access_token` og `refresh_token`. **Offentlige klienter
 
 Oppdateringstokener roteres, men det gamle kastes ikke med en gang. Hvis en klient aldri mottar svaret på oppdateringen (for eksempel en TV som mistet strøm eller Wi-Fi midt i en forespørsel), kan den prøve på nytt med forrige `refresh_token` i inntil **7 dager**. Forsøket lykkes bare så lenge erstatningstokenet ikke er brukt ennå. Det ubrukte erstatningstokenet droppes deretter, og et nytt par utstedes. Når erstatningen selv er oppdatert, returnerer det gamle tokenet `invalid_grant`. Å tilbakekalle en tilkobling tilbakekaller også roterte tokener som fortsatt er i karensperioden. Listen over tilkoblede apper viser hver tilkobling én gang.
 
+## Hva tilkoblede apper ikke kan gjøre {#what-connected-apps-cant-do}
+
+Et tilgangstoken fungerer aldri på kontoruter som endring av passord eller e-post, tofaktorbekreftelse, valg av kirke, eller godkjenning av en annen app eller enhet. Disse gir `403`; se [Ruter som krever en ekte innlogging](./endpoints/authentication.md#session-only-routes).
+
 ## Tokenform
 
 Et tilgangstoken er en B1-utstedt JWT som er identisk med den en bruker ville fått fra `POST /membership/users/login`. Den har samme modulære tillatelsesclaim og samme `checkAccess`-oppførsel i hver kontroller. **Unntaket** er at tillatelsesarrayen er filtrert gjennom de innvilgede omfangene når tokenet lages. Et omfangsbegrenset tilgangstoken kan ikke gjøre noe som en tilsvarende omfangsbegrenset API-nøkkel ikke kan gjøre. Det finnes heller ingen egen «OAuth-vei» i noen kontroller: `actionWrapper` vet ikke om bæreren er en person, en API-nøkkel eller en OAuth-klient.

@@ -150,7 +150,7 @@ Sie können für jede Veranstaltung im Kalender eine Anmeldung aktivieren, damit
 1. Klicken Sie im Kalender auf eine bestehende Veranstaltung (erstellen Sie sie zuerst, falls nötig) und klicken Sie auf **Anmeldungen verwalten**. Die Anmeldeseite der Veranstaltung öffnet sich. (Die Schaltfläche **Anmeldung aktivieren** auf der Seite **Anmeldungen** führt Sie zu Ihren Kalendern, damit Sie eine Veranstaltung auswählen können.)
 2. Klicken Sie auf **Einstellungen bearbeiten** und schalten Sie in der Karte **Anmeldeeinstellungen** **Anmeldung aktivieren** ein.
 3. Konfigurieren Sie die Anmeldeeinstellungen:
-   - **Kapazität** (optional) -- Legen Sie eine Höchstzahl an Anmeldungen fest. Leer lassen für unbegrenzt.
+   - **Kapazität** (optional) -- Legen Sie die maximale Anzahl an Personen fest. Jede Person auf einer Anmeldung zählt mit, sodass eine Familie mit vier Personen vier Plätze belegt. Leer lassen für unbegrenzt.
    - **Anmeldung öffnet** -- Datum und Uhrzeit, ab denen die Anmeldung möglich ist.
    - **Anmeldung schließt** -- Datum und Uhrzeit, zu denen die Anmeldung endet.
    - **Schlagwörter** -- Durch Kommas getrennte Bezeichnungen (z. B. „Jugend, Freizeit, Kinderbibelwoche“), um anmeldbare Veranstaltungen zu kategorisieren.

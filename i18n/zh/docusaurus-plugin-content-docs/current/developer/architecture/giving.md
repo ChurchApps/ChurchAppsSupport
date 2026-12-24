@@ -176,9 +176,26 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 已结算的付款和订阅状态变更会发送到 `POST /giving/donate/webhook/:provider?churchId=…`（`DonateController.webhook`）。处理过程被刻意设计为幂等的：
 
 1. **验证** —— `GatewayService.verifyWebhook` 委托给服务商的签名检查；签名失败则返回 401。无需处理的事件会直接以 200 返回。
-2. **事件去重** —— `EventLogRepo.loadByProviderId` 会跳过已记录在 `eventLogs` 中的 webhook。
+2. **事件去重** —— `EventLogRepo.loadByProviderId` 会跳过已记录在 `eventLogs` 中的 webhook。事件在其工作完成之后才被最后记录，因此中途失败的投递会由服务商重试，而不会被跳过。过程中写入的记录使用确定性 ID，因此重试不会把礼物重复保存两次。
 3. **奉献去重** —— 在创建任何记录之前，会针对 payload 可能携带的每个候选 ID 检查 `DonationRepo.loadByTransactionId`。这可以吸收重复投递、多阶段 ACH 事件（待处理 → 已结算），以及 `/donate/charge` 已乐观记录该笔奉献的情况。
-4. **应用** —— 服务商的 `classifyWebhookEvent(eventType)` 会说明该事件的含义（`donation` 待处理/已完成/已退款、`cancel-subscription`，或 `ignore`）；已完成的付款会创建一笔 `complete` 的奉献（或将已存在的 `pending` 或 `failed` 记录升级）；ACH 类事件在结算前以 `pending` 形式记录；失败的订阅发票（Stripe 的 `invoice.payment_failed`）会以发票 ID 为键创建一笔 `failed` 奉献；取消事件则会删除本地的 `subscriptions` 记录，退款事件会将对应的奉献标记为 `refunded`。对于 Stripe，`charge.refunded` 与 `charge.dispute.closed` 都会被归类为 refunded；`verifyWebhookSignature` 会丢弃争议结案中状态不是 `lost` 的事件，并且奉献会在该 webhook 所属的教会范围内，通过 payment intent 或争议的 `charge` ID 进行匹配（未知的 charge 不做任何操作，绝不会新增记录）。`charge.dispute.closed` 已包含在 `StripeHelper.webhookEvents` 中，因此在此之前创建的端点需要重新保存网关，或运行 `tools/manual/stripe-webhook-events.ts --apply`。控制器从不检查服务商特定的事件名称。
+4. **应用** —— 服务商的 `classifyWebhookEvent(eventType)` 会说明该事件的含义（`donation` 待处理/已完成/已退款、`cancel-subscription`，或 `ignore`）；已完成的付款会创建一笔 `complete` 的奉献（或将已存在的 `pending` 或 `failed` 记录升级）；ACH 类事件在结算前以 `pending` 形式记录；失败的订阅发票（Stripe 的 `invoice.payment_failed`）会以发票 ID 为键创建一笔 `failed` 奉献；取消事件会删除本地的 `subscriptions` 记录，退款事件会更新对应的礼物（参见[退款](#refunds)）。对于 Stripe，`charge.refunded` 与 `charge.dispute.closed` 都会被归类为 refunded；`verifyWebhookSignature` 会丢弃争议结案中状态不是 `lost` 的事件，并且礼物会在该 webhook 所属的教会范围内，通过 payment intent 或争议的 `charge` ID 进行匹配（未知的 charge 不做任何操作，绝不会新增记录）。`charge.dispute.closed` 已包含在 `StripeHelper.webhookEvents` 中，因此在此之前创建的端点需要重新保存网关，或运行 `tools/manual/stripe-webhook-events.ts --apply`。控制器从不检查服务商特定的事件名称。
+
+### 退款 {#refunds}
+
+退款可以在 B1 Admin 中发起，也可以在服务商自己的控制台中发起。无论哪种方式，`DonationRepo.applyRefund` 都会使礼物与服务商报告的内容保持一致：全额退款会将 `status` 设为 `refunded`；部分退款则会将 `amount` 降低为剩余金额，并新增负数的 `fundDonations` 记录，使每个基金各自承担其份额。
+
+| 服务商 | 事件 |
+|----------|-------|
+| Stripe | `charge.refunded`，以及争议败诉时的 `charge.dispute.closed` |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`、`PAYMENT.CAPTURE.REVERSED`（在添加这些事件之前保存的网关，必须重新保存才能订阅） |
+| Paystack | `refund.processed` |
+| Kingdom Funding | 仅限结算前的作废（`transaction.void.success`，须在商户后台开启）。结算后的退款不会送达，需手动输入 |
+
+报名费用会被标记为报名费用，并计入对应报名（参见[报名](./registrations.md)）；webhook 永远不会将其记录为礼物。
+
+### 礼物日期 {#gift-dates}
+
+在线礼物的 `donationDate` 是教会所在地的日历日期，由 `ChurchDateHelper.toChurchDate` 确定：先取教会自身的时区，其次取其第一个校区的时区，最后取纽约时区。美洲以外且未设置时区（或仅使用纽约默认值）的教会，将以 UTC 计日，因为纽约时区会把早晨的礼物记在前一天。
 
 ### 定期奉献失败与催款
 

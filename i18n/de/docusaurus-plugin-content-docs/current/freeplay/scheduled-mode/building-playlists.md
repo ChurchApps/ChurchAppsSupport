@@ -47,6 +47,8 @@ Verbundene Anbieter haben bis zu drei Aktionen:
 - **Aktualisieren** - Die Anmeldung beim Anbieter erneuern und mit einer Statusmeldung bestätigen. Nur bei verknüpften Konten angezeigt
 - **Verknüpfung aufheben** - Trennt das Konto nach Bestätigung. Playlists, die seine Dateien verwenden, bleiben unverändert, aber Bildschirme können diese Dateien nicht mehr abrufen, bis Sie das Konto erneut verbinden
 
+Wenn ein Anbieter **Sign-in expired · reconnect so screens can keep updating** anzeigt, klicken Sie auf **Reconnect** und melden Sie sich erneut an. Bildschirme spielen in der Zwischenzeit weiter ab, was sie bereits heruntergeladen haben.
+
 Öffentliche Anbieter haben nur **Durchsuchen**, da es nichts gibt, womit man sich anmelden müsste.
 
 :::info

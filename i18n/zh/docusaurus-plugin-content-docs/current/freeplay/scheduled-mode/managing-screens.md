@@ -29,7 +29,7 @@ FreePlay Admin 中的 **Screens** 页面列出了与你教会配对的每台电�
 
 - **Online now** - 在过去 15 分钟内签到过的屏幕
 - **Ready for Sunday** - 已下载截至本周日所需全部内容的已安排屏幕数量
-- **Needs attention** - 离线或缺少文件的屏幕
+- **Needs attention** - 离线、缺少文件，或因无法连接服务商而仍在播放旧内容的屏幕。最后一类会显示有多少活动**无法更新**
 
 页面标题下方的副标题会对此进行概括，例如 **4 screens · 2 calendars · First Church**。
 
@@ -45,6 +45,17 @@ FreePlay Admin 中的 **Screens** 页面列出了与你教会配对的每台电�
 - **Last seen** - 屏幕最后一次签到的时间，例如 **3 min ago**。超过 15 分钟未签到的屏幕显示 **Offline · 3 hr ago**，从未连接过的屏幕则显示 **Never seen**
 
 使用 **Present**（仅限已安排屏幕）可在浏览器中全屏播放该屏幕的日历，效果与电视上一致；使用 **Edit** 可更改其设置。点击标签即可打开该屏幕自己的页面。
+
+## 周六邮件 {#the-saturday-email}
+
+当日历中的某个屏幕未为周日做好准备时，FreePlay 可以在周六给您发送邮件。该功能默认关闭，直到您将其开启：
+
+1. 在 **Screens** 页面，点击 **Saturday email**。
+2. 开启 **Send the email**。
+3. 在 **Who gets it** 下选择收件人。仅列出能够管理屏幕的人员。
+4. 点击 **Save**。
+
+当所有屏幕都已准备就绪时，不会发送任何邮件。
 
 ## 查看屏幕
 

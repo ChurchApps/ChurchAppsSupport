@@ -47,6 +47,8 @@ Provedores conectados têm até três ações:
 - **Atualizar** - Renova o login do provedor e confirma com uma mensagem de status. Exibido somente para contas vinculadas
 - **Desvincular** - Desconecta a conta depois que você confirma. As playlists que usam os arquivos dela permanecem como estão, mas as telas não conseguem baixar esses arquivos até que você conecte a conta novamente
 
+Se um provedor mostrar **Login expirado · reconecte para que as telas possam continuar atualizando**, clique em **Reconectar** e entre novamente. As telas continuam reproduzindo o que já baixaram enquanto isso.
+
 Provedores públicos têm apenas **Navegar**, já que não há login a fazer.
 
 :::info

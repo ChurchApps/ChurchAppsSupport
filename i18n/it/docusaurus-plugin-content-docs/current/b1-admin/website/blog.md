@@ -35,8 +35,9 @@ La pagina Blog ti permette di pubblicare notizie, aggiornamenti e meditazioni su
 5. Scegli una **Categoria** (seleziona una esistente oppure digitane una nuova) e, se vuoi, dei **Tag** separati da virgole.
 6. Fai clic su **Seleziona immagine** per scegliere una foto dalla galleria dei tuoi [File](./files.md), oppure caricane una nuova. Le foto caricate si aprono in uno strumento di ritaglio integrato bloccato sul rapporto 16:9, così puoi inquadrare qualsiasi foto per adattarla all'intestazione dell'articolo e alle schede dell'elenco.
 7. Imposta l'**Autore** — per impostazione predefinita sei tu, ma puoi cercare e selezionare qualsiasi persona presente nel database.
-8. Attiva **Pubblicato** quando sei pronto a rendere pubblico l'articolo. Compare un campo **Data di pubblicazione** impostato su oggi; cambialo se vuoi una data diversa. Lascia l'interruttore su **Bozza** per salvare l'articolo come bozza.
-9. Fai clic su **Salva**. Un articolo richiede un titolo e un indirizzo web che nessun altro articolo usa.
+8. In **Chi può leggere questo**, scegli **Tutti** (predefinito), **Membri** oppure **Staff**. Gli articoli limitati a membri o staff richiedono l'accesso, mostrano un'etichetta con il lucchetto nell'elenco degli articoli e sono esclusi dal feed RSS.
+9. Attiva **Pubblicato** quando sei pronto a far leggere l'articolo alle persone. Compare un campo **Data di pubblicazione** impostato su oggi; cambialo se vuoi una data diversa. Lascia l'interruttore su **Bozza** per salvare l'articolo come bozza.
+10. Fai clic su **Salva**. Un articolo richiede un titolo e un indirizzo web che nessun altro articolo usa.
 
 :::tip
 Imposta una **Data di pubblicazione** futura per programmare un articolo. Resta nascosto ai visitatori e mostra un'etichetta **Programmato** nell'elenco del Blog finché quella data non arriva.
@@ -48,7 +49,7 @@ Ogni articolo nell'elenco mostra uno di tre stati:
 
 - **Bozza** -- Non pubblicato. Visibile solo nell'area di amministrazione.
 - **Programmato** -- Pubblicato è attivo, ma la data di pubblicazione è nel futuro.
-- **Pubblicato** -- Online sul tuo sito e incluso nel feed RSS.
+- **Pubblicato** -- Online sul tuo sito e, se tutti possono leggerlo, incluso nel feed RSS.
 
 ## Modificare, visualizzare in anteprima ed eliminare gli articoli {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ B1 non ospita direttamente i commenti del blog, ma puoi aggiungere un servizio d
 3. Incolla il codice di incorporamento e fai clic su **Salva**.
 
 Il codice compare sotto il contenuto di ogni articolo pubblicato. Il tuo servizio di commenti gestisce la moderazione e il filtraggio dello spam, quindi controlla regolarmente la sua dashboard.
+
+### Mostrarlo nell'app {#showing-it-in-the-app}
+
+Per impostazione predefinita il codice viene mostrato solo sul tuo sito web. Per mostrarlo anche nell'app della tua chiesa, seleziona **Mostra anche nell'app** sotto la casella del codice e fai clic su **Salva**. Compare poi sotto ogni articolo che un membro apre da **Tutte le notizie** nell'app. L'anteprima dell'articolo che si apre dalla schermata Home non lo mostra; quell'anteprima termina con **Visualizza sul sito web**.
+
+Il codice scritto per una pagina del sito web non sempre si adatta allo schermo di un telefono, quindi apri un articolo nell'app dopo aver attivato questa opzione.
 
 :::tip
 Svuota la casella e fai clic su **Salva** per rimuovere il codice da tutti gli articoli. Solo chi può modificare le impostazioni della chiesa vede questa casella.

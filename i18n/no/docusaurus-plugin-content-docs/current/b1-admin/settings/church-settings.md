@@ -71,9 +71,18 @@ Nedtrekkslisten **Tidssone** i delen **Kirkeinformasjon** setter menighetens tid
 
 B1 bruker denne tidssonen for tidspunkter som gjelder hele menigheten, for eksempel påminnelser om arrangementer og planene for TV-ene dine med [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md). [Innsjekkingsplaner](../attendance/setup.md#setting-a-check-in-schedule) måles først i tidssonen til gudstjenestens [menighetsenhet](./campuses.md), og bruker menighetens tidssone bare når menighetsenheten ikke har en. Hvis alle menighetsenhetene dine ligger i samme tidssone, setter du den både på menigheten og på hver menighetsenhet.
 
+Tidssonen bestemmer også hvilken dag ting skjer på:
+
+- **Innsjekking** -- «i dag» på en kiosk eller i B1.church-appen er datoen gudstjenesten holdes.
+- **Gaver på nett** -- en gave dateres etter kalenderdagen den ble gitt i menighetens tidssone, slik at en gave gitt sent 31. desember teller i det året. Hvis menigheten ikke har en tidssone, bruker B1 den første kampusens, og deretter amerikansk østkysttid.
+
+:::tip
+Hvis menigheten din er utenfor Amerika, må du sørge for at en tidssone er satt. Uten den bruker B1 UTC til å avgjøre hvilken dag en innsjekking eller en gave på nett hører til.
+:::
+
 ## Region (dato- og telefonformat) {#region-date-and-phone-format}
 
-Innstillingen **Region** styrer hvordan datoer og klokkeslett skrives gjennom hele B1. Som standard bruker datoer det amerikanske formatet (for eksempel «Sep 28, 2026» og «9/28/2026»). Menigheter utenfor USA kan bytte til sitt eget format -- for eksempel viser valget av norsk (Norge) «28. sep. 2026» og «28.09.2026».
+Innstillingen **Region** styrer hvordan datoer og klokkeslett skrives gjennom hele B1. Som standard bruker datoer det amerikanske formatet (for eksempel «Sep 28, 2026» og «9/28/2026»); inntil menigheten velger en region, viser B1 Admin nederlandske datoer til ansatte som har nettleseren satt til nederlandsk. Menigheter utenfor USA kan bytte til sitt eget format -- for eksempel viser valget av norsk (Norge) «28. sep. 2026» og «28.09.2026».
 
 1. På siden Innstillinger klikker du på **Region** i listen til venstre, og deretter på **Rediger** i delen **Region**.
 2. Velg regionen din i nedtrekkslisten **Region**. Hvert alternativ viser en eksempeldato, slik at du kan se nøyaktig hvordan datoene vil se ut. Valgene er engelsk (USA, Storbritannia, Australia, Canada), tysk (Tyskland), fransk (Frankrike), spansk (Spania, Mexico), portugisisk (Brasil), nederlandsk (Nederland) og ungarsk (Ungarn).

@@ -84,15 +84,15 @@ Dos complementos opcionales para el domingo por la mañana: diseñe sus propias 
 
 ## Paso 5: conseguir el equipo {#step-5-get-your-hardware}
 
-Necesita una tableta para el quiosco y, opcionalmente, una impresora de etiquetas Brother para las credenciales.
+Necesita una tableta para el quiosco y, opcionalmente, una impresora de etiquetas de red para las credenciales.
 
 Como mínimo:
 - **Una tableta iPad, Android o Amazon Fire**: consulte las [tabletas recomendadas](../attendance/check-in.md#recommended-hardware)
-- **Una impresora de etiquetas Brother**: se recomienda la QL-1110NWB por su compatibilidad con Bluetooth y WiFi
-- **Etiquetas Brother DK-1201** (1-1/7" x 3-1/2")
+- **Una impresora de etiquetas que se conecte a su red** — un modelo Brother QL, como la QL-1110NWB, o una impresora de etiquetas de red Zebra
+- **Etiquetas** — Brother DK-1201 (1.1" x 3.5") para una impresora Brother, o etiquetas de 1.1" x 3.5" para una Zebra
 
 :::warning
-Solo las impresoras de etiquetas Brother son compatibles con la app B1 Checkin. Las impresoras de otras marcas no funcionarán.
+La app B1 Checkin solo imprime en impresoras Brother QL y Zebra que estén en la misma red que la tableta. Las impresoras que solo usan USB o solo Bluetooth no funcionarán. Consulte [Configuración de la impresora](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Paso 6: realizar una prueba de registro de entrada {#step-6-run-a-test-check-in}

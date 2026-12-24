@@ -71,9 +71,18 @@ La liste **Fuseau horaire** de la section **Informations sur l'église** défini
 
 B1 utilise ce fuseau horaire pour les heures à l'échelle de l'église, comme les rappels d'événements et les horaires affichés sur vos téléviseurs [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md). Les [horaires de pointage](../attendance/setup.md#setting-a-check-in-schedule) sont mesurés d'abord selon le fuseau horaire du [campus](./campuses.md) du service, et utilisent le fuseau horaire de l'église seulement lorsque ce campus n'en a pas. Si vos campus se trouvent tous dans un même fuseau horaire, réglez-le à la fois pour l'église et pour chaque campus.
 
+Le fuseau horaire détermine aussi le jour où certaines opérations ont lieu :
+
+- **Enregistrement** -- « aujourd'hui » sur une borne ou dans l'application B1.church correspond à la date où le culte a lieu.
+- **Dons en ligne** -- un don est daté du jour calendaire où il a été effectué dans le fuseau horaire de votre église ; un don fait tard le 31 décembre compte donc pour cette année. Si l'église n'a pas de fuseau horaire, B1 utilise celui de votre premier campus, puis l'heure de l'Est des États-Unis.
+
+:::tip
+Si votre église se trouve hors des Amériques, assurez-vous qu'un fuseau horaire est défini. Sans cela, B1 utilise le temps universel coordonné (UTC) pour déterminer à quel jour appartient un enregistrement ou un don en ligne.
+:::
+
 ## Région (format des dates et des numéros de téléphone) {#region-date-and-phone-format}
 
-Le paramètre **Région** détermine la façon dont les dates et les heures sont écrites dans B1. Par défaut, les dates utilisent le format américain (par exemple, « Sep 28, 2026 » et « 9/28/2026 »). Les églises situées hors des États-Unis peuvent passer à leur propre format -- par exemple, en choisissant English (United Kingdom), les dates s'affichent sous la forme « 28 Sept 2026 » et « 28/09/2026 ».
+Le paramètre **Région** détermine la façon dont les dates et les heures sont écrites dans B1. Par défaut, les dates utilisent le format américain (par exemple, « Sep 28, 2026 » et « 9/28/2026 ») ; tant que votre église ne choisit pas de région, B1 Admin affiche les dates en néerlandais aux membres du personnel dont le navigateur est réglé sur le néerlandais. Les églises situées hors des États-Unis peuvent passer à leur propre format -- par exemple, en choisissant English (United Kingdom), les dates s'affichent sous la forme « 28 Sept 2026 » et « 28/09/2026 » à la place.
 
 1. Sur la page Paramètres, cliquez sur **Région** dans la liste de gauche, puis cliquez sur **Modifier** dans la section **Région**.
 2. Choisissez votre région dans la liste déroulante **Région**. Chaque option affiche un exemple de date afin que vous voyiez exactement comment les dates apparaîtront. Les choix sont anglais (États-Unis, Royaume-Uni, Australie, Canada), allemand (Allemagne), français (France), espagnol (Espagne, Mexique), portugais (Brésil), néerlandais (Pays-Bas) et hongrois (Hongrie).

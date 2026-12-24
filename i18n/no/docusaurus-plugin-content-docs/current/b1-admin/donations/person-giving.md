@@ -80,7 +80,7 @@ Ikonene på hver rad avhenger av leverandøren din:
 - **Pause** / **Resume** -- bare Stripe. Pausing stopper belastningene til du gjenopptar; en pauset gave er merket **Paused**. Begge ber om bekreftelse.
 - **Cancel** (søppelbøtte) -- tilgjengelig for alle leverandører. Bekreft «Are you sure you want to cancel this recurring donation?», og planen avbrytes hos leverandøren og fjernes fra listen.
 
-Å endre, pause eller avbryte en annens faste gave krever **Edit Donations**. Planer hos Kingdom Funding og Paystack kan avbrytes, men ikke redigeres eller settes på pause. En Stripe-plan som Stripe selv avbryter etter gjentatte mislykkede belastninger, forsvinner også fra denne listen; se [Mislykkede faste gaver](failed-gifts.md).
+Å endre, pause eller avbryte en annens faste gave krever **Edit Donations**. Planer hos Kingdom Funding og Paystack kan avbrytes, men ikke redigeres eller settes på pause. En Stripe-plan som Stripe selv avbryter etter gjentatte mislykkede belastninger, forsvinner også fra denne listen; se [Mislykkede gaver](failed-gifts.md).
 
 ## Administrere en givers betalingsmetoder {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Et kort eller en bankkonto som en av giverens aktive faste gaver belastes til, k
 
 - [Registrere gaver](recording-donations.md) -- registrer kontant-, sjekk- og naturalgaver, inkludert **Log a gift** fra personposten
 - [Givingsoppgaver](giving-statements.md) -- oppgaver ved årsslutt for alle givere, og hva en oppgave inneholder
-- [Mislykkede faste gaver](failed-gifts.md) -- faste belastninger som gatewayen ikke kunne innkreve
+- [Mislykkede gaver](failed-gifts.md) -- faste belastninger som gatewayen ikke kunne innkreve
 - [Oppsett av nettbasert giving](online-giving-setup.md) -- koble til en leverandør slik at medlemmene kan gi på nett
 - [Givehistorikk i B1.church](../../b1-church/giving/donation-history.md) -- hva giveren ser på sin egen Giving-side

@@ -36,7 +36,7 @@ The curriculum provider assigns every action to a role (for example, "Leader" or
 2. Click the **Print** icon in the sidebar. The **Print Preview** dialog opens.
 3. Pick a **Format** tab:
    - **Color Coded** (the default) -- Each section lists its actions grouped by type, with a SAY, DO, NOTE, or PLAY label beside each group. The lesson image, study and lesson names, venue, and description print at the top, followed by one supply list for the whole lesson.
-   - **Script** -- A compact script with the lesson header centered one supply list, and each section's materials, roles, and actions in order, styled by type.
+   - **Script** -- A compact script with the lesson header centered, one supply list, and each section's materials, roles, and actions in order, styled by type.
    - **Lessons.church** -- The section cards exactly as they appear on the website.
 4. Click **Print** to send it to your printer or save it as a PDF, then **Close**.
 

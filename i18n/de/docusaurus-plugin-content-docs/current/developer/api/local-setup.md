@@ -81,6 +81,18 @@ Diese Konten sind nur für die lokale Nutzung gedacht. Stellen Sie den Entwicklu
 
 Beenden Sie den Entwicklungsserver, bevor Sie einen Befehl ausführen, der dieselben Daten öffnet. Jeweils nur ein Prozess kann sie verwenden.
 
+## Ein Token für Befehlszeilen-Tools abrufen {#cli-token}
+
+Um die gehostete API aus einem Skript oder Terminal aufzurufen, enthält das Api-Repository einen eigenständigen Helfer, der sich über den Browser anmeldet und ein Zugriffstoken ausgibt. Er benötigt Node 20 oder neuer und keine Pakete.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Nennen Sie die [Bereiche](./api-keys.md#scopes), die Ihr Tool benötigt, oder übergeben Sie `--full-access` für alles, was Sie in dieser Gemeinde tun können. Mit `--no-browser` wird der Anmelde-Link ausgegeben, statt ihn zu öffnen. Das Token ist ein Geheimnis, also schreiben Sie es nicht in ein Protokoll oder eine Datei. Für etwas, das unbeaufsichtigt läuft, verwenden Sie stattdessen einen [API-Schlüssel](./api-keys.md).
+
 ## Deployment
 
 Die Staging-Umgebung wurde eingestellt. Die API wird bei jedem Push auf `main` in die Demo-Umgebung deployt und über den manuellen Workflow **Deploy Prod** in die Produktion. Beide aktualisieren zuerst die Datenbank-Worker, wenn eine Version das Schema ändert. Details finden Sie unter [API-Deployment](../deployment/apis.md).

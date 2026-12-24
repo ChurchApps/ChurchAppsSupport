@@ -69,7 +69,7 @@ Les donateurs sur la page de dons publique peuvent cocher **Donner anonymement**
 
 Lorsqu'un don récurrent sur Stripe ou Kingdom Funding échoue (par exemple, une carte expirée ou refusée), le paiement échoué apparaît sous **Dons > Dons échoués** avec le donateur, le montant, la date et la raison donnée par la passerelle. Cliquez sur **Réessayer** pour tenter à nouveau le prélèvement une fois que le donateur a mis à jour son moyen de paiement.
 
-B1 envoie aussi un e-mail au donateur lorsque le prélèvement échoue, puis de nouveau trois et sept jours plus tard si le paiement n'a toujours pas abouti, avec un lien pour mettre à jour son moyen de paiement dans B1.church. Consultez [Dons récurrents échoués](failed-gifts.md) pour la page, les e-mails et le panneau **Événements en échec** de la page Lots.
+B1 envoie aussi un e-mail au donateur lorsque le prélèvement échoue, puis de nouveau trois et sept jours plus tard si le paiement n'a toujours pas abouti, avec un lien pour mettre à jour son moyen de paiement dans B1.church. Consultez [Dons échoués](failed-gifts.md) pour la page, les e-mails et le panneau **Événements en échec** de la page Lots.
 
 :::info
 Si votre église a configuré Stripe avant l'existence de cette fonctionnalité, ouvrez **Paramètres** > **Dons**, cliquez sur modifier, puis cliquez une fois sur **Enregistrer**. Cela actualise le webhook Stripe afin que les paiements échoués soient signalés à B1. Pour Kingdom Funding, vérifiez que le webhook dans le panneau de contrôle de Kingdom Funding envoie aussi les transactions échouées, et pas seulement celles qui réussissent.
@@ -141,7 +141,7 @@ Stripe envoie une notification par e-mail à chaque don reçu. Pour changer l'ad
 B1 envoie ses propres e-mails aux donateurs, au nom de votre église et avec votre **Logo sur fond clair** en haut, de sorte que vous n'avez pas besoin d'un processus séparé de reçus pour les dons en ligne :
 
 - **Merci pour votre don** -- envoyé à l'adresse e-mail associée au don dès qu'un don ponctuel réussit ou qu'un don récurrent est configuré. Il liste chaque **Fonds** et **Montant** ; lorsque le donateur a couvert les frais de traitement, il ajoute une ligne **Frais de transaction** et le **Total**. Pour un don récurrent, il indique aussi l'**Intervalle** et la date de début, et contient un lien « Modifiez votre abonnement ici ! » vers la page Dons du donateur dans B1.church. Les donateurs anonymes le reçoivent aussi, puisqu'ils saisissent tout de même un e-mail.
-- **Votre don récurrent nécessite votre attention** et **Votre don récurrent a été annulé** -- envoyés lorsqu'un prélèvement récurrent échoue et si Stripe finit par annuler le calendrier. Consultez [Dons récurrents échoués](failed-gifts.md#what-the-donor-receives).
+- **Votre don récurrent nécessite votre attention** et **Votre don récurrent a été annulé** -- envoyés lorsqu'un prélèvement récurrent échoue et si Stripe finit par annuler le calendrier. Consultez [Dons échoués](failed-gifts.md#what-the-donor-receives).
 
 Les dons que vous enregistrez à la main dans un lot n'envoient aucun e-mail ; imprimez un [reçu](recording-donations.md#printing-a-receipt-for-one-gift) pour ces dons si le donateur le souhaite. Pour remercier les donateurs avec vos propres mots, utilisez un [flux de travail](../serving/workflows.md#triggers) **Don · Créé** avec un modèle d'e-mail.
 

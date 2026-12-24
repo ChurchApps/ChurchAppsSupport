@@ -80,6 +80,18 @@ Pour ajouter une question semblable à une question existante, cliquez sur l'ic�
 Le type de champ **Paiement** nécessite que Stripe soit configuré. Si vous n'avez pas encore configuré les dons en ligne, consultez [Configuration des dons en ligne](../donations/online-giving-setup.md) avant d'ajouter des champs de paiement. Les personnes qui paient sur un formulaire sans se connecter doivent cocher la case **Je ne suis pas un robot** avant que la carte ne soit acceptée.
 :::
 
+### Afficher une question seulement lorsqu'elle s'applique {#conditional-questions}
+
+Vous pouvez garder un formulaire court en n'affichant une question qu'après une réponse donnée, par exemple en demandant « Quelles sont les allergies ? » seulement lorsque « Votre enfant a-t-il des allergies ? » reçoit la réponse **Oui**.
+
+1. Placez d'abord la question qui détermine la suite. Seules les questions situées plus haut dans la liste peuvent servir de condition.
+2. Cliquez sur le titre de la question que vous voulez masquer jusqu'à ce qu'elle soit nécessaire (ou ajoutez-en une nouvelle).
+3. Sous **Condition**, choisissez la question précédente. Les questions de type **Titre**, **Paiement** et **Téléversement de fichier** ne peuvent pas être choisies.
+4. Sous **Réponse**, choisissez la réponse qui doit faire apparaître cette question. Pour les questions **Oui/Non**, **Choix multiple** et **Case à cocher**, vous pouvez choisir une réponse précise ou laisser « toute réponse ». Pour les autres types, comme une zone de texte, la question apparaît dès que quelque chose a été saisi.
+5. Cliquez sur **Enregistrer**.
+
+Les conditions peuvent s'enchaîner : une question elle-même conditionnelle peut déterminer si une question ultérieure s'affiche. Si une question est masquée, toutes les questions qui en dépendent le sont aussi.
+
 ### Collecter des fichiers {#collecting-files}
 
 Une question **Téléversement de fichier** permet à la personne qui remplit le formulaire de joindre un seul fichier **PDF**, **JPG** ou **PNG** de 10 Mo maximum, par exemple une copie de permis de conduire ou une attestation de travail auprès d'enfants pour une demande de bénévolat. Cela ne fonctionne que si votre église a connecté son propre **Google Drive**, **Dropbox** ou **OneDrive** dans [Paramètres > Stockage des fichiers](../settings/church-settings.md#file-storage), de sorte que le type **Téléversement de fichier** apparaisse dans la liste **Type de champ** une fois le stockage connecté. Les fichiers sont enregistrés de manière privée dans ce stockage et ne sont jamais partagés publiquement. Les visiteurs non connectés peuvent aussi téléverser des fichiers, après la même vérification **Je ne suis pas un robot** que le formulaire demande déjà. Après **Soumettre**, le bouton affiche un indicateur de chargement et indique **Envoi en cours…**, et chaque question **Téléversement de fichier** affiche une barre de progression avec le pourcentage envoyé jusqu'à la fin du téléversement de son fichier.

@@ -79,7 +79,7 @@ Las exportaciones desde la página de la canción usan la tonalidad original de 
 
 ## Agregar canciones de WorshipCommons a B1 {#adding-worshipcommons-songs-to-b1}
 
-Si tu iglesia planifica los servicios en B1 Admin, no necesitas descargar nada. Las canciones de WorshipCommons listas para el domingo aparecen en la búsqueda de canciones de B1 Admin bajo **WorshipCommons — gratis**. Haz clic en una para agregarla a tu biblioteca de canciones, con un enlace a su página en WorshipCommons.
+Si tu iglesia planifica los servicios en B1 Admin, no necesitas descargar nada. Las canciones publicadas de WorshipCommons aparecen en la búsqueda de canciones de B1 Admin bajo **WorshipCommons — gratis**. Haz clic en una para agregarla a tu biblioteca de canciones, con sus letras y acordes, enlazada a su página de WorshipCommons.
 
 Consulta [Canciones en B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) para ver los pasos.
 

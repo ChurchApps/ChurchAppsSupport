@@ -35,6 +35,10 @@ Las personas cuyo estado de membresía es **Inactivo** o **Fallecido** nunca apa
 
 Los miembros se agrupan bajo encabezados de letras (A, B, C, y así sucesivamente) según la primera letra de su apellido (o de la última palabra de su nombre para mostrar cuando no hay apellido registrado), y se ordenan por apellido y luego por nombre dentro de cada letra. Los nombres que no empiezan con una letra aparecen bajo **Otros** al final. Cada entrada muestra la foto del miembro, su nombre para mostrar y su estado de membresía, lo que facilita recorrer la lista. Si nadie coincide con su búsqueda, verá "No se encontraron miembros".
 
+## Ver por hogar {#browsing-by-household}
+
+Use el interruptor **People** / **Households** para listar familias en lugar de personas individuales. Un hogar se muestra con los nombres de sus miembros, como "Clark, Donald & Carol", y el cuadro de búsqueda lo encuentra por el nombre de cualquier miembro. Toque uno para ver su dirección y sus miembros, con enlaces para llamarlos o escribirles. Solo se incluyen las personas que su iglesia incluye en el directorio. Su iglesia elige qué lista se abre primero.
+
 ## Ver el perfil de un miembro {#viewing-a-member-profile}
 
 Toque cualquier miembro de la lista para abrir su perfil. El perfil muestra el nombre, la foto y el estado de membresía del miembro, con botones para **Enviar mensaje**, **Llamar** (su teléfono móvil, o su teléfono de casa si no tiene número móvil), o enviar un **Mensaje de texto** (solo al móvil) cuando esa información está disponible. Debajo, la sección **Información de contacto** muestra los datos que su iglesia y el miembro han decidido compartir, como correo electrónico, teléfono y dirección, y **Miembros del hogar** enumera las demás personas de su hogar. Toque la dirección de correo para escribirle un correo, o la dirección para abrirla en Google Maps. Si no han compartido ningún dato de contacto con usted, verá "Información de contacto no disponible"; alguien que se ocultó del directorio muestra ese mensaje sin botones de **Mensaje**, **Llamar** ni **Texto**. Un perfil que ya no existe dice "Persona no encontrada" con un enlace **Volver a Comunidad**.
@@ -48,5 +52,5 @@ La información visible en cada perfil depende de la configuración de privacida
 :::
 
 :::info
-Los miembros por debajo de la [edad mínima para mensajes privados](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) de su iglesia siguen visibles en el directorio, pero la opción de enviarles un mensaje privado no está disponible.
+Los miembros por debajo de la [edad mínima para mensajes privados](/docs/b1-admin/settings/mobile-app#member-directory--messaging-settings) de su iglesia siguen visibles en el directorio, pero la opción de enviarles un mensaje privado no está disponible. Lo mismo ocurre con quien no acepta mensajes privados.
 :::

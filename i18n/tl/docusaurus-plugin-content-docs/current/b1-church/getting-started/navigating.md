@@ -75,7 +75,7 @@ Ang pag-tap sa **More** ay nagbubukas ng More page sa `/mobile/more`. Naglalaman
 - Isang seksyong **Account** na may:
   - **Me** -- ang iyong personal na pahina (para sa naka-sign in lamang)
   - **Appearance** -- lumipat sa pagitan ng **Light Mode** at **Dark Mode**
-  - **Admin Portal** -- makikita lamang kung maaari mong i-edit ang content ng website ng iyong simbahan; binubuksan nito ang B1 Admin sa bagong tab
+  - **Admin Portal** -- makikita lamang kung mayroon kang staff role sa B1 Admin; binubuksan nito ang B1 Admin sa bagong tab
   - **Install App** -- binubuksan ang [mga tagubilin sa pag-install](./installing-pwa.md) sa `/mobile/install` (nakatago kapag na-install na ang app)
 - **Sign out**, o button na **Sign In** kung naka-sign out ka
 - Ang pangalan ng iyong simbahan at link sa patakaran sa privacy
@@ -117,7 +117,7 @@ Ang member portal ay isang Progressive Web App. Bisitahin ang `/mobile/install` 
 
 Sa labas ng member portal, may sariling header navigation ang pampublikong website ng iyong simbahan, na may mga link na in-configure ng iyong mga administrator -- mga pahina gaya ng [mga sermon](../content/sermons.md), ang [Bibliya](../content/bible.md), [live streaming](../content/live-streaming.md), ang [blog](../content/blog.md), at ang pampublikong [listahan ng mga grupo](../groups/browsing-groups.md). Sa telepono, nasa likod ng hamburger icon sa kanang itaas ng header ang mga link na ito. I-click ang logo o pangalan ng iyong simbahan para bumalik sa home page. Kung hindi pa nagtatayo ng home page ang iyong simbahan, binubuksan ng web address nito ang member portal sa halip.
 
-Kapag naka-sign in ka, ipinapakita ng header ang iyong pangalan. I-click ito para sa **Member Portal** (binubuksan ang `/mobile`), **Admin Portal** (kung ikaw lang ay makakapag-edit ng website), **Edit Profile** (kasama ang **Edit Account** at **Edit Church Profile**), at **Logout**. Sa telepono, nasa itaas ng hamburger menu ang parehong link. Kapag naka-sign out ka, ipinapakita ng header ang button na **Login** kung in-on ito ng iyong simbahan.
+Kapag naka-sign in ka, ipinapakita ng header ang iyong pangalan. I-click ito para sa **Member Portal** (binubuksan ang `/mobile`), **Admin Portal** (kung mayroon kang staff role), **Edit Profile** (kasama ang **Edit Account** at **Edit Church Profile**), at **Logout**. Sa telepono, nasa itaas ng hamburger menu ang parehong link. Kapag naka-sign out ka, ipinapakita ng header ang button na **Login** kung in-on ito ng iyong simbahan.
 
 May ilang pahina na para lamang sa mga miyembro ng simbahan. Kung bubuksan mo ang isa habang naka-sign out, makikita mo ang "This page is for church members" na may button na **Login**; kung naka-sign in ka ngunit hindi ibinabahagi sa iyo ang pahina, makikita mo ang "You don't have access to this page."
 

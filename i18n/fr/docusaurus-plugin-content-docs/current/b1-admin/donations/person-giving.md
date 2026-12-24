@@ -80,7 +80,7 @@ Les icônes de chaque ligne dépendent de votre fournisseur :
 - **Suspendre** / **Reprendre** -- Stripe uniquement. La suspension arrête les débits jusqu'à la reprise ; un don suspendu est marqué **Suspendu**. Les deux demandent une confirmation.
 - **Annuler** (corbeille) -- disponible pour tous les fournisseurs. Confirmez « Êtes-vous sûr de vouloir annuler ce don récurrent ? » et le calendrier est annulé chez le fournisseur et retiré de la liste.
 
-Modifier, suspendre ou annuler le don récurrent de quelqu'un d'autre nécessite **Modifier les dons**. Les calendriers Kingdom Funding et Paystack peuvent être annulés, mais ni modifiés ni suspendus. Un calendrier Stripe que Stripe annule lui-même après des débits échoués répétés disparaît aussi de cette liste ; voir [Dons récurrents échoués](failed-gifts.md).
+Modifier, suspendre ou annuler le don récurrent de quelqu'un d'autre nécessite **Modifier les dons**. Les calendriers Kingdom Funding et Paystack peuvent être annulés, mais ni modifiés ni suspendus. Un calendrier Stripe que Stripe annule lui-même après des débits échoués répétés disparaît aussi de cette liste ; voir [Dons échoués](failed-gifts.md).
 
 ## Gérer les moyens de paiement d'un donateur {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Une carte ou un compte bancaire auquel l'un des dons récurrents actifs du donat
 
 - [Enregistrer des dons](recording-donations.md) -- enregistrer les dons en espèces, par chèque et en nature, y compris **Enregistrer un don** depuis la fiche personne
 - [Relevés de dons](giving-statements.md) -- les relevés de fin d'année pour chaque donateur, et ce que contient un relevé
-- [Dons récurrents échoués](failed-gifts.md) -- les débits récurrents que la passerelle n'a pas pu encaisser
+- [Dons échoués](failed-gifts.md) -- les débits récurrents que la passerelle n'a pas pu encaisser
 - [Configuration des dons en ligne](online-giving-setup.md) -- connecter un fournisseur pour que les membres puissent donner en ligne
 - [Historique des dons dans B1.church](../../b1-church/giving/donation-history.md) -- ce que le donateur voit sur sa propre page Dons

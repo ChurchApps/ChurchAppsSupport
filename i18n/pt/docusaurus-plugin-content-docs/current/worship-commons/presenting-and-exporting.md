@@ -79,7 +79,7 @@ As exportações a partir da página da música usam o tom original da música e
 
 ## Adicionando músicas do WorshipCommons ao B1
 
-Se a sua igreja planeja os cultos no B1 Admin, você não precisa baixar nada. As músicas prontas para o domingo do WorshipCommons aparecem na busca de músicas do B1 Admin sob **WorshipCommons — gratuitas**. Clique em uma para adicioná-la à sua biblioteca de músicas, com um link de volta para a página dela no WorshipCommons.
+Se a sua igreja planeja os cultos no B1 Admin, você não precisa baixar nada. As músicas publicadas do WorshipCommons aparecem na busca de músicas do B1 Admin sob **WorshipCommons — gratuitas**. Clique em uma para adicioná-la à sua biblioteca de músicas, com a letra e os acordes, e um link de volta para a página dela no WorshipCommons.
 
 Veja [Músicas no B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) para os passos.
 

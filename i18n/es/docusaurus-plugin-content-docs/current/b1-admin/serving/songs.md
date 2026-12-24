@@ -51,13 +51,13 @@ Después de agregar una canción, haga clic en ella para revisar y actualizar su
 
 ### Canciones gratuitas de WorshipCommons {#free-songs-from-worshipcommons}
 
-Los resultados de búsqueda también pueden incluir una sección **WorshipCommons — gratis** junto a los resultados habituales. Son canciones listas para el domingo de [WorshipCommons](https://worshipcommons.org) que han sido revisadas y licenciadas para uso en la adoración. Cada resultado muestra una insignia de revisión, como **Listo para el domingo**, y una insignia de licencia (**Gratis para adoración** o **Dominio público**), para que conozca las condiciones antes de agregarla.
+Sus resultados de búsqueda también pueden incluir una sección **WorshipCommons — gratis** junto a los resultados habituales. Son canciones publicadas de [WorshipCommons](https://worshipcommons.org), con licencia para uso en la adoración. Se muestran hasta 20, con primero las coincidencias en el título. Cada resultado muestra una insignia de revisión, como **Listo para el domingo**, y una insignia de licencia -- **Gratis para adoración** o **Dominio público** -- para que conozca las condiciones antes de agregarla.
 
-- Haga clic en un resultado de WorshipCommons para agregarlo a su biblioteca, igual que cualquier resultado de búsqueda normal. La canción recibe un enlace externo **WorshipCommons** que apunta a su ficha.
+- Haga clic en un resultado de WorshipCommons para agregarlo a su biblioteca, igual que cualquier resultado de búsqueda normal. Su letra, acordes y créditos se copian en el arreglo, y la canción recibe un enlace externo **WorshipCommons** que apunta a su ficha. Si no se puede leer la partitura, no se agrega nada y aparece "This song could not be added. Please try again."
 - Haga clic en **Ver en WorshipCommons** para abrir la ficha original en una nueva pestaña.
-- Si sigue un enlace de WorshipCommons a B1 Admin para agregar una canción, la página **Songs** abre el cuadro de búsqueda con solo esa canción. Cuando el enlace indica una tonalidad, el resultado la muestra para que la revise antes de hacer clic en la canción para agregarla. No se agrega nada hasta que haga clic en ella.
+- Si sigue un enlace de WorshipCommons a B1 Admin para agregar una canción, la página **Songs** abre el cuadro de búsqueda con solo esa canción. Cuando el enlace indica una tonalidad, el resultado la muestra para que la revise antes de hacer clic en la canción para agregarla, y el arreglo se agrega en esa tonalidad. No se agrega nada hasta que haga clic en ella.
 
-Solo aparecen aquí las canciones que han superado el proceso de revisión de WorshipCommons, así que la selección puede ser más pequeña que la base de datos principal de canciones.
+La insignia indica qué tan completos están los materiales de una canción. No todas las canciones son **Listo para el domingo**, así que revise la letra y los acordes de las demás antes de usarlas.
 
 Para explorar la biblioteca completa de WorshipCommons, imprimir cifrados o exportar diapositivas, consulte la [documentación de WorshipCommons](../../worship-commons/index.md).
 

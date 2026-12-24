@@ -103,7 +103,7 @@ La carte **Redirections et analytique** (sous les Paramètres de style) regroupe
 
 1. Cliquez sur **CSS et JavaScript** dans le panneau Paramètres de style.
 2. Ajoutez du **CSS personnalisé** pour remplacer les styles par défaut dans le cadre d'une personnalisation avancée. Pour cibler une section ou un élément, donnez-lui une **classe CSS** dans l'[éditeur de pages](./page-editor.md#section-styles) et écrivez ici une règle pour cette classe.
-3. Ajoutez du **HTML personnalisé** pour les codes de suivi ou d'autres scripts. Ces scripts se chargent aussi dans l'application mobile de votre église. Par exemple, si vous ajoutez Logos RefTagger ici, les références bibliques des articles [Actualités](/docs/b1-church/content/news) ouverts dans l'application sont également balisées.
+3. Ajoutez du **HTML personnalisé** pour les codes de suivi ou d'autres scripts. Ces scripts se chargent aussi dans l'application mobile de votre église, sauf si vous avez enregistré des scripts distincts pour l'application sous [JavaScript de l'application](../settings/mobile-app.md#app-theme). Par exemple, si vous ajoutez Logos RefTagger ici, les références bibliques des articles [Actualités](/docs/b1-church/content/news) ouverts dans l'application sont également balisées.
 4. Utilisez les sections **Exemples de CSS courants** et **Exemples de JavaScript courants** pour des extraits prêts à l'emploi, puis cliquez sur **Enregistrer les modifications**.
 
 :::warning

@@ -41,7 +41,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 2. 탭 세부 정보를 입력하세요.
    - **Tab Name** -- 탭에 표시될 이름입니다(예: "Sermons" 또는 "Give").
    - **Icon** -- **Tab Name** 상자 끝에 있는 아이콘 버튼(**Change**라고 표시됨)을 클릭하면 아이콘 선택기가 열리고 아이콘을 고를 수 있습니다. 새 탭은 기본적으로 링크 아이콘으로 시작하며, 원하면 다른 아이콘을 고르세요.
-   - **Image** -- **Select Image**(또는 **Change Image**)를 클릭해 탭에 사진을 지정하세요. 사진이 있는 탭은 앱의 홈 화면에 사진 타일로 나타납니다([홈 화면 타일](#home-screen-tiles) 참고). 사진을 빼려면 **Remove Image**를 클릭하고 저장하세요. 그러면 탭은 홈 타일이 아닌 일반 탭으로 표시됩니다.
+   - **Image** -- **Select Image**(또는 **Change Image**)를 클릭해 탭에 사진을 지정하세요. 사진은 선택할 때 16:9로 잘리며, 최대 1280 × 720픽셀로 저장되므로 최소한 그 크기의 사진으로 시작하고 글자와 로고는 가장자리에서 떨어뜨려 두세요. 사진이 있는 탭은 앱의 홈 화면에 사진 타일로 나타납니다([홈 화면 타일](#home-screen-tiles) 참고). 사진을 빼려면 **Remove Image**를 클릭하고 저장하세요. 그러면 탭은 홈 타일이 아닌 일반 탭으로 표시됩니다.
    - **Tab Type** -- **Bible**, **Live Stream**, **Verse of the Day**, **Sermons**, **Check-in**, **Donation**, **Member Directory**, **My Groups**, **Volunteer Opportunities**, **Serving Plans**, **Songs**, **Registrations**, **Requests**, **External URL**, **Internal Page**, **Folder** 중에서 고르세요. **Songs**는 라이브러리의 모든 곡을 검색할 수 있는 목록(**Serving > Songs**)을 엽니다. 곡 이름을 누르면 가사와 코드, 파일과 오디오가 표시되는데, 이는 플랜에서 여는 화면과 같습니다(회원이 보는 내용은 [곡 라이브러리](/docs/b1-church/plans/songs) 참고). **Registrations**는 회원의 행사 등록 내역을 엽니다. **Requests**는 My Requests를 열어, 회원이 행사를 요청하고 과거 요청의 상태를 볼 수 있게 합니다. 이 두 가지는 로그인한 회원이 있어야 하므로 Visibility를 Logged-in Users 또는 Members & Staff로 설정하세요. **Songs**는 Serving Team Members 또는 Specific Groups(예: 찬양팀 같은 그룹)를 선택해 곡 라이브러리를 볼 수 있는 사람을 제한할 수 있습니다.
    - **URL** -- **External URL** 탭에 표시되며, 탭을 열 때 이동할 웹 주소입니다.
    - **Page** -- **Internal Page** 탭에 표시되며, 교회 웹사이트의 페이지 중 하나를 고릅니다.
@@ -80,6 +80,8 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 
 이 색 외에 회원 앱을 더 꾸미려면 **App CSS**를 펼치고 CSS를 입력한 다음 **Save**를 클릭하세요. 이는 회원 앱 안에서만 적용되며, 웹사이트나 체크인 키오스크에는 적용되지 않습니다. 웹사이트의 **Custom CSS**(**Website > Appearance** 아래)는 앱에 적용되지 않으므로, 앱 스타일은 여기에 두어야 합니다. 각 규칙은 `.mobileAppRoot`로 시작하세요(예: `.mobileAppRoot h1 { font-family: Georgia, serif; }`). 상자를 비우고 **Save**를 클릭하면 삭제됩니다. **Reset to Defaults**는 이를 지우지 않습니다.
 
+회원 앱에서 직접 스크립트를 실행하려면 **App JavaScript**를 펼치세요. 이 상자를 바꾸고 저장하기 전까지는 웹사이트의 **Custom HTML**(**Website > Appearance**에 있음)이 표시되며, 앱은 지금까지처럼 이를 계속 실행합니다. 상자를 바꾸고 **Save**를 클릭하면 앱은 이 상자에 있는 내용만 실행하고 웹사이트의 Custom HTML은 더 이상 실행하지 않으므로, 두 내용이 달라질 수 있습니다. Custom HTML과 같은 형식을 사용하고, 코드는 `<script>` 태그 안에 넣으세요. 회원 앱 안에서만 실행되며 웹사이트에서는 실행되지 않습니다. 상자를 비워 두고 저장하면 앱에서 어떤 스크립트도 실행되지 않습니다. 앱 화면을 바꾸는 스크립트는 그 화면이 어떻게 만들어졌는지에 따라 달라지며 앱이 개선되면서 바뀔 수 있으므로, 요소가 없을 때는 아무 작업도 하지 않도록 작성하세요.
+
 ## 설치 링크 공유하기 {#sharing-the-install-link}
 
 **Member portal** 페이지(`/mobile/b1-mobile`)를 열면 교회의 앱 설치 페이지 링크가 담긴 **Install link** 상자가 보입니다. 회원은 이 링크를 휴대폰에서 열어 앱을 설치합니다.
@@ -100,6 +102,7 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 
 - **Directory Approval Group** -- 회원 디렉터리 변경 사항과 [계정 삭제 요청](../profile/account-deletion.md)을 적용 전에 검토하는 그룹입니다.
 - **Show in Directory** -- 회원 디렉터리를 열 수 있는 사람과 디렉터리에 등록되는 사람을 정합니다. 옵션은 **Admins Only**, **Members and Above**(기본값), **Regular Attendees and Above**, **Visitors and Above**입니다. 회원 상태가 선택한 수준보다 낮은 사람은 디렉터리를 보지 못하며 디렉터리에도 나타나지 않습니다. **Admins Only**를 선택하면 People > View 권한이 있는 직원(Staff 회원 상태만으로는 충분하지 않음)을 제외한 모든 사람이 디렉터리를 닫게 됩니다. 이 권한이 있는 직원은 설정과 관계없이 언제나 디렉터리를 열고 모든 사람을 볼 수 있습니다. 게스트는 항상 제외되는데, 온라인으로 직접 등록한 사람은 게스트로 시작하기 때문입니다.
+- **Directory Opens To**(디렉터리 기본 보기) -- 디렉터리가 처음에 **People**(사람)(기본값)을 나열할지 **Households**(가구)를 나열할지 정합니다. 구성원은 둘 사이를 바꿀 수 있습니다.
 - **Visibility Preference** -- 아직 자신의 설정을 고르지 않은 회원에게 적용되는 교회 전체의 기본값입니다. **Address**, **Phone Number**, **Email**은 각각 드롭다운을 가지며(모두 **Members**로 시작), 공개 범위를 설정하는 모든 곳에서 같은 다섯 단계를 사용할 수 있습니다.
   - **Everyone** -- 익명 방문자를 포함해 누구에게나 보입니다.
   - **Members** -- 회원 또는 직원 기록이 있는 사람에게만 보입니다.
@@ -136,6 +139,8 @@ Mobile 메뉴에는 **App Theme**, **Member portal**, **B1 CheckIn**, **Labels**
 ### 홈 화면 타일 {#home-screen-tiles}
 
 ([Adding a New Tab](#adding-a-new-tab)의 **Image** 참고) 사진이 있는 탭은 앱의 [홈 화면](/docs/b1-church/getting-started/navigating#home)에 사진 타일로 나타나며, 이 타일은 교회 이름이 붙은 섹션에 묶여 표시됩니다. 사진을 지정했다면 Verse of the Day 탭도 포함됩니다. 사진이 있는 탭은 탭 바에도 계속 나타납니다.
+
+휴대폰에서 격자 레이아웃과 폴더 안의 사진 탭은 B1 Admin의 미리 보기와 마찬가지로 16:9 사진 전체를 보여 줍니다. 가로로 스크롤되는 레이아웃은 타일이 약간 좁으므로, 왼쪽과 오른쪽이 조금 잘립니다. 목록으로 표시되는 탭에는 사진 가운데에서 가져온 작은 정사각형 미리 보기 이미지가 나타납니다.
 
 같은 Member portal 페이지(`/mobile/b1-mobile`)의 **Home screen tiles** 설정은 이 타일의 배치를 정합니다. **Layout**을 고르세요.
 

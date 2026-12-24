@@ -27,8 +27,9 @@ El Modo de Presentador convierte los medios de una lección en una presentación
 
 ## Moverse entre elementos
 
-- Presiona la **flecha derecha**, o haz clic en el botón de flecha del borde derecho de la pantalla, para ir al siguiente video o diapositiva.
-- Presiona la **flecha izquierda**, o haz clic en el botón de flecha del borde izquierdo, para volver.
+- Presiona la **flecha derecha**, **Page Down** o **Space**, o haz clic en el botón de flecha del borde derecho de la pantalla, para ir al siguiente video o diapositiva.
+- Presiona la **flecha izquierda** o **Page Up**, o haz clic en el botón de flecha del borde izquierdo, para volver.
+- Tu lugar en la lección y el nombre de la sección se muestran brevemente cuando te mueves. Mueve el mouse para volver a mostrarlos.
 - El orden sigue la lección: cada acción **Play** desde la primera sección hasta la última, incluida cada diapositiva de una presentación de diapositivas y cualquier video de adoración adicional. No se muestra nada más de la lección (guiones, notas, instrucciones), así que mantén tu guion abierto en otro dispositivo o en papel.
 
 ## Terminar la presentación
@@ -36,7 +37,7 @@ El Modo de Presentador convierte los medios de una lección en una presentación
 Haz clic en el botón **X** de la esquina superior derecha, o presiona **Escape** para salir de la pantalla completa. Cualquiera de las dos opciones te devuelve a la página de la lección.
 
 :::info
-Los videos de Vimeo que el proveedor marcó como de repetición (por ejemplo, una cuenta regresiva o un fondo en bucle) se repiten hasta que presiones la flecha. Todo lo demás se reproduce una vez y luego espera.
+Los videos que el proveedor marcó como de repetición (por ejemplo, una cuenta regresiva o un fondo en bucle) se repiten hasta que presiones la flecha. Todo lo demás se reproduce una vez y luego espera.
 :::
 
 ## Usar con FreePlay

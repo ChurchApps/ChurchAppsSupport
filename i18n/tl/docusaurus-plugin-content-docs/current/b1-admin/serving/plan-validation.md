@@ -17,6 +17,7 @@ Awtomatikong sinusuri ng B1 Admin ang iyong mga plan para sa mga problema bago a
 - Gumawa ng [service plan](./plans.md) at mag-assign ng mga volunteer sa mga posisyon
 - Magdagdag ng [service times](./plans.md) sa plan para makapag-check ang conflict detection ng mga magkapatong na oras
 - Tiyaking may [naka-install na B1 App](../../b1-church/getting-started/installing-pwa.md) ang mga volunteer para makatanggap ng push notification
+- Para makapagpadala ng notification, kailangan mong maka-edit ng plano: alinman sa may permiso ang iyong role na **Plans** > **Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)), o miyembro ka ng ministry na pag-aari ng plano
 
 </div>
 
@@ -58,10 +59,10 @@ Kapag tapos na ang plan, maaari mong i-notify ang lahat ng naitalagang volunteer
 1. Buksan ang plan at i-click ang **Manage serving team** (o ang **Review** sa linya ng buod ng plan) para makita ang panel na **Validation**.
 2. Kung may mga volunteer na hindi pa na-notify, makikita mo ang link na nagpapakita kung ilan ang kailangang i-notify (halimbawa, *"Notify 8 volunteer(s)"*). Kapag na-notify na ang lahat, ang nakasulat sa panel ay **All volunteers notified.**
 3. I-click ang link para magpadala ng push notification sa lahat ng hindi pa na-notify.
-4. Makakatanggap ang mga volunteer ng notification sa kanilang telepono na nagsasabing naiskedyul na sila at hinihikayat silang kumpirmahin ang kanilang assignment.
+4. Makakatanggap ang mga volunteer ng notification sa kanilang telepono na nagsasabing naiskedyul na sila at hinihikayat silang kumpirmahin ang kanilang assignment. Ang taong naglilingkod sa higit sa isang posisyon ay makakatanggap ng iisang notification na naglilista sa lahat ng ito, at ang sinumang tumanggi na ay hindi na muling tatanungin
 
 :::info
-Tanging ang mga volunteer na hindi pa na-notify ang isasama. Kung magdadagdag ka ng tao sa plan sa ibang pagkakataon, lilitaw muli ang link para ma-notify ang bagong dagdag nang hindi na muling ina-abisuhan ang iba pang team.
+Tanging ang mga volunteer na hindi pa na-notify ang isasama. Kung magdadagdag ka ng tao sa plan sa ibang pagkakataon, lilitaw muli ang link para ma-notify ang bagong dagdag nang hindi na muling ina-abisuhan ang iba pang team. Kung hindi maipadala ng B1 sa isang tao, pinangalanan sila ng panel ("Could not notify...") at nananatili sila sa listahan para maulit mo ang pagsubok. Kung walang naipadala, sinasabi nito na *"The requests could not be sent. Please try again."*
 :::
 
 ### Pag-publish ng Penciled-In na Plan {#publishing-a-penciled-in-plan}

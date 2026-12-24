@@ -96,6 +96,10 @@ B1 内置了适用于聊天平台的 **Connector Type**。当你以 **Slack** �
 | `household.destroyed` | 🏠 有家庭被删除 |
 | `donation.created` | 💝 新奉献：$50.00，来自 Jordan Rivera |
 | `donation.updated` | 💝 奉献已更新：$75.00，来自 Jordan Rivera |
+| `donation.completed` | 💝 奉献已结清：来自 Jordan Rivera 的 $50.00 |
+| `donation.refunded` | ↩️ 奉献已退款：来自 Jordan Rivera 的 $50.00 |
+| `subscription.created` | 🔁 新定期奉献：来自 Jordan Rivera 的 $50.00 |
+| `subscription.cancelled` | 🔁 已停止 Jordan Rivera 的定期奉献 |
 | `attendance.recorded` | ✅ 已为 Jordan Rivera 记录出席 |
 | `session.created` | 📋 已为 Tuesday Bible Study 建立新的出席场次 |
 | `form.submission.created` | 📝 已收到新的表单提交：Connect Card |

@@ -59,7 +59,7 @@ Innerhalb eines Abschnitts laufen die **Aktionen** in der angegebenen Reihenfolg
 - **Sagen** -- Text oder Gesprächspunkte zum Vorlesen, dargestellt als Sprechblasen.
 - **Tun** -- Körperliche Anweisungen oder Aktivitäten, dargestellt als Checkliste.
 - **Hinweis** -- Hintergrundinformationen oder Tipps für Helfende, die nicht vorgelesen werden.
-- **Abspielen** -- Ein Video oder eine Folie. Sie zeigt eine Vorschau, die Laufzeit (sofern bekannt) und einen Titel. Klicken Sie darauf, um sie anzusehen: Videos öffnen sich im Fenster **Videovorschau**, Bilder im Fenster **Folienvorschau**. Klicken Sie auf **Schließen**, um zur Lektion zurückzukehren. Andere Dateitypen öffnen sich direkt im Browser, und eine Abspielaktion, deren Datei fehlt, zeigt ihren Titel als einfachen Text.
+- **Abspielen** -- Ein Video oder eine Folie. Sie zeigt eine Vorschau, die Laufzeit (sofern bekannt) und einen Titel. Klicken Sie darauf, um sie anzusehen: Videos öffnen sich im Fenster **Videovorschau**, Bilder im Fenster **Folienvorschau**. Eine Folienreihe zeigt an, wie viele Folien sie enthält, und ihre Vorschau durchläuft alle davon. Klicken Sie auf **Schließen**, um zur Lektion zurückzukehren. Andere Dateitypen öffnen sich direkt im Browser, und eine Abspielaktion, deren Datei fehlt, zeigt ihren Titel als einfachen Text.
 
 Eine Lektion mit einem einzigen Abschnitt, der nur aus einem Video oder einer Folie besteht (plus eventuelle Notizen oder ein Skript), zeigt diese Medien größer an, damit sie hervorstechen.
 

@@ -58,9 +58,12 @@ Auditing is **default-on for every mutating verb on every route**. `actionWrappe
 
 ### Secret redaction and size caps
 
-Before any `details` payload is stored, `AuditLogHelper.capDetails()` runs `sanitizeValue()` over it:
+Before any `details` payload is stored, `AuditLogHelper.capDetails()` runs `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) over it:
 
-- **Secret keys are redacted.** Any field whose lowercased name is in `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …) is replaced with `"[redacted]"`.
+- **Secret keys are redacted.** `isSensitiveName()` compares field names without case or separators, so `api_key`, `apiKey`, and `API-KEY` are the same field. Any name containing a sensitive part (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), ending in a code such as `authCode` or `securityCode`, or exactly `pin`, `otp`, or `auth` is replaced with `"[redacted]"`. If you add a field that holds a secret, name it so this matches, or extend the pattern.
+- **Secret settings are redacted by their key.** A settings row names the secret in `keyName` and holds it in `value`, so `value` is redacted when `keyName` is sensitive.
+- **Account routes log ids only.** Password, email, and MFA routes opt out of the automatic row and write their own security rows, so credentials never reach the generic path.
+- **Older rows are cleaned.** The nightly `scrubCredentials()` job applies the same rules to rows written before them. Undo skips any `[redacted]` value rather than writing it back.
 - **Huge scalars are stripped.** Any `data:` URI or string over 4 KB (base64 photos, blobs) becomes `"[stripped]"`.
 - **Oversized rows are capped.** If the serialized JSON exceeds ~64 KB the whole payload is replaced with `{ truncated: true }`. Truncated rows are still viewable — but **not undoable** (there is no before/after image to restore from).
 

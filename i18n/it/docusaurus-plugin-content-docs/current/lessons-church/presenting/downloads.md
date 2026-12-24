@@ -33,7 +33,7 @@ Non tutte le lezioni includono tutti questi materiali. I materiali disponibili d
 ## Dove trovare i download
 
 1. Apri la lezione e scegli il **Venue** per la tua aula.
-2. Nella barra laterale, trova la voce **Download**. Ogni voce è un pacchetto (un file zip come "Lesson 1 Media" o "Printables") oppure un video, con un'icona di download.
+2. Nella barra laterale, trova la voce **Download**. Ogni voce è un pacchetto (un file zip come "Lesson 1 Media" o "Printables") oppure un video, con un'icona di download. I pacchetti mostrano la dimensione del file.
 3. Clicca su una voce per scaricarla. Decomprimi i pacchetti per ottenere i singoli file.
 
 L'elenco comprende i file che quella lezione usa effettivamente. Alcuni pacchetti sono allegati dai fornitori a un intero studio o programma, e compaiono sotto ogni lezione che li utilizza, quindi non troverai un'area download separata nelle pagine di programmi o studi.

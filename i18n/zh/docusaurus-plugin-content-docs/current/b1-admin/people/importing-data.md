@@ -13,7 +13,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 ## 培训视频
 
-<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="5oxL7aHosrw" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>开始之前</h4>
@@ -37,10 +37,11 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 ## 第 1 步：选择来源
 
-选择您的数据来源。共有七个选项：
+选择您的数据来源。共有八个选项：
 
 - **B1 Database**：直接从您现有的 B1 教会中提取数据。适用于创建备份或将数据转换为其他格式。使用此选项时必须已登录。
-- **B1 Import Zip**：B1 自身格式的 zip 文件。主要用于恢复之前的 B1 导出。将 B1 导出 Zip 重新加载到 **B1 Database** 中，会恢复该导出文件包含的全部内容（参见[导出数据](./exporting-data.md#full-data-export-from-settings)）。如果无法读取该文件，工具会显示错误，而不是从头开始。
+- **B1 Backup** —— 由 B1 备份导出生成的 `.sqlite` 文件。加载到 **B1 Database** 后，除定期奉献外，会恢复备份中的内容（参见[备份包含的内容](./exporting-data.md#b1-backup-contents)）。若文件已损坏或并非 B1 备份，工具会予以说明，且不会导入任何内容。
+- **B1 Import Zip** —— B1 旧格式的 CSV 文件 zip 压缩包。用于恢复在 2026 年 12 月 23 日备份改为单一 `.sqlite` 文件之前制作的导出文件。这些 zip 文件不包含备注、筹款活动、认捐或定期奉献。
 - **Breeze Import Zip**：包含从 Breeze ChMS 导出的文件的 zip 文件。
 - **Planning Center Zip**：从 Planning Center 导出的 zip 或 CSV 文件。
 - **Custom CSV / Excel**：任何包含人员数据的 CSV 或 Excel 文件。上传后，在导入继续之前，您需要将列映射到 B1 字段。
@@ -63,6 +64,8 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 - Email（电子邮件）、Home Phone（家庭电话）、Mobile Phone（手机）、Work Phone（工作电话）
 - Address Line 1（地址第 1 行）、Address Line 2（地址第 2 行）、City（城市）、State（州/省）、Zip Code（邮政编码）
 - Birth Date（出生日期）、Anniversary（纪念日）、Gender（性别）、Marital Status（婚姻状况）、Membership Status（会员状态）
+- 家庭角色（Head、Spouse、Child），年级
+- 姓名牌备注 —— 打印在姓名牌上的过敏信息及其他简短备注，最多 20 个字符。较长的备注会被截断，预览会发出警告并显示将保留的内容
 - 家庭/家族名称 —— 此栏位值相同的人员会被归入同一个家庭。如果希望家人归在一起，请对应此栏位；仅姓氏相同并不足够，未填写此值的人员则各自单独成为一个家庭。
 - Group Name（小组名称）：按名称将人员分配到小组
 - **Custom Field (match by name)**（自定义字段（按名称匹配））：将该列保存到您教会的某个[自定义人员字段](../settings/custom-fields.md)中。会出现一个 **B1 field name**（B1 字段名称）输入框，并自动填入列标题。请将其更改为 B1 中完全一致的字段名称（大小写不影响匹配）。
@@ -90,7 +93,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 - **Donations**（奉献）：奉献批次、基金、捐赠者和金额。
 - **Forms**（表单）：表单名称和内容类型。
 
-在标签页上方，工具会统计已读取的 **People**、**Households**、**Groups**、**Gifts**、**Attendance** 和 **Forms** 数量，并运行一组检查。绿色框表示没有任何内容阻碍转移；黄色框列出需要注意的检查项（例如，捐赠者不在文件中的奉献），以及可能彼此重复的人员数量。如果文件中包含奉献记录，**Giving summary** 会按货币显示总额，方便您与旧系统进行比较。
+在标签页上方，工具会统计已读取的 **People**、**Households**、**Groups**、**Gifts**、**Attendance** 和 **Forms** 数量，并运行一组检查。绿色框表示没有任何内容阻碍转移；黄色框列出需要注意的检查项（例如，捐赠者不在文件中的奉献），以及可能彼此重复的人员数量。它还会指出包含 B1 不会保存的数据的栏位，因此请保留原始文件。若文件中包含奉献记录，**Giving summary** 会按货币显示总额，方便您与旧系统进行比较。
 
 若要在不编辑文件的情况下修复问题，请打开**Review and repair records**。此处的更改仅影响本次转移：
 
@@ -101,7 +104,9 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 - 对于捐赠者不在文件中的奉献，请在**Assign all gifts for missing donor**下选择一名人员，将这些奉献归属于其名下。
 - **Reset review edits** 可撤销以上所有操作。
 
-要确认数据在转移过程中不会丢失，请点击**Test B1 archive**。工具会在浏览器中生成一个 B1 zip 文件，将其读回，并报告数量或奉献总额的任何差异。点击**Download test archive**即可保留该 zip 文件。
+对于规模很大的教会，每个标签页只列出记录的开头部分。所有记录仍会包含在转移中。
+
+要确认数据在转移过程中不会丢失，请点击 **Test B1 backup**。工具会在浏览器中生成一个 B1 备份文件，将其读回，并报告数量或奉献总额的任何差异。点击 **Download test backup** 即可保留该文件。
 
 请仔细检查这些内容后再继续。如果某些地方看起来有误，请点击 **Start Over**（重新开始），并修正您的源文件。
 
@@ -109,10 +114,10 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 ## 第 3 步：选择目标
 
-选择您希望数据前往的位置：
+在 **Data to include**（包含的数据）下，取消勾选不希望转移的内容：**People & Households**（人员与住户）、**Groups & Members**（小组与成员）、**Attendance**（考勤）、**Donations**（奉献）或 **Forms & Submissions**（表单与提交内容）。然后在 **Send it to**（发送至）下，选择数据的目标位置：
 
 - **B1 Database** — 直接汇入您教会的 B1 数据库。选择此项后，工具会检查您当前的 B1 记录，并显示提示 **Review changes to**（审查对以下对象的更改）加上您教会的名称（请参阅[与现有人员的匹配审查](#reviewing-matches)），然后显示即将添加的记录的最终数量。点击 **Start Transfer**（开始转移）以确认。
-- **B1 Export Zip**：将您的数据下载为 B1 格式的 zip 文件，之后可以使用 **B1 Import Zip** 恢复。适用于备份。
+- **B1 Backup** —— 将您的数据（包括照片）下载为一个可日后恢复的 `.sqlite` 文件。该文件未加密，请妥善保管。请参阅[导出数据](./exporting-data.md#full-data-export-from-settings)。
 - **Breeze Export Zip**：将您的数据转换为 Breeze 格式。
 - **Planning Center Zip**：将您的数据转换为 Planning Center 格式。
 - **Tithe.ly 汇出**和 **CCB / Pushpay 汇出** —— 将您的数据转换为这些系统所使用的格式。
@@ -124,7 +129,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 汇入 **B1 Database** 时，工具会将每位汇入人员与 B1 中已有的人员进行比较，并在**Review possible duplicates**下列出可能的匹配项。每项会并排显示汇入人员和现有人员（姓名、电子邮件、电话、地址、生日和家庭），以及匹配依据。生日不一致时会以橙色标示。对于每位汇入人员，请选择：
 
 - **Keep both**（默认）-- 将汇入人员作为新人员添加。
-- **Link existing** -- 使用 B1 中现有的人员和家庭，而不是新建。其奉献、考勤和其他记录将关联到该人员。
+- **Link existing** —— 使用 B1 中现有的人员和住户，而不是新建。其奉献、考勤和其他记录将关联到该人员；文件中新增的亲属和接送联络人会加入该人员所在的住户。若已关联的亲属分属 B1 中不同的住户，请选择使用哪一个。
 - **Merge blank fields** -- 与 **Link existing** 相同，同时在 B1 中没有电话、电子邮件或生日的情况下，为现有人员补充这些信息。B1 中已有的内容不会被覆盖，自定义字段的值也不会更改。
 - **Skip and exclude related records** -- 不汇入该人员，同时排除其奉献和其他记录。
 
@@ -143,24 +148,25 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 - 校区、礼拜和时间
 - 人员
 - 照片
+- 备注
 - 小组和小组成员
-- 奉献
+- 奉献、筹款活动与认捐
 - 考勤
 - 表单、问题、回答和表单提交记录
 - 自定义字段（当您映射了任何自定义字段列时）
-- 压缩（仅适用于 zip 文件目标）
+- 完成文件或压缩（当目标为文件时）
 
-当目标为 **B1 Database** 时，进度卡片标题为 **Import Progress**（导入进度），完成时显示 **Import Complete!**（导入完成！）或 **Import Completed with Errors**（导入已完成，但有错误）。对于 zip 文件目标，相同的提示会改为显示 **Export**（导出）。
+当目标为 **B1 Database** 时，进度卡片标题为 **Import Progress**（导入进度），完成时显示 **Import Complete!**（导入完成！）或 **Import Completed with Errors**（导入已完成，但有错误）。对于文件目标，相同的提示会改为显示 **Export**（导出）。
 
 :::info
-恢复 **B1 Import Zip** 时，如果记录指向文件中已不存在的内容，这些记录会被跳过，而不会中止导入。例如：文件中不存在的人员或小组的小组成员关系、已删除的小组或人员的考勤记录，以及小组与已删除礼拜时间之间的关联。从未关联到某个礼拜时间的考勤记录仍会被恢复。同样，在导出时，如果某张照片无法下载或读取，则会将其排除在外，以便**照片**步骤能够继续进行。
+恢复 **B1 Backup** 或 **B1 Import Zip** 时，如果记录指向文件中已不存在的内容，这些记录会被跳过，而不会中止导入。例如：文件中不存在的人员或小组的小组成员关系、已删除的小组或人员的考勤记录，以及小组与已删除礼拜时间之间的关联。从未关联到某个礼拜时间的考勤记录仍会被恢复。同样，在导出时，如果某张照片无法下载或读取，则会将其排除在外，以便**照片**步骤能够继续进行。
 :::
 
 汇入 **B1 Database** 完成后，**Verify the transfer** 会将 B1 中现在的内容与汇入前的内容以及您选择的内容进行比较。点击 **Check database counts**，可查看每类记录的预期数量和当前数量，以及按货币、年份、捐赠者、基金、批次和状态划分的奉献总额。若结果为绿色，表示数量、关系和奉献总额一致；否则，请在进行其他更改之前先检查差异。**Download count report** 会将比较结果保存为 JSON 文件；该文件包含记录 ID 和奉献总额，请妥善保管。
 
 **Recent activity on this browser** 最多列出 20 条近期转移记录（格式、时间和结果）。它仅作为记录，无法恢复或撤销运行。
 
-若某个步骤失败，汇入会在该处停止。对于汇入，讯息会告知您部分记录可能已被储存，以及需要检查哪一个批次。请在 B1 Admin 的**设置 > 批次**中检查该批次，如有需要请先将其撤销，然后再重新执行汇入。否则您可能会重复汇入人员或奉献记录。
+若某个步骤失败，汇入会在该处停止。对于汇入，讯息会告知您部分记录可能已被储存，以及需要检查哪一个批次。请在 B1 Admin 的**设置 > 批次**中检查该批次，如有需要请先将其撤销，然后再重新执行汇入。否则您可能会重复汇入人员或奉献记录。对于失败前 B1 已确认的记录，屏幕上也会提供 **Undo Import**（撤销导入）选项。
 
 :::warning
 转移进行期间请勿关闭浏览器。请等待所有步骤都显示为已完成。
@@ -221,7 +227,7 @@ Tithe.ly 导出文件需要逐个导入。如果您需要分别导入人员和�
 
 1. 浏览 [People](../people/adding-people.md) 页面，抽查几份个人资料。
 2. 确认姓名、电子邮件、电话号码和地址已正确导入。
-3. 检查家庭关系是否完整。如果来源数据中包含家庭角色信息，则每位人员的家庭角色（Head（户主）、Spouse（配偶）、Child（子女）或 Other（其他））会被保留：在 B1 Import Zip 中为 **householdRole** 列，在 Breeze 或 Tithe.ly 中为 **Family Role**，在 CCB / Pushpay 中为 **Family Position**。诸如 "Head of Household"（户主）、"Primary"（主要）、"Wife"（妻子）或 "Son"（儿子）等角色会被转换为对应的 B1 角色。Planning Center 和 Custom CSV / Excel 导入没有角色列，因此这些人员会被设置为 **Other**；您可以在 [People](../people/adding-people.md#managing-households) 页面中，从人员的家庭信息里更改其角色。
+3. 检查家庭关系是否完整。若来源数据中包含家庭角色信息，则会保留每位人员的家庭角色（Head（户主）、Spouse（配偶）、Child（子女）或 Other（其他））。来源包括：B1 Backup 备份文件、B1 Import Zip 中的 **householdRole** 列、Breeze 或 Tithe.ly 中的 **Family Role**、CCB / Pushpay 中的 **Family Position**，以及自定义 CSV / Excel 文件中您映射为 **Household Role** 的那一列。"Head of Household"（户主）、"Primary"（主要）、"Wife"（妻子）或 "Son"（儿子）等角色会被转换为对应的 B1 角色。文件中没有角色的人员会被设置为 **Other**，但导出文件中标记为子女的人仍会保持为子女；您可以在人员的住户信息中，于 [People](../people/adding-people.md#managing-households) 页面更改其角色。
 4. 检查导入的小组和奉献记录。
 
 如果您发现问题，可以在 People 页面中编辑单个个人资料。您也可以再次运行转移工具，将[导出您的数据](exporting-data.md)作为备份。

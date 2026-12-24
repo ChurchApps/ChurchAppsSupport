@@ -23,6 +23,8 @@ Forsiden på [worshipcommons.org](https://worshipcommons.org) er en snarvei inn 
 
 Hvert albumkort har en avspillingsknapp (en demoinnspilling når forfatteren har delt en, ellers en pianoforhåndsvisning av melodien) og et bokmerke som lagrer sangen på kontoen din. Du blir bedt om å logge inn første gang du lagrer.
 
+For å lese gjennom hele biblioteket i stedet, klikk **Songs A–Z** i bunnteksten. Det har en side for hver bokstav, og en for hvert språk med minst fem sanger.
+
 ## Søke i biblioteket
 
 1. Klikk på **Discover** (eller **Browse Songs**) øverst på en hvilken som helst side.

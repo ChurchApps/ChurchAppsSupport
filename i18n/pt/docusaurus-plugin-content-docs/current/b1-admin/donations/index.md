@@ -85,7 +85,7 @@ Se você é novo em doações no B1 Admin, comece [configurando seus fundos](fun
 - [Declarações de contribuição](giving-statements.md) -- gere declarações fiscais para os doadores
 - [Configuração de doações online](online-giving-setup.md) -- conecte o Stripe, o Kingdom Funding ou o Paystack
 - [Referência de configurações de contribuição](giving-settings.md) -- cada campo em Configurações > Contribuições
-- [Contribuições recorrentes recusadas](failed-gifts.md) -- tente novamente cobranças recorrentes recusadas e faça o acompanhamento com os doadores
+- [Ofertas Não Pagas](failed-gifts.md) -- tente novamente cobranças recorrentes recusadas e faça o acompanhamento com os doadores
 - [Suporte a várias moedas](multi-currency.md) -- contribuições e totais em mais de uma moeda
 - [Importar contribuições faltantes](stripe-import.md) -- importe transações online
 - [Relatórios de doações](donation-reports.md) -- visualize e filtre os resumos de doações

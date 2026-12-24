@@ -94,7 +94,8 @@ Si quelque chose manque, le formulaire indique ce qu'il faut corriger, par exemp
 ## Modifier ou supprimer un événement
 
 1. Cliquez sur le bloc de l'événement dans le calendrier. Le formulaire **Edit event** s'ouvre.
-2. Modifiez un champ puis cliquez sur **Save**, ou cliquez sur **Delete** pour supprimer l'événement. La suppression d'un événement hebdomadaire supprime toutes ses occurrences.
+2. Modifiez un champ puis cliquez sur **Save**, ou cliquez sur **Delete** pour supprimer l'événement.
+3. Pour un événement qui se répète, FreePlay Admin vous demande si vous voulez supprimer cet événement, ou modifier ce qui est lu, ses horaires ou sa lecture, pour **This week only** ou **Every week**. Les modifications de ses jours ou de ses dates s'appliquent toujours à l'événement entier.
 
 ## Événements qui se chevauchent
 

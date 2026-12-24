@@ -69,7 +69,7 @@ El quiosco descarga la configuración del logotipo, los colores, el fondo y la p
 
 El quiosco muestra sus pantallas en el **idioma de la tableta**. No hay una configuración de idioma dentro de la app; cámbielo en los ajustes del sistema de la tableta y vuelva a abrir la app.
 
-Los idiomas admitidos son chino, inglés, filipino (tagalo), francés, alemán, hindi, italiano, coreano, noruego, portugués, ruso y español. Una tableta configurada en cualquier otro idioma muestra inglés.
+Los idiomas admitidos son chino, checo, neerlandés, inglés, filipino (tagalo), francés, alemán, hindi, italiano, coreano, noruego, portugués, ruso, español, suazi y sueco. Una tableta configurada en cualquier otro idioma muestra inglés.
 
 Algunas cosas que debe saber:
 

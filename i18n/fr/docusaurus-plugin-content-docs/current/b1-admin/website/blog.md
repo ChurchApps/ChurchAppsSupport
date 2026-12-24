@@ -35,8 +35,9 @@ La page Blogue vous permet de publier des nouvelles, des mises à jour et des m�
 5. Choisissez une **catégorie** (sélectionnez une catégorie existante ou tapez-en une nouvelle) et des **étiquettes** facultatives séparées par des virgules.
 6. Cliquez sur **Choisir une image** pour sélectionner une photo dans votre galerie [Fichiers](./files.md), ou téléversez-en une nouvelle. Les photos téléversées s'ouvrent dans un outil de recadrage intégré verrouillé au ratio 16:9, afin que vous puissiez cadrer n'importe quelle photo pour l'en-tête du billet et les cartes de la liste.
 7. Définissez l'**auteur** -- il correspond par défaut à vous, mais vous pouvez rechercher et sélectionner n'importe quelle personne de votre base de données.
-8. Activez **Publié** lorsque vous êtes prêt à rendre le billet public. Un champ **Date de publication** apparaît, réglé sur aujourd'hui ; modifiez-le si vous voulez une autre date. Laissez le commutateur sur **Brouillon** pour enregistrer le billet comme brouillon.
-9. Cliquez sur **Enregistrer**. Un billet doit avoir un titre et une adresse web qu'aucun autre billet n'utilise.
+8. Sous **Qui peut lire ceci**, choisissez **Tout le monde** (par défaut), **Membres** ou **Personnel**. Les billets réservés aux membres ou au personnel exigent une connexion, affichent une étiquette de cadenas dans la liste des billets et sont exclus du flux RSS.
+9. Activez **Publié** lorsque vous êtes prêt à ce que les personnes lisent le billet. Un champ **Date de publication** apparaît, réglé sur aujourd'hui ; modifiez-le si vous voulez une autre date. Laissez le commutateur sur **Brouillon** pour enregistrer le billet comme brouillon.
+10. Cliquez sur **Enregistrer**. Un billet doit avoir un titre et une adresse web qu'aucun autre billet n'utilise.
 
 :::tip
 Définissez une **date de publication** future pour programmer un billet. Il reste masqué des visiteurs et affiche une puce **Programmé** dans la liste du blogue jusqu'à ce que cette date arrive.
@@ -48,7 +49,7 @@ Chaque billet de la liste affiche l'un de trois états :
 
 - **Brouillon** -- Non publié. Visible seulement dans l'administration.
 - **Programmé** -- Publié est activé, mais la date de publication est dans le futur.
-- **Publié** -- En ligne sur votre site web et inclus dans le flux RSS.
+- **Publié** -- En ligne sur votre site web, et inclus dans le flux RSS si tout le monde peut le lire.
 
 ## Modifier, prévisualiser et supprimer les billets {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ B1 n'héberge pas lui-même les commentaires du blogue, mais vous pouvez ajouter
 3. Collez le code d'intégration et cliquez sur **Enregistrer**.
 
 Le code apparaît sous le contenu de chaque billet publié. Votre service de commentaires gère la modération et le filtrage des pourriels ; consultez donc régulièrement son tableau de bord.
+
+### Affichage dans l'application {#showing-it-in-the-app}
+
+Par défaut, le code ne s'affiche que sur votre site web. Pour l'afficher aussi dans l'application de votre église, cochez **Afficher aussi dans l'application** sous la zone de code et cliquez sur **Enregistrer**. Il apparaît alors sous chaque billet qu'un membre ouvre depuis **Toutes les actualités** dans l'application. L'aperçu du billet ouvert depuis l'écran d'accueil ne l'affiche pas ; cet aperçu se termine par **Voir sur le site web**.
+
+Le code écrit pour une page de site web ne convient pas toujours à un écran de téléphone ; ouvrez donc un billet dans l'application après avoir activé cette option.
 
 :::tip
 Effacez la case et cliquez sur **Enregistrer** pour retirer le code de chaque billet. Seules les personnes pouvant modifier les paramètres de l'église voient cette case.

@@ -296,6 +296,12 @@ Se activan en cuanto cambia un registro en B1. Bajo **Cuando ocurre esto**, elij
 
 Algunos ejemplos: agregar a cualquiera cuyo estado cambie a *Visitante* o *Invitado* (el estado que se da a las personas que se registran por sí mismas) con **Persona · Actualizada**; agregar una ofrenda primeriza o grande a un flujo de agradecimiento con **Donación · Creada**; agradecer a un donante que se compromete a dar regularmente con **Ofrenda recurrente · Creada** (se activa una sola vez, cuando se configura la ofrenda recurrente por primera vez, no cuando se modifica después); o convertir un formulario "Soy nuevo" en seguimiento con **Formulario · Enviado**.
 
+Un activador **Donation · Created** se inicia para una ofrenda que tiene un donante y un pago completado:
+
+- Una ofrenda **Anonymous** no inicia nada. Si luego la edita y elige al donante, el activador se inicia entonces.
+- Una ofrenda en línea que sigue pendiente (un pago bancario en espera de liquidarse) o que fue rechazada no inicia nada. Inicia el activador cuando el pago se completa, incluida una ofrenda rechazada que se reintenta con éxito.
+- Para una ofrenda dividida entre varios fondos, **Fund** *is* (o *is one of*) coincide cuando cualquier fondo de la ofrenda coincide, **Fund** *is not* (o *is not one of*) coincide solo cuando ninguno de sus fondos coincide, y **Amount** compara el total de la ofrenda, no la parte de un solo fondo.
+
 Bajo **Solo si**, agregue condiciones para que solo los registros que coincidan inicien una tarjeta. Cada fila de condición tiene un **Campo**, un **Operador** y un **Valor**: los campos de texto ofrecen *es*, *no es*, *contiene*, *es uno de* y *no es uno de*; los números ofrecen *es*, *no es*, *mayor que*, *menor que*, *al menos* y *como máximo*; y los campos de opción como Fondo, Grupo o Estado de membresía ofrecen *es*, *no es*, *es uno de* y *no es uno de*, con un menú desplegable de los valores de su iglesia. Elija **Cumplir TODAS las condiciones** o **Cumplir ALGUNA condición** para decidir cómo se combinan varias filas. Sin filas, el activador dice *"Se ejecuta para cada evento que coincida."*
 
 ### Activadores programados {#schedule-triggers}
@@ -309,7 +315,7 @@ Los activadores programados se ejecutan temprano en cada día, en la [zona horar
 ### Configuración para todos los activadores
 
 - El **Paso inicial** en el que aterriza la nueva tarjeta (por defecto, **Primer paso**).
-- **Solo una vez por persona**: para que la misma persona no sea agregada dos veces al flujo de trabajo por el activador. Con esta opción activada (la predeterminada), cualquier persona que ya tenga una tarjeta en este flujo de trabajo se omite.
+- **Solo una vez por persona** -- para que la misma persona no sea agregada dos veces al flujo de trabajo por el activador. Con esta opción activada, cualquier persona que ya tenga una tarjeta en este flujo de trabajo se omite. Se activa por defecto en cada activador nuevo, excepto **Donation · Created**, donde empieza desactivada para que se agradezca a la persona donante por cada ofrenda; actívela allí para un flujo de trabajo de una sola vez, como una bienvenida por la primera ofrenda.
   - **Agregar de nuevo después de cerrar su tarjeta**: aparece cuando **Solo una vez por persona** está activada. Márquela para permitir que el activador vuelva a agregar a alguien una vez cerrada su tarjeta anterior en este flujo de trabajo. Una persona nunca tiene dos tarjetas abiertas en el flujo de trabajo al mismo tiempo. Úselo para situaciones que pueden ocurrir más de una vez, como un visitante que regresa o un proceso anual.
 - **Activo**: encienda o apague el activador sin eliminarlo.
 

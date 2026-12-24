@@ -93,8 +93,12 @@ Ereignisnamen folgen dem Muster `{entity}.{action}`. Rufen Sie die Live-Liste au
 | `group.member.added` | Eine Person zu einer Gruppe hinzugefügt wird |
 | `group.member.removed` | Eine Person aus einer Gruppe entfernt wird |
 | `group.member.requested` | Ein Mitglied bittet, einer Gruppe beizutreten, die eine Genehmigung erfordert (die Nutzlast enthält `groupName` und `personName`) |
-| `donation.created` | Ein Geschenk aufgezeichnet wird, durch manuelle Eingabe oder online. Ein Geschenk, das als ausstehend beginnt, löst einmal aus, wenn es erstmals mit dem Status `pending` erfasst wird |
-| `donation.updated` | Ein Spendendatensatz bearbeitet und gespeichert wird. Eine reine Statusänderung (ausstehend zu abgeschlossen, fehlgeschlagen, erstattet) löst kein Ereignis aus |
+| `donation.created` | Ein Geschenk wird erfasst, manuell oder online. Ein Geschenk, das als ausstehend beginnt, löst einmal aus, wenn es erstmals mit `status` `pending` erfasst wird; danach folgt `donation.completed`, wenn es verbucht wird |
+| `donation.updated` | Ein Spendendatensatz wird bearbeitet und gespeichert. Eine Statusänderung, die vom Zahlungsgateway gemeldet wird, löst dieses Ereignis nicht aus |
+| `donation.completed` | Ein ausstehendes Geschenk wird verbucht, oder ein fehlgeschlagenes Geschenk wird durch einen erneuten Versuch bezahlt. Wird einmal pro Geschenk ausgelöst. Ein Geschenk, das bei der Erfassung bereits abgeschlossen ist, löst nur `donation.created` aus |
+| `donation.refunded` | Ein Geschenk wird ganz oder teilweise erstattet, in B1 oder bei einem Gateway, das dies meldet (Stripe, PayPal, Paystack; Kingdom Funding meldet nur Stornierungen). Wird einmal pro Erstattung ausgelöst. `refundAmount` ist der Betrag, den diese Erstattung zurückgeschickt hat. Nach einer Teilerstattung bleibt `status` `complete`, und `amount` ist der Restbetrag; nach einer vollständigen Erstattung ist `status` `refunded`, und `amount` ist der ursprünglich gegebene Betrag |
+| `subscription.created` | Ein Spender beginnt ein wiederkehrendes Geschenk (die Nutzlast enthält `amount`, `interval` und `subscriptionFunds`) |
+| `subscription.cancelled` | Ein wiederkehrendes Geschenk endet: vom Spender oder vom Personal in B1 storniert oder bei einem Gateway beendet, das dies meldet (Stripe, PayPal, Paystack). Die Nutzlast enthält `subscriptionFunds`. Pausieren löst es nicht aus |
 | `attendance.recorded` | Ein Besuch protokolliert wird (manuelle Eingabe oder Check-in) |
 | `attendance.checkout` | Eine eingecheckte Person an einem Kiosk ausgecheckt wird (die Nutzlast enthält `checkoutTime` und `checkedOutBy`) |
 | `session.created` | Eine neue Anwesenheitssitzung erstellt wird (manuell oder auto beim ersten Check-in) |
@@ -138,7 +142,7 @@ Der Text umgibt die geänderte Ressource in einem kleinen Umschlag:
 
 Bei `*.destroyed` Ereignissen enthält `data` nur die `id` und `churchId` des gelöschten Datensatzes. `person.destroyed` enthält außerdem die `email` der gelöschten Person, sofern sie eine hatte.
 
-Ereignisse, deren Nutzlasten andere Datensätze nach ID referenzieren, enthalten auch menschenlesbare Namen, die beim Auslösen des Ereignisses nachgeschlagen werden: `personName` und `groupName` bei den Gruppenmitgliedschaftsereignissen, `personName` bei Anwesenheit, Spende und Listenmitgliedschaftsereignissen, `groupName` bei `session.created` und `formName` (plus `personName`, wenn die Einreichung an eine Person gebunden ist) bei `form.submission.created`. Überall, wo `personName` hinzukommt, kommt auch `personEmail` hinzu, sofern die Person eine E-Mail-Adresse hinterlegt hat. `form.submission.created` enthält außerdem `submitterName`, den Namen (oder ersatzweise die E-Mail-Adresse), der im Formular eingetragen wurde.
+Ereignisse, deren Nutzlasten andere Datensätze per ID referenzieren, enthalten auch menschenlesbare Namen, die beim Auslösen des Ereignisses nachgeschlagen werden: `personName` und `groupName` bei den Gruppenmitgliedschaftsereignissen, `personName` bei Anwesenheit, Spende, wiederkehrendem Geschenk und Listenmitgliedschaftsereignissen, `groupName` bei `session.created` und `formName` (plus `personName`, wenn die Einreichung an eine Person gebunden ist) bei `form.submission.created`. Überall, wo `personName` hinzukommt, kommt auch `personEmail` hinzu, sofern die Person eine E-Mail-Adresse hinterlegt hat. `form.submission.created` enthält außerdem `submitterName`, den Namen (oder ersatzweise die E-Mail-Adresse), der im Formular eingetragen wurde.
 
 ## Connector-Typen
 

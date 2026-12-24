@@ -121,7 +121,7 @@ Group leaders can create and update sessions for the groups they lead, and a gro
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View or group member | List all sessions. Filter by `?groupId=` (includes names). Without Attendance.View, the caller must pass the `groupId` of a group they belong to or lead |
+| GET | `/` | JWT | Attendance.View or group member | List all sessions. Filter by `?groupId=` (includes names), or by `?serviceTimeId=&date=` for one service time on one day (`date` is `YYYY-MM-DD`, otherwise `400`; ignored when `groupId` is sent). Without Attendance.View, the caller must pass the `groupId` of a group they belong to or lead |
 | GET | `/:id` | JWT | Attendance.View | Get a session by ID |
 | POST | `/` | JWT | Attendance.Edit or Group Leader | Create or update sessions. Group leaders can save sessions for their own groups |
 | DELETE | `/:id` | JWT | Attendance.Edit | Delete a session |
@@ -139,11 +139,11 @@ A B1Checkin tablet registered as a managed station authenticates with a `b1s_` s
 | GET | `/` | JWT | Attendance.View | List all visits. Filter by `?personId=` |
 | GET | `/:id` | JWT | Attendance.View | Get a visit by ID |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Load check-in data for people at a service. Returns visits with visit sessions from the last logged date |
-| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Today's visits that have not been checked out, for a comma-separated list of person IDs. Each visit includes its `visitSessions`, each with its `session`. `400` when `peopleIds` is empty |
-| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Today's visits that have not been checked out and carry the security code `code` (case-insensitive), with `visitSessions` and their `session`. Used at checkout to find everyone checked in under one code |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Current visits (see [below](#current-visits)) that have not been checked out, for a comma-separated list of person IDs. Each visit includes its `visitSessions`, each with its `session`. `400` when `peopleIds` is empty |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Current visits (see [below](#current-visits)) that have not been checked out and carry the security code `code` (case-insensitive), with `visitSessions` and their `session`. Used at checkout to find everyone checked in under one code |
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | The adults in the household of the visit's person (household members whose role is not `Child`): `[{ personId, name, mobilePhone }]`. Returns `[]` when the visit is not found |
 | POST | `/` | JWT | Attendance.Edit | Create or update visits |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Submit check-in data. Creates/updates visits and visit sessions, removes stale records. Returns `{ streaks, securityCode }`: `streaks` maps each person ID in `peopleIds` to their number of consecutive weeks attended, up to and including this week, and `securityCode` is the 4-character code for this batch (a re-check-in keeps the code those people already hold today when the request sends it back) |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | Submit check-in data. Updates the household's visits for the day in place, adding, changing, and removing visit sessions to match what was sent. Visits already checked out are never touched. `attendance.recorded` is emitted only for new attendance. Returns `{ streaks, securityCode }`: `streaks` maps each person ID in `peopleIds` to their number of consecutive weeks attended, up to and including this week, and `securityCode` is the 4-character code for this batch (a re-check-in keeps the code those people already hold today when the request sends it back) |
 | GET | `/availability?serviceId=` | JWT or station key | Attendance.Checkin or Attendance.Edit | Room status for every group scheduled at the service's times: `[{ id, closed, full }]`. `full` is true when the group has a capacity and today's active check-ins across all services reach it. The kiosk room picker polls it every 30 seconds. `400` without `serviceId` |
 | GET | `/station?serviceId=&date=` | JWT | Attendance.View or Attendance.Edit | Live supervision data for one service on one day (`date` is `YYYY-MM-DD`, default today): `{ rooms, times, visits, date, today }`. Each room is `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }`, where `total` and `volunteers` count today's active check-ins in that group across all services. `visits` holds every visit for the service that day, checked out or not, newest first, with `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` and their `visitSessions`; security codes are never included. Backs B1Admin's **Live Check-in**. `400` without `serviceId` or with a malformed date |
 | POST | `/correct` | JWT | Attendance.Edit | Change the check-in type of an active visit from today. Body: `{ visitId, personId, from, to }`, where `from` and `to` are different values of `member`, `guest`, or `volunteer` (a visit with no type counts as `member`). Returns `{ corrected: true }`. `409` when the visit is no longer active or its type is not `from` |
@@ -202,6 +202,10 @@ Authorization: Bearer <token>
 ```
 
 If a targeted service time has a check-in schedule and its window is closed (measured in the same campus-first time zone order as `checkinOpen`), nothing is saved and the response is `409 { "error": "notOpen", "groups": [{ "groupId", "groupName", "reason": "notOpen" }] }`. Capacity and volunteer-ratio violations also return 409 (`error: "capacity"` or `"ratio"`). Sessions a person already holds today (re-posted with each check-in) skip the window check, so a household can add an open service time after an earlier one's window has closed.
+
+### Which visits count as current {#current-visits}
+
+"Today" in the check-in routes is the calendar date where the service meets (the campus's time zone, then the church's), not the server's date. A visit that is still open also counts as current for 12 hours after check-in, so children can be picked up from an event that runs past midnight.
 
 ## Visit Sessions
 

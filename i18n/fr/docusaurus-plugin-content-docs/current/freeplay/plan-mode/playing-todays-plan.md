@@ -53,6 +53,7 @@ FreePlay télécharge également le plan en cours en arrière-plan à chaque dé
 
 ## Si le plan ne se charge pas
 
+- Si le téléviseur a déjà un plan enregistré, il propose celui-ci avec la note **Impossible de vérifier la présence d'un plan plus récent. C'est celui enregistré sur ce téléviseur.**
 - **Le plan n'a pas pu être chargé** avec **Vérifiez qu'un plan est planifié pour ce type de plan** signifie que B1 Admin n'a pas de plan en cours pour ce type de plan. Planifiez-en un, puis sélectionnez **Réessayer**.
 - **Vous êtes hors ligne** (**L'accès à Internet est actuellement indisponible**) signifie que le téléviseur ne peut pas accéder à Internet. Si le plan a été téléchargé plus tôt, appuyez sur **Lire le contenu téléchargé** pour le lire quand même. Voir [Dépannage de FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

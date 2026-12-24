@@ -19,7 +19,7 @@ B1 Church Checkin 可以将姓名标签和家长接送单打印到网络标签�
 
 </div>
 
-## 支持的打印机和标签
+## 支持的打印机和标签 {#supported-printers-and-labels}
 
 终端通过本地网络（Wi-Fi）向两类打印机系列打印：
 

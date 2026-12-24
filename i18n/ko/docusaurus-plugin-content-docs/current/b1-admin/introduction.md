@@ -27,7 +27,7 @@ B1.church를 선택해 주셔서 감사합니다! 이 소개는 B1.church Admin 
 2. 그러면 B1.church Admin의 홈 페이지인 [대시보드](./dashboard.md)로 이동합니다. 이번 주 예배와 체크인 및 봉사 중인 사람을 보여 주며, **My tasks**(내 진행 중인 업무)와 **My Groups**도 표시됩니다. **점프 메뉴**(왼쪽 위의 검색창, 아래 참고)를 사용하여 사람, 헌금, 웹사이트 등 앱의 나머지 부분으로 이동하세요. 옆의 작은 교회 로고를 클릭하면 언제든지 대시보드로 돌아갑니다.
 3. 점프 메뉴를 열고 **Settings**를 선택하여 교회 정보, 관리자 역할, 기타 세부 사항을 설정하세요.
 4. **Church Information** 섹션에서 **Edit**를 클릭하여 교회 정보를 입력하세요.
-5. 대시보드로 돌아가 오른쪽 위의 **물음표 아이콘**을 클릭하면 도움말과 튜토리얼을 볼 수 있습니다.
+5. 대시보드로 돌아가 오른쪽 위의 **물음표 아이콘**을 클릭하면 [도움말 패널](#getting-help)을 열 수 있습니다.
 6. **View Documentation**을 클릭하면 B1.church를 시작하는 데 도움이 되는 튜토리얼 목록을 볼 수 있습니다.
 7. 대시보드로 돌아가 **프로필 사진 옆의 화살표**를 클릭하고 **Switch App**을 선택하세요. 같은 메뉴에 [알림 및 메시지](./notifications.md)도 있습니다.
 8. **Lessons.church**를 선택하여 교회의 온라인 수업과 교육과정을 관리하세요.
@@ -38,6 +38,17 @@ B1.church를 선택해 주셔서 감사합니다! 이 소개는 B1.church Admin 
 교회 이름, 브랜딩, 팀 권한을 설정하려면 [설정](./settings/index.md) 페이지부터 시작하세요. 이렇게 하면 이후에 설정하는 모든 내용이 올바르게 표시됩니다.
 :::
 
+## 도움말 받기 {#getting-help}
+
+모든 페이지의 오른쪽 위에 있는 **물음표 아이콘**을 클릭하면 도움말 패널이 열립니다:
+
+- **View Documentation**(문서 보기) -- 이 도움말 페이지를 엽니다.
+- **Features Tour**(기능 둘러보기) -- 현재 보고 있는 페이지와 관련된 글이 있으면 그 목록을 보여 줍니다.
+- **Support**(위쪽) -- 교회의 지원 담당자에게 연락합니다. 교회가 [지원 연락처](./settings/church-settings.md#general-support-contact)를 설정한 경우에만 나타납니다.
+- **Support**(아래쪽) -- ChurchApps 지원팀에 이메일을 보냅니다.
+- **Forum**(포럼) -- 커뮤니티 토론을 엽니다. 여기에서 질문하고 아이디어를 제안할 수 있습니다.
+- **Report an Issue**(문제 보고) -- 문제를 알릴 수 있는 GitHub의 공개 이슈 목록을 엽니다. 무료 GitHub 계정이 필요하며, 누구나 올린 내용을 읽을 수 있으므로 이름과 기타 개인 정보는 빼고 작성하세요.
+
 ## B1 Admin을 앱으로 설치하기 {#installing-b1-admin}
 
 B1 Admin을 휴대폰, 태블릿, 컴퓨터에 설치하면 브라우저 탭 없이 자체 창으로 홈 화면이나 앱 목록에서 열 수 있습니다. 브라우저가 지원하는 경우, 프로필 사진 아래 메뉴와 [프로필 페이지](./profile/managing-profile.md)에 **Install B1Admin** 버튼이 나타납니다:
@@ -45,7 +56,7 @@ B1 Admin을 휴대폰, 태블릿, 컴퓨터에 설치하면 브라우저 탭 없
 - **Chrome, Edge, Android** -- **Install B1Admin**을 클릭하고 브라우저의 설치 안내를 확인합니다. 안내 창을 열 수 없으면 B1 Admin이 "Open your browser menu and choose Install B1Admin if available."라고 알려 줍니다.
 - **iPhone 및 iPad** -- 단계를 보려면 **Install B1Admin**을 탭합니다: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
 
-버튼은 B1 Admin이 설치되었을 때와 설치된 앱을 이미 사용 중일 때는 숨겨집니다. 설치된 앱은 같은 B1 Admin이며, 같은 계정으로 로그인됩니다.
+버튼은 B1 Admin이 설치되었을 때와 설치된 앱을 이미 사용 중일 때는 숨겨집니다. 설치된 앱은 같은 B1 Admin이며, 같은 계정으로 로그인됩니다. 인터넷 연결이 필요하며, 연결이 없으면 "You're offline."이 표시됩니다. 기기에서 [푸시 알림](./notifications.md#push-notifications)을 켤 수도 있습니다.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

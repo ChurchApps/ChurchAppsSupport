@@ -29,7 +29,7 @@ Les leçons sont les séances d'enseignement individuelles d'une étude. Chaque 
    - **Ordre** -- Position dans l'étude.
    - **Nom de la leçon** -- Obligatoire. L'étiquette courte, généralement « Leçon 1 », « Leçon 2 », etc.
    - **Titre** -- Le titre descriptif, comme « Jésus nourrit 5 000 personnes ». Les cartes de leçon affichent les deux.
-   - **Identifiant d'URL** -- Saisissez un identifiant et cliquez sur **Vérifier** avant d'enregistrer. L'adresse complète de la leçon s'affiche une fois la vérification effectuée.
+   - **URL Slug** -- Saisissez un identifiant et cliquez sur **Vérifier** avant d'enregistrer. L'adresse complète de la leçon s'affiche une fois la vérification effectuée. Si une autre leçon utilise déjà cet identifiant, un avertissement l'indique ; modifiez l'identifiant, ou appuyez de nouveau sur **Save** pour le conserver.
    - **Description** -- Texte de catalogue destiné aux enseignants qui parcourent Lessons.church. Affiché sur la carte de la leçon et sous le titre sur la page de la leçon.
    - **Texte à emporter pour les parents** -- Voir ci-dessous.
    - **URL d'intégration de la vidéo** -- Adresse d'intégration facultative de la bande-annonce.

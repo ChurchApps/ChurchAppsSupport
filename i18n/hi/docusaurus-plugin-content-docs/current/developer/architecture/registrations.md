@@ -33,7 +33,7 @@ description: "B1 Admin और B1App में कार्यक्रम पं
 स्टैक में तीन नियम लागू होते हैं:
 
 1. **सर्वर कीमत का मालिक है।** क्लाइंट type ids, selection ids, और मात्राएँ सबमिट करते हैं; `RegistrationPricingHelper.computeTotal()` कुल की गणना सर्वर-साइड करता है और कूपन charge के समय फिर से सत्यापित होते हैं। क्लाइंट द्वारा भेजी राशि कभी भरोसेमंद नहीं मानी जाती।
-2. **क्षमता insert के समय परमाणु रूप से लागू होती है।** हर क्षमता-सीमित insert `INSERT … SELECT … FROM dual WHERE (count of active rows) < capacity` statement का उपयोग करता है, ताकि दो एक साथ पंजीकरण आखिरी स्थान न ले सकें। गिनतियाँ स्थिति से व्युत्पन्न होती हैं (`pending`/`confirmed`), कभी संग्रहीत नहीं।
+2. **क्षमता insert के समय परमाणु रूप से लागू होती है।** हर क्षमता-सीमित insert `INSERT … SELECT … FROM dual WHERE …` statement में ही गिनती रखता है, ताकि दो एक साथ पंजीकरण आखिरी स्थान न ले सकें। इवेंट क्षमता **लोगों** को गिनती है, पंजीकरणों को नहीं। गिनतियाँ स्थिति से व्युत्पन्न होती हैं (`pending`/`confirmed`), कभी संग्रहीत नहीं।
 3. **भुगतान giving रेल पर चलते हैं।** `RegistrationController` चर्च के कॉन्फ़िगर किए gateway के साथ साझा `GatewayService.processCharge` और `GatewayService.refundDonation` को कॉल करता है -- वही provider abstraction, tokenization मॉडल, और SCA हैंडलिंग जो दानों के लिए है।
 
 ## डेटा मॉडल (`Api/src/modules/content`)
@@ -70,11 +70,11 @@ description: "B1 Admin और B1App में कार्यक्रम पं
 | `POST /types`, `DELETE /types/:id` (`/selections`, `/coupons` के लिए भी) | `registrations.edit` | स्टाफ़ सेटिंग्स CRUD |
 | `POST /coupons/validate` | सार्वजनिक | wizard के दौरान इनलाइन डिस्काउंट कोड सत्यापन |
 | `GET /coupons/event/:eventId` | स्टाफ़ | uses गिनती के साथ कूपन |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | स्टाफ़ · सार्वजनिक | रोस्टर; क्षमता प्रदर्शन के लिए सक्रिय गिनती |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | स्टाफ़ · सार्वजनिक | रोस्टर; `{ count }`, सक्रिय पंजीकरणों पर मौजूद लोगों की संख्या, क्षमता प्रदर्शन के लिए |
 | `GET /event/:eventId/household` | प्रमाणित | `{ personIds }`: कॉलर के अपने परिवार के कौन से सदस्य पहले से इवेंट के सक्रिय पंजीकरण में हैं (wizard के **Already registered** चिह्न चलाता है) |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | हर सक्रिय पंजीकरणकर्ता को ईमेल भेजता है जिस पर राशि बकाया है; `{ sent }` लौटाता है |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | प्रमाणित | My Registrations, विवरण, भुगतान इतिहास |
-| `PUT /:id` | मालिक/स्टाफ़ | सबमिशन के बाद संपादन -- ताज़ा परमाणु क्षमता जाँच के साथ सदस्यों और selection choices को बदलता है, `totalAmount` पुनर्गणना करता है; कभी स्वतः charge या रिफ़ंड नहीं। केवल `formSubmissionId` या `notes` वाली बॉडी मूल्य दोबारा नहीं तय करती (**Answer questions** इसका उपयोग करता है) |
+| `PUT /:id` | मालिक/स्टाफ़ | सबमिशन के बाद संपादन -- ताज़ा परमाणु क्षमता जाँच के साथ सदस्यों और selection choices को बदलता है (जब संपादन इवेंट की क्षमता से अधिक लोग जोड़े तो 409 `status: "full"`), `totalAmount` पुनर्गणना करता है; कभी स्वतः charge या रिफ़ंड नहीं। केवल `formSubmissionId` या `notes` वाली बॉडी मूल्य दोबारा नहीं तय करती (**Answer questions** इसका उपयोग करता है) |
 | `POST /:id/pay` | मालिक/स्टाफ़ | "Complete payment": `totalAmount − amountPaid` charge करता है (`waitlisted` पर 409), पूरी तरह भुगतान होने पर `pending` पंजीकरण की पुष्टि करता है |
 | `POST /:id/payments` | `registrations.edit` | एक ऑफ़लाइन भुगतान दर्ज करें (`cash` / `check` / `other`) |
 | `POST /:id/refunds` | `registrations.edit` | एक ऑफ़लाइन रिफ़ंड दर्ज करें (कोई gateway कॉल नहीं) |
@@ -99,17 +99,16 @@ wizard इनलाइन फ़ीडबैक के लिए `POST /coupons/
 
 ## परमाणु क्षमता मुहावरा
 
-हर क्षमता-सीमित insert transactions या locks के बिना सुरक्षित रूप से दौड़ता है, क्षमता जाँच को `INSERT` का ही हिस्सा बनाकर। इवेंट-स्तर (`RegistrationRepo.atomicInsertWithCapacityCheck`):
+हर क्षमता-सीमित insert क्षमता जाँच को `INSERT` का ही हिस्सा बनाता है। इवेंट क्षमता लोगों को गिनती है: हर उपस्थित व्यक्ति की पंक्ति, साथ में पंजीकरण करने वाला भी जब कोई पंक्ति उसकी न हो सकती हो (`helpers/registrationPeople.ts`, उसी नियम के SQL रूप में `RegistrationRepo` में)। उपस्थित व्यक्तियों की पंक्तियाँ उसी `withChurchTransaction` में पंजीकरण के साथ सहेजी जाती हैं, क्योंकि यही गिनती है जिसके विरुद्ध अगला साइन-अप जाँचा जाता है। इवेंट-स्तर (`RegistrationRepo.atomicInsertWithCapacityCheck`):
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-शून्य प्रभावित पंक्तियों का अर्थ है "क्षमता पर।" वही मुहावरा प्रति-प्रकार insert की रक्षा करता है (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, सक्रिय पंजीकरणों से जुड़े सदस्यों की गिनती) और प्रति-selection मात्रा (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, `COALESCE(SUM(quantity),0) + ? <= capacity` का उपयोग)। जब किसी सदस्य या selection insert का पंजीकरण के बीच विफल होता है, तो नियंत्रक `deleteCascade()` से आंशिक पंजीकरण वापस लेता है और बताता है कि कौन सा type या selection बिक गया।
+शून्य प्रभावित पंक्तियों का अर्थ है कि पूरा दल फिट नहीं होता। जो इवेंट पहले से क्षमता से अधिक है, वह अपने सभी लोगों को रखता है और गिनती घटने तक किसी नए को प्रवेश नहीं देता। वही मुहावरा प्रति-प्रकार insert की रक्षा करता है (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, सक्रिय पंजीकरणों से जुड़े सदस्यों की गिनती) और प्रति-selection मात्रा (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, `COALESCE(SUM(quantity),0) + ? <= capacity` का उपयोग)। जब किसी सदस्य या selection insert का पंजीकरण के बीच विफल होता है, तो नियंत्रक `deleteCascade()` से आंशिक पंजीकरण वापस लेता है और बताता है कि कौन सा type या selection बिक गया।
 
 ## भुगतान प्रवाह {#payment-flow}
 
@@ -123,6 +122,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 ```
 
 Tokenization ठीक दानों की तरह ब्राउज़र में होता है (देखें [Giving](./giving.md)) -- wizard apphelper payment provider रजिस्ट्री का पुन: उपयोग करता है, इसलिए लॉग-इन सदस्य सहेजे कार्डों से भुगतान कर सकते हैं और अतिथि एक नए कार्ड को tokenize करते हैं। नियंत्रक `DonateController` की provider विचित्रताओं को दर्शाता है (Kingdom Funding `pm-{id}` payment-method ids, Stripe SCA `requires_action` प्रतिक्रियाएँ जो भुगतान रिकॉर्ड किए बिना क्लाइंट को लौटाई जाती हैं)। सफल charge एक `registrationPayments` पंक्ति (kind `charge`) लिखता है, `amountPaid` बढ़ाता है, और पंजीकरण की पुष्टि करता है।
+
+**हर भुगतान एक बार जमा होता है।** शुल्क पर पंजीकरण का id और उसका प्रकार (`signup` या `balance`) लगा होता है, और वह एक idempotency key के साथ भेजा जाता है। `RegistrationCreditHelper.credit` फिर `transactionId` से एक लेजर पंक्ति पर दावा करता है, इसलिए जो भी पहले आए, चेकआउट उत्तर या गेटवे वेबहुक, वह पंजीकरण को जमा करता है और दूसरा कुछ नहीं करता। इसी तरह वह भुगतान भी साइन-अप पूरा करता है जिसे 3-D Secure की ज़रूरत पड़ी, या जिसका ब्राउज़र बहुत जल्दी बंद हो गया। अधूरा छोड़ा गया दावा 2 मिनट बाद कोई और ले सकता है।
+
+`pay` शुल्क लेते समय एक आरक्षण रखता है: दूसरा प्रयास 409 पाता है ("इस पंजीकरण पर एक और भुगतान प्रगति में है"), और कहीं और पहले से उपयोग हो चुका भुगतान भी 409 के साथ अस्वीकार होता है। मुद्रा हमेशा चर्च के गेटवे से आती है, अनुरोध से कभी नहीं।
 
 दोनों प्रवेश बिंदु एक ही कोड पथ से गुज़रते हैं: `register` (साइनअप पर भुगतान) और `pay` (शेष भुगतान / प्रतीक्षा सूची पूर्णता)। साइनअप पर `register` पूरा कुल नहीं, बल्कि `computeDueNow()` charge करता है, इसलिए डिपॉज़िट प्रकार वाला पंजीकरण शेष राशि बकाया रखते हुए पुष्ट होता है; `pay` बाद में जो शेष बचा हो वह charge करता है।
 
@@ -154,18 +157,18 @@ Tokenization ठीक दानों की तरह ब्राउज़र
 
 ## रद्दीकरण, बहाली, और हटाना {#cancellation-restore-and-delete}
 
-- **रद्द** (`POST /:id/cancel`)। पंजीकरणकर्ता या `registrations.edit` स्टाफ़; पंजीकरणकर्ता को 403 मिलता है जब इवेंट का `allowSelfCancel` `false` हो। पहले से रद्द पंक्तियाँ 400 लौटाती हैं, इसलिए संक्रमण एक बार होता है: स्थिति `cancelled` हो जाती है, `cancelledDate` सेट होता है, `registration.cancelled` `WebhookDispatcher` से `registration.created` जैसे ही आकार में भेजा जाता है (`EventTriggerHelper` में वर्कफ़्लो ट्रिगर "Event · Registration Cancelled" के रूप में भी उपलब्ध), रद्दीकरण ईमेल जाता है, और सबसे पुराना प्रतीक्षा सूची वाला पंजीकरण प्रमोट होता है। भुगतान पंक्तियाँ रखी जाती हैं।
+- **रद्द** (`POST /:id/cancel`)। पंजीकरणकर्ता या `registrations.edit` स्टाफ़; पंजीकरणकर्ता को 403 मिलता है जब इवेंट का `allowSelfCancel` `false` हो। पहले से रद्द पंक्तियाँ 400 लौटाती हैं, इसलिए संक्रमण एक बार होता है: स्थिति `cancelled` हो जाती है, `cancelledDate` सेट होता है, `registration.cancelled` `WebhookDispatcher` से `registration.created` जैसे ही आकार में भेजा जाता है (`EventTriggerHelper` में वर्कफ़्लो ट्रिगर "Event · Registration Cancelled" के रूप में भी उपलब्ध), रद्दीकरण ईमेल जाता है, और प्रतीक्षा सूची वाले पंजीकरण खाली हुई जगहों में प्रमोट होते हैं। भुगतान पंक्तियाँ रखी जाती हैं।
 - **बहाली** (`POST /:id/restore`, `registrations.edit`)। केवल `cancelled` से। क्रम में जाँच: पंजीकरण पर कोई व्यक्ति इवेंट के किसी अन्य सक्रिय पंजीकरण पर नहीं होना चाहिए (409 `already-registered`); इवेंट क्षमता `RegistrationRepo.restoreWithCapacityCheck` से, insert मुहावरे की शैली में एक परमाणु update (409 `event-full`); फिर प्रति-प्रकार क्षमता और कूपन `maxUses`, और यदि इनमें से कोई अब अधिक हो तो बहाली वापस लेकर 409 `type-full` या `coupon-max-uses`। बहाल स्थिति `pending` होती है जब शेष राशि बकाया हो, अन्यथा `confirmed`, और `cancelledDate` साफ़ हो जाता है। बहाली प्रमोट नहीं करती और ईमेल नहीं भेजती।
 - **हटाना** (`DELETE /:id`, `registrations.edit`)। 409 `registration-has-payments` से अस्वीकार जब पंजीकरण की कोई `registrationPayments` पंक्ति हो, ताकि खाता कभी मिटाया न जाए; इसके बजाय स्टाफ़ रद्द करता है। अन्यथा `deleteCascade()` और प्रतीक्षा सूची प्रमोशन।
 
 ## प्रतीक्षा सूची जीवनचक्र
 
-जब इवेंट भरा हो और इवेंट का `waitlistEnabled` फ़्लैग चालू हो, तो `register` पक्ष को `waitlisted` के रूप में सहेजता है (क्षमता जाँच छोड़ते हुए) और सामान्य पुष्टि ईमेल को प्रतीक्षा सूची स्थान के रूप में चिह्नित करके भेजता है। प्रमोशन तीन तरीकों से होता है -- `cancel`, `delete`, और स्टाफ़ `promote` endpoint -- सभी `RegistrationRepo.promoteFromWaitlist` में मिलते हैं, जो सबसे पुरानी प्रतीक्षा सूची वाली पंक्ति चुनता है और उसे परमाणु रूप से पलटता है:
+जब इवेंट में पूरे दल के लिए जगह न हो और इवेंट का `waitlistEnabled` फ़्लैग चालू हो, तो `register` दल को `waitlisted` के रूप में सहेजता है (क्षमता जाँच छोड़ते हुए) और सामान्य पुष्टि ईमेल को प्रतीक्षा सूची स्थान के रूप में चिह्नित करके भेजता है। प्रमोशन `cancel`, `delete`, उन लोगों को हटाने वाले संपादन, और स्टाफ़ `promote` endpoint पर होता है -- सभी `RegistrationRepo.promoteFromWaitlist` में मिलते हैं, जो सबसे लंबे समय से प्रतीक्षा कर रहा और फिट होने वाला पंजीकरण चुनता है और उसे परमाणु रूप से पलटता है। रद्द, डिलीट, और लोगों को हटाने वाले संपादन तब तक प्रमोट करते रहते हैं जब तक उतने ही लोग न आ जाएँ जितने गए।
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…active count for the event…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 `status='waitlisted'` guard का अर्थ है कि समवर्ती प्रमोशन एक ही पंक्ति को दो बार प्रमोट नहीं कर सकते, और क्षमता subquery का अर्थ है कि प्रमोशन ओवरसेल नहीं कर सकता। प्रमोट की गई पंक्तियाँ `confirmed` के बजाय `pending` पर उतरती हैं, क्योंकि शेष राशि अब भी देय हो सकती है; `RegistrationHelper.sendWaitlistAvailabilityEmail` पंजीकरणकर्ता को बताता है कि उनका स्थान खुल गया है और, जब `totalAmount − amountPaid > 0` हो, चर्च के B1 `/mobile/registrations` पृष्ठ (My Registrations) से लिंक करता है, जो `B1AppRoot` और चर्च सबडोमेन से बनता है। भुगतान करने (या कोई शेष न होने) पर वे पुष्ट होते हैं।

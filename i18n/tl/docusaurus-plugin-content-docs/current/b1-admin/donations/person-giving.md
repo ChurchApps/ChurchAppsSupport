@@ -80,7 +80,7 @@ Nakadepende sa iyong provider ang mga icon sa bawat row:
 - **Pause** / **Resume** -- Stripe lamang. Itinitigil ng pag-pause ang mga singil hanggang i-resume; ang naka-pause na regalo ay may markang **Paused**. Kapwa humihingi ng kumpirmasyon ang dalawa.
 - **Cancel** (trash can) -- available sa lahat ng provider. Kumpirmahin ang "Are you sure you want to cancel this recurring donation?" at kakanselahin ang iskedyul sa provider at aalisin sa listahan.
 
-Ang pagpalit, pag-pause, o pagkansela ng paulit-ulit na regalo ng ibang tao ay nangangailangan ng **Edit Donations**. Maaaring kanselahin ngunit hindi i-edit o i-pause ang mga iskedyul ng Kingdom Funding at Paystack. Nawawala rin sa listahang ito ang iskedyul ng Stripe na mismong kinansela ng Stripe pagkatapos ng paulit-ulit na nabigong singil; tingnan ang [Mga Nabigong Paulit-ulit na Regalo](failed-gifts.md).
+Ang pagpalit, pag-pause, o pagkansela ng paulit-ulit na regalo ng ibang tao ay nangangailangan ng **Edit Donations**. Maaaring kanselahin ngunit hindi i-edit o i-pause ang mga iskedyul ng Kingdom Funding at Paystack. Nawawala rin sa listahang ito ang iskedyul ng Stripe na mismong kinansela ng Stripe pagkatapos ng paulit-ulit na nabigong singil; tingnan ang [Failed Gifts](failed-gifts.md).
 
 ## Pamamahala ng mga Paraan ng Pagbabayad ng Donor {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Hindi maaaring burahin ang card o bank account na sinisingilan ng isa sa mga akt
 
 - [Recording Donations](recording-donations.md) -- mag-log ng cash, check, at in-kind na regalo, kasama ang **Log a gift** mula sa person record
 - [Giving Statements](giving-statements.md) -- mga year-end statement para sa bawat donor, at kung ano ang laman ng statement
-- [Failed Recurring Gifts](failed-gifts.md) -- mga paulit-ulit na singil na hindi nakolekta ng gateway
+- [Failed Gifts](failed-gifts.md) -- mga paulit-ulit na singil na hindi nakolekta ng gateway
 - [Online Giving Setup](online-giving-setup.md) -- ikonekta ang provider para makapagbigay online ang mga miyembro
 - [Donation History sa B1.church](../../b1-church/giving/donation-history.md) -- ang nakikita ng donor sa sarili nilang Giving page

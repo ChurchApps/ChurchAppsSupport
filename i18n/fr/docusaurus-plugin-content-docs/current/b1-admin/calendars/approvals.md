@@ -15,7 +15,7 @@ La page Approbations est l'endroit où les administrateurs examinent les demande
 <h4>Avant de commencer</h4>
 
 - Configurez des salles ou des ressources avec un **Groupe d'approbation** dans [Salles et ressources](./rooms-resources.md)
-- Vous devez disposer de l'autorisation **Modifier le contenu**, ou de **Résoudre les conflits et approbations du calendrier** (les deux se trouvent dans la section **Contenu** de [Rôles et autorisations](../settings/roles-permissions.md)). Sans **Modifier le contenu**, le menu **Calendriers** n'est pas affiché — ouvrez alors Approbations depuis le lien des approbations en attente du **Tableau de bord** ou depuis le courriel d'approbation.
+- Vous devez disposer de l'autorisation **Modifier le contenu**, ou de **Résoudre les conflits et approbations du calendrier** (les deux se trouvent dans la section **Contenu** de [Rôles et autorisations](../settings/roles-permissions.md)). Sans **Modifier le contenu**, le menu **Calendriers** n'affiche que les pages auxquelles votre rôle peut accéder, comme **Approbations**.
 
 </div>
 

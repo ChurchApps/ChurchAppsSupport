@@ -384,10 +384,17 @@ Batayang path: `/membership/apiKeys`
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | Ilista ang mga key ng simbahan, pinakabago muna. Hindi kailanman ibinabalik ang naka-store na hash; bawat entry ay may `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, at `createdAt`, kasama ang `churchId`, `personId`, at `userId` na nakatali sa key |
+| GET | `/` | JWT | Settings.Edit | Ilista ang mga key ng simbahan, pinakabago muna. Hindi kasama ang mga check-in station key. Hindi kailanman ibinabalik ang naka-store na hash; bawat entry ay may `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, at `createdAt`, kasama ang `churchId`, `personId`, at `userId` na nakatali sa key |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: bawat pangalan ng scope na maaaring ibigay sa isang key |
-| POST | `/` | JWT | Settings.Edit | Gumawa ng key na nakatali sa user, tao, at simbahan ng tumatawag. Body: `{ name, scopes, expiresAt? }` (isang object, hindi array). Ang `scopes` ay isang array o string na pinaghihiwalay ng espasyo o kuwit; ang walang laman nito ay nagbibigay sa key ng buong permiso ng tumatawag. Ang response ay ang key record kasama ang `key`, ang hilaw na `cak_<prefix>.<secret>` na value, na ibinabalik minsan lang. 400 para sa hindi kilalang pangalan ng scope |
+| POST | `/` | JWT | Settings.Edit | Gumawa ng key na nakatali sa user, tao, at simbahan ng tumatawag. Body: `{ name, scopes, expiresAt? }` (isang object, hindi array). Ang `scopes` ay isang array o string na pinaghihiwalay ng espasyo o kuwit; ang walang laman nito ay nagbibigay sa key ng buong permiso ng tumatawag. Ang response ay ang key record kasama ang `key`, ang hilaw na `cak_<prefix>.<secret>` na value, na ibinabalik minsan lang. 400 para sa hindi kilalang pangalan ng scope; 403 kapag limitado ang credential na gumagawa ng request at lalampas ang bagong key sa access na mayroon ito |
+| GET | `/stations` | JWT | Settings.Edit | Ang mga check-in station ng simbahan: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | I-enroll ang isang check-in station, o palitan ang pangalan o baguhin ang isa sa pamamagitan ng pagpapadala ng `id` nito. Body: `{ id?, name, mode }`. Kasama sa response ng bagong station ang `key` (`b1s_<prefix>.<secret>`), na ibinabalik minsan lang. 400 para sa nawawala o sobrang haba na pangalan (60 character) o hindi kilalang mode; 403 kapag limitado ng scope ang credential ng tumatawag |
+| GET | `/station` | Station key | — | Ang station na pagmamay-ari ng key: `{ id, name, mode, churchId }`. 403 para sa anumang ibang credential |
 | DELETE | `/:id` | JWT | Settings.Edit | Burahin ang isa sa mga key ng simbahan. Nagbabalik ng `{}` anuman kung tumugma ang id sa isang key |
+
+### Mga route na nangangailangan ng totoong sign-in {#session-only-routes}
+
+May ilang account route na tumatanggap lamang ng token mula sa normal na B1 sign-in. Ang API key o OAuth access token ay nakakakuha ng `403` na may `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, anuman ang scope nito. Ang mga ito ay: pagpapalit ng display name, email, o password; pagbura o pag-impersonate ng account; pag-set up, pag-off, o pag-reset ng two-step verification; pagpili o pag-impersonate ng simbahan; at pag-apruba ng OAuth app o device. Hindi rin maaaring palitan ang OAuth token ng sign-in token.
 
 ## Public vs Authenticated Endpoints
 

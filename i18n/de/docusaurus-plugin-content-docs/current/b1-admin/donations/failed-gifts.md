@@ -1,13 +1,13 @@
 ---
-title: "Fehlgeschlagene wiederkehrende Gaben"
-description: "Finden Sie in B1 Admin wiederkehrende Gaben, die das Zahlungs-Gateway nicht einziehen konnte, versuchen Sie erneut die Belastung, verfolgen Sie die Erinnerungs-E-Mails für Spender und bereinigen Sie fehlgeschlagene Gateway-Ereignisse."
+title: "Fehlgeschlagene Gaben"
+description: "Finden Sie in B1 Admin wiederkehrende und einmalige Banküberweisungs-Gaben, bei denen das Zahlungs-Gateway den Betrag nicht einziehen konnte, versuchen Sie erneut die Belastung, verfolgen Sie die Erinnerungs-E-Mails für Spender und bereinigen Sie fehlgeschlagene Gateway-Ereignisse."
 ---
 
-# Fehlgeschlagene wiederkehrende Gaben
+# Fehlgeschlagene Gaben
 
 <div class="article-intro">
 
-Kann die planmäßige Gabe eines Spenders nicht belastet werden — etwa wegen einer abgelaufenen Karte, einer abgelehnten Zahlung oder eines leeren Kontos —, erfasst B1 sie als fehlgeschlagene Gabe, statt sie stillschweigend zu verwerfen. Auf der Seite **Failed Gifts** sind diese Gaben an einem Ort gesammelt, sodass Sie die Belastung erneut versuchen oder dem Spender nachgehen können. Solange die Gabe unbezahlt ist, schreibt B1 dem Spender in Ihrem Namen E-Mails.
+Kann die planmäßige Gabe eines Spenders nicht belastet werden oder wird eine einmalige Banküberweisung zurückgegeben – etwa wegen einer abgelaufenen Karte, einer abgelehnten Zahlung oder eines leeren Kontos –, erfasst B1 sie als fehlgeschlagene Gabe, statt sie stillschweigend zu verwerfen. Auf der Seite **Fehlgeschlagene Gaben** sind diese Gaben an einem Ort gesammelt, sodass Sie die Belastung erneut versuchen oder dem Spender nachgehen können. Solange die Gabe unbezahlt ist, schreibt B1 dem Spender in Ihrem Namen E-Mails.
 
 </div>
 
@@ -21,11 +21,11 @@ Kann die planmäßige Gabe eines Spenders nicht belastet werden — etwa wegen e
 
 ## Wie eine Gabe hier landet
 
-Jedes Mal, wenn Stripe oder Kingdom Funding versucht, eine wiederkehrende Gabe einzuziehen, und die Zahlung fehlschlägt, meldet dies der Anbieter an B1, und B1 speichert für diesen Versuch eine Spende mit dem Status **Failed**. Fehlgeschlagene Gaben bleiben aus den Stapelsummen, dem Übersichts-Dashboard, den Fondssummen, dem Fortschritt von Kampagnen und den Zuwendungsbestätigungen heraus, sodass Ihre Berichte nur Geld zählen, das tatsächlich eingegangen ist. Nur Stripe und Kingdom Funding melden fehlgeschlagene wiederkehrende Belastungen an B1; einmalige Gaben, die beim Bezahlen abgelehnt werden, entstehen nie als Datensatz. Bei Kingdom Funding wird eine fehlgeschlagene Belastung nur erfasst, wenn B1 erkennen kann, welche gespeicherte Zahlungsmethode des Spenders verwendet wurde, denn ohne Spender gibt es niemanden, dem man eine E-Mail schreiben oder dessen Zahlung man wiederholen könnte.
+Jedes Mal, wenn Stripe oder Kingdom Funding versucht, eine wiederkehrende Gabe einzuziehen, und die Zahlung fehlschlägt, meldet dies der Anbieter an B1, und B1 speichert für diesen Versuch eine Spende mit dem Status **Failed**. Fehlgeschlagene Gaben bleiben aus den Stapelsummen, dem Übersichts-Dashboard, den Fondssummen, dem Fortschritt von Kampagnen und den Zuwendungsbestätigungen heraus, sodass Ihre Berichte nur Geld zählen, das tatsächlich eingegangen ist. Nur Stripe und Kingdom Funding melden fehlgeschlagene wiederkehrende Belastungen an B1. Eine einmalige Gabe per Banküberweisung wird hier ebenfalls aufgeführt, wenn die Bank sie nach dem Bezahlvorgang zurückweist; einmalige Gaben, die beim Bezahlen abgelehnt werden, entstehen nie als Datensatz. Bei Kingdom Funding wird eine fehlgeschlagene Belastung nur erfasst, wenn B1 erkennen kann, welche gespeicherte Zahlungsmethode des Spenders verwendet wurde, denn ohne Spender gibt es niemanden, dem man eine E-Mail schreiben oder dessen Zahlung man wiederholen könnte.
 
 ## Die Seite Failed Gifts
 
-Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klappen Sie **Donations** auf und klicken Sie auf **Failed Gifts** (oder rufen Sie **/donations/failed** auf). Die Seite trägt den Titel **Failed Recurring Gifts**, und ihr Untertitel fasst die Liste zusammen: „3 failed · $275 at risk“. Der Betrag wird in Ihre Gemeindewährung umgerechnet, wenn die Gaben in einer anderen Währung gemacht wurden.
+Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klappen Sie **Donations** auf und klicken Sie auf **Fehlgeschlagene Gaben** (oder rufen Sie **/donations/failed** auf). Der Untertitel unter dem Seitentitel fasst die Liste zusammen: „3 failed · $275 at risk“. Der Betrag wird in Ihre Gemeindewährung umgerechnet, wenn die Gaben in einer anderen Währung gemacht wurden.
 
 Jede Zeile zeigt:
 
@@ -35,7 +35,7 @@ Jede Zeile zeigt:
 - **Gateway Message** -- der Grund, den das Gateway angegeben hat, etwa die Ablehnungsmeldung des Kartenausstellers. Lange Meldungen werden gekürzt; fahren Sie mit der Maus darüber, um den vollständigen Text zu lesen
 - **Retry** -- eine Schaltfläche für Personen mit **Edit Donations**, angezeigt, wenn Ihr Gateway einen erneuten Versuch unterstützt (Stripe oder Kingdom Funding)
 
-Wenn nichts offen ist, zeigt die Seite „No failed recurring gifts.“
+Wenn nichts offen ist, zeigt die Seite „No failed gifts.“
 
 ## Eine Belastung erneut versuchen
 

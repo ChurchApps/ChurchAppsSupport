@@ -89,7 +89,7 @@ import { WebPushHelper } from "@churchapps/apphelper";
 // Nel bootstrap dell'app (ad esempio _app.tsx, layout.tsx)
 WebPushHelper.configure({
   scope: "/",                // ambito del service worker; corrisponde alla registrazione di sw.js
-  appName: "B1AppPwa"        // salvato nella riga del dispositivo, utile per filtrare per superficie
+  appName: "B1AppPwa"        // stored on the device row; B1 Admin uses "B1AdminPwa" and gets staff alerts only
 });
 
 // Dopo l'accesso (e dopo ogni modifica di userChurch)

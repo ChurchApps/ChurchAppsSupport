@@ -31,7 +31,7 @@ Wenn jemand Ihre Familie besucht und sich zusammen mit Ihrem Haushalt einchecken
 Der Gast wird Ihrem Haushalt hinzugefügt, und Sie gelangen zurück zum Haushaltsprüfungsbildschirm. Der neue Gast erscheint in Ihrer Mitgliederliste neben den anderen Familienmitgliedern. Sein Check-in-Typ ist bereits auf **Gast** gesetzt, sodass er auf die Gastkapazität des Raums angerechnet wird und auf Etiketten, die den Check-in-Typ anzeigen, als Gast gedruckt wird. Schlägt das Speichern fehl, zeigt das Formular **Gast konnte nicht hinzugefügt werden. Bitte versuchen Sie es erneut.**
 
 :::info
-Wenn der Name des Gastes mit einer Person übereinstimmt, die bereits im System erfasst ist, aber kein Mitglied ist, verknüpft die App stattdessen diesen vorhandenen Datensatz, anstatt einen Duplikat zu erstellen. So bleibt die Gemeindedatenbank sauber. Die E-Mail-Adresse wird nur bei einem neuen Datensatz gespeichert; ein vorhandener Datensatz wird nicht verändert.
+Wenn der vollständige Name des Gastes zu einer Person passt, die bereits im Haushalt ist, in den Sie einchecken, und kein Mitglied ist, verwendet die App diesen vorhandenen Datensatz, statt ein Duplikat zu erstellen. Andernfalls legt sie einen neuen Gast an, auch wenn jemand in einer anderen Familie denselben Namen hat. Die E-Mail-Adresse wird nur bei einem neuen Datensatz gespeichert; ein vorhandener Datensatz wird nicht verändert.
 :::
 
 ## Nach dem Hinzufügen eines Gastes

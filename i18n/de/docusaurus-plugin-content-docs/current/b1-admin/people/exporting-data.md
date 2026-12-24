@@ -1,6 +1,6 @@
 ---
 title: "Daten exportieren"
-description: "Exportieren Sie Personen als CSV, Gruppenmitgliederlisten oder ein vollständiges B1-Datenbank-Backup aus B1 Admin und erfahren Sie, was die B1-Export-ZIP-Datei enthält."
+description: "Exportieren Sie Personen als CSV, Gruppenmitgliederlisten oder ein vollständiges B1-Datenbank-Backup aus B1 Admin und erfahren Sie, was die B1-Backup-Datei enthält."
 ---
 
 # Daten exportieren
@@ -47,27 +47,47 @@ Für einen vollständigen Export aller Ihrer B1-Daten (nicht nur der Personen) n
 2. Klicken Sie im linken Einstellungsmenü oben unter dem Namen Ihrer Gemeinde auf den Link **Import/Export**.
 3. Klicken Sie unter **Choose a data source** auf die Karte **B1 Database**.
 4. Prüfen Sie die Vorschau der Daten und klicken Sie auf **Weiter zum Ziel**.
-5. Klicken Sie unter **Send it to** auf **B1 Export Zip** und dann auf **Start Export**.
-6. Verfolgen Sie den Fortschritt des Exports, bis alle Einträge grüne Häkchen zeigen.
-7. Die Exportdatei wird automatisch heruntergeladen. Suchen Sie die Datei `B1Export` in Ihrem Downloadordner.
-8. Entpacken Sie die Datei, um auf einzelne CSV-Dateien zuzugreifen (etwa `people.csv`), die Sie in Excel, Google Tabellen oder Numbers öffnen können.
+5. Lassen Sie unter **Data to include** alle Kästchen aktiviert, um ein vollständiges Backup zu erstellen.
+6. Klicken Sie unter **Send it to** auf **B1 Backup** und dann auf **Start Export**.
+7. Verfolgen Sie den Fortschritt des Exports, bis alle Schritte abgeschlossen sind.
+8. Das Backup wird automatisch als eine Datei heruntergeladen, die nach dem Datum benannt ist, zum Beispiel `B1Backup-2026-12-24.sqlite`. Suchen Sie sie in Ihrem Downloadordner.
 
-:::info
-Die B1-Export-ZIP-Datei ist ein vollständiges Backup Ihrer Gemeindedaten. Sie enthält:
+:::warning
+Die Backup-Datei ist nicht verschlüsselt. Sie enthält Kontaktdaten, Spendenunterlagen und vertrauliche Notizen, die Sie lesen können. Bewahren Sie sie so sorgfältig auf wie Ihre Spendenunterlagen.
+:::
+
+### Was das Backup enthält {#b1-backup-contents}
 
 - Personen (mit Fotos) und Haushalte, einschließlich der Kontakte für die Abholung von Kindern im Haushalt
+- Notizen zu Personen
 - Standorte, Gottesdienste und Gottesdienstzeiten
 - Gruppen und Gruppenmitglieder
 - Fonds und Spenden, einschließlich Gaben, die auf mehrere Fonds aufgeteilt wurden
+- Kampagnen und Zusagen
+- wiederkehrende Gaben, nur als Aufzeichnung
 - Anwesenheit
 - Formulare, Fragen, Einsendungen und Antworten
 - Eigene Felder und deren Werte
 - Gespeicherte Personenlisten
 
-Wenn ein Foto einer Person während des Exports nicht heruntergeladen oder gelesen werden kann, wird dieses Foto übersprungen und der Export läuft ohne es weiter. Lassen sich andere Teile Ihrer Daten nicht lesen, zeigt B1 Transfer einen Fehler an, statt eine unvollständige Sicherung zu erstellen.
+Es enthält keine Anmeldedaten, Rollen, gespeicherten Zahlungsmethoden, Kirchen- und Zahlungseinstellungen, Nachrichten, Pläne und Dienstpläne, Aufgaben, Kalender, Website-Seiten, hochgeladene Dateien, archivierte Gruppen und Formulare oder private Listen anderer Personen.
 
-Zur Wiederherstellung wählen Sie **B1-Import-ZIP** als Quelle und **B1-Datenbank** als Ziel (siehe [Daten importieren](./importing-data.md)). Haushalte, Abholkontakte und gespeicherte Listen werden zusammen mit den Personen wiederhergestellt. Die Filter gespeicherter Listen verweisen anschließend auf die wiederhergestellten Gruppen, Fonds, Standorte und Eigenfelder.
+**Das Backup enthält nur, was Sie einsehen dürfen.** Wenn Ihre Rolle etwas nicht abdeckt, listet B1 Transfer es vor dem Export unter **Left out** auf und erneut, wenn die Datei geöffnet wird. Für ein vollständiges Backup lassen Sie es von einer Person mit vollem Zugriff erstellen. Ein Foto, das nicht heruntergeladen werden kann, wird übersprungen und in der Datei vermerkt.
+
+### Ein Backup wiederherstellen {#restoring-a-backup}
+
+Wählen Sie **B1 Backup** als Quelle und **B1 Database** als Ziel (siehe [Daten importieren](./importing-data.md)). Haushalte, Abholkontakte und gespeicherte Listen werden zusammen mit den Personen wiederhergestellt. Die Filter gespeicherter Listen verweisen anschließend auf die wiederhergestellten Gruppen, Fonds, Standorte und Eigenfelder. Einige Dinge kommen anders zurück:
+
+- **Wiederkehrende Gaben** werden nie importiert. Bestehende Zeitpläne laufen beim Zahlungsanbieter weiter. Spender, die zu einem neuen Gemeindekonto oder Anbieter wechseln, müssen ihre Gabe neu einrichten.
+- **Notizen** werden unter dem Namen der Person wiederhergestellt, die den Import ausführt, mit dem ursprünglichen Verfasser und Datum in der ersten Zeile.
+
+:::info
+Exporte, die vor dem 23. Dezember 2026 erstellt wurden, waren ZIP-Dateien mit CSV-Dateien. Sie können sie weiterhin wiederherstellen, indem Sie **B1 Import Zip** als Quelle wählen.
 :::
+
+### Stattdessen Tabellen erhalten {#getting-spreadsheets-instead}
+
+Das Backup ist eine Datenbankdatei, daher können Excel und Google Tabellen sie nicht öffnen. Für Dateien, die Sie in einer Tabellenkalkulation öffnen können, wählen Sie unter **Send it to** **Breeze Export Zip** (Personen, Veranstaltungen und Spenden), **Tithe.ly Export** (Personen, Gruppen und Spenden) oder **CCB / Pushpay Export** (Personen und Spenden). Wenn Sie nur Personen benötigen, [exportieren Sie von der Seite „Personen“](#exporting-from-the-people-page).
 
 ## Den Datensatz einer Person exportieren {#exporting-one-persons-record}
 

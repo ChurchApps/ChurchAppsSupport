@@ -29,7 +29,7 @@ No topo, três números dão uma verificação rápida da situação:
 
 - **Online agora** - Telas que se conectaram nos últimos 15 minutos
 - **Prontas para o domingo** - Quantas telas programadas têm tudo baixado até este próximo domingo
-- **Precisam de atenção** - Telas que estão offline ou com arquivos faltando
+- **Precisam de atenção** - Telas que estão offline, com arquivos faltando ou reproduzindo conteúdo antigo porque um provedor não pôde ser acessado. Estas últimas mostram quantos eventos **não puderam ser atualizados**
 
 O subtítulo abaixo do título da página resume a situação, por exemplo **4 telas · 2 calendários · Igreja Central**.
 
@@ -45,6 +45,17 @@ Cada tela mostra:
 - **Visto por último** - Quando a tela se conectou pela última vez, por exemplo **há 3 min**. Uma tela que não se conecta há 15 minutos mostra **Offline · há 3 h**, e uma que nunca se conectou mostra **Nunca visto**
 
 Use **Apresentar** (somente telas programadas) para reproduzir o calendário da tela no navegador, ou **Editar** para alterar as suas configurações. Clique no nome para abrir a página própria da tela.
+
+## O e-mail de sábado {#the-saturday-email}
+
+O FreePlay pode enviar um e-mail no sábado quando uma tela em um calendário não estiver pronta para o domingo. Ele fica desativado até que você o ative:
+
+1. Na página **Telas**, clique em **E-mail de sábado**.
+2. Ative **Enviar o e-mail**.
+3. Em **Quem recebe**, escolha as pessoas. Somente pessoas que podem gerenciar telas aparecem na lista.
+4. Clique em **Salvar**.
+
+Nada é enviado quando todas as telas estão prontas.
 
 ## Visualizar uma tela
 

@@ -75,7 +75,7 @@ Al tocar **Más** se abre la página Más en `/mobile/more`. Contiene:
 - Una sección **Cuenta** con:
   - **Yo** -- tu página personal (solo con sesión iniciada)
   - **Apariencia** -- cambia entre **Modo claro** y **Modo oscuro**
-  - **Portal de administración** -- solo se muestra si puedes editar el contenido del sitio web de tu iglesia; abre B1 Admin en una nueva pestaña
+  - **Portal de administración** -- solo se muestra si tienes un rol de personal en B1 Admin; abre B1 Admin en una nueva pestaña
   - **Instalar aplicación** -- abre las [instrucciones de instalación](./installing-pwa.md) en `/mobile/install` (se oculta una vez instalada la aplicación)
 - **Cerrar sesión**, o un botón **Iniciar sesión** si no has iniciado sesión
 - El nombre de tu iglesia y un enlace a la política de privacidad
@@ -117,7 +117,7 @@ El portal de miembros es una aplicación web progresiva. Visita `/mobile/install
 
 Fuera del portal de miembros, el sitio web público de tu iglesia tiene su propio menú superior con enlaces que configuraron tus administradores -- páginas como [sermones](../content/sermons.md), la [Biblia](../content/bible.md), [transmisión en vivo](../content/live-streaming.md), el [blog](../content/blog.md) y la [lista pública de grupos](../groups/browsing-groups.md). En un teléfono, esos enlaces están detrás del icono de hamburguesa en la esquina superior derecha del encabezado. Haz clic en el logotipo o el nombre de tu iglesia para volver a la página de inicio. Si tu iglesia no ha creado una página de inicio, su dirección web abre el portal de miembros en su lugar.
 
-Cuando has iniciado sesión, el encabezado muestra tu nombre. Haz clic en él para ver **Portal de miembros** (abre `/mobile`), **Portal de administración** (solo si puedes editar el sitio web), **Editar perfil** (con **Editar cuenta** y **Editar perfil de iglesia**) y **Cerrar sesión**. En un teléfono, los mismos enlaces están en la parte superior del menú de hamburguesa. Cuando no has iniciado sesión, el encabezado muestra un botón **Iniciar sesión** si tu iglesia lo activó.
+Cuando has iniciado sesión, el encabezado muestra tu nombre. Haz clic en él para ver **Portal de miembros** (abre `/mobile`), **Portal de administración** (solo si tienes un rol de personal), **Editar perfil** (con **Editar cuenta** y **Editar perfil de iglesia**) y **Cerrar sesión**. En un teléfono, los mismos enlaces están en la parte superior del menú de hamburguesa. Cuando no has iniciado sesión, el encabezado muestra un botón **Iniciar sesión** si tu iglesia lo activó.
 
 Algunas páginas son solo para miembros de la iglesia. Si abres una mientras no has iniciado sesión, verás "Esta página es para miembros de la iglesia" con un botón **Iniciar sesión**; si has iniciado sesión pero la página no está compartida contigo, verás "No tienes acceso a esta página."
 

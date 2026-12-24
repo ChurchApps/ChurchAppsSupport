@@ -34,7 +34,7 @@ B1.church पर Events अनुभाग आपको आगामी चर�
 - **Open** -- रजिस्ट्रेशन फ़ॉर्म दिखता है, और जब इवेंट में क्षमता की सीमा हो, तो एक बार दिखती है कि कितने स्थान भरे हैं (जैसे, "4 / 50 spots filled")।
 - **Registration Not Open** -- रजिस्ट्रेशन की अवधि अभी शुरू नहीं हुई है। पेज शुरू होने की तारीख दिखाता है, जैसे "Registration opens Nov 16, 2026" तब दोबारा देखें।
 - **Closed** -- पेज "Registration Not Open" और "Registration for this event has closed." कहता है। रजिस्ट्रेशन की अंतिम तिथि बीत चुकी है।
-- **Event Full** -- सभी उपलब्ध स्थान भर चुके हैं: "This event has reached its capacity of 50." (मेंबर पोर्टल में शीर्षक "Registration not open" और "Event is full" होते हैं।)
+- **Event Full** -- हर व्यक्ति एक स्थान लेता है, और सभी उपलब्ध स्थान भर चुके हैं: "This event has reached its capacity of 50." (मेंबर पोर्टल में शीर्षक "Registration not open" और "Event is full" होते हैं।)
 - **Registration unavailable** -- इवेंट के लिए रजिस्ट्रेशन बंद किया गया है ("Registration is not available for this event.")।
 
 :::tip

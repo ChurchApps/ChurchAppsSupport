@@ -88,12 +88,18 @@ Il tuo messaggio viene consegnato come notifica dell'app a ogni altro membro del
 Puoi inviare email formattate a tutti i membri di un gruppo:
 
 1. Dalla pagina di dettaglio del gruppo, fai clic sul pulsante **Email** sul lato sinistro della pagina.
-2. Si apre la finestra **Invia email**, che mostra quanti membri riceveranno l'email e quanti non hanno un indirizzo email registrato.
+2. Si apre la finestra **Invia email**, che mostra quanti membri riceveranno l'email, quanti non hanno un indirizzo email registrato e quanti hanno annullato l'iscrizione alle email di gruppo e verranno saltati.
 3. Facoltativamente scegli un'email salvata da **Carica modello (facoltativo)**, oppure componi un messaggio da zero. Fai clic su **Gestisci modelli** per creare o modificare i modelli.
 4. Inserisci un **Oggetto**. Puoi inserire campi di unione facendo clic sui chip dei campi: **Nome** (`{{firstName}}`), **Cognome** (`{{lastName}}`), **Nome visualizzato** (`{{displayName}}`), **Email** (`{{email}}`), **Nome della chiesa** (`{{churchName}}`) e **Nome del gruppo** (`{{groupName}}`), che viene riempito con il nome del gruppo.
 5. Componi il **corpo dell'email** usando l'editor di formattazione. Gli stessi campi di unione sono disponibili anche qui. Fai clic sulla scheda **Anteprima** per controllare il messaggio prima di inviarlo.
 6. Fai clic su **Invia email**.
-7. Un riepilogo mostra quante email sono state inviate correttamente e quanti membri sono stati saltati (nessuna email registrata).
+7. Un riepilogo mostra quante email sono state inviate correttamente e quanti membri sono stati saltati (nessuna email registrata o iscrizione annullata).
+
+Ogni email di gruppo termina con un link **Annulla iscrizione**. Chi lo usa smette di ricevere email di gruppo dalla tua chiesa, ma continua a ricevere le altre notifiche di B1. Può riattivare **Email di gruppo** nelle sue [preferenze di notifica](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+I messaggi a un gruppo numeroso vengono inviati in background. La finestra mostra quanti ne restano, e puoi chiuderla; il resto viene inviato da solo.
+:::
 
 :::tip
 Crea modelli di email riutilizzabili per le comunicazioni ricorrenti, come aggiornamenti settimanali, annunci di eventi o richieste di preghiera. I modelli fanno risparmiare tempo e garantiscono messaggi coerenti.

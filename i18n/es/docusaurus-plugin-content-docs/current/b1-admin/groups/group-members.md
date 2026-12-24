@@ -88,12 +88,18 @@ Su mensaje se entrega como notificación de la app a cada otro miembro del grupo
 Puede enviar correos electrónicos con formato a todos los miembros de un grupo:
 
 1. Desde la página de detalle del grupo, haga clic en el botón **Correo** en el lado izquierdo de la página.
-2. Se abre el cuadro de diálogo Enviar correo, que muestra cuántos miembros recibirán el correo y cuántos no tienen un correo electrónico registrado.
+2. Se abre el cuadro de diálogo Enviar correo, que muestra cuántos miembros recibirán el correo, cuántos no tienen un correo electrónico registrado y cuántos han cancelado la suscripción al correo de grupos y se omitirán.
 3. Opcionalmente, elija un correo guardado en **Cargar plantilla (opcional)**, o redacte un mensaje desde cero. Haga clic en **Administrar plantillas** para crear o editar plantillas.
 4. Introduzca un **Asunto**. Puede insertar campos de combinación haciendo clic en las fichas de campo: **Nombre** (`{{firstName}}`), **Apellido** (`{{lastName}}`), **Nombre para mostrar** (`{{displayName}}`), **Correo electrónico** (`{{email}}`), **Nombre de la iglesia** (`{{churchName}}`) y **Nombre del grupo** (`{{groupName}}`), que se completa con el nombre del grupo.
 5. Redacte el **cuerpo del correo** usando el editor de formato. Los mismos campos de combinación están disponibles aquí. Haga clic en la pestaña **Vista previa** para revisar el mensaje antes de enviarlo.
 6. Haga clic en **Enviar correo**.
-7. Un resumen muestra cuántos correos se enviaron correctamente y cuántos miembros se omitieron (sin correo electrónico registrado).
+7. Un resumen muestra cuántos correos se enviaron correctamente y cuántos miembros se omitieron (sin correo electrónico registrado o con la suscripción cancelada).
+
+Cada correo de grupo termina con un enlace **Unsubscribe**. Quien lo usa deja de recibir correos de grupos de su iglesia, pero sigue recibiendo sus otras notificaciones de B1. Puede volver a activar **Group Email** en sus [preferencias de notificación](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+Los mensajes a un grupo grande se envían en segundo plano. La ventana muestra cuántos quedan, y puede cerrarla; el resto se envía por sí solo.
+:::
 
 :::tip
 Cree plantillas de correo reutilizables para comunicaciones recurrentes, como actualizaciones semanales, anuncios de eventos o peticiones de oración. Las plantillas ahorran tiempo y garantizan un mensaje coherente.

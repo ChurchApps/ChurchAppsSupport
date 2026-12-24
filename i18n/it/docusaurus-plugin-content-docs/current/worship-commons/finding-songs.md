@@ -23,6 +23,8 @@ La home page su [worshipcommons.org](https://worshipcommons.org) è una scorciat
 
 Ogni scheda dell'album ha un pulsante di riproduzione (una registrazione dimostrativa quando l'autore l'ha condivisa, altrimenti un'anteprima al pianoforte della melodia) e un segnalibro che salva il canto nel tuo account. La prima volta che salvi ti verrà chiesto di accedere.
 
+Per sfogliare invece l'intera libreria, clicca su **Canti dalla A alla Z** nel piè di pagina. Ha una pagina per ogni lettera e una per ogni lingua con almeno cinque canti.
+
 ## Cercare nella libreria
 
 1. Clicca su **Scopri** (oppure **Sfoglia i canti**) in alto in qualsiasi pagina.

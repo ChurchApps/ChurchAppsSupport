@@ -44,7 +44,7 @@ description: "B1 Admin의 Settings > Giving 섹션에 있는 모든 항목 설�
 
 비밀 항목은 저장한 뒤에는 다시 표시되지 않으며 `********`로 나타납니다. 저장된 값을 유지하려면 비밀 항목을 비워 두고, 바꾸려면 새 키를 붙여 넣으세요. 제공업체를 처음 고를 때와, 한 제공업체에서 다른 제공업체로 바꿀 때는 비밀 키가 필요하며, 비밀 키가 없으면 B1은 "Please enter the secret/private key for this provider before saving."(저장하기 전에 이 제공업체의 비밀/개인 키를 입력하세요.)라고 표시하며 저장을 거부합니다.
 
-Kingdom Funding과 Paystack은 제공업체 문장 아래에 **webhook URL**(웹훅 URL)이 복사 버튼과 함께 표시됩니다. 이를 제공업체의 대시보드에 붙여 넣어야 B1이 완료된 결제와 정기 결제를 알 수 있습니다. Stripe는 수동 웹훅 단계가 필요 없습니다. 저장할 때 B1이 Stripe에 자체 웹훅을 등록하며, 그래서 다시 저장하면 Stripe가 보내는 이벤트가 새로 고쳐집니다([실패한 정기 헌금](failed-gifts.md) 참조).
+Kingdom Funding과 Paystack은 제공업체 문장 아래에 **webhook URL**(웹훅 URL)이 복사 버튼과 함께 표시됩니다. 이를 제공업체의 대시보드에 붙여 넣어야 B1이 완료된 결제와 정기 결제를 알 수 있습니다. Kingdom Funding의 **Webhook Key**가 없으면 결제 업데이트가 거부되고 있다는 경고가 표시됩니다. 키를 입력하고 저장한 다음, **Import Missing Gifts**(누락된 헌금 가져오기)를 사용해 B1이 알지 못했던 헌금을 가져오세요. Stripe는 수동 웹훅 단계가 필요 없습니다. 저장할 때 B1이 Stripe에 자체 웹훅을 등록하며, 그래서 다시 저장하면 Stripe가 보내는 이벤트가 새로 고쳐집니다([실패한 헌금](failed-gifts.md) 참조).
 
 ### 거래 수수료 스위치 {#transaction-fee-switch}
 

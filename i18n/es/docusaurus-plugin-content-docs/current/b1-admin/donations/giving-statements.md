@@ -112,6 +112,10 @@ Cada estado enumera cada donativo con su fecha, método, fondo y monto. Cuando a
 
 Para que un propósito aparezca en el estado, introdúzcalo como **Memo** del donativo al [registrar la donación](recording-donations.md), o asígnele su propio [fondo](funds.md) si desea que se totalice por separado.
 
+## Ofrendas en especie en los estados de cuenta {#in-kind-gifts}
+
+Una ofrenda en especie [registrada sin monto](recording-donations.md#in-kind-gifts) aparece con su artículo en la columna **Method** ("In-Kind - Upright piano") y con la columna **Amount** vacía. No suma nada a **Total Contributions**, y un fondo que solo recibió ofrendas de este tipo se omite del **Fund Breakdown**. Los recibos de una sola ofrenda y el estado de cuenta que un miembro imprime en B1.church funcionan igual. En los archivos CSV del ZIP, el monto es 0 y el artículo está en la columna `methodDetails`. Una ofrenda en especie registrada con monto imprime ese monto y cuenta en los totales.
+
 ## Formatos de recibo para Canadá, Australia y Nueva Zelanda {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Las iglesias fuera de Estados Unidos pueden cambiar el estado al formato oficial de recibo de su país. Abra la [configuración de los estados](#statement-settings) y configure **Formato del estado** (que comienza en **Estándar**) como **Canadá - recibo oficial de la CRA**, **Australia** o **Nueva Zelanda**. Luego complete los campos de ese formato: su número de registro (**Número de registro de la CRA**, **ABN** o **Número de registro de organización benéfica de NZ**), la **Dirección de la organización**, el **Nombre del firmante autorizado** y, para Canadá, la **Ciudad de emisión**. Haga clic en **Guardar**.

@@ -21,14 +21,14 @@ Quando você sabe qual tema quer ensinar, mas não tem certeza qual programa ou 
 ## Como Pesquisar
 
 1. Na página inicial, digite na caixa **Pesquisar lições e estudos** e clique em **Pesquisar**. Nas outras páginas, clique no ícone de pesquisa no cabeçalho para abrir a caixa **Pesquisar...**.
-2. Digite uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Na caixa do cabeçalho, até oito resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um para ir direto a ele.
-3. Pressione **Enter** (ou clique em **Ver todos os resultados** na caixa do cabeçalho) para abrir a página completa de resultados da pesquisa.
+2. Digite uma palavra-chave ou frase (por exemplo, "perdão", "Davi e Golias" ou "oração"). Na caixa do cabeçalho, até oito resultados correspondentes aparecem em uma lista abaixo da caixa conforme você digita -- clique em um, ou use as setas e **Enter**, para ir direto a ele.
+3. Pressione **Enter** sem escolher uma sugestão para abrir a página completa de resultados da pesquisa.
 
 Para navegar por uma faixa etária sem palavra-chave, clique em um link de idade abaixo da caixa de busca da página inicial.
 
 ## Como a Pesquisa Funciona
 
-A pesquisa analisa os nomes, descrições, categorias e faixas etárias de cada programa, estudo e lição da biblioteca do Lessons.church. Ela também encontra o início de uma palavra, então "batis" encontra "batismo". Correspondências no nome têm mais peso, e programas e estudos aparecem um pouco à frente das lições individuais. Conteúdo de provedores externos não está incluído nos resultados da pesquisa.
+A pesquisa analisa os nomes, descrições, categorias e faixas etárias de cada programa, estudo e lição da biblioteca do Lessons.church. Cada palavra digitada precisa corresponder, exceto palavras pequenas como "the" e "of". Você pode pesquisar um versículo, como "John 3:16". Ela também encontra o início de uma palavra, então "batis" encontra "batismo". Frases exatas aparecem primeiro, e palavras inteiras ficam acima das parciais. Correspondências no nome têm mais peso, e programas e estudos aparecem um pouco à frente das lições individuais. Conteúdo de provedores externos não está incluído nos resultados da pesquisa.
 
 Se a sua pesquisa incluir o nome de uma faixa etária (por exemplo, "preschool oração"), somente os resultados dessa faixa etária são exibidos.
 
@@ -56,7 +56,7 @@ A pesquisa é mais útil quando:
 - Você ainda não está familiarizado com os programas disponíveis e quer uma forma rápida de explorar o que é oferecido.
 
 :::tip
-Resultados que correspondem a mais das suas palavras aparecem primeiro. Se o resultado que você quer estiver enterrado, acrescente outra palavra específica. Por exemplo, "Bom Samaritano" leva as lições sobre essa parábola para o topo.
+Se obtiver resultados demais, acrescente outra palavra específica. Se não obtiver nenhum, retire uma. Por exemplo, "Bom Samaritano" coloca as lições sobre essa parábola no topo.
 
 :::
 

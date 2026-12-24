@@ -35,8 +35,9 @@ La página de Blog le permite publicar noticias, novedades y devocionales en el 
 5. Elija una **Categoría** (seleccione una existente o escriba una nueva) y, opcionalmente, **Etiquetas** separadas por comas.
 6. Haga clic en **Seleccionar imagen** para elegir una foto de su galería de [Archivos](./files.md), o suba una nueva. Las fotos subidas se abren en una herramienta de recorte integrada con una proporción fija de 16:9, para que pueda encuadrar cualquier foto y ajustarla al encabezado de la entrada y a las tarjetas del listado.
 7. Establezca el **Autor**: por defecto es usted, pero puede buscar y seleccionar a cualquier persona de su base de datos.
-8. Active **Publicada** cuando esté listo para hacer pública la entrada. Aparece un campo **Fecha de publicación**, configurado con la fecha de hoy; cámbielo si quiere otra fecha. Deje el interruptor en **Borrador** para guardar la entrada como borrador.
-9. Haga clic en **Guardar**. Una entrada necesita un título y una dirección web que no use ninguna otra entrada.
+8. En **Quién puede leer esto**, elija **Todos** (el predeterminado), **Miembros** o **Personal**. Las entradas limitadas a miembros o al personal requieren inicio de sesión, muestran una etiqueta de candado en la lista de entradas y se excluyen del feed RSS.
+9. Active **Publicada** cuando esté listo para que las personas lean la entrada. Aparece un campo **Fecha de publicación**, configurado con la fecha de hoy; cámbielo si quiere otra fecha. Deje el interruptor en **Borrador** para guardar la entrada como borrador.
+10. Haga clic en **Guardar**. Una entrada necesita un título y una dirección web que no use ninguna otra entrada.
 
 :::tip
 Establezca una **Fecha de publicación** futura para programar una entrada. Permanece oculta para los visitantes y muestra una etiqueta **Programada** en la lista de Blog hasta que llegue esa fecha.
@@ -48,7 +49,7 @@ Cada entrada de la lista muestra uno de tres estados:
 
 - **Borrador** -- No publicada. Solo visible en la administración.
 - **Programada** -- Publicada está activada, pero la fecha de publicación es futura.
-- **Publicada** -- En vivo en su sitio web e incluida en la fuente RSS.
+- **Publicada** -- En vivo en su sitio web, e incluida en la fuente RSS si todos pueden leerla.
 
 ## Editar, previsualizar y eliminar entradas {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ B1 no aloja comentarios de blog por sí mismo, pero puede agregar un servicio de
 3. Pegue el código de incrustación y haga clic en **Guardar**.
 
 El código aparece debajo del contenido de cada entrada publicada. Su servicio de comentarios se encarga de la moderación y del filtrado de spam, así que revise su panel con regularidad.
+
+### Mostrarlo en la app {#showing-it-in-the-app}
+
+De forma predeterminada, el código se muestra solo en su sitio web. Para mostrarlo también en la app de su iglesia, marque **Also show in the app** debajo del cuadro de código y haga clic en **Save**. Entonces aparecerá debajo de cada entrada que un miembro abra desde **All news** en la app. La vista previa de la entrada que se abre desde la pantalla de inicio no lo muestra; esa vista previa termina con **View on website**.
+
+El código escrito para una página web no siempre se ajusta a la pantalla de un teléfono, así que abra una entrada en la app después de activar esta opción.
 
 :::tip
 Borre el cuadro y haga clic en **Guardar** para quitar el código de todas las entradas. Solo las personas que pueden editar la configuración de la iglesia ven este cuadro.

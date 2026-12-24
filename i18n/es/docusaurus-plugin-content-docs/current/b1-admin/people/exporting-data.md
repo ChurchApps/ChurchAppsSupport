@@ -1,6 +1,6 @@
 ---
 title: "Exportación de datos"
-description: "Exporte personas a CSV, listas de miembros de grupos o una copia de seguridad completa de la base de datos de B1 desde B1 Admin, y vea lo que contiene el archivo ZIP de exportación de B1."
+description: "Exporte personas a CSV, listas de miembros de grupos o una copia de seguridad completa de la base de datos de B1 desde B1 Admin, y vea lo que contiene el archivo de copia de seguridad de B1."
 ---
 
 # Exportación de datos
@@ -47,27 +47,47 @@ Para una exportación completa de todos sus datos de B1 (no solo de personas), u
 2. Haga clic en el enlace **Import/Export** bajo el nombre de su iglesia, en la parte superior del menú de configuración de la izquierda.
 3. En **Choose a data source**, haga clic en la tarjeta **B1 Database**.
 4. Revise la vista previa de los datos y haga clic en **Continue to Destination**.
-5. En **Send it to**, haga clic en **B1 Export Zip** y luego en **Start Export**.
-6. Supervise el progreso de la exportación hasta que todos los elementos muestren una marca verde.
-7. El archivo de exportación se descargará automáticamente. Busque el archivo `B1Export` en su carpeta de descargas.
-8. Descomprima el archivo para acceder a los archivos CSV individuales (como `people.csv`) que puede abrir en Excel, Google Sheets o Numbers.
+5. En **Data to include**, deje todas las casillas marcadas para una copia de seguridad completa.
+6. En **Send it to**, haga clic en **B1 Backup** y luego en **Start Export**.
+7. Supervise el progreso de la exportación hasta que terminen todos los pasos.
+8. La copia de seguridad se descarga automáticamente como un solo archivo con la fecha en el nombre, por ejemplo `B1Backup-2026-12-24.sqlite`. Búsquelo en su carpeta de descargas.
 
-:::info
-El archivo B1 Export Zip es una copia de seguridad completa de los datos de su iglesia. Contiene:
+:::warning
+El archivo de copia de seguridad no está cifrado. Contiene datos de contacto, registros de ofrendas y las notas confidenciales que usted puede leer. Guárdelo con el mismo cuidado que sus registros de ofrendas.
+:::
+
+### Qué contiene la copia de seguridad {#b1-backup-contents}
 
 - personas (con fotos) y hogares, incluidos los contactos de recogida de los hogares
+- notas sobre personas
 - campus, servicios y horarios de servicio
 - grupos y miembros de grupos
 - fondos y donaciones, incluidos los donativos divididos entre varios fondos
+- campañas y compromisos
+- ofrendas recurrentes, solo como registro
 - asistencia
 - formularios, preguntas, envíos y respuestas
 - campos personalizados y sus valores
 - listas guardadas de personas
 
-Si la foto de una persona no se puede descargar o leer durante la exportación, esa foto se omite y la exportación continúa sin ella. Si cualquier otra parte de sus datos no se puede leer, B1 Transfer muestra un error en lugar de crear una copia de seguridad incompleta.
+No contiene inicios de sesión, roles, métodos de pago guardados, configuración de la iglesia y de pagos, mensajes, planes y horarios de servicio, tareas, calendarios, páginas del sitio web, archivos subidos, grupos y formularios archivados, ni listas privadas creadas por otras personas.
 
-Para restaurarla, elija **B1 Import Zip** como origen y **B1 Database** como destino (consulte [Importar datos](./importing-data.md)). Los hogares, los contactos de recogida y las listas guardadas se reconstruyen junto con las personas. Los filtros de las listas guardadas se apuntan a los grupos, fondos, campus y campos personalizados restaurados.
+**La copia de seguridad solo contiene lo que usted tiene permiso para ver.** Si su rol no cubre algo, B1 Transfer lo enumera en **Left out** antes de exportar, y de nuevo cuando se abre el archivo. Para una copia de seguridad completa, pida a alguien con acceso total que la haga. Una foto que no se puede descargar se omite y se anota en el archivo.
+
+### Restaurar una copia de seguridad {#restoring-a-backup}
+
+Elija **B1 Backup** como origen y **B1 Database** como destino (consulte [Importar datos](./importing-data.md)). Los hogares, los contactos de recogida y las listas guardadas se reconstruyen junto con las personas. Los filtros de las listas guardadas se apuntan a los grupos, fondos, campus y campos personalizados restaurados. Algunas cosas se restauran de forma distinta:
+
+- **Las ofrendas recurrentes** nunca se importan. Los calendarios existentes siguen activos en el proveedor de pagos. Los donantes que cambien de cuenta de iglesia o de proveedor deben volver a configurar su ofrenda.
+- **Las notas** se restauran a nombre de la persona que hace la importación, con el autor original y la fecha en la primera línea.
+
+:::info
+Las exportaciones hechas antes del 23 de diciembre de 2026 eran archivos zip de CSV. Aún puede restaurarlas eligiendo **B1 Import Zip** como origen.
 :::
+
+### Obtener hojas de cálculo en su lugar {#getting-spreadsheets-instead}
+
+La copia de seguridad es un archivo de base de datos, así que Excel y Google Sheets no pueden abrirlo. Para archivos que puede abrir en una hoja de cálculo, elija **Breeze Export Zip** (personas, eventos y ofrendas), **Tithe.ly Export** (personas, grupos y ofrendas) o **CCB / Pushpay Export** (personas y ofrendas) en **Send it to**. Si solo necesita personas, [exporte desde la página de Personas](#exporting-from-the-people-page).
 
 ## Exportar el registro de una persona {#exporting-one-persons-record}
 

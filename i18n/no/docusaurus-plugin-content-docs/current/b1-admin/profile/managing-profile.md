@@ -21,7 +21,7 @@ Profilsiden lar deg redigere de personlige kontoinnstillingene dine. Profilen di
 
 ## Åpne profilen din {#opening-your-profile}
 
-Klikk på profilbildet ditt øverst til høyre i B1 Admin og velg **Rediger profil**. Profilsiden har navnet og e-posten din til venstre, og seksjonene **Koblede kontoer**, **Tofaktorinnlogging** og **Sletting av konto** til høyre. Når nettleseren din kan installere B1 Admin som app, vises en knapp **Install B1Admin** over **Koblede kontoer** (se [Installere B1 Admin som app](../introduction.md#installing-b1-admin)).
+Klikk på profilbildet ditt øverst til høyre i B1 Admin og velg **Rediger profil**. Profilsiden har navnet og e-posten din til venstre, og seksjonene **Koblede kontoer**, **Tofaktorinnlogging** og **Sletting av konto** til høyre. Når nettleseren din kan installere B1 Admin som app, vises en knapp **Install B1Admin** over **Koblede kontoer** (se [Installere B1 Admin som app](../introduction.md#installing-b1-admin)). Der enheten din støtter det, har seksjonen **Notifications on this device** en bryter for **Push notifications** (se [Push-varsler på denne enheten](../notifications.md#push-notifications)).
 
 ## Profilinformasjon {#profile-information}
 

@@ -73,7 +73,7 @@ Hvis du skal bruke nøkkelen til å registrere webhooks (f.eks. for en Zapier-in
 
 ## Bruke en nøkkel {#using-a-key}
 
-Den brukes som et hvilket som helst bearer-token. Alle autentiserte endepunkter godtar API-nøkler akkurat som JWT-er:
+Den brukes som et hvilket som helst bearer-token. Autentiserte endepunkter godtar API-nøkler akkurat som JWT-er, unntatt [kontoruter som krever en ekte innlogging](./endpoints/authentication.md#session-only-routes), for eksempel å endre passord eller godkjenne en tilkoblet app:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ En forespørsel der nøkkelen har utilstrekkelige omfang, får svaret **403 Forb
 
 ## Administrere nøkler via API-et {#managing-keys-via-the-api}
 
-Alle endepunkter ligger under `/membership/apiKeys` i Membership-modulen og krever en JWT (ikke en API-nøkkel) fra en menighetsadministrator med **Rediger innstillinger**.
+Alle endepunkter ligger under `/membership/apiKeys` i Membership-modulen og krever **Rediger innstillinger**. En legitimasjon som er begrenset av scopes, kan ikke opprette en nøkkel med mer tilgang enn den selv har (403).
 
 | Metode og sti | Formål |
 |---|---|

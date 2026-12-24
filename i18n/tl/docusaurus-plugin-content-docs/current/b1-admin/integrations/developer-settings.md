@@ -104,7 +104,8 @@ Nakapangkat ang mga event ayon sa record na inilalarawan ng mga ito:
 | Groups | `group.created`, `group.updated`, `group.destroyed` |
 | Group members | `group.member.added`, `group.member.removed`, `group.member.requested` (may humihiling na sumali sa grupo) |
 | Households | `household.created`, `household.updated`, `household.destroyed` |
-| Donations | `donation.created`, `donation.updated` |
+| Donations | `donation.created`, `donation.updated`, `donation.completed` (na-clear ang nakabinbing handog), `donation.refunded` |
+| Mga recurring na handog | `subscription.created`, `subscription.cancelled` |
 | Attendance | `attendance.recorded`, `attendance.checkout` |
 | Sessions | `session.created` |
 | Forms | `form.submission.created` |

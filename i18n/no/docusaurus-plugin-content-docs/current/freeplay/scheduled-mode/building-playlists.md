@@ -47,6 +47,8 @@ Tilkoblede leverandører har opptil tre handlinger:
 - **Oppdater** - Forny leverandørens innlogging og bekreft med en statusmelding. Vises bare for koblede kontoer
 - **Koble fra** - Koble fra kontoen etter bekreftelse. Spillelister som bruker filene deres forblir som de er, men skjermer kan ikke hente disse filene før du kobler til igjen
 
+Hvis en leverandør viser **Sign-in expired · reconnect so screens can keep updating**, klikk **Reconnect** og logg inn igjen. Skjermene fortsetter å spille det de allerede har lastet ned i mellomtiden.
+
 Offentlige leverandører har bare **Bla**, siden det ikke finnes noe å logge inn på.
 
 :::info

@@ -27,7 +27,7 @@ Programas são os contêineres de nível superior para currículo no Lessons.chu
    - **Imagem do Programa** -- Clique na caixa da imagem, clique em **Enviar**, escolha uma foto, ajuste o recorte 16:9 e clique em **Atualizar**. A imagem recortada é salva em 1280x720 quando você salva o programa.
    - **Ao vivo** -- **Não** mantém o programa oculto do site público enquanto você o monta; mude para **Sim** para publicá-lo.
    - **Nome do Programa** -- Obrigatório. O nome de exibição (por exemplo, "Ark Kids").
-   - **Slug da URL** -- Um identificador amigável para URL (por exemplo, "ark-kids"). A prévia **URL do Programa** abaixo mostra o endereço resultante.
+   - **Slug da URL** -- Um identificador amigável para URL (por exemplo, "ark-kids"). A prévia **URL do Programa** abaixo mostra o endereço resultante. Se outro programa já usar o slug, um aviso o identifica; altere o slug ou pressione **Salvar** novamente para mantê-lo.
    - **Descrição em uma linha** -- O resumo curto exibido nas listagens e na faixa da página inicial.
    - **Descrição** -- A descrição completa exibida acima dos estudos na página do programa. Aceita Markdown.
    - **Seção Sobre** -- Informações sobre o provedor. Aparece em **Sobre** na barra lateral de cada lição do programa.

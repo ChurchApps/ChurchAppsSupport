@@ -15,7 +15,7 @@ Approvals पेज वह जगह है जहां प्रशासक �
 <h4>शुरू करने से पहले</h4>
 
 - [Rooms & Resources](./rooms-resources.md) में कमरों या संसाधनों को **Approval Group** के साथ कॉन्फ़िगर करें
-- आपको **Edit Content** अनुमति चाहिए, या **Resolve Calendar Conflicts & Approvals** (दोनों [Roles & Permissions](../settings/roles-permissions.md) के **Content** अनुभाग में हैं)। **Edit Content** के बिना **Calendars** मेनू नहीं दिखता -- इसके बजाय **Dashboard** के लंबित-अनुमोदन लिंक या अनुमोदन ईमेल से Approvals खोलें।
+- आपको **Edit Content** अनुमति चाहिए, या **Resolve Calendar Conflicts & Approvals** (दोनों [Roles & Permissions](../settings/roles-permissions.md) के **Content** अनुभाग में हैं)। **Edit Content** के बिना **Calendars** मेनू केवल वे पेज दिखाता है जिन्हें आपकी भूमिका खोल सकती है, जैसे **Approvals**।
 
 </div>
 

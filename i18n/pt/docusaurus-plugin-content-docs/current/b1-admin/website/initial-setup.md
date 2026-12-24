@@ -51,7 +51,7 @@ Para instruções detalhadas sobre como trabalhar com páginas e navegação, ve
 :::
 
 :::tip
-Prefere não começar com uma página em branco? Clique em **Iniciar a partir de um modelo** na tela de Páginas para criar, em um só passo, uma página inicial, uma página sobre e uma página de visita, com navegação, ou escolha o tipo de página **IA** em **Adicionar página** para que uma página seja rascunhada a partir de uma breve descrição. Veja [Modelos de site e páginas com IA](./site-templates.md).
+Prefere não começar com uma página em branco? Clique em **Iniciar a partir de um modelo** na tela de Páginas para criar um site inicial completo, com as páginas e os links de navegação, em um só passo, ou escolha o tipo de página **IA** em **Adicionar página** para que uma página seja rascunhada a partir de uma breve descrição. Veja [Modelos de site e páginas com IA](./site-templates.md).
 :::
 
 ## Configurando a aparência do site {#configuring-site-appearance}

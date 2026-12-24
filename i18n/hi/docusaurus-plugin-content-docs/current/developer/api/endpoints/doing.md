@@ -37,6 +37,7 @@ Permission कॉलम में **Ministry edit** का अर्थ है �
 | POST | `/notifyRange` | JWT | Ministry edit | तारीख सीमा में असाइन हर स्वयंसेवक को सेवा-शेड्यूल की एक सूचना भेजें, जो उनके असाइनमेंट (योजना, तारीख और पद) के सारांश के रूप में ईमेल होती है। बॉडी: `{ startDate, endDate, ministryId, planTypeId? }`; पहले तीन आवश्यक हैं (400)। Accepted और Unconfirmed असाइनमेंट शामिल हैं, हर व्यक्ति के लिए एक संदेश, 200 लोगों तक सीमित। `{ sent, failed, capped }` लौटाता है |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | तारीख सीमा में असाइन हर स्वयंसेवक को चर्च के टेक्स्टिंग प्रदाता के माध्यम से टेक्स्ट करें। बॉडी: `{ startDate, endDate, ministryId, planTypeId?, message }` (संदेश 1600 अक्षर तक; मर्ज फ़ील्ड प्रति प्राप्तकर्ता हल होते हैं)। पूर्वावलोकन गिनती के साथ `recipientCount`, `successCount`, `failCount`, और भेजना जल्दी रुकने पर `error` (`no_provider` या `insufficient_credits`) लौटाता है |
 | POST | `/:id/issueRequests` | JWT | Plan edit | योजना के नए Unconfirmed, अभी तक सूचित न किए गए असाइनमेंट को उसके पुष्टि वर्कफ़्लो से जारी करें: हर एक को सूचित चिह्नित करता है और प्रति असाइनमेंट एक वर्कफ़्लो कार्ड शुरू करता है। खाली बॉडी; `{ issued }` लौटाता है। तब तक विफल होता है जब तक योजना प्रकाशित न हो (`prepared` नहीं), उसका सक्रिय `confirmationWorkflowId` कम से कम एक चरण के साथ न हो, और उसकी उत्तर समय-सीमा न बीती हो |
+| POST | `/:id/sendRequests` | JWT | Plan edit | प्रकाशित योजना पर हर उस व्यक्ति को सूचित करें जिससे अभी तक नहीं पूछा गया है, हर व्यक्ति को एक सूचना, जिसमें उसकी सभी पोज़ीशन सूचीबद्ध हों। बॉडी अनदेखी होती है, और जिन लोगों ने मना किया है उन्हें छोड़ दिया जाता है। `{ sent, failed, unsaved }` लौटाता है। योजना अस्थायी रूप से तय (penciled in) होने पर या पुष्टि वर्कफ़्लो का उपयोग करने पर `400` (इसके लिए `/:id/issueRequests` का उपयोग करें); ऐसी कोई योजना न होने पर `404` |
 | POST | `/autofill/:id` | JWT | Plan edit | योजना के लिए स्वयंसेवक असाइनमेंट स्वतः भरें। बॉडी: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | योजना का सबसे हाल का स्वतः-भराव पलटें: उस run द्वारा बने और अभी भी Unconfirmed असाइनमेंट हटाता है और योजना का `lastAutofillRunId` साफ़ करता है। `{ removed }` लौटाता है (पलटने के लिए कोई run न होने पर 0) |
 | DELETE | `/:id` | JWT | Plan edit | योजना और उससे जुड़े सभी समय, असाइनमेंट, पद और योजना आइटम हटाएँ |
@@ -152,7 +153,7 @@ presenter के लिए योजना आइटम फ़ीड प्र�
 
 | विधि | पथ | Auth | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | चर्च के सभी समय सूचीबद्ध करें |
+| GET | `/all?startDate=&endDate=` | JWT | — | चर्च के समय सूचीबद्ध करें। `startDate` और `endDate` के साथ (ISO timestamps, दोनों या कोई नहीं), केवल वे समय जो उस सीमा से ओवरलैप होते हैं; कोई एक गायब हो या तिथि न हो तो `400` |
 | GET | `/:id` | JWT | — | ID से समय प्राप्त करें |
 | GET | `/plans?planIds=` | JWT | — | अल्पविराम से अलग योजना IDs द्वारा कई योजनाओं के समय प्राप्त करें |
 | GET | `/plan/:planId` | JWT | — | किसी योजना के सभी समय प्राप्त करें |
@@ -239,6 +240,7 @@ Authorization: Bearer <token>
 | GET | `/` | JWT | — | वर्तमान उपयोगकर्ता के लिए खुले कार्य प्राप्त करें |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | ID से कार्य प्राप्त करें |
 | GET | `/:id/contact` | JWT | Can view the card | जिस व्यक्ति के बारे में वर्कफ़्लो कार्ड है उसकी संपर्क जानकारी: `{ personId, displayName, mobilePhone, email }`। असाइन किए गए कॉलर को, जिसके पास People पहुँच नहीं है, व्यक्ति से संपर्क करने देता है |
+| GET | `/open` | JWT | Tasks.View | चर्च में हर खुला कार्य जो वर्कफ़्लो कार्ड नहीं है, `taskNumber` के अनुसार |
 | GET | `/closed` | JWT | — | वर्तमान उपयोगकर्ता के बंद कार्य प्राप्त करें |
 | GET | `/timeline?taskIds=` | JWT | — | अल्पविराम से अलग कार्य IDs द्वारा कार्यों का टाइमलाइन डेटा प्राप्त करें |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | किसी व्यक्ति का डायरेक्टरी अपडेट कार्य प्राप्त करें |
@@ -453,6 +455,17 @@ Authorization: Bearer <token>
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: वह समय क्षेत्र जिसमें शेड्यूल प्रविष्टि के समय पढ़े जाते हैं (चर्च का, अन्यथा उसके campus का, अन्यथा `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | प्लेबैक मैनिफ़ेस्ट जिसे स्क्रीन डाउनलोड करती है: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`। `occurrences` अगले 7 दिनों के लिए स्क्रीन समूह का शेड्यूल है, जिसमें ओवरलैप हल किए गए हैं (`[{ id, title, start, end, endBehavior, items }]`), `fallback` समूह की डिफ़ॉल्ट प्लेलिस्ट के आइटम हैं, और `rev` परिवर्तन पहचानने के लिए सामग्री का hash है। हर आइटम में `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, वैकल्पिक request `headers`, और `resolve` (`url`, या ऐसी मीडिया के लिए `lan` जिसे स्क्रीन अपने स्थानीय नेटवर्क पर पाती है) होते हैं। `x-device-secret` header आवश्यक है (401); डिवाइस किसी स्क्रीन समूह को सौंपा न होने या समूह न रहने पर 404 |
 | POST | `/status/:deviceId` | Public | — | स्क्रीन की स्थिति रिपोर्ट करें। JSON बॉडी डिवाइस के `status` के रूप में संग्रहीत होती है और उसका `lastActiveDate` अपडेट होता है। `x-device-secret` header आवश्यक है (401) |
+
+## स्क्रीन तैयारी {#screen-readiness}
+
+बेस पाथ: `/doing/screenReadiness`
+
+शनिवार की उस ईमेल के लिए सेटिंग्स (opt-in) जो बताती है कि कौन-सी स्क्रीन रविवार के लिए तैयार नहीं हैं।
+
+| मेथड | पाथ | ऑथ | अनुमति | विवरण |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`। `people` उन लोगों की सूची देता है जिन्हें चुना जा सकता है, `[{ id, displayName }]` के रूप में: Plans.Edit वाले हर व्यक्ति, चर्च के एडमिन, और कॉलर स्वयं |
+| POST | `/` | JWT | Plans.Edit | सेटिंग्स सहेजें। बॉडी: `{ enabled, personIds }`। जो id `people` में नहीं हैं उन्हें हटा दिया जाता है। सहेजे गए `{ enabled, personIds }` लौटाता है; `enabled` true हो और कोई न बचे तो `400` |
 
 ## स्क्रीन समूह (Screen Groups)
 

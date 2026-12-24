@@ -23,6 +23,8 @@ La página de inicio en [worshipcommons.org](https://worshipcommons.org) es un a
 
 Cada tarjeta de álbum tiene un botón de reproducción (una grabación de demostración cuando el autor la compartió; si no, una vista previa de la melodía con piano) y un marcador que guarda la canción en tu cuenta. Se te pedirá que inicies sesión la primera vez que guardes algo.
 
+Para leer toda la biblioteca, haz clic en **Songs A–Z** en el pie de página. Tiene una página para cada letra y otra para cada idioma con al menos cinco canciones.
+
 ## Buscar en la biblioteca {#searching-the-library}
 
 1. Haz clic en **Descubrir** (o **Explorar canciones**) en la parte superior de cualquier página.

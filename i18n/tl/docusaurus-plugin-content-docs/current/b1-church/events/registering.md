@@ -38,7 +38,7 @@ Kapag pinayagan ng iyong simbahan ang pagpaparehistro para sa isang event, maaar
 6. I-click ang **Continue**. Kung naka-log in ka at nakapagpatala ka na para sa event na ito, sasabihin ng "You're already registered for this event." sa halip; tingnan ang [Aking mga Pagpaparehistro](./my-registrations.md) para makita o mabago ang iyong pagpaparehistro.
 
 :::info
-Kung may limitasyon sa kapasidad ang event, ipinapakita ng progress bar kung ilan pang puwesto ang natitira. Kung puno na ang event at naka-enable ng iyong simbahan ang waitlist, maaari ka pa ring kumpletuhin ang pagpapatala para sumali sa waitlist -- tingnan ang [Pagsali sa Waitlist](#joining-a-waitlist) sa ibaba.
+Kung may limitasyon sa kapasidad ang event, ipinapakita ng progress bar kung ilan pang puwesto ang natitira. Bawat tao ay kumukuha ng isang puwesto. Kung mas malaki ang iyong grupo kaysa sa natitirang puwesto, tanggalin ang isang tao para magpatuloy; kapag may waitlist ang event, sabay-sabay na sasali ang buong grupo mo rito. Kung puno na ang event at naka-enable ng iyong simbahan ang waitlist, maaari ka pa ring kumpletuhin ang pagpapatala para sumali sa waitlist -- tingnan ang [Pagsali sa Waitlist](#joining-a-waitlist) sa ibaba.
 :::
 
 ## Hakbang 2: Magdagdag ng Mga Miyembro ng Pamilya {#step-2-add-family-members}

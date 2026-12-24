@@ -384,10 +384,17 @@ Chemin de base : `/membership/apiKeys`
 
 | Méthode | Chemin | Auth | Autorisation | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | Liste les clés de l'église, de la plus récente à la plus ancienne. Le condensé stocké n'est jamais renvoyé ; chaque entrée contient `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` et `createdAt`, ainsi que les `churchId`, `personId` et `userId` auxquels la clé est liée |
+| GET | `/` | JWT | Settings.Edit | Liste les clés de l'église, de la plus récente à la plus ancienne. Les clés des bornes d'enregistrement sont exclues. Le condensé stocké n'est jamais renvoyé ; chaque entrée contient `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` et `createdAt`, ainsi que les `churchId`, `personId` et `userId` auxquels la clé est liée |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }` : tous les noms de portée qu'une clé peut recevoir |
-| POST | `/` | JWT | Settings.Edit | Crée une clé liée à l'utilisateur, à la personne et à l'église de l'appelant. Corps : `{ name, scopes, expiresAt? }` (un seul objet, pas un tableau). `scopes` est un tableau ou une chaîne séparée par des espaces ou des virgules ; laisser la liste vide donne à la clé toutes les autorisations de l'appelant. La réponse est l'enregistrement de la clé plus `key`, la valeur brute `cak_<prefix>.<secret>`, renvoyée une seule fois. 400 pour un nom de portée inconnu |
+| POST | `/` | JWT | Settings.Edit | Crée une clé liée à l'utilisateur, à la personne et à l'église de l'appelant. Corps : `{ name, scopes, expiresAt? }` (un seul objet, pas un tableau). `scopes` est un tableau ou une chaîne séparée par des espaces ou des virgules ; laisser la liste vide donne à la clé toutes les autorisations de l'appelant. La réponse est l'enregistrement de la clé plus `key`, la valeur brute `cak_<prefix>.<secret>`, renvoyée une seule fois. `400` pour un nom de portée inconnu ; `403` lorsque l'identifiant qui fait la requête est lui-même limité et que la nouvelle clé aurait plus d'accès que lui |
+| GET | `/stations` | JWT | Settings.Edit | Les bornes d'enregistrement de l'église : `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | Enregistrer une borne d'enregistrement, ou renommer ou modifier une borne existante en envoyant son `id`. Corps : `{ id?, name, mode }`. La réponse d'une nouvelle borne inclut `key` (`b1s_<prefix>.<secret>`), renvoyée une seule fois. `400` pour un nom manquant ou trop long (60 caractères) ou un mode inconnu ; `403` lorsque l'identifiant de l'appelant est limité par des portées |
+| GET | `/station` | Station key | — | La borne à laquelle appartient la clé : `{ id, name, mode, churchId }`. `403` pour tout autre identifiant |
 | DELETE | `/:id` | JWT | Settings.Edit | Supprime une clé de l'église. Renvoie `{}`, que l'ID corresponde ou non à une clé |
+
+### Routes qui exigent une vraie connexion {#session-only-routes}
+
+Certaines routes de compte n'acceptent qu'un jeton issu d'une connexion B1 normale. Une clé API ou un jeton d'accès OAuth reçoit `403` avec `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, quelles que soient ses portées. Il s'agit de : modifier votre nom d'affichage, votre courriel ou votre mot de passe ; supprimer un compte ou se faire passer pour un compte ; configurer, désactiver ou réinitialiser la vérification en deux étapes ; choisir une église ou se faire passer pour une église ; et approuver une application OAuth ou un appareil. Un jeton OAuth ne peut pas non plus être échangé contre un jeton de connexion.
 
 ## Points de terminaison publics et authentifiés
 

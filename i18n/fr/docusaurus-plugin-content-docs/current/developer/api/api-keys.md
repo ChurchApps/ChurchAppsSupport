@@ -73,7 +73,7 @@ Si vous utiliserez la clé pour enregistrer des webhooks (par exemple pour une i
 
 ## Utiliser une clé {#using-a-key}
 
-Comme tout jeton bearer — chaque point de terminaison authentifié accepte les clés API exactement comme il accepte les JWT :
+Comme tout jeton bearer. Les points de terminaison authentifiés acceptent les clés API exactement comme ils acceptent les JWT, sauf pour les [routes de compte qui exigent une véritable connexion](./endpoints/authentication.md#session-only-routes), comme la modification d'un mot de passe ou l'approbation d'une application connectée :
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Une requête dont la clé ne dispose pas de périmètres suffisants renvoie **40
 
 ## Gérer les clés via l'API {#managing-keys-via-the-api}
 
-Tous les points de terminaison se trouvent sous le chemin `/membership/apiKeys` du module Membership et exigent un JWT (et non une clé API) d'un administrateur d'église disposant de **Modifier les paramètres**.
+Tous les points de terminaison se trouvent sous le chemin `/membership/apiKeys` du module Membership et exigent **Modifier les paramètres**. Une identification limitée par des portées ne peut pas créer une clé dotée de plus d'accès qu'elle n'en a elle-même (403).
 
 | Méthode et chemin | Rôle |
 |---|---|

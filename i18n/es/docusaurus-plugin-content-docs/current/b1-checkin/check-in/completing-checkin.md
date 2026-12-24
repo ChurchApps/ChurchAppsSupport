@@ -27,7 +27,9 @@ Una vez que haya revisado su hogar y realizado las asignaciones de grupo necesar
 
 Eso es todo. La asistencia de su familia ha quedado registrada.
 
-Si alguna de las personas que seleccionó ya se registró para este servicio hoy, primero aparece una ventana **Ya registrado** que las nombra. Toque **Registrar de nuevo** para guardar sus nuevas opciones de grupo, o **Cancelar** para volver a la pantalla del hogar.
+Si alguna de las personas que seleccionó ya se registró para este servicio hoy, primero aparece una ventana **Ya registrado** que las nombra. Toque **Registrar de nuevo** para guardar sus nuevas opciones de grupo, o **Cancelar** para volver a la pantalla del hogar. Registrar de nuevo actualiza el registro que ya tienen, en lugar de agregar un segundo.
+
+Un niño que ya fue recogido vuelve sin sala seleccionada. Si regresa, elija una sala para registrarlo de nuevo. El registro de entrada y la recogida anteriores siguen registrados.
 
 ## Salas llenas y proporciones de voluntarios {#full-rooms-and-volunteer-ratios}
 

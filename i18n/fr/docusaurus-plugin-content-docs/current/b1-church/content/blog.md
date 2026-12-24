@@ -15,7 +15,7 @@ La page Blog partage les nouvelles, les mises à jour et les méditations de vot
 <div class="prereqs">
 <h4>Avant de commencer</h4>
 
-- Aucune connexion n'est nécessaire pour lire les articles du blog. La page Blog est accessible à tous.
+- Aucune connexion n'est nécessaire pour lire les articles de blog publics. Votre église peut limiter un article aux membres ou au personnel ; [connectez-vous](../getting-started/logging-in.md) pour les voir.
 - Votre église doit avoir publié au moins un article. Jusque-là, la page Blog affiche « Aucun article pour le moment ».
 
 </div>

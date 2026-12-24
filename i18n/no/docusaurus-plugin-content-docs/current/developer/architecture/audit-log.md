@@ -58,9 +58,12 @@ Revisjonslogging er **på som standard for hvert endrende verb på hver rute**. 
 
 ### Sladding av hemmeligheter og størrelsesgrenser
 
-Før en `details`-nyttelast lagres, kjører `AuditLogHelper.capDetails()` `sanitizeValue()` over den:
+Før en `details`-nyttelast lagres, kjører `AuditLogHelper.capDetails()` `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) over den:
 
-- **Hemmelige nøkler slettes.** Ethvert felt hvis navn med små bokstaver står i `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, …), erstattes med `"[redacted]"`.
+- **Hemmelige nøkler slettes.** `isSensitiveName()` sammenligner feltnavn uten store/små bokstaver eller skilletegn, så `api_key`, `apiKey` og `API-KEY` er det samme feltet. Ethvert navn som inneholder en sensitiv del (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, …), som slutter på en kode som `authCode` eller `securityCode`, eller som er nøyaktig `pin`, `otp` eller `auth`, erstattes med `"[redacted]"`. Hvis du legger til et felt som holder en hemmelighet, gi det et navn som samsvarer med dette, eller utvid mønsteret.
+- **Hemmelige innstillinger slettes etter nøkkelen.** En innstillingsrad angir hemmeligheten i `keyName` og holder den i `value`, så `value` slettes når `keyName` er sensitiv.
+- **Kontoruter logger bare id-er.** Passord-, e-post- og MFA-ruter hopper over den automatiske raden og skriver sine egne sikkerhetsrader, slik at legitimasjon aldri når den generiske veien.
+- **Eldre rader ryddes.** Den nattlige `scrubCredentials()`-jobben bruker de samme reglene på rader skrevet før dem. Angre hopper over enhver `[redacted]`-verdi i stedet for å skrive den tilbake.
 - **Store skalarverdier fjernes.** Enhver `data:`-URI eller streng over 4 KB (base64-bilder, blobs) blir til `"[stripped]"`.
 - **For store rader kuttes.** Hvis den serialiserte JSON-en overstiger ca. 64 KB, erstattes hele nyttelasten med `{ truncated: true }`. Kuttede rader kan fortsatt vises -- men **kan ikke angres** (det finnes ingen før-/etterbilde å gjenopprette fra).
 

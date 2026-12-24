@@ -26,6 +26,7 @@ I-click ang iyong profile picture (o ang arrow sa tabi nito) sa kanang itaas. Ip
 - **Messages** at **Notifications**, bawat isa ay may sariling bilang ng hindi pa nababasa
 - **Edit Profile** -- binubuksan ng **Edit Account** ang iyong [profile](./profile/managing-profile.md), at binubuksan ng **Edit Church Profile** ang iyong directory profile sa B1 site ng iyong simbahan
 - **Theme Preferences** -- mga kulay na **Default**, **Classic** o **Custom**, at **Light Mode** o **Dark Mode**
+- **Open member app** -- binubuksan ang member app ng iyong simbahang B1, na naka-sign in na
 - **Logout**, **Switch App** (B1.Church o Lessons.church) at **Switch Church** (nakalista ang mga simbahang kinabibilangan ng iyong account)
 
 ## Mga Notification {#notifications}
@@ -49,6 +50,14 @@ Para basahin ang mga ito:
 4. I-click ang trash icon para burahin ang isang notification, o ang **Clear All** (at kumpirmahin) para burahin silang lahat.
 
 Kapag wala nang natitira, nakasulat sa listahan ang **No notifications -- You're all caught up!**
+
+### Push Notifications sa Device Na Ito {#push-notifications}
+
+Maaaring magpaalam ang B1 Admin sa iyong telepono, tablet, o computer tungkol sa mga task na naitalaga sa iyo, form submission, at event request, kahit sarado ito. Buksan ang **Edit Profile** > **Edit Account** at i-on ang **Push notifications** sa ilalim ng **Notifications on this device**.
+
+- Ang switch ay sumasaklaw lamang sa device na ginagamit mo, at kapag nag-sign out ka ay nao-off ito.
+- Sa iPhone o iPad, [i-install ang B1 Admin](./introduction.md#installing-b1-admin) sa iyong Home Screen muna, pagkatapos i-on ang switch mula roon.
+- Kung sinasabi ng page na naka-block ang notifications, payagan ang mga ito para sa B1 Admin sa mga setting ng iyong browser o device, pagkatapos i-reload.
 
 :::tip
 Kung paano ka naaabisuhan (push, email, bell sa app, o text) at ang quiet hours ay itinatakda sa iyong [Notification Preferences](../b1-church/getting-started/notification-preferences.md) sa B1 site ng iyong simbahan o sa B1 app.

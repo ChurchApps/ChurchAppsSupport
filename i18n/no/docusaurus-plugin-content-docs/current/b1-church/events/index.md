@@ -34,7 +34,7 @@ Når du åpner påmeldingssiden for et arrangement, avhenger det du ser av tidsp
 - **Åpen** -- Påmeldingsskjemaet vises, med en linje som viser hvor mange plasser som er fylt (for eksempel «4 / 50 plasser fylt») når arrangementet har en kapasitetsgrense.
 - **Påmelding ikke åpnet** -- Påmeldingsperioden har ikke startet ennå. Siden viser åpningsdatoen, for eksempel «Påmeldingen åpner 16. nov. 2026.» Kom tilbake da.
 - **Stengt** -- Siden sier «Påmelding ikke åpnet» og «Påmeldingen til dette arrangementet er stengt.» Påmeldingsfristen har gått ut.
-- **Fullt** -- Alle ledige plasser er tatt: «Dette arrangementet har nådd kapasiteten på 50.» (I medlemsportalen lyder overskriftene «Registration not open» og «Event is full».)
+- **Fullt** -- Hver person tar én plass, og alle ledige plasser er tatt: «Dette arrangementet har nådd kapasiteten på 50.» (I medlemsportalen lyder overskriftene «Registration not open» og «Event is full».)
 - **Påmelding utilgjengelig** -- Påmelding er slått av for arrangementet («Registration is not available for this event.»).
 
 :::tip

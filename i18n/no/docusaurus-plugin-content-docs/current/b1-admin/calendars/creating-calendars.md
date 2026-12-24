@@ -152,7 +152,7 @@ Du kan aktivere påmelding for ethvert kalenderarrangement, slik at medlemmer ka
 1. Klikk et eksisterende arrangement i kalenderen (opprett det først om nødvendig) og klikk **Administrer påmeldinger**. Arrangementets påmeldingsside åpnes. (Knappen **Slå på påmelding** på siden **Påmeldinger** tar deg til kalendrene dine for å velge et arrangement.)
 2. Klikk **Rediger innstillinger**, og slå deretter på **Aktiver påmelding** i kortet **Påmeldingsinnstillinger**.
 3. Konfigurer påmeldingsinnstillingene:
-   - **Kapasitet** (valgfritt) -- Angi et maksimalt antall påmeldinger. La stå tomt for ubegrenset.
+   - **Kapasitet** (valgfritt) -- Angi et maksimalt antall personer. Alle på en påmelding teller, så en familie på fire tar fire plasser. La stå tomt for ubegrenset.
    - **Påmelding åpner** -- Dato og klokkeslett da påmelding blir tilgjengelig.
    - **Påmelding stenger** -- Dato og klokkeslett da påmeldingen stenger.
    - **Merkelapper** -- Kommaseparerte etiketter (f.eks. "ungdom, retreat, vbs") for å kategorisere arrangementer som det kan meldes seg på.

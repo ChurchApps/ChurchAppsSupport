@@ -37,10 +37,11 @@ The transfer tool walks you through four steps: Source, Preview, Destination, an
 
 ## Step 1 - Choose Your Source
 
-Select where your data is coming from. There are seven options:
+Select where your data is coming from. There are eight options:
 
 - **B1 Database** — Pulls data directly from your existing B1 church. Useful for making a backup or converting your data to another format. You must be logged in to use this option.
-- **B1 Import Zip** — A zip file in B1's own format. This is primarily used to restore a previous B1 export. Loading a B1 Export Zip back into the **B1 Database** restores everything the export carries (see [Exporting Data](./exporting-data.md#full-data-export-from-settings)). If the file can't be read, the tool shows the error instead of starting over.
+- **B1 Backup** — The `.sqlite` file from a B1 Backup export. Loading it into the **B1 Database** restores what the backup holds, apart from recurring gifts (see [What the Backup Holds](./exporting-data.md#b1-backup-contents)). If the file is damaged or isn't a B1 backup, the tool says so and nothing is imported.
+- **B1 Import Zip** — A zip file of CSVs in B1's older format. Use it to restore an export made before backups became a single `.sqlite` file on December 23, 2026. These zips have no notes, campaigns, pledges, or recurring gifts.
 - **Breeze Import Zip** — A zip file containing exported files from Breeze ChMS.
 - **Planning Center Zip** — A zip or CSV file exported from Planning Center.
 - **Custom CSV / Excel** — Any CSV or Excel file containing people data. After uploading, you will map your columns to B1 fields before the import proceeds.
@@ -103,7 +104,9 @@ Open **Review and repair records** to fix problems without editing your file. Ch
 - For gifts whose donor isn't in the file, choose a person under **Assign all gifts for missing donor** to give those gifts to them.
 - **Reset review edits** undoes all of the above.
 
-To check the data will survive the trip, click **Test B1 archive**. The tool writes a B1 zip in your browser, reads it back, and reports any difference in counts or giving totals. Click **Download test archive** to keep that zip.
+For a very large church, each tab lists only the start of the records. All of them are still included in the transfer.
+
+To check the data will survive the trip, click **Test B1 backup**. The tool writes a B1 backup file in your browser, reads it back, and reports any difference in counts or giving totals. Click **Download test backup** to keep that file.
 
 Review this carefully before proceeding. If something looks wrong, click **Start Over** and correct your source file.
 
@@ -111,10 +114,10 @@ Review this carefully before proceeding. If something looks wrong, click **Start
 
 ## Step 3 - Choose Your Destination
 
-Select where you want the data to go:
+Under **Data to include**, uncheck anything you don't want to transfer: **People & Households**, **Groups & Members**, **Attendance**, **Donations**, or **Forms & Submissions**. Then, under **Send it to**, select where you want the data to go:
 
 - **B1 Database** — Imports directly into your church's B1 database. After selecting this, the tool checks your current B1 records and shows **Review changes to** your church's name (see [Reviewing Matches with Existing People](#reviewing-matches)), then a final count of records to be added. Click **Start Transfer** to confirm.
-- **B1 Export Zip** — Downloads your data as a B1-format zip file that can be restored later with **B1 Import Zip**. Good for backups.
+- **B1 Backup** — Downloads your data, photos included, as one `.sqlite` file that can be restored later. The file is not encrypted, so keep it private. See [Exporting Data](./exporting-data.md#full-data-export-from-settings).
 - **Breeze Export Zip** — Converts your data to Breeze format.
 - **Planning Center Zip** — Converts your data to Planning Center format.
 - **Tithe.ly Export** and **CCB / Pushpay Export** — Convert your data to the format those systems use.
@@ -145,17 +148,18 @@ The tool processes the transfer and shows progress for each step:
 - Campuses, Services, and Times
 - People
 - Photos
+- Notes
 - Groups and Group Members
-- Donations
+- Donations, Campaigns, and Pledges
 - Attendance
 - Forms, Questions, Answers, and Form Submissions
 - Custom Fields (when you mapped any Custom Field columns)
-- Compressing (for zip file destinations only)
+- Finishing the file or Compressing (when the destination is a file)
 
-When the destination is **B1 Database**, the progress card is titled **Import Progress** and finishes with **Import Complete!** (or **Import Completed with Errors**). For zip file destinations, the same messages say **Export**.
+When the destination is **B1 Database**, the progress card is titled **Import Progress** and finishes with **Import Complete!** (or **Import Completed with Errors**). For file destinations, the same messages say **Export**.
 
 :::info
-When restoring a **B1 Import Zip**, records that point at something no longer in the file are skipped rather than stopping the import: group memberships for people or groups that aren't in the zip, attendance for deleted groups or people, and links between groups and deleted service times. Attendance sessions that were never tied to a service time are still restored. Likewise, when exporting, a photo that can't be downloaded or read is left out so the **Photos** step keeps going.
+When restoring a **B1 Backup** or **B1 Import Zip**, records that point at something no longer in the file are skipped rather than stopping the import: group memberships for people or groups that aren't in the file, attendance for deleted groups or people, and links between groups and deleted service times. Attendance sessions that were never tied to a service time are still restored. Likewise, when exporting, a photo that can't be downloaded or read is left out so the **Photos** step keeps going.
 :::
 
 After an import into the **B1 Database** finishes, **Verify the transfer** compares what is now in B1 with what was there before and what you selected. Click **Check database counts** to see the expected and current count for each kind of record and the giving totals by currency, year, donor, fund, batch, and status. A green result means counts, relationships, and giving totals agree; otherwise review the differences before changing anything else. **Download count report** saves the comparison as a JSON file; it includes record IDs and giving totals, so keep it private.
@@ -223,7 +227,7 @@ Once the transfer is complete, take a few minutes to verify your data:
 
 1. Browse the [People](../people/adding-people.md) page and spot-check a few profiles.
 2. Confirm that names, emails, phone numbers, and addresses came through correctly.
-3. Check that household connections are intact. Each person's household role (Head, Spouse, Child, or Other) is carried over when the source has one: the **householdRole** column in a B1 Import Zip, **Family Role** in Breeze or Tithe.ly, **Family Position** in CCB / Pushpay, and the column you map to **Household Role** in a Custom CSV / Excel file. Roles such as "Head of Household", "Primary", "Wife", or "Son" are converted to the matching B1 role. People without a role in the file are set to **Other**, except that a child marked as one in the export stays a child; you can change a role from the person's household on the [People](../people/adding-people.md#managing-households) page.
+3. Check that household connections are intact. Each person's household role (Head, Spouse, Child, or Other) is carried over when the source has one: a B1 Backup, the **householdRole** column in a B1 Import Zip, **Family Role** in Breeze or Tithe.ly, **Family Position** in CCB / Pushpay, and the column you map to **Household Role** in a Custom CSV / Excel file. Roles such as "Head of Household", "Primary", "Wife", or "Son" are converted to the matching B1 role. People without a role in the file are set to **Other**, except that a child marked as one in the export stays a child; you can change a role from the person's household on the [People](../people/adding-people.md#managing-households) page.
 4. Review any imported groups and giving records.
 
 If you notice issues, you can edit individual profiles from the People page. You can also run the transfer tool again to [export your data](exporting-data.md) as a backup.

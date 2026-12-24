@@ -79,7 +79,7 @@ WorshipCommons는 별도의 설치 없이 브라우저에서 바로 노래 가�
 
 ## B1에 WorshipCommons 노래 추가하기
 
-교회에서 B1 Admin으로 예배를 계획한다면 아무것도 다운로드할 필요가 없습니다. WorshipCommons의 주일 예배용 노래는 B1 Admin의 노래 검색에서 **WorshipCommons — free**(WorshipCommons — 무료) 항목으로 나타납니다. 하나를 클릭하면 WorshipCommons 페이지와 연결된 상태로 노래 라이브러리에 추가됩니다.
+교회에서 B1 Admin으로 예배를 계획한다면 아무것도 다운로드할 필요가 없습니다. 게시된 WorshipCommons 찬양은 B1 Admin의 찬양 검색에서 **WorshipCommons — free**(WorshipCommons — 무료) 항목으로 나타납니다. 하나를 클릭하면 가사와 코드를 포함하여 WorshipCommons 페이지와 연결된 상태로 찬양 라이브러리에 추가됩니다.
 
 단계는 [B1 Admin의 노래](../b1-admin/serving/songs.md#free-songs-from-worshipcommons)를 참고하세요.
 

@@ -176,9 +176,26 @@ Stripe-import (`B1Admin/src/donations/StripeImportPage.tsx`) fyller inn gaver gj
 Oppgjorte betalinger og endringer i abonnementstilstand kommer til `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`). Behandlingen er bevisst idempotent:
 
 1. **Verifiser** — `GatewayService.verifyWebhook` delegerer til leverandørens signatursjekk; en mislykket signatur returnerer 401. Hendelser som ikke trenger behandling avsluttes med 200.
-2. **Dedupliser hendelsen** — `EventLogRepo.loadByProviderId` hopper over en webhook som allerede er registrert i `eventLogs`.
+2. **Dedupliser hendelsen** — `EventLogRepo.loadByProviderId` hopper over en webhook som allerede er registrert i `eventLogs`. Hendelsen registreres sist, etter at arbeidet er gjort, slik at en levering som feiler underveis, blir forsøkt på nytt av leverandøren i stedet for å bli hoppet over. Rader som skrives underveis, bruker deterministiske id-er, så forsøket på nytt kan ikke lagre gaven to ganger.
 3. **Dedupliser gaven** — før noe opprettes, sjekkes `DonationRepo.loadByTransactionId` mot alle kandidat-ID-er nyttelasten kan bære. Dette absorberer duplikatleveranser, flertrinns ACH-hendelser (pending → settled), og tilfellet der `/donate/charge` allerede har logget gaven optimistisk.
-4. **Bruk** — leverandørens `classifyWebhookEvent(eventType)` sier hva hendelsen betyr (`donation` pending/complete/refunded, `cancel-subscription`, eller `ignore`); fullførte betalinger oppretter en `complete`-gave (eller forfremmer en eksisterende `pending`- eller `failed`-gave), ACH-lignende hendelser havner som `pending` til oppgjør, en mislykket abonnementsfaktura (Stripe `invoice.payment_failed`) oppretter en `failed`-gave nøklet på faktura-ID-en, avbestillingshendelser sletter den lokale `subscriptions`-raden, og refusjonshendelser markerer den tilhørende gaven som `refunded`. For Stripe klassifiseres både `charge.refunded` og `charge.dispute.closed` som refusjon; `verifyWebhookSignature` dropper en lukket tvist med mindre statusen er `lost`, og gaven matches etter betalingsintensjon eller tvistens `charge`-ID innenfor webhookens menighet (en ukjent belastning er en no-op, aldri en ny rad). `charge.dispute.closed` står i `StripeHelper.webhookEvents`, så endepunkter opprettet før den må lagre gatewayen på nytt, eller kjøre `tools/manual/stripe-webhook-events.ts --apply`. Kontrolleren inspiserer aldri leverandørspesifikke hendelsesnavn.
+4. **Bruk** — leverandørens `classifyWebhookEvent(eventType)` sier hva hendelsen betyr (`donation` pending/complete/refunded, `cancel-subscription`, eller `ignore`); fullførte betalinger oppretter en `complete`-gave (eller forfremmer en eksisterende `pending`- eller `failed`-gave), ACH-lignende hendelser havner som `pending` til oppgjør, en mislykket abonnementsfaktura (Stripe `invoice.payment_failed`) oppretter en `failed`-gave nøklet på faktura-ID-en, avbestillingshendelser sletter den lokale `subscriptions`-raden, og refusjonshendelser oppdaterer den tilhørende gaven (se [Refusjoner](#refunds)). For Stripe klassifiseres både `charge.refunded` og `charge.dispute.closed` som refusjon; `verifyWebhookSignature` dropper en lukket tvist med mindre statusen er `lost`, og gaven matches etter betalingsintensjon eller tvistens `charge`-ID innenfor webhookens menighet (en ukjent belastning er en no-op, aldri en ny rad). `charge.dispute.closed` står i `StripeHelper.webhookEvents`, så endepunkter opprettet før den må lagre gatewayen på nytt, eller kjøre `tools/manual/stripe-webhook-events.ts --apply`. Kontrolleren inspiserer aldri leverandørspesifikke hendelsesnavn.
+
+### Refusjoner {#refunds}
+
+Refusjoner kan startes i B1 Admin eller i leverandørens egen dashbord. Uansett hvor, bringer `DonationRepo.applyRefund` gaven i samsvar med det leverandøren rapporterer: en full refusjon setter `status` til `refunded`; en delvis refusjon senker `amount` til det som er igjen, og legger til negative `fundDonations`-rader, slik at hvert fond bærer sin andel.
+
+| Leverandør | Hendelse |
+|----------|-------|
+| Stripe | `charge.refunded`, og `charge.dispute.closed` når tvisten er tapt |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (gatewayer lagret før disse ble lagt til, må lagres på nytt for å abonnere) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | Bare en annullering før oppgjør (`transaction.void.success`, slått på i forhandlerportalen). Refusjoner etter oppgjør kommer ikke inn og registreres manuelt |
+
+Registreringsbetalinger er merket som slike og krediteres registreringen (se [Registreringer](./registrations.md)); webhooken fører dem aldri som gaver.
+
+### Gavedatoer {#gift-dates}
+
+`donationDate` for en nettgave er kalenderdagen i kirken, fra `ChurchDateHelper.toChurchDate`: kirkens egen sone, deretter den første campusens, deretter New York. En kirke utenfor Amerika uten sone satt (eller bare standarden New York) får datoen i UTC, siden New York ville datert en morgengave til dagen før.
 
 ### Mislykkede gjentakende gaver og purring
 

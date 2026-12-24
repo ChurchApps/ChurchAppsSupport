@@ -38,7 +38,7 @@ Stellen Sie ein iPad oder Android-Tablet in Ihrem Foyer oder Empfangsbereich auf
 - **Automatische Anmeldung** — Nach der ersten Anmeldung merkt sich die App Ihre Anmeldung und öffnet bei späteren Starts direkt den Gottesdienst-Bildschirm.
 - **Unterstützung mehrerer Kirchen** — Wenn Ihr Konto mit mehr als einer Kirche verknüpft ist, können Sie auswählen, bei welcher Kirche eingecheckt werden soll.
 - **Kirchen-Branding und Ruhebildschirm** — Die App zeigt das Logo und die Farben Ihrer Kirche, ein optionales Hintergrundbild und eine Diashow als Bildschirmschoner, wenn der Kiosk im Leerlauf ist.
-- **Zwölf Sprachen** — Der Kiosk folgt der Spracheinstellung des Tablets.
+- **Sechzehn Sprachen** — Der Kiosk folgt der Spracheinstellung des Tablets.
 
 ## Dokumentationsbereiche
 

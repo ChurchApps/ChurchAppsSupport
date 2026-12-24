@@ -84,15 +84,15 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 
 ## 第 5 步：准备硬件 {#step-5-get-your-hardware}
 
-你需要一台作为签到亭的平板电脑，以及可选的 Brother 标签打印机用于打印姓名牌。
+您需要一台平板电脑作为签到亭，并可选择一台网络标签打印机用于打印姓名牌。
 
 至少需要：
 - **一台 iPad、Android 或 Amazon Fire 平板**——参见[推荐平板](../attendance/check-in.md#recommended-hardware)
-- **一台 Brother 标签打印机**——推荐 QL-1110NWB，它支持蓝牙和 WiFi
-- **Brother DK-1201 标签纸**（1-1/7" x 3-1/2"）
+- **一台可连接网络的标签打印机** —— 例如 Brother QL 系列（如 QL-1110NWB），或 Zebra 网络标签打印机
+- **标签纸** —— Brother 打印机使用 Brother DK-1201（1.1" x 3.5"），Zebra 打印机使用 1.1" x 3.5" 标签纸
 
 :::warning
-只有 Brother 标签打印机与 B1 Checkin 应用兼容。其他品牌的打印机无法使用。
+B1 Checkin 应用只会打印到与平板电脑位于同一网络的 Brother QL 和 Zebra 打印机。仅支持 USB 或仅支持蓝牙的打印机无法使用。请参阅[打印机设置](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)。
 :::
 
 ## 第 6 步：进行测试签到 {#step-6-run-a-test-check-in}

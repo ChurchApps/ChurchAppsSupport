@@ -53,6 +53,7 @@ FreePlay lädt den aktuellen Plan auch im Hintergrund jedes Mal, wenn die App st
 
 ## Wenn der Plan nicht lädt
 
+- Wenn der Fernseher bereits einen gespeicherten Plan hat, bietet er diesen mit dem Hinweis **Couldn't check for a newer plan. This is the one saved on this TV.** an.
 - **Der Plan konnte nicht geladen werden** mit **Stellen Sie sicher, dass für diesen Plantyp ein Plan geplant ist** bedeutet, dass B1 Admin für diesen Plantyp keinen aktuellen Plan hat. Planen Sie einen, und wählen Sie dann **Erneut versuchen**.
 - **Sie sind offline** (**Internetzugang ist derzeit nicht verfügbar**) bedeutet, dass der Fernseher das Internet nicht erreichen kann. Wenn der Plan zuvor heruntergeladen wurde, drücken Sie **Heruntergeladene Inhalte abspielen**, um ihn trotzdem abzuspielen. Siehe [FreePlay Fehlerbehebung](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

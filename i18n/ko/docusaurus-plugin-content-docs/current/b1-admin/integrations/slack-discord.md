@@ -96,6 +96,10 @@ Discord URL 끝에 `/slack`을 붙일 **필요가 없습니다**. B1은 Slack �
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 헌금 처리 완료: Jordan Rivera의 $50.00 |
+| `donation.refunded` | ↩️ 헌금 환불: Jordan Rivera의 $50.00 |
+| `subscription.created` | 🔁 새 정기 헌금: Jordan Rivera의 $50.00 |
+| `subscription.cancelled` | 🔁 Jordan Rivera의 정기 헌금 중단 |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

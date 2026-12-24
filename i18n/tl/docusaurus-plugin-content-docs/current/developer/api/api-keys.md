@@ -73,7 +73,7 @@ Kung gagamitin mo ang key para magrehistro ng webhook (halimbawa, para sa integr
 
 ## Paggamit ng Key {#using-a-key}
 
-Pareho ito sa anumang bearer token -- tinatanggap ng bawat naka-authenticate na endpoint ang mga API key gaya ng pagtanggap nito sa mga JWT:
+Pareho ito sa anumang bearer token. Tinatanggap ng mga naka-authenticate na endpoint ang mga API key gaya ng pagtanggap nito sa mga JWT, maliban sa [mga account route na nangangailangan ng tunay na sign-in](./endpoints/authentication.md#session-only-routes), gaya ng pagpalit ng password o pag-apruba ng connected app:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Ang request na may key na kulang sa scope ay tutugon ng **403 Forbidden** na may
 
 ## Pamamahala ng Mga Key sa Pamamagitan ng API {#managing-keys-via-the-api}
 
-Lahat ng endpoint ay nasa path na `/membership/apiKeys` ng Membership module at nangangailangan ng JWT (hindi API key) mula sa admin ng simbahan na may **Edit Settings**.
+Lahat ng endpoint ay nasa path na `/membership/apiKeys` ng Membership module at nangangailangan ng **Edit Settings**. Ang credential na nilimitahan ng scopes ay hindi makakagawa ng key na may higit na access kaysa sa sarili nitong access (403).
 
 | Method at Path | Layunin |
 |---|---|

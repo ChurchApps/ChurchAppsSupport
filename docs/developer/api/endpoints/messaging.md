@@ -333,7 +333,8 @@ Manages SMS texting providers, group text messaging, and delivery tracking.
 | GET | `/sent` | JWT | `texting.send` | Load all sent text message records for the church |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Load a sent text with per-recipient delivery logs |
 | POST | `/providers` | JWT | `texting.send` | Save texting providers (batch). Encrypts API credentials |
-| POST | `/send` | JWT | `texting.send` | Send an SMS to the eligible members of a group, or to specific people. Body: `{ groupId, message }` or `{ personIds, message }` (`groupId` is used when both are sent). Merge fields (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) are resolved per recipient. `400` when the body is incomplete, the church has no enabled texting provider, there are no eligible recipients, or every send fails for lack of credits (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Send an SMS to the eligible members of a group, or to specific people. Body: `{ groupId, message }` or `{ personIds, message }` (`groupId` is used when both are sent). Merge fields (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) are resolved per recipient. Sending continues in the background when it takes more than about 10 seconds (see [Sends that take longer](#sends-that-take-longer)). `400` when the body is incomplete, the church has no enabled texting provider, there are no eligible recipients, or every send fails for lack of credits (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Progress of a group text, in the same shape as the `/send` response. `404` for an unknown job |
 | POST | `/sendPerson` | JWT | `texting.send` | Send an SMS to a single person. Body: `{ personId, message, personName? }`. The text goes to the mobile phone on the person's record; a `phoneNumber` in the body is ignored. Merge fields are resolved, and the resolved text is what gets logged. Returns `{ recipientCount, successCount, failCount }`, plus `error` (still `200`) when the provider fails to send. `404` when the person is not found; `400` when `personId` or `message` is missing, the person has no mobile phone or has opted out of texts, the church has no enabled texting provider, or it is out of credits (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Delete a texting provider |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Sends that take longer {#sends-that-take-longer}
+
+This applies to `POST /messaging/texting/send` and `POST /messaging/emailTemplates/send`. The request sends for about 10 seconds and then answers. If `finished` is `false`, `pendingCount` people are still waiting and a one-minute timer sends the rest; poll `GET /send/:jobId` under the same base path for progress. Do not call `/send` again.
+
+Pass a `sendKey` (16 to 64 letters, digits, `-`, or `_`), new for each message, to make retries safe. A second request with the same key returns the first job's progress instead of sending again.
 
 ## Email Templates
 
@@ -373,10 +384,11 @@ Manages reusable email templates and sending templated emails to groups.
 | GET | `/mergeFields` | JWT | — | List the merge fields a template can use: `[{ key, label }]`, for example `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | The church's group email status: `{ approved, paused, remaining, requested }`. B1Admin's Send Email dialog and the workflow **Send Email** action use it to warn when email won't go out |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Ask support to approve the church for group email (at most once per church per week) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Preview email delivery for a group (eligible recipient count, members with no email) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Preview email delivery to specific people. Body: `{ personIds }`. Returns `{ totalMembers, eligibleCount, noEmailCount }`. Nothing is sent |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Preview email delivery for a group (eligible recipient count, members with no email, and `optedOutCount`, members who unsubscribed from group email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Preview email delivery to specific people. Body: `{ personIds }`. Returns `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Nothing is sent |
 | POST | `/` | JWT | `groupMembers.edit` | Create or update email templates (batch) |
-| POST | `/send` | JWT | `groupMembers.edit` | Send a templated email to the members of a group, or to specific people. Body: `{ subject, htmlContent, groupId }` or `{ subject, htmlContent, personIds }` (`groupId` is used when both are sent), plus optional `sendCopy` to email the sender a copy; the response then includes `copySent` (true or false) once at least one email went out. `400` when `subject` or `htmlContent` is missing, neither `groupId` nor `personIds` is sent, or no recipient has an email address. `403` with `code: "emailNotApproved"` when the church has not been approved for group email. `429` with `code: "emailPaused"` when group email is paused for the church, and `429` when the send would exceed the church's current sending limit |
+| POST | `/send` | JWT | `groupMembers.edit` | Send a templated email to the members of a group, or to specific people. Body: `{ subject, htmlContent, groupId }` or `{ subject, htmlContent, personIds }` (`groupId` is used when both are sent), plus optional `sendCopy` to email the sender a copy; the response then includes `copySent` (true or false) once at least one email went out. `400` when `subject` or `htmlContent` is missing, neither `groupId` nor `personIds` is sent, no recipient has an email address, or everyone with one has unsubscribed from group email. Sending continues in the background when it takes more than about 10 seconds (see [Sends that take longer](#sends-that-take-longer)). `403` with `code: "emailNotApproved"` when the church has not been approved for group email. `429` with `code: "emailPaused"` when group email is paused for the church, and `429` when the send would exceed the church's current sending limit |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Progress of a group email, in the same shape as the `/send` response. `404` for an unknown job |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Delete an email template. The `churchId` segment is required in the path but not used: the template is deleted from the caller's own church |
 
 ### Example: Send Email to Group
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Supported merge fields:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Unsubscribe
+
+Base path: `/messaging/unsubscribe`
+
+The pages behind the **Unsubscribe** link in group email. The signed token in the path is the authorization and does not expire. Only the recipient's **Group Email** preference changes, along with that of anyone in the church who shares their email address.
+
+| Method | Path | Auth | Permission | Description |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | An HTML page that asks the person to confirm. Changes nothing, because mail scanners open every link. `400` for an invalid token |
+| POST | `/:churchId/:personId/:token` | Public | — | Unsubscribe, or subscribe again with `?action=subscribe`. Returns an HTML page. Mail apps call this for their own one-click Unsubscribe button (RFC 8058) |
 
 ## Blocked IPs
 

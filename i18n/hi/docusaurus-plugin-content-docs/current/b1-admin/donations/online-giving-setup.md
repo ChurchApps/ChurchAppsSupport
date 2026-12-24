@@ -69,7 +69,7 @@ Google Pay के लिए कोई सेटअप नहीं चाहि�
 
 जब Stripe या Kingdom Funding पर कोई आवर्ती उपहार विफल होता है (उदाहरण के लिए, समाप्त या अस्वीकृत कार्ड), तो विफल चार्ज **Donations > Failed Gifts** के अंतर्गत दाता, राशि, तारीख और गेटवे द्वारा दिए गए कारण के साथ दिखता है। जब दाता अपनी भुगतान विधि अपडेट कर ले, तब चार्ज फिर से प्रयास करने के लिए **Retry** पर क्लिक करें।
 
-जब चार्ज विफल होता है, तो B1 दाता को भी ईमेल करता है, और यदि भुगतान अब भी नहीं हुआ तो तीन और सात दिन बाद फिर, उस लिंक के साथ जिससे वे B1.church पर अपनी भुगतान विधि अपडेट कर सकें। पेज, ईमेल, और Batches पेज पर **Failed events** पैनल के लिए [Failed Recurring Gifts](failed-gifts.md) देखें।
+जब चार्ज विफल होता है, तो B1 दाता को भी ईमेल करता है, और यदि भुगतान अब भी नहीं हुआ तो तीन और सात दिन बाद फिर, उस लिंक के साथ जिससे वे B1.church पर अपनी भुगतान विधि अपडेट कर सकें। पेज, ईमेल, और Batches पेज पर **Failed events** पैनल के लिए [Failed Gifts](failed-gifts.md) देखें।
 
 :::info
 यदि आपके चर्च ने Stripe इस सुविधा से पहले सेट किया था, तो **Settings** > **Giving** खोलें, edit पर क्लिक करें, और एक बार **Save** करें। इससे Stripe webhook रिफ़्रेश होता है ताकि विफल चार्ज B1 को रिपोर्ट हों। Kingdom Funding पर जाँचें कि Kingdom Funding control panel का webhook केवल सफल नहीं, विफल लेनदेन भी भेजता है।
@@ -141,7 +141,7 @@ Stripe हर बार दान मिलने पर एक ईमेल स
 B1 दाता को अपने स्वयं के ईमेल भेजता है, आपके चर्च के नाम से और ऊपर आपके **Light Background Logo** के साथ, इसलिए ऑनलाइन उपहारों के लिए आपको अलग रसीद प्रक्रिया की ज़रूरत नहीं है:
 
 - **Thank You For Donating** -- जैसे ही एकबारगी उपहार सफल होता है या आवर्ती उपहार सेट होता है, दान पर दिए गए ईमेल पते पर भेजा जाता है। इसमें हर **Fund** और **Amount** सूचीबद्ध होता है; जब दाता ने प्रोसेसिंग शुल्क स्वयं दिया हो, तो इसमें एक **Transaction Fee** पंक्ति और **Total** जुड़ता है। आवर्ती उपहार के लिए इसमें **Interval** और शुरू होने की तारीख भी दिखती है, और B1.church पर दाता के Giving पेज का "Modify your subscription here!" लिंक होता है। अनाम दाताओं को भी यह मिलता है, क्योंकि वे फिर भी ईमेल दर्ज करते हैं।
-- **Your Recurring Donation Needs Attention** और **Your Recurring Donation Was Canceled** -- जब आवर्ती चार्ज विफल होता है और यदि Stripe अंततः शेड्यूल रद्द कर देता है, तब भेजे जाते हैं। देखें [Failed Recurring Gifts](failed-gifts.md#what-the-donor-receives)।
+- **Your Recurring Donation Needs Attention** और **Your Recurring Donation Was Canceled** -- जब आवर्ती चार्ज विफल होता है और यदि Stripe अंततः शेड्यूल रद्द कर देता है, तब भेजे जाते हैं। देखें [Failed Gifts](failed-gifts.md#what-the-donor-receives)।
 
 बैच में हाथ से दर्ज किए गए उपहार कोई ईमेल नहीं भेजते; यदि दाता चाहे तो उनके लिए [receipt](recording-donations.md#printing-a-receipt-for-one-gift) प्रिंट करें। दाताओं को अपने शब्दों में धन्यवाद देने के लिए, ईमेल टेम्पलेट के साथ **Donation · Created** [workflow](../serving/workflows.md#triggers) उपयोग करें।
 

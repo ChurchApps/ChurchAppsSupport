@@ -333,7 +333,8 @@ Pinamamahalaan ang mga SMS texting provider, group text messaging, at pagsubayba
 | GET | `/sent` | JWT | `texting.send` | I-load ang lahat ng naipadalang text message record ng simbahan |
 | GET | `/sent/:id/details` | JWT | `texting.send` | I-load ang naipadalang text kasama ang delivery log bawat tatanggap |
 | POST | `/providers` | JWT | `texting.send` | I-save ang mga texting provider (batch). Nag-e-encrypt ng API credential |
-| POST | `/send` | JWT | `texting.send` | Magpadala ng SMS sa mga eligible na miyembro ng grupo, o sa mga partikular na tao. Body: `{ groupId, message }` o `{ personIds, message }` (ginagamit ang `groupId` kapag pareho ang ipinadala). Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap. `400` kapag hindi kumpleto ang body, walang naka-enable na texting provider ang simbahan, walang eligible na tatanggap, o pumalya ang lahat ng pagpapadala dahil sa kakulangan ng credit (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Magpadala ng SMS sa mga eligible na miyembro ng grupo, o sa mga partikular na tao. Body: `{ groupId, message }` o `{ personIds, message }` (ginagamit ang `groupId` kapag pareho ang ipinadala). Ang mga merge field (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) ay nireresolba bawat tatanggap. Nagpapatuloy ang pagpapadala sa background kapag lumampas ito sa humigit-kumulang 10 segundo (tingnan ang [Mga pagpapadalang tumatagal](#sends-that-take-longer)). `400` kapag kulang ang body, walang naka-enable na texting provider ang simbahan, walang eligible na tatanggap, o pumalya ang lahat ng pagpapadala dahil sa kakulangan ng credit (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Progress ng group text, sa parehong hugis ng response ng `/send`. `404` para sa hindi kilalang job |
 | POST | `/sendPerson` | JWT | `texting.send` | Magpadala ng SMS sa iisang tao. Body: `{ personId, message, personName? }`. Ang text ay napupunta sa mobile phone sa record ng tao; hindi pinapansin ang `phoneNumber` sa body. Nireresolba ang mga merge field, at ang nireresolbang teksto ang naitatala. Nagbabalik ng `{ recipientCount, successCount, failCount }`, kasama ang `error` (nananatiling `200`) kapag pumalya ang provider sa pagpapadala. `404` kapag hindi nahanap ang tao; `400` kapag kulang ang `personId` o `message`, walang mobile phone ang tao o nag-opt out sa mga text, walang naka-enable na texting provider ang simbahan, o kulang ito sa credit (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Burahin ang isang texting provider |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Mga pagpapadalang tumatagal {#sends-that-take-longer}
+
+Nalalapat ito sa `POST /messaging/texting/send` at `POST /messaging/emailTemplates/send`. Nagpapadala ang request nang mga 10 segundo at pagkatapos ay sumasagot. Kung `false` ang `finished`, may `pendingCount` na taong naghihintay pa at isang one-minute timer ang magpapadala ng natitira; i-poll ang `GET /send/:jobId` sa ilalim ng parehong base path para sa progress. Huwag nang tawagin muli ang `/send`.
+
+Magpasa ng `sendKey` (16 hanggang 64 na letra, digit, `-`, o `_`), bago para sa bawat mensahe, para ligtas ang mga retry. Ang pangalawang request na may parehong key ay nagbabalik ng progress ng unang job sa halip na magpadala muli.
 
 ## Mga Email Template {#email-templates}
 
@@ -373,10 +384,11 @@ Pinamamahalaan ang mga magagamit-muling email template at pagpapadala ng templat
 | GET | `/mergeFields` | JWT | — | Ilista ang mga merge field na magagamit ng template: `[{ key, label }]`, halimbawa `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Ang status ng group email ng simbahan: `{ approved, paused, remaining, requested }`. Ginagamit ng dialog na Send Email ng B1Admin at ng aksyong workflow na **Send Email** para magbabala kapag hindi makakalabas ang email |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Humiling sa support na aprubahan ang simbahan para sa group email (hanggang isang beses lamang bawat simbahan kada linggo) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa isang grupo (bilang ng eligible na tatanggap, mga miyembrong walang email) |
-| POST | `/preview` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa mga partikular na tao. Body: `{ personIds }`. Nagbabalik ng `{ totalMembers, eligibleCount, noEmailCount }`. Walang ipinapadala |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa isang grupo (bilang ng eligible na tatanggap, mga miyembrong walang email, at `optedOutCount`, ang mga miyembrong nag-unsubscribe sa group email) |
+| POST | `/preview` | JWT | `groupMembers.edit` | I-preview ang paghahatid ng email sa mga partikular na tao. Body: `{ personIds }`. Nagbabalik ng `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Walang ipinapadala |
 | POST | `/` | JWT | `groupMembers.edit` | Gumawa o mag-update ng mga email template (batch) |
-| POST | `/send` | JWT | `groupMembers.edit` | Magpadala ng templated na email sa mga miyembro ng grupo, o sa mga partikular na tao. Body: `{ subject, htmlContent, groupId }` o `{ subject, htmlContent, personIds }` (ginagamit ang `groupId` kapag pareho ang ipinadala), kasama ang opsyonal na `sendCopy` para padalhan ng kopya ang nagpadala; kasama na sa response ang `copySent` (true o false) kapag hindi bababa sa isang email ang naipadala. `400` kapag kulang ang `subject` o `htmlContent`, walang ipinadalang `groupId` o `personIds`, o walang tatanggap na may email address. `403` na may `code: "emailNotApproved"` kapag hindi pa naaprubahan ang simbahan para sa group email. `429` na may `code: "emailPaused"` kapag naka-pause ang group email para sa simbahan, at `429` kapag lalampas ang pagpapadala sa kasalukuyang limitasyon ng pagpapadala ng simbahan |
+| POST | `/send` | JWT | `groupMembers.edit` | Magpadala ng templated na email sa mga miyembro ng grupo, o sa mga partikular na tao. Body: `{ subject, htmlContent, groupId }` o `{ subject, htmlContent, personIds }` (ginagamit ang `groupId` kapag pareho ang ipinadala), kasama ang opsyonal na `sendCopy` para padalhan ng kopya ang nagpadala; kasama na sa response ang `copySent` (true o false) kapag hindi bababa sa isang email ang naipadala. `400` kapag kulang ang `subject` o `htmlContent`, walang ipinadalang `groupId` o `personIds`, walang tatanggap na may email address, o lahat ng may email ay nag-unsubscribe na sa group email. Nagpapatuloy ang pagpapadala sa background kapag lumampas ito sa humigit-kumulang 10 segundo (tingnan ang [Mga pagpapadalang tumatagal](#sends-that-take-longer)). `403` na may `code: "emailNotApproved"` kapag hindi pa naaprubahan ang simbahan para sa group email. `429` na may `code: "emailPaused"` kapag naka-pause ang group email para sa simbahan, at `429` kapag lalampas ang pagpapadala sa kasalukuyang limitasyon ng pagpapadala ng simbahan |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Progress ng group email, sa parehong hugis ng response ng `/send`. `404` para sa hindi kilalang job |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Burahin ang isang email template. Kailangan ang segment na `churchId` sa path pero hindi ito ginagamit: ang template ay binubura sa sarili mong simbahan ng tumatawag |
 
 ### Halimbawa: Pagpapadala ng Email sa Grupo {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Mga suportadong merge field:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Unsubscribe {#unsubscribe}
+
+Base path: `/messaging/unsubscribe`
+
+Ang mga pahinang nasa likod ng **Unsubscribe** link sa group email. Ang naka-sign na token sa path ang awtorisasyon at hindi nag-e-expire. Tanging ang **Group Email** preference ng tatanggap ang nagbabago, kasama ang sa sinumang nasa simbahan na nagbabahagi ng kanilang email address.
+
+| Paraan | Path | Auth | Permission | Paglalarawan |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | Isang HTML page na humihiling sa tao na kumpirmahin. Walang binabago, dahil binubuksan ng mga mail scanner ang bawat link. `400` para sa di-wastong token |
+| POST | `/:churchId/:personId/:token` | Public | — | Mag-unsubscribe, o mag-subscribe muli gamit ang `?action=subscribe`. Nagbabalik ng HTML page. Tinatawag ito ng mga mail app para sa sarili nilang one-click Unsubscribe button (RFC 8058) |
 
 ## Mga Naka-block na IP {#blocked-ips}
 

@@ -333,7 +333,8 @@ Gerencia os provedores de SMS, o envio de mensagens de texto para grupos e o aco
 | GET | `/sent` | JWT | `texting.send` | Carrega todos os registros de mensagens de texto enviadas pela igreja |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Carrega um texto enviado com os registros de entrega por destinatário |
 | POST | `/providers` | JWT | `texting.send` | Salva os provedores de texto (em lote). Criptografa as credenciais de API |
-| POST | `/send` | JWT | `texting.send` | Envia um SMS para os membros elegíveis de um grupo, ou para pessoas específicas. Corpo: `{ groupId, message }` ou `{ personIds, message }` (`groupId` é usado quando as duas são enviadas). Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário. `400` quando o corpo está incompleto, a igreja não tem provedor de texto habilitado, não há destinatários elegíveis ou todos os envios falham por falta de créditos (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Envia um SMS para os membros elegíveis de um grupo, ou para pessoas específicas. Corpo: `{ groupId, message }` ou `{ personIds, message }` (`groupId` é usado quando as duas são enviadas). Os campos de mesclagem (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) são resolvidos para cada destinatário. O envio continua em segundo plano quando leva mais de cerca de 10 segundos (veja [Envios que levam mais tempo](#sends-that-take-longer)). `400` quando o corpo está incompleto, a igreja não tem provedor de texto habilitado, não há destinatários elegíveis ou todos os envios falham por falta de créditos (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Progresso de um envio de texto em grupo, no mesmo formato da resposta de `/send`. `404` para um job desconhecido |
 | POST | `/sendPerson` | JWT | `texting.send` | Envia um SMS para uma única pessoa. Corpo: `{ personId, message, personName? }`. O texto vai para o celular do registro da pessoa; um `phoneNumber` no corpo é ignorado. Os campos de mesclagem são resolvidos, e o texto resolvido é o que fica registrado. Retorna `{ recipientCount, successCount, failCount }`, além de `error` (ainda com `200`) quando o provedor não consegue enviar. `404` quando a pessoa não é encontrada; `400` quando `personId` ou `message` está ausente, a pessoa não tem celular cadastrado ou cancelou a inscrição em textos, a igreja não tem provedor de texto habilitado, ou não há créditos (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Exclui um provedor de texto |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Envios que levam mais tempo {#sends-that-take-longer}
+
+Isto se aplica a `POST /messaging/texting/send` e `POST /messaging/emailTemplates/send`. A requisição envia por cerca de 10 segundos e então responde. Se `finished` for `false`, `pendingCount` pessoas ainda estão aguardando e um temporizador de um minuto envia o restante; consulte `GET /send/:jobId` no mesmo caminho base para ver o progresso. Não chame `/send` novamente.
+
+Passe um `sendKey` (de 16 a 64 letras, dígitos, `-` ou `_`), novo para cada mensagem, para tornar as novas tentativas seguras. Uma segunda requisição com a mesma chave retorna o progresso do primeiro job, em vez de enviar novamente.
 
 ## Modelos de e-mail {#email-templates}
 
@@ -373,10 +384,11 @@ Gerencia modelos de e-mail reutilizáveis e o envio de e-mails com modelo para g
 | GET | `/mergeFields` | JWT | — | Lista os campos de mesclagem que um modelo pode usar: `[{ key, label }]`, por exemplo `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Status de e-mail de grupo da igreja: `{ approved, paused, remaining, requested }`. O diálogo Enviar e-mail do B1Admin e a ação **Enviar e-mail** do fluxo de trabalho usam-no para avisar quando o e-mail não será enviado |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Pede ao suporte a aprovação da igreja para e-mails de grupo (no máximo uma vez por igreja por semana) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Prévia da entrega de e-mail para um grupo (contagem de destinatários elegíveis, membros sem e-mail) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Visualiza a entrega de e-mails para pessoas específicas. Corpo: `{ personIds }`. Retorna `{ totalMembers, eligibleCount, noEmailCount }`. Nada é enviado |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Prévia da entrega de e-mail para um grupo (contagem de destinatários elegíveis, membros sem e-mail e `optedOutCount`, membros que cancelaram a inscrição nos e-mails do grupo) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Visualiza a entrega de e-mails para pessoas específicas. Corpo: `{ personIds }`. Retorna `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Nada é enviado |
 | POST | `/` | JWT | `groupMembers.edit` | Cria ou atualiza modelos de e-mail (em lote) |
-| POST | `/send` | JWT | `groupMembers.edit` | Envia um e-mail com modelo para os membros de um grupo, ou para pessoas específicas. Corpo: `{ subject, htmlContent, groupId }` ou `{ subject, htmlContent, personIds }` (`groupId` é usado quando as duas são enviadas), mais `sendCopy` opcional para enviar uma cópia ao remetente; a resposta então inclui `copySent` (true ou false) assim que ao menos um e-mail é enviado. `400` quando `subject` ou `htmlContent` está ausente, não se envia nem `groupId` nem `personIds`, ou nenhum destinatário tem endereço de e-mail. `403` com `code: "emailNotApproved"` quando a igreja não foi aprovada para e-mails de grupo. `429` com `code: "emailPaused"` quando o e-mail de grupo está pausado para a igreja, e `429` quando o envio excederia o limite de envio atual da igreja |
+| POST | `/send` | JWT | `groupMembers.edit` | Envia um e-mail com modelo para os membros de um grupo, ou para pessoas específicas. Corpo: `{ subject, htmlContent, groupId }` ou `{ subject, htmlContent, personIds }` (`groupId` é usado quando as duas são enviadas), mais `sendCopy` opcional para enviar uma cópia ao remetente; a resposta então inclui `copySent` (true ou false) assim que ao menos um e-mail é enviado. `400` quando `subject` ou `htmlContent` está ausente, não se envia nem `groupId` nem `personIds`, nenhum destinatário tem endereço de e-mail, ou todos que têm cancelaram a inscrição nos e-mails do grupo. O envio continua em segundo plano quando leva mais de cerca de 10 segundos (veja [Envios que levam mais tempo](#sends-that-take-longer)). `403` com `code: "emailNotApproved"` quando a igreja não foi aprovada para e-mails de grupo. `429` com `code: "emailPaused"` quando o e-mail de grupo está pausado para a igreja, e `429` quando o envio excederia o limite de envio atual da igreja |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Progresso de um e-mail de grupo, no mesmo formato da resposta de `/send`. `404` para um job desconhecido |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Exclui um modelo de e-mail. O segmento `churchId` é obrigatório no caminho, mas não é usado: o modelo é excluído da igreja de quem chama |
 
 ### Exemplo: enviar e-mail para um grupo {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Campos de mesclagem suportados:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Cancelar inscrição {#unsubscribe}
+
+Caminho base: `/messaging/unsubscribe`
+
+As páginas por trás do link **Cancelar inscrição** nos e-mails de grupo. O token assinado no caminho é a autorização e não expira. Somente a preferência **E-mail de grupo** do destinatário muda, junto com a de qualquer pessoa da igreja que compartilhe o mesmo endereço de e-mail.
+
+| Método | Caminho | Autenticação | Permissão | Descrição |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Público | — | Uma página HTML que pede à pessoa que confirme. Não altera nada, porque leitores de e-mail abrem todos os links. `400` para um token inválido |
+| POST | `/:churchId/:personId/:token` | Público | — | Cancela a inscrição, ou inscreve novamente com `?action=subscribe`. Retorna uma página HTML. Aplicativos de e-mail chamam isto para o próprio botão de cancelamento com um clique (RFC 8058) |
 
 ## IPs bloqueados {#blocked-ips}
 

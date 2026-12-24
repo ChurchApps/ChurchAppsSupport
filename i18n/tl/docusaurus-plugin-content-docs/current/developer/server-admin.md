@@ -90,11 +90,15 @@ Hinahawakan ng tab na Reports ang mga ulat ng copyright at policy/quality na isi
 
 Ang tab na Assets ay isang nahahanap na browser ng na-publish na content na may mga aksyong **Feature** ng isang asset (itinatampok ito sa home page ng produkto), **Unpublish**/**Republish** ito, o **Remove** ito (may copyright o policy na dahilan).
 
-Para sa mga awit partikular, dito rin nagiging **Sunday-ready** ang isang awit at karapat-dapat lumitaw sa paghahanap ng awit sa B1 Admin ng isang simbahan: binubuksan ng reviewer ang asset at minamarkahan ang bawat na-publish na key bilang **Listened** kapag napakinggan na niya ito at nakumpirma na naroon ang score, chords, at slides. Nagiging Sunday-ready lang ang isang awit kapag na-check off na ang bawat key.
+Para sa mga awit partikular, dito rin nagiging **Sunday-ready** ang isang awit, ang badge na nakikita ng mga simbahan dito sa song search ng B1 Admin: binubuksan ng reviewer ang asset at minamarkahan ang bawat na-publish na key bilang **Listened** kapag napakinggan na niya ito at nakumpirma na naroon ang score, chords, at slides. Nagiging Sunday-ready lang ang isang awit kapag na-check off na ang bawat key.
 
 :::info
-Para sa staff lang ang moderation ng Commons -- hindi kailanman nakikita ng mga indibidwal na simbahan ang queue na ito. Ang tanging lugar kung saan hinahawakan ng B1 Admin ng isang indibidwal na simbahan ang datos ng Commons ay ang seksyong "WorshipCommons — free" ng [paghahanap ng awit](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), na nagpapakita lang ng mga awit na dumaan na sa prosesong ito ng review.
+Para sa staff lang ang moderation ng Commons -- hindi kailanman nakikita ng mga indibidwal na simbahan ang queue na ito. Ang tanging lugar kung saan hinahawakan ng B1 Admin ng isang indibidwal na simbahan ang datos ng Commons ay ang seksyong "WorshipCommons — free" ng [paghahanap ng awit](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), na nagpapakita lamang ng mga nai-publish na awit.
 :::
+
+### Mga manunulat {#writers}
+
+Ikinokonekta ng tab na Writers ang ChurchApps account ng isang songwriter sa kanilang writer page sa WorshipCommons. Maghanap ng manunulat, pagkatapos i-click ang **Link account** at piliin ang account, o **Unlink** para alisin ang koneksyon. Maaaring i-edit ng naka-link na account ang bio, mga link, at support link ng writer page. Gamitin ito para sa mga co-writer: ang wala pang writer record ay maaaring i-link sa pamamagitan ng buong credit name nito.
 
 Tingnan ang pahinang [Content Commons architecture](/docs/developer/architecture/commons) para sa pinagbabatayang data model at lifecycle ng isinumite.
 
@@ -107,6 +111,17 @@ Hindi maaaring magpadala ang mga simbahan ng email na sinulat ng simbahan (group
 3. I-click ang chip at kumpirmahin para aprubahan ang simbahan, o bawiin ang approval.
 
 Humihiling ng approval ang staff ng simbahan gamit ang butones na **Request review** sa Send Email dialog ng B1 Admin. Ipinapadala ang request sa support address at inililista ang pangalan ng simbahan, ID, petsa ng registration, lokasyon, at kung sino ang humiling. Isang request kada linggo ang maaaring ipadala ng simbahan. Tingnan ang [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) para sa araw-araw na allowance at sa awtomatikong pag-pause dahil sa bounce at reklamo.
+
+## Ulat ng Mga Bagong Simbahan {#new-churches-report}
+
+Para makita kung ilang bagong simbahan ang patuloy na gumagamit ng B1, buksan ang `/admin/report/newChurches` sa B1 Admin. Walang menu item para dito. Pumili ng **Start Date** at isang **Application**, at ipinapakita ng ulat, para sa bawat buwan:
+
+- ilang simbahan ang nag-sign up
+- ilan ang bumalik sa ibang araw
+- ilan ang nag-log in sa 5 o higit pang araw
+- ilan ang nag-log in sa mas huling buwan
+
+Laging mukhang mababa ang pinakabagong buwan, dahil kaunti pa lang ang panahong nagkaroon ang mga simbahang iyon para bumalik.
 
 ## Mga Database Migration {#database-migrations}
 

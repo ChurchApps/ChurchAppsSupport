@@ -31,7 +31,7 @@ Se você não estiver conectado, verá "Entre para ver sua semana" e um botão *
 
 A seção **Próximos** lista seus próximos três itens em ordem de data, cada um com um selo de tipo. Se houver mais, toque em **Todos os próximos** para ver a lista completa (até doze itens; mude para **Calendário** para ver tudo), e em **Voltar para Eu** para retornar.
 
-- **Serviço** -- Suas posições de voluntariado em planos de culto futuros, com a data e o horário de início do culto em que você serve (o horário em que sua equipe é necessária, quando o plano tem vários horários de culto, ou apenas a data, se o plano não tiver horários). Toque em um deles para abrir o plano.
+- **Serviço** -- Suas posições de voluntariado em planos de culto futuros, com a data e o horário de início do culto em que você serve (o horário em que sua equipe é necessária, quando o plano tem vários horários de culto, ou apenas a data, se o plano não tiver horários). Posições que você recusou ficam de fora; elas continuam aparecendo na sua página Serviço. Toque em uma delas para abrir o plano.
 - **Inscrição** -- Eventos em que você [se inscreveu](../events/registering.md). Toque para ir às suas [inscrições](../events/my-registrations.md).
 - **Evento** -- Próximos eventos de grupos dos quais você participa. Toque em um deles para abrir os eventos do grupo.
 

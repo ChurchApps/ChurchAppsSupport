@@ -17,6 +17,7 @@ B1 Admin sjekker planene dine automatisk for problemer før søndag — ubesatte
 - Opprett en [gudstjenesteplan](./plans.md) og tilordne frivillige til posisjoner
 - Legg til [gudstjenestetider](./plans.md) på planen, slik at konfliktdeteksjon kan se etter overlapp
 - Kontroller at de frivillige har [B1-appen installert](../../b1-church/getting-started/installing-pwa.md) for å motta push-varsler
+- For å sende varsler må du kunne redigere planen: enten har rollen din tillatelsen **Plans** > **Edit** (se [Roller og tillatelser](../settings/roles-permissions.md)), eller du er medlem av tjenesteteamet planen tilhører
 
 </div>
 
@@ -58,10 +59,10 @@ Når planen er klar, kan du varsle alle tilordnede frivillige samtidig direkte f
 1. Åpne planen og klikk på **Administrer tjenesteteam** (eller **Gjennomgå** på planens oppsummeringslinje) for å se panelet **Validering**
 2. Hvis det finnes frivillige som ikke er varslet, ser du en lenke som viser hvor mange som må varsles (f.eks. *«Varsle 8 frivillige»*). Når alle er varslet, står det **Alle frivillige er varslet.** i panelet.
 3. Klikk på lenken for å sende push-varsler til alle som ikke er varslet ennå
-4. De frivillige får et varsel på telefonen sin som forteller at de er planlagt og ber dem bekrefte oppdraget sitt
+4. De frivillige får et varsel på telefonen sin som forteller at de er planlagt og ber dem bekrefte oppdraget sitt. En som er satt opp i flere posisjoner, får ett varsel som lister dem alle, og den som allerede har takket nei, blir ikke spurt igjen
 
 :::info
-Bare frivillige som ikke er varslet ennå, blir med. Hvis du legger til noen i planen senere, vises lenken igjen, slik at du kan varsle den nye personen uten å varsle resten av teamet på nytt.
+Bare frivillige som ikke er varslet ennå, blir med. Hvis du legger til noen i planen senere, vises lenken igjen, slik at du kan varsle den nye personen uten å varsle resten av teamet på nytt. Hvis B1 ikke kan sende til noen, nevner panelet dem («Could not notify...») og de blir stående på listen, slik at du kan prøve igjen. Hvis ingenting kunne sendes, står det *"The requests could not be sent. Please try again."*
 :::
 
 ### Publisere en foreløpig plan {#publishing-a-penciled-in-plan}

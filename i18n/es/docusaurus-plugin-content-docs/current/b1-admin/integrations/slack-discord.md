@@ -96,6 +96,10 @@ Use el mismo botón **Send Test Event**: Discord muestra el mensaje en el canal 
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 Donación acreditada: $50.00 de Jordan Rivera |
+| `donation.refunded` | ↩️ Donación reembolsada: $50.00 de Jordan Rivera |
+| `subscription.created` | 🔁 Nueva ofrenda recurrente: $50.00 de Jordan Rivera |
+| `subscription.cancelled` | 🔁 Ofrenda recurrente detenida para Jordan Rivera |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

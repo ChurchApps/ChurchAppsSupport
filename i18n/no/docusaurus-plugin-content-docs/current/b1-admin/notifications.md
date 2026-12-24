@@ -26,6 +26,7 @@ Klikk på profilbildet ditt (eller pilen ved siden av det) øverst til høyre. M
 - **Meldinger** og **Varsler**, hver med sitt eget antall uleste
 - **Rediger profil**: **Rediger konto** åpner [profilen din](./profile/managing-profile.md), og **Rediger kirkeprofil** åpner katalogprofilen din på kirkens B1-nettsted
 - **Temainnstillinger**: fargene **Standard**, **Klassisk** eller **Egendefinert**, og **Lys modus** eller **Mørk modus**
+- **Open member app** -- åpner menighetens B1-medlemsapp, allerede innlogget
 - **Logg ut**, **Bytt app** (B1.Church eller Lessons.church) og **Bytt kirke** (lister opp kirkene kontoen din tilhører)
 
 ## Varsler {#notifications}
@@ -49,6 +50,14 @@ Slik leser du dem:
 4. Klikk på søppelikonet for å slette ett varsel, eller på **Fjern alle** (og bekreft) for å slette alle.
 
 Når det ikke er flere varsler, står det **Ingen varsler -- Du er helt oppdatert!** i listen.
+
+### Push-varsler på denne enheten {#push-notifications}
+
+B1 Admin kan varsle telefonen, nettbrettet eller datamaskinen din om oppgaver som er tildelt deg, skjemainnsendinger og arrangementsforespørsler, også når den er lukket. Åpne **Edit Profile** > **Edit Account**, og slå på **Push notifications** under **Notifications on this device**.
+
+- Bryteren gjelder bare enheten du bruker, og når du logger av, slås den av.
+- På en iPhone eller iPad må du først [installere B1 Admin](./introduction.md#installing-b1-admin) på startskjermen og slå på bryteren derfra.
+- Hvis siden sier at varsler er blokkert, tillat dem for B1 Admin i nettleseren eller enhetens innstillinger, og last siden på nytt.
 
 :::tip
 Hvordan du varsles (push, e-post, varselklokken i appen eller tekstmelding), og stille tider, settes i [Varselinnstillingene](../b1-church/getting-started/notification-preferences.md) dine på kirkens B1-nettsted eller i B1-appen.

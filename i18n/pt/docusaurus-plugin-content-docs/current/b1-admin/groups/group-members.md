@@ -88,12 +88,18 @@ Sua mensagem é entregue como uma notificação do aplicativo a todos os outros 
 Você pode enviar e-mails formatados para todos os membros de um grupo:
 
 1. Na página de detalhes do grupo, clique no botão **E-mail** no lado esquerdo da página.
-2. Abre-se a caixa **Enviar e-mail**, mostrando quantos membros vão receber o e-mail e quantos não têm um endereço de e-mail cadastrado.
+2. A caixa **Enviar e-mail** abre, mostrando quantos membros receberão o e-mail, quantos não têm endereço de e-mail cadastrado e quantos cancelaram a inscrição nos e-mails de grupo e serão ignorados.
 3. Opcionalmente, escolha um e-mail salvo em **Carregar modelo (opcional)** ou escreva uma mensagem do zero. Clique em **Gerenciar modelos** para criar ou editar modelos.
 4. Informe o **Assunto**. Você pode inserir campos de substituição clicando nos chips de campo: **Primeiro nome** (`{{firstName}}`), **Sobrenome** (`{{lastName}}`), **Nome de exibição** (`{{displayName}}`), **E-mail** (`{{email}}`), **Nome da igreja** (`{{churchName}}`) e **Nome do grupo** (`{{groupName}}`), que é preenchido com o nome do grupo.
 5. Escreva o **corpo do e-mail** usando o editor de formatação. Os mesmos campos de substituição estão disponíveis aqui. Clique na aba **Prévia** para conferir a mensagem antes de enviar.
 6. Clique em **Enviar e-mail**.
-7. Um resumo mostra quantos e-mails foram enviados com sucesso e quantos membros foram ignorados (sem e-mail cadastrado).
+7. Um resumo mostra quantos e-mails foram enviados com sucesso e quantos membros foram ignorados (sem e-mail cadastrado ou com inscrição cancelada).
+
+Todo e-mail de grupo termina com um link **Cancelar inscrição**. Quem o usa deixa de receber e-mails de grupos da sua igreja, mas continua recebendo as outras notificações do B1. Essa pessoa pode reativar **E-mail de grupo** em suas [preferências de notificação](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+Mensagens para grupos grandes são enviadas em segundo plano. A janela mostra quantas ainda faltam, e você pode fechá-la; o restante será enviado automaticamente.
+:::
 
 :::tip
 Crie modelos de e-mail reutilizáveis para comunicações recorrentes, como atualizações semanais, anúncios de eventos ou pedidos de oração. Os modelos economizam tempo e garantem uma mensagem consistente.

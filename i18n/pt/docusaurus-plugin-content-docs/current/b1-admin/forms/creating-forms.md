@@ -80,6 +80,18 @@ Para adicionar uma pergunta semelhante a uma que você já tem, clique no ícone
 O tipo de campo **Pagamento** exige que o Stripe esteja configurado. Se você ainda não configurou as ofertas online, veja [Configuração de Ofertas Online](../donations/online-giving-setup.md) antes de adicionar campos de pagamento. Pessoas que pagam em um formulário sem fazer login devem marcar a verificação **Não sou um robô** antes que o cartão seja aceito.
 :::
 
+### Mostrar uma pergunta somente quando ela se aplica {#conditional-questions}
+
+Você pode deixar um formulário mais curto mostrando uma pergunta somente depois que a pessoa der determinada resposta, por exemplo, perguntando "Quais são as alergias?" apenas quando "Seu filho tem alergias?" for respondida com **Sim**.
+
+1. Coloque primeiro a pergunta que decide. Só perguntas anteriores na lista podem ser usadas como condição.
+2. Clique no título da pergunta que você quer ocultar até que ela seja necessária (ou adicione uma nova).
+3. Em **Condição**, escolha a pergunta anterior. Perguntas do tipo **Título**, **Pagamento** e **Upload de arquivo** não podem ser escolhidas.
+4. Em **Resposta**, escolha a resposta que deve fazer esta pergunta aparecer. Para perguntas de **Sim/Não**, **Múltipla escolha** e **Caixas de seleção**, você pode escolher uma resposta específica ou deixar em qualquer resposta. Para outros tipos, como uma caixa de texto, a pergunta aparece assim que algo for digitado.
+5. Clique em **Salvar**.
+
+As condições podem se encadear: uma pergunta que também é condicional pode decidir se uma pergunta posterior aparece. Se uma pergunta estiver oculta, todas as perguntas que dependem dela também ficam ocultas.
+
 ### Coletando Arquivos {#collecting-files}
 
 Uma pergunta de **Envio de Arquivo** permite que a pessoa que preenche o formulário anexe um arquivo **PDF**, **JPG** ou **PNG** de até 10 MB, como uma cópia de carteira de motorista ou de certificado de trabalho com crianças para uma inscrição de voluntário. Isso só funciona quando sua igreja conectou o próprio **Google Drive**, **Dropbox** ou **OneDrive** em [Configurações > Armazenamento de Arquivos](../settings/church-settings.md#file-storage), de modo que o tipo **Envio de Arquivo** aparece na lista **Tipo de Campo** assim que o armazenamento estiver conectado. Os arquivos são salvos de forma privada nesse armazenamento e nunca são compartilhados publicamente. Visitantes que não fizeram login também podem enviar arquivos, após a mesma verificação **Não sou um robô** que o formulário já pede. Depois de **Enviar**, o botão mostra um indicador de carregamento e diz **Enviando…**, e cada pergunta de **Envio de Arquivo** mostra uma barra de progresso com a porcentagem enviada até que o arquivo tenha sido carregado.

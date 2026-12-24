@@ -27,7 +27,9 @@ Når du har gjennomgått husstanden din og gjort nødvendige gruppetildelinger, 
 
 Det er alt som skal til. Familiens oppmøte er nå registrert.
 
-Hvis noen du har valgt, allerede har sjekket inn for denne gudstjenesten i dag, vises først et vindu med **Allerede innsjekket**, som nevner dem. Trykk på **Sjekk inn igjen** for å lagre de nye gruppevalgene deres, eller på **Avbryt** for å gå tilbake til husstandsskjermbildet.
+Hvis noen du har valgt, allerede har sjekket inn for denne gudstjenesten i dag, vises først et vindu med **Allerede innsjekket**, som nevner dem. Trykk på **Sjekk inn igjen** for å lagre de nye gruppevalgene deres, eller på **Avbryt** for å gå tilbake til husstandsskjermbildet. Innsjekking på nytt oppdaterer innsjekkingen de allerede har, i stedet for å legge til en ny.
+
+Et barn som allerede er hentet, kommer tilbake uten rom valgt. Hvis de kommer tilbake, velger du et rom for å sjekke dem inn igjen. Den tidligere innsjekkingen og hentingen blir stående i registeret.
 
 ## Fulle rom og bemanningsforhold {#full-rooms-and-volunteer-ratios}
 

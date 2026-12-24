@@ -31,7 +31,7 @@ Hvis noen besøker familien din og trenger å sjekke inn med husstanden din, kan
 Gjesten legges til i husstanden din og du kommer tilbake til husstandsgjennomgangsskjermen. Den nye gjesten vises i medlemslisten sammen med de andre familiemedlemmene dine, med innsjekkingstypen allerede satt til **Guest**, slik at de teller mot eventuell gjestekapasitet i rommet og skrives ut som gjest på etiketter som er laget for å vise innsjekkingstypen. Hvis lagringen mislykkes, viser skjemaet **Couldn't add the guest. Please try again.**
 
 :::info
-Hvis gjestens navn samsvarer med noen som allerede er i systemet og ikke er et medlem, vil appen koble til den eksisterende posten i stedet for å opprette en duplikat. Dette bidrar til å holde kirkens database ren. E-posten lagres bare på en ny post; en eksisterende post endres ikke.
+Hvis gjestens fulle navn samsvarer med noen som allerede er i husstanden du sjekker inn, og ikke er et medlem, bruker appen den eksisterende posten i stedet for å opprette en duplikat. Ellers oppretter den en ny gjest, selv om noen i en annen familie har samme navn. E-posten lagres bare på en ny post; en eksisterende post endres ikke.
 :::
 
 ## Etter å ha Lagt til en Gjest

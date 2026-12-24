@@ -38,7 +38,7 @@ Når menigheten aktiverer påmelding til et arrangement, kan du melde deg på gj
 6. Klikk på **Fortsett**. Hvis du er logget inn og allerede er påmeldt dette arrangementet, ser du «You're already registered for this event.» i stedet; sjekk [Mine påmeldinger](./my-registrations.md) for å se eller endre påmeldingen din.
 
 :::info
-Hvis arrangementet har en kapasitetsgrense, viser en fremdriftslinje hvor mange plasser som er igjen. Hvis arrangementet er fullt og menigheten har slått på venteliste, kan du likevel fullføre påmeldingen for å bli med på ventelisten. Se [Bli med på venteliste](#joining-a-waitlist) nedenfor.
+Hvis arrangementet har en kapasitetsgrense, viser en fremdriftslinje hvor mange plasser som er igjen. Hver person tar én plass. Hvis gruppen din er større enn antall ledige plasser, fjerner du noen for å fortsette; når arrangementet har venteliste, blir hele gruppen din med på den sammen. Hvis arrangementet er fullt og menigheten har slått på venteliste, kan du likevel fullføre påmeldingen for å bli med på ventelisten. Se [Bli med på venteliste](#joining-a-waitlist) nedenfor.
 :::
 
 ## Steg 2: Legg til familiemedlemmer {#step-2-add-family-members}

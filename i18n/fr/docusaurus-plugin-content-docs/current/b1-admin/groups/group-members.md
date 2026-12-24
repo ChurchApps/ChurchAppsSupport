@@ -88,12 +88,18 @@ Votre message est livré sous forme de notification d'application à chaque autr
 Vous pouvez envoyer des courriels mis en forme à tous les membres d'un groupe :
 
 1. Depuis la page de détail du groupe, cliquez sur le bouton **Courriel** à gauche de la page.
-2. La boîte de dialogue Envoyer un courriel s'ouvre et indique combien de membres recevront le courriel et combien n'ont pas d'adresse courriel au dossier.
+2. La boîte de dialogue Envoyer un courriel s'ouvre et indique combien de membres recevront le courriel, combien n'ont pas d'adresse courriel au dossier, et combien se sont désabonnés des courriels de groupe et seront ignorés.
 3. Vous pouvez éventuellement choisir un courriel enregistré dans **Charger un modèle (facultatif)**, ou rédiger un message à partir de zéro. Cliquez sur **Gérer les modèles** pour créer ou modifier des modèles.
 4. Saisissez un **Objet**. Vous pouvez insérer des champs de fusion en cliquant sur les pastilles de champs : **Prénom** (`{{firstName}}`), **Nom** (`{{lastName}}`), **Nom d'affichage** (`{{displayName}}`), **Courriel** (`{{email}}`), **Nom de l'église** (`{{churchName}}`) et **Nom du groupe** (`{{groupName}}`), qui est remplacé par le nom du groupe.
 5. Rédigez le **corps du courriel** à l'aide de l'éditeur de mise en forme. Les mêmes champs de fusion sont disponibles ici. Cliquez sur l'onglet **Aperçu** pour vérifier le message avant de l'envoyer.
 6. Cliquez sur **Envoyer le courriel**.
-7. Un résumé indique combien de courriels ont été envoyés avec succès et combien de membres ont été ignorés (aucune adresse courriel au dossier).
+7. Un résumé indique combien de courriels ont été envoyés avec succès et combien de membres ont été ignorés (aucune adresse courriel au dossier ou désabonnement).
+
+Chaque courriel de groupe se termine par un lien **Se désabonner**. Une personne qui l'utilise cesse de recevoir les courriels de groupe de votre église, mais continue de recevoir ses autres notifications B1. Elle peut réactiver **Courriels de groupe** dans ses [préférences de notification](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+Les messages destinés à un grand groupe sont envoyés en arrière-plan. La fenêtre indique combien il en reste ; vous pouvez la fermer, les autres partiront d'eux-mêmes.
+:::
 
 :::tip
 Créez des modèles de courriel réutilisables pour les communications récurrentes, comme les mises à jour hebdomadaires, les annonces d'événements ou les demandes de prière. Les modèles font gagner du temps et garantissent une communication cohérente.

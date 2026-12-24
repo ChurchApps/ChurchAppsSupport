@@ -81,6 +81,18 @@ yarn dev
 
 같은 데이터를 여는 명령을 실행하기 전에 개발 서버를 중지하세요. 한 번에 하나의 프로세스만 사용할 수 있습니다.
 
+## 명령줄 도구용 토큰 받기 {#cli-token}
+
+스크립트나 터미널에서 호스팅된 API를 호출하려면, Api 저장소에 브라우저로 로그인하고 액세스 토큰을 출력하는 독립 도우미가 있습니다. Node 20 이상이 필요하며 별도 패키지는 필요하지 않습니다.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+도구에 필요한 [범위](./api-keys.md#scopes)를 지정하거나, 해당 교회에서 할 수 있는 모든 작업에 대해 `--full-access`를 전달하세요. 로그인 링크를 여는 대신 출력하려면 `--no-browser`를 추가하세요. 토큰은 비밀 정보이므로 로그나 파일에 기록하지 마세요. 사람 없이 실행되는 작업에는 대신 [API 키](./api-keys.md)를 사용하세요.
+
 ## 배포
 
 스테이징 환경은 폐지되었습니다. Api는 `main`에 푸시될 때마다 데모 환경에 배포되며, 수동 **Deploy Prod** 워크플로를 통해 프로덕션에 배포됩니다. 릴리스에서 스키마가 바뀌면 두 경우 모두 먼저 데이터베이스 워커를 업데이트합니다. 자세한 내용은 [API 배포](../deployment/apis.md)를 참고하세요.

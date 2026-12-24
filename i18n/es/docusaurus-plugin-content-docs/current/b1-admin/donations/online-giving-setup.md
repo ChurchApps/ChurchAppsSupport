@@ -69,7 +69,7 @@ Los donantes en la página pública de donaciones pueden marcar **Give anonymous
 
 Cuando una ofrenda recurrente en Stripe o Kingdom Funding falla (por ejemplo, una tarjeta vencida o rechazada), el cargo fallido aparece en **Donations > Failed Gifts** con el donante, el monto, la fecha y el motivo que dio la pasarela de pago. Haga clic en **Retry** para intentar el cobro de nuevo una vez que el donante haya actualizado su método de pago.
 
-B1 también envía un correo al donante cuando el cobro falla, y de nuevo tres y siete días después si aún no se ha completado, con un enlace para actualizar su método de pago en B1.church. Vea [Ofrendas recurrentes fallidas](failed-gifts.md) para la página, los correos y el panel **Failed events** de la página de lotes.
+B1 también envía un correo al donante cuando el cobro falla, y de nuevo tres y siete días después si aún no se ha completado, con un enlace para actualizar su método de pago en B1.church. Vea [Ofrendas fallidas](failed-gifts.md) para la página, los correos y el panel **Failed events** de la página de lotes.
 
 :::info
 Si su iglesia configuró Stripe antes de que existiera esta función, abra **Settings** > **Giving**, haga clic en editar y haga clic en **Save** una vez. Esto actualiza el webhook de Stripe para que los cobros fallidos se informen a B1. En Kingdom Funding, verifique que el webhook en el panel de control de Kingdom Funding envíe también las transacciones fallidas, no solo las exitosas.
@@ -141,7 +141,7 @@ Stripe envía un correo electrónico de notificación cada vez que se recibe una
 B1 envía sus propios correos al donante, desde el nombre de su iglesia y con su **Light Background Logo** en la parte superior, así que no necesita un proceso aparte de recibos para las ofrendas en línea:
 
 - **Thank You For Donating** -- Se envía a la dirección de correo de la ofrenda en cuanto una ofrenda única se completa o una ofrenda recurrente se configura. Enumera cada **Fund** y **Amount**; cuando el donante cubrió la comisión de procesamiento, agrega una línea **Transaction Fee** y el **Total**. En el caso de una ofrenda recurrente, también muestra el **Interval** y la fecha de inicio, y tiene un enlace "Modify your subscription here!" a la página de **Giving** del donante en B1.church. Los donantes anónimos también lo reciben, ya que igualmente ingresan un correo.
-- **Your Recurring Donation Needs Attention** y **Your Recurring Donation Was Canceled** -- Se envían cuando un cobro recurrente falla y si Stripe finalmente cancela el programa. Vea [Ofrendas recurrentes fallidas](failed-gifts.md#what-the-donor-receives).
+- **Your Recurring Donation Needs Attention** y **Your Recurring Donation Was Canceled** -- Se envían cuando un cobro recurrente falla y si Stripe finalmente cancela el programa. Vea [Ofrendas fallidas](failed-gifts.md#what-the-donor-receives).
 
 Las ofrendas que registre a mano en un lote no envían correo; imprima un [recibo](recording-donations.md#printing-a-receipt-for-one-gift) para esas si el donante lo desea. Para agradecer a los donantes con sus propias palabras, use un [flujo de trabajo](../serving/workflows.md#triggers) de **Donación · Creada** con una plantilla de correo.
 

@@ -174,9 +174,26 @@ A importação do Stripe (`B1Admin/src/donations/StripeImportPage.tsx`) recupera
 Pagamentos liquidados e mudanças de estado de assinaturas chegam em `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`). O processamento é deliberadamente idempotente:
 
 1. **Verificar** — `GatewayService.verifyWebhook` delega à verificação de assinatura do provedor; uma assinatura inválida retorna 401. Eventos que não precisam de processamento encerram com 200.
-2. **Deduplicar o evento** — `EventLogRepo.loadByProviderId` ignora um webhook já registrado em `eventLogs`.
+2. **Deduplica o evento** — `EventLogRepo.loadByProviderId` ignora um webhook já registrado em `eventLogs`. O evento é registrado por último, depois que seu trabalho está concluído, para que uma entrega que falhe no meio seja repetida pelo provedor em vez de ser ignorada. As linhas gravadas ao longo do caminho usam ids determinísticos, de modo que a repetição não pode salvar a oferta duas vezes.
 3. **Deduplicar a doação** — antes de criar qualquer coisa, `DonationRepo.loadByTransactionId` é verificado contra cada id candidato que o payload possa conter. Isso absorve entregas duplicadas, eventos ACH de várias etapas (pendente → liquidado) e o caso em que `/donate/charge` já registrou a oferta de forma otimista.
-4. **Aplicar** — `classifyWebhookEvent(eventType)` do provedor diz o que o evento significa (`donation` pendente/concluída/estornada, `cancel-subscription`, ou `ignore`); pagamentos concluídos criam uma doação `complete` (ou promovem uma `pending` ou `failed` existente), eventos no estilo ACH entram como `pending` até a liquidação, uma fatura de assinatura falha (`invoice.payment_failed` do Stripe) cria uma doação `failed` vinculada ao id da fatura, eventos de cancelamento excluem a linha local de `subscriptions`, e eventos de estorno marcam a oferta correspondente como `refunded`. No Stripe, tanto `charge.refunded` quanto `charge.dispute.closed` são classificados como estornados; `verifyWebhookSignature` descarta o encerramento de uma contestação, a menos que o status seja `lost`, e a oferta é localizada pela intenção de pagamento ou pelo id `charge` da contestação dentro da igreja do webhook (um charge desconhecido não faz nada, nunca cria uma nova linha). `charge.dispute.closed` está em `StripeHelper.webhookEvents`, então endpoints criados antes dele precisam de um novo salvamento do gateway, ou de `tools/manual/stripe-webhook-events.ts --apply`. O controller nunca inspeciona nomes de eventos específicos de provedores.
+4. **Aplica** — o `classifyWebhookEvent(eventType)` do provedor informa o que o evento significa (`donation` pendente/concluída/estornada, `cancel-subscription` ou `ignore`); pagamentos concluídos criam uma doação `complete` (ou promovem uma `pending` ou `failed` existente), eventos no estilo ACH entram como `pending` até a liquidação, uma fatura de assinatura falha (`invoice.payment_failed` do Stripe) cria uma doação `failed` vinculada ao id da fatura, eventos de cancelamento excluem a linha local de `subscriptions`, e eventos de estorno atualizam a oferta correspondente (veja [Estornos](#refunds)). No Stripe, tanto `charge.refunded` quanto `charge.dispute.closed` são classificados como estornados; `verifyWebhookSignature` descarta o encerramento de uma contestação, a menos que o status seja `lost`, e a oferta é localizada pela intenção de pagamento ou pelo id `charge` da contestação dentro da igreja do webhook (um charge desconhecido não faz nada, nunca cria uma nova linha). `charge.dispute.closed` está em `StripeHelper.webhookEvents`, então endpoints criados antes dele precisam de um novo salvamento do gateway, ou de `tools/manual/stripe-webhook-events.ts --apply`. O controller nunca inspeciona nomes de eventos específicos de provedores.
+
+### Estornos {#refunds}
+
+Os estornos podem começar no B1 Admin ou no próprio painel do provedor. Em ambos os casos, `DonationRepo.applyRefund` faz a oferta corresponder ao que o provedor informa: um estorno total define `status` como `refunded`; um parcial reduz `amount` para o valor restante e adiciona linhas `fundDonations` negativas, para que cada fundo carregue a sua parte.
+
+| Provedor | Evento |
+|----------|-------|
+| Stripe | `charge.refunded`, e `charge.dispute.closed` quando a contestação é perdida |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (gateways salvos antes de estes serem adicionados precisam ser salvos novamente para se inscrever) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | Um cancelamento somente antes da liquidação (`transaction.void.success`, ativado no portal do lojista). Estornos após a liquidação não chegam e são lançados manualmente |
+
+Lançamentos de inscrição são marcados como tal e creditados na inscrição (veja [Inscrições](./registrations.md)); o webhook nunca os registra como ofertas.
+
+### Datas das ofertas {#gift-dates}
+
+`donationDate` de uma oferta online é a data do calendário na igreja, obtida de `ChurchDateHelper.toChurchDate`: o fuso da própria igreja, depois o do seu primeiro campus, depois o de Nova York. Uma igreja fora das Américas sem fuso definido (ou apenas com o padrão de Nova York) tem a data em UTC, já que Nova York colocaria uma oferta da manhã no dia anterior.
 
 ### Recorrências falhas e cobrança
 

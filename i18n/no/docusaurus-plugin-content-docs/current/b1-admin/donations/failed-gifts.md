@@ -1,13 +1,13 @@
 ---
-title: "Mislykkede gjentakende gaver"
-description: "Finn gjentakende gaver betalingsgatewayen ikke kunne innkreve i B1 Admin, prøv dem på nytt, følg påminnelsesepostene givere får, og fjern mislykkede gatewayhendelser."
+title: "Mislykkede gaver"
+description: "Finn gjentakende og engangsgaver fra bank som betalingsgatewayen ikke kunne innkreve i B1 Admin, prøv dem på nytt, følg påminnelsesepostene givere får, og fjern mislykkede gatewayhendelser."
 ---
 
-# Mislykkede gjentakende gaver
+# Mislykkede gaver
 
 <div class="article-intro">
 
-Når en givers planlagte gave ikke kan belastes -- et utløpt kort, en avvist betaling, en tom konto -- registrerer B1 den som en mislykket gave i stedet for å stille droppe den. Siden **Failed Gifts** samler disse på ett sted, slik at du kan prøve belastningen på nytt eller følge opp giveren, og B1 sender e-post til giveren på dine vegne så lenge gaven er ubetalt.
+Når en givers planlagte gave ikke kan belastes, eller en engangsgave fra bank blir returnert -- et utløpt kort, en avvist betaling, en tom konto -- registrerer B1 den som en mislykket gave i stedet for å stille droppe den. Siden **Failed Gifts** samler disse på ett sted, slik at du kan prøve belastningen på nytt eller følge opp giveren, og B1 sender e-post til giveren på dine vegne så lenge gaven er ubetalt.
 
 </div>
 
@@ -21,11 +21,11 @@ Når en givers planlagte gave ikke kan belastes -- et utløpt kort, en avvist be
 
 ## Hvordan en gave havner her
 
-Hver gang Stripe eller Kingdom Funding forsøker å innkreve en gjentakende gave og betalingen mislykkes, sier de fra til B1, og B1 lagrer en gave med statusen **Failed** for det forsøket. Mislykkede gaver holdes utenfor batchsummer, oppsummeringsdashbordet, fundsummer, kampanjefremdrift og givreoppgaver, slik at rapportene dine bare teller penger som faktisk er kommet inn. Bare Stripe og Kingdom Funding rapporterer mislykkede gjentakende belastninger til B1; engangsgaver som avvises ved betaling, blir aldri en post. På Kingdom Funding registreres en mislykket belastning bare når B1 kan se hvilken givers lagrede betalingsmetode den gjaldt, siden det uten giver ikke finnes noen å sende e-post til og ingenting å prøve på nytt.
+Hver gang Stripe eller Kingdom Funding forsøker å innkreve en gjentakende gave og betalingen mislykkes, sier de fra til B1, og B1 lagrer en gave med statusen **Failed** for det forsøket. Mislykkede gaver holdes utenfor batchsummer, oppsummeringsdashbordet, fundsummer, kampanjefremdrift og givreoppgaver, slik at rapportene dine bare teller penger som faktisk er kommet inn. Bare Stripe og Kingdom Funding rapporterer mislykkede gjentakende belastninger til B1. En engangsgave fra en bankkonto vises også her hvis banken avviser den etter betaling; engangsgaver som avvises ved betaling, blir aldri en post. På Kingdom Funding registreres en mislykket belastning bare når B1 kan se hvilken givers lagrede betalingsmetode den gjaldt, siden det uten giver ikke finnes noen å sende e-post til og ingenting å prøve på nytt.
 
 ## Siden Failed Gifts
 
-Åpne [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu), utvid **Donations** og klikk på **Failed Gifts** (eller gå til **/donations/failed**). Siden har tittelen **Failed Recurring Gifts**, og undertittelen oppsummerer listen: «3 failed · $275 at risk». Beløpet omregnes til din menighetsvaluta hvis gavene ble gjort i en annen valuta.
+Åpne [Hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu), utvid **Donations**, og klikk på **Failed Gifts** (eller gå til **/donations/failed**). Undertittelen under sidetittelen oppsummerer listen: «3 failed · $275 at risk». Beløpet omregnes til din menighetsvaluta hvis gavene ble gjort i en annen valuta.
 
 Hver rad viser:
 
@@ -35,7 +35,7 @@ Hver rad viser:
 - **Gateway Message** -- årsaken gatewayen oppga, for eksempel avvisningsmeldingen fra kortutstederen. Lange meldinger forkortes; hold musepekeren over for å lese hele teksten
 - **Retry** -- en knapp for personer med **Edit Donations**, vist når gatewayen din kan prøve på nytt (Stripe eller Kingdom Funding)
 
-Når ingenting er utestående, står det «No failed recurring gifts.» på siden.
+Når ingenting er utestående, står det «No failed gifts.» på siden.
 
 ## Prøve en belastning på nytt
 

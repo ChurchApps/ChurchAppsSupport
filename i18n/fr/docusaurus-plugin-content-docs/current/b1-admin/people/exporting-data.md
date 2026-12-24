@@ -1,6 +1,6 @@
 ---
 title: "Exporter des données"
-description: "Exportez les personnes au format CSV, les listes de membres de groupes ou une sauvegarde complète de la base B1 depuis B1 Admin, et découvrez le contenu de l'archive ZIP d'export B1."
+description: "Exportez les personnes au format CSV, les listes de membres de groupes ou une sauvegarde complète de la base B1 depuis B1 Admin, et découvrez le contenu du fichier de sauvegarde B1."
 ---
 
 # Exporter des données
@@ -47,27 +47,47 @@ Pour un export complet de toutes vos données B1 (pas seulement les personnes), 
 2. Cliquez sur le lien **Importer/Exporter** sous le nom de votre église, en haut du menu de paramètres à gauche.
 3. Sous **Choisir une source de données**, cliquez sur la carte **Base de données B1**.
 4. Vérifiez l'aperçu des données, puis cliquez sur **Continuer vers la destination**.
-5. Sous **Envoyer vers**, cliquez sur **Archive ZIP d'export B1**, puis cliquez sur **Démarrer l'export**.
-6. Suivez la progression de l'export jusqu'à ce que tous les éléments affichent une coche verte.
-7. Le fichier d'export se téléchargera automatiquement. Recherchez le fichier `B1Export` dans votre dossier de téléchargements.
-8. Décompressez le fichier pour accéder aux fichiers CSV individuels (comme `people.csv`) que vous pouvez ouvrir dans Excel, Google Sheets ou Numbers.
+5. Sous **Données à inclure**, laissez toutes les cases cochées pour une sauvegarde complète.
+6. Sous **Envoyer vers**, cliquez sur **Sauvegarde B1**, puis cliquez sur **Démarrer l'export**.
+7. Suivez la progression de l'export jusqu'à ce que toutes les étapes soient terminées.
+8. La sauvegarde se télécharge automatiquement sous la forme d'un seul fichier nommé d'après la date, par exemple `B1Backup-2026-12-24.sqlite`. Recherchez-le dans votre dossier de téléchargements.
 
-:::info
-L'archive ZIP d'export B1 est une sauvegarde complète des données de votre église. Elle comprend :
+:::warning
+Le fichier de sauvegarde n'est pas chiffré. Il contient les coordonnées, les enregistrements de dons et les notes confidentielles que vous pouvez lire. Conservez-le avec le même soin que vos registres de dons.
+:::
+
+### Contenu de la sauvegarde {#b1-backup-contents}
 
 - les personnes (avec leurs photos) et les foyers, y compris les contacts de récupération des enfants
+- notes sur les personnes
 - les campus, les cultes et les horaires de culte
 - les groupes et leurs membres
 - les fonds et les dons, y compris les dons répartis sur plusieurs fonds
+- campagnes et engagements
+- dons récurrents, à titre d'historique seulement
 - la fréquentation
 - les formulaires, les questions, les soumissions et les réponses
 - les champs personnalisés et leurs valeurs
 - les listes de personnes enregistrées
 
-Si la photo d'une personne ne peut pas être téléchargée ou lue pendant l'export, cette photo est ignorée et l'export se poursuit sans elle. Si une autre partie de vos données ne peut pas être lue, B1 Transfer affiche une erreur au lieu de produire une sauvegarde incomplète.
+Elle ne contient pas les identifiants de connexion, les rôles, les moyens de paiement enregistrés, les paramètres de l'église et des paiements, les messages, les plans et horaires de service, les tâches, les calendriers, les pages du site web, les fichiers téléversés, les groupes et formulaires archivés, ni les listes privées créées par d'autres personnes.
 
-Pour la restaurer, choisissez **Archive ZIP d'import B1** comme source et **Base de données B1** comme destination (voir [Importer des données](./importing-data.md)). Les foyers, les contacts de récupération et les listes enregistrées sont reconstruits avec les personnes. Les filtres des listes enregistrées sont redirigés vers les groupes, fonds, campus et champs personnalisés restaurés.
+**La sauvegarde ne contient que ce que vous êtes autorisé à voir.** Si votre rôle ne couvre pas certains éléments, B1 Transfer les répertorie sous **Exclus** avant l'exportation, puis de nouveau à l'ouverture du fichier. Pour une sauvegarde complète, faites-la réaliser par une personne disposant de l'accès complet. Une photo qui ne peut pas être téléchargée est ignorée et signalée dans le fichier.
+
+### Restaurer une sauvegarde {#restoring-a-backup}
+
+Choisissez **Sauvegarde B1** comme source et **Base de données B1** comme destination (voir [Importer des données](./importing-data.md)). Les foyers, les contacts de récupération et les listes enregistrées sont reconstruits avec les personnes. Les filtres des listes enregistrées sont redirigés vers les groupes, fonds, campus et champs personnalisés restaurés. Certains éléments reviennent différemment :
+
+- **Les dons récurrents ne sont jamais importés.** Les calendriers existants continuent de fonctionner chez le fournisseur de paiement. Les donateurs qui passent à un nouveau compte d'église ou à un nouveau fournisseur doivent reconfigurer leur don.
+- **Les notes** sont restaurées au nom de la personne qui effectue l'importation, avec l'auteur et la date d'origine sur la première ligne.
+
+:::info
+Les exportations réalisées avant le 23 décembre 2026 étaient des fichiers zip de CSV. Vous pouvez toujours les restaurer en choisissant **Archive ZIP B1** comme source.
 :::
+
+### Obtenir des feuilles de calcul à la place {#getting-spreadsheets-instead}
+
+La sauvegarde est un fichier de base de données, que Excel et Google Sheets ne peuvent pas ouvrir. Pour des fichiers que vous pouvez ouvrir dans un tableur, choisissez **Archive ZIP d'exportation Breeze** (personnes, événements et dons), **Exportation Tithe.ly** (personnes, groupes et dons) ou **Exportation CCB / Pushpay** (personnes et dons) sous **Envoyer vers**. Si vous n'avez besoin que des personnes, [exportez depuis la page Personnes](#exporting-from-the-people-page).
 
 ## Exporter le dossier d'une personne {#exporting-one-persons-record}
 

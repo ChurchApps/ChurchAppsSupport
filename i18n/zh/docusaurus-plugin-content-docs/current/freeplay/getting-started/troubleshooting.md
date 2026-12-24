@@ -22,12 +22,32 @@ description: "解决常见的 FreePlay 电视应用程序问题：离线画面�
 在建筑物网络状况良好时下载本周的内容。您下载的所有内容都可以在周日无网络的情况下播放。请参阅[下载与存储](./downloads-and-storage.md)。
 :::
 
+## “Can't connect to ...” {#cant-connect}
+
+当您打开某个服务商而它没有响应时，电视会显示 **Can't connect to (provider)** 以及 **Check this TV's internet connection. If other apps work, (provider) may be down. Try again in a few minutes.**
+
+- 连接恢复后，选择 **Try Again**。
+- 选择 **Open Downloads**，播放已保存在电视上的内容。只有电视上有下载内容时才会显示此按钮。
+
+您已下载的课程仍可从电视的存储中打开。
+
+在[已与日历配对的电视](../scheduled-mode/scheduled-playback.md)上，显示的消息是 **Can't connect to load what's scheduled right now. This TV will keep trying.** 您无需按任何按键；连接恢复后，它会自动继续。
+
+## “Couldn't check for a newer plan” {#couldnt-check-for-a-newer-plan}
+
+电视无法连接到计划，因此它会提供已保存在电视上的那一份。您可以像平常一样播放该计划。它可能缺少自电视上次检查以来所做的更改。
+
+## 部分文件未能下载 {#some-files-didnt-download}
+
+文件下载失败时，计划或内容屏幕会显示失败的数量。选择 **Retry Download** 重新尝试下载，或选择 **Play Anyway** 立即开始播放。缺失的文件会以串流方式播放，因此需要保持网络连接。
+
 ## 「视频加载失败」或「图片加载失败」 {#video-failed-to-load-or-image-failed-to-load}
 
 播放期间，无法打开的文件会显示此讯息，并在数秒内显示**正在跳至下一项...**，之后 FreePlay 会自动前进。如果视频在 15 秒内仍未开始播放，也会以相同方式处理。
 
 - **已下载的图片加载失败**会从存储空间中删除，以便下次下载时取得新的副本。请从其提供方重新下载该课程。
-- **串流视频加载失败**通常表示网络速度慢。请下载内容，而非串流播放。
+- **串流视频断开连接**时会显示 **Reconnecting...**，并从中断处继续播放。FreePlay 会先尝试一两分钟，然后才会放弃。
+- **串流视频始终无法开始播放**通常表示网络速度慢。请下载内容，而非串流播放。
 - **在与日历配对的电视上**，FreePlay 会将有问题的文件移出轮播，并自行重新下载。
 
 ## 「播放失败 - 按返回键回到上一页」
@@ -84,6 +104,12 @@ description: "解决常见的 FreePlay 电视应用程序问题：离线画面�
 ## 查看 FreePlay 版本 {#finding-your-freeplay-version}
 
 支持人员可能会询问电视正在运行哪个版本的 FreePlay。请打开**设置 > 提供方**。版本号会显示在**提供方**页面的右上角，例如 **v1.5.1**。在计划模式中，计划下载画面也会显示版本号。对于与日历配对的电视，FreePlay Admin 会在该屏幕的**设备**区段中列出**应用程序版本**。
+
+## FreePlay 何时自动更新 {#when-freeplay-updates-itself}
+
+FreePlay 的大多数改进会自动到达。电视每天检查一次更新，在后台下载，并且仅在电视处于空闲状态时才安装：即几分钟内无人使用、没有任何内容正在播放或下载、未来 30 分钟内没有任何已排程的内容，并且当天不是其所配对计划的使用日。FreePlay 会短暂重启，并返回其常规屏幕。一直不处于空闲状态的电视，会在下次 FreePlay 启动时获得更新。
+
+较大的更新通过电视的应用商店提供，因此请在应用商店中保持自动更新应用的功能开启。
 
 ## 相关文章
 

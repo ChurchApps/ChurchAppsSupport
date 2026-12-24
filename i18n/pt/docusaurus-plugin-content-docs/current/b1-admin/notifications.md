@@ -26,6 +26,7 @@ Clique na sua foto de perfil (ou na seta ao lado dela), no canto superior direit
 - **Mensagens** e **Notificações**, cada um com a sua própria contagem de não lidas
 - **Editar perfil** -- **Editar conta** abre o seu [perfil](./profile/managing-profile.md), e **Editar perfil da igreja** abre o seu perfil no diretório, no site B1 da sua igreja
 - **Preferências de tema** -- cores **Padrão**, **Clássico** ou **Personalizado**, e **Modo claro** ou **Modo escuro**
+- **Abrir app de membro** -- abre o aplicativo de membros da B1 da sua igreja, já conectado
 - **Sair**, **Trocar aplicativo** (B1.Church ou Lessons.church) e **Trocar igreja** (lista as igrejas às quais a sua conta pertence)
 
 ## Notificações {#notifications}
@@ -49,6 +50,14 @@ Para lê-las:
 4. Clique no ícone da lixeira para excluir uma notificação, ou em **Limpar tudo** (e confirme) para excluir todas.
 
 Quando não houver mais nada, a lista exibe **Nenhuma notificação -- você está em dia!**
+
+### Notificações push neste dispositivo {#push-notifications}
+
+O B1 Admin pode alertar seu celular, tablet ou computador sobre tarefas atribuídas a você, envios de formulários e pedidos de eventos, mesmo quando estiver fechado. Abra **Editar perfil** > **Editar conta** e ative **Notificações push** em **Notificações neste dispositivo**.
+
+- A chave cobre somente o dispositivo que você está usando, e sair da conta a desativa.
+- Em um iPhone ou iPad, [instale o B1 Admin](./introduction.md#installing-b1-admin) na tela inicial primeiro e ative a chave a partir dali.
+- Se a página disser que as notificações estão bloqueadas, permita-as para o B1 Admin nas configurações do navegador ou do dispositivo e recarregue a página.
 
 :::tip
 A forma como você é notificado (push, e-mail, o sino no aplicativo ou mensagem de texto) e os horários de silêncio são definidos nas suas [Preferências de notificação](../b1-church/getting-started/notification-preferences.md) no site B1 da sua igreja ou no aplicativo B1.

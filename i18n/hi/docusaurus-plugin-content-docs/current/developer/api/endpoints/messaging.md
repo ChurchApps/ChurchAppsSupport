@@ -335,7 +335,8 @@ SMS टेक्स्टिंग प्रदाताओं, समूह ट
 | GET | `/sent` | JWT | `texting.send` | चर्च के सभी भेजे गए टेक्स्ट संदेश रिकॉर्ड लोड करें |
 | GET | `/sent/:id/details` | JWT | `texting.send` | प्रति प्राप्तकर्ता डिलीवरी लॉग के साथ भेजा गया टेक्स्ट लोड करें |
 | POST | `/providers` | JWT | `texting.send` | टेक्स्टिंग प्रदाता सहेजें (बैच)। API क्रेडेंशियल एन्क्रिप्ट करता है |
-| POST | `/send` | JWT | `texting.send` | किसी समूह के योग्य सदस्यों, या विशिष्ट लोगों को SMS भेजें। बॉडी: `{ groupId, message }` या `{ personIds, message }` (दोनों भेजे जाने पर `groupId` उपयोग होता है)। मर्ज फ़ील्ड (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) हर प्राप्तकर्ता के लिए हल किए जाते हैं। अधूरा बॉडी, चर्च के पास सक्षम टेक्स्टिंग प्रदाता न होना, कोई योग्य प्राप्तकर्ता न होना, या क्रेडिट की कमी से हर भेजना विफल होने पर (`{ error: "insufficient_credits" }`) `400` |
+| POST | `/send` | JWT | `texting.send` | किसी समूह के योग्य सदस्यों, या विशिष्ट लोगों को SMS भेजें। बॉडी: `{ groupId, message }` या `{ personIds, message }` (दोनों भेजे जाने पर `groupId` उपयोग होता है)। मर्ज फ़ील्ड (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) हर प्राप्तकर्ता के लिए हल किए जाते हैं। भेजने में लगभग 10 सेकंड से अधिक समय लगे तो भेजना पृष्ठभूमि में जारी रहता है (देखें [लंबे समय तक चलने वाले भेजना](#sends-that-take-longer))। अधूरा बॉडी, चर्च के पास सक्षम टेक्स्टिंग प्रदाता न होना, कोई योग्य प्राप्तकर्ता न होना, या क्रेडिट की कमी से हर भेजना विफल होने पर (`{ error: "insufficient_credits" }`) `400` |
+| GET | `/send/:jobId` | JWT | `texting.send` | ग्रुप टेक्स्ट की प्रगति, `/send` उत्तर के समान आकार में। अज्ञात job के लिए `404` |
 | POST | `/sendPerson` | JWT | `texting.send` | एक व्यक्ति को SMS भेजें। बॉडी: `{ personId, message, personName? }`। टेक्स्ट व्यक्ति के रिकॉर्ड पर मोबाइल फ़ोन पर जाता है; बॉडी में `phoneNumber` अनदेखा होता है। मर्ज फ़ील्ड हल किए जाते हैं, और हल किया हुआ टेक्स्ट ही लॉग होता है। `{ recipientCount, successCount, failCount }` लौटाता है, और प्रदाता भेजने में विफल होने पर `error` भी (`200` के साथ)। व्यक्ति न मिलने पर `404`; `personId` या `message` न होने, व्यक्ति के पास मोबाइल फ़ोन न होने या टेक्स्ट से opt-out करने, चर्च के पास सक्षम टेक्स्टिंग प्रदाता न होने, या क्रेडिट खत्म होने पर (`{ error: "insufficient_credits" }`) `400` |
 | DELETE | `/providers/:id` | JWT | `texting.send` | टेक्स्टिंग प्रदाता हटाएँ |
 
@@ -347,20 +348,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### लंबे समय तक चलने वाले भेजना {#sends-that-take-longer}
+
+यह `POST /messaging/texting/send` और `POST /messaging/emailTemplates/send` पर लागू होता है। अनुरोध लगभग 10 सेकंड तक भेजता है और फिर उत्तर देता है। यदि `finished` `false` है, तो `pendingCount` लोग अभी इंतज़ार में हैं और एक मिनट का टाइमर बाकी भेजता है; प्रगति के लिए उसी बेस पाथ के अंतर्गत `GET /send/:jobId` पोल करें। `/send` को दोबारा कॉल न करें।
+
+हर संदेश के लिए नया `sendKey` पास करें (16 से 64 अक्षर, अंक, `-`, या `_`), ताकि दोबारा कोशिश सुरक्षित रहे। उसी key वाला दूसरा अनुरोध फिर से भेजने के बजाय पहले job की प्रगति लौटाता है।
 
 ## ईमेल टेम्पलेट {#email-templates}
 
@@ -375,10 +386,11 @@ Authorization: Bearer <token>
 | GET | `/mergeFields` | JWT | — | वे merge fields सूचीबद्ध करें जिनका टेम्पलेट उपयोग कर सकता है: `[{ key, label }]`, उदाहरण के लिए `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | चर्च की समूह ईमेल स्थिति: `{ approved, paused, remaining, requested }`। B1Admin का Send Email डायलॉग और वर्कफ़्लो **Send Email** क्रिया इसका उपयोग करते हैं ताकि ईमेल न जाने पर चेतावनी दी जा सके |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | समूह ईमेल के लिए चर्च को स्वीकृति देने हेतु सहायता टीम से अनुरोध करें (प्रति चर्च प्रति सप्ताह अधिकतम एक बार) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | किसी समूह के लिए ईमेल डिलीवरी का पूर्वावलोकन करें (योग्य प्राप्तकर्ताओं की संख्या, बिना ईमेल वाले सदस्य) |
-| POST | `/preview` | JWT | `groupMembers.edit` | विशिष्ट लोगों के लिए ईमेल डिलीवरी का पूर्वावलोकन करें। बॉडी: `{ personIds }`। लौटाता है `{ totalMembers, eligibleCount, noEmailCount }`। कुछ भी भेजा नहीं जाता |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | किसी समूह के लिए ईमेल डिलीवरी का पूर्वावलोकन करें (योग्य प्राप्तकर्ताओं की संख्या, बिना ईमेल वाले सदस्य, और `optedOutCount`, यानी वे सदस्य जिन्होंने समूह ईमेल से सदस्यता रद्द की है) |
+| POST | `/preview` | JWT | `groupMembers.edit` | विशिष्ट लोगों के लिए ईमेल डिलीवरी का पूर्वावलोकन करें। बॉडी: `{ personIds }`। लौटाता है `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`। कुछ भी भेजा नहीं जाता |
 | POST | `/` | JWT | `groupMembers.edit` | ईमेल टेम्पलेट बनाएँ या अपडेट करें (बैच) |
-| POST | `/send` | JWT | `groupMembers.edit` | किसी समूह के सदस्यों, या विशिष्ट लोगों को टेम्पलेट-आधारित ईमेल भेजें। बॉडी: `{ subject, htmlContent, groupId }` या `{ subject, htmlContent, personIds }` (दोनों भेजे जाने पर `groupId` उपयोग होता है), साथ में वैकल्पिक `sendCopy` ताकि भेजने वाले को एक प्रति ईमेल हो; तब प्रतिक्रिया में `copySent` (true या false) शामिल होता है, जब कम से कम एक ईमेल गया हो। `subject` या `htmlContent` न होने, न `groupId` न `personIds` भेजे जाने, या किसी प्राप्तकर्ता के पास ईमेल पता न होने पर `400`। चर्च को समूह ईमेल के लिए स्वीकृति न मिली हो तो `code: "emailNotApproved"` के साथ `403`। समूह ईमेल चर्च के लिए रुका हो तो `code: "emailPaused"` के साथ `429`, और जब भेजना चर्च की वर्तमान सीमा से अधिक हो तो `429` |
+| POST | `/send` | JWT | `groupMembers.edit` | किसी समूह के सदस्यों, या विशिष्ट लोगों को टेम्पलेट-आधारित ईमेल भेजें। बॉडी: `{ subject, htmlContent, groupId }` या `{ subject, htmlContent, personIds }` (दोनों भेजे जाने पर `groupId` उपयोग होता है), साथ में वैकल्पिक `sendCopy` ताकि भेजने वाले को एक प्रति ईमेल हो; तब प्रतिक्रिया में `copySent` (true या false) शामिल होता है, जब कम से कम एक ईमेल गया हो। `subject` या `htmlContent` न होने, न `groupId` न `personIds` भेजे जाने, किसी प्राप्तकर्ता के पास ईमेल पता न होने, या जिन्होंने ईमेल पता दिया है उन सभी के समूह ईमेल से सदस्यता रद्द करने पर `400`। भेजने में लगभग 10 सेकंड से अधिक समय लगे तो भेजना पृष्ठभूमि में जारी रहता है (देखें [लंबे समय तक चलने वाले भेजना](#sends-that-take-longer))। चर्च को समूह ईमेल के लिए स्वीकृति न मिली हो तो `code: "emailNotApproved"` के साथ `403`। समूह ईमेल चर्च के लिए रुका हो तो `code: "emailPaused"` के साथ `429`, और जब भेजना चर्च की वर्तमान सीमा से अधिक हो तो `429` |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | समूह ईमेल की प्रगति, `/send` उत्तर के समान आकार में। अज्ञात job के लिए `404` |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | ईमेल टेम्पलेट हटाएँ। पथ में `churchId` खंड आवश्यक है पर उपयोग नहीं होता: टेम्पलेट कॉलर के अपने चर्च से हटाया जाता है |
 
 ### उदाहरण: समूह को ईमेल भेजना {#example-send-email-to-group}
@@ -396,15 +408,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **समर्थित मर्ज फ़ील्ड:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## सदस्यता रद्द करें {#unsubscribe}
+
+बेस पाथ: `/messaging/unsubscribe`
+
+ये पेज समूह ईमेल में **Unsubscribe** लिंक के पीछे हैं। पाथ में मौजूद हस्ताक्षरित टोकन ही अधिकृति है और उसकी अवधि समाप्त नहीं होती। केवल प्राप्तकर्ता की **Group Email** प्राथमिकता बदलती है, साथ ही चर्च में उस व्यक्ति के ईमेल पते को साझा करने वाले हर किसी की।
+
+| मेथड | पाथ | ऑथ | अनुमति | विवरण |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | एक HTML पेज जो व्यक्ति से पुष्टि माँगता है। कुछ नहीं बदलता, क्योंकि मेल स्कैनर हर लिंक खोलते हैं। अमान्य टोकन पर `400` |
+| POST | `/:churchId/:personId/:token` | Public | — | सदस्यता रद्द करें, या `?action=subscribe` के साथ फिर से सदस्यता लें। एक HTML पेज लौटाता है। मेल ऐप्स अपने एक-क्लिक Unsubscribe बटन (RFC 8058) के लिए इसे कॉल करते हैं |
 
 ## ब्लॉक किए गए IP {#blocked-ips}
 

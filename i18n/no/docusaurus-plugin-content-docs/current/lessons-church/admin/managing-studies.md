@@ -28,7 +28,7 @@ En studie er en serie med relaterte leksjoner innenfor et program. For eksempel 
    - **Live** -- **No** skjuler studien fra den offentlige siden; **Yes** publiserer den.
    - **Order** -- Et tall som styrer hvor studien vises blant programmets studier på den offentlige siden.
    - **Study Name** -- Påkrevd (f.eks. «Den barmhjertige samaritan»).
-   - **URL Slug** -- Skriv inn en slug (f.eks. «den-barmhjertige-samaritan») og klikk **Check**. Slugen ryddes opp, og hele studieadressen vises. Du må sjekke slugen før du lagrer; for å endre den senere klikker du blyantikonet ved siden av den.
+   - **URL Slug** -- Skriv inn en slug (f.eks. «den-barmhjertige-samaritan») og klikk **Check**. Slugen ryddes opp, og hele studieadressen vises. Du må sjekke slugen før du lagrer; for å endre den senere klikker du blyantikonet ved siden av den. Hvis et annet studium allerede bruker slugen, nevner en advarsel det; endre slugen, eller trykk **Save** igjen for å beholde den.
    - **One-Line Description** -- Den korte oppsummeringen som vises på studiekort.
    - **Description** -- Hele beskrivelsen som vises over leksjonene på studiesiden. Markdown støttes.
    - **Video Embed URL** -- Valgfri innbyggingsadresse for en trailer.

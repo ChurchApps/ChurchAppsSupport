@@ -69,7 +69,7 @@ Dina-download ng kiosk ang mga setting ng logo, kulay, background, at idle scree
 
 Ipinapakita ng kiosk ang mga screen nito sa **wika ng tablet**. Walang setting ng wika sa loob ng app; baguhin ito sa system settings ng tablet at buksan muli ang app.
 
-Kabilang sa mga sinusuportahang wika ang Chinese, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, at Spanish. Ang tablet na nakatakda sa anumang ibang wika ay nagpapakita ng English.
+Kabilang sa mga sinusuportahang wika ang Chinese, Czech, Dutch, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, Spanish, Swazi, at Swedish. Ang tablet na nakatakda sa anumang ibang wika ay nagpapakita ng English.
 
 Ilang bagay na dapat malaman:
 

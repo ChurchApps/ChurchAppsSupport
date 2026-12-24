@@ -15,7 +15,7 @@ description: "Просматривайте ожидающие запросы н�
 <h4>Перед началом</h4>
 
 - Настройте помещения или ресурсы с **Approval Group** в разделе [Помещения и ресурсы](./rooms-resources.md)
-- Вам нужно право **Edit Content** или **Resolve Calendar Conflicts & Approvals** (оба — в разделе **Content** в [Ролях и правах доступа](../settings/roles-permissions.md)). Без **Edit Content** меню **Calendars** не отображается — откройте Approvals по ссылке на ожидающие согласования на **Dashboard** или по письму с уведомлением.
+- Вам нужно право **Edit Content** или **Resolve Calendar Conflicts & Approvals** (оба — в разделе **Content** в [Ролях и правах доступа](../settings/roles-permissions.md)). Без **Edit Content** меню **Calendars** показывает только страницы, которые открываются вашей роли, например **Approvals**.
 
 </div>
 

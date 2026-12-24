@@ -28,7 +28,7 @@ Eine Studienreihe ist eine Reihe zusammengehöriger Lektionen innerhalb eines Pr
    - **Live** -- **Nein** blendet die Studienreihe auf der öffentlichen Website aus; **Ja** veröffentlicht sie.
    - **Reihenfolge** -- Eine Zahl, die bestimmt, wo die Studienreihe unter den Studienreihen des Programms auf der öffentlichen Seite erscheint.
    - **Name der Studienreihe** -- Pflichtfeld (z. B. „Der barmherzige Samariter“).
-   - **URL-Slug** -- Geben Sie einen Slug ein (z. B. „the-good-samaritan“) und klicken Sie auf **Prüfen**. Der Slug wird bereinigt, und die vollständige Adresse der Studienreihe wird angezeigt. Sie müssen den Slug vor dem Speichern prüfen; um ihn später zu ändern, klicken Sie daneben auf das Stift-Symbol.
+   - **URL-Slug** -- Geben Sie einen Slug ein (z. B. „the-good-samaritan“) und klicken Sie auf **Prüfen**. Der Slug wird bereinigt, und die vollständige Adresse der Studienreihe wird angezeigt. Sie müssen den Slug vor dem Speichern prüfen; um ihn später zu ändern, klicken Sie daneben auf das Stift-Symbol. Verwendet bereits eine andere Studienreihe diesen Slug, wird eine Warnung mit ihrem Namen angezeigt; ändern Sie den Slug oder klicken Sie erneut auf **Save**, um ihn beizubehalten.
    - **Kurzbeschreibung in einer Zeile** -- Die kurze Zusammenfassung, die auf den Studienkarten angezeigt wird.
    - **Beschreibung** -- Die vollständige Beschreibung, die auf der Studienseite über den Lektionen angezeigt wird. Markdown wird unterstützt.
    - **Video-Einbettungs-URL** -- Optionale Adresse für ein Trailer-Video zum Einbetten.

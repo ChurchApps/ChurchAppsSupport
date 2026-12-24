@@ -81,6 +81,18 @@ yarn dev
 
 在执行会开启相同数据的指令之前，请先停止开发服务器。同一时间只有一个进程可以使用它。
 
+## 获取命令行工具的令牌 {#cli-token}
+
+若要从脚本或终端调用托管的 API，Api 仓库提供了一个独立的辅助工具，它会通过浏览器让您登录，并输出访问令牌。该工具需要 Node 20 或更高版本，且无需安装任何软件包。
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+请指定工具所需的 [范围](./api-keys.md#scopes)，或传入 `--full-access`，以获得您在该教会中可执行的全部权限。添加 `--no-browser` 可输出登录链接，而不是直接打开。令牌属于机密信息，请勿将其写入日志或文件。对于无人值守运行的场景，请改用 [API 密钥](./api-keys.md)。
+
 ## 部署
 
 staging 环境已停用。API 会在每次推送到 `main` 分支时部署到演示环境，并通过手动触发的 **Deploy Prod** 工作流部署到正式环境。当版本变更涉及架构时，两者都会先更新数据库工作节点。详情请参阅 [API 部署](../deployment/apis.md)。

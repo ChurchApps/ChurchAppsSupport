@@ -45,6 +45,7 @@ Se la postazione si riavvia, riconnettiti, accedi sullo stesso tablet con lo ste
 La schermata di avvio indica cosa sta facendo: **Inizializzazione...**, **Controllo aggiornamenti...**, **Download dell'aggiornamento...**, **Accesso in corso...** e **Caricamento dei dati della chiesa...**.
 
 - L'app controlla un aggiornamento over-the-air a ogni avvio e lo installa prima di proseguire. Se il controllo fallisce (ad esempio per mancanza di connessione), continua con la versione già installata.
+- Se il tablet si avvia prima che il Wi-Fi sia pronto, mostra **Impossibile connettersi. Nuovo tentativo...** e riprova ogni 5 secondi. Mantiene il suo accesso e la configurazione della postazione, quindi non devi fare altro che attendere.
 - Se l'accesso salvato non è più valido, il chiosco torna alla [schermata di accesso](./logging-in.md).
 
 ## Messaggi sul chiosco e cosa fare {#messages-on-the-kiosk-and-what-to-do}

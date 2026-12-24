@@ -22,12 +22,32 @@ Denne skjermen vises i [Planmodus](../plan-mode/index.md) når FreePlay ikke kan
 Last ned ukens innhold mens bygget har god forbindelse. Alt du laster ned spilles uten internett på søndag. Se [Nedlastinger og lagring](./downloads-and-storage.md).
 :::
 
+## «Can't connect to ...» {#cant-connect}
+
+Når du åpner en leverandør og den ikke svarer, viser TV-en **Can't connect to (provider)** og **Check this TV's internet connection. If other apps work, (provider) may be down. Try again in a few minutes.**
+
+- Velg **Try Again** når tilkoblingen er tilbake.
+- Velg **Open Downloads** for å spille av noe som allerede er lagret på TV-en. Denne knappen vises bare når TV-en har nedlastinger.
+
+En leksjon du allerede har lastet ned, åpnes fortsatt fra TV-ens lagring.
+
+På en [TV koblet til en kalender](../scheduled-mode/scheduled-playback.md) er meldingen **Can't connect to load what's scheduled right now. This TV will keep trying.** Du trenger ikke trykke på noe; den fortsetter når tilkoblingen kommer tilbake.
+
+## «Couldn't check for a newer plan» {#couldnt-check-for-a-newer-plan}
+
+TV-en kunne ikke nå planen, så den tilbyr den som allerede er lagret på den. Du kan spille den planen som vanlig. Den kan mangle endringer som er gjort siden TV-en sist sjekket.
+
+## Noen filer ble ikke lastet ned {#some-files-didnt-download}
+
+Når filer ikke lastes ned, sier plan- eller innholdsskjermen hvor mange. Velg **Retry Download** for å prøve dem på nytt, eller **Play Anyway** for å starte nå. De manglende filene strømmes, så de krever en tilkobling.
+
 ## "Video kunne ikke lastes" eller "Bilde kunne ikke lastes" {#video-failed-to-load-or-image-failed-to-load}
 
 Under avspilling viser en fil som ikke åpnes denne meldingen med **Hopper til neste element...** i noen sekunder, og deretter går FreePlay videre av seg selv. En video som ikke har startet innen 15 sekunder behandles på samme måte.
 
 - **Et nedlastet bilde som feiler** slettes fra lagringen, slik at neste nedlasting henter en ny kopi. Last ned leksjonen på nytt fra leverandøren.
-- **En strømmet video som feiler** skyldes vanligvis en treg forbindelse. Last ned innholdet i stedet for å strømme det.
+- **En strømmet video som mister tilkoblingen** viser **Reconnecting...** og fortsetter der den slapp. FreePlay prøver i ett til to minutter før den går videre.
+- **En strømmet video som aldri starter** skyldes vanligvis en treg tilkobling. Last ned innholdet i stedet for å strømme det.
 - **På en TV som er paret med en kalender** fjerner FreePlay den dårlige filen fra rotasjonen og laster den ned på nytt av seg selv.
 
 ## "Avspilling mislyktes - trykk tilbake for å gå tilbake"
@@ -84,6 +104,12 @@ Noen fjernet paringen av skjermen i FreePlay Admin, eller paringen ble fjernet. 
 ## Finne FreePlay-versjonen din {#finding-your-freeplay-version}
 
 Støtte kan spørre hvilken versjon av FreePlay en TV kjører. Åpne **Innstillinger > Leverandører**. Versjonen vises øverst til høyre på skjermen **Leverandører**, for eksempel **v1.5.1**. I Planmodus viser skjermen for nedlasting av planen den også. For en TV som er paret med en kalender lister FreePlay Admin **App-versjon** i **Enhet**-seksjonen for skjermen.
+
+## Når FreePlay oppdaterer seg selv {#when-freeplay-updates-itself}
+
+De fleste forbedringer av FreePlay kommer av seg selv. TV-en ser etter en oppdatering hver dag, laster den ned i bakgrunnen, og installerer den bare når TV-en er inaktiv: ingen har brukt den på noen minutter, ingenting spilles eller lastes ned, ingenting er planlagt de neste 30 minuttene, og det er ikke dagen for planen den er koblet til. FreePlay starter på nytt et øyeblikk og kommer tilbake til vanlig skjerm. En TV som aldri er inaktiv, får oppdateringen neste gang FreePlay starter.
+
+Større oppdateringer kommer via TV-ens appbutikk, så la automatiske appoppdateringer være slått på der.
 
 ## Relaterte artikler
 

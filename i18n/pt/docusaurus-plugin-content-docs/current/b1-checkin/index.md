@@ -38,7 +38,7 @@ Coloque um iPad ou tablet Android no saguão ou na área de recepção. Os membr
 - **Login automático** -- Depois do primeiro login, o aplicativo lembra o seu acesso e vai direto para a tela de cultos nas próximas aberturas.
 - **Suporte a várias igrejas** -- Se a sua conta estiver vinculada a mais de uma igreja, você pode escolher em qual fazer o check-in.
 - **Identidade visual e tela de espera da igreja** -- O aplicativo mostra o logotipo e as cores da sua igreja, uma imagem de fundo opcional e uma apresentação de slides como protetor de tela quando o quiosque está ocioso.
-- **Doze idiomas** -- O quiosque segue a configuração de idioma do tablet.
+- **Dezesseis idiomas** -- O quiosque segue a configuração de idioma do tablet.
 
 
 ## Seções da documentação

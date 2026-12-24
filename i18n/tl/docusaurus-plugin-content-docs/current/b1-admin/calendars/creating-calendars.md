@@ -152,7 +152,7 @@ Maaari kang mag-enable ng registration para sa anumang event sa kalendaryo para 
 1. I-click ang umiiral na event sa kalendaryo (gawin muna ito kung wala pa) at i-click ang **Manage Registrations**. Bubukas ang registration page ng event. (Ang button na **Turn on registration** sa pahinang **Registrations** ay magdadala sa iyo sa mga kalendaryo para pumili ng event.)
 2. I-click ang **Edit settings**, pagkatapos i-on ang **Enable Registration** sa card na **Registration Settings**.
 3. I-configure ang mga setting ng registration:
-   - **Capacity** (opsyonal) -- Magtakda ng pinakamataas na bilang ng registration. Iwanang blangko para walang limitasyon.
+   - **Capacity** (opsyonal) -- Magtakda ng pinakamataas na bilang ng mga tao. Bawat taong nasa registration ay binibilang, kaya ang pamilyang apat ay apat na puwesto. Iwanang blangko para walang limitasyon.
    - **Registration Opens** -- Ang petsa at oras kung kailan magiging available ang registration.
    - **Registration Closes** -- Ang petsa at oras kung kailan magsasara ang registration.
    - **Tags** -- Mga label na pinaghihiwalay ng kuwit (hal., "youth, retreat, vbs") para makatulong i-kategorya ang mga event na maaaring i-register.

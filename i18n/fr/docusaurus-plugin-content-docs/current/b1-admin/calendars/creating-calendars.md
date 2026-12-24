@@ -152,7 +152,7 @@ Vous pouvez activer les inscriptions pour n'importe quel événement du calendri
 1. Cliquez sur un événement existant du calendrier (créez-le d'abord si nécessaire) puis cliquez sur **Gérer les inscriptions**. La page d'inscription de l'événement s'ouvre. (Le bouton **Activer les inscriptions** de la page **Inscriptions** vous mène à vos calendriers pour choisir un événement.)
 2. Cliquez sur **Modifier les paramètres**, puis activez **Activer les inscriptions** dans la carte **Paramètres d'inscription**.
 3. Configurez les paramètres d'inscription :
-   - **Capacité** (facultatif) -- Définissez un nombre maximum d'inscriptions. Laissez vide pour un nombre illimité.
+   - **Capacité** (facultatif) -- Définissez le nombre maximum de personnes. Chaque personne d'une inscription compte, donc une famille de quatre prend quatre places. Laissez vide pour un nombre illimité.
    - **Ouverture des inscriptions** -- La date et l'heure à partir desquelles les inscriptions sont disponibles.
    - **Fermeture des inscriptions** -- La date et l'heure de fermeture des inscriptions.
    - **Étiquettes** -- Libellés séparés par des virgules (par exemple « jeunesse, retraite, VBS ») pour classer les événements avec inscription.

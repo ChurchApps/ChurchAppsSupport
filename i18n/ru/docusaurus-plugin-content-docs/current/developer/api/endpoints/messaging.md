@@ -333,7 +333,8 @@ Authorization: Bearer <token>
 | GET | `/sent` | JWT | `texting.send` | Загрузить все записи отправленных SMS церкви |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Загрузить отправленное SMS с журналами доставки по каждому получателю |
 | POST | `/providers` | JWT | `texting.send` | Сохранить провайдеров SMS (пакетно). Шифрует учётные данные API |
-| POST | `/send` | JWT | `texting.send` | Отправить SMS подходящим участникам группы или конкретным людям. Тело: `{ groupId, message }` или `{ personIds, message }` (если отправлены оба, используется `groupId`). Люди без мобильного телефона или отказавшиеся от SMS пропускаются. Поля подстановки (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) подставляются для каждого получателя. `400`, если тело неполное, у церкви нет включённого провайдера SMS, нет подходящих получателей или все отправки не прошли из-за нехватки кредитов (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Отправить SMS подходящим участникам группы или конкретным людям. Тело: `{ groupId, message }` или `{ personIds, message }` (если отправлены оба, используется `groupId`). Поля подстановки (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) подставляются для каждого получателя. Отправка продолжается в фоновом режиме, если она занимает больше примерно 10 секунд (см. [Отправки, которые занимают больше времени](#sends-that-take-longer)). `400`, если тело неполное, у церкви нет включённого провайдера SMS, нет подходящих получателей или все отправки не прошли из-за нехватки кредитов (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Ход выполнения групповой SMS-рассылки в том же формате, что и ответ `/send`. `404` для неизвестной задачи |
 | POST | `/sendPerson` | JWT | `texting.send` | Отправить SMS одному человеку. Тело: `{ personId, message, personName? }`. Текст уходит на мобильный телефон в записи человека; `phoneNumber` из тела игнорируется. Поля подстановки подставляются, и в журнал записывается итоговый текст. Возвращает `{ recipientCount, successCount, failCount }`, а также `error` (со статусом `200`), если провайдер не смог отправить. `404`, если человек не найден; `400`, если не указаны `personId` или `message`, у человека нет мобильного телефона или он отказался от SMS, у церкви нет включённого провайдера SMS или не хватает кредитов (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Удалить провайдера SMS |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Отправки, которые занимают больше времени {#sends-that-take-longer}
+
+Это относится к `POST /messaging/texting/send` и `POST /messaging/emailTemplates/send`. Запрос отправляет в течение примерно 10 секунд, а затем отвечает. Если `finished` равно `false`, `pendingCount` человек ещё ждут, и таймер на одну минуту отправит остальным; опрашивайте `GET /send/:jobId` под тем же базовым путём, чтобы получить ход выполнения. Не вызывайте `/send` повторно.
+
+Передайте `sendKey` (от 16 до 64 букв, цифр, `-` или `_`), новый для каждого сообщения, чтобы повторные попытки были безопасными. Повторный запрос с тем же ключом возвращает ход выполнения первой задачи, а не отправляет снова.
 
 ## Шаблоны email {#email-templates}
 
@@ -373,10 +384,11 @@ Authorization: Bearer <token>
 | GET | `/mergeFields` | JWT | — | Список полей подстановки, которые может использовать шаблон: `[{ key, label }]`, например `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Статус email для групп церкви: `{ approved, paused, remaining, requested }`. Диалог Send Email в B1Admin и действие рабочего процесса **Send Email** используют его, чтобы предупредить, если письма не уйдут |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Попросить поддержку одобрить церковь для email групп (не чаще одного раза в неделю для церкви) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Предпросмотр доставки email для группы (количество подходящих получателей, участники без email) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Создать или обновить шаблоны email (пакетно) |
-| POST | `/` | JWT | `groupMembers.edit` | Предпросмотр доставки письма конкретным людям. Тело: `{ personIds }`. Возвращает `{ totalMembers, eligibleCount, noEmailCount }`. Ничего не отправляется |
-| POST | `/send` | JWT | `groupMembers.edit` | Отправить шаблонное письмо участникам группы или конкретным людям. Тело: `{ subject, htmlContent, groupId }` или `{ subject, htmlContent, personIds }` (если отправлены оба, используется `groupId`), а также необязательный `sendCopy`, чтобы отправить отправителю копию; ответ тогда включает `copySent` (true или false), как только ушло хотя бы одно письмо. `400`, если не указаны `subject` или `htmlContent`, не передан ни `groupId`, ни `personIds`, или ни у одного получателя нет адреса email. `403` с `code: "emailNotApproved"`, если церковь не одобрена для email групп. `429` с `code: "emailPaused"`, если email групп приостановлен для церкви, и `429`, если отправка превысит текущий лимит отправки церкви |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Предпросмотр доставки email для группы (количество подходящих получателей, участники без email и `optedOutCount` — участники, отписавшиеся от email группы) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Предпросмотр доставки письма конкретным людям. Тело: `{ personIds }`. Возвращает `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Ничего не отправляется |
+| POST | `/` | JWT | `groupMembers.edit` | Создать или обновить шаблоны email (пакетно) |
+| POST | `/send` | JWT | `groupMembers.edit` | Отправить шаблонное письмо участникам группы или конкретным людям. Тело: `{ subject, htmlContent, groupId }` или `{ subject, htmlContent, personIds }` (если отправлены оба, используется `groupId`), а также необязательный `sendCopy`, чтобы отправить отправителю копию; ответ тогда включает `copySent` (true или false), как только ушло хотя бы одно письмо. `400`, если `subject` или `htmlContent` не указаны, не передан ни `groupId`, ни `personIds`, ни у одного получателя нет адреса email, или все, у кого он есть, отписались от email группы. Отправка продолжается в фоновом режиме, если она занимает больше примерно 10 секунд (см. [Отправки, которые занимают больше времени](#sends-that-take-longer)). `403` с `code: "emailNotApproved"`, если церковь не одобрена для email групп. `429` с `code: "emailPaused"`, если email групп приостановлен для церкви, и `429`, если отправка превысит текущий лимит отправки церкви |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Ход выполнения письма группе в том же формате, что и ответ `/send`. `404` для неизвестной задачи |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Удалить шаблон email. Сегмент `churchId` в пути обязателен, но не используется: шаблон удаляется из собственной церкви вызывающего |
 
 ### Пример: отправить email группе {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Поддерживаемые поля подстановки:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Отписка {#unsubscribe}
+
+Базовый путь: `/messaging/unsubscribe`
+
+Страницы за ссылкой **Unsubscribe** в письмах группы. Подписанный токен в пути и есть авторизация; он не истекает. Меняется только настройка **Group Email** получателя, а также настройка всех в церкви, кто делит с ним адрес email.
+
+| Метод | Путь | Авторизация | Право | Описание |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Публичный | — | HTML-страница с просьбой подтвердить отписку. Ничего не меняет, потому что почтовые сканеры открывают все ссылки. `400` для недействительного токена |
+| POST | `/:churchId/:personId/:token` | Публичный | — | Отписаться или снова подписаться с `?action=subscribe`. Возвращает HTML-страницу. Почтовые приложения вызывают этот маршрут для своей кнопки отписки в один клик (RFC 8058) |
 
 ## Заблокированные IP-адреса {#blocked-ips}
 

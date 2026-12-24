@@ -27,7 +27,7 @@ Ang mga programa ay ang top-level na mga lalagyan para sa kurikulum sa Lessons.c
    - **Program Image** -- I-click ang image box, i-click ang **Upload**, pumili ng larawan, ayusin ang 16:9 crop, at i-click ang **Update**. Ise-save ang na-crop na larawan sa 1280x720 kapag na-save mo ang programa.
    - **Live** -- Pinananatiling nakatago ng **No** ang programa sa public site habang ginagawa mo ito; lumipat sa **Yes** para i-publish.
    - **Program Name** -- Kinakailangan. Ang display name (hal., "Ark Kids").
-   - **URL Slug** -- Isang URL-friendly na identifier (hal., "ark-kids"). Ipinapakita ng preview na **Program URL** sa ibaba kung anong address ang kalalabasan nito.
+   - **URL Slug** -- Isang URL-friendly na identifier (hal., "ark-kids"). Ipinapakita ng preview na **Program URL** sa ibaba kung anong address ang kalalabasan nito. Kapag may ibang programa na gumagamit na ng slug, may babala na nagbabanggit nito; baguhin ang slug, o pindutin muli ang **Save** para panatilihin ito.
    - **One-Line Description** -- Ang maikling buod na ipinapakita sa mga listahan at sa home page band.
    - **Description** -- Ang buong paglalarawan na ipinapakita sa itaas ng mga pag-aaral sa page ng programa. Sinusuportahan ang Markdown.
    - **About Section** -- Impormasyon tungkol sa provider. Lumilitaw ito sa ilalim ng **About** sa sidebar ng bawat aralin sa programa.

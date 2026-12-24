@@ -105,7 +105,7 @@ Votre église accepte désormais les dons en ligne. Les membres peuvent donner v
 
 - [Fonds](../donations/funds.md) — créer et gérer les catégories de dons
 - [Référence des paramètres de dons](../donations/giving-settings.md) — chaque prestataire, chaque frais et chaque champ de relevé, y compris l'interrupteur **Frais de transaction** qui exige que les donateurs prennent en charge les frais
-- [Dons récurrents en échec](../donations/failed-gifts.md) — ce qui se passe lorsqu'une carte refuse un don récurrent
+- [Dons échoués](../donations/failed-gifts.md) — ce qui se passe lorsqu'une carte refuse un don récurrent
 - [Lots](../donations/batches.md) — organiser les dons en groupes
 - [Enregistrer des dons](../donations/recording-donations.md) — saisir manuellement les dons en espèces et par chèque
 - [Importer les dons manquants](../donations/stripe-import.md) — récupérer les transactions en ligne dans B1 Admin

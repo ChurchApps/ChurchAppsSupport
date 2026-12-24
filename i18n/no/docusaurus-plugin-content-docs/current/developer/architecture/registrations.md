@@ -33,7 +33,7 @@ Innebygd påmelding til arrangementer ligger i content-modulen og har siden bøl
 Tre regler gjelder på tvers av stacken:
 
 1. **Serveren eier prisen.** Klienter sender inn type-ID-er, valg-ID-er og antall; `RegistrationPricingHelper.computeTotal()` beregner totalen på serveren, og kuponger valideres på nytt ved belastning. Et beløp fra klienten stoles aldri på.
-2. **Kapasitet håndheves atomisk ved innsetting.** Hver innsetting med kapasitetsgrense bruker en `INSERT … SELECT … FROM dual WHERE (antall aktive rader) < kapasitet`-setning, slik at to samtidige påmeldinger ikke kan ta den siste plassen. Tellinger utledes fra status (`pending`/`confirmed`), og lagres aldri.
+2. **Kapasitet håndheves atomisk ved innsetting.** Hver innsetting med kapasitetsgrense legger telleren inn i selve `INSERT … SELECT … FROM dual WHERE …`-setningen, slik at to samtidige påmeldinger ikke kan ta den siste plassen. Arrangementskapasitet teller **personer**, ikke påmeldinger. Tellinger utledes fra status (`pending`/`confirmed`), og lagres aldri.
 3. **Betalinger følger giving-skinnene.** `RegistrationController` kaller den delte `GatewayService.processCharge` med kirkens konfigurerte gateway — samme leverandørabstraksjon, tokeniseringsmodell og SCA-håndtering som for gaver.
 
 ## Datamodell (`Api/src/modules/content`)
@@ -70,11 +70,11 @@ Alt ligger under `/content/registrations` (`controllers/RegistrationController.t
 | `POST /types`, `DELETE /types/:id` (samme for `/selections`, `/coupons`) | `registrations.edit` | CRUD for innstillinger for ansatte |
 | `POST /coupons/validate` | offentlig | Validering av rabattkode innen veiviseren |
 | `GET /coupons/event/:eventId` | ansatt | Kuponger med bruksantall |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | ansatt · offentlig | Deltakerliste; antall aktive for kapasitetsvisning |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | ansatt · offentlig | Deltakerliste; `{ count }`, antall personer på aktive påmeldinger, for kapasitetsvisning |
 | `GET /event/:eventId/household` | innlogget | `{ personIds }`: hvilke av innringerens egne husstandsmedlemmer som allerede står på en aktiv påmelding til arrangementet (styrer merkene **Already registered** i veiviseren) |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | Sender e-post til hver aktiv påmeldt som skylder penger; returnerer `{ sent }` |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | innlogget | Mine påmeldinger, detaljer, betalingshistorikk |
-| `PUT /:id` | eier/ansatt | Redigering etter innsending — erstatter deltakere og valgvalg med nye atomiske kapasitetskontroller, beregner `totalAmount` på nytt; belaster eller refunderer aldri automatisk. En body med bare `formSubmissionId` eller `notes` prisberegnes ikke på nytt (brukes av **Answer questions**) |
+| `PUT /:id` | eier/ansatt | Redigering etter innsending — erstatter deltakere og valgvalg med nye atomiske kapasitetskontroller (409 `status: "full"` når redigeringen legger til personer utover arrangementets kapasitet), beregner `totalAmount` på nytt; belaster eller refunderer aldri automatisk. En body med bare `formSubmissionId` eller `notes` prisberegnes ikke på nytt (brukes av **Answer questions**) |
 | `POST /:id/pay` | eier/ansatt | «Fullfør betaling»: belaster `totalAmount − amountPaid` (409 mens `waitlisted`), bekrefter en `pending`-påmelding når den er betalt i sin helhet |
 | `POST /:id/payments` | `registrations.edit` | Registrer en manuell betaling (`cash` / `check` / `other`) |
 | `POST /:id/refunds` | `registrations.edit` | Registrer en manuell refusjon (ingen gateway-kall) |
@@ -99,17 +99,16 @@ Veiviseren kaller `POST /coupons/validate` for umiddelbar tilbakemelding, men `r
 
 ## Det atomiske kapasitetsmønsteret
 
-Hver innsetting med kapasitetsgrense kappløper trygt uten transaksjoner eller låser ved å gjøre kapasitetskontrollen til en del av selve `INSERT`-en. På arrangementsnivå (`RegistrationRepo.atomicInsertWithCapacityCheck`):
+Hver innsetting med kapasitetsgrense gjør kapasitetskontrollen til en del av selve `INSERT`-en. Arrangementskapasitet teller personer: hver deltakerrad, pluss den som registrerer seg når ingen rad kan være dem (`helpers/registrationPeople.ts`, med samme regel i SQL i `RegistrationRepo`). Deltakerradene lagres i samme `withChurchTransaction` som påmeldingen, fordi de utgjør tellingen den neste påmeldingen sjekkes mot. På arrangementsnivå (`RegistrationRepo.atomicInsertWithCapacityCheck`):
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-Null berørte rader betyr «fullt». Det samme mønsteret beskytter innsettinger per type (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, teller medlemmer koblet til aktive påmeldinger) og antall per valg (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, med `COALESCE(SUM(quantity),0) + ? <= capacity`). Når en innsetting av deltaker eller valg mislykkes midt i en påmelding, ruller kontrolleren tilbake den delvise påmeldingen med `deleteCascade()` og rapporterer hvilken type eller hvilket valg som ble utsolgt.
+Null berørte rader betyr at hele gruppen ikke får plass. Et arrangement som allerede er over kapasitet, beholder alle på det og slipper ingen nye inn før tellingen synker. Det samme mønsteret beskytter innsettinger per type (`RegistrationMemberRepo.atomicInsertWithTypeCapacity`, teller medlemmer koblet til aktive påmeldinger) og antall per valg (`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`, med `COALESCE(SUM(quantity),0) + ? <= capacity`). Når en innsetting av deltaker eller valg mislykkes midt i en påmelding, ruller kontrolleren tilbake den delvise påmeldingen med `deleteCascade()` og rapporterer hvilken type eller hvilket valg som ble utsolgt.
 
 ## Betalingsflyt {#payment-flow}
 
@@ -123,6 +122,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 ```
 
 Tokenisering skjer i nettleseren nøyaktig som for gaver (se [Giving](./giving.md)) — veiviseren gjenbruker apphelpers leverandørregister for betalinger, så innloggede medlemmer kan betale med lagrede kort, og gjester tokeniserer et nytt kort. Kontrolleren speiler `DonateController`s leverandørspesialiteter (Kingdom Funding `pm-{id}`-betalingsmetode-ID-er, Stripe SCA-svar `requires_action` returnert til klienten uten å registrere en betaling). En vellykket belastning skriver en `registrationPayments`-rad (kind `charge`), øker `amountPaid`, og bekrefter påmeldingen.
+
+**Hver betaling krediteres én gang.** Belastningen merkes med påmeldings-id-en og typen (`signup` eller `balance`) og sendes med en idempotensnøkkel. `RegistrationCreditHelper.credit` reserverer så en hovedboksrad etter `transactionId`, slik at det som kommer først, enten svaret fra betalingen eller gatewayens webhook, krediterer påmeldingen, og den andre gjør ingenting. Slik fullfører også en betaling som krevde 3-D Secure, eller der nettleseren ble lukket for tidlig, påmeldingen. En reservasjon som ikke er fullført på 2 minutter, kan overtas.
+
+`pay` holder en reservasjon mens den belaster: et nytt forsøk får en 409 («Another payment on this registration is in progress»), og en betaling som allerede er brukt et annet sted, avvises også med en 409. Valutaen kommer alltid fra kirkens gateway, aldri fra forespørselen.
 
 Begge inngangspunktene går gjennom samme kodesti: `register` (betaling ved påmelding) og `pay` (restbetaling / fullføring av venteliste). Ved påmelding belaster `register` `computeDueNow()`, ikke hele totalen, så en påmelding med forskuddstyper bekreftes med et restbeløp som fortsatt skyldes; `pay` belaster senere det som er igjen.
 
@@ -154,18 +157,18 @@ Alle tre avviser en identisk rad som sendes inn på nytt innen 60 sekunder som d
 
 ## Avbestilling, gjenoppretting og sletting {#cancellation-restore-and-delete}
 
-- **Avbestill** (`POST /:id/cancel`). Innsenderen eller ansatte med `registrations.edit`; en innsender avvises med 403 når arrangementets `allowSelfCancel` er `false`. Rader som allerede er avbestilt, gir 400, så overgangen skjer én gang: status blir `cancelled`, `cancelledDate` settes, `registration.cancelled` sendes via `WebhookDispatcher` med samme form som `registration.created` (også eksponert som arbeidsflyttrigger «Event · Registration Cancelled» i `EventTriggerHelper`), avbestillings-e-posten sendes, og den eldste påmeldingen på venteliste forfremmes. Betalingsrader beholdes.
+- **Avbestill** (`POST /:id/cancel`). Innsenderen eller ansatte med `registrations.edit`; en innsender avvises med 403 når arrangementets `allowSelfCancel` er `false`. Rader som allerede er avbestilt, gir 400, så overgangen skjer én gang: status blir `cancelled`, `cancelledDate` settes, `registration.cancelled` sendes via `WebhookDispatcher` med samme form som `registration.created` (også eksponert som arbeidsflyttrigger «Event · Registration Cancelled» i `EventTriggerHelper`), avbestillings-e-posten sendes, og venteliste-påmeldinger forfremmes til de frigjorte plassene. Betalingsrader beholdes.
 - **Gjenopprett** (`POST /:id/restore`, `registrations.edit`). Bare fra `cancelled`. Sjekker i rekkefølge: ingen på påmeldingen står på en annen aktiv påmelding (409 `already-registered`); arrangementskapasitet via `RegistrationRepo.restoreWithCapacityCheck`, en atomisk oppdatering i samme stil som innsettingsmønsteret (409 `event-full`); deretter kapasitet per type og kupongens `maxUses`, og angrer gjenopprettingen med 409 `type-full` eller `coupon-max-uses` hvis en av dem nå er overskredet. Gjenopprettet status er `pending` når et restbeløp skyldes, ellers `confirmed`, og `cancelledDate` nullstilles. Gjenoppretting forfremmer eller sender ingen e-post.
 - **Slett** (`DELETE /:id`, `registrations.edit`). Avvises med 409 `registration-has-payments` når påmeldingen har noen `registrationPayments`-rader, slik at journalen aldri slettes; ansatte avbestiller i stedet. Ellers `deleteCascade()` og forfremmelse fra venteliste.
 
 ## Ventelisteløpet
 
-Når arrangementet er fullt og flagget `waitlistEnabled` for arrangementet er på, lagrer `register` gruppen som `waitlisted` (hopper over kapasitetskontroller) og sender den vanlige bekreftelses-e-posten merket som en plass på venteliste. Forfremmelse skjer på tre måter — `cancel`, `delete` og det ansatte `promote`-endepunktet — og alle samles i `RegistrationRepo.promoteFromWaitlist`, som velger den eldste raden på venteliste og snur den atomisk:
+Når arrangementet ikke har plass til hele gruppen, og arrangementets `waitlistEnabled`-flagg er på, lagrer `register` gruppen som `waitlisted` (hopper over kapasitetskontroller) og sender den vanlige bekreftelses-e-posten merket som en plass på venteliste. Forfremmelse skjer ved `cancel`, `delete`, en redigering som fjerner personer, og det ansatte `promote`-endepunktet, og alle samles i `RegistrationRepo.promoteFromWaitlist`, som tar den lengst ventende påmeldingen som får plass, og snur den atomisk. Avbestillinger, slettinger og redigeringer som fjerner personer, fortsetter å forfremme til like mange har kommet inn som har gått ut.
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…aktiv telling for arrangementet…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 Vaktposten `status='waitlisted'` gjør at samtidige forfremmelser ikke kan forfremme samme rad to ganger, og kapasitetsunderspørringen gjør at en forfremmelse ikke kan overselge. Forfremmede rader havner på `pending` — ikke `confirmed` — fordi et restbeløp fortsatt kan skyldes; `RegistrationHelper.sendWaitlistAvailabilityEmail` forteller den påmeldte at plassen deres ble ledig, og når `totalAmount − amountPaid > 0`, lenker den til kirkens B1-side `/mobile/registrations` (Mine påmeldinger), bygget fra `B1AppRoot` og kirkens underdomene. Betaling (eller ingen restbeløp) bekrefter dem.

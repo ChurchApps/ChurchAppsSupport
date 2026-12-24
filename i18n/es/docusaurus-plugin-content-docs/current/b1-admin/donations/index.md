@@ -85,7 +85,7 @@ Si es nuevo en las donaciones de B1 Admin, comience [configurando sus fondos](fu
 - [Estados de cuenta de donaciones](giving-statements.md): genere los estados fiscales para los donantes
 - [Configuración de donaciones en línea](online-giving-setup.md): conecte Stripe, Kingdom Funding o Paystack
 - [Referencia de configuración de donaciones](giving-settings.md): cada campo en Settings > Giving
-- [Donaciones recurrentes fallidas](failed-gifts.md): reintente cargos recurrentes rechazados y dé seguimiento a los donantes
+- [Ofrendas fallidas](failed-gifts.md) -- reintente cargos recurrentes rechazados y dé seguimiento a los donantes
 - [Soporte multimoneda](multi-currency.md): donaciones y totales en más de una moneda
 - [Importar donaciones faltantes](stripe-import.md): importe transacciones en línea
 - [Informes de donaciones](donation-reports.md): vea y filtre los resúmenes de donaciones

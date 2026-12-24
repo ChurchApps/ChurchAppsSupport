@@ -90,11 +90,15 @@ L'onglet Signalements gère les signalements de droits d'auteur et de politique 
 
 L'onglet Ressources est un répertoire consultable des contenus publiés, avec des actions pour **Mettre en vedette** une ressource (la met en valeur sur la page d'accueil du produit), **Dépublier**/**Republier** ou **Retirer** (avec un motif de droits d'auteur ou de politique).
 
-Pour les chants en particulier, c'est aussi ici qu'un chant devient **prêt pour le dimanche** et admissible à apparaître dans la recherche de chants de B1 Admin d'une église : un réviseur ouvre la ressource et marque chaque tonalité publiée comme **Écouté** une fois qu'il l'a écoutée en entier et qu'il a confirmé que la partition, les accords et les diapositives sont tous présents. Un chant ne devient prêt pour le dimanche que lorsque chaque tonalité est cochée.
+Pour les chants en particulier, c'est aussi ici qu'un chant devient **prêt pour le dimanche**, le badge que les églises voient dans la recherche de chants de B1 Admin : un réviseur ouvre la ressource et marque chaque tonalité publiée comme **Écouté** une fois qu'il l'a écoutée en entier et qu'il a confirmé que la partition, les accords et les diapositives sont tous présents. Un chant ne devient prêt pour le dimanche que lorsque chaque tonalité est cochée.
 
 :::info
-La modération de Commons est réservée au personnel — les églises individuelles ne voient jamais cette file. Le seul endroit où le B1 Admin d'une église touche aux données de Commons est la section « WorshipCommons — gratuit » de la [recherche de chants](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), qui n'affiche que les chants déjà passés par ce processus de révision.
+La modération de Commons est réservée au personnel — les églises individuelles ne voient jamais cette file. Le seul endroit où le B1 Admin d'une église touche aux données de Commons est la section « WorshipCommons — gratuit » de la [recherche de chants](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons), qui n'affiche que les chants publiés.
 :::
+
+### Auteurs {#writers}
+
+L'onglet **Writers** relie le compte ChurchApps d'un auteur-compositeur à sa page d'auteur sur WorshipCommons. Recherchez l'auteur, puis cliquez sur **Link account** et choisissez le compte, ou sur **Unlink** pour supprimer le lien. Le compte lié peut modifier la biographie, les liens et les liens d'aide de la page de l'auteur. Utilisez cette fonction pour les coauteurs : une personne qui n'a pas encore de fiche d'auteur peut être liée à partir de son nom complet tel qu'il figure au crédit.
 
 Voir la page [Architecture de Commons pour le contenu](/docs/developer/architecture/commons) pour le modèle de données sous-jacent et le cycle de vie des soumissions.
 
@@ -107,6 +111,17 @@ Les églises ne peuvent pas envoyer de courriels rédigés par l'église (courri
 3. Cliquez sur la pastille et confirmez pour approuver l'église, ou pour révoquer une approbation.
 
 Le personnel des églises demande l'approbation avec le bouton **Demander un examen** de la boîte de dialogue Envoyer un courriel de B1 Admin. La demande est envoyée par courriel à l'adresse de soutien et indique le nom de l'église, son identifiant, sa date d'inscription, son emplacement et la personne qui a fait la demande. Une église peut envoyer une seule demande par semaine. Voir [Limites des courriels rédigés par l'église](/docs/developer/architecture/notifications#church-authored-email-limits) pour l'allocation quotidienne et la suspension automatique en cas de rebonds et de plaintes.
+
+## Rapport sur les nouvelles églises {#new-churches-report}
+
+Pour voir combien de nouvelles églises continuent d'utiliser B1, ouvrez `/admin/report/newChurches` dans B1 Admin. Il n'existe pas d'élément de menu pour ce rapport. Choisissez une **Start Date** et une **Application** ; pour chaque mois, le rapport indique :
+
+- le nombre d'églises inscrites
+- le nombre d'églises revenues un autre jour
+- le nombre d'églises connectées 5 jours ou plus
+- le nombre d'églises connectées pendant un mois ultérieur
+
+Le dernier mois paraît toujours faible, car ces églises ont eu peu de temps pour revenir.
 
 ## Migrations de base de données {#database-migrations}
 

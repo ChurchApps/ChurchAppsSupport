@@ -38,7 +38,7 @@ Wenn deine Gemeinde die Anmeldung für eine Veranstaltung aktiviert, kannst du d
 6. Klicke auf **Weiter**. Bist du angemeldet und bereits für diese Veranstaltung angemeldet, siehst du stattdessen „Du bist für diese Veranstaltung bereits angemeldet.“; unter [Meine Anmeldungen](./my-registrations.md) kannst du deine Anmeldung ansehen oder ändern.
 
 :::info
-Hat die Veranstaltung eine Teilnehmerbegrenzung, zeigt ein Fortschrittsbalken, wie viele Plätze noch frei sind. Ist die Veranstaltung ausgebucht und hat deine Gemeinde eine Warteliste aktiviert, kannst du die Anmeldung trotzdem abschließen, um der Warteliste beizutreten -- siehe unten [Warteliste beitreten](#joining-a-waitlist).
+Hat die Veranstaltung eine Teilnehmerbegrenzung, zeigt ein Fortschrittsbalken, wie viele Plätze noch frei sind. Jede Person belegt einen Platz. Ist deine Gruppe größer als die freien Plätze, entferne jemanden, um fortzufahren; hat die Veranstaltung eine Warteliste, tritt deine ganze Gruppe ihr gemeinsam bei. Ist die Veranstaltung ausgebucht und hat deine Gemeinde eine Warteliste aktiviert, kannst du die Anmeldung trotzdem abschließen, um der Warteliste beizutreten – siehe unten [Warteliste beitreten](#joining-a-waitlist).
 :::
 
 ## Schritt 2: Familienmitglieder hinzufügen {#step-2-add-family-members}

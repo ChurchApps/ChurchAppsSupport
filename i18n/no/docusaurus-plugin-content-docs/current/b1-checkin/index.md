@@ -38,7 +38,7 @@ Plasser et iPad- eller Android-nettbrett i lobbyen eller velkomstområdet. Medle
 - **Automatisk innlogging** -- Etter første innlogging husker appen påloggingen din og går rett til gudstjenesteskjermen ved senere oppstarter.
 - **Støtte for flere kirker** -- Hvis kontoen din er koblet til mer enn én kirke, kan du velge hvilken du vil sjekke inn til.
 - **Kirkens profil og skjermsparer** -- Appen viser kirkens logo og appfarger, et valgfritt bakgrunnsbilde, og en lysbildeserie som skjermsparer når kiosken er inaktiv.
-- **Tolv språk** -- Kiosken følger språkinnstillingen på nettbrettet.
+- **Seksten språk** -- Kiosken følger språkinnstillingen på nettbrettet.
 
 ## Dokumentasjonsseksjoner
 

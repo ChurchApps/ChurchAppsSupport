@@ -75,7 +75,7 @@ Toccando **Altro** si apre la pagina Altro all'indirizzo `/mobile/more`. Contien
 - Una sezione **Account** con:
   - **Me** -- la tua pagina personale (solo se hai effettuato l'accesso)
   - **Aspetto** -- passa da **Modalità chiara** a **Modalità scura**
-  - **Portale amministrativo** -- visibile solo se puoi modificare i contenuti del sito web della tua chiesa; apre B1 Admin in una nuova scheda
+  - **Portale amministrativo** -- visibile solo se hai un ruolo di staff in B1 Admin; apre B1 Admin in una nuova scheda
   - **Installa app** -- apre le [istruzioni di installazione](./installing-pwa.md) su `/mobile/install` (nascosto una volta installata l'app)
 - **Esci**, oppure un pulsante **Accedi** se non hai effettuato l'accesso
 - Il nome della tua chiesa e un link all'informativa sulla privacy
@@ -117,7 +117,7 @@ Il portale membri è una Progressive Web App. Visita `/mobile/install` (oppure s
 
 Al di fuori del portale membri, il sito pubblico della tua chiesa ha una propria navigazione nell'intestazione, con link configurati dagli amministratori -- pagine come le [predicazioni](../content/sermons.md), la [Bibbia](../content/bible.md), le [dirette streaming](../content/live-streaming.md), il [blog](../content/blog.md) e l'elenco pubblico dei [gruppi](../groups/browsing-groups.md). Sul telefono questi link si trovano dietro l'icona a hamburger in alto a destra dell'intestazione. Clicca sul logo o sul nome della chiesa per tornare alla pagina iniziale. Se la chiesa non ha costruito una pagina iniziale, il suo indirizzo web apre invece il portale membri.
 
-Quando hai effettuato l'accesso, l'intestazione mostra il tuo nome. Cliccalo per trovare **Portale membri** (apre `/mobile`), **Portale amministrativo** (solo se puoi modificare il sito), **Modifica profilo** (con **Modifica account** e **Modifica profilo della chiesa**) e **Esci**. Sul telefono gli stessi link si trovano in cima al menu a hamburger. Quando non hai effettuato l'accesso, l'intestazione mostra un pulsante **Accedi**, se la chiesa lo ha attivato.
+Quando hai effettuato l'accesso, l'intestazione mostra il tuo nome. Cliccalo per trovare **Portale membri** (apre `/mobile`), **Portale amministrativo** (solo se hai un ruolo di staff), **Modifica profilo** (con **Modifica account** e **Modifica profilo della chiesa**) e **Esci**. Sul telefono gli stessi link si trovano in cima al menu a hamburger. Quando non hai effettuato l'accesso, l'intestazione mostra un pulsante **Accedi**, se la chiesa lo ha attivato.
 
 Alcune pagine sono riservate ai membri della chiesa. Se ne apri una senza aver effettuato l'accesso, vedrai il messaggio "Questa pagina è riservata ai membri della chiesa" con un pulsante **Accedi**; se hai effettuato l'accesso ma la pagina non è condivisa con te, vedrai "Non hai accesso a questa pagina."
 

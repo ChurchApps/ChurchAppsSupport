@@ -58,9 +58,12 @@ Ang `BaseController.AUDIT_REGISTRY` ay **para lamang sa mga override at opt-out*
 
 ### Pagtatago ng sikreto at mga limitasyon sa laki
 
-Bago i-store ang anumang `details` payload, pinapatakbuhan ng `AuditLogHelper.capDetails()` ang `sanitizeValue()` dito:
+Bago i-store ang anumang `details` payload, pinapatakbo ng `AuditLogHelper.capDetails()` ang `sanitizeAuditValue()` (`membership/helpers/AuditRedaction.ts`) dito:
 
-- **Tinatakpan ang mga sikretong key.** Anumang field na ang lowercased na pangalan ay nasa `SENSITIVE_KEYS` (`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret`, ...) ay pinapalitan ng `"[redacted]"`.
+- **Tinatakpan ang mga sikretong key.** Inihahambing ng `isSensitiveName()` ang mga pangalan ng field nang walang case o separator, kaya magkapareho ang `api_key`, `apiKey`, at `API-KEY`. Anumang pangalang naglalaman ng sensitibong bahagi (`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv`, ...), nagtatapos sa code gaya ng `authCode` o `securityCode`, o eksaktong `pin`, `otp`, o `auth` ay pinapalitan ng `"[redacted]"`. Kung magdadagdag ka ng field na may hawak na sikreto, pangalanan ito para tumugma rito, o palawakin ang pattern.
+- **Tinatakpan ang mga sikretong setting ayon sa key nila.** Pinapangalanan ng settings row ang sikreto sa `keyName` at iniimbak ito sa `value`, kaya tinatakpan ang `value` kapag sensitibo ang `keyName`.
+- **Ang log ng account route ay mga id lamang.** Ang password, email, at MFA route ay lumalabas sa awtomatikong row at nagsusulat ng sarili nilang security row, kaya hindi kailanman umaabot sa generic na landas ang mga credential.
+- **Nililinis ang mas lumang row.** Ang nightly na `scrubCredentials()` job ay nag-aaplay ng parehong patakaran sa mga row na naisulat bago ang mga ito. Nilalaktawan ng undo ang anumang `[redacted]` na value sa halip na isulat itong muli.
 - **Inaalis ang malalaking scalar.** Anumang `data:` URI o string na higit sa 4 KB (base64 na larawan, blob) ay nagiging `"[stripped]"`.
 - **Nilalimitahan ang sobrang laking row.** Kung lumampas sa ~64 KB ang serialized JSON, pinapalitan ang buong payload ng `{ truncated: true }`. Nakikita pa rin ang mga truncated na row -- pero **hindi na ma-undo** (walang before/after image na mapagbabalikan).
 

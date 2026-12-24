@@ -1,13 +1,13 @@
 ---
-title: "Ofrendas recurrentes fallidas"
-description: "Encuentre en B1 Admin las ofrendas recurrentes que la pasarela de pago no pudo cobrar, reintente los cobros, dé seguimiento a los correos de recordatorio que reciben los donantes y limpie los eventos fallidos de la pasarela."
+title: "Ofrendas fallidas"
+description: "Encuentre en B1 Admin las ofrendas recurrentes y las ofrendas únicas desde cuenta bancaria que la pasarela de pago no pudo cobrar, reintente los cobros, dé seguimiento a los correos de recordatorio que reciben los donantes y limpie los eventos fallidos de la pasarela."
 ---
 
-# Ofrendas recurrentes fallidas
+# Ofrendas fallidas
 
 <div class="article-intro">
 
-Cuando la ofrenda programada de un donante no se puede cobrar -- una tarjeta vencida, un pago rechazado, una cuenta sin fondos -- B1 la registra como una ofrenda fallida en lugar de descartarla silenciosamente. La página **Failed Gifts** reúne estas ofrendas en un solo lugar para que pueda reintentar el cobro o dar seguimiento al donante, y B1 envía correos al donante en su nombre mientras la ofrenda esté sin pagar.
+Cuando la ofrenda programada de un donante no se puede cobrar, o se devuelve una ofrenda única desde cuenta bancaria -- una tarjeta vencida, un pago rechazado, una cuenta sin fondos -- B1 la registra como una ofrenda fallida en lugar de descartarla silenciosamente. La página **Failed Gifts** reúne estas ofrendas en un solo lugar para que pueda reintentar el cobro o dar seguimiento al donante, y B1 envía correos al donante en su nombre mientras la ofrenda esté sin pagar.
 
 </div>
 
@@ -21,11 +21,11 @@ Cuando la ofrenda programada de un donante no se puede cobrar -- una tarjeta ven
 
 ## Cómo llega una ofrenda aquí
 
-Cada vez que Stripe o Kingdom Funding intenta cobrar una ofrenda recurrente y el pago falla, se lo informa a B1, y B1 guarda una donación con el estado **Failed** para ese intento. Las ofrendas fallidas se excluyen de los totales de lotes, del panel de resumen, de los totales por fondo, del progreso de campañas y de los estados de cuenta de donaciones, para que sus informes solo cuenten el dinero que llegó. Solo Stripe y Kingdom Funding informan a B1 los cobros recurrentes fallidos; las ofrendas únicas rechazadas al pagar nunca se convierten en un registro. En Kingdom Funding, un cobro fallido se registra solo cuando B1 puede identificar el método de pago guardado de qué donante fue, ya que sin un donante no hay a quién enviar un correo ni nada que reintentar.
+Cada vez que Stripe o Kingdom Funding intenta cobrar una ofrenda recurrente y el pago falla, se lo informa a B1, y B1 guarda una donación con el estado **Failed** para ese intento. Las ofrendas fallidas se excluyen de los totales de lotes, del panel de resumen, de los totales por fondo, del progreso de campañas y de los estados de cuenta de donaciones, para que sus informes solo cuenten el dinero que llegó. Solo Stripe y Kingdom Funding informan a B1 los cobros recurrentes fallidos. Una ofrenda única desde cuenta bancaria también aparece aquí si el banco la rechaza después del pago; las ofrendas únicas rechazadas al pagar nunca se convierten en un registro. En Kingdom Funding, un cobro fallido se registra solo cuando B1 puede identificar el método de pago guardado de qué donante fue, ya que sin un donante no hay a quién enviar un correo ni nada que reintentar.
 
 ## La página Failed Gifts
 
-Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), expanda **Donations** y haga clic en **Failed Gifts** (o vaya a **/donations/failed**). La página se titula **Failed Recurring Gifts** y su subtítulo resume la lista: "3 failed · $275 at risk". El monto se convierte a la moneda de su iglesia si las ofrendas se hicieron en otra.
+Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), expanda **Donations** y haga clic en **Failed Gifts** (o vaya a **/donations/failed**). El subtítulo bajo el título de la página resume la lista: "3 failed · $275 at risk". El monto se convierte a la moneda de su iglesia si las ofrendas se hicieron en otra.
 
 Cada fila muestra:
 
@@ -35,7 +35,7 @@ Cada fila muestra:
 - **Gateway Message** -- el motivo que dio la pasarela, como el mensaje de rechazo del emisor de la tarjeta. Los mensajes largos se acortan; pase el cursor para leer el texto completo
 - **Retry** -- un botón para las personas con **Edit Donations**, que aparece cuando su pasarela puede reintentar (Stripe o Kingdom Funding)
 
-Cuando no hay nada pendiente, la página dice "No failed recurring gifts."
+Cuando no hay nada pendiente, la página dice "No failed gifts."
 
 ## Reintentar un cobro
 

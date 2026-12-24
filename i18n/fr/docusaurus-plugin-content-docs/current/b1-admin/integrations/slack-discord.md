@@ -94,6 +94,10 @@ Même bouton **Envoyer un événement test** : Discord affiche le message dans l
 | `household.destroyed` | 🏠 Un foyer a été supprimé |
 | `donation.created` | 💝 Nouveau don : 50,00 $ de Jordan Rivera |
 | `donation.updated` | 💝 Don mis à jour : 75,00 $ de Jordan Rivera |
+| `donation.completed` | 💝 Don encaissé : 50,00 $ de Jordan Rivera |
+| `donation.refunded` | ↩️ Don remboursé : 50,00 $ de Jordan Rivera |
+| `subscription.created` | 🔁 Nouveau don récurrent : 50,00 $ de Jordan Rivera |
+| `subscription.cancelled` | 🔁 Don récurrent arrêté pour Jordan Rivera |
 | `attendance.recorded` | ✅ Présence enregistrée pour Jordan Rivera |
 | `session.created` | 📋 Nouvelle séance de présence créée pour Étude biblique du mardi |
 | `form.submission.created` | 📝 Nouvelle soumission de formulaire reçue : Connect Card |

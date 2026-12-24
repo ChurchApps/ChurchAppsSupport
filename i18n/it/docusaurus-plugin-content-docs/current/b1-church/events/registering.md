@@ -38,7 +38,7 @@ Quando la tua chiesa attiva le iscrizioni per un evento, puoi iscriverti tramite
 6. Clicca su **Continua**. Se hai effettuato l'accesso e sei già iscritto a questo evento, vedrai "Sei già iscritto a questo evento." al suo posto; controlla [Le mie iscrizioni](./my-registrations.md) per vedere o modificare la tua iscrizione.
 
 :::info
-Se l'evento ha un limite di posti, una barra di avanzamento mostra quanti posti rimangono. Se l'evento è al completo e la tua chiesa ha attivato una lista d'attesa, puoi comunque completare l'iscrizione per entrare in lista — vedi [Iscriversi alla lista d'attesa](#joining-a-waitlist) più sotto.
+Se l'evento ha un limite di posti, una barra di avanzamento mostra quanti posti rimangono. Ogni persona occupa un posto. Se il tuo gruppo è più numeroso dei posti rimasti, rimuovi qualcuno per continuare; quando l'evento ha una lista d'attesa, l'intero gruppo vi entra insieme. Se l'evento è al completo e la tua chiesa ha attivato una lista d'attesa, puoi comunque completare l'iscrizione per entrare in lista — vedi [Iscriversi alla lista d'attesa](#joining-a-waitlist) più sotto.
 :::
 
 ## Passo 2: Aggiungi i familiari {#step-2-add-family-members}

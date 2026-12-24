@@ -49,6 +49,7 @@ Commons 在三个方面与其他模块不同。
 | 方法 | 路径 | 身份验证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
 | GET | `/?sundayReady=&confidence=&language=&q=` | Public | — | 列出已发布的歌曲，按热门程度排序。`sundayReady=true` 仅保留适合主日的歌曲，并覆盖 `confidence`（精确的可信度等级）；`language` 为精确的语言名称，如 `English`；`q` 对标题、首句或作者进行不区分大小写的匹配。返回的行较为精简：空字段会被省略，文件以标记（`hasScore`、`hasSlides`、`hasChords`、`hasCover`、`hasMidi`、`hasDemo`、`hasStems`）和 `packageDir` 的形式呈现，而非 URL |
+| GET | `/lyric-index` | 公开 | — | 用于客户端搜索的所有已发布歌曲歌词：`[{ id, lyrics }]`，已去除和弦、指令和段落标签。缓存 5 分钟 |
 | GET | `/similar?title=&writer=&firstLine=` | Public | — | 提交前的重复检查：最多 5 首标题或首句演唱行匹配的已发布歌曲，以 `[{ id, title, writer }]` 形式返回。`writer` 匹配只会使结果排名更靠前。当 `title` 和 `firstLine` 都为空白时返回 `[]` |
 | GET | `/mine` | JWT | — | 调用者以主要发布者或联合发布者身份发布的歌曲，任何状态均包括，最新的在前，每首都含 `status` 和 `fileUrls` |
 | GET | `/library` | JWT | — | 调用者保存的歌曲（仅限已发布的），最近保存的在前。这是 `GET /commons/assets/saved` 的歌曲式视图 |
@@ -90,6 +91,7 @@ Commons 在三个方面与其他模块不同。
 | 方法 | 路径 | 身份验证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
 | GET | `/mine` | JWT | — | 与调用者关联的作者页面：`{ id, name, bio, portraitUrl, links, supportLinks }`。调用者没有作者页面时返回 `{}` |
+| GET | `/by-name?name=` | 公开 | — | 名称完全相同的作者页面，结构与 `/mine` 相同。若不存在则返回 `{}` |
 | GET | `/:id` | Public | — | 作者页面，另加 `songs`，即该作者已发布的歌曲，格式为 `[{ id, title, year, language, license }]`。作者不存在时返回 404 |
 | PUT | `/mine` | JWT | — | 替换调用者的 `bio` 和 `links`。请求体：`{ bio, links, supportLinks }`；`bio` 最多 2,000 个字符，`links` 和 `supportLinks` 为最多 5 个 `{ label, url }` 条目的列表，URL 须为 `http` 或 `https`。若要保留已存储的 `supportLinks`，请不要传入该字段。返回保存后的页面。验证错误返回 400；没有与调用者关联的作者页面时返回 404 |
 
@@ -158,6 +160,8 @@ Commons 在三个方面与其他模块不同。
 | POST | `/assets/:id/republish` | JWT | Server.Admin | 将已下架的资产重新发布：`unpublished` 变为 `published`。返回 `{ status: "published" }`。资产不是 `unpublished` 时返回 400 |
 | POST | `/assets/:id/remove` | JWT | Server.Admin | 永久下架资产。请求体：`{ reason }`，为 `copyright` 或 `policy`。删除其文件，将其未结束的提交标记为 `withdrawn`，并将状态设为 `removed`；保留该 ID，因此 `GET /commons/assets/:id` 会返回 410 及原因。返回 `{ status: "removed" }`。原因为其他值或资产已被移除时返回 400 |
 | POST | `/assets/:id/feature` | JWT | Server.Admin | 切换资产的 `featured` 标记。返回新值 `{ featured }` |
+| GET | `/authors?q=` | JWT | Server.Admin | 按名称搜索作者：`[{ id, name, userId, userName }]`，其中 `userId` 为关联的账户，若无则为 null。`q` 至少需要 2 个字符，否则返回 `[]` |
+| POST | `/authors/link` | JWT | Server.Admin | 将账户关联到作者，使该人员可以编辑作者页面；或取消关联。请求体：`{ name, userId }`，取消关联时 `userId` 设为 `null`。返回 `{ id, name, userId, userName }`。名称缺失或 ID 格式错误时返回 `400`，找不到作者或账户时返回 `404`，关联与现有关联冲突时返回 `409` |
 | POST | `/songs/:id/listen` | JWT | Reviewer | 为歌曲记录试听门槛。请求体：`{ keys }`，即最多 12 个调式名称的列表，例如 `G`、`Bb` 或 `F#m`。当这些调式涵盖所有已发布的调式，且歌曲提供乐谱、和弦和幻灯片时，歌曲变为 `sunday-ready`；空列表会清除记录，并恢复计算得出的等级。返回歌曲详情。列表无效时返回 400；歌曲不存在或已移除时返回 404 |
 | POST | `/sync-audio` | JWT | Server.Admin | 维护操作，无请求体。对每首已在存储中登记了音频输出的已发布歌曲，列出该歌曲的 `output/audio` 文件夹，并登记其中尚无文件记录的 `.zip` 或 `.m4a` 文件。返回 `{ scanned, added }` |
 | POST | `/sync-output` | JWT | Server.Admin | 维护操作，供内容流水线在上传歌曲生成的文件后执行的发布任务使用。请求体：`{ ids }`，为 1 至 20 个歌曲 ID（否则返回 400）。对每首歌曲，登记其打包 `output/` 文件夹中找到的生成文件，删除已不存在的生成文件的记录，并根据这些文件填充 `scoreSource`、`confidence`、`singTimeSeconds`，以及空白的 `bpm` 或 `songKey`。返回歌曲 ID 到 `{ added, removed }` 的映射，若歌曲没有可读取的包则为 `null`。某首歌曲的生成文件首次登记时，提交者会收到原本被批准流程暂缓的批准邮件 |

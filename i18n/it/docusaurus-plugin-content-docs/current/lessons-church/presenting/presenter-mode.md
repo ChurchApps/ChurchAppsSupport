@@ -27,8 +27,9 @@ La Modalità presentatore trasforma i contenuti multimediali di una lezione in u
 
 ## Spostarsi tra gli elementi
 
-- Premi il tasto **freccia destra**, oppure clicca sulla freccia sul bordo destro dello schermo, per passare al video o alla diapositiva successivi.
-- Premi il tasto **freccia sinistra**, oppure clicca sulla freccia sul bordo sinistro, per tornare indietro.
+- Premi il tasto **freccia destra**, **Pagina giù** o **Spazio**, oppure clicca sulla freccia sul bordo destro dello schermo, per passare al video o alla diapositiva successivi.
+- Premi il tasto **freccia sinistra** o **Pagina su**, oppure clicca sulla freccia sul bordo sinistro, per tornare indietro.
+- La tua posizione nella lezione e il nome della sezione compaiono brevemente quando ti muovi. Muovi il mouse per farli riapparire.
 - L'ordine segue la lezione: ogni azione **Riproduci** dalla prima sezione all'ultima, comprese ciascuna diapositiva di una presentazione e gli eventuali video di lode add-on. Nient'altro della lezione (copioni, note, istruzioni) viene mostrato, quindi tieni il copione aperto su un altro dispositivo o su carta.
 
 ## Terminare la presentazione
@@ -36,7 +37,7 @@ La Modalità presentatore trasforma i contenuti multimediali di una lezione in u
 Clicca sul pulsante **X** nell'angolo in alto a destra, oppure premi **Esc** per uscire dalla schermata intera. In entrambi i casi torni alla pagina della lezione.
 
 :::info
-I video Vimeo che il fornitore ha contrassegnato come in ripetizione (ad esempio un conto alla rovescia o un loop di sfondo) si ripetono finché non premi il tasto freccia. Tutto il resto viene riprodotto una volta e poi attende.
+I video che il fornitore ha contrassegnato come in ripetizione (ad esempio un conto alla rovescia o un loop di sfondo) si ripetono finché non premi il tasto freccia. Tutto il resto viene riprodotto una volta e poi attende.
 :::
 
 ## Uso con FreePlay

@@ -17,6 +17,7 @@ B1 Admin controlla automaticamente i tuoi piani alla ricerca di problemi prima d
 - Crea un [piano di servizio](./plans.md) e assegna i volontari alle posizioni
 - Aggiungi gli [orari del servizio](./plans.md) al piano, così il rilevamento dei conflitti può verificare le sovrapposizioni
 - Assicurati che i volontari abbiano [installato l'app B1](../../b1-church/getting-started/installing-pwa.md) per ricevere le notifiche push
+- Per inviare notifiche, devi poter modificare il piano: il tuo ruolo ha il permesso **Piani** > **Modifica** (vedi [Ruoli e permessi](../settings/roles-permissions.md)), oppure sei membro del ministero a cui appartiene il piano
 
 </div>
 
@@ -58,10 +59,10 @@ Una volta completato il piano, puoi notificare contemporaneamente tutti i volont
 1. Apri il piano e fai clic su **Gestisci il team di servizio** (oppure su **Verifica** nella riga di riepilogo del piano) per vedere il pannello **Verifica**
 2. Se ci sono volontari non notificati, vedrai un collegamento che indica quanti devono essere notificati (ad esempio, *"Notifica 8 volontario/i"*). Quando tutti sono stati notificati, il pannello riporta **Tutti i volontari sono stati notificati.**
 3. Fai clic sul collegamento per inviare le notifiche push a tutti quelli che non sono ancora stati notificati
-4. I volontari ricevono sul telefono una notifica che li informa di essere stati programmati e li invita a confermare la loro assegnazione
+4. I volontari ricevono sul telefono una notifica che li informa di essere stati programmati e li invita a confermare la loro assegnazione. Chi serve in più posizioni riceve un'unica notifica che le elenca tutte, e chi ha già rifiutato non viene più interpellato
 
 :::info
-Vengono inclusi solo i volontari che non sono ancora stati notificati. Se aggiungi qualcuno al piano in un secondo momento, il collegamento ricompare così puoi notificare la nuova persona senza notificare di nuovo il resto del team.
+Vengono inclusi solo i volontari che non sono ancora stati notificati. Se aggiungi qualcuno al piano in un secondo momento, il collegamento ricompare così puoi notificare la nuova persona senza notificare di nuovo il resto del team. Se B1 non riesce a inviare a qualcuno, il pannello lo indica ("Impossibile notificare...") e resta nell'elenco così puoi riprovare. Se non è stato possibile inviare nulla, compare *"Impossibile inviare le richieste. Riprova."*
 :::
 
 ### Pubblicare un piano in bozza {#publishing-a-penciled-in-plan}

@@ -81,6 +81,18 @@ Ces comptes sont réservés à un usage local. N'exposez jamais le serveur de d�
 
 Arrêtez le serveur de développement avant d'exécuter une commande qui ouvre les mêmes données. Un seul processus peut les utiliser à la fois.
 
+## Obtenir un jeton pour les outils en ligne de commande {#cli-token}
+
+Pour appeler l'API hébergée depuis un script ou un terminal, le dépôt Api contient un utilitaire autonome qui vous connecte via le navigateur et affiche un jeton d'accès. Il nécessite Node 20 ou une version ultérieure, et aucun paquet.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Indiquez les [portées](./api-keys.md#scopes) dont votre outil a besoin, ou passez `--full-access` pour tout ce que vous pouvez faire dans cette église. Ajoutez `--no-browser` pour afficher le lien de connexion au lieu de l'ouvrir. Le jeton est un secret : ne l'écrivez ni dans un journal ni dans un fichier. Pour un processus sans surveillance, utilisez plutôt une [clé API](./api-keys.md).
+
 ## Déploiement
 
 L'environnement de préproduction a été retiré. L'API est déployée sur l'environnement de démonstration à chaque push sur `main`, et en production via le workflow manuel **Deploy Prod**. Les deux mettent d'abord à jour les workers de base de données lorsqu'une version modifie le schéma. Voir [Déploiement de l'API](../deployment/apis.md) pour plus de détails.

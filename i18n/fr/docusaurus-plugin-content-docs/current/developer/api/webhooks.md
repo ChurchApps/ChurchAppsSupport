@@ -93,8 +93,12 @@ Les noms d'événements suivent le modèle `{entité}.{action}`. Récupérez la 
 | `group.member.added` | Une personne est ajoutée à un groupe |
 | `group.member.removed` | Une personne est retirée d'un groupe |
 | `group.member.requested` | Un membre demande à rejoindre un groupe qui exige une approbation (la charge contient `groupName` et `personName`) |
-| `donation.created` | Un don est enregistré, par saisie manuelle ou en ligne. Un don qui commence en attente se déclenche une seule fois, lorsqu'il est enregistré pour la première fois avec le `status` `pending` |
-| `donation.updated` | Un enregistrement de don est modifié puis sauvegardé. Un changement de statut seul (en attente vers complété, échoué, remboursé) ne déclenche pas d'événement |
+| `donation.created` | Un don est enregistré, par saisie manuelle ou en ligne. Un don qui commence en attente se déclenche une seule fois, lorsqu'il est enregistré pour la première fois avec le `status` `pending` ; `donation.completed` suit s'il est encaissé |
+| `donation.updated` | Un enregistrement de don est modifié puis sauvegardé. Un changement de statut signalé par la passerelle de paiement ne déclenche pas cet événement |
+| `donation.completed` | Un don en attente est encaissé, ou un don échoué est payé lors d'une nouvelle tentative. Se déclenche une fois par don. Un don déjà complet au moment de son enregistrement ne déclenche que `donation.created` |
+| `donation.refunded` | Tout ou partie d'un don est remboursé, dans B1 ou auprès d'une passerelle qui le signale (Stripe, PayPal, Paystack ; Kingdom Funding ne signale que les annulations). Se déclenche une fois par remboursement. `refundAmount` est le montant renvoyé par ce remboursement. Après un remboursement partiel, `status` reste `complete` et `amount` correspond au solde restant ; après un remboursement total, `status` est `refunded` et `amount` correspond au montant qui avait été donné |
+| `subscription.created` | Un donateur commence un don récurrent (la charge utile contient `amount`, `interval` et `subscriptionFunds`) |
+| `subscription.cancelled` | Un don récurrent prend fin : annulé par le donateur ou le personnel dans B1, ou terminé auprès d'une passerelle qui le signale (Stripe, PayPal, Paystack). La charge utile contient `subscriptionFunds`. La mise en pause ne déclenche pas cet événement |
 | `attendance.recorded` | Une présence est consignée (saisie manuelle ou enregistrement) |
 | `attendance.checkout` | Une personne enregistrée est sortie à une borne (la charge contient `checkoutTime` et `checkedOutBy`) |
 | `session.created` | Une nouvelle session de présence est créée (manuellement ou automatiquement au premier enregistrement) |
@@ -138,7 +142,7 @@ Le corps enveloppe la ressource modifiée dans une petite enveloppe :
 
 Pour les événements `*.destroyed`, `data` ne contient que l'`id` et le `churchId` de l'enregistrement supprimé. `person.destroyed` contient aussi le `email` de la personne supprimée lorsqu'elle en avait un.
 
-Les événements dont les charges font référence à d'autres enregistrements par identifiant contiennent aussi des noms lisibles, recherchés au moment où l'événement se déclenche : `personName` et `groupName` sur les événements d'appartenance à un groupe, `personName` sur les événements de présence, de don et d'appartenance à une liste, `groupName` sur `session.created`, et `formName` (plus `personName` lorsque la soumission est liée à une personne) sur `form.submission.created`. Partout où `personName` est ajouté, `personEmail` l'est aussi lorsque la personne a une adresse courriel au dossier. `form.submission.created` contient aussi `submitterName`, le nom (ou, à défaut, le courriel) saisi dans le formulaire.
+Les événements dont la charge utile fait référence à d'autres enregistrements par identifiant contiennent aussi des noms lisibles, recherchés au moment où l'événement se déclenche : `personName` et `groupName` sur les événements d'appartenance à un groupe, `personName` sur les événements de présence, de don, de don récurrent et d'appartenance à une liste, `groupName` sur `session.created`, et `formName` (plus `personName` lorsque la soumission est liée à une personne) sur `form.submission.created`. Partout où `personName` est ajouté, `personEmail` l'est aussi lorsque la personne a une adresse courriel au dossier. `form.submission.created` contient aussi `submitterName`, le nom (ou, à défaut, le courriel) saisi dans le formulaire.
 
 ## Types de connecteurs {#connector-types}
 

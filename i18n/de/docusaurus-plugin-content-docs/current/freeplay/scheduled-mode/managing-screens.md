@@ -29,7 +29,7 @@ Oben zeigen drei Zahlen einen schnellen Gesundheitscheck:
 
 - **Online now** – Bildschirme, die sich in den letzten 15 Minuten gemeldet haben
 - **Ready for Sunday** – Wie viele geplante Bildschirme alles bis einschließlich des kommenden Sonntags heruntergeladen haben
-- **Needs attention** – Bildschirme, die offline sind oder Dateien fehlen
+- **Needs attention** - Bildschirme, die offline sind, fehlende Dateien haben oder älteren Inhalt abspielen, weil ein Anbieter nicht erreicht werden konnte. Bei Letzteren wird angezeigt, wie viele Termine **nicht aktualisiert werden konnten**
 
 Der Untertitel unter dem Seitentitel fasst es zusammen, zum Beispiel **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Jeder Bildschirm zeigt seine:
 - **Last seen** – Wann sich der Bildschirm zuletzt gemeldet hat, zum Beispiel **3 min ago**. Ein Bildschirm, der seit 15 Minuten nicht gemeldet hat, zeigt **Offline · 3 hr ago**, und einer, der nie verbunden war, zeigt **Never seen**
 
 Nutzen Sie **Present** (nur geplante Bildschirme), um den Kalender des Bildschirms in Ihrem Browser abzuspielen, oder **Edit**, um seine Einstellungen zu ändern. Klicken Sie auf die Bezeichnung, um die eigene Seite des Bildschirms zu öffnen.
+
+## Die Samstags-E-Mail {#the-saturday-email}
+
+FreePlay kann Ihnen am Samstag eine E-Mail senden, wenn ein Bildschirm in einem Kalender für den Sonntag nicht bereit ist. Sie ist ausgeschaltet, bis Sie sie einschalten:
+
+1. Klicken Sie auf der Seite **Screens** auf **Saturday email**.
+2. Schalten Sie **Send the email** ein.
+3. Wählen Sie unter **Who gets it** die Personen aus. Es werden nur Personen angezeigt, die Bildschirme verwalten können.
+4. Klicken Sie auf **Save**.
+
+Es wird nichts gesendet, wenn alle Bildschirme bereit sind.
 
 ## Einen Bildschirm anzeigen
 

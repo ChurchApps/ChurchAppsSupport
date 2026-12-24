@@ -79,7 +79,7 @@ Le esportazioni dalla pagina della canzone usano la tonalità originale della ca
 
 ## Aggiungere le canzoni di WorshipCommons a B1
 
-Se la tua chiesa pianifica i culti in B1 Admin, non devi scaricare nulla. Le canzoni pronte per la domenica di WorshipCommons compaiono nella ricerca canzoni di B1 Admin sotto **WorshipCommons — gratuito**. Fai clic su una di esse per aggiungerla alla tua libreria di canti, con un collegamento alla sua pagina su WorshipCommons.
+Se la tua chiesa pianifica i culti in B1 Admin, non devi scaricare nulla. I canti pubblicati di WorshipCommons compaiono nella ricerca canti di B1 Admin sotto **WorshipCommons — gratuito**. Fai clic su uno di essi per aggiungerlo alla tua libreria di canti, con testo, accordi e un collegamento alla sua pagina su WorshipCommons.
 
 Per i passaggi, vedi [Canzoni in B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons).
 

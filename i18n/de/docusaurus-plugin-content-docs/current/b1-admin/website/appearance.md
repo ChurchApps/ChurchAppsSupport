@@ -102,8 +102,8 @@ Die Karte **Weiterleitungen und Analyse** (unterhalb der Stileinstellungen) enth
 ## Eigenes CSS und JavaScript {#custom-css-and-javascript}
 
 1. Klicken Sie im Bereich Stileinstellungen auf **CSS und JavaScript**.
-2. Fügen Sie **Eigenes CSS** hinzu, um Standardstile für fortgeschrittene Anpassungen zu überschreiben. Um einen Abschnitt oder ein Element gezielt anzusprechen, vergeben Sie ihm im [Seiteneditor](./page-editor.md#section-styles) eine **CSS-Klasse** und schreiben Sie hier eine Regel für diese Klasse.
-3. Fügen Sie **Custom HTML** für Tracking-Codes oder andere Skripte hinzu. Diese Skripte werden auch in der Mitglieder-App Ihrer Kirche geladen. Wenn Sie hier zum Beispiel Logos RefTagger hinzufügen, werden Bibelstellen in [Neuigkeiten](/docs/b1-church/content/news)-Beiträgen, die in der App geöffnet werden, ebenfalls markiert.
+2. Fügen Sie **Custom CSS** hinzu, um Standardstile für fortgeschrittene Anpassungen zu überschreiben. Um einen Abschnitt oder ein Element gezielt anzusprechen, vergeben Sie ihm im [Seiteneditor](./page-editor.md#section-styles) eine **CSS-Klasse** und schreiben Sie hier eine Regel für diese Klasse.
+3. Fügen Sie **Custom HTML** für Tracking-Codes oder andere Skripte hinzu. Diese Skripte werden auch in der Mitglieder-App Ihrer Gemeinde geladen, sofern Sie nicht unter [App JavaScript](../settings/mobile-app.md#app-theme) eigene Skripte für die App gespeichert haben. Wenn Sie hier zum Beispiel Logos RefTagger hinzufügen, werden Bibelstellen in [Neuigkeiten](/docs/b1-church/content/news)-Beiträgen, die in der App geöffnet werden, ebenfalls markiert.
 4. Nutzen Sie die Abschnitte **Gängige CSS-Beispiele** und **Gängige JavaScript-Beispiele** für fertige Codeschnipsel und klicken Sie dann auf **Änderungen speichern**.
 
 :::warning

@@ -105,7 +105,7 @@ description: "在 B1 Admin 中为教会网站设置颜色、字体、间距、�
 
 1. 在 Style Settings 面板中点击 **CSS & Javascript**（CSS 与 JavaScript）。
 2. 添加 **Custom CSS**（自定义 CSS），以覆盖默认样式，实现高级自定义。若要针对某个版块或元素，请先在[页面编辑器](./page-editor.md#section-styles)中为其设置 **CSS class**（CSS 类），然后在此处为该类编写规则。
-3. 添加 **Custom HTML**（自定义 HTML），用于跟踪代码或其他脚本。这些脚本也会加载到您教会的会员应用中。例如，如果您在此添加 Logos RefTagger，则在应用中打开的[新闻](/docs/b1-church/content/news)文章中的圣经引用也会被标记。
+3. 添加 **Custom HTML**（自定义 HTML），用于跟踪代码或其他脚本。除非您已在 [App JavaScript](../settings/mobile-app.md#app-theme) 下为应用单独保存了脚本，否则这些脚本也会加载到您教会的会员应用中。例如，如果您在此添加 Logos RefTagger，则在应用中打开的[新闻](/docs/b1-church/content/news)文章中的圣经引用也会被标记。
 4. 使用 **Common CSS Examples**（常用 CSS 示例）和 **Common JavaScript Examples**（常用 JavaScript 示例）版块获取现成的代码片段，然后点击 **Save Changes**（保存更改）。
 
 :::warning

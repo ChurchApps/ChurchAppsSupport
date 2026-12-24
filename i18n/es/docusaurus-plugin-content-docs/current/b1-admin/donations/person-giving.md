@@ -80,7 +80,7 @@ Los iconos de cada fila dependen de su proveedor:
 - **Pausar** / **Reanudar** -- solo en Stripe. Pausar detiene los cobros hasta que lo reanude; una donación pausada se marca como **Pausada**. Ambos piden confirmación.
 - **Cancelar** (icono de papelera) -- disponible para todos los proveedores. Confirme "¿Está seguro de que desea cancelar esta donación recurrente?" y el calendario se cancela en el proveedor y se quita de la lista.
 
-Cambiar, pausar o cancelar la donación recurrente de otra persona necesita **Editar donaciones**. Los calendarios de Kingdom Funding y de Paystack se pueden cancelar pero no editar ni pausar. Un calendario de Stripe que el propio Stripe cancela después de cobros fallidos repetidos también desaparece de esta lista; consulte [Donaciones recurrentes fallidas](failed-gifts.md).
+Cambiar, pausar o cancelar la donación recurrente de otra persona necesita **Editar donaciones**. Los calendarios de Kingdom Funding y de Paystack se pueden cancelar pero no editar ni pausar. Un calendario de Stripe que el propio Stripe cancela después de cobros fallidos repetidos también desaparece de esta lista; consulte [Ofrendas fallidas](failed-gifts.md).
 
 ## Administrar los métodos de pago de un donante {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ No se puede eliminar una tarjeta o cuenta bancaria a la que se cobra una donaci�
 
 - [Registrar donaciones](recording-donations.md) -- registre donaciones en efectivo, con cheque y en especie, incluido **Registrar una donación** desde el registro de la persona
 - [Estados de donación](giving-statements.md) -- estados de fin de año para cada donante, y lo que contiene un estado
-- [Donaciones recurrentes fallidas](failed-gifts.md) -- cobros recurrentes que la pasarela no pudo cobrar
+- [Ofrendas fallidas](failed-gifts.md) -- cobros recurrentes que la pasarela no pudo cobrar
 - [Configuración de donación en línea](online-giving-setup.md) -- conecte un proveedor para que los miembros puedan dar en línea
 - [Historial de donaciones en B1.church](../../b1-church/giving/donation-history.md) -- lo que ve el donante en su propia página de Donaciones

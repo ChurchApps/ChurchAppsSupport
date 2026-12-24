@@ -66,7 +66,7 @@ O cartão fica oculto quando não há nada a fazer.
 
 Na parte inferior da página:
 
-- **Minhas tarefas** lista até quatro [tarefas](./serving/tasks.md) abertas atribuídas a você; clique em uma para abri-la. Clique em **Adicionar Tarefa** para criar uma tarefa aqui mesmo (escolha a quem ela se refere e para quem é atribuída e, em seguida, informe um título, a data de vencimento e as observações), ou em **Todas as tarefas** para abrir **Servir > Meu Trabalho**.
+- **Minhas tarefas** lista até quatro [tarefas](./serving/tasks.md) abertas atribuídas a você ou aos seus grupos, da mais próxima do vencimento para a mais distante, com cada data de vencimento; clique em uma para abri-la. Clique em **Adicionar Tarefa** para criar uma tarefa aqui mesmo (escolha a quem ela se refere e para quem é atribuída e, em seguida, informe um título, a data de vencimento e as observações), ou em **Todas as tarefas** para abrir **Servir > Meu Trabalho**.
 - **Meus Grupos** lista os grupos dos quais você participa; clique em um para abri-lo. Se você puder gerenciar grupos ou visualizar pessoas, **Todos os grupos** abre a lista completa de [Grupos](./groups/index.md).
 
 ## Ações Rápidas {#quick-actions}

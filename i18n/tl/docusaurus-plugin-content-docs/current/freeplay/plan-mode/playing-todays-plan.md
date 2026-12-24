@@ -53,6 +53,7 @@ Dina-download din ng FreePlay ang kasalukuyang plan sa background tuwing magsisi
 
 ## Kapag Hindi Mai-load ang Plan
 
+- Kung may nai-save nang plano ang TV, iniaalok nito ang isang iyon na may tala na **Couldn't check for a newer plan. This is the one saved on this TV.**
 - **The plan could not be loaded** kasama ang **Make sure a plan is scheduled for this plan type** ay nangangahulugang walang kasalukuyang plan ang B1 Admin para sa uri ng plan na iyon. Mag-iskedyul ng isa, saka piliin ang **Try Again**.
 - **You're offline** (**Internet access is currently unavailable**) ay nangangahulugang hindi maabot ng TV ang internet. Kung na-download na ang plan dati, pindutin ang **Play Downloaded Content** para i-play pa rin ito. Tingnan ang [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

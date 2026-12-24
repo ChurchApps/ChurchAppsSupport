@@ -69,7 +69,7 @@ I donatori nella pagina pubblica delle donazioni possono spuntare **Dona in form
 
 Quando un'offerta ricorrente su Stripe o Kingdom Funding non riesce (ad esempio per una carta scaduta o rifiutata), l'addebito non riuscito compare in **Donazioni > Donazioni non riuscite** con il donatore, l'importo, la data e il motivo fornito dal gateway. Clicca su **Riprova** per ritentare l'addebito una volta che il donatore ha aggiornato il suo metodo di pagamento.
 
-B1 invia anche un'email al donatore quando l'addebito fallisce, e di nuovo tre e sette giorni dopo se non è ancora andato a buon fine, con un link per aggiornare il metodo di pagamento in B1.church. Vedi [Donazioni ricorrenti non riuscite](failed-gifts.md) per la pagina, le email e il pannello **Eventi non riusciti** nella pagina Lotti.
+B1 invia anche un'email al donatore quando l'addebito fallisce, e di nuovo tre e sette giorni dopo se non è ancora andato a buon fine, con un link per aggiornare il metodo di pagamento in B1.church. Vedi [Donazioni non riuscite](failed-gifts.md) per la pagina, le email e il pannello **Eventi non riusciti** nella pagina Lotti.
 
 :::info
 Se la tua chiesa ha configurato Stripe prima che questa funzione esistesse, apri **Impostazioni** > **Donazioni**, clicca su modifica e clicca una volta su **Salva**. Questo aggiorna il webhook di Stripe così gli addebiti non riusciti vengono comunicati a B1. Su Kingdom Funding, verifica che il webhook nel pannello di controllo di Kingdom Funding invii anche le transazioni non riuscite, non solo quelle riuscite.
@@ -141,7 +141,7 @@ Stripe invia una notifica via email ogni volta che viene ricevuta una donazione.
 B1 invia le proprie email al donatore, dal nome della tua chiesa e con il tuo **Logo per sfondo chiaro** in alto, così non hai bisogno di un processo separato per le ricevute delle donazioni online:
 
 - **Grazie per la tua donazione** -- inviata all'indirizzo email associato all'offerta non appena un'offerta una tantum va a buon fine o una donazione ricorrente viene attivata. Elenca ogni **Fondo** e **Importo**; quando il donatore ha coperto la commissione di elaborazione, aggiunge una riga **Commissione di transazione** e il **Totale**. Per una donazione ricorrente mostra anche l'**Intervallo** e la data di inizio, e contiene il link "Modifica il tuo abbonamento qui!" alla pagina Donazioni del donatore su B1.church. Anche i donatori anonimi la ricevono, perché inseriscono comunque un'email.
-- **La tua donazione ricorrente richiede attenzione** e **La tua donazione ricorrente è stata annullata** -- inviate quando un addebito ricorrente fallisce e se Stripe alla fine annulla la pianificazione. Vedi [Donazioni ricorrenti non riuscite](failed-gifts.md#what-the-donor-receives).
+- **La tua donazione ricorrente richiede attenzione** e **La tua donazione ricorrente è stata annullata** -- inviate quando un addebito ricorrente fallisce e se Stripe alla fine annulla la pianificazione. Vedi [Donazioni non riuscite](failed-gifts.md#what-the-donor-receives).
 
 Le offerte che registri a mano in un lotto non inviano alcuna email; per quelle stampa una [ricevuta](recording-donations.md#printing-a-receipt-for-one-gift) se il donatore la desidera. Per ringraziare i donatori con parole tue, usa un [flusso di lavoro](../serving/workflows.md#triggers) **Donazione · Creata** con un modello di email.
 

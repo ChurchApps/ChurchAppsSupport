@@ -37,6 +37,7 @@ Basispfad: `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Jeden Ehrenamtlichen, der im Datumsbereich eingeteilt ist, eine Benachrichtigung zum Dienstplan senden, per E-Mail als Zusammenfassung seiner Zuweisungen (Plan, Datum und Positionen). Body: `{ startDate, endDate, ministryId, planTypeId? }`; die ersten drei sind erforderlich (400). Umfasst Zuweisungen mit Status Accepted und Unconfirmed, eine Nachricht pro Person, auf 200 Personen begrenzt. Gibt `{ sent, failed, capped }` zurück |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | Jeden Ehrenamtlichen, der im Datumsbereich eingeteilt ist, über den Texting-Anbieter der Gemeinde anschreiben. Body: `{ startDate, endDate, ministryId, planTypeId?, message }` (Nachricht bis zu 1600 Zeichen; Seriendruckfelder werden pro Empfänger ersetzt). Gibt die Vorschauzahlen sowie `recipientCount`, `successCount`, `failCount` und `error` (`no_provider` oder `insufficient_credits`) zurück, wenn der Versand vorzeitig abbricht |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Die neuen, noch nicht benachrichtigten, unbestätigten Zuweisungen des Plans über dessen Bestätigungs-Workflow ausgeben: markiert jede als benachrichtigt und startet pro Zuweisung eine Workflow-Karte. Leerer Body; gibt `{ issued }` zurück. Schlägt fehl, wenn der Plan nicht veröffentlicht ist (`prepared`), keine aktive `confirmationWorkflowId` mit mindestens einem Schritt hat oder seine Antwortfrist abgelaufen ist |
+| POST | `/:id/sendRequests` | JWT | Plan edit | Alle auf einem veröffentlichten Plan benachrichtigen, die noch nicht angefragt wurden, mit einer Benachrichtigung pro Person, die alle ihre Positionen auflistet. Der Body wird ignoriert; Personen, die abgelehnt haben, werden übersprungen. Gibt `{ sent, failed, unsaved }` zurück. `400`, wenn der Plan vorläufig eingeplant ist oder einen Bestätigungsablauf verwendet (dann `/:id/issueRequests` verwenden); `404`, wenn es keinen solchen Plan gibt |
 | POST | `/autofill/:id` | JWT | Plan edit | Ehrenamtliche Zuweisungen für einen Plan automatisch ausfüllen. Body: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | Die letzte automatische Besetzung des Plans rückgängig machen: löscht die Zuweisungen dieses Laufs, die noch Unconfirmed sind, und leert `lastAutofillRunId` des Plans. Gibt `{ removed }` zurück (0, wenn kein Lauf zum Rückgängigmachen vorhanden ist) |
 | DELETE | `/:id` | JWT | Plan edit | Einen Plan sowie alle zugehörigen Zeiten, Zuweisungen, Positionen und Planelemente löschen |
@@ -152,7 +153,7 @@ Basispfad: `/doing/times`
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | Alle Zeiten der Gemeinde auflisten |
+| GET | `/all?startDate=&endDate=` | JWT | — | Die Zeiten der Gemeinde auflisten. Mit `startDate` und `endDate` (ISO-Zeitstempel, beide oder keiner) nur die Zeiten, die sich mit diesem Bereich überschneiden; `400`, wenn einer fehlt oder kein Datum ist |
 | GET | `/:id` | JWT | — | Eine Zeit anhand der ID abrufen |
 | GET | `/plans?planIds=` | JWT | — | Zeiten mehrerer Pläne anhand kommagetrennter Plan-IDs abrufen |
 | GET | `/plan/:planId` | JWT | — | Alle Zeiten eines Plans abrufen |
@@ -239,6 +240,7 @@ Eine Aufgabe mit einer `workflowId` ist eine Workflow-Karte (siehe [Workflows](#
 | GET | `/` | JWT | — | Offene Aufgaben des aktuellen Benutzers abrufen |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Eine Aufgabe anhand der ID abrufen |
 | GET | `/:id/contact` | JWT | Can view the card | Kontaktdaten der Person, auf die sich eine Workflow-Karte bezieht: `{ personId, displayName, mobilePhone, email }`. Ermöglicht einem zugewiesenen Aufrufer ohne Zugriff auf Personen, die Person zu erreichen |
+| GET | `/open` | JWT | Tasks.View | Jede offene Aufgabe der Gemeinde, die keine Workflow-Karte ist, nach `taskNumber` |
 | GET | `/closed` | JWT | — | Abgeschlossene Aufgaben des aktuellen Benutzers abrufen |
 | GET | `/timeline?taskIds=` | JWT | — | Zeitleistendaten für Aufgaben anhand kommagetrennter Aufgaben-IDs abrufen |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Aufgabe zur Verzeichnisaktualisierung für eine Person abrufen |
@@ -453,6 +455,17 @@ Bildschirme für Beschilderung sind die Geräte der Gemeinde, die bei der App Fr
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: die Zeitzone, in der Zeitplaneinträge gelesen werden (die der Gemeinde, sonst die ihres Campus, sonst `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | Das Wiedergabe-Manifest, das ein Bildschirm herunterlädt: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences` ist der Zeitplan der Bildschirmgruppe für die nächsten 7 Tage, mit aufgelösten Überschneidungen (`[{ id, title, start, end, endBehavior, items }]`), `fallback` sind die Elemente der Standard-Wiedergabeliste der Gruppe, und `rev` ist ein Hash des Inhalts zur Erkennung von Änderungen. Jedes Element hat `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, optionale Anfrage-`headers` und `resolve` (`url`, oder `lan` für Medien, die der Bildschirm im lokalen Netzwerk findet). Erfordert den Header `x-device-secret` (401); 404, wenn das Gerät keiner Bildschirmgruppe zugewiesen ist oder die Gruppe nicht mehr existiert |
 | POST | `/status/:deviceId` | Public | — | Den Status eines Bildschirms melden. Der JSON-Body wird als `status` des Geräts gespeichert, und sein `lastActiveDate` wird aktualisiert. Erfordert den Header `x-device-secret` (401) |
+
+## Bildschirmbereitschaft {#screen-readiness}
+
+Basispfad: `/doing/screenReadiness`
+
+Einstellungen für die optionale Samstags-E-Mail, die Bildschirme auflistet, die für den Sonntag nicht bereit sind.
+
+| Methode | Pfad | Auth | Berechtigung | Beschreibung |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people` listet auf, wer ausgewählt werden kann, als `[{ id, displayName }]`: alle mit Plans.Edit, Kirchenadministratoren und der Aufrufer selbst |
+| POST | `/` | JWT | Plans.Edit | Die Einstellungen speichern. Body: `{ enabled, personIds }`. IDs, die nicht in `people` stehen, werden verworfen. Gibt die gespeicherten `{ enabled, personIds }` zurück; `400`, wenn `enabled` wahr ist und niemand übrig bleibt |
 
 ## Bildschirmgruppen
 

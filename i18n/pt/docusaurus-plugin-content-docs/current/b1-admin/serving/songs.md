@@ -51,13 +51,13 @@ Depois de adicionar uma música, clique nela para revisar e atualizar os detalhe
 
 ### Músicas gratuitas do WorshipCommons {#free-songs-from-worshipcommons}
 
-Os resultados da sua pesquisa também podem incluir uma seção **WorshipCommons — gratuitas** junto aos resultados habituais. São músicas prontas para o domingo, do [WorshipCommons](https://worshipcommons.org), que foram revisadas e licenciadas para uso em louvor. Cada resultado mostra um selo de revisão, como **Pronta para o domingo**, e um selo de licença — **Gratuita para louvor** ou **Domínio público** — para que você conheça os termos antes de adicioná-la.
+Os resultados da sua pesquisa também podem incluir uma seção **WorshipCommons — gratuitas** junto aos resultados habituais. São músicas publicadas no [WorshipCommons](https://worshipcommons.org), licenciadas para uso em louvor. São listadas até 20, com as correspondências de título primeiro. Cada resultado mostra um selo de revisão, como **Pronta para o domingo**, e um selo de licença — **Gratuita para louvor** ou **Domínio público** — para que você conheça os termos antes de adicioná-la.
 
-- Clique em um resultado do WorshipCommons para adicioná-lo à sua biblioteca, da mesma forma que um resultado de pesquisa comum. A música recebe um link externo **WorshipCommons** de volta para a sua listagem.
+- Clique em um resultado do WorshipCommons para adicioná-lo à sua biblioteca, da mesma forma que um resultado de pesquisa comum. Sua letra, acordes e créditos são copiados para o arranjo, e a música recebe um link externo **WorshipCommons** de volta para a sua listagem. Se a cifra não puder ser lida, nada é adicionado e você vê "Esta música não pôde ser adicionada. Tente novamente."
 - Clique em **Ver no WorshipCommons** para abrir a listagem original em uma nova aba.
-- Se você seguir um link do WorshipCommons para o B1 Admin a fim de adicionar uma música, a página **Músicas** abre a caixa de busca apenas com essa música. Quando o link indica um tom, o resultado mostra esse tom, para que você possa conferi-lo antes de clicar na música para adicioná-la. Nada é adicionado até que você clique nela.
+- Se você seguir um link do WorshipCommons para o B1 Admin a fim de adicionar uma música, a página **Músicas** abre a caixa de busca apenas com essa música. Quando o link indica um tom, o resultado mostra esse tom, para que você possa conferi-lo antes de clicar na música para adicioná-la, e o arranjo é adicionado nesse tom. Nada é adicionado até que você clique nela.
 
-Somente as músicas que passaram pelo processo de revisão do WorshipCommons aparecem aqui, por isso a seleção pode ser menor do que o banco de dados principal de músicas.
+O selo indica o quão completos estão os materiais de uma música. Nem todas as músicas são **Pronta para o domingo**, então confira a letra e os acordes das outras antes de usá-las.
 
 Para navegar pela biblioteca completa do WorshipCommons, imprimir cifras ou exportar slides, veja a [documentação do WorshipCommons](../../worship-commons/index.md).
 

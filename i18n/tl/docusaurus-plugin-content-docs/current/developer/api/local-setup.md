@@ -81,6 +81,18 @@ Hindi nagbabasa ng `.env` file ang `yarn dev`. Para subukan ang feature na nanga
 
 Ihinto ang dev server bago patakbuhin ang command na magbubukas ng parehong datos. Isang process lamang ang maaaring gumamit nito sa isang pagkakataon.
 
+## Pagkuha ng Token para sa mga Command-Line Tool {#cli-token}
+
+Para tawagin ang hosted API mula sa script o terminal, may standalone helper ang Api repo na nagsa-sign in sa pamamagitan ng browser at naglalabas ng access token. Kailangan nito ang Node 20 o mas bago at walang kailangang package.
+
+```bash
+JWT="$(node tools/churchapps-jwt.mjs groups:read)" || exit 1
+printf 'Authorization: Bearer %s\n' "$JWT" | curl -fsS -H @- https://api.churchapps.org/membership/groups/my
+unset JWT
+```
+
+Pangalanan ang [mga scope](./api-keys.md#scopes) na kailangan ng tool mo, o ipasa ang `--full-access` para sa lahat ng magagawa mo sa simbahang iyon. Idagdag ang `--no-browser` para i-print ang sign-in link sa halip na buksan ito. Sikreto ang token, kaya huwag itong isulat sa log o file. Para sa tumatakbong walang nagbabantay, gumamit ng [API key](./api-keys.md) sa halip.
+
 ## Deployment
 
 Itinigil na ang staging environment. Dine-deploy ang Api sa demo environment sa bawat push sa `main`, at sa production sa pamamagitan ng manual na **Deploy Prod** workflow. Parehong ina-update muna ng dalawa ang database worker kapag may release na nagbago ng schema. Tingnan ang [API Deployment](../deployment/apis.md) para sa mga detalye.

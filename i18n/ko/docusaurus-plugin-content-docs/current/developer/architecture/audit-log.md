@@ -58,9 +58,12 @@ BaseController.actionWrapper ──▶ derive {module, entityType, category, act
 
 ### 비밀 값 가리기와 크기 제한
 
-`details` 페이로드를 저장하기 전에 `AuditLogHelper.capDetails()`가 `sanitizeValue()`를 실행합니다.
+`details` 페이로드를 저장하기 전에 `AuditLogHelper.capDetails()`가 그것에 `sanitizeAuditValue()`(`membership/helpers/AuditRedaction.ts`)를 실행합니다:
 
-- **비밀 키는 가려집니다.** 소문자로 바꾼 필드 이름이 `SENSITIVE_KEYS`(`password`, `token`, `cvv`, `cardnumber`, `routing_number`, `accesstoken`, `clientsecret` 등)에 있으면 `"[redacted]"`로 대체됩니다.
+- **비밀 키는 가려집니다.** `isSensitiveName()`은 대소문자와 구분자를 무시하고 필드 이름을 비교하므로, `api_key`, `apiKey`, `API-KEY`는 같은 필드로 취급됩니다. 민감한 부분(`password`, `secret`, `token`, `credential`, `privatekey`, `accountnumber`, `cvv` 등)을 포함하거나, `authCode`나 `securityCode` 같은 코드로 끝나거나, 정확히 `pin`, `otp`, `auth`인 이름은 모두 `"[redacted]"`로 대체됩니다. 비밀을 담는 필드를 추가한다면 이 규칙에 맞게 이름을 짓거나 패턴을 확장하세요.
+- **비밀 설정은 키로 가려집니다.** 설정 행은 `keyName`에 비밀의 이름을 적고 `value`에 그 값을 담으므로, `keyName`이 민감하면 `value`가 가려집니다.
+- **계정 경로는 id만 기록합니다.** 비밀번호, 이메일, MFA 경로는 자동 행에서 빠지고 자체 보안 행을 기록하므로, 자격 증명이 일반 경로에 도달하지 않습니다.
+- **이전 행도 정리됩니다.** 밤마다 실행되는 `scrubCredentials()` 작업이 그 규칙을 이전에 기록된 행에도 적용합니다. 실행 취소는 `[redacted]` 값을 다시 기록하지 않고 건너뜁니다.
 - **큰 스칼라 값은 제거됩니다.** `data:` URI나 4KB를 넘는 문자열(base64 사진, 블롭)은 `"[stripped]"`가 됩니다.
 - **너무 큰 행은 잘립니다.** 직렬화된 JSON이 약 64KB를 넘으면 전체 페이로드가 `{ truncated: true }`로 바뀝니다. 잘린 행도 볼 수는 있지만 **실행 취소는 할 수 없습니다**(복원할 변경 전후 이미지가 없기 때문입니다).
 

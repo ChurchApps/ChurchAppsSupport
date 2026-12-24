@@ -112,6 +112,10 @@ Hver oversikt lister hver gave med dato, metode, fond og beløp. Når minst én 
 
 For å få et formål med på oversikten, skriv det inn som gavens **Memo** når du [registrerer gaven](recording-donations.md), eller gi den et eget [fond](funds.md) hvis du vil ha den summert separat.
 
+## Naturalgaver i giveroppgaver {#in-kind-gifts}
+
+En naturalgave [registrert uten beløp](recording-donations.md#in-kind-gifts) står oppført med gjenstanden i kolonnen **Method** («In-Kind - Upright piano») og en tom **Amount**. Den legger ingenting til i **Total Contributions**, og et fond som bare har mottatt slike gaver, er utelatt fra **Fund Breakdown**. Kvitteringer for enkeltgaver og giveroppgaven et medlem skriver ut i B1.church, fungerer på samme måte. I CSV-filene i ZIP-filen er beløpet 0, og gjenstanden står i kolonnen `methodDetails`. En naturalgave som er registrert med et beløp, skrives ut med det beløpet og telles i summene.
+
 ## Kvitteringsformater for Canada, Australia og New Zealand {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Menigheter utenfor USA kan bytte oversikten til landets offisielle kvitteringsoppsett. Åpne [oversiktsinnstillingene](#statement-settings) og sett **Statement Format** (som starter på **Standard**) til **Canada - CRA official receipt**, **Australia** eller **New Zealand**, og fyll deretter inn feltene for det formatet: registreringsnummeret ditt (**CRA Registration Number**, **ABN** eller **NZ Charity Registration Number**), **Organization Address**, **Authorized Signatory Name** og for Canada **City of Issue**. Klikk **Save**.

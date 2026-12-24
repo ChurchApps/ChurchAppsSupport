@@ -96,6 +96,10 @@ Slack webhook URL को गुप्त मानें। जिसके प�
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 दान साफ़ हुआ: Jordan Rivera से $50.00 |
+| `donation.refunded` | ↩️ दान रिफ़ंड हुआ: Jordan Rivera से $50.00 |
+| `subscription.created` | 🔁 नया आवर्ती उपहार: Jordan Rivera से $50.00 |
+| `subscription.cancelled` | 🔁 Jordan Rivera का आवर्ती उपहार रुका |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

@@ -333,7 +333,8 @@ Administrerer leverandører for SMS, gruppetekstmeldinger og sporing av levering
 | GET | `/sent` | JWT | `texting.send` | Laster alle sendte tekstmeldinger for menigheten |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Laster en sendt tekstmelding med leveringslogg per mottaker |
 | POST | `/providers` | JWT | `texting.send` | Lagrer leverandører for tekstmeldinger (batch). Krypterer API-påloggingsdetaljer |
-| POST | `/send` | JWT | `texting.send` | Sender en SMS til de berettigede medlemmene i en gruppe, eller til bestemte personer. Body: `{ groupId, message }` eller `{ personIds, message }` (`groupId` brukes når begge sendes). Personer uten mobiltelefon eller som har reservert seg, hoppes over. Flettefelt (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) løses for hver mottaker. `400` når body er ufullstendig, menigheten ikke har en aktivert leverandør for tekstmeldinger, det ikke finnes noen berettigede mottakere, eller alle sendinger feiler på grunn av manglende kreditter (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Send en SMS til de berettigede medlemmene i en gruppe, eller til bestemte personer. Body: `{ groupId, message }` eller `{ personIds, message }` (`groupId` brukes når begge sendes). Flettefelt (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) løses for hver mottaker. Sendingen fortsetter i bakgrunnen når den tar mer enn omtrent 10 sekunder (se [Sendinger som tar lengre tid](#sends-that-take-longer)). `400` når body er ufullstendig, menigheten ikke har en aktivert leverandør for tekst, det ikke finnes noen berettigede mottakere, eller alle sendinger feiler på grunn av manglende kreditter (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Fremdrift for en gruppetekst, i samme form som `/send`-responsen. `404` for en ukjent jobb |
 | POST | `/sendPerson` | JWT | `texting.send` | Sender en SMS til én person. Body: `{ personId, message, personName? }`. Teksten går til mobilnummeret på personens registrering; et `phoneNumber` i body ignoreres. Flettefelt løses, og den løste teksten er det som logges. Returnerer `{ recipientCount, successCount, failCount }`, pluss `error` (fortsatt `200`) når leverandøren ikke klarer å sende. `404` når personen ikke finnes; `400` når `personId` eller `message` mangler, personen ikke har mobilnummer eller har meldt seg av tekstmeldinger, menigheten ikke har en aktivert leverandør, eller den er tom for kreditter (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Sletter en leverandør for tekstmeldinger |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Sendinger som tar lengre tid {#sends-that-take-longer}
+
+Dette gjelder `POST /messaging/texting/send` og `POST /messaging/emailTemplates/send`. Forespørselen sender i omtrent 10 sekunder og svarer deretter. Hvis `finished` er `false`, venter `pendingCount` personer fortsatt, og en tidtaker på ett minutt sender resten; hent fremdriften med `GET /send/:jobId` under samme basisbane. Kall ikke `/send` igjen.
+
+Oppgi en `sendKey` (16 til 64 bokstaver, siffer, `-` eller `_`), som er ny for hver melding, slik at gjentatte forsøk er trygge. En ny forespørsel med samme nøkkel returnerer den første jobbens fremdrift i stedet for å sende på nytt.
 
 ## E-postmaler {#email-templates}
 
@@ -373,10 +384,11 @@ Administrerer gjenbrukbare e-postmaler og sending av malbaserte e-poster til gru
 | GET | `/mergeFields` | JWT | — | Lister flettefeltene en mal kan bruke: `[{ key, label }]`, for eksempel `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Menighetens status for gruppe-e-post: `{ approved, paused, remaining, requested }`. Dialogen Send e-post i B1Admin og handlingen **Send e-post** i arbeidsflyter bruker den for å varsle når e-post ikke kommer til å gå ut |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Ber støtte om å godkjenne menigheten for gruppe-e-post (høyst én gang per menighet per uke) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Forhåndsviser e-postlevering for en gruppe (antall berettigede mottakere, medlemmer uten e-post) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Forhåndsviser e-postlevering til bestemte personer. Body: `{ personIds }`. Returnerer `{ totalMembers, eligibleCount, noEmailCount }`. Ingenting sendes |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Forhåndsvis e-postlevering for en gruppe (antall berettigede mottakere, medlemmer uten e-post, og `optedOutCount`, medlemmer som har meldt seg av gruppe-e-post) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Forhåndsvis e-postlevering til bestemte personer. Body: `{ personIds }`. Returnerer `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Ingenting sendes |
 | POST | `/` | JWT | `groupMembers.edit` | Oppretter eller oppdaterer e-postmaler (batch) |
-| POST | `/send` | JWT | `groupMembers.edit` | Sender en malbasert e-post til medlemmene i en gruppe, eller til bestemte personer. Body: `{ subject, htmlContent, groupId }` eller `{ subject, htmlContent, personIds }` (`groupId` brukes når begge sendes), pluss valgfri `sendCopy` for å sende avsenderen en kopi; svaret inneholder da `copySent` (true eller false) når minst én e-post er sendt. `400` når `subject` eller `htmlContent` mangler, verken `groupId` eller `personIds` sendes, eller ingen mottaker har en e-postadresse. `403` med `code: "emailNotApproved"` når menigheten ikke er godkjent for gruppe-e-post. `429` med `code: "emailPaused"` når gruppe-e-post er satt på pause for menigheten, og `429` når sendingen ville overskride menighetens gjeldende sendegrense |
+| POST | `/send` | JWT | `groupMembers.edit` | Send en malbasert e-post til medlemmene i en gruppe, eller til bestemte personer. Body: `{ subject, htmlContent, groupId }` eller `{ subject, htmlContent, personIds }` (`groupId` brukes når begge sendes), pluss valgfri `sendCopy` for å sende avsenderen en kopi; svaret inneholder da `copySent` (true eller false) når minst én e-post er sendt. `400` når `subject` eller `htmlContent` mangler, verken `groupId` eller `personIds` sendes, ingen mottaker har en e-postadresse, eller alle med en e-postadresse har meldt seg av gruppe-e-post. Sendingen fortsetter i bakgrunnen når den tar mer enn omtrent 10 sekunder (se [Sendinger som tar lengre tid](#sends-that-take-longer)). `403` med `code: "emailNotApproved"` når menigheten ikke er godkjent for gruppe-e-post. `429` med `code: "emailPaused"` når gruppe-e-post er satt på pause for menigheten, og `429` når sendingen ville overskride menighetens gjeldende sendegrense |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Fremdrift for en gruppe-e-post, i samme form som `/send`-responsen. `404` for en ukjent jobb |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Sletter en e-postmal. `churchId`-segmentet er påkrevd i stien, men brukes ikke: malen slettes fra avsenderens egen menighet |
 
 ### Eksempel: sende e-post til en gruppe {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Støttede flettefelt:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Avmelding {#unsubscribe}
+
+Basisbane: `/messaging/unsubscribe`
+
+Sidene bak **Unsubscribe**-lenken i gruppe-e-post. Det signerte tokenet i stien er autorisasjonen og utløper ikke. Bare mottakerens innstilling for **Group Email** endres, sammen med innstillingen til alle i menigheten som deler e-postadressen deres.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------------|-------------|-------------|
+| GET | `/:churchId/:personId/:token` | Offentlig | — | En HTML-side som ber personen bekrefte. Endrer ingenting, fordi e-postskannere åpner alle lenker. `400` for et ugyldig token |
+| POST | `/:churchId/:personId/:token` | Offentlig | — | Meld av, eller meld på igjen med `?action=subscribe`. Returnerer en HTML-side. E-postapper kaller dette for sin egen knapp for avmelding med ett klikk (RFC 8058) |
 
 ## Blokkerte IP-adresser {#blocked-ips}
 

@@ -296,6 +296,12 @@ Ein Ereignis-Auslöser wird ausgelöst, sobald sich ein Datensatz in B1 ändert.
 
 Einige Beispiele: Personen, deren Status zu *Besucher* oder *Gast* wird (der Status, den Personen erhalten, die sich selbst registrieren), mit **Person · Aktualisiert** hinzufügen; Erst- oder große Spenden einem Dankeschön-Workflow mit **Spende · Erstellt** hinzufügen; einem Spender danken, der sich zu regelmäßigem Geben verpflichtet, mit **Wiederkehrende Spende · Erstellt** (er wird einmal ausgelöst, wenn die wiederkehrende Spende zum ersten Mal eingerichtet wird, nicht bei späteren Änderungen); oder ein Formular „Ich bin neu“ mit **Formular · Übermittelt** in eine Nachbereitung verwandeln.
 
+Ein Auslöser **Donation · Created** startet für eine Gabe, die eine Person und eine abgeschlossene Zahlung hat:
+
+- Eine **anonyme** Gabe startet nichts. Wenn Sie sie später bearbeiten und die Person auswählen, startet der Auslöser dann.
+- Eine Online-Gabe, die noch ausstehend ist (eine Banküberweisung, die verrechnet werden muss), oder abgelehnt wurde, startet nichts. Der Auslöser startet, wenn die Zahlung abgeschlossen ist, auch bei einer abgelehnten Gabe, die erfolgreich wiederholt wurde.
+- Bei einer Gabe, die auf mehrere Fonds aufgeteilt ist, trifft **Fund** *is* (oder *is one of*) zu, sobald ein Fonds der Gabe zutrifft; **Fund** *is not* (oder *is not one of*) trifft nur zu, wenn keiner ihrer Fonds zutrifft, und **Amount** vergleicht den Gesamtbetrag der Gabe, nicht den Anteil eines Fonds.
+
 Fügen Sie unter **Nur wenn** Bedingungen hinzu, damit nur passende Datensätze eine Karte starten. Jede Bedingungszeile besteht aus einem **Feld**, einem **Operator** und einem **Wert**. Textfelder bieten *ist*, *ist nicht*, *enthält*, *ist eines von* und *ist nicht eines von* an; Zahlen bieten *ist*, *ist nicht*, *größer als*, *kleiner als*, *mindestens* und *höchstens*; und Auswahlfelder wie Fonds, Gruppe oder Mitgliedschaftsstatus bieten *ist*, *ist nicht*, *ist eines von* und *ist nicht eines von* mit einer Auswahlliste der Werte Ihrer Gemeinde. Wählen Sie **Alle Bedingungen erfüllen** oder **Eine Bedingung erfüllen**, um festzulegen, wie mehrere Zeilen kombiniert werden. Ohne Zeilen heißt es beim Auslöser *„Läuft für jedes passende Ereignis.“*
 
 ### Zeitplan-Auslöser {#schedule-triggers}
@@ -309,7 +315,7 @@ Zeitplan-Auslöser laufen früh an jedem Tag in der [Zeitzone](../settings/churc
 ### Einstellungen für jeden Auslöser
 
 - Der **Startschritt**, auf dem die neue Karte landet (Standard ist **Erster Schritt**).
-- **Nur einmal pro Person** -- damit dieselbe Person durch den Auslöser nicht zweimal zum Workflow hinzugefügt wird. Ist dies aktiviert (Standard), wird jede Person übersprungen, die bereits eine Karte in diesem Workflow hat.
+- **Nur einmal pro Person** -- damit dieselbe Person durch den Auslöser nicht zweimal zum Workflow hinzugefügt wird. Ist dies aktiviert, wird jede Person übersprungen, die bereits eine Karte in diesem Workflow hat. Standardmäßig ist es bei jedem neuen Auslöser aktiviert, außer bei **Donation · Created**; dort ist es deaktiviert, damit für jede Gabe ein Dankeschön verschickt wird. Aktivieren Sie es dort für einen einmaligen Workflow, etwa eine Willkommensnachricht für die erste Gabe.
   - **Nach Abschluss der Karte erneut hinzufügen** -- erscheint, wenn **Nur einmal pro Person** aktiviert ist. Aktivieren Sie es, damit der Auslöser eine Person erneut hinzufügen kann, sobald ihre frühere Karte in diesem Workflow geschlossen ist. Eine Person hat trotzdem nie zwei offene Karten im Workflow gleichzeitig. Verwenden Sie dies für Dinge, die mehr als einmal vorkommen können, etwa einen wiederkehrenden Gast oder einen jährlichen Prozess.
 - **Aktiv** -- schaltet den Auslöser ein oder aus, ohne ihn zu löschen.
 

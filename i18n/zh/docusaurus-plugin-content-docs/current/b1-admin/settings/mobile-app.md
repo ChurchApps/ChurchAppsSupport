@@ -41,7 +41,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 2. 填写标签页详细信息：
    - **Tab Name** -- 显示在标签页上的名称（例如“Sermons”或“Give”）。
    - **Icon** -- 点击 **Tab Name** 框末尾的图标按钮（标有 **Change**），打开图标选择器并选择一个图标。新标签页默认使用链接图标；如果您愿意，可以选择其他图标。
-   - **Image** -- 点击 **Select Image**（或 **Change Image**），为标签页添加照片。带有照片的标签页会在应用的主屏幕上显示为照片图块 — 请参阅[主屏幕图块](#home-screen-tiles)。如需移除照片，请点击 **Remove Image** 并保存；此时该标签页会显示为普通标签页，而不再是主屏幕图块。
+   - **Image**（图片）-- 点击 **Select Image**（或 **Change Image**）为标签页添加照片。选择照片时会裁切为 16:9，并以最大 1280 × 720 像素保存，因此请选用至少同样大小的图片，并使文字和标志远离边缘。带有照片的标签页会在应用的主屏幕上显示为照片图块 -- 请参阅[主屏幕图块](#home-screen-tiles)。如需移除照片，请点击 **Remove Image** 并保存；此时该标签页会显示为普通标签页，而不再是主屏幕图块。
    - **Tab Type** -- **Bible**、**Live Stream**、**Verse of the Day**、**Sermons**、**Check-in**、**Donation**、**Member Directory**、**My Groups**、**Volunteer Opportunities**、**Serving Plans**、**Songs**、**Registrations**、**Requests**、**External URL**、**Internal Page** 或 **Folder**。**Songs** 会打开一个可搜索的列表，其中包含您曲库中的所有歌曲（来自 **Serving > Songs**）；点击某首歌曲会显示其歌词和和弦、文件及音频，与计划打开后的视图相同（会员看到的内容请参阅[曲库](/docs/b1-church/plans/songs)）。**Registrations** 会打开会员的活动报名记录；**Requests** 会打开“我的申请”页面，会员可以在此申请活动并查看过往申请的状态。对于这些标签页，请将可见性设置为 Logged-in Users 或 Members & Staff，因为它们需要会员已登录。对于 **Songs**，可以选择 Serving Team Members 或 Specific Groups（例如您的敬拜团队），以限制可查看曲库的人员。
    - **URL** -- 仅在 **External URL** 标签页中显示：标签页打开的网页地址。
    - **Page** -- 仅在 **Internal Page** 标签页中显示：从您网站的页面中选择一个。
@@ -80,6 +80,8 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 如需在这些颜色之外进一步设计会员应用的样式，请展开 **App CSS**，输入 CSS，然后点击**保存**。它仅在会员应用内生效，不会影响您的网站或签到自助终端。您网站的 **Custom CSS**（位于 **Website > Appearance** 下）不会在应用中生效，因此应用样式应在此处设置。每条规则都应以 `.mobileAppRoot` 开头（例如 `.mobileAppRoot h1 { font-family: Georgia, serif; }`）。清空输入框并点击**保存**即可移除样式。**Reset to Defaults** 不会清除该内容。
 
+若要在会员应用中运行您自己的脚本，请展开 **App JavaScript**（应用 JavaScript）。在您更改此框并点击 **Save** 之前，它会显示您网站的 **Custom HTML**（自定义 HTML）（位于 **Website > Appearance** 下），应用也会一如既往地运行它。更改此框并点击 **Save** 后，应用将只运行此框中的内容，不再运行网站的 Custom HTML，因此两者可能会有所不同。请使用与 Custom HTML 相同的格式，将代码放在 `<script>` 标签内。脚本只会在会员应用中运行，不会在您的网站上运行。将此框保存为空，表示应用中不运行任何脚本。影响应用界面的脚本，取决于这些界面的构建方式，而这些方式可能会随应用改进而变化，因此请将脚本编写为在元素缺失时不执行任何操作。
+
 ## 分享安装链接 {#sharing-the-install-link}
 
 **Member portal** 页面（`/mobile/b1-mobile`）顶部有一个 **Install link** 框，其中包含您教会应用的安装页面链接。会员可以在手机上打开该链接以获取应用。
@@ -100,6 +102,7 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 
 - **Directory Approval Group** -- 负责在会员目录更新以及[账户删除请求](../profile/account-deletion.md)生效前进行审核的群组。
 - **Show in Directory** -- 谁可以打开会员目录以及谁会被列入其中：**Admins Only**、**Members and Above**（默认）、**Regular Attendees and Above** 或 **Visitors and Above**。会员身份状态低于您所选级别的人员，将无法看到会员目录，也不会出现在其中。选择 **Admins Only** 时，除拥有 People &gt; View 权限的工作人员外，其他人都无法打开会员目录（仅“工作人员”身份状态本身不足以获得此权限）；拥有该权限的人员始终可以打开会员目录并查看所有人，不受此设置影响。访客始终不会被列入，因为任何在线自行注册的人员最初都是访客。
+- **Directory Opens To**（通讯录默认显示）-- 通讯录首先列出 **People**（人员，默认）还是 **Households**（住户）。会员可以在两者之间切换。
 - **Visibility Preference** -- 为尚未选择自身设置的会员设定全教会的默认值。**Address**、**Phone Number** 和 **Email** 各自拥有一个下拉菜单（默认均为 **Members**），可选的五个级别与所有可见性设置处相同：
   - **Everyone** -- 对任何人可见，包括匿名访客
   - **Members** -- 仅对拥有会员或工作人员记录的人员可见
@@ -136,6 +139,8 @@ description: "在 B1 Admin 中为 B1.church 会员应用配置导航标签页、
 ### 主屏幕图块 {#home-screen-tiles}
 
 带有照片的标签页（请参阅[添加新标签页](#adding-a-new-tab)下的 **Image**）会在应用的[主屏幕](/docs/b1-church/getting-started/navigating#home)上以照片图块的形式显示，位于以您教会名称为标题的区域中。如果您为“每日经文”（Verse of the Day）标签页添加了照片，它也会包含在内。带照片的标签页同时也会显示在标签栏中。
+
+在手机上，网格布局以及文件夹内的照片标签页会显示完整的 16:9 照片，与 B1 Admin 中的预览相同。滚动布局使用略窄的图块，因此左右两侧会略微裁剪。以列表形式显示的标签页，会使用照片中部裁切出的一张小方形缩略图。
 
 同一成员门户页面（`/mobile/b1-mobile`）上的 **Home screen tiles** 设置可控制这些图块的排版方式。请选择一个 **Layout**：
 

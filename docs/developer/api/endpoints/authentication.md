@@ -384,10 +384,17 @@ Base path: `/membership/apiKeys`
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | List the church's keys, newest first. The stored hash is never returned; each entry has `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, and `createdAt`, plus the `churchId`, `personId`, and `userId` the key is bound to |
+| GET | `/` | JWT | Settings.Edit | List the church's keys, newest first. Check-in station keys are left out. The stored hash is never returned; each entry has `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt`, and `createdAt`, plus the `churchId`, `personId`, and `userId` the key is bound to |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: every scope name a key can be given |
-| POST | `/` | JWT | Settings.Edit | Create a key bound to the caller's user, person, and church. Body: `{ name, scopes, expiresAt? }` (one object, not an array). `scopes` is an array or a space- or comma-separated string; leaving it empty gives the key the caller's full permissions. The response is the key record plus `key`, the raw `cak_<prefix>.<secret>` value, which is returned this one time only. 400 for an unknown scope name |
+| POST | `/` | JWT | Settings.Edit | Create a key bound to the caller's user, person, and church. Body: `{ name, scopes, expiresAt? }` (one object, not an array). `scopes` is an array or a space- or comma-separated string; leaving it empty gives the key the caller's full permissions. The response is the key record plus `key`, the raw `cak_<prefix>.<secret>` value, which is returned this one time only. 400 for an unknown scope name; 403 when the credential making the request is itself limited and the new key would have more access than it does |
+| GET | `/stations` | JWT | Settings.Edit | The church's check-in stations: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | Enroll a check-in station, or rename or change one by sending its `id`. Body: `{ id?, name, mode }`. A new station's response includes `key` (`b1s_<prefix>.<secret>`), returned this one time only. 400 for a missing or overlong name (60 characters) or an unknown mode; 403 when the caller's credential is limited by scopes |
+| GET | `/station` | Station key | — | The station the key belongs to: `{ id, name, mode, churchId }`. 403 for any other credential |
 | DELETE | `/:id` | JWT | Settings.Edit | Delete one of the church's keys. Returns `{}` whether or not the id matched a key |
+
+### Routes that need a real sign-in {#session-only-routes}
+
+Some account routes accept only a token from a normal B1 sign-in. An API key or an OAuth access token gets `403` with `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, whatever its scopes. They are: changing your display name, email, or password; deleting or impersonating an account; setting up, turning off, or resetting two-step verification; choosing or impersonating a church; and approving an OAuth app or device. An OAuth token also can't be exchanged for a sign-in token.
 
 ## Public vs Authenticated Endpoints
 

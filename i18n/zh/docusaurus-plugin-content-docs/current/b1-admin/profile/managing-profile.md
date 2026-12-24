@@ -21,7 +21,7 @@ description: "在 B1 Admin 中更新你的 ChurchApps 账户：编辑姓名、�
 
 ## 打开你的个人资料 {#opening-your-profile}
 
-点击 B1 Admin 右上角的个人头像，然后选择 **Edit Profile**。个人资料页面左侧显示您的姓名和电子邮件，右侧为 **Linked Accounts**、**Two-Factor Sign-In** 和 **Account Deletion** 部分。当您的浏览器可以将 B1 Admin 安装为应用时，**Linked Accounts** 上方会出现**安装 B1Admin**按钮（请参阅[将 B1 Admin 安装为应用](../introduction.md#installing-b1-admin)）。
+点击 B1 Admin 右上角的个人头像，然后选择 **Edit Profile**。个人资料页面左侧显示您的姓名和电子邮件，右侧为 **Linked Accounts**、**Two-Factor Sign-In** 和 **Account Deletion** 部分。当您的浏览器可以将 B1 Admin 安装为应用时，**Linked Accounts** 上方会出现**安装 B1Admin**按钮（请参阅[将 B1 Admin 安装为应用](../introduction.md#installing-b1-admin)）。若您的设备支持，**Notifications on this device**（此设备上的通知）部分会提供 **Push notifications**（推送通知）开关（请参阅[此设备上的推送通知](../notifications.md#push-notifications)）。
 
 ## 个人资料信息 {#profile-information}
 

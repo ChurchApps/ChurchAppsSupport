@@ -69,7 +69,7 @@ Idle स्क्रीन का उपयोग सेवा श्रृं�
 
 किओस्क अपनी स्क्रीन **टैबलेट की भाषा** में दिखाता है। ऐप के अंदर कोई भाषा सेटिंग नहीं है; उसे टैबलेट की सिस्टम सेटिंग्स में बदलें और ऐप फिर से खोलें।
 
-समर्थित भाषाएँ हैं Chinese, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, और Spanish। किसी अन्य भाषा पर सेट टैबलेट English दिखाता है।
+समर्थित भाषाएँ हैं Chinese, Czech, Dutch, English, Filipino (Tagalog), French, German, Hindi, Italian, Korean, Norwegian, Portuguese, Russian, Spanish, Swazi, और Swedish। किसी अन्य भाषा पर सेट टैबलेट English दिखाता है।
 
 कुछ बातें जानने योग्य हैं:
 

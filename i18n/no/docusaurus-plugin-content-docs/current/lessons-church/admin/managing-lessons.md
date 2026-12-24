@@ -29,7 +29,7 @@ Leksjoner er de enkelte undervisningsøktene i et studie. Hver leksjon represent
    - **Order** -- Plassering i studiet.
    - **Lesson Name** -- Påkrevd. Den korte etiketten, vanligvis «Lesson 1», «Lesson 2» og så videre.
    - **Title** -- Den beskrivende tittelen, for eksempel «Jesus Feeds 5,000». Leksjonskort viser begge.
-   - **URL Slug** -- Skriv inn en slug og klikk på **Check** før du lagrer. Den fullstendige leksjonsadressen vises når den er sjekket.
+   - **URL Slug** -- Skriv inn en slug og klikk på **Check** før du lagrer. Den fullstendige leksjonsadressen vises når den er sjekket. Hvis en annen leksjon allerede bruker slugen, nevner en advarsel den; endre slugen, eller trykk **Save** igjen for å beholde den.
    - **Description** -- Katalogtekst for lærere som blar på lessons.church. Vises på leksjonskortet og under tittelen på leksjonssiden.
    - **Parent take-home** -- Se nedenfor.
    - **Video Embed URL** -- Valgfri innbyggingsadresse for trailer.

@@ -28,15 +28,15 @@ Ang mga aralin ay nahahati sa mga **seksyon** (halimbawa, "Welcome", "Bible Stor
 - **Note** -- Background na impormasyon o mga paalala para sa boluntaryo (hindi sinasabi nang malakas).
 - **Play** -- Isang video o slide na ipapakita sa klase.
 
-Itinatalaga ng curriculum provider ang bawat aksyon sa isang tungkulin (halimbawa, "Leader" o "Small Group Leader"), at pinananatiling magkakasama ang mga aksyon ng isang tungkulin sa loob ng seksyon. Ipinapakita ng lesson page, ng B1 app, at ng mga format ng print ang mga aksyon sa pagkakasunod na iyon pero hindi nila iniimprenta ang mga pangalan ng tungkulin, kaya parang iisang tuloy-tuloy na gabay ang buong venue. Ang listahan ng **Sections** sa sidebar ay tumatalon sa pagitan ng mga seksyon. Makikita ng mga coordinator kung aling tungkulin ang may hawak ng bawat aksyon sa pahinang **Customize Lesson**, na naglilista ng mga seksyon, tungkulin, at aksyon bilang isang tree.
+Itinatalaga ng curriculum provider ang bawat aksyon sa isang tungkulin (halimbawa, "Leader" o "Small Group Leader"), at pinananatiling magkakasama ang mga aksyon ng isang tungkulin sa loob ng seksyon. Ipinapakita ng lesson page, at ng mga print format na **Color Coded** at **Script**, ang pangalan ng tungkulin kasama ang mga aksyon nito. Ang listahan ng **Sections** sa sidebar ay tumatalon sa pagitan ng mga seksyon. Makikita ng mga coordinator kung aling tungkulin ang may hawak ng bawat aksyon sa pahinang **Customize Lesson**, na naglilista ng mga seksyon, tungkulin, at aksyon bilang isang tree.
 
 ## Pag-print ng Aralin {#printing-a-lesson}
 
 1. Buksan ang aralin at piliin ang **Venue** para sa kuwarto.
 2. I-click ang icon na **Print** sa sidebar. Bubukas ang dialog na **Print Preview**.
 3. Pumili ng tab na **Format**:
-   - **Color Coded** (ang default) -- Ang bawat seksyon ay naglilista ng mga aksyon nito na pinagpangkat ayon sa uri, may label na SAY, DO, NOTE, o PLAY sa tabi ng bawat pangkat. Iniimprenta sa itaas ang larawan ng aralin, mga pangalan ng pag-aaral at aralin, venue, at paglalarawan.
-   - **Script** -- Isang compact na script na may nakasentro na header ng aralin at mga aksyon ng bawat seksyon sa pagkakasunod-sunod, may istilo ayon sa uri.
+   - **Color Coded** (ang default) -- Ang bawat seksyon ay naglilista ng mga aksyon nito na pinagpangkat ayon sa uri, may label na SAY, DO, NOTE, o PLAY sa tabi ng bawat pangkat. Iniimprenta sa itaas ang larawan ng aralin, mga pangalan ng pag-aaral at aralin, venue, at paglalarawan, kasunod ng isang listahan ng supply para sa buong aralin.
+   - **Script** -- Isang compact na script na may nakasentro na header ng aralin at isang listahan ng supply, at ang mga materyales, tungkulin, at aksyon ng bawat seksyon sa pagkakasunod-sunod, may istilo ayon sa uri.
    - **Lessons.church** -- Ang mga section card gaya ng lumalabas sa website.
 4. I-click ang **Print** para ipadala sa iyong printer o i-save bilang PDF, pagkatapos **Close**.
 

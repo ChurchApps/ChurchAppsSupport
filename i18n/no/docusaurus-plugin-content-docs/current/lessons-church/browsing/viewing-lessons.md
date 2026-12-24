@@ -59,7 +59,7 @@ Innenfor en seksjon kjøres **handlingene** i rekkefølge. Leverandøren tildele
 - **Say** -- Manus eller samtalepunkter å lese høyt, vist som snakkebobler.
 - **Do** -- Fysiske instruksjoner eller aktiviteter å utføre, vist som en sjekkliste.
 - **Note** -- Bakgrunnsinformasjon eller tips for den frivillige, ikke lest høyt.
-- **Play** -- En video eller et lysbilde. Det viser et miniatyrbilde, lengden når den er kjent, og en tittel. Klikk på det for å forhåndsvise: videoer åpnes i et vindu **Preview Video**, og bilder i et vindu **Slide Preview**. Klikk på **Close** for å gå tilbake til leksjonen. Andre typer filer åpnes direkte i nettleseren, og en play-handling der filen mangler viser tittelen som vanlig tekst.
+- **Play** -- En video eller et lysbilde. Det viser et miniatyrbilde, lengden når den er kjent, og en tittel. Klikk på det for å forhåndsvise: videoer åpnes i et vindu **Preview Video**, og bilder i et vindu **Slide Preview**. Et sett med lysbilder viser hvor mange det har, og forhåndsvisningen går gjennom alle. Klikk på **Close** for å gå tilbake til leksjonen. Andre typer filer åpnes direkte i nettleseren, og en play-handling der filen mangler, viser tittelen som vanlig tekst.
 
 En leksjon med en enkelt seksjon som bare er én video eller ett lysbilde (pluss eventuelle notater eller manus) viser mediet større, slik at det skiller seg ut.
 

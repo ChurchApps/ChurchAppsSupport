@@ -15,7 +15,7 @@ A página Blog compartilha notícias, atualizações e devocionais da sua igreja
 <div class="prereqs">
 <h4>Antes de começar</h4>
 
-- Não é necessário login para ler as publicações do blog. A página do Blog é de acesso público.
+- Não é necessário login para ler publicações públicas do blog. Sua igreja pode limitar uma publicação a membros ou à equipe; [faça login](../getting-started/logging-in.md) para vê-las.
 - Sua igreja precisa ter publicado pelo menos uma publicação. Até lá, a página do Blog mostra "Nenhuma publicação ainda".
 
 </div>

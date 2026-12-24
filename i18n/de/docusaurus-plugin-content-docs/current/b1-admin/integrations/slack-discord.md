@@ -96,6 +96,10 @@ Dieselbe Schaltfläche **Testereignis senden** – Discord zeigt die Nachricht i
 | `household.destroyed` | 🏠 A household was removed |
 | `donation.created` | 💝 New donation: $50.00 from Jordan Rivera |
 | `donation.updated` | 💝 Donation updated: $75.00 from Jordan Rivera |
+| `donation.completed` | 💝 Spende verbucht: $50.00 von Jordan Rivera |
+| `donation.refunded` | ↩️ Spende erstattet: $50.00 von Jordan Rivera |
+| `subscription.created` | 🔁 Neue wiederkehrende Gabe: $50.00 von Jordan Rivera |
+| `subscription.cancelled` | 🔁 Wiederkehrende Gabe für Jordan Rivera beendet |
 | `attendance.recorded` | ✅ Attendance recorded for Jordan Rivera |
 | `session.created` | 📋 New attendance session created for Tuesday Bible Study |
 | `form.submission.created` | 📝 New form submission received: Connect Card |

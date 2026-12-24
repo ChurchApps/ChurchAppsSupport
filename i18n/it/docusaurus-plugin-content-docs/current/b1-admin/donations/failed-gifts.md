@@ -1,13 +1,13 @@
 ---
-title: "Donazioni ricorrenti non riuscite"
-description: "Trova le donazioni ricorrenti che il gateway di pagamento non ha potuto incassare in B1 Admin, riprova l'addebito, segui le email di promemoria che ricevono i donatori e cancella gli eventi di gateway non riusciti."
+title: "Donazioni non riuscite"
+description: "Trova le donazioni ricorrenti e le donazioni una tantum da conto bancario che il gateway di pagamento non ha potuto incassare in B1 Admin, riprova l'addebito, segui le email di promemoria che ricevono i donatori e cancella gli eventi di gateway non riusciti."
 ---
 
-# Donazioni ricorrenti non riuscite
+# Donazioni non riuscite
 
 <div class="article-intro">
 
-Quando l'offerta programmata di un donatore non può essere addebitata -- una carta scaduta, un pagamento rifiutato, un conto vuoto -- B1 la registra come donazione non riuscita invece di scartarla in silenzio. La pagina **Donazioni non riuscite** le raccoglie tutte in un unico posto, così puoi riprovare l'addebito o fare un follow-up con il donatore, e B1 invia email al donatore per tuo conto finché la donazione non è pagata.
+Quando l'offerta programmata di un donatore non può essere addebitata, oppure un'offerta bancaria una tantum viene restituita -- una carta scaduta, un pagamento rifiutato, un conto vuoto -- B1 la registra come donazione non riuscita invece di scartarla in silenzio. La pagina **Donazioni non riuscite** le raccoglie tutte in un unico posto, così puoi riprovare l'addebito o fare un follow-up con il donatore, e B1 invia email al donatore per tuo conto finché la donazione non è pagata.
 
 </div>
 
@@ -21,11 +21,11 @@ Quando l'offerta programmata di un donatore non può essere addebitata -- una ca
 
 ## Come una donazione finisce qui
 
-Ogni volta che Stripe o Kingdom Funding tenta di incassare una donazione ricorrente e il pagamento fallisce, lo comunica a B1, e B1 salva una donazione con lo stato **Non riuscita** per quel tentativo. Le donazioni non riuscite sono escluse dai totali dei lotti, dalla dashboard Riepilogo, dai totali dei fondi, dai progressi delle campagne e dagli estratti conto delle donazioni, così i tuoi report contano solo il denaro effettivamente arrivato. Solo Stripe e Kingdom Funding segnalano a B1 gli addebiti ricorrenti falliti; le donazioni una tantum rifiutate al checkout non diventano mai un record. Su Kingdom Funding, un addebito fallito viene registrato solo quando B1 può capire di quale metodo di pagamento salvato del donatore si tratta, perché senza un donatore non c'è nessuno a cui inviare un'email e nulla da riprovare.
+Ogni volta che Stripe o Kingdom Funding tenta di incassare una donazione ricorrente e il pagamento fallisce, lo comunica a B1, e B1 salva una donazione con lo stato **Non riuscita** per quel tentativo. Le donazioni non riuscite sono escluse dai totali dei lotti, dalla dashboard Riepilogo, dai totali dei fondi, dai progressi delle campagne e dagli estratti conto delle donazioni, così i tuoi report contano solo il denaro effettivamente arrivato. Solo Stripe e Kingdom Funding segnalano a B1 gli addebiti ricorrenti falliti. Un'offerta una tantum da conto bancario compare qui anche se la banca la rifiuta dopo il checkout; le donazioni una tantum rifiutate al checkout non diventano mai un record. Su Kingdom Funding, un addebito fallito viene registrato solo quando B1 può capire di quale metodo di pagamento salvato del donatore si tratta, perché senza un donatore non c'è nessuno a cui inviare un'email e nulla da riprovare.
 
 ## La pagina Donazioni non riuscite
 
-Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu), espandi **Donazioni** e clicca su **Donazioni non riuscite** (oppure vai su **/donations/failed**). La pagina si intitola **Donazioni ricorrenti non riuscite** e il suo sottotitolo riassume l'elenco: "3 non riuscite · $275 a rischio". L'importo viene convertito nella valuta della tua chiesa se le donazioni erano in un'altra valuta.
+Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu), espandi **Donazioni** e clicca su **Donazioni non riuscite** (oppure vai su **/donations/failed**). Il sottotitolo sotto il titolo della pagina riassume l'elenco: "3 non riuscite · $275 a rischio". L'importo viene convertito nella valuta della tua chiesa se le donazioni erano in un'altra valuta.
 
 Ogni riga mostra:
 
@@ -35,7 +35,7 @@ Ogni riga mostra:
 - **Messaggio del gateway** -- il motivo fornito dal gateway, come il messaggio di rifiuto dell'emittente della carta. I messaggi lunghi vengono abbreviati; passa sopra per leggere il testo completo
 - **Riprova** -- un pulsante per chi ha **Modifica donazioni**, mostrato quando il tuo gateway può ritentare l'addebito (Stripe o Kingdom Funding)
 
-Quando non c'è nulla in sospeso, la pagina dice "Nessuna donazione ricorrente non riuscita."
+Quando non c'è nulla in sospeso la pagina dice "Nessuna donazione non riuscita."
 
 ## Riprovare un addebito
 

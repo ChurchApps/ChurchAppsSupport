@@ -112,6 +112,10 @@ Ogni ricevuta elenca ogni donazione con data, metodo, fondo e importo. Quando al
 
 Per indicare una finalità sulla ricevuta, inseriscila come **Memo** della donazione quando [registri la donazione](recording-donations.md), oppure assegnala a un proprio [fondo](funds.md) se vuoi che venga totalizzata separatamente.
 
+## Donazioni in natura sugli estratti conto {#in-kind-gifts}
+
+Una donazione in natura [registrata senza importo](recording-donations.md#in-kind-gifts) compare con il suo oggetto nella colonna **Metodo** ("In natura - Pianoforte verticale") e con un **Importo** vuoto. Non aggiunge nulla al **Totale contributi**, e un fondo che ha ricevuto solo donazioni di questo tipo viene escluso dalla **Ripartizione per fondo**. Le ricevute per una sola donazione e l'estratto conto che un membro stampa in B1.church funzionano allo stesso modo. Nei file CSV dello ZIP, l'importo è 0 e l'oggetto si trova nella colonna `methodDetails`. Una donazione in natura registrata con un importo stampa quell'importo e conta nei totali.
+
 ## Formati di ricevuta per Canada, Australia e Nuova Zelanda {#receipt-formats-for-canada-australia-and-new-zealand}
 
 Le chiese al di fuori degli Stati Uniti possono passare alla disposizione ufficiale di ricevuta del proprio paese. Apri le [impostazioni della ricevuta](#statement-settings) e imposta **Formato ricevuta** (che parte da **Standard**) su **Canada - ricevuta ufficiale CRA**, **Australia** oppure **Nuova Zelanda**, poi compila i campi di quel formato: il tuo numero di registrazione (**Numero di registrazione CRA**, **ABN** oppure **Numero di registrazione di beneficenza NZ**), l'**Indirizzo dell'organizzazione**, il **Nome del firmatario autorizzato** e, per il Canada, la **Città di emissione**. Fai clic su **Salva**.

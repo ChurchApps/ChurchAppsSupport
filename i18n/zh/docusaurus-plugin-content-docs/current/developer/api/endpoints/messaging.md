@@ -333,7 +333,8 @@ Authorization: Bearer <token>
 | GET | `/sent` | JWT | `texting.send` | 加载教会所有已发送的短信记录 |
 | GET | `/sent/:id/details` | JWT | `texting.send` | 加载已发送短信及每位接收者的投递日志 |
 | POST | `/providers` | JWT | `texting.send` | 保存短信服务商（批量）。加密 API 凭据 |
-| POST | `/send` | JWT | `texting.send` | 向某小组中符合条件的成员，或向特定人员发送短信。请求体：`{ groupId, message }` 或 `{ personIds, message }`（两者都提供时使用 `groupId`）。合并字段（`{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}`）会针对每位接收者进行解析。以下情况返回 `400`：请求体不完整、教会没有已启用的短信服务商、没有符合条件的接收者，或因额度不足导致所有发送均失败（`{ error: "insufficient_credits" }`） |
+| POST | `/send` | JWT | `texting.send` | 向某小组中符合条件的成员，或向特定人员发送短信。请求体：`{ groupId, message }` 或 `{ personIds, message }`（两者都提供时使用 `groupId`）。合并字段（`{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{churchName}}`）会针对每位接收者进行解析。发送耗时超过约 10 秒时，将在后台继续（参见[耗时较长的发送](#sends-that-take-longer)）。以下情况返回 `400`：请求体不完整、教会没有已启用的短信服务商、没有符合条件的接收者，或因额度不足导致所有发送均失败（`{ error: "insufficient_credits" }`） |
+| GET | `/send/:jobId` | JWT | `texting.send` | 群发短信的进度，结构与 `/send` 响应相同。任务不存在时返回 `404` |
 | POST | `/sendPerson` | JWT | `texting.send` | 向单个人员发送短信。请求体：`{ personId, message, personName? }`。短信发送至该人员记录上的手机号码；请求体中的 `phoneNumber` 会被忽略。合并字段会被解析，记录的是解析后的文本。返回 `{ recipientCount, successCount, failCount }`；若服务商发送失败，还会返回 `error`（状态码仍为 `200`）。找不到该人员时返回 `404`；缺少 `personId` 或 `message`、该人员没有手机号码或已退订短信、教会没有已启用的短信服务商，或额度不足（`{ error: "insufficient_credits" }`）时返回 `400` |
 | DELETE | `/providers/:id` | JWT | `texting.send` | 删除短信服务商 |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### 耗时较长的发送 {#sends-that-take-longer}
+
+以下内容适用于 `POST /messaging/texting/send` 和 `POST /messaging/emailTemplates/send`。请求会发送约 10 秒后返回响应。若 `finished` 为 `false`，表示仍有 `pendingCount` 人在等待，一分钟计时器会发送剩余部分；可在同一基础路径下轮询 `GET /send/:jobId` 查看进度。请勿再次调用 `/send`。
+
+每条消息请传入一个新的 `sendKey`（16 至 64 个字母、数字、`-` 或 `_`），以确保重试安全。使用相同密钥的第二次请求会返回第一个任务的进度，而不会再次发送。
 
 ## 电子邮件模板 {#email-templates}
 
@@ -373,10 +384,11 @@ Authorization: Bearer <token>
 | GET | `/mergeFields` | JWT | — | 列出模板可使用的合并字段：`[{ key, label }]`，例如 `{ key: "{{firstName}}", label: "First Name" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | 教会的小组电子邮件状态：`{ approved, paused, remaining, requested }`。B1Admin 的发送邮件对话框和工作流**发送邮件**操作会使用它，在邮件无法发出时发出警告 |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | 请求支持团队批准教会使用小组电子邮件（每个教会每周最多一次） |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | 预览小组的电子邮件投递情况（符合条件的接收者人数、没有邮箱的成员） |
-| POST | `/preview` | JWT | `groupMembers.edit` | 预览发送给特定人员的电子邮件投递情况。请求体：`{ personIds }`。返回 `{ totalMembers, eligibleCount, noEmailCount }`。不会发送任何邮件 |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | 预览小组的电子邮件投递情况（符合条件的接收者人数、没有邮箱的成员，以及 `optedOutCount`，即退订小组邮件的成员） |
+| POST | `/preview` | JWT | `groupMembers.edit` | 预览发送给特定人员的电子邮件投递情况。请求体：`{ personIds }`。返回 `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`。不会发送任何邮件 |
 | POST | `/` | JWT | `groupMembers.edit` | 创建或更新电子邮件模板（批量） |
-| POST | `/send` | JWT | `groupMembers.edit` | 向小组成员，或向特定人员发送模板化邮件。请求体：`{ subject, htmlContent, groupId }` 或 `{ subject, htmlContent, personIds }`（两者都提供时使用 `groupId`），另可选择 `sendCopy` 以向发件人发送一份副本；此时，一旦至少有一封邮件发出，响应中会包含 `copySent`（true 或 false）。缺少 `subject` 或 `htmlContent`、既没有 `groupId` 也没有 `personIds`，或没有任何接收者具有电子邮件地址时返回 `400`。教会未获准使用小组电子邮件时返回 `403`，并附带 `code: "emailNotApproved"`。小组电子邮件对该教会暂停时返回 `429`，并附带 `code: "emailPaused"`；若本次发送将超出该教会当前的发送上限，同样返回 `429` |
+| POST | `/send` | JWT | `groupMembers.edit` | 向小组成员，或向特定人员发送模板化邮件。请求体：`{ subject, htmlContent, groupId }` 或 `{ subject, htmlContent, personIds }`（两者都提供时使用 `groupId`），另可选择 `sendCopy` 以向发件人发送一份副本；此时，一旦至少有一封邮件发出，响应中会包含 `copySent`（true 或 false）。缺少 `subject` 或 `htmlContent`、既没有 `groupId` 也没有 `personIds`、没有任何接收者具有电子邮件地址，或所有有邮箱的接收者都已退订小组邮件时返回 `400`。发送耗时超过约 10 秒时，将在后台继续（参见[耗时较长的发送](#sends-that-take-longer)）。教会未获准使用小组电子邮件时返回 `403`，并附带 `code: "emailNotApproved"`。小组电子邮件对该教会暂停时返回 `429`，并附带 `code: "emailPaused"`；若本次发送将超出该教会当前的发送上限，同样返回 `429` |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | 群发邮件的进度，结构与 `/send` 响应相同。任务不存在时返回 `404` |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | 删除电子邮件模板。路径中需要 `churchId` 段，但不会使用：模板会从调用者所在的教会中删除 |
 
 ### 示例：向小组发送电子邮件 {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **支持的合并字段：** `{{firstName}}`、`{{lastName}}`、`{{displayName}}`、`{{email}}`、`{{churchName}}`
+
+## 退订 {#unsubscribe}
+
+基础路径：`/messaging/unsubscribe`
+
+小组邮件中 **Unsubscribe** 链接背后的页面。路径中的签名令牌即为授权凭证，且永不过期。仅会更改收件人的 **Group Email** 偏好设置，以及教会中与其共用同一邮箱地址的所有人的该设置。
+
+| 方法 | 路径 | 认证 | 权限 | 说明 |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | 公开 | — | 请求该人员确认的 HTML 页面。不做任何更改，因为邮件扫描器会打开每个链接。令牌无效时返回 `400` |
+| POST | `/:churchId/:personId/:token` | 公开 | — | 退订，或通过 `?action=subscribe` 重新订阅。返回 HTML 页面。邮件应用为其自带的一键退订按钮调用此接口（RFC 8058） |
 
 ## 被屏蔽的 IP {#blocked-ips}
 

@@ -31,7 +31,7 @@ Si vous êtes déconnecté, vous verrez plutôt « Connectez-vous pour voir votr
 
 La section **À venir** présente vos trois prochains éléments par ordre de date, chacun avec un badge de type. Si vous en avez davantage, appuyez sur **Tous les éléments à venir** pour voir la liste complète (jusqu'à douze éléments ; passez à **Calendrier** pour tout voir), et sur **Retour à Moi** pour revenir.
 
-- **Service** -- Vos postes de bénévole dans les plans de service à venir, avec la date et l'heure de début du culte pour lequel vous servez (l'heure à laquelle votre équipe est attendue lorsque le plan comporte plusieurs horaires, ou simplement la date si le plan n'a pas d'horaire). Appuyez sur un élément pour ouvrir le plan.
+- **Service** -- Vos postes de bénévole dans les plans de service à venir, avec la date et l'heure de début du culte pour lequel vous servez (l'heure à laquelle votre équipe est attendue lorsque le plan comporte plusieurs horaires, ou simplement la date si le plan n'a pas d'horaire). Les postes que vous avez refusés ne sont pas inclus ; ils restent affichés sur votre page Service. Appuyez sur un élément pour ouvrir le plan.
 - **Inscription** -- Les événements auxquels vous êtes [inscrit](../events/registering.md). Appuyez pour accéder à vos [inscriptions](../events/my-registrations.md).
 - **Événement** -- Les événements à venir des groupes auxquels vous appartenez. Appuyez sur un élément pour ouvrir les événements du groupe.
 

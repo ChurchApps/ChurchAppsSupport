@@ -15,7 +15,7 @@ El registro de salida cierra el ciclo del registro de entrada de niños: un padr
 <h4>Antes de comenzar</h4>
 
 - El registro de salida está disponible en estaciones configuradas en modo **Registro asistido** o **Salida** en la [Configuración de administrador](../getting-started/admin-settings.md#self-service-and-manned-stations) del quiosco
-- Los niños deben haber sido [registrados](./completing-checkin.md) hoy. Una etiqueta de recogida impresa con el código de seguridad es la forma habitual de entrar, pero el personal también puede encontrar a la familia por nombre o teléfono
+- Los niños deben haber sido [registrados](./completing-checkin.md) hoy, o en las últimas 12 horas en el caso de un evento que se extiende después de medianoche. Una etiqueta de recogida impresa con el código de seguridad es la forma habitual de entrar, pero el personal también puede encontrar a la familia por nombre o teléfono
 
 </div>
 
@@ -32,7 +32,7 @@ Si el padre perdió la etiqueta de recogida o se registró sin imprimir una, el 
 
 1. En la pantalla **Check Out**, toca **Search by name**.
 2. Ingresa al menos 2 letras del apellido de la familia y toca **Search**. Para usar un número de teléfono, toca **Use phone number** e ingresa al menos 4 dígitos.
-3. Toca a una persona en los resultados. El quiosco encuentra a todas las personas de ese hogar que están registradas hoy y que aún no han salido.
+3. Toca a una persona en los resultados. El quiosco encuentra a todas las personas de ese hogar que están registradas y que aún no han salido.
 
 Si nadie del hogar está registrado, el quiosco dice **No one in this household is checked in right now.** Toca **New search** para intentarlo de nuevo, o **Enter code instead** para volver al teclado del código.
 
@@ -54,9 +54,10 @@ La pantalla de registro de salida pregunta quién está recogiendo a los niños:
 
 - Las **Trusted pickup people** del hogar aparecen como tarjetas tocables con su foto y relación; toca a la persona que está frente a ti.
 - Los **Household adults** también aparecen en una cuadrícula de fotos.
+- Las personas marcadas como **Not Authorized** nunca aparecen en ninguna de las dos listas.
 - **Other** te permite escribir un nombre (al menos 2 caracteres) para alguien que no está en la lista, y luego tocar **Check Out**.
 
-Si un nombre escrito coincide con alguien marcado como **Not Authorized** para ese hogar -- la coincidencia tolera mayúsculas, el orden de las palabras y pequeños errores de escritura --, el quiosco bloquea el registro de salida con una advertencia **Not authorized for pickup**: *Rick Sanders está marcado como no autorizado para recoger. Sigue tu procedimiento de seguridad infantil.* Un miembro del personal puede elegir **Override** para continuar de todos modos. El registro de asistencia muestra entonces a la persona de recogida como "OVERRIDE: " seguido del nombre escrito y del ID de la estación o cuenta del personal que lo registró, para que la excepción sea visible después. Una estación compartida no puede saber qué voluntario la estaba usando, así que sigue el procedimiento de tu iglesia para anotar quién aprobó una anulación.
+Si un nombre escrito coincide con alguien marcado como **Not Authorized** para ese hogar -- la coincidencia tolera mayúsculas, el orden de las palabras y pequeños errores de escritura, y funciona con cualquier alfabeto siempre que ambos nombres estén escritos en el mismo --, el quiosco bloquea el registro de salida con una advertencia **Not authorized for pickup**: *Rick Sanders está marcado como no autorizado para recoger. Sigue tu procedimiento de seguridad infantil.* Un miembro del personal puede elegir **Override** para continuar de todos modos. El registro de asistencia muestra entonces a la persona de recogida como "OVERRIDE: " seguido del nombre escrito y del ID de la estación o cuenta del personal que lo registró, para que la excepción sea visible después. Una estación compartida no puede saber qué voluntario la estaba usando, así que sigue el procedimiento de tu iglesia para anotar quién aprobó una anulación.
 
 Tocar a una persona de recogida (o escribir un nombre en **Other** y tocar **Check Out**) abre **Confirm pickup**, que enumera los niños seleccionados y *Recogiendo — Nombre* (*Override • Recogiendo — Nombre* después de una anulación). Compara los nombres con la persona que tienes enfrente y toca **Confirm checkout**, o **Cancel** para volver. El quiosco muestra **Checked out successfully** y regresa a su pantalla inicial: la pantalla de búsqueda en una estación de Registro asistido, o el teclado de códigos en una estación de Salida. La hora de salida y el nombre de la persona de recogida se guardan con el registro de asistencia de cada niño, y el personal puede verlos en B1 Admin como **Checked Out** y **Picked Up By**. Consulta [Detalles del registro](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

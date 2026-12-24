@@ -33,7 +33,7 @@ description: "活动报名在 B1 Admin 和 B1App 中的工作方式：参与者�
 整个技术栈遵循三条规则：
 
 1. **价格由服务端决定。** 客户端提交类型 ID、选项 ID 和数量；`RegistrationPricingHelper.computeTotal()` 在服务端计算总额，优惠券在扣款时会重新校验。客户端提交的金额永远不被信任。
-2. **容量在插入时原子性地强制执行。** 每一次受容量限制的插入都使用 `INSERT … SELECT … FROM dual WHERE (有效记录数) < capacity` 语句，因此两个同时进行的报名不可能都抢到最后一个名额。计数由状态推导得出，从不单独存储。
+2. **容量在插入时原子性地强制执行。** 每一次受容量限制的插入，都将计数直接放入 `INSERT … SELECT … FROM dual WHERE …` 语句本身，因此两个同时进行的报名不可能都抢到最后一个名额。活动容量按**人数**计算，而非报名数。计数由状态（`pending`/`confirmed`）推导得出，从不单独存储。
 3. **付款走奉献通道。** `RegistrationController` 使用教会配置的网关调用共享的 `GatewayService.processCharge`——与奉献使用相同的服务商抽象、令牌化模型和 SCA 处理。
 
 ## 数据模型（`Api/src/modules/content`）
@@ -70,11 +70,11 @@ description: "活动报名在 B1 Admin 和 B1App 中的工作方式：参与者�
 | `POST /types`、`DELETE /types/:id`（`/selections`、`/coupons` 同理） | `registrations.edit` | 工作人员设置的增删改查 |
 | `POST /coupons/validate` | 公开 | 向导中的优惠码即时校验 |
 | `GET /coupons/event/:eventId` | 工作人员 | 带使用次数统计的优惠券 |
-| `GET /event/:eventId` · `GET /event/:eventId/count` | 工作人员 · 公开 | 名单；用于容量显示的有效计数 |
+| `GET /event/:eventId` · `GET /event/:eventId/count` | 工作人员 · 公开 | 名单；`{ count }`，即有效报名中的人数，用于容量显示 |
 | `GET /event/:eventId/household` | 已授权 | `{ personIds }`：调用者本人家庭成员中，哪些已在该活动的有效报名中（用于驱动向导中的**已报名**标记） |
 | `POST /event/:eventId/balance-reminders` | `registrations.edit` | 向每位仍有欠款的有效报名人发送邮件；返回 `{ sent }` |
 | `GET /person/:personId` · `GET /:id` · `GET /payments/:registrationId` | 已授权 | 我的报名、详情、付款记录 |
-| `PUT /:id` | 所有者/工作人员 | 提交后的编辑——以新的原子容量检查替换参与者和选项选择，并重新计算 `totalAmount`；从不自动扣款或退款。仅包含 `formSubmissionId` 或 `notes` 的请求体不会重新定价（由**回答问题**使用） |
+| `PUT /:id` | 所有者/工作人员 | 提交后的编辑——以新的原子容量检查替换参与者和选项选择（若编辑导致人数超出活动容量，则返回 409 `status: "full"`），并重新计算 `totalAmount`；从不自动扣款或退款。仅包含 `formSubmissionId` 或 `notes` 的请求体不会重新定价（由**回答问题**使用） |
 | `POST /:id/pay` | 所有者/工作人员 | "完成付款"：扣除 `totalAmount − amountPaid`（候补中时返回 409），全额付清后将 `pending` 的报名确认 |
 | `POST /:id/payments` | `registrations.edit` | 记录线下付款（`cash` / `check` / `other`） |
 | `POST /:id/refunds` | `registrations.edit` | 记录线下退款（不调用网关） |
@@ -99,17 +99,16 @@ description: "活动报名在 B1 Admin 和 B1App 中的工作方式：参与者�
 
 ## 原子容量惯用法
 
-每一次受容量限制的插入，都通过将容量检查直接放入 `INSERT` 语句中，在无需事务或锁的情况下安全地处理竞争。活动级别（`RegistrationRepo.atomicInsertWithCapacityCheck`）：
+每一次受容量限制的插入，都将容量检查本身放入 `INSERT` 语句中。活动容量按人数计算：每个参会人记录，再加上报名人本人（若没有任何参会人记录可能是报名人本人）（`helpers/registrationPeople.ts`，`RegistrationRepo` 中的 SQL 也采用相同规则）。参会人记录与报名在同一个 `withChurchTransaction` 中保存，因为它们构成了下一次报名时用于核对的人数。活动级别（`RegistrationRepo.atomicInsertWithCapacityCheck`）：
 
 ```sql
 INSERT INTO registrations (id, churchId, eventId, ...)
   SELECT ?, ?, ?, ...
   FROM dual
-  WHERE (SELECT COUNT(*) FROM registrations
-         WHERE eventId=? AND churchId=? AND status IN ('pending','confirmed')) < ?
+  WHERE (…people on the event's pending and confirmed registrations…) + ? <= ?  -- party size, capacity
 ```
 
-受影响行数为零即表示"已满"。同样的惯用法也用于保护按类型插入（`RegistrationMemberRepo.atomicInsertWithTypeCapacity`，统计与有效报名关联的成员）以及按选项数量插入（`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`，使用 `COALESCE(SUM(quantity),0) + ? <= capacity`）。如果在报名过程中某个成员或选项插入失败，控制器会通过 `deleteCascade()` 回滚部分报名，并报告哪个类型或选项已售罄。
+受影响行数为零即表示整个团体都放不下。已超出容量的活动会保留所有现有人员，直到人数减少之前不再接纳新人。同样的惯用法也用于保护按类型插入（`RegistrationMemberRepo.atomicInsertWithTypeCapacity`，统计与有效报名关联的成员）以及按选项数量插入（`RegistrationSelectionChoiceRepo.atomicInsertWithCapacityCheck`，使用 `COALESCE(SUM(quantity),0) + ? <= capacity`）。如果在报名过程中某个成员或选项插入失败，控制器会通过 `deleteCascade()` 回滚部分报名，并报告哪个类型或选项已售罄。
 
 ## 付款流程 {#payment-flow}
 
@@ -123,6 +122,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 ```
 
 令牌化与奉献完全一致，发生在浏览器中（参见[奉献](./giving.md)）——向导复用了 apphelper 的支付 provider 注册表，因此已登录的会员可以使用已保存的银行卡付款，访客则令牌化一张新卡。控制器会镜像 `DonateController` 的服务商特殊处理（Kingdom Funding 的 `pm-{id}` 支付方式 ID，以及 Stripe 的 SCA `requires_action` 响应——这些响应会返回给客户端，且不记录付款）。扣款成功时，会写入一行 `registrationPayments`（kind 为 `charge`），增加 `amountPaid`，并确认报名。
+
+**每笔付款只入账一次。** 收费会标记报名 ID 及其类型（`signup` 或 `balance`），并附带幂等键发送。随后 `RegistrationCreditHelper.credit` 会按 `transactionId` 认领一条账本记录，因此无论结账响应还是网关 webhook 先到达，只有其中一方会为报名入账，另一方不做任何操作。对于需要 3-D Secure 验证、或浏览器过早关闭的付款，也正是通过这一机制完成报名。未完成的认领若超过 2 分钟，可由其他请求接管。
+
+`pay` 在收费期间会保留一个占位：第二次尝试会收到 409 错误（“Another payment on this registration is in progress”），已在其他地方使用过的付款同样会被以 409 拒绝。币种始终取自教会的网关，而从不取自请求。
 
 两个入口都走相同的代码路径：`register`（报名时付款）和 `pay`（支付余额 / 完成候补）。在报名时，`register` 收取的是 `computeDueNow()` 而非全额，因此含定金类型的报名会在仍有余额未付的情况下确认；之后 `pay` 会收取剩余的余额。
 
@@ -154,18 +157,18 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 
 ## 取消、恢复与删除 {#cancellation-restore-and-delete}
 
-- **取消**（`POST /:id/cancel`）。由报名人或拥有 `registrations.edit` 权限的工作人员执行；当活动的 `allowSelfCancel` 为 `false` 时，报名人会收到 403。已取消的行会返回 400，因此状态转换只会发生一次：状态变为 `cancelled`，设置 `cancelledDate`，通过 `WebhookDispatcher` 触发 `registration.cancelled`（其结构与 `registration.created` 相同，同时在 `EventTriggerHelper` 中作为工作流触发器"Event · Registration Cancelled"提供），发送取消邮件，并将最早的候补报名转正。付款记录会被保留。
+- **取消**（`POST /:id/cancel`）。由报名人或拥有 `registrations.edit` 权限的工作人员执行；当活动的 `allowSelfCancel` 为 `false` 时，报名人会收到 403。已取消的行会返回 400，因此状态转换只会发生一次：状态变为 `cancelled`，设置 `cancelledDate`，通过 `WebhookDispatcher` 触发 `registration.cancelled`（其结构与 `registration.created` 相同，同时在 `EventTriggerHelper` 中作为工作流触发器“Event · Registration Cancelled”提供），发送取消邮件，并将候补报名转入空出的名额。付款记录会被保留。
 - **恢复**（`POST /:id/restore`，需要 `registrations.edit`）。仅限从 `cancelled` 状态恢复。依次检查：报名中的任何人是否已在另一条有效报名中（409 `already-registered`）；通过 `RegistrationRepo.restoreWithCapacityCheck` 检查活动容量，这是一个与插入惯用法相同风格的原子更新（409 `event-full`）；然后检查各类型容量和优惠券的 `maxUses`，若任一项已超出，则撤销恢复并返回 409 `type-full` 或 `coupon-max-uses`。若仍有余额未付，恢复后的状态为 `pending`，否则为 `confirmed`，并清除 `cancelledDate`。恢复操作不会触发转正，也不发送邮件。
 - **删除**（`DELETE /:id`，需要 `registrations.edit`）。若报名存在任何 `registrationPayments` 记录，则以 409 `registration-has-payments` 拒绝，以确保账本永远不会被抹除；工作人员应改为取消。否则执行 `deleteCascade()` 并进行候补转正。
 
 ## 候补名单生命周期
 
-当活动已满且活动的 `waitlistEnabled` 标志开启时，`register` 会将该团体保存为 `waitlisted`（跳过容量检查），并发送标注为候补名额的常规确认邮件。候补转正有三种途径——`cancel`、`delete` 以及工作人员的 `promote` 接口——都汇入 `RegistrationRepo.promoteFromWaitlist`，它会选取最早的候补记录，并以原子方式将其翻转：
+当活动容纳不下整个团体、且活动的 `waitlistEnabled` 标志开启时，`register` 会将该团体保存为 `waitlisted`（跳过容量检查），并发送标注为候补名额的常规确认邮件。候补转正发生在 `cancel`、`delete`、移除人员的编辑操作，以及工作人员的 `promote` 接口上，这些操作最终都汇入 `RegistrationRepo.promoteFromWaitlist`，它会选取等待时间最长且能放下的报名，并以原子方式将其翻转。取消、删除以及移除人员的编辑操作，会持续转正候补，直到转入的人数与离开的人数一样多为止：
 
 ```sql
 UPDATE registrations SET status='pending', waitlistNotifiedDate=NOW()
   WHERE id=? AND status='waitlisted'
-    AND (…该活动的有效计数…) < ?
+    AND (…people on active registrations, plus this one…) <= ?
 ```
 
 `status='waitlisted'` 的守卫条件确保并发的转正不会重复转正同一行，而容量子查询则保证转正不会导致超售。转正的记录会落在 `pending` 而非 `confirmed` 状态，因为可能仍有余额未付；`RegistrationHelper.sendWaitlistAvailabilityEmail` 会通知报名人其名额已空出，并且当 `totalAmount − amountPaid > 0` 时，附上指向教会 B1 `/mobile/registrations` 页面（我的报名）的链接，该链接由 `B1AppRoot` 和教会子域名构建。付款（或无余额）后即确认报名。

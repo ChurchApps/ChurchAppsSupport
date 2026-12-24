@@ -22,12 +22,32 @@ Cet écran apparaît dans le [mode Plan](../plan-mode/index.md) lorsque FreePlay
 Téléchargez le contenu de la semaine lorsque le bâtiment dispose d'une bonne connexion. Tout ce que vous téléchargez se lit sans Internet le dimanche. Voir [Téléchargements et stockage](./downloads-and-storage.md).
 :::
 
+## « Impossible de se connecter à ... » {#cant-connect}
+
+Lorsque vous ouvrez un fournisseur qui ne répond pas, le téléviseur affiche **Impossible de se connecter à (provider)** et **Vérifiez la connexion Internet de ce téléviseur. Si les autres applications fonctionnent, (provider) est peut-être en panne. Réessayez dans quelques minutes.**
+
+- Sélectionnez **Réessayer** une fois la connexion rétablie.
+- Sélectionnez **Ouvrir les téléchargements** pour lire un contenu déjà enregistré sur le téléviseur. Ce bouton n'apparaît que lorsque le téléviseur dispose de téléchargements.
+
+Une leçon déjà téléchargée s'ouvre toujours depuis le stockage du téléviseur.
+
+Sur un [téléviseur associé à un calendrier](../scheduled-mode/scheduled-playback.md), le message est **Impossible de se connecter pour charger ce qui est programmé en ce moment. Ce téléviseur continuera d'essayer.** Vous n'avez rien à appuyer ; il reprend dès que la connexion revient.
+
+## « Impossible de vérifier la présence d'un plan plus récent » {#couldnt-check-for-a-newer-plan}
+
+Le téléviseur n'a pas pu joindre le plan ; il propose donc celui qui est déjà enregistré. Vous pouvez lire ce plan normalement. Il peut ne pas inclure les modifications apportées depuis la dernière vérification du téléviseur.
+
+## Certains fichiers n'ont pas été téléchargés {#some-files-didnt-download}
+
+Lorsque des fichiers ne parviennent pas à se télécharger, l'écran du plan ou du contenu indique combien. Sélectionnez **Réessayer le téléchargement** pour les télécharger à nouveau, ou **Lire quand même** pour commencer maintenant. Les fichiers manquants sont diffusés en continu ; ils ont donc besoin d'une connexion.
+
 ## « Échec du chargement de la vidéo » ou « Échec du chargement de l'image » {#video-failed-to-load-or-image-failed-to-load}
 
 Pendant la lecture, un fichier qui ne s'ouvre pas affiche ce message avec **Passage à l'élément suivant...** pendant quelques secondes, puis FreePlay passe tout seul à la suite. Une vidéo qui ne démarre pas dans les 15 secondes est traitée de la même façon.
 
 - **Une image téléchargée qui échoue** est supprimée du stockage afin que le prochain téléchargement récupère une copie fraîche. Téléchargez de nouveau la leçon depuis son fournisseur.
-- **Une vidéo diffusée qui échoue** signifie généralement une connexion lente. Téléchargez le contenu au lieu de le diffuser.
+- **Une vidéo diffusée qui perd sa connexion** affiche **Reconnexion...** et reprend là où elle s'était arrêtée. FreePlay continue d'essayer pendant une minute ou deux avant de passer à la suite.
+- **Une vidéo diffusée qui ne démarre jamais** signifie généralement une connexion lente. Téléchargez le contenu au lieu de le diffuser.
 - **Sur un téléviseur associé à un calendrier**, FreePlay retire le fichier défectueux de la rotation et le télécharge de nouveau de lui-même.
 
 ## « Échec de la lecture - Appuyez sur retour pour revenir »
@@ -84,6 +104,12 @@ Quelqu'un a dissocié l'écran dans FreePlay Admin, ou son association a été s
 ## Trouver votre version de FreePlay {#finding-your-freeplay-version}
 
 Le support peut vous demander quelle version de FreePlay un téléviseur utilise. Ouvrez **Paramètres > Fournisseurs**. La version s'affiche en haut à droite de l'écran **Fournisseurs**, par exemple **v1.5.1**. En mode Plan, l'écran de téléchargement du plan l'affiche également. Pour un téléviseur associé à un calendrier, FreePlay Admin indique **Version de l'application** dans la section **Appareil** de l'écran.
+
+## Lorsque FreePlay se met à jour lui-même {#when-freeplay-updates-itself}
+
+La plupart des améliorations de FreePlay arrivent d'elles-mêmes. Le téléviseur vérifie les mises à jour chaque jour, les télécharge en arrière-plan, et ne les installe que lorsqu'il est inactif : personne ne l'a utilisé depuis quelques minutes, rien n'est lu ni téléchargé, rien n'est programmé dans les 30 prochaines minutes, et ce n'est pas le jour du plan auquel il est associé. FreePlay redémarre un instant et revient à son écran habituel. Un téléviseur qui n'est jamais inactif reçoit la mise à jour au prochain démarrage de FreePlay.
+
+Les mises à jour plus importantes passent par la boutique d'applications de votre téléviseur ; laissez donc les mises à jour automatiques des applications activées dans celle-ci.
 
 ## Articles connexes
 

@@ -296,6 +296,12 @@ Utløses så snart en post endres i B1. Under **Når dette skjer** velger du hen
 
 Noen eksempler: legg til alle hvis status blir *Besøkende* eller *Gjest* (statusen som gis til personer som melder seg selv på) med **Person · Oppdatert**; legg til en førstegangs- eller stor gave til en takke-arbeidsflyt med **Donasjon · Opprettet**; takk en giver som forplikter seg til fast giving med **Fast gave · Opprettet** (den utløses én gang, når den faste gaven settes opp første gang, ikke når den senere endres); eller gjør et skjema "Jeg er ny" til oppfølging med **Skjema · Sendt inn**.
 
+En **Donation · Created**-utløser starter for en gave som har en giver og en fullført betaling:
+
+- En **Anonymous**-gave starter ingenting. Hvis du senere redigerer den og velger giveren, starter utløseren da.
+- En gave på nett som fortsatt er ventende (en bankbetaling som venter på å bli avregnet) eller er avvist, starter ingenting. Den starter utløseren når betalingen fullføres, også for en avvist gave som senere blir forsøkt på nytt med hell.
+- For en gave fordelt på flere fond treffer **Fund** *is* (eller *is one of*) når et fond på gaven stemmer, **Fund** *is not* (eller *is not one of*) treffer bare når ingen av fondene gjør det, og **Amount** sammenligner gavens totalbeløp, ikke ett fonds andel.
+
 Under **Bare hvis** legger du til betingelser slik at bare samsvarende poster starter et kort. Hver betingelsesrad består av et **Felt**, en **Operator** og en **Verdi**: tekstfelt tilbyr *er*, *er ikke*, *inneholder*, *er en av*, og *er ikke en av*; tall tilbyr *er*, *er ikke*, *større enn*, *mindre enn*, *minst*, og *høyst*; og valgfelt som Fond, Gruppe eller Medlemsstatus tilbyr *er*, *er ikke*, *er en av* og *er ikke en av* med en rullegardin over kirkens verdier. Velg **Samsvar med ALLE betingelser** eller **Samsvar med NOEN betingelse** for å avgjøre hvordan flere rader kombineres. Uten rader viser utløseren *"Kjøres for hver samsvarende hendelse."*
 
 ### Tidsplanutløsere {#schedule-triggers}
@@ -309,7 +315,7 @@ Tidsplanutløsere kjøres tidlig hver dag i kirkens [tidssone](../settings/churc
 ### Innstillinger for alle utløsere
 
 - **Startsteget** det nye kortet havner på (standard er **Første steg**).
-- **Bare én gang per person** -- slik at samme person ikke legges til i arbeidsflyten to ganger av utløseren. Når dette er på (standard), hoppes alle som allerede har et kort på arbeidsflyten over.
+- **Bare én gang per person** -- slik at samme person ikke legges til i arbeidsflyten to ganger av utløseren. Når dette er på, hoppes alle som allerede har et kort på arbeidsflyten over. Standard er på for alle nye utløsere unntatt **Donation · Created**, der den er av, slik at en giver takkes for hver gave; slå den på der for en engangsarbeidsflyt, for eksempel en velkomst for første gave.
   - **Legg til igjen etter at kortet er lukket** -- vises når **Bare én gang per person** er på. Kryss av for å la utløseren legge til noen igjen når deres tidligere kort på arbeidsflyten er lukket. En person har fortsatt aldri to åpne kort på arbeidsflyten samtidig. Bruk dette for ting som kan skje mer enn én gang, som en gjest som kommer tilbake, eller en årlig prosess.
 - **Aktiv** -- slå utløseren av eller på uten å slette den.
 

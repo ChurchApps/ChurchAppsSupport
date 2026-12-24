@@ -80,7 +80,7 @@ B1 Admin 中的每份人员记录都设有奉献板块。它会显示该人员�
 - **Pause**（暂停）/ **Resume**（恢复）-- 仅适用于 Stripe。暂停会停止扣款，直到你恢复为止；已暂停的奉献会标记为 **Paused**（已暂停）。两者都会要求你确认。
 - **Cancel**（取消）（垃圾桶图标）-- 适用于所有服务商。确认 "Are you sure you want to cancel this recurring donation?"（你确定要取消此定期奉献吗？）后，该计划将在服务商处取消，并从列表中移除。
 
-更改、暂停或取消他人的定期奉献需要 **Edit Donations** 权限。Kingdom Funding 和 Paystack 的计划可以取消，但无法编辑或暂停。若 Stripe 本身因多次扣款失败而取消了某个计划，该计划也会从此列表中消失；参见[失败的定期奉献](failed-gifts.md)。
+更改、暂停或取消他人的定期奉献需要 **Edit Donations** 权限。Kingdom Funding 和 Paystack 的计划可以取消，但无法编辑或暂停。若 Stripe 本身因多次扣款失败而取消了某个计划，该计划也会从此列表中消失；参见[失败的奉献](failed-gifts.md)。
 
 ## 管理捐赠人的付款方式 {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ B1 Admin 中的每份人员记录都设有奉献板块。它会显示该人员�
 
 - [记录奉献](recording-donations.md) -- 记录现金、支票和实物奉献，包括从人员记录中点击 **Log a gift**（记录奉献）
 - [奉献对账单](giving-statements.md) -- 为每位捐赠人生成的年终对账单，以及对账单的内容
-- [失败的定期奉献](failed-gifts.md) -- 网关无法收取的定期扣款
+- [失败的奉献](failed-gifts.md) -- 网关无法收取的定期扣款
 - [在线奉献设置](online-giving-setup.md) -- 连接服务商，让会员可以在线奉献
 - [B1.church 中的奉献历史](../../b1-church/giving/donation-history.md) -- 捐赠人在自己的奉献页面上看到的内容

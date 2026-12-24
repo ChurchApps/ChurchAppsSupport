@@ -93,8 +93,12 @@ Sumusunod ang mga pangalan ng event sa pattern na `{entity}.{action}`. Kunin ang
 | `group.member.added` | May idinagdag na tao sa grupo |
 | `group.member.removed` | May inalis na tao sa grupo |
 | `group.member.requested` | Humiling ang miyembro na sumali sa grupong nangangailangan ng approval (dala ng payload ang `groupName` at `personName`) |
-| `donation.created` | Naitala ang isang gift, sa pamamagitan ng manual na entry o online. Ang gift na nagsimulang pending ay nagpapaputok nang isang beses, kapag unang naitala ito na may `status` na `pending` |
-| `donation.updated` | Na-edit at na-save ang isang donation record. Ang pagbabago ng status lamang (pending tungo sa complete, failed, refunded) ay hindi nagpapaputok ng event |
+| `donation.created` | Naitala ang isang regalo, sa pamamagitan ng manual na entry o online. Ang regalong nagsimulang pending ay nagpapaputok nang isang beses, kapag unang naitala ito na may `status` na `pending`; susunod ang `donation.completed` kung ito ay mabayaran |
+| `donation.updated` | Na-edit at na-save ang isang donation record. Ang pagbabago ng status na iniulat ng payment gateway ay hindi nagpapaputok ng event na ito |
+| `donation.completed` | Nababayaran na ang pending na regalo, o nabayaran ng retry ang nabigong regalo. Nagpapaputok nang isang beses bawat regalo. Ang regalong kumpleto na sa oras ng pagtatala ay nagpapaputok lamang ng `donation.created` |
+| `donation.refunded` | Buo o bahagi ng isang regalo ay na-refund, sa B1 o sa gateway na nag-uulat nito (Stripe, PayPal, Paystack; ang Kingdom Funding ay nag-uulat lamang ng void). Nagpapaputok nang isang beses bawat refund. Ang `refundAmount` ay kung magkano ang ibinalik ng refund na ito. Pagkatapos ng partial refund, nananatiling `complete` ang `status` at ang `amount` ay ang natitira; pagkatapos ng full refund, `refunded` ang `status` at ang `amount` ay ang naibigay |
+| `subscription.created` | Nagsisimula ang donor ng paulit-ulit na regalo (may dalang `amount`, `interval`, at `subscriptionFunds` ang payload) |
+| `subscription.cancelled` | Humihinto ang paulit-ulit na regalo: kinansela ng donor o staff sa B1, o natapos sa gateway na nag-uulat nito (Stripe, PayPal, Paystack). Dala ng payload ang `subscriptionFunds`. Hindi ito nagpapaputok kapag na-pause |
 | `attendance.recorded` | Naitala ang isang pagdalo (manual na entry o check-in) |
 | `attendance.checkout` | Na-check out ang isang naka-check-in na tao sa kiosk (dala ng payload ang `checkoutTime` at `checkedOutBy`) |
 | `session.created` | Nagawa ang bagong attendance session (manu-mano o awtomatiko sa unang check-in) |
@@ -138,7 +142,7 @@ Ibinabalot ng body ang nabagong resource sa isang maliit na envelope:
 
 Para sa mga event na `*.destroyed`, tanging ang `id` at `churchId` ng naburang record ang nasa `data`. Dala rin ng `person.destroyed` ang `email` ng naburang tao kapag mayroon sila nito.
 
-Ang mga event na ang payload ay tumutukoy sa ibang record sa pamamagitan ng id ay dala rin ang mga pangalang nababasa ng tao, na hinahanap sa oras ng pagpapaputok ng event: ang `personName` at `groupName` sa mga group membership event, ang `personName` sa attendance, donation, at list membership event, ang `groupName` sa `session.created`, at ang `formName` (kasama ang `personName` kapag nakatali ang pagsusumite sa isang tao) sa `form.submission.created`. Saanman idinagdag ang `personName`, idinadagdag din ang `personEmail` kapag may email address ang tao sa talaan. Dala rin ng `form.submission.created` ang `submitterName`, ang pangalan (o kung wala, ang email) na inilagay sa form.
+Ang mga event na ang payload ay tumutukoy sa ibang record sa pamamagitan ng id ay dala rin ang mga pangalang nababasa ng tao, na hinahanap sa oras ng pagpapaputok ng event: ang `personName` at `groupName` sa mga group membership event, ang `personName` sa attendance, donation, recurring gift, at list membership event, ang `groupName` sa `session.created`, at ang `formName` (kasama ang `personName` kapag nakatali ang pagsusumite sa isang tao) sa `form.submission.created`. Saanman idinagdag ang `personName`, idinadagdag din ang `personEmail` kapag may email address ang tao sa talaan. Dala rin ng `form.submission.created` ang `submitterName`, ang pangalan (o kung wala, ang email) na inilagay sa form.
 
 ## Mga Uri ng Connector {#connector-types}
 

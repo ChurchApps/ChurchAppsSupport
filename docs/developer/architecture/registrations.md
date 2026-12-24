@@ -123,6 +123,10 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 
 Tokenization happens in the browser exactly as for donations (see [Giving](./giving.md)) — the wizard reuses the apphelper payment provider registry, so logged-in members can pay with saved cards and guests tokenize a new card. The controller mirrors `DonateController`'s provider quirks (Kingdom Funding `pm-{id}` payment-method ids, Stripe SCA `requires_action` responses returned to the client without recording a payment). A successful charge writes a `registrationPayments` row (kind `charge`), bumps `amountPaid`, and confirms the registration.
 
+**Each payment is credited once.** The charge is tagged with the registration id and its kind (`signup` or `balance`) and sent with an idempotency key. `RegistrationCreditHelper.credit` then claims a ledger row by `transactionId`, so whichever arrives first, the checkout response or the gateway webhook, credits the registration and the other does nothing. This is also how a payment that needed 3-D Secure, or whose browser closed too early, still completes the signup. A claim left unfinished for 2 minutes can be taken over.
+
+`pay` holds a reservation while it charges: a second attempt gets a 409 ("Another payment on this registration is in progress"), and a payment already used elsewhere is also refused with a 409. The currency always comes from the church's gateway, never from the request.
+
 Both entry points route through the same code path: `register` (pay at signup) and `pay` (balance payment / waitlist completion). At signup `register` charges `computeDueNow()`, not the full total, so a registration with deposit types is confirmed with a balance still owed; `pay` later charges whatever balance is left.
 
 `register` skips the charge in three cases and saves the registration as `pending` with `amountPaid = 0`, leaving the full total as a balance due:

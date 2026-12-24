@@ -45,6 +45,7 @@ Se a estação reiniciar, reconecte, entre no mesmo tablet com a mesma conta da 
 A tela de abertura informa o que está fazendo: **Inicializando...**, **Verificando atualizações...**, **Baixando atualização...**, **Entrando...** e **Carregando dados da igreja...**.
 
 - O aplicativo verifica uma atualização over-the-air sempre que é iniciado e a instala antes de continuar. Se a verificação falhar (por exemplo, sem conexão), ele segue com a versão já instalada.
+- Se o tablet iniciar antes de o Wi-Fi estar pronto, ele mostra **Não foi possível conectar. Tentando novamente...** e tenta de novo a cada 5 segundos. Ele mantém o login e a configuração da estação, então você não precisa fazer nada além de esperar.
 - Se o acesso salvo não for mais válido, o quiosque volta para a [tela de login](./logging-in.md).
 
 ## Mensagens no Quiosque e o Que Fazer

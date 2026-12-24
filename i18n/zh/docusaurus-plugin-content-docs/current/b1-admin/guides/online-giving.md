@@ -105,7 +105,7 @@ Stripe 只会显示一次您的密钥。请在离开 Stripe 控制台之前复�
 
 - [基金](../donations/funds.md) — 创建和管理奉献类别
 - [奉献设置参考](../donations/giving-settings.md) — 每个提供商、手续费和报表字段，包括要求捐款人承担手续费的**交易手续费**开关
-- [失败的定期奉献](../donations/failed-gifts.md) — 定期扣款失败时会发生什么
+- [失败的奉献](../donations/failed-gifts.md) —— 定期扣款被拒时会发生什么
 - [批次](../donations/batches.md) — 将捐款整理为组
 - [记录捐款](../donations/recording-donations.md) — 手动输入现金和支票捐款
 - [导入缺失的奉献](../donations/stripe-import.md) — 将在线交易导入 B1 Admin

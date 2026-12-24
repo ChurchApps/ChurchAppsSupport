@@ -28,7 +28,7 @@ Ang pag-aaral ay isang serye ng magkakaugnay na aralin sa loob ng isang programa
    - **Live** -- Ang **No** ay nagtatago ng pag-aaral sa public site; ang **Yes** ay ina-publish ito.
    - **Order** -- Numerong nagkokontrol kung saan lilitaw ang pag-aaral sa mga pag-aaral ng programa sa public page.
    - **Study Name** -- Kinakailangan (hal., "The Good Samaritan").
-   - **URL Slug** -- I-type ang slug (hal., "the-good-samaritan") at i-click ang **Check**. Nililinis ang slug at ipinapakita ang buong address ng pag-aaral. Kailangan mong i-check ang slug bago i-save; para baguhin ito sa susunod, i-click ang icon na lapis sa tabi nito.
+   - **URL Slug** -- I-type ang slug (hal., "the-good-samaritan") at i-click ang **Check**. Nililinis ang slug at ipinapakita ang buong address ng pag-aaral. Kailangan mong i-check ang slug bago i-save; para baguhin ito sa susunod, i-click ang icon na lapis sa tabi nito. Kapag may ibang pag-aaral na gumagamit na ng slug, may babala na nagbabanggit nito; baguhin ang slug, o pindutin muli ang **Save** para panatilihin ito.
    - **One-Line Description** -- Ang maikling buod na ipinapakita sa mga study card.
    - **Description** -- Ang buong paglalarawan na ipinapakita sa itaas ng mga aralin sa study page. Sinusuportahan ang Markdown.
    - **Video Embed URL** -- Opsyonal na embed address ng trailer.

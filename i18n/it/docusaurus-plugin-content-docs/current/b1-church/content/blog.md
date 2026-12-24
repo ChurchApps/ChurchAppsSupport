@@ -15,7 +15,7 @@ La pagina Blog condivide notizie, aggiornamenti e devozionali della tua chiesa. 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>
 
-- Non serve effettuare l'accesso per leggere i post del blog. La pagina Blog è accessibile a tutti.
+- Non serve effettuare l'accesso per leggere gli articoli pubblici del blog. La tua chiesa può limitare un articolo a membri o staff; [accedi](../getting-started/logging-in.md) per vederli.
 - La tua chiesa deve aver pubblicato almeno un post. Fino ad allora, la pagina Blog mostra "Nessun post ancora".
 
 </div>

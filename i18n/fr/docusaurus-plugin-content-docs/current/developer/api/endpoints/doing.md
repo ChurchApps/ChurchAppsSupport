@@ -37,6 +37,7 @@ Chemin de base : `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Envoyer à chaque bénévole affecté dans une plage de dates une notification d'horaire de service, sous forme de courriel résumant ses affectations (plan, date et postes). Corps : `{ startDate, endDate, ministryId, planTypeId? }` ; les trois premiers sont obligatoires (400). Couvre les affectations Acceptées et Non confirmées, un message par personne, limité à 200 personnes. Renvoie `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | Envoyer un texte à chaque bénévole affecté dans une plage de dates par le fournisseur de messages texte de l'église. Corps : `{ startDate, endDate, ministryId, planTypeId?, message }` (message jusqu'à 1600 caractères ; les champs de fusion sont résolus pour chaque destinataire). Renvoie les décomptes de prévisualisation ainsi que `recipientCount`, `successCount`, `failCount` et `error` (`no_provider` ou `insufficient_credits`) lorsque l'envoi s'arrête prématurément |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Émettre les nouvelles affectations Non confirmées et non encore notifiées du plan par son flux de travail de confirmation : marque chacune comme notifiée et démarre une carte de flux de travail par affectation. Corps vide ; renvoie `{ issued }`. Échoue sauf si le plan est publié (pas `prepared`), a un `confirmationWorkflowId` actif comportant au moins une étape, et que sa date limite de réponse n'est pas dépassée |
+| POST | `/:id/sendRequests` | JWT | Plan edit | Avise toutes les personnes d'un plan publié qui n'ont pas encore été sollicitées, par une notification par personne listant tous ses postes. Le corps est ignoré, et les personnes qui ont refusé sont ignorées. Renvoie `{ sent, failed, unsaved }`. `400` lorsque le plan est provisoire ou utilise un flux de confirmation (utiliser `/:id/issueRequests`) ; `404` lorsque le plan n'existe pas |
 | POST | `/autofill/:id` | JWT | Plan edit | Remplir automatiquement les affectations de bénévoles d'un plan. Corps : `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | Annuler le remplissage automatique le plus récent du plan : supprime les affectations créées par cette exécution qui sont encore Non confirmées, et efface `lastAutofillRunId` du plan. Renvoie `{ removed }` (0 lorsqu'il n'y a aucune exécution à annuler) |
 | DELETE | `/:id` | JWT | Plan edit | Supprimer un plan ainsi que tous ses horaires, affectations, postes et éléments de plan associés |
@@ -152,7 +153,7 @@ Chemin de base : `/doing/times`
 
 | Méthode | Chemin | Auth | Autorisation | Description |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | Lister tous les horaires de l'église |
+| GET | `/all?startDate=&endDate=` | JWT | — | Liste les horaires de l'église. Avec `startDate` et `endDate` (horodatages ISO, les deux ou aucun), seuls les horaires qui chevauchent cette plage ; `400` lorsque l'un des deux est absent ou n'est pas une date |
 | GET | `/:id` | JWT | — | Obtenir un horaire par ID |
 | GET | `/plans?planIds=` | JWT | — | Obtenir les horaires de plusieurs plans par ID de plan séparés par des virgules |
 | GET | `/plan/:planId` | JWT | — | Obtenir tous les horaires d'un plan |
@@ -239,6 +240,7 @@ Une tâche dotée d'un `workflowId` est une carte de flux de travail (voir [Flux
 | GET | `/` | JWT | — | Obtenir les tâches ouvertes de l'utilisateur actuel |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Obtenir une tâche par ID |
 | GET | `/:id/contact` | JWT | Can view the card | Coordonnées de la personne concernée par une carte de flux de travail : `{ personId, displayName, mobilePhone, email }`. Permet à un appelant assigné sans accès aux Personnes de joindre la personne |
+| GET | `/open` | JWT | Tasks.View | Chaque tâche ouverte de l'église qui n'est pas une carte de flux de travail, par `taskNumber` |
 | GET | `/closed` | JWT | — | Obtenir les tâches fermées de l'utilisateur actuel |
 | GET | `/timeline?taskIds=` | JWT | — | Obtenir les données de chronologie des tâches par ID de tâche séparés par des virgules |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Obtenir la tâche de mise à jour de répertoire d'une personne |
@@ -453,6 +455,17 @@ Les écrans d'affichage sont les appareils de l'église enregistrés auprès de 
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }` : le fuseau horaire dans lequel les heures des entrées d'horaire sont lues (celui de l'église, sinon celui de son campus, sinon `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | Le manifeste de lecture qu'un écran télécharge : `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences` est l'horaire du groupe d'écrans pour les 7 prochains jours, les chevauchements étant résolus (`[{ id, title, start, end, endBehavior, items }]`), `fallback` contient les éléments de la liste de lecture par défaut du groupe, et `rev` est un condensé du contenu pour détecter les changements. Chaque élément a `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, des `headers` de requête facultatifs, et `resolve` (`url`, ou `lan` pour un média que l'écran trouve sur son réseau local). Exige l'en-tête `x-device-secret` (401) ; 404 lorsque l'appareil n'est assigné à aucun groupe d'écrans ou que le groupe n'existe plus |
 | POST | `/status/:deviceId` | Public | — | Signaler l'état d'un écran. Le corps JSON est stocké comme `status` de l'appareil et sa `lastActiveDate` est mise à jour. Exige l'en-tête `x-device-secret` (401) |
+
+## Disponibilité des écrans {#screen-readiness}
+
+Chemin de base : `/doing/screenReadiness`
+
+Paramètres de l'envoi facultatif du samedi par courriel qui liste les écrans non prêts pour le dimanche.
+
+| Méthode | Chemin | Auth | Autorisation | Description |
+|--------|------|------|------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people` liste les personnes qui peuvent être choisies, sous la forme `[{ id, displayName }]` : toutes les personnes ayant Plans.Edit, les administrateurs de l'église et l'appelant |
+| POST | `/` | JWT | Plans.Edit | Enregistrer les paramètres. Corps : `{ enabled, personIds }`. Les ID absents de `people` sont retirés. Renvoie `{ enabled, personIds }` enregistrés ; `400` lorsque `enabled` est vrai et que personne ne reste |
 
 ## Groupes d'écrans
 

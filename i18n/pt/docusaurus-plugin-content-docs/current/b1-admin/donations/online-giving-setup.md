@@ -69,7 +69,7 @@ Doadores na página pública de ofertas podem marcar **Ofertar anonimamente**. U
 
 Quando uma oferta recorrente no Stripe ou no Kingdom Funding não é paga (por exemplo, por um cartão vencido ou recusado), a cobrança com falha aparece em **Doações > Ofertas Não Concluídas**, com o doador, o valor, a data e o motivo informado pelo gateway. Clique em **Tentar novamente** para tentar a cobrança outra vez, depois que o doador tiver atualizado a forma de pagamento.
 
-O B1 também envia um e-mail ao doador quando a cobrança falha, e de novo três e sete dias depois, caso o pagamento ainda não tenha sido concluído, com um link para atualizar a forma de pagamento no B1.church. Veja [Ofertas Recorrentes Não Pagas](failed-gifts.md) para a página, os e-mails e o painel **Eventos com falha** na página de Lotes.
+O B1 também envia um e-mail ao doador quando a cobrança falha, e de novo três e sete dias depois, caso o pagamento ainda não tenha sido concluído, com um link para atualizar a forma de pagamento no B1.church. Veja [Ofertas Não Pagas](failed-gifts.md) para a página, os e-mails e o painel **Eventos com falha** na página de Lotes.
 
 :::info
 Se a sua igreja configurou o Stripe antes deste recurso existir, acesse **Configurações** > **Ofertas**, clique em editar e clique em **Salvar** uma vez. Isso atualiza o webhook do Stripe para que as cobranças com falha sejam informadas ao B1. No Kingdom Funding, verifique se o webhook no painel de controle do Kingdom Funding envia também as transações com falha, e não apenas as bem-sucedidas.
@@ -141,7 +141,7 @@ O Stripe envia uma notificação por e-mail sempre que uma doação é recebida.
 O B1 envia seus próprios e-mails ao doador, em nome do nome da sua igreja e com o seu **Logotipo para Fundo Claro** no topo, por isso você não precisa de um processo separado de recibos para as ofertas online:
 
 - **Obrigado por Ofertar** -- enviado ao endereço de e-mail da oferta assim que uma oferta única é concluída ou uma oferta recorrente é configurada. Ele lista cada **Fundo** e **Valor**; quando o doador cobriu a taxa de processamento, inclui uma linha de **Taxa de Transação** e o **Total**. Para uma oferta recorrente, mostra também o **Intervalo** e a data de início, e tem o link "Modifique sua assinatura aqui!" para a página de Ofertas do doador no B1.church. Doadores anônimos também o recebem, pois continuam informando um e-mail.
-- **Sua Oferta Recorrente Precisa de Atenção** e **Sua Oferta Recorrente Foi Cancelada** -- enviados quando uma cobrança recorrente falha e se o Stripe acabar cancelando a programação. Veja [Ofertas Recorrentes Não Pagas](failed-gifts.md#what-the-donor-receives).
+- **Sua Oferta Recorrente Precisa de Atenção** e **Sua Oferta Recorrente Foi Cancelada** -- enviados quando uma cobrança recorrente falha e se o Stripe acabar cancelando a programação. Veja [Ofertas Não Pagas](failed-gifts.md#what-the-donor-receives).
 
 Ofertas que você registra manualmente em um lote não enviam e-mail; imprima um [recibo](recording-donations.md#printing-a-receipt-for-one-gift) para elas caso o doador queira. Para agradecer aos doadores com suas próprias palavras, use um [fluxo de trabalho](../serving/workflows.md#triggers) de **Doação · Criada** com um modelo de e-mail.
 

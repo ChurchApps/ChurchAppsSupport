@@ -176,9 +176,26 @@ Stripe आयात (`B1Admin/src/donations/StripeImportPage.tsx`) B1 के ब
 निपटे हुए भुगतान और सब्सक्रिप्शन स्थिति परिवर्तन `POST /giving/donate/webhook/:provider?churchId=…` (`DonateController.webhook`) पर आते हैं। प्रसंस्करण जानबूझकर idempotent है:
 
 1. **सत्यापित करें** -- `GatewayService.verifyWebhook` प्रदाता के हस्ताक्षर जाँच को सौंपता है; विफल हस्ताक्षर 401 लौटाता है। जिन इवेंट्स को प्रसंस्करण की ज़रूरत नहीं है वे 200 के साथ छोटे-रास्ते से निकल जाते हैं।
-2. **इवेंट dedup करें** -- `EventLogRepo.loadByProviderId` वह webhook छोड़ता है जो पहले से `eventLogs` में दर्ज है।
+2. **इवेंट dedup करें** — `EventLogRepo.loadByProviderId` वह webhook छोड़ता है जो पहले से `eventLogs` में दर्ज है। इवेंट सबसे अंत में दर्ज होता है, उसका काम पूरा होने के बाद, ताकि आंशिक रूप से विफल डिलीवरी को छोड़ने के बजाय प्रदाता दोबारा भेजे। रास्ते में लिखी गई पंक्तियाँ निश्चित ids उपयोग करती हैं, इसलिए दोबारा कोशिश से उपहार दो बार सहेजा नहीं जाता।
 3. **दान dedup करें** -- कुछ भी बनाने से पहले, `DonationRepo.loadByTransactionId` payload में हो सकने वाले हर उम्मीदवार id के विरुद्ध जाँचा जाता है। यह डुप्लिकेट डिलीवरी, बहु-चरण ACH इवेंट्स (pending → settled), और वह स्थिति समेटता है जहाँ `/donate/charge` पहले ही उपहार को आशावादी रूप से लॉग कर चुका है।
-4. **लागू करें** -- प्रदाता का `classifyWebhookEvent(eventType)` बताता है कि इवेंट का क्या अर्थ है (`donation` pending/complete/refunded, `cancel-subscription`, या `ignore`); पूर्ण भुगतान एक `complete` दान बनाते हैं (या मौजूदा `pending` या `failed` को प्रमोट करते हैं), ACH-शैली इवेंट निपटान तक `pending` के रूप में आते हैं, एक विफल सब्सक्रिप्शन इनवॉइस (Stripe `invoice.payment_failed`) इनवॉइस id पर keyed `failed` दान बनाता है, रद्दीकरण इवेंट स्थानीय `subscriptions` पंक्ति हटाते हैं, और refund इवेंट मेल खाते उपहार को `refunded` चिह्नित करते हैं। Stripe के लिए, `charge.refunded` और `charge.dispute.closed` दोनों refunded के रूप में वर्गीकृत होते हैं; `verifyWebhookSignature` dispute close को तब तक छोड़ देता है जब तक उसकी स्थिति `lost` न हो, और उपहार payment intent या dispute के `charge` id से मिलाया जाता है, उसी चर्च के भीतर (अज्ञात charge एक no-op है, कभी नई पंक्ति नहीं)। `charge.dispute.closed` `StripeHelper.webhookEvents` में है, इसलिए उससे पहले बने endpoints को gateway फिर से सहेजना होगा या `tools/manual/stripe-webhook-events.ts --apply` चलाना होगा। नियंत्रक कभी प्रदाता-विशिष्ट इवेंट नामों की जाँच नहीं करता।
+4. **लागू करें** — प्रदाता का `classifyWebhookEvent(eventType)` बताता है कि इवेंट का क्या अर्थ है (`donation` pending/complete/refunded, `cancel-subscription`, या `ignore`); पूर्ण भुगतान एक `complete` दान बनाते हैं (या मौजूदा `pending` या `failed` को प्रमोट करते हैं), ACH-शैली इवेंट निपटान तक `pending` के रूप में आते हैं, एक विफल सब्सक्रिप्शन इनवॉइस (Stripe `invoice.payment_failed`) इनवॉइस id पर keyed `failed` दान बनाता है, रद्दीकरण इवेंट स्थानीय `subscriptions` पंक्ति हटाते हैं, और refund इवेंट मेल खाते उपहार को अपडेट करते हैं (देखें [रिफ़ंड](#refunds))। Stripe के लिए, `charge.refunded` और `charge.dispute.closed` दोनों refunded के रूप में वर्गीकृत होते हैं; `verifyWebhookSignature` dispute close को तब तक छोड़ देता है जब तक उसकी स्थिति `lost` न हो, और उपहार payment intent या dispute के `charge` id से मिलाया जाता है, उसी चर्च के भीतर (अज्ञात charge एक no-op है, कभी नई पंक्ति नहीं)। `charge.dispute.closed` `StripeHelper.webhookEvents` में है, इसलिए उससे पहले बने endpoints को gateway फिर से सहेजना होगा या `tools/manual/stripe-webhook-events.ts --apply` चलाना होगा। नियंत्रक कभी प्रदाता-विशिष्ट इवेंट नामों की जाँच नहीं करता।
+
+### रिफ़ंड {#refunds}
+
+रिफ़ंड B1 Admin में या प्रदाता के अपने डैशबोर्ड से शुरू हो सकते हैं। दोनों ही स्थितियों में `DonationRepo.applyRefund` उपहार को प्रदाता की रिपोर्ट के अनुरूप लाता है: पूर्ण रिफ़ंड `status` को `refunded` सेट करता है; आंशिक रिफ़ंड `amount` को जो बचा है उस पर घटाता है और ऋणात्मक `fundDonations` पंक्तियाँ जोड़ता है, ताकि हर फ़ंड अपना हिस्सा रखे।
+
+| प्रदाता | इवेंट |
+|----------|-------|
+| Stripe | `charge.refunded`, और `charge.dispute.closed` जब विवाद हारा गया हो |
+| PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (इनसे पहले सहेजे गए gateways को सदस्यता लेने के लिए फिर से सहेजना होगा) |
+| Paystack | `refund.processed` |
+| Kingdom Funding | केवल निपटान से पहले void (`transaction.void.success`, merchant portal में चालू किया हुआ)। निपटान के बाद के रिफ़ंड नहीं आते और हाथ से दर्ज किए जाते हैं |
+
+पंजीकरण शुल्क ऐसे चिह्नित होते हैं और पंजीकरण में जमा होते हैं (देखें [पंजीकरण](./registrations.md)); वेबहुक उन्हें कभी उपहार के रूप में दर्ज नहीं करता।
+
+### उपहार की तिथियाँ {#gift-dates}
+
+ऑनलाइन उपहार की `donationDate` चर्च पर उस दिन की कैलेंडर तिथि होती है, `ChurchDateHelper.toChurchDate` से: पहले चर्च का अपना समय क्षेत्र, फिर उसके पहले कैंपस का, फिर New York। अमेरिका के बाहर का चर्च जिसका कोई समय क्षेत्र सेट नहीं (या केवल New York डिफ़ॉल्ट) हो, UTC में दर्ज होता है, क्योंकि New York सुबह के उपहार को पिछले दिन पर डाल देगा।
 
 ### विफल आवर्ती उपहार और dunning
 

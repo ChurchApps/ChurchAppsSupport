@@ -27,7 +27,7 @@ Programmer er toppnivå-beholderne for læreplan i Lessons.church. Et program re
    - **Program Image** -- Klikk på bildeboksen, klikk **Upload**, velg et bilde, juster 16:9-utsnittet, og klikk **Update**. Det beskårne bildet lagres i 1280x720 når du lagrer programmet.
    - **Live** -- **No** holder programmet skjult for det offentlige nettstedet mens du bygger det; bytt til **Yes** for å publisere.
    - **Program Name** -- Påkrevd. Visningsnavnet (f.eks. «Ark Kids»).
-   - **URL Slug** -- En URL-vennlig identifikator (f.eks. «ark-kids»). Forhåndsvisningen **Program URL** under viser den resulterende adressen.
+   - **URL Slug** -- En URL-vennlig identifikator (f.eks. «ark-kids»). Forhåndsvisningen **Program URL** under viser den resulterende adressen. Hvis et annet program allerede bruker slugen, nevner en advarsel det; endre slugen, eller trykk **Save** igjen for å beholde den.
    - **One-Line Description** -- Den korte oppsummeringen som vises i oppføringer og på startsidens bånd.
    - **Description** -- Den fullstendige beskrivelsen som vises over studiene på programsiden. Markdown støttes.
    - **About Section** -- Informasjon om leverandøren. Den vises under **About** i sidepanelet for hver leksjon i programmet.

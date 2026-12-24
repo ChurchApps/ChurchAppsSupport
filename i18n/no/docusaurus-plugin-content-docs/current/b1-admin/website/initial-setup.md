@@ -51,7 +51,7 @@ For detaljerte instruksjoner om arbeid med sider og navigasjon, se [Administrere
 :::
 
 :::tip
-Vil du ikke starte med en tom side? Klikk **Start From a Template** på siden Pages for å lage en hjemmeside, en om-side og en besøksside med navigasjon i ett steg, eller velg sidetypen **KI** i **Add Page** for å få en side utkastet ut fra en kort beskrivelse. Se [Nettstedsmaler og KI-sider](./site-templates.md).
+Vil du ikke starte med en tom side? Klikk **Start From a Template** på siden Pages for å lage et komplett startnettsted, med sidene og navigasjonslenkene, i ett steg, eller velg sidetypen **KI** i **Add Page** for å få en side utkastet ut fra en kort beskrivelse. Se [Nettstedsmaler og KI-sider](./site-templates.md).
 :::
 
 ## Konfigurere nettstedets utseende {#configuring-site-appearance}

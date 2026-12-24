@@ -31,7 +31,7 @@ Bist du abgemeldet, siehst du stattdessen "Melde dich an, um deine Woche zu sehe
 
 Der Abschnitt **Demnächst** listet deine nächsten drei Einträge in zeitlicher Reihenfolge auf, jeweils mit einem Typ-Abzeichen. Wenn es mehr gibt, tippe auf **Alle demnächst**, um die vollständige Liste zu sehen (bis zu zwölf Einträge; wechsle zu **Kalender**, um alles zu sehen), und auf **Zurück zu Ich**, um zurückzukehren.
 
-- **Dienst** -- Deine Ehrenamtsposten in anstehenden Gottesdienstplänen, mit Datum und Startzeit des Gottesdienstes, für den du eingeteilt bist (die Zeit, zu der dein Team gebraucht wird, wenn der Plan mehrere Gottesdienstzeiten hat, oder nur das Datum, wenn der Plan keine Zeiten hat). Tippe auf einen Eintrag, um den Plan zu öffnen.
+- **Dienst** -- Deine Ehrenamtsposten in anstehenden Gottesdienstplänen, mit Datum und Startzeit des Gottesdienstes, für den du eingeteilt bist (die Zeit, zu der dein Team gebraucht wird, wenn der Plan mehrere Gottesdienstzeiten hat, oder nur das Datum, wenn der Plan keine Zeiten hat). Positionen, die du abgelehnt hast, werden ausgelassen; sie werden weiterhin auf deiner Dienstseite angezeigt. Tippe auf einen Eintrag, um den Plan zu öffnen.
 - **Anmeldung** -- Veranstaltungen, für die du dich [angemeldet](../events/registering.md) hast. Tippe darauf, um zu deinen [Anmeldungen](../events/my-registrations.md) zu gelangen.
 - **Veranstaltung** -- Kommende Veranstaltungen aus Gruppen, denen du angehörst. Tippe auf eine, um die Veranstaltungen der Gruppe zu öffnen.
 

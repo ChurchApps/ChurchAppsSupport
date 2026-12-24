@@ -34,7 +34,7 @@ Kapag binuksan mo ang pahina ng pagpaparehistro ng isang event, depende sa oras 
 - **Open** -- Lumalabas ang form ng pagpaparehistro, kasama ang bar na nagpapakita kung ilan ang napuno nang puwesto (halimbawa, "4 / 50 spots filled") kapag may limitasyon sa kapasidad ang event.
 - **Registration Not Open** -- Hindi pa nagsisimula ang panahon ng pagpaparehistro. Ipinapakita ng pahina ang petsa ng pagbubukas, halimbawa "Registration opens Nov 16, 2026". Bumalik sa petsang iyon.
 - **Closed** -- Sinasabi ng pahina ang "Registration Not Open" at "Registration for this event has closed." Lumipas na ang deadline ng pagpaparehistro.
-- **Event Full** -- Lahat ng available na puwesto ay napuno na: "This event has reached its capacity of 50." (Sa member portal, "Registration not open" at "Event is full" ang mga heading.)
+- **Event Full** -- Ang bawat tao ay kumukuha ng isang puwesto, at naubos na ang lahat ng available na puwesto: "This event has reached its capacity of 50." (Sa member portal, "Registration not open" at "Event is full" ang mga heading.)
 - **Registration unavailable** -- Naka-off na ang pagpaparehistro para sa event ("Registration is not available for this event.").
 
 :::tip

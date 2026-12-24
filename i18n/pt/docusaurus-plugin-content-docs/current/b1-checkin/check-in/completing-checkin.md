@@ -27,7 +27,9 @@ Depois de revisar sua família e fazer as atribuições de grupo necessárias, v
 
 É só isso. A presença da sua família foi registrada.
 
-Se alguma pessoa selecionada já tiver feito check-in neste culto hoje, uma janela **Já Fez Check-in** aparece primeiro e indica quem são essas pessoas. Toque em **Fazer Check-in Novamente** para salvar as novas escolhas de grupo, ou em **Cancelar** para voltar à tela da família.
+Se alguma pessoa selecionada já tiver feito check-in neste culto hoje, uma janela **Já Fez Check-in** aparece primeiro e indica quem são essas pessoas. Toque em **Fazer Check-in Novamente** para salvar as novas escolhas de grupo, ou em **Cancelar** para voltar à tela da família. Fazer check-in novamente atualiza o check-in que a pessoa já tem, em vez de criar um segundo.
+
+Uma criança que já foi retirada volta sem nenhuma sala selecionada. Se ela estiver retornando, escolha uma sala para fazer check-in novamente. O check-in e a retirada anteriores continuam registrados.
 
 ## Salas Lotadas e Proporção de Voluntários {#full-rooms-and-volunteer-ratios}
 

@@ -49,6 +49,7 @@ Commons는 다른 모듈과 세 가지 점에서 다르게 작동합니다.
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/?sundayReady=&confidence=&language=&q=` | Public | — | 게시된 곡을 인기순으로 나열. `sundayReady=true`는 주일 준비가 된 곡만 남기며 `confidence`보다 우선함. `language`는 `English`처럼 정확한 언어 이름이고, `q`는 제목, 첫 가사 줄, 작사가에 대한 대소문자 구분 없는 일치 검색. 행은 간략하게 구성되며, 빈 필드는 빠지고 파일은 URL 대신 플래그(`hasScore`, `hasSlides`, `hasChords`, `hasCover`, `hasMidi`, `hasDemo`, `hasStems`)와 `packageDir`로 표시됨 |
+| GET | `/lyric-index` | Public | — | 클라이언트 측 검색을 위한 모든 게시된 찬양의 가사: `[{ id, lyrics }]`, 코드, 지시어, 구절 레이블은 제거됨. 5분 동안 캐시됨 |
 | GET | `/similar?title=&writer=&firstLine=` | Public | — | 제출 전 중복 확인: 제목 또는 첫 노래 줄이 맞는 게시된 곡을 최대 5개까지 `[{ id, title, writer }]`로 반환. 일치하는 `writer`는 결과의 순위만 올림. `title`과 `firstLine`이 모두 비어 있으면 `[]`를 반환 |
 | GET | `/mine` | JWT | — | 호출자가 (기본 게시자 또는 공동 게시자로) 게시한 곡을 모든 상태로 최신순 나열하며, 각각 `status`와 `fileUrls` 포함 |
 | GET | `/library` | JWT | — | 호출자가 저장한 곡(게시된 곡만)을 최근 저장순으로 나열. `GET /commons/assets/saved`를 곡 형태로 본 뷰 |
@@ -90,6 +91,7 @@ Commons는 다른 모듈과 세 가지 점에서 다르게 작동합니다.
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/mine` | JWT | — | 호출자에게 연결된 작가 페이지: `{ id, name, bio, portraitUrl, links, supportLinks }`. 호출자에게 없으면 `{}`를 반환 |
+| GET | `/by-name?name=` | Public | — | 정확히 같은 이름을 가진 작성자 페이지로, `/mine`과 같은 형태. 없으면 `{}` 반환 |
 | GET | `/:id` | Public | — | 작가 페이지와 `songs`(작가의 게시된 곡을 `[{ id, title, year, language, license }]`로). 작가가 없으면 404 |
 | PUT | `/mine` | JWT | — | 호출자의 `bio`와 `links`를 교체. 본문: `{ bio, links, supportLinks }`. `bio`는 최대 2,000자이며, `links`와 `supportLinks`는 `http` 또는 `https` URL을 가진 `{ label, url }` 항목을 최대 5개까지 담은 목록. 저장된 항목을 유지하려면 `supportLinks`를 빼세요. 저장된 페이지를 반환. 검증 오류는 400; 호출자에게 연결된 작가 페이지가 없으면 404 |
 
@@ -158,6 +160,8 @@ B1Admin의 서버 관리 페이지에 있는 Commons 탭 뒤의 검토 API입니
 | POST | `/assets/:id/republish` | JWT | Server.Admin | 게시 취소된 자료를 되돌림: `unpublished`가 `published`가 됨. `{ status: "published" }`를 반환. `unpublished`가 아니면 400 |
 | POST | `/assets/:id/remove` | JWT | Server.Admin | 자료를 영구히 내림. 본문: `{ reason }`, `copyright` 또는 `policy`. 파일을 삭제하고, 열린 제출을 `withdrawn`으로 표시하며, 상태를 `removed`로 설정. ID는 유지되므로 `GET /commons/assets/:id`는 이유와 함께 410을 반환. `{ status: "removed" }`를 반환. 다른 이유이거나 이미 삭제된 자료이면 400 |
 | POST | `/assets/:id/feature` | JWT | Server.Admin | 자료의 `featured` 플래그를 전환. 새 값을 담은 `{ featured }`를 반환 |
+| GET | `/authors?q=` | JWT | Server.Admin | 이름으로 작성자 검색: `[{ id, name, userId, userName }]`, 여기서 `userId`는 연결된 계정 또는 null. `q`는 최소 2자 필요, 아니면 `[]` |
+| POST | `/authors/link` | JWT | Server.Admin | 작성자에 계정을 연결하여 해당 사람이 작성자 페이지를 편집할 수 있게 하거나, 연결을 해제. 본문: `{ name, userId }`, 연결 해제 시 `userId: null`. `{ id, name, userId, userName }`을 반환. 이름이 없거나 id 형식이 잘못되면 `400`, 작성자나 계정을 찾을 수 없으면 `404`, 연결이 기존 연결과 충돌하면 `409` |
 | POST | `/songs/:id/listen` | JWT | Reviewer | 곡의 청취 게이트 기록. 본문: `{ keys }`, `G`, `Bb`, `F#m` 같은 키 이름을 최대 12개까지 담은 목록. 키가 게시된 모든 키를 포함하고 곡이 악보, 코드, 슬라이드를 제공하면 곡은 `sunday-ready`가 됨. 빈 목록이면 기록을 지우고 계산된 등급을 복원. 곡의 상세 정보를 반환. 목록이 잘못되면 400; 곡이 없거나 삭제되었으면 404 |
 | POST | `/sync-audio` | JWT | Server.Admin | 유지 보수용이며 본문이 없음. 이미 등록된 오디오 출력이 있는 게시된 곡마다, 저장소의 곡 `output/audio` 폴더를 나열하고, 기록이 없는 `.zip` 또는 `.m4a` 파일을 등록함. `{ scanned, added }`를 반환 |
 | POST | `/sync-output` | JWT | Server.Admin | 콘텐츠 파이프라인의 게시 작업이 곡의 생성된 파일을 업로드한 뒤 사용하는 용도. 본문: `{ ids }`, 곡 ID 1~20개(그 밖에는 400). 각 곡에 대해 패키지의 `output/` 폴더에서 찾은 생성 파일을 등록하고, 사라진 생성 파일의 기록은 제거하며, 그 파일에서 `scoreSource`, `confidence`, `singTimeSeconds`와 비어 있는 `bpm` 또는 `songKey`를 채움. 곡 ID에서 `{ added, removed }`로 가는 맵을 반환하며, 읽을 패키지가 없는 곡은 `null`. 곡의 생성 파일이 처음 등록되면 제출자는 승인 때 보류되었던 승인 이메일을 받음 |

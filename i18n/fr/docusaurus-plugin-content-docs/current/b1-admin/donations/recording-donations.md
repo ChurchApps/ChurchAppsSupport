@@ -33,10 +33,18 @@ L'enregistrement des dons dans B1 Admin se fait par le système de lots. Vous cr
 
 1. Sur la page de détail du lot, le panneau de saisie des dons apparaît à côté de la liste des dons. Sous **Sélectionner une personne ou anonyme**, saisissez le nom du donateur dans le champ de recherche pour le trouver, ou cliquez sur **Anonyme**. (Cliquer sur **Ajouter un don** en haut de la page vous amène directement à ce panneau.)
 2. Après avoir sélectionné une personne, le formulaire de saisie affiche les champs **Date** (qui commence à la date du lot), **Mode** (Chèque, Espèces, Carte ou En nature), **Fonds** (affiché lorsque votre église a plus d'un fonds), **Mémo (imprimé sur le relevé)**, **Notes (interne)**, **Montant** et **N° de chèque** (ou **4 derniers chiffres** pour les dons par carte, ou **Article** pour décrire un don en nature ; les dons en espèces n'ont pas de champ de détail). Cliquez sur **Changer** à côté du nom du donateur pour choisir quelqu'un d'autre.
-3. Remplissez les détails et cliquez sur **Ajouter le don** (ou appuyez sur Entrée). Si le montant est vide ou égal à zéro, le formulaire vous demande de saisir un montant supérieur à zéro au lieu d'enregistrer.
+3. Remplissez les détails et cliquez sur **Ajouter le don** (ou appuyez sur Entrée). Si le montant est vide ou égal à zéro, le formulaire vous demande de saisir un montant supérieur à zéro au lieu d'enregistrer. La seule exception est un [don en nature](#in-kind-gifts), qui peut être enregistré sans montant.
 4. Le don est ajouté à la liste des dons, et le formulaire se réinitialise pour que vous puissiez saisir le suivant. La date, le mode, le fonds, le mémo et les notes restent tels que vous les avez définis ; une pile de chèques semblables ne nécessite donc que le donateur, le montant et le numéro de chèque.
 
 Le premier don que vous saisissez commence à la date du lot. Si vous modifiez la date, le don suivant commence à la date utilisée, que vous le saisissiez dans le panneau de saisie rapide ou dans l'éditeur de don complet, jusqu'à ce que vous quittiez le lot.
+
+### Dons en nature sans montant {#in-kind-gifts}
+
+Lorsqu'une personne donne un article au lieu d'argent, comme un piano ou une voiture, vous n'avez pas à lui attribuer une valeur. Réglez la **Méthode** sur **En nature**, décrivez le don dans la zone **Article**, et laissez le montant vide. Cela fonctionne dans le panneau de saisie, dans l'éditeur de don complet et dans **Enregistrer un don**. Si l'article et le montant sont tous deux vides, le formulaire vous demande de « Décrire l'article, ou saisir un montant. »
+
+Sur le [relevé de dons](giving-statements.md#in-kind-gifts) du donateur, le don s'imprime sous la forme « En nature - Piano droit » avec un montant vide, et il n'ajoute rien à ses totaux. Vos propres listes de lots et de dons l'affichent comme 0,00 $. Si vous saisissez un montant, le don est enregistré et totalisé comme les autres.
+
+Pour retirer une estimation d'un don déjà saisi, cliquez sur **Modifier** sur le don, assurez-vous que la zone **Article** est remplie, effacez le montant, puis cliquez sur **Enregistrer**.
 
 ### Ajouter un donateur qui n'est pas encore dans la base de données
 
@@ -66,7 +74,7 @@ Si vos dons figurent déjà dans un tableur -- par exemple un export d'un autre 
 
 1. Ouvrez le lot et cliquez sur **Importer un CSV** en haut de la page. (Le bouton apparaît lorsque vous pouvez modifier le lot et que votre église dispose d'au moins un [fonds](funds.md).)
 2. Cliquez sur **Choisir un fichier CSV** et sélectionnez votre fichier. Le fichier doit comporter une ligne d'en-tête, et les colonnes peuvent être dans n'importe quel ordre :
-   - **Montant** (obligatoire ; `Total` fonctionne aussi) -- Les symboles monétaires et les virgules sont ignorés, de sorte que `$1,250.00` convient. Le montant doit être supérieur à zéro.
+   - **Montant** (obligatoire ; `Total` fonctionne aussi) -- Les symboles monétaires et les virgules sont ignorés, de sorte que `$1,250.00` convient. Le montant doit être supérieur à zéro, y compris pour les dons en nature.
    - **Date** -- Utilisez un format comme `2026-10-25` ou `10/25/2026`. Si elle est vide, la date du lot est utilisée.
    - **Fonds** -- Le nom du fonds, sans tenir compte des majuscules. S'il est vide, votre premier fonds est utilisé.
    - **Mode** -- **Chèque**, **Espèces**, **Carte** ou **En nature**. S'il est vide, **Chèque** est utilisé.
@@ -80,14 +88,14 @@ Si vos dons figurent déjà dans un tableur -- par exemple un export d'un autre 
 4. Cliquez sur **Importer** (le bouton indique le nombre de lignes qui seront importées). Les dons sont ajoutés au lot.
 
 :::tip
-Après l'importation, utilisez **Modifier** sur tout don anonyme pour choisir la bonne personne. La note « Importé comme : » vous indique de qui le fichier disait qu'il provenait.
+Après l'importation, utilisez **Modifier** sur tout don anonyme pour choisir la bonne personne. La note « Importé comme : » vous indique de qui le fichier disait qu'il provenait. Choisir la personne démarre aussi tout [déclencheur de flux de travail](../serving/workflows.md#triggers) **Don · Créé** pour ce don, ce qu'un don anonyme ne peut pas faire.
 :::
 
 ## Consigner un don depuis la fiche d'une personne {#logging-a-gift-from-a-persons-record}
 
 Pour enregistrer un seul don sans ouvrir de lot, ouvrez la fiche du donateur dans **Personnes** et cliquez sur **Consigner un don** (dans le résumé des dons, ou dans la vue des dons de la personne).
 
-1. Définissez la **Date** et le **Montant**.
+1. Définissez la **Date** et le **Montant**. (Un [don en nature](#in-kind-gifts) peut être enregistré sans montant.)
 2. Choisissez le **Fonds** et le **Mode** (Chèque, Espèces, Carte ou En nature), puis saisissez le **N° de chèque**, les **4 derniers chiffres** ou l'**Article** (pour les dons en nature) si nécessaire.
 3. Ajoutez éventuellement des **Notes**, puis cliquez sur **Enregistrer**.
 
@@ -97,9 +105,9 @@ Le don est enregistré dans le lot de cette date. Si aucun lot n'existe encore p
 
 Il arrive qu'un même donateur donne à plus d'un fonds dans une seule transaction. Pour gérer ce cas :
 
-1. Sous le panneau de saisie, cliquez sur le lien vers l'**éditeur de don complet** (ou cliquez sur **Modifier** sur la ligne d'un don existant). Un nouveau don commence à la date du lot, ou à la date du dernier don saisi si vous l'avez modifiée.
+1. Sous le panneau de saisie, cliquez sur le lien vers l'**éditeur de don complet** (ou cliquez sur **Modifier** sur la ligne d'un don existant). Le donateur que vous avez choisi et ce que vous avez déjà saisi dans le panneau de saisie (montant, fonds, méthode, numéro de chèque, mémo et notes) sont repris dans l'éditeur. Un nouveau don commence à la date du lot, ou à la date du dernier don saisi si vous l'avez modifiée.
 2. Dans l'éditeur complet, saisissez un montant et un fonds, puis cliquez sur **Ajouter** pour ajouter un autre fonds et un autre montant. Le total est calculé à partir des montants de chaque fonds.
-3. Cliquez sur **Enregistrer**. Un don sans montant dans aucun fonds n'est pas enregistré ; l'éditeur demande un montant supérieur à zéro.
+3. Cliquez sur **Enregistrer**. Un don sans montant dans aucun fonds n'est pas enregistré, sauf s'il s'agit d'un [don en nature](#in-kind-gifts) ; l'éditeur demande un montant supérieur à zéro.
 
 :::info
 La répartition d'un don entre plusieurs fonds est courante lorsqu'un donateur rédige un seul chèque affecté à plusieurs fins, comme le Fonds général et les Missions.
@@ -125,12 +133,14 @@ La plupart des dons n'affichent aucun badge : ils sont complets et comptent part
 
 - **En attente** -- un don par prélèvement bancaire (ACH) que Stripe est encore en train de régler. Le montant s'affiche en orange et est déjà inclus dans le total du lot. Il passe à l'état complet automatiquement lorsque le paiement est encaissé.
 - **Remboursé** -- le don a été remboursé via la passerelle (voir ci-dessous) ou le donateur a gagné un litige sur sa carte. Le montant est barré et exclu du total du lot, des totaux par fonds, des rapports et des relevés.
+- **Partiellement remboursé** -- une partie du don a été remboursée en ligne. Le montant affiché est celui qui reste, et c'est celui que prennent en compte les totaux et les relevés.
+- **Échoué** -- la passerelle n'a pas pu encaisser le don. Il est exclu des totaux de lots, des sous-totaux par fonds, de l'exportation QuickBooks et du lot imprimé.
 
-Un prélèvement récurrent que la passerelle n'a pas pu encaisser n'apparaît pas du tout dans un lot ; il est envoyé vers [Dons échoués](failed-gifts.md).
+Les dons échoués figurent aussi sur [Dons échoués](failed-gifts.md), où vous pouvez les relancer.
 
 ## Rembourser un don {#refunding-a-donation}
 
-Si un donateur a été débité par erreur ou demande le remboursement de son argent, vous pouvez rembourser un don complété directement depuis son écran de modification -- inutile de passer par le tableau de bord de votre passerelle de paiement. Les remboursements depuis B1 Admin sont disponibles pour **Stripe** ; pour les autres fournisseurs, remboursez le paiement depuis le tableau de bord du fournisseur.
+Si un donateur a été débité par erreur ou demande le remboursement de son argent, vous pouvez rembourser un don complété directement depuis son écran de modification -- inutile de passer par le tableau de bord de votre passerelle de paiement. Les remboursements depuis B1 Admin sont disponibles pour **Stripe** ; pour les autres fournisseurs, remboursez le paiement depuis le tableau de bord du fournisseur (voir [Remboursements effectués dans le tableau de bord du fournisseur](#refunds-in-provider-dashboard)).
 
 1. Ouvrez le don et cliquez sur **Modifier**.
 2. Cliquez sur le bouton **Rembourser**, à côté de Supprimer, au bas du formulaire.
@@ -139,11 +149,24 @@ Si un donateur a été débité par erreur ou demande le remboursement de son ar
 Le don est remboursé intégralement par la passerelle de paiement d'origine et marqué **Remboursé** dans vos listes de dons. Si Stripe refuse le remboursement (par exemple, le paiement a déjà été remboursé dans le tableau de bord Stripe), le message de la passerelle apparaît en rouge en haut du formulaire et le don reste inchangé.
 
 :::warning
-Les remboursements sont uniquement intégraux -- il n'est pas possible de rembourser un montant partiel depuis B1 Admin. Le remboursement ne peut pas non plus être annulé une fois confirmé.
+Le bouton **Rembourser** rembourse toujours tout ce qui reste du don -- il n'est pas possible de rembourser un montant partiel depuis B1 Admin. Pour ne rendre qu'une partie d'un don, effectuez le remboursement dans le tableau de bord de votre fournisseur. Un remboursement ne peut pas être annulé une fois confirmé.
 :::
 
 :::info
 Le bouton **Rembourser** n'apparaît qu'aux personnes disposant de **Modifier les dons**, et seulement pour les dons payés en ligne (ils ont une transaction sur la passerelle) et qui sont encore au statut **Complété**. Les dons saisis manuellement (espèces, chèque) n'ont pas de transaction sur une passerelle à rembourser -- modifiez-les ou supprimez-les à la place.
+:::
+
+### Remboursements effectués dans le tableau de bord de votre fournisseur {#refunds-in-provider-dashboard}
+
+Lorsque vous remboursez un don dans le tableau de bord **Stripe**, **PayPal** ou **Paystack**, B1 met le don à jour pour vous :
+
+- Un remboursement **intégral** fait passer le don à **Remboursé**.
+- Un remboursement **partiel** le fait passer à **Partiellement remboursé** et ramène le montant à ce qui reste. Si le don était réparti entre plusieurs fonds, chaque fonds est réduit de sa part.
+
+:::info
+**PayPal :** si votre église a connecté PayPal avant décembre 2026, ouvrez vos [paramètres de dons en ligne](online-giving-setup.md) et cliquez une fois sur **Enregistrer** pour que PayPal commence à informer B1 des remboursements.
+
+**Kingdom Funding :** B1 n'est informé que lorsqu'un paiement est annulé avant son règlement, et seulement si l'événement `transaction.void.success` est activé dans votre portail marchand. Saisissez à la main un remboursement effectué après le règlement en modifiant le don.
 :::
 
 ## Imprimer un reçu pour un seul don {#printing-a-receipt-for-one-gift}

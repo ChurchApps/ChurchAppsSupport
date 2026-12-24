@@ -28,15 +28,15 @@ Leksjoner er delt inn i **seksjoner** (for eksempel «Velkommen», «Bibelfortel
 - **Notat** -- Bakgrunnsinformasjon eller påminnelser for den frivillige (sies ikke høyt).
 - **Spill av** -- En video eller et lysbilde å vise klassen.
 
-Læreplanleverandøren tildeler hver handling til en rolle (for eksempel «Leader» eller «Small Group Leader»), og handlingene for én rolle holdes samlet innenfor seksjonen. Leksjonssiden, B1-appen og utskriftsformatene viser handlingene i den rekkefølgen, men skriver ikke ut rollenavnene, slik at hele arenaen leses som én sammenhengende guide. Listen **Sections** i sidemenyen hopper mellom seksjonene. Koordinatorer kan se hvilken rolle som eier hver handling på siden **Customize Lesson**, som viser seksjoner, roller og handlinger som et tre.
+Læreplanleverandøren tildeler hver handling til en rolle (for eksempel «Leader» eller «Small Group Leader»), og handlingene for én rolle holdes samlet innenfor seksjonen. Leksjonssiden og utskriftsformatene **Color Coded** og **Script** viser rollenavnet sammen med handlingene. Listen **Sections** i sidemenyen hopper mellom seksjonene. Koordinatorer kan se hvilken rolle som eier hver handling på siden **Customize Lesson**, som viser seksjoner, roller og handlinger som et tre.
 
 ## Skrive ut en leksjon {#printing-a-lesson}
 
 1. Åpne leksjonen og velg **Venue** for rommet.
 2. Klikk på **Print**-ikonet i sidemenyen. Dialogen **Print Preview** åpnes.
 3. Velg en **Format**-fane:
-   - **Color Coded** (standard) -- Hver seksjon lister sine handlinger gruppert etter type, med en etikett SAY, DO, NOTE eller PLAY ved siden av hver gruppe. Leksjonsbildet, navnene på studien og leksjonen, arenaen og beskrivelsen skrives ut øverst.
-   - **Script** -- Et kompakt skript med leksjonsoverskriften sentrert og hver seksjons handlinger i rekkefølge, stilet etter type.
+   - **Color Coded** (standard) -- Hver seksjon lister sine handlinger gruppert etter type, med en etikett SAY, DO, NOTE eller PLAY ved siden av hver gruppe. Leksjonsbildet, navnene på studien og leksjonen, arenaen og beskrivelsen skrives ut øverst, etterfulgt av én materialliste for hele leksjonen.
+   - **Script** -- Et kompakt skript med leksjonsoverskriften sentrert, én materialliste, og hver seksjons materiell, roller og handlinger i rekkefølge, stilet etter type.
    - **Lessons.church** -- Seksjonskortene akkurat slik de vises på nettstedet.
 4. Klikk **Print** for å sende den til skriveren eller lagre den som PDF, og deretter **Close**.
 

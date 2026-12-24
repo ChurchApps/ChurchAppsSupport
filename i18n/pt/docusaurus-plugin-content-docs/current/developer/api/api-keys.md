@@ -73,7 +73,7 @@ Se você for usar a chave para registrar webhooks (por exemplo, para uma integra
 
 ## Usando uma chave {#using-a-key}
 
-Igual a qualquer token bearer — todo endpoint autenticado aceita chaves de API exatamente como aceita JWTs:
+Igual a qualquer token bearer. Os endpoints autenticados aceitam chaves de API exatamente como aceitam JWTs, exceto [rotas de conta que exigem um login real](./endpoints/authentication.md#session-only-routes), como alterar uma senha ou aprovar um aplicativo conectado:
 
 ```bash
 curl https://api.churchapps.org/membership/people \
@@ -84,7 +84,7 @@ Uma requisição cuja chave tenha escopos insuficientes recebe **403 Forbidden**
 
 ## Gerenciando chaves pela API {#managing-keys-via-the-api}
 
-Todos os endpoints ficam sob o caminho `/membership/apiKeys` do módulo Membership e exigem um JWT (não uma chave de API) de um administrador da igreja com **Editar configurações**.
+Todos os endpoints ficam sob o caminho `/membership/apiKeys` do módulo Membership e exigem **Editar configurações**. Uma credencial limitada por escopos não pode criar uma chave com mais acesso do que ela mesma tem (403).
 
 | Método e caminho | Finalidade |
 |---|---|

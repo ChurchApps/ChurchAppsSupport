@@ -15,7 +15,7 @@ Utsjekking avslutter innsjekkingen av barn: en forelder viser sikkerhetskoden fr
 <h4>Før du begynner</h4>
 
 - Utsjekking er tilgjengelig på stasjoner satt til **Assisted Check-in** eller **Checkout** i kioskens [Administratorinnstillinger](../getting-started/admin-settings.md#self-service-and-manned-stations)
-- Barna må være [sjekket inn](./completing-checkin.md) i dag. En utskrevet hentelapp med sikkerhetskoden er vanligste måte å gjøre det på, men ansatte kan også finne familien på navn eller telefonnummer
+- Barna må være [sjekket inn](./completing-checkin.md) i dag, eller innen de siste 12 timene for et arrangement som går over midnatt. En utskrevet hentelapp med sikkerhetskoden er vanligste måte å gjøre det på, men ansatte kan også finne familien på navn eller telefonnummer
 
 </div>
 
@@ -32,7 +32,7 @@ Hvis forelderen har mistet hentelappen eller sjekket inn uten å skrive den ut, 
 
 1. På skjermen **Check Out** trykker du på **Search by name**.
 2. Skriv inn minst 2 bokstaver av familiens etternavn og trykk på **Search**. Vil du bruke et telefonnummer i stedet, trykker du på **Use phone number** og skriver inn minst 4 siffer.
-3. Trykk på en person i resultatene. Kiosken finner alle i vedkommendes husstand som er sjekket inn i dag og ikke er sjekket ut ennå.
+3. Trykk på en person i resultatene. Kiosken finner alle i vedkommendes husstand som er sjekket inn og ikke er sjekket ut ennå.
 
 Hvis ingen i husstanden er sjekket inn, sier kiosken **No one in this household is checked in right now.** Trykk på **New search** for å prøve igjen, eller **Enter code instead** for å gå tilbake til kodetastaturet.
 
@@ -54,9 +54,10 @@ Utsjekkingsskjermen spør hvem som henter barna:
 
 - **Trusted pickup people** for husstanden vises som kort du kan trykke på, med bilde og relasjon — trykk på personen som står foran deg.
 - **Voksne i husstanden** vises også i et bilderutenett.
+- Personer merket **Not Authorized** vises aldri i noen av listene.
 - **Other** lar deg skrive inn et navn (minst 2 tegn) på noen som ikke står på listen, og deretter trykke på **Check Out**.
 
-Hvis et navn du skriver inn, stemmer med noen som er markert som **Not Authorized** for den husstanden – treffet er tolerant for store og små bokstaver, ordrekkefølge og små skrivefeil – blokkerer kiosken utsjekkingen med en advarsel **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* En ansatt kan velge **Override** for å fortsette likevel. Oppmøteregistreringen viser da hentepersonen som «OVERRIDE: » etterfulgt av det innskrevne navnet og ID-en til stasjonen eller ansattkontoen som registrerte det, slik at avviket er synlig senere. En delt stasjon kan ikke si hvilken frivillig som brukte den, så følg menighetens prosedyre for å notere hvem som godkjente en overstyring.
+Hvis et navn du skriver inn, stemmer med noen som er markert som **Not Authorized** for den husstanden – treffet er tolerant for store og små bokstaver, ordrekkefølge og små skrivefeil, og fungerer i alle alfabeter så lenge begge navnene er skrevet i samme alfabet – blokkerer kiosken utsjekkingen med en advarsel **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* En ansatt kan velge **Override** for å fortsette likevel. Oppmøteregistreringen viser da hentepersonen som «OVERRIDE: » etterfulgt av det innskrevne navnet og ID-en til stasjonen eller ansattkontoen som registrerte det, slik at avviket er synlig senere. En delt stasjon kan ikke si hvilken frivillig som brukte den, så følg menighetens prosedyre for å notere hvem som godkjente en overstyring.
 
 Når du trykker på en hentperson (eller skriver inn et navn under **Other** og trykker på **Check Out**), åpnes **Confirm pickup**, som lister de valgte barna og *Picking up — Name* (*Override • Picking up — Name* etter en overstyring). Sjekk navnene mot personen foran deg, og trykk deretter på **Confirm checkout**, eller **Cancel** for å gå tilbake. Kiosken viser **Checked out successfully** og går tilbake til startskjermen: oppslagsskjermen på en Assisted Check-in-stasjon, eller kodetastaturet på en Checkout-stasjon. Utsjekkingstidspunktet og hentepersonens navn lagres på hvert barns oppmøteregistrering, og ansatte kan se dem i B1 Admin som **Checked Out** og **Picked Up By**. Se [Innsjekkingsdetaljer](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

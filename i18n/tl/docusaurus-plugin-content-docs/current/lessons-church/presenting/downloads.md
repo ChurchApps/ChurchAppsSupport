@@ -33,7 +33,7 @@ Hindi lahat ng aralin ay may kasamang lahat ng ito. Ang mga available na materya
 ## Saan Makikita ang mga Download
 
 1. Buksan ang aralin at piliin ang **Venue** para sa iyong silid.
-2. Sa sidebar, hanapin ang heading na **Downloads**. Ang bawat entry ay isang bundle (isang zip file gaya ng "Lesson 1 Media" o "Printables") o isang video, may download icon.
+2. Sa sidebar, hanapin ang heading na **Downloads**. Ang bawat entry ay isang bundle (isang zip file gaya ng "Lesson 1 Media" o "Printables") o isang video, may download icon. Ipinapakita ng bundle ang laki ng file nito.
 3. I-click ang isang entry para i-download ito. I-unzip ang mga bundle para makuha ang mga indibidwal na file.
 
 Sakop ng listahan ang mga file na aktuwal na ginagamit ng araling iyon. Ang ilang bundle ay nakakabit ng provider sa buong study o programa, at lumalabas ang mga ito sa bawat araling gumagamit nito, kaya hindi ka makakakita ng hiwalay na downloads area sa mga pahina ng programa o study.

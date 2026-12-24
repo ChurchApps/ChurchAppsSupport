@@ -21,7 +21,7 @@ La pagina Profilo ti permette di modificare le impostazioni personali del tuo ac
 
 ## Aprire il tuo profilo {#opening-your-profile}
 
-Fai clic sulla tua foto profilo in alto a destra in B1 Admin e scegli **Modifica profilo**. La pagina Profilo mostra il tuo nome e la tua email a sinistra, e le sezioni **Account collegati**, **Accesso a due fattori** ed **Eliminazione account** a destra. Quando il browser può installare B1 Admin come app, sopra **Account collegati** compare un pulsante **Installa B1Admin** (vedi [Installare B1 Admin come app](../introduction.md#installing-b1-admin)).
+Fai clic sulla tua foto profilo in alto a destra in B1 Admin e scegli **Modifica profilo**. La pagina Profilo mostra il tuo nome e la tua email a sinistra, e le sezioni **Account collegati**, **Accesso a due fattori** ed **Eliminazione account** a destra. Quando il browser può installare B1 Admin come app, sopra **Account collegati** compare un pulsante **Installa B1Admin** (vedi [Installare B1 Admin come app](../introduction.md#installing-b1-admin)). Dove il dispositivo lo supporta, una sezione **Notifiche su questo dispositivo** ha un interruttore **Notifiche push** (vedi [Notifiche push su questo dispositivo](../notifications.md#push-notifications)).
 
 ## Informazioni del profilo {#profile-information}
 

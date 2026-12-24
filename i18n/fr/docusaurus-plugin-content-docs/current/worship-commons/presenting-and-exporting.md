@@ -79,7 +79,7 @@ Les exportations depuis la page du chant utilisent la tonalité d'origine du cha
 
 ## Ajouter des chants de WorshipCommons à B1 {#adding-worshipcommons-songs-to-b1}
 
-Si votre église planifie ses cultes dans B1 Admin, vous n'avez rien à télécharger. Les chants de WorshipCommons prêts pour le dimanche apparaissent dans la recherche de chants de B1 Admin, sous **WorshipCommons — gratuit**. Cliquez sur l'un d'eux pour l'ajouter à votre bibliothèque de chants, avec un lien vers sa page WorshipCommons.
+Si votre église planifie ses cultes dans B1 Admin, vous n'avez rien à télécharger. Les chants publiés de WorshipCommons apparaissent dans la recherche de chants de B1 Admin, sous **WorshipCommons — gratuit**. Cliquez sur l'un d'eux pour l'ajouter à votre bibliothèque de chants, avec ses paroles et ses accords, et un lien vers sa page WorshipCommons.
 
 Voir [Chants dans B1 Admin](../b1-admin/serving/songs.md#free-songs-from-worshipcommons) pour les étapes.
 

@@ -80,6 +80,18 @@ Para agregar una pregunta parecida a una que ya tiene, haga clic en el icono de 
 El tipo de campo **Payment** requiere que Stripe esté configurado. Si todavía no ha configurado las donaciones en línea, vea [Configuración de donaciones en línea](../donations/online-giving-setup.md) antes de agregar campos de pago. Las personas que paguen en un formulario sin iniciar sesión deben marcar la casilla **I'm not a robot** antes de que se acepte la tarjeta.
 :::
 
+### Mostrar una pregunta solo cuando corresponda {#conditional-questions}
+
+Puede mantener un formulario corto mostrando una pregunta solo después de que alguien dé una respuesta determinada; por ejemplo, preguntar "¿Cuáles son las alergias?" solo cuando se responde **Sí** a "¿Su hijo tiene alergias?".
+
+1. Coloque primero la pregunta que decide. Solo se pueden usar como condición las preguntas que estén antes en la lista.
+2. Haga clic en el título de la pregunta que quiere ocultar hasta que se necesite (o agregue una nueva).
+3. En **Condition**, elija la pregunta anterior. Las preguntas de tipo **Heading**, **Payment** y **File Upload** no se pueden elegir.
+4. En **Answer**, elija la respuesta que debe hacer aparecer esta pregunta. Para preguntas de **Yes/No**, **Multiple Choice** y **Checkbox** puede elegir una respuesta específica o dejarla en cualquier respuesta. Para otros tipos, como un cuadro de texto, la pregunta aparece cuando se haya escrito algo.
+5. Haga clic en **Save**.
+
+Las condiciones pueden encadenarse: una pregunta que a su vez es condicional puede decidir si aparece una posterior. Si una pregunta está oculta, todas las preguntas que dependen de ella también se ocultan.
+
 ### Recopilar archivos {#collecting-files}
 
 Una pregunta **File Upload** permite a la persona que llena el formulario adjuntar un archivo **PDF**, **JPG** o **PNG** de hasta 10 MB, como una copia de su licencia de conducir o una tarjeta de trabajo con niños para una solicitud de voluntario. Solo funciona si su iglesia ha conectado su propio **Google Drive**, **Dropbox** u **OneDrive** en [Settings > File Storage](../settings/church-settings.md#file-storage), así que el tipo **File Upload** aparece en la lista **Field Type** una vez conectado el almacenamiento. Los archivos se guardan de forma privada en ese almacenamiento y nunca se comparten públicamente. Los visitantes que no han iniciado sesión también pueden subir archivos, después de la misma verificación **I'm not a robot** que el formulario ya solicita. Después de **Submit**, el botón muestra un indicador de carga y dice **Submitting…**, y cada pregunta File Upload muestra una barra de progreso con el porcentaje enviado hasta que su archivo se haya subido.

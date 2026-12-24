@@ -88,12 +88,18 @@ Meldingen leveres som et appvarsel til alle andre medlemmer i gruppen, og starte
 Du kan sende formaterte e-poster til alle medlemmene i en gruppe:
 
 1. Fra gruppens detaljside klikker du knappen **Email** på venstre side av siden.
-2. Dialogen Send Email åpnes og viser hvor mange medlemmer som vil få e-posten, og hvor mange som ikke har en e-postadresse registrert.
+2. Dialogen Send Email åpnes og viser hvor mange medlemmer som vil få e-posten, hvor mange som ikke har en e-postadresse registrert, og hvor mange som har avmeldt seg fra gruppe-e-post og vil bli hoppet over.
 3. Velg eventuelt en lagret e-post fra **Load Template (optional)**, eller skriv en melding fra bunnen av. Klikk **Manage Templates** for å lage eller redigere maler.
 4. Skriv inn et **Subject**. Du kan sette inn flettefelt ved å klikke på feltbrikkene: **First Name** (`{{firstName}}`), **Last Name** (`{{lastName}}`), **Display Name** (`{{displayName}}`), **Email** (`{{email}}`), **Church Name** (`{{churchName}}`) og **Group Name** (`{{groupName}}`), som fylles ut med gruppens navn.
 5. Skriv **email body** i formateringseditoren. De samme flettefeltene er tilgjengelige her. Klikk fanen **Preview** for å kontrollere meldingen før du sender.
 6. Klikk **Send Email**.
-7. Et sammendrag viser hvor mange e-poster som ble sendt, og hvor mange medlemmer som ble hoppet over (ingen e-postadresse registrert).
+7. Et sammendrag viser hvor mange e-poster som ble sendt, og hvor mange medlemmer som ble hoppet over (ingen e-postadresse registrert eller avmeldt).
+
+Hver gruppe-e-post slutter med en **Unsubscribe**-lenke. Den som bruker den, slutter å få gruppe-e-post fra menigheten din, men får fortsatt sine andre B1-varsler. De kan slå på **Gruppe-e-post** igjen i sine [varselinnstillinger](../../b1-church/getting-started/notification-preferences.md).
+
+:::info
+Meldinger til en stor gruppe sendes i bakgrunnen. Vinduet viser hvor mange som gjenstår, og du kan lukke det; resten sendes av seg selv.
+:::
 
 :::tip
 Lag gjenbrukbare e-postmaler for faste meldinger, som ukentlige oppdateringer, kunngjøringer av arrangementer eller bønneforespørsler. Maler sparer tid og sikrer en konsekvent kommunikasjon.

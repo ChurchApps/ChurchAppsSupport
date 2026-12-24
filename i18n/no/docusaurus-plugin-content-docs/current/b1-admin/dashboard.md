@@ -66,7 +66,7 @@ Kortet skjules når det ikke er noe å gjøre.
 
 Nederst på siden:
 
-- **My tasks** lister opptil fire åpne [oppgaver](./serving/tasks.md) som er tildelt deg; klikk på en for å åpne den. Klikk **Add Task** for å opprette en oppgave her (velg hvem den gjelder og hvem den er tildelt, og skriv inn en tittel, forfallsdato og notater), eller **All tasks** for å åpne **Serving > My Work**.
+- **My tasks** lister opptil fire åpne [oppgaver](./serving/tasks.md) som er tildelt deg eller gruppene dine, med den tidligst forfalne først og forfallsdatoen for hver; klikk på en for å åpne den. Klikk **Add Task** for å opprette en oppgave her (velg hvem den gjelder og hvem den er tildelt, og skriv inn en tittel, forfallsdato og notater), eller **All tasks** for å åpne **Serving > My Work**.
 - **My Groups** lister gruppene du er med i; klikk på en for å åpne den. Hvis du kan administrere grupper eller se personer, åpner **All groups** hele listen over [grupper](./groups/index.md).
 
 ## Hurtighandlinger {#quick-actions}

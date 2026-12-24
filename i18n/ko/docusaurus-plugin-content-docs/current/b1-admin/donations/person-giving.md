@@ -80,7 +80,7 @@ B1 Admin의 모든 사람 기록에는 헌금 섹션이 있습니다. 그 사람
 - **Pause**(일시 정지) / **Resume**(재개) -- Stripe에서만 가능합니다. 일시 정지하면 재개할 때까지 청구가 멈추며, 일시 정지된 헌금에는 **Paused**(일시 정지됨) 표시가 붙습니다. 둘 다 확인을 요청합니다.
 - **Cancel**(취소)(휴지통) -- 모든 제공업체에서 사용할 수 있습니다. "Are you sure you want to cancel this recurring donation?"(이 정기 헌금을 취소하시겠습니까?)에 확인하면, 제공업체에서 일정이 취소되고 목록에서 제거됩니다.
 
-다른 사람의 정기 헌금을 바꾸거나, 일시 정지하거나, 취소하려면 **Edit Donations** 권한이 필요합니다. Kingdom Funding과 Paystack 일정은 취소할 수 있지만 편집하거나 일시 정지할 수 없습니다. 반복된 청구 실패 후 Stripe 자체가 취소한 Stripe 일정도 이 목록에서 사라집니다. [실패한 정기 헌금](failed-gifts.md)을 참고하세요.
+다른 사람의 정기 헌금을 바꾸거나, 일시 정지하거나, 취소하려면 **Edit Donations** 권한이 필요합니다. Kingdom Funding과 Paystack 일정은 취소할 수 있지만 편집하거나 일시 정지할 수 없습니다. 반복된 청구 실패 후 Stripe 자체가 취소한 Stripe 일정도 이 목록에서 사라집니다. [실패한 헌금](failed-gifts.md)을 참고하세요.
 
 ## 헌금자의 결제 방법 관리하기 {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ B1 Admin의 모든 사람 기록에는 헌금 섹션이 있습니다. 그 사람
 
 - [헌금 기록하기](recording-donations.md) -- 현금, 수표, 현물 헌금 기록하기(사람 기록의 **Log a gift** 포함)
 - [헌금 명세서](giving-statements.md) -- 모든 헌금자의 연말 명세서와 명세서의 내용
-- [실패한 정기 헌금](failed-gifts.md) -- 게이트웨이가 청구하지 못한 정기 헌금
+- [실패한 헌금](failed-gifts.md) -- 게이트웨이가 청구하지 못한 정기 헌금
 - [온라인 헌금 설정](online-giving-setup.md) -- 교인이 온라인으로 헌금할 수 있도록 제공업체 연결하기
 - [B1.church의 헌금 내역](../../b1-church/giving/donation-history.md) -- 헌금자가 자신의 헌금 페이지에서 보는 내용

@@ -15,7 +15,7 @@ Auf der Seite Genehmigungen prüfen Administratoren ausstehende Buchungsanfragen
 <h4>Bevor Sie beginnen</h4>
 
 - Konfigurieren Sie Räume oder Ressourcen mit einer **Genehmigungsgruppe** unter [Räume & Ressourcen](./rooms-resources.md)
-- Sie benötigen die Berechtigung **Inhalte bearbeiten** oder **Kalenderkonflikte & Genehmigungen klären** (beide im Bereich **Inhalte** von [Rollen & Berechtigungen](../settings/roles-permissions.md)). Ohne **Inhalte bearbeiten** wird das Menü **Kalender** nicht angezeigt – öffnen Sie die Genehmigungen dann über den Link zu ausstehenden Genehmigungen im **Dashboard** oder über die E-Mail zur Genehmigung.
+- Sie benötigen die Berechtigung **Inhalte bearbeiten** oder **Kalenderkonflikte & Genehmigungen klären** (beide im Bereich **Inhalte** von [Rollen & Berechtigungen](../settings/roles-permissions.md)). Ohne **Inhalte bearbeiten** zeigt das Menü **Kalender** nur die Seiten an, die Ihre Rolle öffnen kann, zum Beispiel **Genehmigungen**.
 
 </div>
 

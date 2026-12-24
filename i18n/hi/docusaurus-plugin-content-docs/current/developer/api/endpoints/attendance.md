@@ -121,7 +121,7 @@ Base path: `/attendance/sessions`
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Attendance.View or group member | सभी सत्र सूचीबद्ध करें। `?groupId=` से फ़िल्टर करें (नाम सहित)। Attendance.View के बिना, कॉलर को उस समूह का `groupId` देना होगा जिसका वह सदस्य या लीडर है |
+| GET | `/` | JWT | Attendance.View or group member | सभी सत्र सूचीबद्ध करें। `?groupId=` से फ़िल्टर करें (नाम सहित), या एक दिन की एक सेवा समय के लिए `?serviceTimeId=&date=` से (`date` `YYYY-MM-DD` रूप में होना चाहिए, अन्यथा `400`; `groupId` भेजे जाने पर अनदेखा)। Attendance.View के बिना, कॉलर को उस समूह का `groupId` देना होगा जिसका वह सदस्य या लीडर है |
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर सत्र प्राप्त करें |
 | POST | `/` | JWT | Attendance.Edit or Group Leader | सत्र बनाएँ या अपडेट करें। समूह लीडर अपने समूहों के सत्र सहेज सकते हैं |
 | DELETE | `/:id` | JWT | Attendance.Edit | सत्र हटाएँ |
@@ -139,11 +139,11 @@ Base path: `/attendance/visits`
 | GET | `/` | JWT | Attendance.View | सभी विज़िट सूचीबद्ध करें। `?personId=` से फ़िल्टर करें |
 | GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट प्राप्त करें |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | किसी सेवा में लोगों के लिए चेक-इन डेटा लोड करें। अंतिम दर्ज की गई तारीख के विज़िट सत्रों सहित विज़िट लौटाता है |
-| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | आज की वे विज़िट जो चेक-आउट नहीं हुईं, कॉमा-separated व्यक्ति ID की सूची के लिए। हर विज़िट में उसके `visitSessions` शामिल होते हैं, और हर एक के साथ उसका `session`। `peopleIds` खाली होने पर `400` |
-| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | आज की वे विज़िट जो चेक-आउट नहीं हुईं और सुरक्षा कोड `code` रखती हैं (केस-इनसेंसिटिव), `visitSessions` और उनके `session` के साथ। चेक-आउट पर एक ही कोड के तहत चेक-इन किए सभी लोगों को खोजने के लिए उपयोग होता है |
+| GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | वर्तमान विज़िट (देखें [नीचे](#current-visits)) जो चेक-आउट नहीं हुईं, कॉमा से अलग किए गए व्यक्ति ID की सूची के लिए। हर विज़िट में उसके `visitSessions` शामिल होते हैं, और हर एक के साथ उसका `session`। `peopleIds` खाली होने पर `400` |
+| GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | वर्तमान विज़िट (देखें [नीचे](#current-visits)) जो चेक-आउट नहीं हुईं और सुरक्षा कोड `code` रखती हैं (केस-इनसेंसिटिव), `visitSessions` और उनके `session` के साथ। चेक-आउट पर एक ही कोड के तहत चेक-इन किए सभी लोगों को खोजने के लिए उपयोग होता है |
 | GET | `/:id/guardians` | JWT | Attendance.Checkin or Attendance.Edit | विज़िट के व्यक्ति के परिवार के वयस्क (वे परिवार के सदस्य जिनकी भूमिका `Child` नहीं है): `[{ personId, name, mobilePhone }]`। विज़िट न मिलने पर `[]` लौटता है |
 | POST | `/` | JWT | Attendance.Edit | विज़िट बनाएँ या अपडेट करें |
-| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | चेक-इन डेटा सबमिट करें। विज़िट और विज़िट सत्र बनाता/अपडेट करता है, और पुराने रिकॉर्ड हटाता है। `{ streaks, securityCode }` लौटाता है: `streaks` `peopleIds` में हर व्यक्ति ID को उनके लगातार उपस्थित हफ़्तों की संख्या से मैप करता है, इस हफ़्ते तक और इसमें शामिल; `securityCode` इस बैच का 4-अक्षर का कोड है (जो लोग आज पहले से कोड रखते हैं और अनुरोध उसे वापस भेजता है तो दोबारा चेक-इन उसी कोड को रखता है) |
+| POST | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.Edit or Attendance.Checkin | चेक-इन डेटा सबमिट करें। परिवार की आज की विज़िट को जगह पर अपडेट करता है, भेजे गए डेटा से मेल खाने के लिए विज़िट सत्र जोड़ता, बदलता और हटाता है। जो विज़िट पहले ही चेक-आउट हो चुकी हैं उन्हें कभी नहीं छुआ जाता। `attendance.recorded` केवल नई उपस्थिति के लिए भेजा जाता है। `{ streaks, securityCode }` लौटाता है: `streaks` `peopleIds` में हर व्यक्ति ID को उनके लगातार उपस्थित हफ़्तों की संख्या से मैप करता है, इस हफ़्ते तक और इसमें शामिल; `securityCode` इस बैच का 4-अक्षर का कोड है (जो लोग आज पहले से कोड रखते हैं और अनुरोध उसे वापस भेजता है तो दोबारा चेक-इन उसी कोड को रखता है) |
 | GET | `/availability?serviceId=` | JWT या स्टेशन कुंजी | Attendance.Checkin या Attendance.Edit | सेवा के समय पर निर्धारित हर समूह के लिए कमरे की स्थिति: `[{ id, closed, full }]`। `full` तब true होता है जब समूह की क्षमता हो और सभी सेवाओं में आज के सक्रिय चेक-इन उसे पहुँच जाएँ। किओस्क का कमरा चयनकर्ता हर 30 सेकंड में इसे पोल करता है। `serviceId` के बिना `400` |
 | GET | `/station?serviceId=&date=` | JWT | Attendance.View या Attendance.Edit | एक दिन पर एक सेवा के लिए लाइव निगरानी डेटा (`date` `YYYY-MM-DD` है, डिफ़ॉल्ट आज): `{ rooms, times, visits, date, today }`। हर कमरा `{ id, name, times, closed, capacity, total, volunteers, minVolunteers, volunteerRatio }` है, जहाँ `total` और `volunteers` सभी सेवाओं में उस समूह के आज के सक्रिय चेक-इन गिनते हैं। `visits` में उस दिन की सेवा की हर विज़िट होती है, चेक-आउट हुई हो या नहीं, सबसे नई पहले, `id, personId, checkinTime, checkoutTime, checkedOutBy, checkinType` और उनके `visitSessions` के साथ; सुरक्षा कोड कभी शामिल नहीं होते। B1Admin के **Live Check-in** को सहायता देता है। `serviceId` के बिना या गलत तारीख के साथ `400` |
 | POST | `/correct` | JWT | Attendance.Edit | आज की एक सक्रिय विज़िट का चेक-इन प्रकार बदलें। बॉडी: `{ visitId, personId, from, to }`, जहाँ `from` और `to`, `member`, `guest`, या `volunteer` के अलग-अलग मान हैं (बिना प्रकार की विज़िट `member` मानी जाती है)। `{ corrected: true }` लौटाता है। विज़िट सक्रिय न रहने या उसका प्रकार `from` न होने पर `409` |
@@ -202,6 +202,10 @@ Authorization: Bearer <token>
 ```
 
 यदि लक्षित सेवा समय का चेक-इन शेड्यूल है और उसकी विंडो बंद है (उसी कैंपस-प्राथमिकता वाले समय क्षेत्र क्रम में मापी गई जैसे `checkinOpen` के लिए), तो कुछ भी सहेजा नहीं जाता और प्रतिक्रिया `409 { "error": "notOpen", "groups": [{ "groupId", "groupName", "reason": "notOpen" }] }` होती है। क्षमता (capacity) और स्वयंसेवक-अनुपात (volunteer-ratio) के उल्लंघन पर भी 409 लौटता है (`error: "capacity"` या `"ratio"`)। जिन सत्रों पर कोई व्यक्ति आज पहले से है (हर चेक-इन पर फिर से पोस्ट किए गए), उनके लिए विंडो जाँच छोड़ दी जाती है, ताकि किसी परिवार के सदस्य किसी पहले वाले सेवा समय की विंडो बंद होने के बाद भी खुले सेवा समय को जोड़ सकें।
+
+### कौन-सी विज़िट वर्तमान मानी जाती हैं {#current-visits}
+
+चेक-इन रूट्स में "आज" वह कैलेंडर तिथि है जहाँ सेवा होती है (कैंपस का समय क्षेत्र, फिर चर्च का), सर्वर की तिथि नहीं। जो विज़िट अभी खुली है वह चेक-इन के बाद 12 घंटे तक भी वर्तमान मानी जाती है, ताकि आधी रात के बाद चलने वाले इवेंट से बच्चों को लिया जा सके।
 
 ## Visit Sessions
 

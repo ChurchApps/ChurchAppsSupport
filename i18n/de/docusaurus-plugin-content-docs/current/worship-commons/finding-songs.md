@@ -23,6 +23,8 @@ Die Startseite unter [worshipcommons.org](https://worshipcommons.org) ist eine A
 
 Jede Album-Karte hat eine Abspieltaste (eine Demoaufnahme, wenn der Textdichter eine geteilt hat, sonst eine Klavier-Vorschau der Melodie) und ein Lesezeichen, das den Song in deinem Konto speichert. Beim ersten Speichern wirst du gebeten, dich anzumelden.
 
+Um stattdessen die ganze Bibliothek durchzusehen, klicke in der Fußzeile auf **Songs A–Z**. Es gibt eine Seite für jeden Buchstaben und eine für jede Sprache mit mindestens fünf Liedern.
+
 ## Die Bibliothek durchsuchen
 
 1. Klicke oben auf einer beliebigen Seite auf **Entdecken** (oder **Songs durchsuchen**).

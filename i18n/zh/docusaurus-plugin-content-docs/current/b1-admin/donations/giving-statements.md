@@ -112,6 +112,10 @@ ZIP 文件名为 `giving_statements_2026.zip`。其中每个文件的命名格�
 
 要在收据上注明用途，请在[登记奉献](recording-donations.md)时将其填入该笔奉献的 **Memo**；如果希望单独汇总，则可为其设置独立的[基金](funds.md)。
 
+## 奉献对账单中的实物奉献 {#in-kind-gifts}
+
+以实物形式[记录但未注明金额](recording-donations.md#in-kind-gifts)的奉献，会在 **Method** 列中与其物品一同列出（"In-Kind - Upright piano"），**Amount** 为空。它不计入 **Total Contributions**（奉献总额），而仅收到此类奉献的基金不会列入 **Fund Breakdown**（基金明细）。单笔奉献收据以及会员在 B1.church 中打印的对账单，处理方式相同。在 ZIP 文件内的 CSV 文件中，金额为 0，物品则位于 `methodDetails` 列。若实物奉献记录了金额，则会打印该金额并计入总额。
+
 ## 加拿大、澳大利亚和新西兰的收据格式 {#receipt-formats-for-canada-australia-and-new-zealand}
 
 教会在美国以外地区，可以将收据切换为其所在国家的官方收据格式。打开[收据设置](#statement-settings)，将 **Statement Format**（收据格式）（默认为 **Standard**）设置为 **Canada - CRA official receipt**（加拿大 - CRA 官方收据）、**Australia**（澳大利亚）或 **New Zealand**（新西兰），然后填写该格式下出现的字段：你的注册号（**CRA Registration Number**（CRA 注册号）、**ABN**（澳大利亚商业编号）或 **NZ Charity Registration Number**（新西兰慈善注册号））、**Organization Address**（机构地址）、**Authorized Signatory Name**（授权签署人姓名），加拿大还需填写 **City of Issue**（签发城市）。点击 **Save**。

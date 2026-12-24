@@ -53,6 +53,7 @@ FreePlay हर बार ऐप शुरू होने पर बैकग�
 
 ## यदि प्लान लोड न हो
 
+- अगर TV पर पहले से सहेजी योजना है, तो वह उसी को नोट **Couldn't check for a newer plan. This is the one saved on this TV.** के साथ देता है।
 - **The plan could not be loaded** के साथ **Make sure a plan is scheduled for this plan type** का अर्थ है कि B1 Admin में उस plan type के लिए कोई वर्तमान प्लान नहीं है। एक प्लान शेड्यूल करें, फिर **Try Again** चुनें।
 - **You're offline** (**Internet access is currently unavailable**) का अर्थ है कि TV इंटरनेट तक नहीं पहुँच सकता। यदि प्लान पहले डाउनलोड हुआ था, तो उसे फिर भी चलाने के लिए **Play Downloaded Content** दबाएँ। देखें [Troubleshooting FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline)।
 

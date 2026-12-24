@@ -97,10 +97,10 @@ Hver kode viser et antall **Uses**, slik at du ser hvor ofte den er innløst. De
 
 ## Venteliste {#waitlist}
 
-Slå på **Enable Waitlist** i kortet Registration Settings. Når arrangementet når kapasiteten:
+Slå på **Enable Waitlist** i kortet Registration Settings. Når arrangementet ikke har plass til alle på en ny påmelding:
 
 - Nye påmeldte tilbys en plass på ventelisten i stedet for å bli avvist. De fullfører samme påmelding (betaling hoppes over mens de står på ventelisten).
-- Når noen avbestiller, blir den eldste påmeldingen på ventelisten **flyttet opp automatisk**, og får en e-post om at en plass er blitt ledig. Hvis de skylder et beløp, lenker e-posten til [My Registrations](../../b1-church/events/my-registrations.md) på menighetens B1-nettsted, der de kan fullføre betalingen.
+- Når noen avbestiller, blir den påmeldingen som har ventet lengst og som får plass i de ledige plassene, **flyttet opp automatisk** og får en e-post om at en plass er blitt ledig. Hvis de skylder et beløp, lenker e-posten til [My Registrations](../../b1-church/events/my-registrations.md) på menighetens B1-nettsted, der de kan fullføre betalingen.
 - Du kan flytte opp noen manuelt når som helst med handlingen **Promote** på en rad på ventelisten. Dette er nyttig etter at du har økt kapasiteten på arrangementet.
 
 :::info
@@ -111,7 +111,7 @@ Oppflyttede påmeldinger forblir *pending* til eventuelt saldo er betalt. Når d
 
 Dette avsnittet dekker pengedelen av deltakerlisten. For listesiden, kolonnene i deltakerlisten, filtrene, **Add Attendee**, **Export CSV** og handlingene for å kansellere, gjenopprette, flytte opp og slette fullt ut, se [Managing Registrations](./managing-registrations.md).
 
-Åpne et arrangement fra siden Registrations for å se alle påmeldinger. Korttittelen viser hvor mange påmeldinger som holder en plass mot kapasiteten (for eksempel *Registrations (18 / 20)*). Bare påmeldinger som er pending eller confirmed teller. Når folk står på ventelisten, legger tittelen til antallet (for eksempel *· 3 waitlisted*), og det samme antallet vises under kapasitetsstolpen. Det større tallet over kapasitetsstolpen teller **personer** i stedet for påmeldinger -- alle på hver pending- eller confirmed-påmelding -- slik at en familie på fire teller som fire. Selve kapasitetsgrensen teller fortsatt påmeldinger. Tabellen viser **Name**, **Members**, **Type** (hver deltakers type), **Paid / Total** (med en saldoadvarsel når det fortsatt skyldes penger), **Status** og **Date**, pluss brikker med antall per type over tabellen.
+Åpne et arrangement fra siden Registrations for å se alle påmeldinger. Korttittelen viser hvor mange påmeldinger som holder en plass (for eksempel *Registrations (18)*). Bare ventende og bekreftede påmeldinger teller. Når personer står på venteliste, legger tittelen til antallet (for eksempel *· 3 waitlisted*), og det samme antallet vises under kapasitetsstolpen. Det større tallet over kapasitetsstolpen teller **personer** i stedet for påmeldinger -- alle på hver pending- eller confirmed-påmelding -- slik at en familie på fire teller som fire. Kapasitetsgrensen gjelder personer, så det er dette tallet du skal sammenligne med kapasiteten. Tabellen viser **Name**, **Members**, **Type** (hver deltakers type), **Paid / Total** (med en saldoadvarsel når det fortsatt skyldes penger), **Status** og **Date**, pluss brikker med antall per type over tabellen.
 
 - Klikk på detaljikonet i en rad for å åpne dialogen **Registration Details** -- medlemmer med sine typer, valg med antall og priser, betalt/saldo, en tabell **Payments** som lister alle betalinger og refusjoner (**Amount**, **Method**, **Kind**, **Date**), og den påmeldtes svar når arrangementet har spørsmål. Refusjoner vises som negative beløp, og "No payments recorded." vises helt til det finnes én.
 - **Export CSV** laster ned deltakerlisten med kolonner for medlemmer, deltakertyper, valg, betalt/totalt/saldo, status og én kolonne per påmeldingsspørsmål. Hvis du har filtre slått på, eksporteres bare de påmeldingene du kan se.

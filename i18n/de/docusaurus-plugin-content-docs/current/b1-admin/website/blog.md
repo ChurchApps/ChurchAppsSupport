@@ -35,8 +35,9 @@ Die Seite Blog ermöglicht es Ihnen, Neuigkeiten, Updates und Andachten auf der 
 5. Wählen Sie eine **Kategorie** (eine vorhandene oder eine neue) und optionale, durch Kommas getrennte **Schlagwörter**.
 6. Klicken Sie auf **Bild auswählen**, um ein Foto aus Ihrer Galerie unter [Dateien](./files.md) zu wählen, oder laden Sie ein neues hoch. Hochgeladene Fotos öffnen ein integriertes Zuschneidewerkzeug mit festem Seitenverhältnis 16:9, sodass Sie jedes Foto passend für das Kopfbild des Beitrags und die Übersichtskarten zuschneiden können.
 7. Legen Sie den **Autor** fest – standardmäßig sind Sie es selbst, Sie können aber jede Person in Ihrer Datenbank suchen und auswählen.
-8. Aktivieren Sie **Veröffentlicht**, wenn der Beitrag öffentlich werden soll. Es erscheint ein Feld **Veröffentlichungsdatum**, das auf heute gesetzt ist; ändern Sie es, wenn Sie ein anderes Datum möchten. Lassen Sie den Schalter auf **Entwurf**, um den Beitrag als Entwurf zu speichern.
-9. Klicken Sie auf **Speichern**. Ein Beitrag braucht einen Titel und eine Web-Adresse, die kein anderer Beitrag verwendet.
+8. Wählen Sie unter **Wer darf das lesen** **Alle** (die Voreinstellung), **Mitglieder** oder **Mitarbeitende**. Beiträge, die auf Mitglieder oder Mitarbeitende beschränkt sind, benötigen eine Anmeldung, zeigen in der Beitragsliste ein Schlosssymbol und sind vom RSS-Feed ausgenommen.
+9. Aktivieren Sie **Veröffentlicht**, wenn der Beitrag gelesen werden soll. Es erscheint ein Feld **Veröffentlichungsdatum**, das auf heute gesetzt ist; ändern Sie es, wenn Sie ein anderes Datum möchten. Lassen Sie den Schalter auf **Entwurf**, um den Beitrag als Entwurf zu speichern.
+10. Klicken Sie auf **Speichern**. Ein Beitrag braucht einen Titel und eine Web-Adresse, die kein anderer Beitrag verwendet.
 
 :::tip
 Legen Sie ein **Veröffentlichungsdatum** in der Zukunft fest, um einen Beitrag zu planen. Er bleibt für Besucher verborgen und zeigt in der Blogliste ein Etikett **Geplant**, bis dieses Datum erreicht ist.
@@ -48,7 +49,7 @@ Jeder Beitrag in der Liste zeigt einen von drei Status:
 
 - **Entwurf** -- Nicht veröffentlicht. Nur im Administrationsbereich sichtbar.
 - **Geplant** -- Veröffentlicht ist aktiviert, das Veröffentlichungsdatum liegt aber in der Zukunft.
-- **Veröffentlicht** -- Live auf Ihrer Website und im RSS-Feed enthalten.
+- **Veröffentlicht** -- Live auf Ihrer Website und, wenn alle ihn lesen können, im RSS-Feed enthalten.
 
 ## Beiträge bearbeiten, ansehen und löschen {#editing-previewing-and-deleting-posts}
 
@@ -75,6 +76,12 @@ B1 hostet selbst keine Blog-Kommentare, Sie können aber einen Kommentardienst e
 3. Fügen Sie den Einbettungscode ein und klicken Sie auf **Speichern**.
 
 Der Code erscheint unter dem Inhalt jedes veröffentlichten Beitrags. Der Kommentardienst übernimmt die Moderation und die Spam-Filterung; prüfen Sie sein Dashboard daher regelmäßig.
+
+### In der App anzeigen {#showing-it-in-the-app}
+
+Standardmäßig wird der Code nur auf Ihrer Website angezeigt. Um ihn auch in der App Ihrer Gemeinde anzuzeigen, aktivieren Sie unter dem Codefeld **Auch in der App anzeigen** und klicken Sie auf **Speichern**. Er erscheint dann unter jedem Beitrag, den ein Mitglied in der App über **Alle Neuigkeiten** öffnet. In der Vorschau des Beitrags, die sich vom Startbildschirm öffnet, wird er nicht angezeigt; diese Vorschau endet mit **Auf der Website ansehen**.
+
+Code, der für eine Website-Seite geschrieben wurde, passt nicht immer auf einen Telefonbildschirm. Öffnen Sie daher nach dem Einschalten einen Beitrag in der App.
 
 :::tip
 Leeren Sie das Feld und klicken Sie auf **Speichern**, um den Code aus allen Beiträgen zu entfernen. Nur Personen, die die Kircheneinstellungen bearbeiten dürfen, sehen dieses Feld.

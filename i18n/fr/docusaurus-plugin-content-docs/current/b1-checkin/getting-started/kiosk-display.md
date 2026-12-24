@@ -69,7 +69,7 @@ La borne télécharge les paramètres du logo, des couleurs, de l'arrière-plan 
 
 La borne affiche ses écrans dans la **langue de la tablette**. Il n'existe aucun réglage de langue dans l'application ; modifiez-le dans les paramètres système de la tablette, puis rouvrez l'application.
 
-Les langues prises en charge sont le chinois, l'anglais, le filipino (tagalog), le français, l'allemand, l'hindi, l'italien, le coréen, le norvégien, le portugais, le russe et l'espagnol. Une tablette réglée sur une autre langue affiche l'anglais.
+Les langues prises en charge sont le chinois, le tchèque, le néerlandais, l'anglais, le filipino (tagalog), le français, l'allemand, l'hindi, l'italien, le coréen, le norvégien, le portugais, le russe, l'espagnol, le swazi et le suédois. Une tablette réglée sur une autre langue affiche l'anglais.
 
 Quelques points à connaître :
 

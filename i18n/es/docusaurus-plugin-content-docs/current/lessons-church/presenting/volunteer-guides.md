@@ -28,15 +28,15 @@ Las lecciones están divididas en **secciones** (por ejemplo, "Bienvenida", "His
 - **Nota** -- Información de contexto o recordatorios para el voluntario (no se dice en voz alta).
 - **Reproducir** -- Un video o una diapositiva para mostrar a la clase.
 
-El proveedor del currículo asigna cada acción a un rol (por ejemplo, "Líder" o "Líder de grupo pequeño"), y las acciones de un rol se mantienen juntas dentro de la sección. La página de la lección, la app de B1 y los formatos de impresión muestran las acciones en ese orden, pero no imprimen los nombres de los roles, de modo que toda la sede se lee como una guía continua. La lista **Secciones** de la barra lateral permite saltar entre secciones. Los coordinadores pueden ver qué rol es dueño de cada acción en la página **Personalizar lección**, que muestra las secciones, los roles y las acciones como un árbol.
+El proveedor del currículo asigna cada acción a un rol (por ejemplo, "Líder" o "Líder de grupo pequeño"), y las acciones de un rol se mantienen juntas dentro de la sección. La página de la lección y los formatos de impresión **Color Coded** y **Script** muestran el nombre del rol junto con sus acciones. La lista **Secciones** de la barra lateral permite saltar entre secciones. Los coordinadores pueden ver qué rol es dueño de cada acción en la página **Personalizar lección**, que muestra las secciones, los roles y las acciones como un árbol.
 
 ## Imprimir una lección {#printing-a-lesson}
 
 1. Abra la lección y elija la **Sede** para el salón.
 2. Haga clic en el icono **Imprimir** de la barra lateral. Se abre el cuadro de diálogo **Vista previa de impresión**.
 3. Elija una pestaña de **Formato**:
-   - **Color Coded** (el predeterminado) -- Cada sección enumera sus acciones agrupadas por tipo, con una etiqueta SAY, DO, NOTE o PLAY junto a cada grupo. La imagen de la lección, los nombres del estudio y de la lección, la sede y la descripción se imprimen en la parte superior.
-   - **Script** -- Un guion compacto con el encabezado de la lección centrado y las acciones de cada sección en orden, con estilo según su tipo.
+   - **Color Coded** (el predeterminado) -- Cada sección enumera sus acciones agrupadas por tipo, con una etiqueta SAY, DO, NOTE o PLAY junto a cada grupo. La imagen de la lección, los nombres del estudio y de la lección, la sede y la descripción se imprimen en la parte superior, seguidos por una sola lista de materiales para toda la lección.
+   - **Script** -- Un guion compacto con el encabezado de la lección centrado, una sola lista de materiales, y los materiales, roles y acciones de cada sección en orden, con estilo según su tipo.
    - **Lessons.church** -- Las tarjetas de sección exactamente como aparecen en el sitio web.
 4. Haga clic en **Imprimir** para enviarla a su impresora o guardarla como PDF, y luego en **Cerrar**.
 

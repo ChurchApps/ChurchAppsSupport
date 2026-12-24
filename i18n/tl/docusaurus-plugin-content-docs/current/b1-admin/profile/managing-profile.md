@@ -21,7 +21,7 @@ Hinahayaan ka ng pahinang Profile na i-edit ang iyong personal na setting ng acc
 
 ## Pagbukas ng Iyong Profile {#opening-your-profile}
 
-I-click ang iyong profile picture sa kanang itaas na sulok ng B1 Admin at piliin ang **Edit Profile**. Nasa kaliwa ng Profile page ang iyong pangalan at email, at nasa kanan ang mga seksyong **Linked Accounts**, **Two-Factor Sign-In**, at **Account Deletion**. Kapag kayang i-install ng iyong browser ang B1 Admin bilang app, lalabas ang isang button na **Install B1Admin** sa itaas ng **Linked Accounts** (tingnan ang [I-install ang B1 Admin bilang App](../introduction.md#installing-b1-admin)).
+I-click ang iyong profile picture sa kanang itaas na sulok ng B1 Admin at piliin ang **Edit Profile**. Nasa kaliwa ng Profile page ang iyong pangalan at email, at nasa kanan ang mga seksyong **Linked Accounts**, **Two-Factor Sign-In**, at **Account Deletion**. Kapag kayang i-install ng iyong browser ang B1 Admin bilang app, lalabas ang isang button na **Install B1Admin** sa itaas ng **Linked Accounts** (tingnan ang [I-install ang B1 Admin bilang App](../introduction.md#installing-b1-admin)). Kapag sinusuportahan ito ng iyong device, may seksyong **Notifications on this device** na may switch na **Push notifications** (tingnan ang [Push Notifications sa Device Na Ito](../notifications.md#push-notifications)).
 
 ## Impormasyon ng Profile {#profile-information}
 

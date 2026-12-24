@@ -29,7 +29,7 @@ Ang mga aralin ay ang mga indibidwal na sesyon ng pagtuturo sa loob ng isang pag
    - **Order** -- Posisyon sa loob ng pag-aaral.
    - **Lesson Name** -- Kinakailangan. Ang maikling label, kadalasang "Lesson 1", "Lesson 2", at iba pa.
    - **Title** -- Ang deskriptibong pamagat, gaya ng "Jesus Feeds 5,000". Ipinapakita ng mga card ng aralin ang dalawa.
-   - **URL Slug** -- I-type ang slug at i-click ang **Check** bago i-save. Ipinapakita ang buong address ng aralin kapag na-check na.
+   - **URL Slug** -- I-type ang slug at i-click ang **Check** bago i-save. Ipinapakita ang buong address ng aralin kapag na-check na. Kapag may ibang aralin na gumagamit na ng slug, may babala na nagbabanggit nito; baguhin ang slug, o pindutin muli ang **Save** para panatilihin ito.
    - **Description** -- Katalogong teksto para sa mga guro na nagba-browse sa lessons.church. Ipinapakita sa card ng aralin at sa ilalim ng pamagat sa pahina ng aralin.
    - **Parent take-home** -- Tingnan sa ibaba.
    - **Video Embed URL** -- Opsyonal na address ng trailer embed.

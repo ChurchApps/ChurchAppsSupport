@@ -384,10 +384,17 @@ Basissti: `/membership/apiKeys`
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | Settings.Edit | List kirkens nøkler, nyeste først. Den lagrede hashen returneres aldri; hver oppføring har `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` og `createdAt`, pluss `churchId`, `personId` og `userId` nøkkelen er knyttet til |
+| GET | `/` | JWT | Settings.Edit | List kirkens nøkler, nyeste først. Nøkler for innsjekkingsstasjoner er utelatt. Den lagrede hashen returneres aldri; hver oppføring har `id`, `name`, `prefix`, `scopes`, `lastUsedAt`, `expiresAt` og `createdAt`, pluss `churchId`, `personId` og `userId` nøkkelen er knyttet til |
 | GET | `/scopes` | JWT | Settings.Edit | `{ scopes }`: alle omfangsnavn en nøkkel kan få |
-| POST | `/` | JWT | Settings.Edit | Opprett en nøkkel knyttet til innringerens bruker, person og kirke. Body: `{ name, scopes, expiresAt? }` (ett objekt, ikke en matrise). `scopes` er en matrise eller en streng med mellomrom eller komma som skilletegn; hvis den er tom, får nøkkelen innringerens fulle tillatelser. Responsen er nøkkelposten pluss `key`, den rå verdien `cak_<prefix>.<secret>`, som bare returneres denne ene gangen. 400 for et ukjent omfangsnavn |
+| POST | `/` | JWT | Settings.Edit | Opprett en nøkkel knyttet til innringerens bruker, person og kirke. Body: `{ name, scopes, expiresAt? }` (ett objekt, ikke en matrise). `scopes` er en matrise eller en streng med mellomrom eller komma som skilletegn; hvis den er tom, får nøkkelen innringerens fulle tillatelser. Responsen er nøkkelposten pluss `key`, den rå verdien `cak_<prefix>.<secret>`, som bare returneres denne ene gangen. 400 for et ukjent omfangsnavn; 403 når legitimasjonen som gjør forespørselen selv er begrenset, og den nye nøkkelen ville gi mer tilgang enn den |
+| GET | `/stations` | JWT | Settings.Edit | Kirkens innsjekkingsstasjoner: `[{ id, name, mode, lastUsedAt }]` |
+| POST | `/stations` | JWT | Settings.Edit | Registrer en innsjekkingsstasjon, eller gi nytt navn til eller endre en ved å sende dens `id`. Body: `{ id?, name, mode }`. Responsen for en ny stasjon inkluderer `key` (`b1s_<prefix>.<secret>`), som bare returneres denne ene gangen. 400 for et manglende eller for langt navn (60 tegn) eller en ukjent modus; 403 når innringerens legitimasjon er begrenset av omfang |
+| GET | `/station` | Stasjonsnøkkel | — | Stasjonen nøkkelen tilhører: `{ id, name, mode, churchId }`. 403 for enhver annen legitimasjon |
 | DELETE | `/:id` | JWT | Settings.Edit | Slett en av kirkens nøkler. Returnerer `{}` enten ID-en samsvarte med en nøkkel eller ikke |
+
+### Ruter som krever en ekte innlogging {#session-only-routes}
+
+Noen kontoruter aksepterer bare et token fra en vanlig B1-innlogging. En API-nøkkel eller et OAuth-tilgangstoken får `403` med `{ "errors": ["Sign in to your account to do this. Connected apps and API keys are not allowed."] }`, uansett omfang. Det gjelder: endring av visningsnavn, e-post eller passord; sletting eller etterligning av en konto; oppsett, avslåing eller tilbakestilling av tofaktorbekreftelse; valg eller etterligning av en kirke; og godkjenning av en OAuth-app eller -enhet. Et OAuth-token kan heller ikke byttes mot et innloggingstoken.
 
 ## Offentlige vs. autentiserte endepunkter
 

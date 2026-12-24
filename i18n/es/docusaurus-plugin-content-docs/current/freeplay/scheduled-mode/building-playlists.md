@@ -47,6 +47,8 @@ Los proveedores conectados tienen hasta tres acciones:
 - **Actualizar**: renueve el inicio de sesión del proveedor y confirme con un mensaje de estado. Solo aparece en cuentas vinculadas
 - **Desvincular**: desconecta la cuenta después de confirmar. Las listas de reproducción que usan sus archivos se mantienen como están, pero las pantallas no pueden obtener esos archivos hasta que vuelva a conectarla
 
+Si un proveedor muestra **El inicio de sesión caducó · vuelva a conectarse para que las pantallas puedan seguir actualizándose**, haga clic en **Reconnect** e inicie sesión de nuevo. Mientras tanto, las pantallas siguen reproduciendo lo que ya descargaron.
+
 Los proveedores públicos solo tienen **Explorar**, ya que no hay nada en qué iniciar sesión.
 
 :::info

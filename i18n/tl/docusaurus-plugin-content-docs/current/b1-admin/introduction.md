@@ -27,7 +27,7 @@ Para sa karagdagang suporta, mangyaring mag-email sa [support@churchapps.org](ma
 2. Dadalhin ka nito sa [Dashboard](./dashboard.md), ang home page ng B1.church Admin. Ipinapakita nito ang service ngayong linggo at kung sino ang naka-check in at naglilingkod, kasama ang **My tasks** (iyong mga bukas na task) at **My Groups**. Gamitin ang **Jump menu** (ang search bar sa kaliwang itaas, tingnan sa ibaba) para marating ang People, Donations, Website, at iba pang bahagi ng app. I-click ang maliit na logo ng simbahan sa tabi nito para bumalik sa Dashboard anumang oras.
 3. Buksan ang Jump menu at piliin ang **Settings** para i-set up ang impormasyon ng iyong simbahan, mga administratibong role, at iba pang detalye.
 4. I-click ang **Edit** sa seksyong **Church Information** para i-set up ang impormasyon ng iyong simbahan.
-5. Bumalik sa Dashboard, i-click ang **icon na tandang pananong** sa kanang itaas para sa tulong at mga tutorial.
+5. Bumalik sa Dashboard, i-click ang **icon na tandang pananong** sa kanang itaas para buksan ang [help panel](#getting-help).
 6. I-click ang **View Documentation** para makita ang listahan ng mga tutorial na makakatulong sa iyong magsimula sa B1.church.
 7. Bumalik sa Dashboard at i-click ang **arrow sa tabi ng iyong profile picture** at piliin ang **Switch App**. Nasa parehong menu ang iyong [Notifications & Messages](./notifications.md).
 8. Piliin ang **Lessons.church** para pamahalaan ang mga online lesson at curriculum ng iyong simbahan.
@@ -38,6 +38,17 @@ Para sa karagdagang suporta, mangyaring mag-email sa [support@churchapps.org](ma
 Magsimula sa pahinang [Settings](./settings/index.md) para i-configure ang pangalan ng iyong simbahan, branding, at mga pahintulot ng team. Tinitiyak nito na lalabas nang tama ang lahat ng iba pang iyong i-set up.
 :::
 
+## Pagkuha ng Tulong {#getting-help}
+
+I-click ang **icon na tandang pananong** sa kanang itaas ng alinmang pahina para buksan ang help panel:
+
+- **View Documentation** -- binubuksan ang mga help page na ito.
+- **Features Tour** -- naglilista ng mga artikulo tungkol sa pahinang kinaroroonan mo, kapag may mga ganoon.
+- **Support** (sa itaas) -- nakikipag-ugnayan sa support person ng sarili mong simbahan. Lumilitaw lamang ito kung nagtakda ang iyong simbahan ng [Support Contact](./settings/church-settings.md#general-support-contact).
+- **Support** (sa ibaba) -- nag-e-email sa support team ng ChurchApps.
+- **Forum** -- binubuksan ang mga community discussion, kung saan maaari kang magtanong at magmungkahi ng mga ideya.
+- **Report an Issue** -- binubuksan ang pampublikong listahan ng issue sa GitHub, kung saan maaari kang mag-ulat ng problema. Kailangan mo ng libreng GitHub account, at mababasa ng sinuman ang iyong isinulat, kaya huwag isama ang mga pangalan at iba pang personal na detalye.
+
 ## I-install ang B1 Admin bilang App {#installing-b1-admin}
 
 Maaari mong i-install ang B1 Admin sa iyong telepono, tablet, o computer para magbukas ito mula sa home screen o listahan ng app sa sarili nitong window, nang walang browser tab. Kung sinusuportahan ito ng iyong browser, lalabas ang isang button na **Install B1Admin** sa menu sa ilalim ng iyong profile picture at sa iyong [Profile page](./profile/managing-profile.md):
@@ -45,7 +56,7 @@ Maaari mong i-install ang B1 Admin sa iyong telepono, tablet, o computer para ma
 - **Chrome, Edge, at Android** -- i-click ang **Install B1Admin** at kumpirmahin ang install prompt ng browser. Kung hindi mabuksan ang prompt, sasabihin sa iyo ng B1 Admin na "Open your browser menu and choose Install B1Admin if available."
 - **iPhone at iPad** -- i-tap ang **Install B1Admin** para sa mga hakbang: "Open B1Admin in Safari, tap Share, choose Add to Home Screen, then tap Add."
 
-Nawawala ang button kapag naka-install na ang B1 Admin at kapag gumagamit ka na ng naka-install na app. Ang naka-install na app ay ang parehong B1 Admin, naka-sign in gamit ang parehong account.
+Nawawala ang button kapag naka-install na ang B1 Admin at kapag gumagamit ka na ng naka-install na app. Ang naka-install na app ay ang parehong B1 Admin, naka-sign in gamit ang parehong account. Nangangailangan ito ng internet connection; kung wala, ipinapakita nito ang "You're offline." Maaari mo ring i-on ang [push notifications](./notifications.md#push-notifications) para sa device.
 
 <a id="finding-anything-quickly-with-the-command-palette"></a>
 

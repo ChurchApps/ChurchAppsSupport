@@ -90,11 +90,15 @@ Der Tab Reports bearbeitet Urheberrechts- und Richtlinien-/Qualitätsmeldungen z
 
 Der Tab Assets ist eine durchsuchbare Übersicht veröffentlichter Inhalte mit Aktionen, um einen Inhalt **Feature** (auf der Startseite des Produkts hervorzuheben), ihn **Unpublish** / **Republish** (zurückzuziehen bzw. wieder zu veröffentlichen) oder ihn **Remove** (mit einem Grund zu Urheberrecht oder Richtlinie) zu entfernen.
 
-Speziell für Lieder ist dies auch der Ort, an dem ein Lied **Sunday-ready** wird und in der Liedsuche der B1-Administration einer Gemeinde erscheinen darf: Ein Prüfer öffnet den Inhalt und markiert jede veröffentlichte Tonart als **Listened**, sobald er sie durchgehört und bestätigt hat, dass Noten, Akkorde und Folien vollständig vorhanden sind. Ein Lied wird erst dann Sunday-ready, wenn jede Tonart abgehakt ist.
+Speziell für Lieder ist dies auch der Ort, an dem ein Lied **Sunday-ready** wird, das Abzeichen, das Gemeinden in der Liedsuche der B1 Admin sehen: Ein Prüfer öffnet den Inhalt und markiert jede veröffentlichte Tonart als **Listened**, sobald er sie durchgehört und bestätigt hat, dass Noten, Akkorde und Folien vollständig vorhanden sind. Ein Lied wird erst dann Sunday-ready, wenn jede Tonart abgehakt ist.
 
 :::info
-Die Moderation von Commons ist nur für Mitarbeitende bestimmt — einzelne Gemeinden sehen diese Warteschlange nie. Die einzige Stelle, an der die B1-Administration einer Gemeinde mit Commons-Daten in Berührung kommt, ist der Bereich „WorshipCommons — free“ in der [Liedsuche](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons). Dort erscheinen nur Lieder, die diesen Prüfprozess bereits durchlaufen haben.
+Die Moderation von Commons ist nur für Mitarbeitende bestimmt — einzelne Gemeinden sehen diese Warteschlange nie. Die einzige Stelle, an der die B1-Administration einer Gemeinde mit Commons-Daten in Berührung kommt, ist der Bereich „WorshipCommons — kostenlos“ in der [Liedsuche](/docs/b1-admin/serving/songs#free-songs-from-worshipcommons). Dort erscheinen nur veröffentlichte Lieder.
 :::
+
+### Autoren {#writers}
+
+Der Reiter Writers verbindet das ChurchApps-Konto eines Songwriters mit seiner Autorenseite auf WorshipCommons. Suchen Sie nach dem Autor, klicken Sie dann auf **Link account** und wählen Sie das Konto, oder auf **Unlink**, um die Verbindung zu entfernen. Das verknüpfte Konto kann die Biografie, Links und Support-Links der Autorenseite bearbeiten. Verwenden Sie dies für Mitautoren: Wer noch keinen Autoreneintrag hat, kann über seinen vollständigen Namen in der Urheberangabe verknüpft werden.
 
 Die zugrunde liegende Datenstruktur und den Lebenszyklus von Einreichungen finden Sie auf der Seite [Architektur von Content Commons](/docs/developer/architecture/commons).
 
@@ -107,6 +111,17 @@ Gemeinden können von Gemeinde verfasste E-Mails (E-Mails an Gruppen, Nachfass-E
 3. Klicken Sie auf den Chip und bestätigen Sie, um die Gemeinde zu genehmigen oder eine Genehmigung zu widerrufen.
 
 Mitarbeitende einer Gemeinde beantragen die Genehmigung über die Schaltfläche **Request review** im Dialog Send Email der B1-Administration. Die Anfrage wird an die Support-Adresse gesendet und enthält den Namen der Gemeinde, ihre ID, das Registrierungsdatum, den Standort und die anfragende Person. Eine Gemeinde kann einmal pro Woche eine Anfrage stellen. Das tägliche Kontingent und die automatische Pausierung bei Bounces und Beschwerden finden Sie unter [Limits für von Gemeinden verfasste E-Mails](/docs/developer/architecture/notifications#church-authored-email-limits).
+
+## Bericht über neue Gemeinden {#new-churches-report}
+
+Um zu sehen, wie viele neue Gemeinden B1 weiterhin nutzen, öffnen Sie in B1 Admin `/admin/report/newChurches`. Dafür gibt es keinen Menüeintrag. Wählen Sie ein **Start Date** und eine **Application**; der Bericht zeigt dann für jeden Monat:
+
+- wie viele Gemeinden sich angemeldet haben
+- wie viele an einem anderen Tag zurückgekehrt sind
+- wie viele an 5 oder mehr Tagen angemeldet waren
+- wie viele in einem späteren Monat angemeldet waren
+
+Der neueste Monat wirkt immer niedrig, weil diese Gemeinden noch wenig Zeit hatten, zurückzukehren.
 
 ## Datenbank-Migrationen {#database-migrations}
 

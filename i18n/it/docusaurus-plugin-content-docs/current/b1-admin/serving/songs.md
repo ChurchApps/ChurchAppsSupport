@@ -51,13 +51,13 @@ Dopo aver aggiunto un canto, fai clic su di esso per controllare e aggiornare i 
 
 ### Canti gratuiti di WorshipCommons {#free-songs-from-worshipcommons}
 
-I risultati della ricerca possono includere anche una sezione **WorshipCommons -- gratuito** accanto ai risultati normali. Si tratta di canti pronti per la domenica provenienti da [WorshipCommons](https://worshipcommons.org) che sono stati verificati e concessi in licenza per l'uso nel culto. Ogni risultato mostra un'etichetta di revisione come **Pronto per la domenica** e un'etichetta di licenza -- **Gratuito per il culto** oppure **Pubblico dominio** -- così conosci le condizioni prima di aggiungerlo.
+Anche i risultati della ricerca possono includere una sezione **WorshipCommons — gratuito** accanto ai risultati normali. Si tratta di canti pubblicati da [WorshipCommons](https://worshipcommons.org), concessi in licenza per l'uso nel culto. Ne vengono elencati fino a 20, prima quelli con il titolo corrispondente. Ogni risultato mostra un'etichetta di revisione come **Pronto per la domenica** e un'etichetta di licenza -- **Gratuito per il culto** oppure **Pubblico dominio** -- così conosci le condizioni prima di aggiungerlo.
 
-- Fai clic su un risultato di WorshipCommons per aggiungerlo alla tua libreria, esattamente come per un risultato di ricerca normale. Il canto riceve un collegamento esterno **WorshipCommons** che rimanda alla sua scheda.
+- Fai clic su un risultato di WorshipCommons per aggiungerlo alla tua libreria, esattamente come per un risultato di ricerca normale. Testo, accordi e crediti vengono copiati nell'arrangiamento, e il canto riceve un collegamento esterno **WorshipCommons** che rimanda alla sua scheda. Se lo spartito non può essere letto, non viene aggiunto nulla e compare "Questo canto non può essere aggiunto. Riprova."
 - Fai clic su **Visualizza su WorshipCommons** per aprire la scheda originale in una nuova scheda.
-- Se segui un link da WorshipCommons in B1 Admin per aggiungere un canto, la pagina **Canti** apre la finestra di ricerca con solo quel canto. Quando il link indica una tonalità, il risultato la mostra, così puoi verificarla prima di fare clic sul canto per aggiungerlo. Non viene aggiunto nulla finché non fai clic sul canto.
+- Se segui un link da WorshipCommons in B1 Admin per aggiungere un canto, la pagina **Canti** apre la finestra di ricerca con solo quel canto. Quando il link indica una tonalità, il risultato la mostra, così puoi verificarla prima di fare clic sul canto per aggiungerlo, e l'arrangiamento viene aggiunto in quella tonalità. Non viene aggiunto nulla finché non fai clic sul canto.
 
-Qui compaiono solo i canti che hanno superato la verifica di WorshipCommons, quindi la selezione può essere più ridotta della banca dati principale dei canti.
+L'etichetta indica quanto sono complete le risorse di un canto. Non tutti i canti sono **Pronti per la domenica**, quindi controlla testo e accordi degli altri prima di usarli.
 
 Per sfogliare l'intera libreria di WorshipCommons, stampare gli spartiti o esportare le diapositive, vedi la [documentazione di WorshipCommons](../../worship-commons/index.md).
 

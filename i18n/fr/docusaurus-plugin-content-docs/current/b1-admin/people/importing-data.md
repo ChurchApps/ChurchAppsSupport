@@ -13,7 +13,7 @@ L'outil B1 Transfer facilite l'intégration de vos données existantes dans B1, 
 
 ## Vidéo de formation
 
-<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="5oxL7aHosrw" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>
@@ -37,10 +37,11 @@ L'outil de transfert vous guide en quatre étapes : Source, Aperçu, Destination
 
 ## Étape 1 - Choisir la source
 
-Sélectionnez l'origine de vos données. Sept options sont disponibles :
+Sélectionnez l'origine de vos données. Huit options sont disponibles :
 
 - **Base de données B1** : récupère les données directement depuis votre église B1 existante. Utile pour effectuer une sauvegarde ou convertir vos données dans un autre format. Vous devez être connecté pour utiliser cette option.
-- **Archive ZIP B1** : un fichier zip au format propre à B1. Il sert principalement à restaurer une exportation B1 précédente. Charger une archive ZIP d'exportation B1 dans la **Base de données B1** restaure toutes les données contenues dans l'exportation (voir [Exporter les données](./exporting-data.md#full-data-export-from-settings)). Si le fichier ne peut pas être lu, l'outil affiche l'erreur au lieu de recommencer.
+- **Sauvegarde B1** : le fichier `.sqlite` issu d'une exportation de sauvegarde B1. Son chargement dans la **Base de données B1** restaure le contenu de la sauvegarde, à l'exception des dons récurrents (voir [Contenu de la sauvegarde](./exporting-data.md#b1-backup-contents)). Si le fichier est endommagé ou n'est pas une sauvegarde B1, l'outil l'indique et rien n'est importé.
+- **Archive ZIP B1** : un fichier zip de CSV au format plus ancien de B1. Utilisez-le pour restaurer une exportation réalisée avant que les sauvegardes deviennent un fichier `.sqlite` unique, le 23 décembre 2026. Ces archives ne contiennent ni notes, ni campagnes, ni engagements, ni dons récurrents.
 - **Archive ZIP Breeze** : un fichier zip contenant les fichiers exportés depuis Breeze ChMS.
 - **Archive ZIP Planning Center** : un fichier zip ou CSV exporté depuis Planning Center.
 - **CSV / Excel personnalisé** : tout fichier CSV ou Excel contenant des données de personnes. Après le téléversement, vous devrez faire correspondre vos colonnes aux champs B1 avant que l'importation ne se poursuive.
@@ -63,6 +64,8 @@ Les champs B1 disponibles comprennent :
 - E-mail, Téléphone domicile, Téléphone portable, Téléphone professionnel
 - Adresse ligne 1, Adresse ligne 2, Ville, Région/État, Code postal
 - Date de naissance, Date d'anniversaire de mariage, Genre, Situation matrimoniale, Statut d'adhésion
+- Rôle dans le foyer (Chef de famille, Conjoint, Enfant), Niveau scolaire
+- Notes pour badge -- allergies et autres courtes notes imprimées sur les badges, jusqu'à 20 caractères. Les notes plus longues sont tronquées ; l'aperçu vous en avertit et montre ce qui restera.
 - Nom du foyer/de la famille — les personnes ayant la même valeur ici sont regroupées dans un même foyer. Associez cette colonne si vous voulez garder les familles ensemble ; partager un même nom de famille ne suffit pas, et toute personne sans valeur reçoit son propre foyer
 - Nom du groupe : rattache la personne à un groupe selon son nom
 - **Champ personnalisé (correspondance par nom)** : enregistre la colonne dans l'un de vos [champs personnalisés de personne](../settings/custom-fields.md). Une zone **Nom du champ B1** apparaît, pré-remplie avec l'en-tête de la colonne. Modifiez-la pour saisir le nom exact du champ tel qu'il apparaît dans B1 (la casse n'a pas d'importance).
@@ -90,7 +93,7 @@ Après le téléversement, l'outil affiche un aperçu de tout ce qui sera import
 - **Dons** : lots, fonds, donateurs et montants.
 - **Formulaires** : noms des formulaires et types de contenu.
 
-Au-dessus des onglets, l'outil compte les **Personnes**, **Ménages**, **Groupes**, **Dons**, **Présences** et **Formulaires** qu'il a lus, et exécute une série de vérifications. Une case verte signifie que rien n'empêche le transfert ; une case jaune liste les vérifications qui demandent votre attention (par exemple, des dons dont le donateur n'est pas dans le fichier) et le nombre de personnes qui ressemblent à des doublons possibles. Si le fichier contient des dons, **Sommaire des dons** affiche les totaux par devise afin que vous puissiez les comparer avec votre ancien système.
+Au-dessus des onglets, l'outil compte les **Personnes**, **Ménages**, **Groupes**, **Dons**, **Présences** et **Formulaires** qu'il a lus, et exécute une série de vérifications. Une case verte signifie que rien n'empêche le transfert ; une case jaune liste les vérifications qui demandent votre attention (par exemple, des dons dont le donateur n'est pas dans le fichier) et le nombre de personnes qui ressemblent à des doublons possibles. Elle signale aussi les colonnes qui contiennent des données que B1 n'enregistrera pas, gardez donc votre fichier d'origine. Si le fichier contient des dons, **Sommaire des dons** affiche les totaux par devise afin que vous puissiez les comparer avec votre ancien système.
 
 Ouvrez **Vérifier et corriger les fiches** pour corriger les problèmes sans modifier votre fichier. Les modifications ici ne concernent que ce transfert :
 
@@ -101,7 +104,9 @@ Ouvrez **Vérifier et corriger les fiches** pour corriger les problèmes sans mo
 - Pour les dons dont le donateur n'est pas dans le fichier, choisissez une personne sous **Attribuer tous les dons du donateur manquant** pour lui attribuer ces dons.
 - **Réinitialiser les modifications de vérification** annule tout ce qui précède.
 
-Pour vérifier que les données survivront au transfert, cliquez sur **Tester l'archive B1**. L'outil écrit une archive zip B1 dans votre navigateur, la relit et signale toute différence de nombres ou de totaux de dons. Cliquez sur **Télécharger l'archive de test** pour conserver ce zip.
+Pour une très grande église, chaque onglet n'affiche que le début des enregistrements. Tous sont toutefois inclus dans le transfert.
+
+Pour vérifier que les données survivront au transfert, cliquez sur **Tester la sauvegarde B1**. L'outil écrit un fichier de sauvegarde B1 dans votre navigateur, le relit et signale toute différence de nombres ou de totaux de dons. Cliquez sur **Télécharger la sauvegarde de test** pour conserver ce fichier.
 
 Vérifiez attentivement avant de poursuivre. Si quelque chose semble incorrect, cliquez sur **Recommencer** et corrigez votre fichier source.
 
@@ -109,10 +114,10 @@ Vérifiez attentivement avant de poursuivre. Si quelque chose semble incorrect, 
 
 ## Étape 3 - Choisir la destination
 
-Sélectionnez l'endroit où vous souhaitez envoyer les données :
+Sous **Données à inclure**, décochez ce que vous ne voulez pas transférer : **Personnes et ménages**, **Groupes et membres**, **Présences**, **Dons** ou **Formulaires et soumissions**. Puis, sous **Envoyer vers**, sélectionnez la destination des données :
 
 - **Base de données B1** — Importe directement dans la base de données B1 de votre église. Après avoir sélectionné cette option, l'outil vérifie vos dossiers B1 actuels et affiche **Vérifier les modifications apportées à** le nom de votre église (voir [Vérifier les correspondances avec les personnes existantes](#reviewing-matches)), puis le nombre final d'enregistrements à ajouter. Cliquez sur **Démarrer le transfert** pour confirmer.
-- **Archive ZIP d'exportation B1** : télécharge vos données sous forme de fichier zip au format B1, qui pourra être restauré plus tard avec **Archive ZIP B1**. Idéal pour les sauvegardes.
+- **Sauvegarde B1** : télécharge vos données, photos comprises, dans un seul fichier `.sqlite` qui pourra être restauré plus tard. Le fichier n'est pas chiffré ; gardez-le donc privé. Voir [Exporter les données](./exporting-data.md#full-data-export-from-settings).
 - **Archive ZIP d'exportation Breeze** : convertit vos données au format Breeze.
 - **Archive ZIP Planning Center** : convertit vos données au format Planning Center.
 - **Tithe.ly Export** et **CCB / Pushpay Export** — Convertissez vos données au format utilisé par ces systèmes.
@@ -124,7 +129,7 @@ Un don réparti sur plusieurs fonds est écrit sous forme d'une ligne par fonds 
 Lorsque vous importez dans la **Base de données B1**, l'outil compare chaque personne entrante avec les personnes déjà présentes dans B1 et liste les correspondances probables sous **Examiner les doublons possibles**. Chacune affiche la personne entrante et la personne existante côte à côte (nom, courriel, téléphones, adresse, anniversaire et ménage), ainsi que les critères de correspondance. Un anniversaire qui ne concorde pas est signalé en orange. Pour chaque personne entrante, choisissez :
 
 - **Garder les deux** (par défaut) — ajoute la personne entrante comme nouvelle personne.
-- **Lier la personne existante** — utilise la personne et le ménage existants dans B1 au lieu d'en créer un nouveau. Ses dons, présences et autres dossiers sont rattachés à cette personne.
+- **Lier la personne existante** — utilise la personne et le ménage existants dans B1 au lieu d'en créer un nouveau. Ses dons, présences et autres dossiers sont rattachés à cette personne, et les nouveaux proches et contacts de récupération du fichier rejoignent le foyer de cette personne. Si des proches liés se trouvent dans des foyers B1 différents, choisissez celui à utiliser.
 - **Fusionner les champs vides** — lie comme **Lier la personne existante**, et complète aussi le téléphone, le courriel ou l'anniversaire de la personne existante lorsque B1 n'en a pas. Rien de déjà présent dans B1 n'est écrasé, et les valeurs des champs personnalisés ne sont pas modifiées.
 - **Ignorer et exclure les dossiers liés** — laisse la personne de côté, ainsi que ses dons et autres dossiers.
 
@@ -143,24 +148,25 @@ L'outil traite le transfert et affiche la progression de chaque étape :
 - Campus, services et horaires
 - Personnes
 - Photos
+- Notes
 - Groupes et membres de groupes
-- Dons
+- Dons, campagnes et engagements
 - Présence
 - Formulaires, questions, réponses et réponses aux formulaires
 - Champs personnalisés (si vous avez associé des colonnes de champs personnalisés)
-- Compression (uniquement pour les destinations en fichier zip)
+- Finalisation du fichier ou Compression (lorsque la destination est un fichier)
 
-Lorsque la destination est la **Base de données B1**, la carte de progression s'intitule **Progression de l'importation** et se termine par **Importation terminée !** (ou **Importation terminée avec des erreurs**). Pour les destinations en fichier zip, les mêmes messages utilisent le mot **Exportation**.
+Lorsque la destination est la **Base de données B1**, la carte de progression s'intitule **Progression de l'importation** et se termine par **Importation terminée !** (ou **Importation terminée avec des erreurs**). Pour les destinations en fichier, les mêmes messages utilisent le mot **Exportation**.
 
 :::info
-Lors de la restauration d'une **Archive ZIP B1**, les enregistrements qui renvoient à un élément absent du fichier sont ignorés au lieu d'interrompre l'importation : adhésions aux groupes de personnes ou de groupes absents du zip, présences pour des groupes ou des personnes supprimés, et liens entre des groupes et des horaires de service supprimés. Les sessions de présence qui n'étaient pas rattachées à un horaire de service sont tout de même restaurées. De même, lors d'une exportation, une photo qui ne peut pas être téléchargée ou lue est omise afin que l'étape **Photos** puisse se poursuivre.
+Lors de la restauration d'une **Sauvegarde B1** ou d'une **Archive ZIP B1**, les enregistrements qui renvoient à un élément absent du fichier sont ignorés au lieu d'interrompre l'importation : adhésions aux groupes de personnes ou de groupes absents du fichier, présences pour des groupes ou des personnes supprimés, et liens entre des groupes et des horaires de service supprimés. Les sessions de présence qui n'étaient pas rattachées à un horaire de service sont tout de même restaurées. De même, lors d'une exportation, une photo qui ne peut pas être téléchargée ou lue est omise afin que l'étape **Photos** puisse se poursuivre.
 :::
 
 Une fois un import dans la **Base de données B1** terminé, **Vérifier le transfert** compare ce qui se trouve maintenant dans B1 avec ce qui s'y trouvait auparavant et avec ce que vous avez sélectionné. Cliquez sur **Vérifier les nombres de la base de données** pour voir le nombre attendu et actuel pour chaque type d'enregistrement, ainsi que les totaux de dons par devise, année, donateur, fonds, lot et statut. Un résultat vert signifie que les nombres, les relations et les totaux de dons concordent ; sinon, examinez les différences avant de modifier autre chose. **Télécharger le rapport de comptage** enregistre la comparaison dans un fichier JSON ; il contient des identifiants d'enregistrements et des totaux de dons, gardez-le donc privé.
 
 **Activité récente sur ce navigateur** liste jusqu'à 20 transferts récents (format, heure et résultat). Ce n'est qu'un historique : il ne peut ni reprendre ni annuler un transfert.
 
-Si une étape échoue, le transfert s'arrête à cet endroit. Pour un import, le message indique que certains enregistrements ont peut-être été sauvegardés et quel lot vérifier. Consultez ce lot sous **Paramètres > Lots** dans B1 Admin, et annulez-le si nécessaire, avant de relancer l'import. Sinon, vous risqueriez d'importer des personnes ou des dons en double.
+Si une étape échoue, le transfert s'arrête à cet endroit. Pour un import, le message indique que certains enregistrements ont peut-être été sauvegardés et quel lot vérifier. Consultez ce lot sous **Paramètres > Lots** dans B1 Admin, et annulez-le si nécessaire, avant de relancer l'import. Sinon, vous risqueriez d'importer des personnes ou des dons en double. **Annuler l'importation** est aussi proposé à l'écran pour les enregistrements que B1 a confirmés avant l'échec.
 
 :::warning
 Ne fermez pas votre navigateur pendant le transfert. Attendez que toutes les étapes affichent la mention terminée.
@@ -221,7 +227,7 @@ Une fois le transfert terminé, prenez quelques minutes pour vérifier vos donn�
 
 1. Parcourez la page [Personnes](../people/adding-people.md) et contrôlez quelques fiches au hasard.
 2. Vérifiez que les noms, e-mails, numéros de téléphone et adresses sont correctement importés.
-3. Vérifiez que les liens entre les membres d'un même foyer sont intacts. Le rôle de chaque personne dans le foyer (Chef de famille, Conjoint, Enfant ou Autre) est repris lorsque la source en contient un : la colonne **householdRole** dans une archive ZIP B1, **Family Role** dans Breeze ou Tithe.ly, et **Family Position** dans CCB / Pushpay. Des rôles tels que « Head of Household », « Primary », « Wife » ou « Son » sont convertis en rôle B1 correspondant. Les importations Planning Center et CSV / Excel personnalisé ne comportent pas de colonne de rôle : les personnes concernées sont donc définies comme **Autre**. Vous pouvez modifier un rôle depuis le foyer de la personne sur la page [Personnes](../people/adding-people.md#managing-households).
+3. Vérifiez que les liens entre les membres d'un même foyer sont intacts. Le rôle de chaque personne dans le foyer (Chef de famille, Conjoint, Enfant ou Autre) est repris lorsque la source en contient un : une sauvegarde B1, la colonne **householdRole** dans une archive ZIP B1, **Family Role** dans Breeze ou Tithe.ly, **Family Position** dans CCB / Pushpay, et la colonne que vous associez à **Household Role** dans un fichier CSV / Excel personnalisé. Des rôles tels que « Head of Household », « Primary », « Wife » ou « Son » sont convertis en rôle B1 correspondant. Les personnes sans rôle dans le fichier sont définies comme **Autre**, sauf qu'un enfant marqué comme tel dans l'export reste un enfant ; vous pouvez modifier un rôle depuis le foyer de la personne sur la page [Personnes](../people/adding-people.md#managing-households).
 4. Vérifiez les groupes et les enregistrements de dons importés.
 
 Si vous constatez des problèmes, vous pouvez modifier les fiches individuelles depuis la page Personnes. Vous pouvez aussi relancer l'outil de transfert pour [exporter vos données](exporting-data.md) à titre de sauvegarde.

@@ -21,9 +21,10 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/` | JWT | People.View or Member | 교회의 모든 교인 목록 |
+| GET | `/` | JWT | People.View or Member | 교회의 모든 사람 목록. People.View나 People.Edit이 없는 호출자는 디렉터리 필드만 받음: `id`, `name`, `contactInfo`, `photo`, `photoUpdated`, `membershipStatus`, `householdId`, `householdRole`, `allowDirectMessages` |
 | GET | `/list?pageSize=` | JWT | People.View or Member | 알파벳 순서(성, 그다음 이름)의 교인 목록. `pageSize`는 반환할 최대 인원 수입니다. 생략하거나 `0`을 보내면 모든 교인을 반환합니다. People.View가 없는 호출자는 디렉터리 접근 권한이 필요하며 디렉터리 보기를 받습니다. 공개를 거부한 교인과 교회의 `directoryVisibility` 등급 밖에 있는 사람은 제외되고, 호출자가 볼 수 없는 연락처 필드는 제거됩니다 |
 | GET | `/:id` | JWT | People.View or own record | ID로 교인 가져오기(양식 제출 내역 포함) |
+| GET | `/:id/household` | JWT | People.View or Member | 디렉터리에 나열된 대로의 사람의 가구: `[{ id, name: { display }, photo, photoUpdated, membershipStatus, householdRole }]`. 사람이 가구가 없거나 디렉터리에 없으면 `[]` |
 | GET | `/ids?ids=` | JWT | People.View, Member, or People.ViewNames | 쉼표로 구분된 ID로 여러 교인 가져오기. People.View 없이 People.ViewNames만 있는 호출자는 기본 모델을 받으며, 공개를 거부한 교인은 제외됨(본인 제외) |
 | GET | `/basic?ids=` | JWT | — | 여러 교인의 기본 정보(이름만) 가져오기 |
 | GET | `/names?ids=` | JWT | Any church permission | 호출자가 이미 알고 있는 쉼표 구분 ID에 대해 `[{ id, name: { display, first, last }, photo }]`를 성, 그다음 이름 순으로 정렬해 반환. People.View가 없는 역할(헌금, 출석)도 교인에게 이름을 표시할 수 있음. 검색이나 디렉터리 필터는 없음 |
@@ -48,6 +49,8 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 | POST | `/household/:householdId` | JWT | People.Edit | 가구 구성원 배정 업데이트 |
 | POST | `/public/email` | Public | — | 교인에게 이메일 보내기. 본문: `{ churchId, personId, subject, body, appName }` |
 | POST | `/duplicates` | JWT | People.View or Member | 기록을 만들기 전 등에, 한 세트의 정보를 기존 교인과 비교. 본문: `{ email, phone, firstName, lastName, birthDate }`(모두 선택 사항). 이메일이 일치하거나, 집, 직장, 휴대폰 번호의 숫자가 같거나, 이름, 성, 생년월일이 같은 교인을 최대 25명 반환. 본문에 이메일도, 전화번호도, 완전한 이름과 생년월일도 없으면 `[]`를 반환. People.View가 없는 호출자는 `GET /list`와 같은 디렉터리 보기를 받음 |
+| POST | `/merge` | JWT | People.Edit, plus access to what moves | 두 기록을 병합. 본문: `{ winnerId, loserId, person? }`, 여기서 `person`은 유지할 필드 값을 담음. 그룹 구성원 자격, 출석, 헌금, 양식, 메모 등은 `winnerId`로 옮겨지고 `loserId`는 제거되며, 전부 아니면 전무(all or nothing). 호출자는 또한 그룹 구성원, 출석, 헌금에 대한 보기 권한, 양식 접근 권한, 제거되는 사람의 기록이 있는 곳에 대한 편집 권한이 있어야 하며, 그렇지 않으면 이유가 `error`에 담긴 `401`. `id`가 없거나, 둘이 같거나, `loserId`가 호출자 본인의 기록이면 `400`; 어느 한 사람이라도 찾을 수 없으면 `404`. `{ id, removedId, sharedLogin }`을 반환 |
+| POST | `/stationGuest` | Station key | Attendance.Checkin | 체크인 스테이션에서 기존 가구에 손님을 추가. 본문: `{ first, last, email, householdId }`. `{ id }`를 반환. 다른 종류의 자격 증명이면 `403`; 필드가 없거나 가구가 존재하지 않으면 `400` |
 | POST | `/familyMember` | JWT | People.EditSelf | 호출자 본인의 가구에 교인 추가. 본문: `{ first, last, prefix, mobilePhone, email, photo, householdRole }`. `first`만 필수(없으면 400). `last`는 호출자의 성, `householdRole`(`Head`, `Spouse`, `Child`, `Other` 중 하나)은 `Other`가 기본값. `photo`는 최대 5MB의 PNG 데이터 URL이며, 그 밖의 값은 무시됨. 교회에 디렉터리 승인 그룹(`directoryApprovalGroupId` 설정)이 있으면 403을 반환하고, 호출자에게 교인 기록이나 가구가 없으면 401을 반환. `person.created`를 보냄 |
 | POST | `/bulk-update` | JWT | People.Edit | 여러 교인에게 같은 값을 설정. 본문: `{ personIds, updates }`이며, `updates`에는 `membershipStatus`, `maritalStatus`, `gender`, `optedOut`, `campusId`, `grade`, `school`이 들어갈 수 있고 다른 키는 무시됨. `personIds`가 비어 있거나 `updates`에 위 키가 하나도 없으면 400을 반환하며, 교회에 없는 ID가 하나라도 있으면 404(`missingIds` 포함)를 반환하고 아무것도 변경하지 않음. `{ success, updatedIds, count, batchId }`를 반환하고 교인마다 `person.updated`를 보냄. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
 | POST | `/bulk-delete` | JWT | People.Edit | 여러 교인을 한 번에 삭제. 본문: `{ personIds }`. 목록이 비어 있으면 400을 반환하며, 교회에 없는 ID가 하나라도 있으면 404(`missingIds` 포함)를 반환하고 아무것도 삭제하지 않음. `{ success, deletedIds, count, batchId }`를 반환하고 교인마다 `person.destroyed`를 보냄. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
@@ -379,7 +382,7 @@ Authorization: Bearer <token>
 | GET | `/my?include=questions,answers` | JWT | — | 본인 범위: 로그인한 교인이 제출했거나 본인의 교인 기록과 연결된 독립형 양식 제출(교인 양식 제외)을 최신순으로 최대 50개 반환. 각 항목에는 `form.name`이 포함됨. 연결된 교인 기록은 `contentType`이 `person`이고 `contentId`가 본인의 교인 ID인 것(예: 관리자가 교인 정보를 바꾼 뒤)을 말함. `include`를 지정하면 각 양식의 질문과 제출의 답변을 붙임. 사용자가 교인과 연결되어 있지 않으면 `401` 반환. 교인 Me 페이지의 **My Forms** 섹션을 뒷받침 |
 | GET | `/group/:groupId` | JWT | Leader of the group | 그룹 리더를 위한 답변. 연결된 양식마다 한 항목, 등록 양식이 있는 그룹 행사마다 한 항목을 반환하며, 각각 `form`, `event`(`id`, `title`, `start`. 행사 항목에만 있음), `questions`, `submissions`(`answers`와 `personName`을 포함. 익명이면 `null`)를 가짐 |
 | GET | `/:id` | JWT | Forms.Admin, Forms.Edit, or view access | ID로 제출 가져오기. `?include=form,questions,answers`를 추가할 수 있음. 양식에 연결된 그룹의 리더와 행사 등록이 속한 그룹의 리더도 읽을 수 있음 |
-| GET | `/formId/:formId` | JWT | Form access (view) | 양식의 모든 제출 가져오기(양식, 질문, 답변 포함). 양식에 연결된 그룹의 리더는 보기 권한이 있음 |
+| GET | `/formId/:formId` | JWT | Form access (view) | 양식의 모든 제출 가져오기(양식, 질문, 답변, 그리고 `personName`: 제출이 관련된 사람 또는 제출한 사람, 알 수 없으면 null 포함). 양식에 연결된 그룹의 리더는 보기 권한이 있음 |
 | POST | `/` | JWT | — | 양식 답변 제출(제한된 양식과 제한되지 않은 양식을 처리하고 이메일 알림을 보냄). 양식에 `autoCreatePerson`이 있으면 이메일로 손님 교인을 찾거나 만들고 제출을 그 교인에게 연결함. 양식에 `groupId`도 있으면 그 교인을 그룹에 추가함. `followUpSubject`나 `followUpBody`가 설정되어 있으면 제출자에게 템플릿 후속 이메일을 보냄. 호출자가 양식을 관리할 수 없으면 `submittedBy`는 항상 로그인한 교인의 교인 기록으로 설정됨(익명 제출이면 비워 둠) |
 | POST | `/:id/person` | JWT | Form access | 제출을 교인에 연결하거나 연결을 해제. 본문: `{ personId }`. 교인 ID가 있으면(그 교인이 교회에 없으면 400) 제출의 `contentType`은 `person`, `contentId`는 그 교인의 ID가 됨. `null`이면 제출은 `contentType`이 `form`으로 돌아가고 `contentId`는 양식 ID가 되며, `submittedBy`는 지워짐. 어느 경우든 호출자는 `revisedBy`로 기록됨. 업데이트된 제출을 반환하며, 제출이 없으면 404 |
 | DELETE | `/:id` | JWT | Forms.Admin or Forms.Edit | 제출과 그 답변 삭제 |

@@ -38,7 +38,7 @@ Maglagay ng iPad o Android tablet sa iyong lobby o welcome area. Lalapit ang mga
 - **Auto-login** -- Pagkatapos ng unang pag-log in, naaalala ng app ang iyong sign-in at dumidiretso sa services screen sa mga susunod na pagbukas.
 - **Suporta sa maraming simbahan** -- Kung naka-link ang iyong account sa higit sa isang simbahan, maaari mong piliin kung alin ang gusto mong pag-check-in-an.
 - **Branding ng simbahan at idle screen** -- Ipinapakita ng app ang logo ng simbahan at mga kulay ng app, isang opsyonal na background image, at slideshow screensaver kapag walang gumagamit ang kiosk.
-- **Labindalawang wika** -- Sinusunod ng kiosk ang language setting ng tablet.
+- **Labing-anim na wika** -- Sinusunod ng kiosk ang language setting ng tablet.
 
 ## Mga Seksyon ng Dokumentasyon
 

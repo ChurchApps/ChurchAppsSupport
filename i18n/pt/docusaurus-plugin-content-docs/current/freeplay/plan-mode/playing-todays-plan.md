@@ -53,6 +53,7 @@ O FreePlay também baixa o plano atual em segundo plano toda vez que o aplicativ
 
 ## Se o plano não carregar
 
+- Se a TV já tiver uma escala salva, ela oferece essa com a nota **Não foi possível verificar uma escala mais recente. Esta é a que está salva nesta TV.**
 - **Não foi possível carregar o plano** com **Verifique se há um plano agendado para este tipo de plano** significa que o B1 Admin não tem um plano atual para esse tipo. Agende um e depois selecione **Tentar novamente**.
 - **Você está offline** (**O acesso à internet está indisponível no momento**) significa que a TV não consegue acessar a internet. Se o plano tiver sido baixado antes, pressione **Reproduzir conteúdo baixado** para reproduzi-lo mesmo assim. Veja [Solucionando problemas no FreePlay](../getting-started/troubleshooting.md#the-tv-says-youre-offline).
 

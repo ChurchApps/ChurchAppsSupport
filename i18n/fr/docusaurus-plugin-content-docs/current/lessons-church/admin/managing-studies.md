@@ -28,7 +28,7 @@ Une étude est une série de leçons connexes au sein d'un programme. Par exempl
    - **Live** -- **No** masque l'étude du site public ; **Yes** la publie.
    - **Order** -- Un nombre qui détermine sa position parmi les études du programme sur la page publique.
    - **Study Name** -- Obligatoire (par ex., « Le Bon Samaritain »).
-   - **URL Slug** -- Saisissez un slug (par ex., « the-good-samaritan ») et cliquez sur **Check**. Le slug est nettoyé et l'adresse complète de l'étude s'affiche. Vous devez vérifier le slug avant d'enregistrer ; pour le modifier plus tard, cliquez sur l'icône en forme de crayon à côté.
+   - **URL Slug** -- Saisissez un slug (par ex., « the-good-samaritan ») et cliquez sur **Check**. Le slug est nettoyé et l'adresse complète de l'étude s'affiche. Vous devez vérifier le slug avant d'enregistrer ; pour le modifier plus tard, cliquez sur l'icône en forme de crayon à côté. Si une autre étude utilise déjà ce slug, un avertissement l'indique ; modifiez le slug, ou appuyez de nouveau sur **Save** pour le conserver.
    - **One-Line Description** -- Le court résumé affiché sur les cartes d'étude.
    - **Description** -- La description complète affichée au-dessus des leçons sur la page de l'étude. Le Markdown est pris en charge.
    - **Video Embed URL** -- Adresse d'intégration facultative pour une bande-annonce.

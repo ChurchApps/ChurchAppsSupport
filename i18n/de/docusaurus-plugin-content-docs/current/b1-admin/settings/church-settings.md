@@ -71,9 +71,18 @@ Das Auswahlfeld **Zeitzone** im Bereich **Gemeindeinformationen** legt die Zeitz
 
 B1 verwendet diese Zeitzone für gemeindeweite Zeitangaben, etwa Veranstaltungserinnerungen und die Pläne auf Ihren [FreePlay](../../freeplay/scheduled-mode/scheduling-the-calendar.md)-Fernsehern. [Check-in-Zeitpläne](../attendance/setup.md#setting-a-check-in-schedule) werden zuerst nach der Zeitzone des [Standorts](./campuses.md) des Gottesdienstes berechnet und nur dann nach der Zeitzone der Gemeinde, wenn dem Standort keine zugewiesen ist. Liegen alle Ihre Standorte in einer Zeitzone, legen Sie sie sowohl für die Gemeinde als auch für jeden Standort fest.
 
+Die Zeitzone bestimmt auch, an welchem Tag Dinge stattfinden:
+
+- **Check-in** -- „heute“ an einem Kiosk oder in der B1.church-App ist das Datum, an dem der Gottesdienst stattfindet.
+- **Online-Gaben** -- eine Gabe wird nach dem Kalendertag datiert, an dem sie in der Zeitzone Ihrer Gemeinde gegeben wurde, sodass eine Gabe, die spät am 31. Dezember gegeben wird, in diesem Jahr zählt. Hat die Gemeinde keine Zeitzone, verwendet B1 die Zeitzone Ihres ersten Standorts und danach die US-amerikanische Ostküstenzeit.
+
+:::tip
+Wenn sich Ihre Gemeinde außerhalb Amerikas befindet, stellen Sie sicher, dass eine Zeitzone festgelegt ist. Ohne sie verwendet B1 UTC, um zu bestimmen, zu welchem Tag ein Check-in oder eine Online-Gabe gehört.
+:::
+
 ## Region (Datums- und Telefonformat) {#region-date-and-phone-format}
 
-Die Einstellung **Region** legt fest, wie Datums- und Zeitangaben in ganz B1 geschrieben werden. Standardmäßig verwenden Daten das US-amerikanische Format (zum Beispiel „Sep 28, 2026“ und „9/28/2026“). Gemeinden außerhalb der USA können auf ihr eigenes Format umstellen – wählen Sie zum Beispiel Englisch (Vereinigtes Königreich), erscheinen stattdessen „28 Sept 2026“ und „28/09/2026“.
+Die Einstellung **Region** legt fest, wie Datums- und Zeitangaben in ganz B1 geschrieben werden. Standardmäßig verwenden Daten das US-amerikanische Format (zum Beispiel „Sep 28, 2026“ und „9/28/2026“); solange Ihre Gemeinde keine Region auswählt, zeigt B1 Admin Mitarbeitenden mit niederländisch eingestelltem Browser niederländische Datumsangaben. Gemeinden außerhalb der USA können auf ihr eigenes Format umstellen – wählen Sie zum Beispiel Englisch (Vereinigtes Königreich), erscheinen stattdessen „28 Sept 2026“ und „28/09/2026“.
 
 1. Klicken Sie auf der Seite Einstellungen in der linken Liste auf **Region** und dann im Abschnitt **Region** auf **Bearbeiten**.
 2. Wählen Sie Ihre Region im Auswahlfeld **Region**. Jede Option zeigt ein Beispieldatum, damit Sie genau sehen, wie Daten aussehen werden. Zur Auswahl stehen Englisch (USA, Vereinigtes Königreich, Australien, Kanada), Deutsch (Deutschland), Französisch (Frankreich), Spanisch (Spanien, Mexiko), Portugiesisch (Brasilien), Niederländisch (Niederlande) und Ungarisch (Ungarn).

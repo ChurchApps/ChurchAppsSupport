@@ -33,10 +33,18 @@ In B1 Admin la registrazione delle donazioni avviene tramite il sistema dei Lott
 
 1. Nella pagina di dettaglio del lotto, il pannello di inserimento delle donazioni compare accanto all'elenco delle donazioni. Sotto **Seleziona persona o anonimo**, digita il nome del donatore nel campo di ricerca per trovarlo, oppure fai clic su **Anonimo**. (Facendo clic su **Aggiungi donazione** in cima alla pagina si scorre fino a questo pannello.)
 2. Dopo aver selezionato una persona, il modulo di inserimento mostra i campi **Data** (che parte dalla data del lotto), **Metodo** (Assegno, Contanti, Carta o In natura), **Fondo** (mostrato quando la tua chiesa ha più di un fondo), **Memo (stampato sulla ricevuta)**, **Note (interne)**, **Importo** e **Assegno n.** (oppure **Ultime 4 cifre** per le offerte con carta, oppure **Oggetto** per descrivere un'offerta in natura; le offerte in contanti non hanno un campo di dettaglio). Fai clic su **Cambia** accanto al nome del donatore per sceglierne un altro.
-3. Compila i dettagli e fai clic su **Aggiungi donazione** (oppure premi Invio). Se l'importo è vuoto o pari a zero, il modulo ti chiede di inserire un importo maggiore di zero invece di salvare.
+3. Compila i dettagli e fai clic su **Aggiungi donazione** (oppure premi Invio). Se l'importo è vuoto o pari a zero, il modulo ti chiede di inserire un importo maggiore di zero invece di salvare. L'unica eccezione è una [donazione in natura](#in-kind-gifts), che può essere salvata senza importo.
 4. La donazione viene aggiunta all'elenco e il modulo si azzera così puoi inserire la successiva. Data, metodo, fondo, memo e note restano come li hai impostati, quindi una pila di assegni simili richiede solo il donatore, l'importo e il numero dell'assegno.
 
 La prima offerta che inserisci parte dalla data del lotto. Se cambi la data, l'offerta successiva parte dalla data che hai usato, sia che la inserisca nel pannello di inserimento rapido sia nell'editor completo delle donazioni, finché non esci dal lotto.
+
+### Donazioni in natura senza importo {#in-kind-gifts}
+
+Quando qualcuno dona un oggetto invece di denaro, come un pianoforte o un'auto, non devi dargli un valore. Imposta il **Metodo** su **In natura**, descrivi la donazione nella casella **Oggetto** e lascia vuoto l'importo. Funziona nel pannello di inserimento, nell'editor completo delle donazioni e in **Registra una donazione**. Se sia l'oggetto sia l'importo sono vuoti, il modulo ti chiede di "Descrivi l'oggetto, oppure inserisci un importo."
+
+Nel [rendiconto del donatore](giving-statements.md#in-kind-gifts) la donazione viene stampata come "In natura - Pianoforte verticale" con un importo vuoto, e non aggiunge nulla ai suoi totali. Nelle tue liste di lotto e di donazioni compare come $0.00. Se inserisci un importo, la donazione viene registrata e totalizzata come qualsiasi altra.
+
+Per togliere una stima da una donazione già inserita, fai clic su **Modifica** sulla donazione, assicurati che la casella **Oggetto** sia compilata, svuota l'importo e fai clic su **Salva**.
 
 ### Aggiungere un donatore che non è ancora nel database
 
@@ -66,7 +74,7 @@ Se le tue donazioni sono già in un foglio di calcolo -- ad esempio un'esportazi
 
 1. Apri il lotto e fai clic su **Importa CSV** in cima alla pagina. (Il pulsante compare quando puoi modificare il lotto e la tua chiesa ha almeno un [fondo](funds.md).)
 2. Fai clic su **Scegli file CSV** e seleziona il tuo file. Il file deve avere una riga di intestazione, e le colonne possono essere in qualsiasi ordine:
-   - **Importo** (obbligatorio; funziona anche `Total`) -- I simboli di valuta e le virgole vengono ignorati, quindi `$1,250.00` va bene. L'importo deve essere maggiore di zero.
+   - **Importo** (obbligatorio; funziona anche `Total`) -- I simboli di valuta e le virgole vengono ignorati, quindi `$1,250.00` va bene. L'importo deve essere maggiore di zero, comprese le donazioni in natura.
    - **Data** -- Usa un formato come `2026-10-25` oppure `10/25/2026`. Se è vuota, viene usata la data del lotto.
    - **Fondo** -- Il nome del fondo, abbinato senza distinguere maiuscole e minuscole. Se è vuoto, viene usato il tuo primo fondo.
    - **Metodo** -- **Assegno**, **Contanti**, **Carta** o **In natura**. Se è vuoto, viene usato **Assegno**.
@@ -80,14 +88,14 @@ Se le tue donazioni sono già in un foglio di calcolo -- ad esempio un'esportazi
 4. Fai clic su **Importa** (il pulsante mostra quante righe verranno importate). Le donazioni vengono aggiunte al lotto.
 
 :::tip
-Dopo l'importazione, usa **Modifica** su qualsiasi donazione anonima per scegliere la persona giusta. La nota "Importato come:" ti indica chi il file diceva fosse il donatore.
+Dopo l'importazione, usa **Modifica** su qualsiasi donazione anonima per scegliere la persona giusta. La nota "Importato come:" ti indica chi il file diceva fosse il donatore. Scegliere la persona avvia anche l'[attivatore del flusso di lavoro](../serving/workflows.md#triggers) **Donazione · Creata** per quella donazione, cosa che una donazione anonima non può fare.
 :::
 
 ## Registrare un'offerta dalla scheda di una persona {#logging-a-gift-from-a-persons-record}
 
 Per registrare una singola offerta senza aprire un lotto, apri la scheda del donatore in **Persone** e fai clic su **Registra un'offerta** (nel riepilogo delle donazioni, oppure nella vista delle donazioni della persona).
 
-1. Imposta la **Data** e l'**Importo**.
+1. Imposta la **Data** e l'**Importo**. (Una [donazione in natura](#in-kind-gifts) può essere salvata senza importo.)
 2. Scegli il **Fondo** e il **Metodo** (Assegno, Contanti, Carta o In natura), e inserisci il **Numero assegno**, le **Ultime 4 cifre** o l'**Oggetto** (per le offerte in natura) se necessario.
 3. Facoltativamente aggiungi **Note**, poi fai clic su **Salva**.
 
@@ -97,9 +105,9 @@ L'offerta viene salvata nel lotto di quella data. Se non esiste ancora un lotto 
 
 A volte un singolo donatore dona a più di un fondo in un'unica transazione. Per gestire questo caso:
 
-1. Sotto il pannello di inserimento, fai clic sul link **editor completo delle donazioni** (oppure fai clic su **Modifica** sulla riga di una donazione esistente). Una nuova offerta parte dalla data del lotto, oppure dalla data dell'ultima offerta inserita se l'hai cambiata.
+1. Sotto il pannello di inserimento, fai clic sul link **editor completo delle donazioni** (oppure fai clic su **Modifica** sulla riga di una donazione esistente). Il donatore che hai scelto e tutto ciò che hai già scritto nel pannello di inserimento (importo, fondo, metodo, numero dell'assegno, memo e note) passano all'editor. Una nuova offerta parte dalla data del lotto, oppure dalla data dell'ultima offerta inserita se l'hai cambiata.
 2. Nell'editor completo, inserisci un importo e un fondo, poi fai clic su **Aggiungi altro** per aggiungere un altro fondo e un altro importo. Il totale viene calcolato dagli importi dei singoli fondi.
-3. Fai clic su **Salva**. Un'offerta senza importo in nessun fondo non viene salvata; l'editor chiede un importo maggiore di zero.
+3. Fai clic su **Salva**. Un'offerta senza importo in nessun fondo non viene salvata, a meno che non sia una [donazione in natura](#in-kind-gifts); l'editor chiede un importo maggiore di zero.
 
 :::info
 Dividere le donazioni tra più fondi è comune quando un donatore scrive un unico assegno destinato a più scopi, come il Fondo generale e le Missioni.
@@ -125,12 +133,14 @@ La maggior parte delle offerte non ha alcun badge: sono complete e vengono conte
 
 - **In sospeso** -- un'offerta bancaria (ACH) che Stripe sta ancora regolando. L'importo compare in arancione ed è già incluso nel totale del lotto. Diventa completa da sola quando il pagamento viene accreditato.
 - **Rimborsata** -- l'offerta è stata rimborsata tramite il gateway (vedi sotto) oppure il donatore ha vinto una contestazione su carta. L'importo è barrato e non viene conteggiato nel totale del lotto, nei totali dei fondi, nei report e nelle ricevute.
+- **Parzialmente rimborsata** -- una parte della donazione è stata rimborsata online. L'importo mostrato è quello che resta, ed è quello che contano totali ed estratti conto.
+- **Non riuscita** -- il gateway non è riuscito a incassare la donazione. Viene esclusa dai totali del lotto, dai subtotali dei fondi, dall'esportazione per QuickBooks e dal lotto stampato.
 
-Un addebito ricorrente che il gateway non è riuscito a riscuotere non compare affatto in un lotto; finisce in [Donazioni fallite](failed-gifts.md).
+Le donazioni non riuscite sono elencate anche in [Donazioni non riuscite](failed-gifts.md), dove puoi riprovarle.
 
 ## Rimborsare una donazione {#refunding-a-donation}
 
-Se un donatore è stato addebitato per errore o chiede la restituzione del denaro, puoi rimborsare una donazione completata direttamente dalla sua schermata di modifica, senza andare nella dashboard del tuo gateway di pagamento. I rimborsi tramite B1 Admin sono disponibili per **Stripe**; per gli altri fornitori, rimborsa il pagamento dalla dashboard del fornitore.
+Se un donatore è stato addebitato per errore o chiede la restituzione del denaro, puoi rimborsare una donazione completata direttamente dalla sua schermata di modifica, senza andare nella dashboard del tuo gateway di pagamento. I rimborsi tramite B1 Admin sono disponibili per **Stripe**; per gli altri fornitori, rimborsa il pagamento dalla dashboard del fornitore (vedi [Rimborsi effettuati nella dashboard del fornitore](#refunds-in-provider-dashboard)).
 
 1. Apri la donazione e fai clic su **Modifica**.
 2. Fai clic sul pulsante **Rimborsa** accanto a Elimina in fondo al modulo.
@@ -139,11 +149,24 @@ Se un donatore è stato addebitato per errore o chiede la restituzione del denar
 La donazione viene rimborsata integralmente tramite il gateway di pagamento originale e contrassegnata come **Rimborsata** negli elenchi delle donazioni. Se Stripe rifiuta il rimborso (ad esempio perché l'addebito era già stato rimborsato nella dashboard di Stripe), il messaggio del gateway compare in rosso in cima al modulo e l'offerta resta com'era.
 
 :::warning
-I rimborsi sono solo totali -- non c'è modo di rimborsare un importo parziale da B1 Admin. Inoltre il rimborso non può essere annullato una volta confermato.
+Il pulsante **Rimborsa** restituisce sempre tutto ciò che resta della donazione -- non c'è modo di rimborsare un importo parziale da B1 Admin. Per restituire solo una parte di una donazione, effettua il rimborso dalla dashboard del tuo fornitore. Un rimborso non può essere annullato una volta confermato.
 :::
 
 :::info
 Il pulsante **Rimborsa** compare solo alle persone con il permesso **Modifica donazioni**, e solo per le donazioni pagate online (che hanno una transazione sul gateway) e che sono ancora in stato **Completata**. Le donazioni inserite manualmente (contanti, assegno) non hanno una transazione sul gateway da rimborsare -- modificale o eliminale.
+:::
+
+### Rimborsi effettuati nella dashboard del fornitore {#refunds-in-provider-dashboard}
+
+Quando rimborsi una donazione dalla dashboard di **Stripe**, **PayPal** o **Paystack**, B1 aggiorna la donazione per te:
+
+- Un rimborso **totale** segna la donazione come **Rimborsata**.
+- Un rimborso **parziale** la segna come **Parzialmente rimborsata** e riduce l'importo a quello che resta. Se la donazione era ripartita tra più fondi, ciascun fondo viene ridotto della sua quota.
+
+:::info
+**PayPal:** se la tua chiesa ha collegato PayPal prima di dicembre 2026, apri le tue [impostazioni delle donazioni online](online-giving-setup.md) e fai clic su **Salva** una volta, così PayPal inizia a comunicare a B1 i rimborsi.
+
+**Kingdom Funding:** B1 viene informato solo quando un pagamento viene annullato prima del regolamento, e solo se l'evento `transaction.void.success` è attivato nel tuo portale commerciante. Inserisci a mano un rimborso effettuato dopo il regolamento modificando la donazione.
 :::
 
 ## Stampare una ricevuta per una singola offerta {#printing-a-receipt-for-one-gift}

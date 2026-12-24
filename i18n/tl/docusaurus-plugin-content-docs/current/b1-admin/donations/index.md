@@ -85,7 +85,7 @@ Kung bago ka sa donasyon sa B1 Admin, magsimula sa [pag-set up ng iyong mga fund
 - [Giving Statements](giving-statements.md) -- gumawa ng tax statement para sa mga donor
 - [Online Giving Setup](online-giving-setup.md) -- ikonekta ang Stripe, Kingdom Funding o Paystack
 - [Giving Settings Reference](giving-settings.md) -- bawat field sa ilalim ng Settings > Giving
-- [Failed Recurring Gifts](failed-gifts.md) -- subukang muli ang mga na-decline na paulit-ulit na singil at mag-follow up sa mga donor
+- [Failed Gifts](failed-gifts.md) -- subukang muli ang mga na-decline na paulit-ulit na singil at mag-follow up sa mga donor
 - [Multi-Currency Support](multi-currency.md) -- mga regalo at kabuuan sa higit sa isang currency
 - [Import Missing Gifts](stripe-import.md) -- mag-import ng mga online na transaksyon
 - [Donation Reports](donation-reports.md) -- tingnan at i-filter ang mga buod ng donasyon

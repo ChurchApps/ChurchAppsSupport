@@ -45,6 +45,7 @@ Si le poste redémarre, reconnectez-vous, connectez-vous sur la même tablette a
 L'écran d'accueil indique ce qu'il fait : **Initialisation...**, **Recherche de mises à jour...**, **Téléchargement de la mise à jour...**, **Connexion...** et **Chargement des données de l'église...**.
 
 - L'application vérifie à chaque démarrage s'il existe une mise à jour à distance et l'installe avant de continuer. Si la vérification échoue (par exemple, faute de connexion), elle poursuit avec la version déjà installée.
+- Si la tablette démarre avant que le Wi-Fi soit prêt, elle affiche **Connexion impossible. Nouvelle tentative...** et réessaie toutes les 5 secondes. Elle conserve sa connexion et sa configuration de poste ; vous n'avez donc rien d'autre à faire qu'attendre.
 - Si la connexion enregistrée n'est plus valide, la borne revient à l'[écran de connexion](./logging-in.md).
 
 ## Messages affichés sur la borne et que faire

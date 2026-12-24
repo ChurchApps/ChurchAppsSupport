@@ -28,7 +28,7 @@ Uno studio è una serie di lezioni correlate all'interno di un programma. Ad ese
    - **Live** -- **No** nasconde lo studio dal sito pubblico; **Sì** lo pubblica.
    - **Ordine** -- Un numero che controlla la posizione dello studio tra quelli del programma nella pagina pubblica.
    - **Nome dello studio** -- Obbligatorio (ad es. "Il buon samaritano").
-   - **Slug dell'URL** -- Scrivi uno slug (ad es. "the-good-samaritan") e clicca su **Verifica**. Lo slug viene ripulito e viene mostrato l'indirizzo completo dello studio. Devi verificare lo slug prima di salvare; per cambiarlo in seguito, clicca sull'icona della matita accanto ad esso.
+   - **Slug dell'URL** -- Scrivi uno slug (ad es. "the-good-samaritan") e clicca su **Verifica**. Lo slug viene ripulito e viene mostrato l'indirizzo completo dello studio. Devi verificare lo slug prima di salvare; per cambiarlo in seguito, clicca sull'icona della matita accanto ad esso. Se un altro studio usa già lo slug, un avviso ne indica il nome; cambia lo slug, oppure premi di nuovo **Salva** per mantenerlo.
    - **Descrizione breve** -- Il breve riassunto mostrato sulle schede degli studi.
    - **Descrizione** -- La descrizione completa mostrata sopra le lezioni nella pagina dello studio. È supportato il Markdown.
    - **URL del video di anteprima** -- Indirizzo di incorporamento facoltativo del trailer.

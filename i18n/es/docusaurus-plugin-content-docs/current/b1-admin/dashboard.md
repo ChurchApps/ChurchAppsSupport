@@ -66,7 +66,7 @@ La tarjeta se oculta cuando no hay nada pendiente.
 
 En la parte inferior de la página:
 
-- **Mis tareas** enumera hasta cuatro [tareas](./serving/tasks.md) abiertas asignadas a usted; haga clic en una para abrirla. Haga clic en **Añadir tarea** para crear una tarea aquí mismo (elija a quién se refiere y a quién se asigna, luego introduzca un título, fecha límite y notas), o en **Todas las tareas** para abrir **Servicio > Mi trabajo**.
+- **Mis tareas** enumera hasta cuatro [tareas](./serving/tasks.md) abiertas asignadas a usted o a sus grupos, con la fecha límite más próxima primero y cada fecha de vencimiento; haga clic en una para abrirla. Haga clic en **Añadir tarea** para crear una tarea aquí mismo (elija a quién se refiere y a quién se asigna, luego introduzca un título, fecha límite y notas), o en **Todas las tareas** para abrir **Servicio > Mi trabajo**.
 - **Mis grupos** enumera los grupos a los que pertenece; haga clic en uno para abrirlo. Si puede administrar grupos o ver personas, **Todos los grupos** abre la lista completa de [Grupos](./groups/index.md).
 
 ## Acciones rápidas {#quick-actions}

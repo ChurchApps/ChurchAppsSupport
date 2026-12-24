@@ -33,7 +33,7 @@ Ikke alle leksjoner inkluderer alle disse. De tilgjengelige materialene avhenger
 ## Hvor du finner nedlastinger
 
 1. Åpne leksjonen og velg **Venue** for rommet ditt.
-2. I sidemenyen finner du overskriften **Downloads**. Hver oppføring er en pakke (en zip-fil, for eksempel «Lesson 1 Media» eller «Printables») eller en video, med et nedlastingsikon.
+2. I sidemenyen finner du overskriften **Downloads**. Hver oppføring er en pakke (en zip-fil, for eksempel «Lesson 1 Media» eller «Printables») eller en video, med et nedlastingsikon. Pakker viser filstørrelsen sin.
 3. Klikk på en oppføring for å laste den ned. Pakk ut pakkene for å få tilgang til de enkelte filene.
 
 Listen omfatter filene som den leksjonen faktisk bruker. Leverandører knytter noen pakker til en hel studie eller et helt program, og de vises under hver leksjon som bruker dem, så du finner ikke et eget nedlastingsområde på program- eller studiesidene.

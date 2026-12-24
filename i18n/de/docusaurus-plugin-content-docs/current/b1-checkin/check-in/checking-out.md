@@ -15,7 +15,7 @@ Auschecken schließt die Schleife beim Kinder-Check-In: Ein Elternteil zeigt den
 <h4>Bevor Sie beginnen</h4>
 
 - Auschecken ist an Stationen verfügbar, die in den Kiosk-[Admin-Einstellungen](../getting-started/admin-settings.md#self-service-and-manned-stations) auf den Modus **Assisted Check-in** oder **Checkout** eingestellt sind
-- Kinder müssen heute [eingecheckt](./completing-checkin.md) worden sein. Ein gedrucktes Abhol-Label mit dem Sicherheitscode ist der übliche Weg, aber das Personal kann die Familie auch über Name oder Telefonnummer finden
+- Kinder müssen heute [eingecheckt](./completing-checkin.md) worden sein oder, bei einer Veranstaltung, die über Mitternacht hinausgeht, innerhalb der letzten 12 Stunden. Ein gedrucktes Abhol-Label mit dem Sicherheitscode ist der übliche Weg, aber das Personal kann die Familie auch über Name oder Telefonnummer finden
 
 </div>
 
@@ -32,7 +32,7 @@ Hat ein Elternteil das Abhol-Label verloren oder ohne Ausdruck eingecheckt, kann
 
 1. Tippen Sie auf dem Bildschirm **Check Out** auf **Search by name**.
 2. Geben Sie mindestens 2 Buchstaben des Nachnamens der Familie ein und tippen Sie auf **Search**. Möchten Sie stattdessen eine Telefonnummer verwenden, tippen Sie auf **Use phone number** und geben Sie mindestens 4 Ziffern ein.
-3. Tippen Sie in den Ergebnissen auf eine Person. Das Kiosk findet alle Mitglieder des Haushalts dieser Person, die heute eingecheckt und noch nicht ausgecheckt sind.
+3. Tippen Sie in den Ergebnissen auf eine Person. Der Kiosk findet alle Mitglieder des Haushalts dieser Person, die eingecheckt und noch nicht ausgecheckt sind.
 
 Ist niemand im Haushalt eingecheckt, zeigt das Kiosk **No one in this household is checked in right now.** Tippen Sie auf **New search**, um es erneut zu versuchen, oder auf **Enter code instead**, um zurück zum Code-Zahlenblock zu gehen.
 
@@ -54,9 +54,10 @@ Der Auschecken-Bildschirm fragt, wer die Kinder abholt:
 
 - **Vertrauenswürdige Abholpersonen** für den Haushalt erscheinen als antippbare Karten mit Foto und Beziehung -- tippen Sie auf die Person, die vor Ihnen steht.
 - **Haushalts-Erwachsene** erscheinen auch in einem Foto-Raster.
+- Personen, die als **Not Authorized** gekennzeichnet sind, werden in keiner der beiden Listen angeboten.
 - **Other** ermöglicht es Ihnen, einen Namen (mindestens 2 Zeichen) für jemanden einzugeben, der nicht auf der Liste steht, und dann auf **Check Out** zu tippen.
 
-Stimmt ein eingegebener Name mit jemandem überein, der für diesen Haushalt als **Not Authorized** gekennzeichnet ist – der Abgleich ist nachsichtig bei Groß- und Kleinschreibung, Wortreihenfolge und kleinen Tippfehlern –, blockiert das Kiosk das Auschecken mit der Warnung **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Ein Mitarbeiter kann **Override** wählen, um trotzdem fortzufahren. Die Anwesenheitsaufzeichnung zeigt die abholende Person dann als „OVERRIDE: “ gefolgt vom eingegebenen Namen und der ID der Station oder des Mitarbeiterkontos, die oder das sie erfasst hat, sodass die Ausnahme später sichtbar bleibt. Eine gemeinsam genutzte Station kann nicht erkennen, welcher Helfer sie gerade bedient hat; folgen Sie daher dem Verfahren Ihrer Kirche, um festzuhalten, wer eine Überschreibung genehmigt hat.
+Stimmt ein eingegebener Name mit jemandem überein, der für diesen Haushalt als **Not Authorized** gekennzeichnet ist – der Abgleich ist nachsichtig bei Groß- und Kleinschreibung, Wortreihenfolge und kleinen Tippfehlern und funktioniert mit jedem Alphabet, solange beide Namen im selben geschrieben sind –, blockiert der Kiosk das Auschecken mit der Warnung **Not authorized for pickup**: *Rick Sanders is flagged as not authorized for pickup. Follow your child-safety procedure.* Eine Person aus dem Team kann **Override** wählen, um trotzdem fortzufahren. Die Anwesenheitsaufzeichnung zeigt die abholende Person dann als „OVERRIDE: “ gefolgt vom eingegebenen Namen und der ID der Station oder des Mitarbeiterkontos, über das sie erfasst wurde, sodass die Ausnahme später sichtbar bleibt. Eine gemeinsam genutzte Station kann nicht erkennen, welcher Helfer sie gerade bedient hat; folgen Sie daher dem Verfahren Ihrer Kirche, um festzuhalten, wer eine Überschreibung genehmigt hat.
 
 Wenn Sie eine abholende Person antippen (oder unter **Other** einen Namen eingeben und auf **Check Out** tippen), öffnet sich **Confirm pickup**. Dieses Fenster listet die ausgewählten Kinder und *Picking up — Name* auf (*Override • Picking up — Name* nach einer Überschreibung). Gleichen Sie die Namen mit der Person vor Ihnen ab und tippen Sie dann auf **Confirm checkout**, oder auf **Cancel**, um zurückzugehen. Das Kiosk zeigt **Checked out successfully** an und kehrt zu seinem Startbildschirm zurück: dem Suchbildschirm an einer Station im Modus Assisted Check-in oder dem Code-Tastenfeld an einer Checkout-Station. Die Auscheckzeit und der Name der abholenden Person werden bei der Anwesenheitsaufzeichnung jedes Kindes gespeichert; Mitarbeitende sehen sie in B1 Admin als **Ausgecheckt** und **Abgeholt von**. Siehe [Check-in-Details](../../b1-admin/attendance/recording-attendance.md#check-in-details).
 

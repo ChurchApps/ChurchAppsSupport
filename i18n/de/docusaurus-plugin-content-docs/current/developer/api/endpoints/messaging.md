@@ -333,7 +333,8 @@ Verwaltet SMS-Texting-Anbieter, den Versand von Gruppennachrichten per SMS und d
 | GET | `/sent` | JWT | `texting.send` | Lädt alle versendeten SMS-Datensätze der Gemeinde |
 | GET | `/sent/:id/details` | JWT | `texting.send` | Lädt eine versendete SMS mit Zustellprotokollen je Empfänger |
 | POST | `/providers` | JWT | `texting.send` | Speichert Texting-Anbieter (Stapel). Verschlüsselt API-Zugangsdaten |
-| POST | `/send` | JWT | `texting.send` | Sendet eine SMS an die berechtigten Mitglieder einer Gruppe oder an bestimmte Personen. Body: `{ groupId, message }` oder `{ personIds, message }` (`groupId` wird verwendet, wenn beides gesendet wird). Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst. `400`, wenn der Body unvollständig ist, die Gemeinde keinen aktivierten Texting-Anbieter hat, keine berechtigten Empfänger vorhanden sind oder jeder Versand wegen fehlender Guthaben scheitert (`{ error: "insufficient_credits" }`) |
+| POST | `/send` | JWT | `texting.send` | Eine SMS an die berechtigten Mitglieder einer Gruppe oder an bestimmte Personen senden. Body: `{ groupId, message }` oder `{ personIds, message }` (`groupId` wird verwendet, wenn beides gesendet wird). Platzhalterfelder (`{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{churchName}}`) werden pro Empfänger aufgelöst. Dauert der Versand länger als etwa 10 Sekunden, läuft er im Hintergrund weiter (siehe [Versände, die länger dauern](#sends-that-take-longer)). `400`, wenn der Body unvollständig ist, die Gemeinde keinen aktivierten Texting-Anbieter hat, keine berechtigten Empfänger vorhanden sind oder jeder Versand wegen fehlender Guthaben scheitert (`{ error: "insufficient_credits" }`) |
+| GET | `/send/:jobId` | JWT | `texting.send` | Fortschritt einer Gruppen-SMS, in derselben Form wie die Antwort von `/send`. `404` bei einem unbekannten Auftrag |
 | POST | `/sendPerson` | JWT | `texting.send` | Sendet eine SMS an eine einzelne Person. Body: `{ personId, message, personName? }`. Die Nachricht geht an die Mobilnummer im Datensatz der Person; eine `phoneNumber` im Body wird ignoriert. Platzhalterfelder werden aufgelöst, und der aufgelöste Text wird protokolliert. Gibt `{ recipientCount, successCount, failCount }` zurück, dazu `error` (weiterhin `200`), wenn der Anbieter den Versand nicht ausführt. `404`, wenn die Person nicht gefunden wird; `400`, wenn `personId` oder `message` fehlt, die Person keine Mobilnummer hat oder sich von Textnachrichten abgemeldet hat, die Gemeinde keinen aktivierten Texting-Anbieter hat oder kein Guthaben mehr vorhanden ist (`{ error: "insufficient_credits" }`) |
 | DELETE | `/providers/:id` | JWT | `texting.send` | Löscht einen Texting-Anbieter |
 
@@ -345,20 +346,30 @@ Authorization: Bearer <token>
 
 {
   "groupId": "group-123",
-  "message": "Reminder: Service starts at 10 AM this Sunday!"
+  "message": "Reminder: Service starts at 10 AM this Sunday!",
+  "sendKey": "9b2f6c1e-4d0a-4a57-8f3e-1c7d5b2a6e90"
 }
 ```
 
 ```json
 {
+  "jobId": "aB3dE5fG7hJ",
+  "finished": true,
   "totalMembers": 50,
   "recipientCount": 42,
   "successCount": 40,
   "failCount": 2,
+  "pendingCount": 0,
   "optedOutCount": 5,
   "noPhoneCount": 3
 }
 ```
+
+### Versände, die länger dauern {#sends-that-take-longer}
+
+Dies gilt für `POST /messaging/texting/send` und `POST /messaging/emailTemplates/send`. Die Anfrage sendet etwa 10 Sekunden lang und antwortet dann. Ist `finished` `false`, warten noch `pendingCount` Personen, und ein Timer von einer Minute versendet den Rest. Den Fortschritt über `GET /send/:jobId` unter demselben Basispfad abfragen. Nicht erneut `/send` aufrufen.
+
+Einen `sendKey` übergeben (16 bis 64 Buchstaben, Ziffern, `-` oder `_`), der für jede Nachricht neu ist, damit Wiederholungen sicher sind. Eine zweite Anfrage mit demselben Schlüssel liefert den Fortschritt des ersten Auftrags zurück, statt erneut zu senden.
 
 ## E-Mail-Vorlagen {#email-templates}
 
@@ -373,10 +384,11 @@ Verwaltet wiederverwendbare E-Mail-Vorlagen und das Versenden vorlagenbasierter 
 | GET | `/mergeFields` | JWT | — | Listet die Platzhalterfelder auf, die eine Vorlage verwenden kann: `[{ key, label }]`, zum Beispiel `{ key: "{{firstName}}", label: "Vorname" }` |
 | GET | `/sendStatus` | JWT | `groupMembers.edit` or `tasks.admin` | Der E-Mail-Status der Gruppen der Gemeinde: `{ approved, paused, remaining, requested }`. Der Dialog E-Mail senden im B1Admin und die Workflow-Aktion **E-Mail senden** nutzen ihn, um zu warnen, wenn keine E-Mails versendet werden |
 | POST | `/requestApproval` | JWT | `groupMembers.edit` | Bittet den Support, die Gemeinde für Gruppen-E-Mails freizuschalten (höchstens einmal pro Gemeinde und Woche) |
-| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Zeigt die E-Mail-Zustellung für eine Gruppe in der Vorschau (Anzahl berechtigter Empfänger, Mitglieder ohne E-Mail) |
-| POST | `/preview` | JWT | `groupMembers.edit` | Zeigt die E-Mail-Zustellung an bestimmte Personen in der Vorschau. Body: `{ personIds }`. Liefert `{ totalMembers, eligibleCount, noEmailCount }`. Es wird nichts gesendet |
+| GET | `/preview/:groupId` | JWT | `groupMembers.edit` | Vorschau der E-Mail-Zustellung für eine Gruppe (Anzahl berechtigter Empfänger, Mitglieder ohne E-Mail sowie `optedOutCount`, Mitglieder, die sich von der Gruppen-E-Mail abgemeldet haben) |
+| POST | `/preview` | JWT | `groupMembers.edit` | Vorschau der E-Mail-Zustellung an bestimmte Personen. Body: `{ personIds }`. Liefert `{ totalMembers, eligibleCount, optedOutCount, noEmailCount }`. Es wird nichts gesendet |
 | POST | `/` | JWT | `groupMembers.edit` | Erstellt oder aktualisiert E-Mail-Vorlagen (Stapel) |
-| POST | `/send` | JWT | `groupMembers.edit` | Sendet eine vorlagenbasierte E-Mail an die Mitglieder einer Gruppe oder an bestimmte Personen. Body: `{ subject, htmlContent, groupId }` oder `{ subject, htmlContent, personIds }` (`groupId` wird verwendet, wenn beides gesendet wird), dazu optional `sendCopy`, um dem Absender eine Kopie zu senden; die Antwort enthält dann `copySent` (true oder false), sobald mindestens eine E-Mail versendet wurde. `400`, wenn `subject` oder `htmlContent` fehlt, weder `groupId` noch `personIds` gesendet wird oder kein Empfänger eine E-Mail-Adresse hat. `403` mit `code: "emailNotApproved"`, wenn die Gemeinde für Gruppen-E-Mails nicht freigeschaltet ist. `429` mit `code: "emailPaused"`, wenn Gruppen-E-Mails für die Gemeinde pausiert sind, und `429`, wenn der Versand das aktuelle Sendelimit der Gemeinde überschreiten würde |
+| POST | `/send` | JWT | `groupMembers.edit` | Eine vorlagenbasierte E-Mail an die Mitglieder einer Gruppe oder an bestimmte Personen senden. Body: `{ subject, htmlContent, groupId }` oder `{ subject, htmlContent, personIds }` (`groupId` wird verwendet, wenn beides gesendet wird), dazu optional `sendCopy`, um dem Absender eine Kopie zu senden; die Antwort enthält dann `copySent` (true oder false), sobald mindestens eine E-Mail versendet wurde. `400`, wenn `subject` oder `htmlContent` fehlt, weder `groupId` noch `personIds` gesendet wird, kein Empfänger eine E-Mail-Adresse hat oder alle Empfänger mit einer Adresse sich von der Gruppen-E-Mail abgemeldet haben. Dauert der Versand länger als etwa 10 Sekunden, läuft er im Hintergrund weiter (siehe [Versände, die länger dauern](#sends-that-take-longer)). `403` mit `code: "emailNotApproved"`, wenn die Gemeinde für Gruppen-E-Mails nicht freigeschaltet ist. `429` mit `code: "emailPaused"`, wenn Gruppen-E-Mails für die Gemeinde pausiert sind, und `429`, wenn der Versand das aktuelle Sendelimit der Gemeinde überschreiten würde |
+| GET | `/send/:jobId` | JWT | `groupMembers.edit` | Fortschritt einer Gruppen-E-Mail, in derselben Form wie die Antwort von `/send`. `404` bei einem unbekannten Auftrag |
 | DELETE | `/:churchId/:id` | JWT | `groupMembers.edit` | Löscht eine E-Mail-Vorlage. Das Segment `churchId` ist im Pfad erforderlich, wird aber nicht verwendet: Die Vorlage wird aus der eigenen Gemeinde des Aufrufers gelöscht |
 
 ### Beispiel: E-Mail an eine Gruppe senden {#example-send-email-to-group}
@@ -394,15 +406,30 @@ Authorization: Bearer <token>
 
 ```json
 {
+  "jobId": "kL9mN2pQ4rS",
+  "finished": true,
   "totalMembers": 50,
-  "recipientCount": 45,
-  "successCount": 44,
+  "recipientCount": 43,
+  "successCount": 42,
   "failCount": 1,
+  "pendingCount": 0,
+  "optedOutCount": 2,
   "noEmailCount": 5
 }
 ```
 
 **Unterstützte Platzhalterfelder:** `{{firstName}}`, `{{lastName}}`, `{{displayName}}`, `{{email}}`, `{{churchName}}`
+
+## Abmeldung {#unsubscribe}
+
+Basispfad: `/messaging/unsubscribe`
+
+Die Seiten hinter dem Link **Unsubscribe** in Gruppen-E-Mails. Das signierte Token im Pfad ist die Autorisierung und läuft nicht ab. Geändert wird nur die Einstellung **Group Email** des Empfängers sowie die aller Personen der Gemeinde, die dieselbe E-Mail-Adresse teilen.
+
+| Methode | Pfad | Auth | Berechtigung | Beschreibung |
+|--------|------|------|------------|-------------|
+| GET | `/:churchId/:personId/:token` | Public | — | Eine HTML-Seite, auf der die Person die Abmeldung bestätigen soll. Ändert nichts, weil Mail-Scanner jeden Link öffnen. `400` bei einem ungültigen Token |
+| POST | `/:churchId/:personId/:token` | Public | — | Abmelden oder mit `?action=subscribe` wieder anmelden. Gibt eine HTML-Seite zurück. Mail-Apps rufen dies für ihre eigene Ein-Klick-Schaltfläche **Unsubscribe** auf (RFC 8058) |
 
 ## Gesperrte IP-Adressen {#blocked-ips}
 

@@ -15,7 +15,7 @@ description: "在 B1 Admin 中审阅待处理的房间和资源预订申请，�
 <h4>开始之前</h4>
 
 - 在[房间与资源](./rooms-resources.md)中为房间或资源配置**审批小组（Approval Group）**
-- 你需要 **Edit Content** 权限，或 **Resolve Calendar Conflicts & Approvals** 权限（两者均位于[角色与权限](../settings/roles-permissions.md)的 **Content** 部分）。若没有 **Edit Content** 权限，则不会显示 **Calendars** 菜单——此时可改从**仪表板**中的待审批链接或审批电子邮件打开审批页面。
+- 你需要 **Edit Content** 权限，或 **Resolve Calendar Conflicts & Approvals** 权限（两者均位于[角色与权限](../settings/roles-permissions.md)的 **Content** 部分）。若没有 **Edit Content** 权限，**Calendars** 菜单将仅显示您的角色可以打开的页面，例如 **Approvals**。
 
 </div>
 

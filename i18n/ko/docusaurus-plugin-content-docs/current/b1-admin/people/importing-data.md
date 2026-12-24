@@ -13,7 +13,7 @@ B1 Transfer 도구를 사용하면 기존 데이터를 B1으로 쉽게 가져올
 
 ## 교육 영상
 
-<YouTube id="SpPE8bkLFM8" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
+<YouTube id="5oxL7aHosrw" title="Importing Your People Database in B1" next="Searching People and Building Lists in B1" nextUrl="/docs/b1-admin/people/searching-people" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>
@@ -37,10 +37,11 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 
 ## 1단계 - 원본 선택
 
-데이터가 어디에서 오는지 선택합니다. 일곱 가지 옵션이 있습니다.
+데이터가 어디에서 오는지 선택합니다. 여덟 가지 옵션이 있습니다.
 
 - **B1 Database** — 기존 B1 교회에서 데이터를 직접 가져옵니다. 백업을 만들거나 데이터를 다른 형식으로 변환할 때 유용합니다. 이 옵션을 사용하려면 로그인해야 합니다.
-- **B1 Import Zip** — B1 고유 형식의 zip 파일입니다. 주로 이전 B1 내보내기를 복원할 때 사용합니다. B1 Export Zip을 **B1 Database**에 다시 불러오면 내보내기에 포함된 모든 내용이 복원됩니다([설정에서 데이터 내보내기](./exporting-data.md#full-data-export-from-settings) 참고). 파일을 읽을 수 없으면 처음부터 다시 시작하지 않고 도구가 오류를 표시합니다.
+- **B1 Backup** — B1 Backup 내보내기에서 만든 `.sqlite` 파일입니다. **B1 Database**에 불러오면 정기 헌금을 제외하고 백업에 든 내용이 복원됩니다([백업에 들어 있는 내용](./exporting-data.md#b1-backup-contents) 참고). 파일이 손상되었거나 B1 백업이 아니면 도구가 그 사실을 알리고 아무것도 가져오지 않습니다.
+- **B1 Import Zip** — B1의 이전 형식으로 된 CSV 파일의 zip입니다. 백업이 2026년 12월 23일에 단일 `.sqlite` 파일이 되기 전에 만든 내보내기를 복원할 때 사용하세요. 이 zip에는 메모, 캠페인, 약정, 정기 헌금이 없습니다.
 - **Breeze Import Zip** — Breeze ChMS에서 내보낸 파일이 들어 있는 zip 파일입니다.
 - **Planning Center Zip** — Planning Center에서 내보낸 zip 또는 CSV 파일입니다.
 - **Custom CSV / Excel** — 사람 데이터가 들어 있는 모든 CSV 또는 Excel 파일입니다. 업로드 후에는 가져오기를 진행하기 전에 열을 B1 필드에 매핑해야 합니다.
@@ -63,6 +64,8 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - Email, Home Phone, Mobile Phone, Work Phone
 - Address Line 1, Address Line 2, City, State, Zip Code
 - Birth Date, Anniversary, Gender, Marital Status, Membership Status
+- 가구 역할(Head, Spouse, Child), Grade
+- 이름표 메모 — 이름표에 인쇄되는 알레르기 및 기타 짧은 메모로, 최대 20자입니다. 이보다 긴 메모는 잘리며, 미리 보기에서 경고가 표시되고 남을 내용이 나타납니다
 - Household/Family Name — 값이 같은 사람들은 하나의 가구로 묶입니다. 가족을 함께 유지하려면 이 열을 매핑하세요. 성이 같은 것만으로는 충분하지 않으며, 값이 없는 사람은 각자 자신의 가구를 갖게 됩니다
 - Group Name — 이름으로 사람을 그룹에 배정합니다
 - **Custom Field (match by name)** — 열의 값을 교회의 [사용자 지정 사람 필드](../settings/custom-fields.md) 중 하나에 저장합니다. **B1 field name** 상자가 나타나며, 열 제목으로 채워져 있습니다. B1에 있는 필드 이름과 정확히 같도록 수정하세요(대소문자는 상관없습니다).
@@ -90,7 +93,7 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - **Donations** — 배치, 펀드, 기부자, 금액을 보여 줍니다.
 - **Forms** — 양식 이름과 내용 유형을 보여 줍니다.
 
-탭 위에는 도구가 읽은 **People**, **Households**, **Groups**, **Gifts**, **Attendance**, **Forms** 개수가 표시되며, 일련의 검사를 실행합니다. 초록색 상자는 이전을 막는 항목이 없다는 뜻이며, 노란색 상자는 주의가 필요한 검사 항목(예: 파일에 헌금자가 없는 헌금)과 중복으로 보이는 사람의 수를 나열합니다. 파일에 헌금이 있다면 **Giving summary**에 통화별 합계가 표시되어 기존 시스템과 비교할 수 있습니다.
+탭 위에는 도구가 읽은 **People**, **Households**, **Groups**, **Gifts**, **Attendance**, **Forms** 개수가 표시되며, 일련의 검사를 실행합니다. 초록색 상자는 이전을 막는 항목이 없다는 뜻이며, 노란색 상자는 주의가 필요한 검사 항목(예: 파일에 헌금자가 없는 헌금)과 중복으로 보이는 사람의 수를 나열합니다. B1이 저장하지 않을 데이터가 들어 있는 열도 함께 표시되므로 원본 파일을 보관하세요. 파일에 헌금이 있다면 **Giving summary**에 통화별 합계가 표시되어 기존 시스템과 비교할 수 있습니다.
 
 파일을 수정하지 않고 문제를 고치려면 **Review and repair records**를 여세요. 여기서 하는 변경은 이번 이전에만 적용됩니다:
 
@@ -101,7 +104,9 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 - 헌금자가 파일에 없는 헌금은 **Assign all gifts for missing donor** 아래에서 사람을 골라 그 헌금을 그 사람에게 배정할 수 있습니다.
 - **Reset review edits**는 위의 모든 변경을 되돌립니다.
 
-데이터가 이전 과정에서 손실되지 않는지 확인하려면 **Test B1 archive**를 클릭하세요. 도구가 브라우저에서 B1 zip 파일을 만들고 다시 읽어 들인 뒤, 개수나 헌금 합계의 차이를 보고합니다. 그 zip을 보관하려면 **Download test archive**를 클릭하세요.
+매우 큰 교회의 경우 각 탭에는 기록의 앞부분만 나열됩니다. 그래도 전체 기록이 이전에 포함됩니다.
+
+데이터가 이전 과정에서 손실되지 않는지 확인하려면 **Test B1 backup**을 클릭하세요. 도구가 브라우저에서 B1 백업 파일을 만들고 다시 읽어 들인 뒤, 개수나 헌금 합계의 차이를 보고합니다. 그 파일을 보관하려면 **Download test backup**을 클릭하세요.
 
 계속하기 전에 주의 깊게 확인하세요. 잘못된 부분이 있다면 **Start Over**를 클릭하고 원본 파일을 수정하세요.
 
@@ -109,10 +114,10 @@ Transfer 도구는 Source(원본), Preview(미리 보기), Destination(대상), 
 
 ## 3단계 - 대상 선택
 
-데이터를 보낼 위치를 선택합니다.
+**Data to include**(포함할 데이터)에서 이전하지 않을 항목의 선택을 해제하세요: **People & Households**, **Groups & Members**, **Attendance**, **Donations**, **Forms & Submissions**. 그다음 **Send it to**(보낼 위치)에서 데이터를 보낼 곳을 고르세요:
 
 - **B1 Database** — 교회의 B1 데이터베이스로 직접 가져옵니다. 이 옵션을 선택하면 도구가 현재 B1 기록을 확인한 뒤 교회 이름에 대한 **Review changes to**를 보여 주고([기존 사람과 일치 항목 검토](#reviewing-matches) 참조), 이어서 추가될 기록의 최종 개수를 보여 줍니다. **Start Transfer**를 클릭하여 확인하세요.
-- **B1 Export Zip** — 데이터를 B1 형식의 zip 파일로 다운로드합니다. 나중에 **B1 Import Zip**으로 복원할 수 있습니다. 백업에 적합합니다.
+- **B1 Backup** — 사진을 포함한 데이터를 나중에 복원할 수 있는 `.sqlite` 파일 하나로 다운로드합니다. 파일은 암호화되지 않으므로 비공개로 보관하세요. [설정에서 데이터 내보내기](./exporting-data.md#full-data-export-from-settings)를 참고하세요.
 - **Breeze Export Zip** — 데이터를 Breeze 형식으로 변환합니다.
 - **Planning Center Zip** — 데이터를 Planning Center 형식으로 변환합니다.
 - **Tithe.ly Export** 및 **CCB / Pushpay Export** — 데이터를 해당 시스템이 사용하는 형식으로 변환합니다.
@@ -124,7 +129,7 @@ Breeze, Tithe.ly, CCB / Pushpay 파일에서는 여러 기금에 나뉜 헌금�
 **B1 Database**로 가져오면 도구는 들어오는 사람 각각을 B1에 이미 있는 사람과 비교하고, 가능성이 높은 일치 항목을 **Review possible duplicates** 아래에 나열합니다. 각 항목은 들어오는 사람과 기존 사람을 나란히 보여 주며(이름, 이메일, 전화번호, 주소, 생일, 가구), 어떤 항목이 일치했는지도 표시합니다. 일치하지 않는 생일은 주황색으로 표시됩니다. 들어오는 사람마다 다음 중 하나를 선택하세요:
 
 - **Keep both**(기본값) — 들어오는 사람을 새 사람으로 추가합니다.
-- **Link existing** — 새로 만드는 대신 기존 B1 사람과 가구를 사용합니다. 그 사람의 헌금, 출석 및 기타 기록이 그 사람에게 연결됩니다.
+- **Link existing** — 새로 만드는 대신 기존 B1 사람과 가구를 사용합니다. 그 사람의 헌금, 출석 및 기타 기록이 그 사람에게 연결되며, 파일에 있는 새 가족과 픽업 연락처도 그 사람의 가구에 합류합니다. 연결된 가족이 서로 다른 B1 가구에 속해 있으면 사용할 가구를 고르세요.
 - **Merge blank fields** — **Link existing**과 같이 연결하되, B1에 전화번호, 이메일 또는 생일이 없는 경우 기존 사람의 해당 정보를 채웁니다. B1에 이미 있는 값은 덮어쓰지 않으며, 사용자 지정 필드 값도 바뀌지 않습니다.
 - **Skip and exclude related records** — 그 사람을 제외하고, 그 사람의 헌금 및 기타 기록도 함께 제외합니다.
 
@@ -143,24 +148,25 @@ Breeze, Tithe.ly, CCB / Pushpay 파일에서는 여러 기금에 나뉜 헌금�
 - Campuses, Services, Times(캠퍼스, 예배, 시간)
 - People(사람)
 - Photos(사진)
+- 메모
 - Groups and Group Members(그룹 및 그룹 구성원)
-- Donations(헌금)
+- Donations(헌금), 캠페인, 약정
 - Attendance(출석)
 - Forms, Questions, Answers, Form Submissions(양식, 질문, 답변, 양식 제출)
 - Custom Fields(사용자 지정 필드, 사용자 지정 필드 열을 매핑한 경우에만)
-- Compressing(압축 중, zip 파일 대상에만 해당)
+- Finishing the file or Compressing(파일 마무리 또는 압축 중, 대상이 파일인 경우에만 해당)
 
-대상이 **B1 Database**이면 진행 카드의 제목은 **Import Progress**이며, 완료되면 **Import Complete!**(또는 **Import Completed with Errors**)가 표시됩니다. zip 파일 대상의 경우 같은 메시지에 **Export**라고 표시됩니다.
+**B1 Database**가 대상이면 진행 카드의 제목은 **Import Progress**이며, 완료되면 **Import Complete!**(또는 **Import Completed with Errors**)가 표시됩니다. 파일 대상의 경우 같은 메시지에 **Export**라고 표시됩니다.
 
 :::info
-**B1 Import Zip**을 복원할 때, 파일에 없는 항목을 가리키는 기록은 가져오기를 중단하지 않고 건너뜁니다. 여기에는 zip에 없는 사람이나 그룹의 그룹 구성원 정보, 삭제된 그룹이나 사람의 출석 기록, 삭제된 예배 시간과 그룹 간의 연결이 포함됩니다. 어떤 예배 시간에도 연결되지 않은 출석 세션은 그대로 복원됩니다. 마찬가지로 내보낼 때 다운로드하거나 읽을 수 없는 사진은 제외되므로 **Photos** 단계가 계속 진행됩니다.
+**B1 Backup** 또는 **B1 Import Zip**을 복원할 때, 파일에 없는 항목을 가리키는 기록은 가져오기를 중단하지 않고 건너뜁니다. 여기에는 파일에 없는 사람이나 그룹의 그룹 구성원 정보, 삭제된 그룹이나 사람의 출석 기록, 삭제된 예배 시간과 그룹 간의 연결이 포함됩니다. 어떤 예배 시간에도 연결되지 않은 출석 세션은 그대로 복원됩니다. 마찬가지로 내보낼 때 다운로드하거나 읽을 수 없는 사진은 제외되므로 **Photos** 단계가 계속 진행됩니다.
 :::
 
 **B1 Database**로 가져오기가 끝나면 **Verify the transfer**가 지금 B1에 있는 내용을 이전 상태 및 선택한 내용과 비교합니다. **Check database counts**를 클릭하면 기록 종류별 예상 개수와 현재 개수, 그리고 통화, 연도, 헌금자, 펀드, 배치, 상태별 헌금 합계를 볼 수 있습니다. 녹색 결과는 개수, 관계, 헌금 합계가 일치한다는 뜻이며, 그렇지 않다면 다른 것을 바꾸기 전에 차이를 검토하세요. **Download count report**는 비교 결과를 JSON 파일로 저장합니다. 여기에는 기록 ID와 헌금 합계가 포함되므로 비공개로 보관하세요.
 
 **Recent activity on this browser**에는 최근 이전 20건까지(형식, 시각, 결과)가 나열됩니다. 기록일 뿐이며, 실행을 재개하거나 되돌릴 수는 없습니다.
 
-단계가 실패하면 전송은 그 지점에서 멈춥니다. 가져오기의 경우 메시지에 일부 레코드가 이미 저장되었을 수 있다는 내용과 확인해야 할 배치가 표시됩니다. 다시 가져오기를 실행하기 전에 B1 Admin의 **Settings > Batches**에서 해당 배치를 확인하고, 필요하면 실행 취소하세요. 그렇지 않으면 사람이나 헌금이 두 번 들어갈 수 있습니다.
+단계가 실패하면 전송은 그 지점에서 멈춥니다. 가져오기의 경우 메시지에 일부 레코드가 이미 저장되었을 수 있다는 내용과 확인해야 할 배치가 표시됩니다. 다시 가져오기를 실행하기 전에 B1 Admin의 **Settings > Batches**에서 해당 배치를 확인하고, 필요하면 실행 취소하세요. 그렇지 않으면 사람이나 헌금이 두 번 들어갈 수 있습니다. 실패 전에 B1이 확인한 레코드에 대해서는 화면에서 **Undo Import**(가져오기 실행 취소)도 제공됩니다.
 
 :::warning
 전송이 진행 중일 때는 브라우저를 닫지 마세요. 모든 단계가 완료로 표시될 때까지 기다리세요.
@@ -221,7 +227,7 @@ Tithe.ly 내보내기는 한 번에 한 파일씩 가져올 수 있습니다. �
 
 1. [People](../people/adding-people.md) 페이지를 열고 몇 개의 프로필을 확인합니다.
 2. 이름, 이메일, 전화번호, 주소가 올바르게 들어왔는지 확인합니다.
-3. 가구 연결이 유지되었는지 확인합니다. 원본에 값이 있다면 각 사람의 가구 역할(Head, Spouse, Child, Other)이 함께 옮겨집니다. B1 Import Zip에서는 **householdRole** 열, Breeze나 Tithe.ly에서는 **Family Role**, CCB / Pushpay에서는 **Family Position**이 사용됩니다. "Head of Household", "Primary", "Wife", "Son" 같은 역할은 일치하는 B1 역할로 변환됩니다. Planning Center와 Custom CSV / Excel 가져오기에는 역할 열이 없으므로 해당 사람들은 **Other**로 설정됩니다. 역할은 [People](../people/adding-people.md#managing-households) 페이지의 사람 가구 설정에서 변경할 수 있습니다.
+3. 가구 연결이 유지되었는지 확인합니다. 원본에 값이 있다면 각 사람의 가구 역할(Head, Spouse, Child, Other)이 함께 옮겨집니다. B1 Backup, B1 Import Zip의 **householdRole** 열, Breeze나 Tithe.ly의 **Family Role**, CCB / Pushpay의 **Family Position**, 그리고 Custom CSV / Excel 파일에서 **Household Role**에 매핑한 열이 사용됩니다. "Head of Household", "Primary", "Wife", "Son" 같은 역할은 일치하는 B1 역할로 변환됩니다. 파일에 역할이 없는 사람은 **Other**로 설정되며, 다만 내보내기에서 자녀로 표시된 사람은 자녀로 유지됩니다. 역할은 [People](../people/adding-people.md#managing-households) 페이지의 사람 가구 설정에서 변경할 수 있습니다.
 4. 가져온 그룹과 헌금 기록을 검토합니다.
 
 문제가 있다면 People 페이지에서 개별 프로필을 수정할 수 있습니다. 또한 전송 도구를 다시 실행하여 백업용으로 [데이터를 내보낼](exporting-data.md) 수도 있습니다.

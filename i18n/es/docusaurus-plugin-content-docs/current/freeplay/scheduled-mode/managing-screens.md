@@ -29,7 +29,7 @@ En la parte superior, tres números le dan un resumen rápido del estado:
 
 - **Online now**: pantallas que se han conectado en los últimos 15 minutos
 - **Ready for Sunday**: cuántas pantallas programadas tienen todo descargado hasta este próximo domingo
-- **Needs attention**: pantallas sin conexión o con archivos faltantes
+- **Needs attention** - Pantallas sin conexión, con archivos faltantes o que reproducen contenido anterior porque no se pudo acceder a un proveedor. Estas últimas muestran cuántos eventos **no se pudieron actualizar**
 
 El subtítulo debajo del título de la página lo resume, por ejemplo **4 screens · 2 calendars · First Church**.
 
@@ -45,6 +45,17 @@ Cada pantalla muestra su:
 - **Last seen**: cuándo se conectó la pantalla por última vez, por ejemplo **3 min ago**. Una pantalla que no se ha conectado en 15 minutos muestra **Offline · 3 hr ago**, y una que nunca se conectó muestra **Never seen**
 
 Use **Present** (solo pantallas programadas) para reproducir el calendario de la pantalla en su navegador, o **Edit** para cambiar su configuración. Haga clic en la etiqueta para abrir la página propia de la pantalla.
+
+## El correo del sábado {#the-saturday-email}
+
+FreePlay puede enviarle un correo el sábado cuando una pantalla de un calendario no esté lista para el domingo. Está desactivado hasta que lo active:
+
+1. En la página **Screens**, haga clic en **Saturday email**.
+2. Active **Send the email**.
+3. En **Who gets it**, elija las personas. Solo aparecen las personas que pueden administrar pantallas.
+4. Haga clic en **Save**.
+
+No se envía nada cuando todas las pantallas están listas.
 
 ## Ver una pantalla
 

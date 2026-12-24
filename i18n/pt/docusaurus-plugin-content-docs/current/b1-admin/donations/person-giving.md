@@ -80,7 +80,7 @@ Os ícones de cada linha dependem do seu provedor:
 - **Pausar** / **Retomar** -- somente Stripe. Pausar interrompe as cobranças até que você retome; uma doação pausada é marcada como **Pausada**. Ambas pedem confirmação.
 - **Cancelar** (ícone de lixeira) -- disponível para todos os provedores. Confirme "Tem certeza de que deseja cancelar esta doação recorrente?" e a programação é cancelada no provedor e removida da lista.
 
-Alterar, pausar ou cancelar a doação recorrente de outra pessoa exige **Editar doações**. As programações da Kingdom Funding e da Paystack podem ser canceladas, mas não editadas nem pausadas. Uma programação do Stripe que o próprio Stripe cancela após cobranças falhas repetidas também desaparece desta lista; veja [Doações recorrentes que falharam](failed-gifts.md).
+Alterar, pausar ou cancelar a doação recorrente de outra pessoa exige **Editar doações**. As programações da Kingdom Funding e da Paystack podem ser canceladas, mas não editadas nem pausadas. Uma programação do Stripe que o próprio Stripe cancela após cobranças falhas repetidas também desaparece desta lista; veja [Ofertas Não Pagas](failed-gifts.md).
 
 ## Gerenciando as formas de pagamento de um doador {#managing-a-donors-payment-methods}
 
@@ -100,6 +100,6 @@ Um cartão ou conta bancária que uma das doações recorrentes ativas do doador
 
 - [Lançando doações](recording-donations.md) -- registre doações em dinheiro, cheque e em espécie, incluindo **Lançar uma doação** a partir do registro da pessoa
 - [Extratos de ofertas](giving-statements.md) -- extratos de fim de ano para todos os doadores e o que um extrato contém
-- [Doações recorrentes que falharam](failed-gifts.md) -- cobranças recorrentes que o gateway não conseguiu cobrar
+- [Ofertas Não Pagas](failed-gifts.md) -- cobranças recorrentes que o gateway não conseguiu cobrar
 - [Configuração de doações online](online-giving-setup.md) -- conecte um provedor para que os membros possam contribuir online
 - [Histórico de doações no B1.church](../../b1-church/giving/donation-history.md) -- o que o doador vê na sua própria página de Ofertas

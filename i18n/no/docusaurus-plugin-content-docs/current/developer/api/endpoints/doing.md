@@ -37,6 +37,7 @@ Basissti: `/doing/plans`
 | POST | `/notifyRange` | JWT | Ministry edit | Send hver frivillig som er tilordnet i et datointervall ett varsel om tjenesteplanen på e-post, som et sammendrag av oppdragene deres (plan, dato og posisjoner). Body: `{ startDate, endDate, ministryId, planTypeId? }`; de tre første er påkrevd (400). Gjelder Accepted- og Unconfirmed-tildelinger, én melding per person, begrenset til 200 personer. Returnerer `{ sent, failed, capped }` |
 | POST | `/textRange` | JWT | Texting.Send + Ministry edit | Send SMS til hver frivillig som er tilordnet i et datointervall, via kirkens SMS-leverandør. Body: `{ startDate, endDate, ministryId, planTypeId?, message }` (melding på opptil 1600 tegn; flettefelt løses per mottaker). Returnerer forhåndsvisningstallene pluss `recipientCount`, `successCount`, `failCount` og `error` (`no_provider` eller `insufficient_credits`) når sendingen stopper tidlig |
 | POST | `/:id/issueRequests` | JWT | Plan edit | Send planens nye Unconfirmed-tildelinger som ennå ikke er varslet, gjennom bekreftelsesarbeidsflyten: merker hver som varslet og starter ett arbeidsflytkort per tildeling. Tom body; returnerer `{ issued }`. Mislykkes med mindre planen er publisert (ikke `prepared`), har en aktiv `confirmationWorkflowId` med minst ett steg, og svarfristen ikke har passert |
+| POST | `/:id/sendRequests` | JWT | Plan-redigering | Varsle alle på en publisert plan som ikke er spurt ennå, ett varsel per person som lister alle vedkommendes posisjoner. Body ignoreres, og personer som har takket nei, hoppes over. Returnerer `{ sent, failed, unsaved }`. `400` når planen er merket som foreløpig eller bruker en bekreftelsesarbeidsflyt (bruk `/:id/issueRequests`); `404` når planen ikke finnes |
 | POST | `/autofill/:id` | JWT | Plan edit | Fyll automatisk ut frivillige tildelinger for en plan. Body: `{ teams: [{ positionId, personIds }] }` |
 | POST | `/autofill/:id/undo` | JWT | Plan edit | Angre den siste automatiske utfyllingen for planen: sletter tildelingene den kjøringen laget som fortsatt er Unconfirmed, og fjerner planens `lastAutofillRunId`. Returnerer `{ removed }` (0 når det ikke finnes noen kjøring å angre) |
 | DELETE | `/:id` | JWT | Plan edit | Slett en plan og alle tilhørende tider, tildelinger, posisjoner og planelementer |
@@ -152,7 +153,7 @@ Basissti: `/doing/times`
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
-| GET | `/all` | JWT | — | List alle tider for kirken |
+| GET | `/all?startDate=&endDate=` | JWT | — | List kirkens tider. Med `startDate` og `endDate` (ISO-tidsstempler, begge eller ingen), bare tidene som overlapper det området; `400` når en av dem mangler eller ikke er en dato |
 | GET | `/:id` | JWT | — | Hent en tid etter ID |
 | GET | `/plans?planIds=` | JWT | — | Hent tider for flere planer etter kommaseparerte plan-ID-er |
 | GET | `/plan/:planId` | JWT | — | Hent alle tider for en plan |
@@ -239,6 +240,7 @@ En oppgave med en `workflowId` er et arbeidsflytkort (se [Arbeidsflyter](#workfl
 | GET | `/` | JWT | — | Hent åpne oppgaver for den innloggede brukeren |
 | GET | `/:id` | JWT | Can view the task: Tasks.View, or its subject, creator, or assignee (creator and assignee can be one of the caller's groups) | Hent en oppgave etter ID |
 | GET | `/:id/contact` | JWT | Can view the card | Kontaktinfo for personen et arbeidsflytkort gjelder: `{ personId, displayName, mobilePhone, email }`. Lar en tilordnet innringer uten tilgang til personer nå personen |
+| GET | `/open` | JWT | Tasks.View | Alle åpne oppgaver i kirken som ikke er et arbeidsflytkort, etter `taskNumber` |
 | GET | `/closed` | JWT | — | Hent lukkede oppgaver for den innloggede brukeren |
 | GET | `/timeline?taskIds=` | JWT | — | Hent tidslinjedata for oppgaver etter kommaseparerte oppgave-ID-er |
 | GET | `/directoryUpdate/:personId` | JWT | Tasks.View or own record | Hent oppgave for katalogoppdatering for en person |
@@ -453,6 +455,17 @@ Skjermer for skilting er kirkens enheter registrert i FreePlay-appen. En skjerm 
 | GET | `/timeZone` | JWT | Plans.Edit | `{ timeZone }`: sonen tidsplanoppføringer leses i (kirkens, ellers campusens, ellers `America/New_York`) |
 | GET | `/manifest/:deviceId` | Public | — | Avspillingsmanifestet en skjerm laster ned: `{ timeZone, screenGroupName, generatedAt, rev, validUntil, fallbackTitle, fallback, occurrences }`. `occurrences` er skjermgruppens plan for de neste 7 dagene med overlapp løst (`[{ id, title, start, end, endBehavior, items }]`), `fallback` er elementene i gruppens standardspilleliste, og `rev` er en hash av innholdet for endringsdeteksjon. Hvert element har `cacheKey`, `title`, `mediaType`, `seconds`, `loopVideo`, `url`, valgfrie forespørselsheadere `headers`, og `resolve` (`url`, eller `lan` for medier skjermen finner på sitt lokale nettverk). Krever headeren `x-device-secret` (401); 404 når enheten ikke er tilordnet en skjermgruppe, eller gruppen er borte |
 | POST | `/status/:deviceId` | Public | — | Rapporter en skjermstatus. JSON-body lagres som enhetens `status`, og `lastActiveDate` oppdateres. Krever headeren `x-device-secret` (401) |
+
+## Skjermklarhet {#screen-readiness}
+
+Basisbane: `/doing/screenReadiness`
+
+Innstillinger for den valgfrie lørdagse e-posten som lister skjermer som ikke er klare til søndag.
+
+| Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
+|--------|------|------------|-------------|-------------|
+| GET | `/` | JWT | Plans.Edit | `{ enabled, personIds, people }`. `people` lister hvem som kan velges, som `[{ id, displayName }]`: alle med Plans.Edit, kirkeadministratorer og innringeren |
+| POST | `/` | JWT | Plans.Edit | Lagre innstillingene. Body: `{ enabled, personIds }`. Id-er som ikke finnes i `people`, fjernes. Returnerer de lagrede `{ enabled, personIds }`; `400` når `enabled` er true og ingen er igjen |
 
 ## Skjermgrupper
 

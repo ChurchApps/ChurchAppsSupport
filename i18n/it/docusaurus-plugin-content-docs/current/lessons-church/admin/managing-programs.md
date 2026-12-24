@@ -27,7 +27,7 @@ I programmi sono i contenitori di primo livello per il materiale didattico su Le
    - **Immagine del programma** -- Clicca sul riquadro dell'immagine, clicca su **Carica**, scegli un'immagine, regola il ritaglio 16:9 e clicca su **Aggiorna**. L'immagine ritagliata viene salvata a 1280x720 quando salvi il programma.
    - **Pubblicato** -- **No** tiene il programma nascosto dal sito pubblico mentre lo costruisci; passa a **Sì** per pubblicarlo.
    - **Nome del programma** -- Obbligatorio. Il nome visualizzato (ad es. "Ark Kids").
-   - **Slug URL** -- Un identificatore compatibile con gli URL (ad es. "ark-kids"). L'anteprima **URL del programma** qui sotto mostra l'indirizzo risultante.
+   - **Slug URL** -- Un identificatore compatibile con gli URL (ad es. "ark-kids"). L'anteprima **URL del programma** qui sotto mostra l'indirizzo risultante. Se un altro programma usa già lo slug, un avviso ne indica il nome; cambia lo slug, oppure premi di nuovo **Salva** per mantenerlo.
    - **Descrizione in una riga** -- Il breve riassunto mostrato negli elenchi e nella fascia della pagina iniziale.
    - **Descrizione** -- La descrizione completa mostrata sopra gli studi nella pagina del programma. È supportato il Markdown.
    - **Sezione informazioni** -- Informazioni sul fornitore. Compare sotto **Informazioni** nella barra laterale di ogni lezione del programma.

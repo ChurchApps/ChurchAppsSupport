@@ -27,7 +27,7 @@ Les programmes sont les conteneurs de niveau supérieur pour les programmes d'en
    - **Program Image** -- Cliquez sur la zone d'image, cliquez sur **Upload**, choisissez une image, ajustez le recadrage 16:9, puis cliquez sur **Update**. L'image recadrée est enregistrée en 1280x720 lorsque vous enregistrez le programme.
    - **Live** -- **No** garde le programme masqué du site public pendant que vous le construisez ; passez à **Yes** pour le publier.
    - **Program Name** -- Obligatoire. Le nom d'affichage (par ex., « Ark Kids »).
-   - **URL Slug** -- Un identifiant adapté aux URL (par ex., « ark-kids »). L'aperçu **Program URL** ci-dessous indique l'adresse obtenue.
+   - **URL Slug** -- Un identifiant adapté aux URL (par ex., « ark-kids »). L'aperçu **Program URL** ci-dessous indique l'adresse obtenue. Si un autre programme utilise déjà cet identifiant, un avertissement l'indique ; modifiez l'identifiant, ou appuyez de nouveau sur **Save** pour le conserver.
    - **One-Line Description** -- Le bref résumé affiché dans les listes et sur la bande de la page d'accueil.
    - **Description** -- La description complète affichée au-dessus des études sur la page du programme. Le Markdown est pris en charge.
    - **About Section** -- Des informations sur le fournisseur. Elles apparaissent sous **About** dans la barre latérale de chaque leçon du programme.
