@@ -46,7 +46,7 @@ Select where your data is coming from, or click **Detect format from file** and 
 - **Breeze** — People, tags (as groups), contributions, and notes.
 - **Planning Center** — People, households, and donations.
 - **Tithe.ly** — People, transactions, and groups.
-- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, and **Servant Keeper** — People and giving.
+- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, **Servant Keeper**, **ACS**, **ShelbyNext**, **Subsplash**, and **TouchPoint** — People and giving.
 
 You can drag and drop your files onto the upload area, or click to browse for them. For the other platforms, choose the people and giving files **together**; there is no need to zip them first. If a file can't be read, the tool shows the error instead of starting over.
 
@@ -205,7 +205,11 @@ Export each kind of data to CSV or Excel, then choose all of the files at once i
 | FellowshipOne | Report **P9400** for people and **G1050** for giving. |
 | Realm | A custom query as **Individual List (.csv)** with **Individual Id** and **Family Id**, and the **Detailed Giving** report. |
 | Servant Keeper | People and contributions to Excel, with **Individual ID** in each and **Family ID** for people. Keep **Account Name**, **Pay Type** and **Batch Date** for contributions. |
-| ChurchTrac, ACS, Shelby, Church Windows, PowerChurch, and others | A people spreadsheet, using **Custom CSV / Excel**. ChurchTrac leaves out the column names, so add a header row first. |
+| ACS | **Advanced Export** for people, with **Individual ID** and **Family ID**, and the **Gift Detail Listing** report. |
+| ShelbyNext | **Export People to CSV** with the **Full** field option, and giving with **User Id**. |
+| Subsplash | **Transactions** from **Giving**. Givers are added from this file. |
+| TouchPoint | The standard Excel export for people, with **PeopleId** and **FamilyId**, and donor details or contributions. |
+| ChurchTrac, Rock RMS, Shelby v5, Church Windows, PowerChurch, and others | A people spreadsheet, using **Custom CSV / Excel**. ChurchTrac leaves out the column names, so add a header row first. |
 
 Gifts are matched to people by ID, or by name and email when there is no ID. A named donor who isn't in the people file is added. Failed, voided, and refunded payments are skipped. The preview lists everything that was left out.
 
