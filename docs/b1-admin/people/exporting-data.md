@@ -45,7 +45,7 @@ For a complete export of all your B1 data (not just people), use the export tool
 
 1. In the Jump menu, choose **Settings > Settings**.
 2. Click the **Import/Export** link under your church's name at the top of the left-hand settings menu.
-3. Under **Choose a data source**, click the **B1 Database** card.
+3. Under **Choose a data source**, click the **B1 Database** card. Choose **Hosted B1** or your own server, sign in if asked, and click **Load this church's data**.
 4. Review the data preview and click **Continue to Destination**.
 5. Under **Data to include**, leave every box checked for a full backup.
 6. Under **Send it to**, click **B1 Backup**, then click **Start Export**.
@@ -62,6 +62,7 @@ The backup file is not encrypted. It holds contact details, giving records, and 
 - notes about people
 - campuses, services, and service times
 - groups and group members
+- pictures for groups, pickup contacts, and forms
 - funds and donations, including gifts split across several funds
 - campaigns and pledges
 - recurring gifts, as a record only
@@ -72,7 +73,7 @@ The backup file is not encrypted. It holds contact details, giving records, and 
 
 It does not hold logins, roles, saved payment methods, church and payment settings, messages, plans and serving schedules, tasks, calendars, website pages, uploaded files, archived groups and forms, or private lists made by other people.
 
-**The backup holds only what you have permission to see.** If your role doesn't cover something, B1 Transfer lists it under **Left out** before you export, and again when the file is opened. For a full backup, have someone with full access make it. A photo that can't be downloaded is skipped and noted in the file.
+**The backup holds only what you have permission to see.** If your role doesn't cover something, B1 Transfer lists it under **Left out** before you export, and again when the file is opened. For a full backup, have someone with full access make it. A photo or picture that can't be downloaded is skipped and noted in the file.
 
 ### Restoring a Backup
 
@@ -87,7 +88,7 @@ Exports made before December 23, 2026 were zip files of CSVs. You can still rest
 
 ### Getting Spreadsheets Instead
 
-The backup is a database file, so Excel and Google Sheets can't open it. For files you can open in a spreadsheet, pick **Breeze Export Zip** (people, events, and giving), **Tithe.ly Export** (people, groups, and giving), or **CCB / Pushpay Export** (people and giving) under **Send it to**. If you only need people, [export from the People page](#exporting-from-the-people-page).
+The backup is a database file, so Excel and Google Sheets can't open it. For files you can open in a spreadsheet, pick **Breeze Export Zip** (people, tags, and giving), **Tithe.ly Export** (people, groups, and giving), or **CCB / Pushpay Export** (people and giving) under **Send it to**. If you only need people, [export from the People page](#exporting-from-the-people-page).
 
 ## Exporting One Person's Record
 
