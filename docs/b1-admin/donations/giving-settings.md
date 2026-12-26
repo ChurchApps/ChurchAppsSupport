@@ -27,7 +27,7 @@ Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), clic
 
 ### Provider
 
-Which company processes your online gifts: **None**, **Stripe**, **Kingdom Funding**, or **Paystack**. **PayPal** only appears if your church was already connected to it; it is not offered for new setups. Choosing a provider shows that provider's set-up sentence with a link to its dashboard and the key fields below.
+Which company processes your online gifts: **None**, **Stripe**, **Kingdom Funding**, **Paystack**, or **PawaPay** (mobile money). **PayPal** only appears if your church was already connected to it; it is not offered for new setups. Choosing a provider shows that provider's set-up sentence with a link to its dashboard and the key fields below.
 
 Choose **None** to turn online giving off. B1 removes the stored gateway (keys included), and the public giving page stops accepting gifts. Your recorded donations are not affected, and you can still pick a **Currency** for the gifts you type in by hand.
 
@@ -40,11 +40,12 @@ The fields depend on the provider:
 | Stripe | **Public Key**, **Secret Key** |
 | Kingdom Funding | **Tokenization Key**, **Source Key**, **Webhook Key** |
 | Paystack | **Public Key**, **Secret Key** |
+| PawaPay | **Mode** (**Live** or **Test (sandbox)**), **API Token** |
 | PayPal (existing churches) | **Client ID**, **Client Secret** |
 
 Secret fields are never shown again after saving; they display as `********`. Leave a secret field blank to keep the saved value, or paste a new key to replace it. The first time you choose a provider, and whenever you switch from one provider to another, the secret key is required, and B1 refuses to save with "Please enter the secret/private key for this provider before saving."
 
-For Kingdom Funding and Paystack a **webhook URL** is shown under the provider sentence with a copy button; paste it into your provider's dashboard so B1 is told about completed and recurring payments. If the Kingdom Funding **Webhook Key** is missing, a warning says payment updates are being rejected: enter the key and save, then use **Import Missing Gifts** to bring in anything B1 was not told about. Stripe needs no manual webhook step: B1 registers its own webhook with Stripe when you save, which is also why re-saving refreshes the events Stripe sends (see [Failed Gifts](failed-gifts.md)).
+For Kingdom Funding, Paystack and PawaPay a **webhook URL** is shown under the provider sentence with a copy button; paste it into your provider's dashboard so B1 is told about completed and recurring payments. If the Kingdom Funding **Webhook Key** is missing, a warning says payment updates are being rejected: enter the key and save, then use **Import Missing Gifts** to bring in anything B1 was not told about. Stripe needs no manual webhook step: B1 registers its own webhook with Stripe when you save, which is also why re-saving refreshes the events Stripe sends (see [Failed Gifts](failed-gifts.md)).
 
 ### Transaction Fee Switch {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ These rates are used to calculate the fee shown to donors (and to paid event reg
 | Stripe, USD only | **Flat Rate [ ACH ]** (percent), **Hard limit [ ACH ]** (amount) | 0.8 and 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 and 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 and 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Empty (no fee is offered until you enter your rates) |
 | Kingdom Funding, bank gifts | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Empty (bank gifts use the Kingdom Funding card rates) |
 
 The card fee is calculated so your church receives the full gift after the processor takes its cut: `(gift + flat rate) / (1 − percent) − gift`. For a 100.00 card gift at 0.30 and 2.9%, the donor is asked for 3.30. The Stripe ACH fee is worked out the same way from the ACH percentage (with no flat amount), then capped at the **Hard limit**: a 100.00 bank gift at 0.8% is asked for 0.81. If you have negotiated rates with your provider, enter them here so the amount you ask donors for matches what you are charged. Clearing a field puts the default back.

@@ -32,7 +32,7 @@ Recording donations in B1 Admin is done through the Batches system. You create a
 ## Entering Individual Donations
 
 1. On the batch detail page, the donation entry panel appears beside the donations list. Under **Select Person or Anonymous**, type the donor's name in the search field to find them, or click **Anonymous**. (Clicking **Add Donation** at the top of the page jumps to this panel.)
-2. After selecting a person, the entry form shows fields for **Date** (starting on the batch date), **Method** (Check, Cash, Card, or In-Kind), **Fund** (shown when your church has more than one fund), **Memo (prints on statement)**, **Notes (internal)**, **Amount**, and **Check #** (or **Last 4 digits** for card gifts, or **Item** to describe an in-kind gift; cash gifts have no detail field). Click **Change** next to the donor's name to pick someone else.
+2. After selecting a person, the entry form shows fields for **Date** (starting on the batch date), **Method** (Check, Cash, Card, Mobile Money, or In-Kind), **Fund** (shown when your church has more than one fund), **Memo (prints on statement)**, **Notes (internal)**, **Amount**, and **Check #** (or **Last 4 digits** for card gifts, or **Item** to describe an in-kind gift; cash gifts have no detail field). Click **Change** next to the donor's name to pick someone else.
 3. Fill in the details and click **Add Donation** (or press Enter). If the amount is empty or zero, the form asks you to enter an amount greater than zero instead of saving. The one exception is an [in-kind gift](#in-kind-gifts), which can be saved without an amount.
 4. The donation is added to the donations list, and the form resets so you can enter the next one. The date, method, fund, memo, and notes stay as you set them, so a stack of similar checks only needs the donor, amount, and check number.
 
@@ -77,7 +77,7 @@ If your donations are already in a spreadsheet -- for example, an export from an
    - **Amount** (required; `Total` also works) -- Currency symbols and commas are ignored, so `$1,250.00` is fine. The amount must be greater than zero, including for in-kind gifts.
    - **Date** -- Use a format like `2026-10-25` or `10/25/2026`. If it is blank, the batch date is used.
    - **Fund** -- The fund's name, matched without regard to capitalization. If it is blank, your first fund is used.
-   - **Method** -- **Check**, **Cash**, **Card**, or **In-Kind**. If it is blank, **Check** is used.
+   - **Method** -- **Check**, **Cash**, **Card**, **Mobile Money**, or **In-Kind**. If it is blank, **Check** is used.
    - **Check Number** -- The check number (or other payment detail).
    - **Notes**
    - **Email**, **Name**, or **First Name** and **Last Name** -- Used to match the donor to someone in your database. A name written as "Smith, John" is read as "John Smith".
@@ -96,7 +96,7 @@ After importing, use **Edit** on any anonymous donation to pick the right person
 To record a single gift without opening a batch, open the donor's record in **People** and click **Log a gift** (in the giving summary, or on the person's giving view).
 
 1. Set the **Date** and **Amount**. (An [in-kind gift](#in-kind-gifts) can be saved without an amount.)
-2. Choose the **Fund** and **Method** (Check, Cash, Card, or In-Kind), and enter the **Check #**, **Last 4 digits**, or **Item** (for in-kind gifts) if needed.
+2. Choose the **Fund** and **Method** (Check, Cash, Card, Mobile Money, or In-Kind), and enter the **Check #**, **Last 4 digits**, or **Item** (for in-kind gifts) if needed.
 3. Optionally add **Notes**, then click **Save**.
 
 The gift is saved to the batch for that date. If no batch exists for that date yet, one is created for you, named with the date.
@@ -115,7 +115,7 @@ Splitting donations across funds is common when a donor writes a single check de
 
 ## Editing or Removing Donations
 
-To edit a donation, click the **Edit** button on its row in the batch. You can change the date, amount, fund, payment method (Check, Cash, Card, or In-Kind), or any other detail, including the **Memo** and **Notes**. For an in-kind gift, the editor labels the detail field **Item** so you can describe what was given. Click **Save** when you are done.
+To edit a donation, click the **Edit** button on its row in the batch. You can change the date, amount, fund, payment method (Check, Cash, Card, Mobile Money, or In-Kind), or any other detail, including the **Memo** and **Notes**. For an in-kind gift, the editor labels the detail field **Item** so you can describe what was given. Click **Save** when you are done.
 
 :::tip
 The line under the batch name at the top of the page updates automatically to show the batch date, the number of gifts, and the combined dollar amount as you add or edit entries. Use this to reconcile against your deposit slip.
@@ -156,6 +156,8 @@ The **Refund** button always returns everything that is left of the gift -- ther
 The **Refund** button only appears to people with **Edit Donations**, and only for donations that were paid online (they have a gateway transaction) and are still in **Complete** status. Manually entered donations (cash, check) do not have a gateway transaction to refund -- edit or delete those instead.
 :::
 
+Mobile money refunds through **PawaPay** can take longer than a card refund. If the money is still on its way, B1 says so and the gift changes to **Refunded** once PawaPay confirms it.
+
 ### Refunds Made in Your Provider's Dashboard {#refunds-in-provider-dashboard}
 
 When you refund a gift in the **Stripe**, **PayPal**, or **Paystack** dashboard, B1 updates the gift for you:
@@ -167,6 +169,8 @@ When you refund a gift in the **Stripe**, **PayPal**, or **Paystack** dashboard,
 **PayPal:** if your church connected PayPal before December 2026, open your [giving settings](online-giving-setup.md) and click **Save** once so that PayPal starts telling B1 about refunds.
 
 **Kingdom Funding:** B1 is told only when a payment is voided before it settles, and only if the `transaction.void.success` event is turned on in your merchant portal. Enter a refund made after settlement by hand by editing the gift.
+
+**PawaPay:** B1 only knows about refunds you start in B1 Admin. If you refund a gift in the PawaPay dashboard, edit the gift in B1 by hand.
 :::
 
 ## Printing a Receipt for One Gift

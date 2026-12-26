@@ -1,13 +1,13 @@
 ---
 title: "Online Giving Setup"
-description: "Connect Stripe, Kingdom Funding, or Paystack to B1 Admin so members can give online through your B1.church site and gifts sync to your records."
+description: "Connect Stripe, Kingdom Funding, Paystack, or PawaPay to B1 Admin so members can give online through your B1.church site and gifts sync to your records."
 ---
 
 # Online Giving Setup
 
 <div class="article-intro">
 
-B1 Admin integrates with **Stripe**, **Kingdom Funding**, and **Paystack** (for churches in Africa) so your members can give online through your B1.church site. Once configured, online donations automatically appear in your donation records alongside manually entered gifts, keeping everything in one system.
+B1 Admin integrates with **Stripe**, **Kingdom Funding**, **Paystack** (for churches in Africa), and **PawaPay** (mobile money in Africa) so your members can give online through your B1.church site. Once configured, online donations automatically appear in your donation records alongside manually entered gifts, keeping everything in one system.
 
 </div>
 
@@ -193,6 +193,27 @@ Donors complete their payment in a secure Paystack window and can pick card, mob
 - **Recurring gifts** need a card; mobile money can't be charged again automatically, so Paystack only allows one-time mobile money gifts.
 - Paystack recurring gifts can be cancelled from B1 but not paused or edited — cancel and create a new one to change the amount.
 - The **Processing Fee** defaults reflect Paystack's local-card rates for your currency; edit them if your negotiated rates differ.
+
+## Setting Up PawaPay (Mobile Money) {#pawapay}
+
+[PawaPay](https://pawapay.io) accepts **mobile money** in about 20 African countries through one account, including M-Pesa, MTN MoMo, Airtel Money, Orange Money and Wave. Donors enter their phone number on your giving page and approve the gift with their mobile money PIN. No card or bank account is needed. Which networks you can use depends on what PawaPay has switched on for your account.
+
+1. Create an account at [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup). You start in their test dashboard (the sandbox); the live dashboard opens after PawaPay has approved your church.
+2. In B1 Admin, go to **Settings**, open the **Giving** section and click edit. Set the **Provider** to **PawaPay** and copy the **webhook URL** shown under it.
+3. In the PawaPay Dashboard, open **System Configuration → Callback URLs** and paste that address for both **deposits** and **refunds**. PawaPay asks for this before it lets you create a token.
+4. Still in **System Configuration**, open **API Tokens**, generate a token and copy it. PawaPay shows it only once.
+5. Back in B1 Admin, paste it into **API Token**, set **Mode** to match the dashboard it came from (**Test (sandbox)** or **Live**), and choose your **Currency**.
+6. Enter your PawaPay rates under **Fees & Statements** if you want donors to be able to cover the fee.
+7. Save. B1 checks the token with PawaPay and tells you if it is not accepted, or if your account can't receive the currency you chose.
+
+Notes:
+
+- **Going live** needs a new token from the live dashboard, with the callback URLs set there too. Change **Mode** to **Live** and paste the new token.
+- **Recurring gifts** are not available, because every mobile money payment has to be approved on the donor's phone.
+- **One currency at a time.** Donors see the networks that take the currency you chose.
+- Some networks only accept whole amounts, and each has its own smallest and largest payment. The giving form tells the donor.
+- Leave **only accept signed requests** turned off in PawaPay. B1 does not sign its requests and will refuse to save if it is on.
+- **Refunds** started in B1 can take a while. If PawaPay is still sending the money back, the gift changes to **Refunded** once PawaPay confirms it.
 
 ## Next Steps
 
