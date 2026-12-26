@@ -74,25 +74,6 @@ The token that **API Setup** offers is for testing and soon stops working. Creat
 Anyone with this token can send messages that your church pays for. Don't email it or share it in a chat.
 :::
 
-### 4. Register the Number {#register-the-number}
-
-Adding a number does not turn it on for sending. Meta requires one more step, which its dashboard does not offer as a button. You can do it on Meta's **Graph API Explorer** page:
-
-1. Open the [Graph API Explorer](https://developers.facebook.com/tools/explorer/).
-2. Paste your permanent token into the **Access Token** box.
-3. Change **GET** to **POST**.
-4. In the address box, enter your phone number ID followed by `/register`, for example `106540352242922/register`.
-5. In the **Body** section, add these two fields:
-   - `messaging_product` with the value `whatsapp`
-   - `pin` with a 6-digit number you choose. If the number already has a two-step verification PIN, enter that one.
-6. Click **Submit**. The reply should include `"success": true`.
-
-Keep the PIN with your church's other passwords. Meta may ask for it if you register the number again.
-
-:::warning
-Meta allows only 10 registration attempts for a number in 72 hours. If you get an error, read it before you try again.
-:::
-
 ## Connect WhatsApp in B1 Admin {#connect-whatsapp-in-b1-admin}
 
 1. On the **Settings** page, click **Texting** in the left-hand list, then click **Edit** in the **Texting** section.
@@ -102,11 +83,27 @@ Meta allows only 10 registration attempts for a number in 72 hours. If you get a
 
 Saving replaces your previous texting provider. If you go back to that provider later, you need to enter its keys again.
 
+### Register Your Number {#register-the-number}
+
+Meta won't send messages from your number until it is registered. Add and verify the number with Meta first, as described in [Add Your Phone Number](#add-your-phone-number).
+
+1. After saving your WhatsApp details, open the **Texting** section again with **Edit**. Find **WhatsApp number**, which shows your number, its display name, and whether it is **Connected** or **Not connected**.
+2. If it is **Not connected**, enter a **6-digit PIN**. If the number already has a two-step verification PIN, enter that one. Otherwise, choose a new one, and it becomes the number's PIN.
+3. Click **Register number**. When it works, you see *The number is registered with Meta.*
+
+B1 does not save the PIN, so keep it with your church's other passwords.
+
+If Meta later approves a new display name for the number, click **Register again** so the new name takes effect. You don't need it at any other time.
+
+:::warning
+Meta blocks a number for 72 hours after 10 registration attempts. If you get an error, read it before you try again.
+:::
+
 ### Connect Replies and Delivery Results {#connect-replies}
 
 This lets B1 record STOP replies and mark messages that could not be delivered. Your church needs it before you message members.
 
-1. In B1 Admin, open the **Texting** section again with **Edit**. Two read-only fields now appear: **Inbound (STOP) webhook URL** and **Webhook verify token**.
+1. In B1 Admin, go back to the **Texting** section. If it is closed, click **Edit**. Copy the two read-only fields: **Inbound (STOP) webhook URL** and **Webhook verify token**.
 2. In the [Meta App Dashboard](https://developers.facebook.com/apps/), open your app. Go to **Use cases**, click **Customize** next to the WhatsApp use case, and open **Configuration**.
 3. Paste the inbound URL into **Callback URL** and the verify token into **Verify token**, then click **Verify and save**.
 4. In the list of webhook fields, subscribe to **messages**.
@@ -196,7 +193,10 @@ Anyone can reply **STOP** to opt out. The exception is a person who hides their 
 - **"The template was submitted, but Meta did not connect replies"** -- Your template is fine, but STOP replies won't reach B1. Check that the system user has full control of both the app and the WhatsApp account. Then submit a general template again, in another language if needed.
 - **"Meta has not approved any of your WhatsApp templates yet"** -- Submit the general templates, or wait for Meta to finish its review.
 - **"No approved WhatsApp template fits this message"** -- **General announcement** is not approved yet, and the message does not match any of your own templates.
-- **Every message fails** -- Check that the number is [registered](#register-the-number), that the account has a payment method, and that the **Phone Number ID** in B1 is for your own number and not Meta's test number.
+- **"Your number could not be loaded"** -- Check the access token and **Phone Number ID**.
+- **Registering fails with error 133005** -- The PIN is wrong. If you forgot it, open the number's settings in WhatsApp Manager and change it under **Two-step verification**.
+- **Registering fails with error 133016** -- There were too many attempts. Wait 72 hours, then try again.
+- **Every message fails** -- Check that the number shows as [**Connected**](#register-the-number), that the account has a payment method, and that the **Phone Number ID** in B1 is for your own number and not Meta's test number.
 - **Some messages fail** -- The person may not use WhatsApp on that number, you may have reached your daily limit, or Meta may have held back a marketing message.
 
 ## Related Articles
