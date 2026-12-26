@@ -131,6 +131,8 @@ Once your church has connected a [texting provider](../settings/church-settings.
 4. Type or edit your message. To personalize it, click a placeholder chip below the message box -- **First Name**, **Last Name**, **Display Name**, **Church Name**, or **Group Name** -- to insert it at your cursor. Each placeholder is filled in with the recipient's own details when the text is sent; **Group Name** becomes the group's name.
 5. Click **Send**.
 
+If your church texts over WhatsApp, you can also choose an approved **WhatsApp template** and fill in its blanks. See [WhatsApp Texting](../settings/whatsapp.md#sending-messages).
+
 See [Personalizing Texts with Merge Fields](../settings/church-settings.md#personalizing-texts-with-merge-fields) for more detail.
 
 ## Exporting Group Data {#exporting-group-data}

@@ -113,7 +113,7 @@ When the worship day is not Sunday, the Region entry in the left-hand list also 
 
 ## Texting {#texting}
 
-Connect a texting provider to send SMS messages to a person or a whole group from B1 Admin. Texts are sent through your own account with the provider, so their pricing and limits apply.
+Connect a texting provider to send SMS or WhatsApp messages to a person or a whole group from B1 Admin. Texts are sent through your own account with the provider, so their pricing and limits apply.
 
 1. On the Settings page, click **Texting** in the left-hand list, then click **Edit** in the **Texting** section.
 2. Choose a **Provider**:
@@ -121,6 +121,7 @@ Connect a texting provider to send SMS messages to a person or a whole group fro
    - **Text In Church** -- enter an **API Key**. Ask Text In Church Support for developer API access first, then create a key in your Account Settings > Developer API section.
    - **Nalo Solutions** (Ghana) -- enter the auth key from your Nalo Solutions account as the **API Key**, and a **Sender ID** (up to 11 characters) that Nalo has approved for you.
    - **Twilio** -- use your church's own Twilio account; Twilio bills you directly. Copy the **Account SID** and **Auth Token** from the [Twilio Console](https://console.twilio.com), and enter a **From Number** -- a Twilio phone number registered for A2P 10DLC, in a format like `+15551234567` (a Twilio Messaging Service SID also works here). After saving, paste the inbound webhook URL (see below) into the number's **A message comes in** webhook in Twilio so STOP replies are recorded in B1 too.
+   - **WhatsApp** -- use your church's own WhatsApp number; Meta bills you directly. Enter an **Access Token**, **WhatsApp Business Account ID**, and **Phone Number ID**. Messages need templates that Meta has approved, so follow [WhatsApp Texting](./whatsapp.md) from the start.
 3. Click **Save**.
 
 To stop texting, set **Provider** to **None** and save. This removes the saved provider.
@@ -135,7 +136,7 @@ After that, when someone replies **STOP** (or STOPALL, UNSUBSCRIBE, CANCEL, END,
 This uses the same opt-out setting as **Hide me from the member directory**, so people who reply STOP also show as **Hidden from directory** on their profile. The field only appears while the saved provider is selected -- if you switch the dropdown to a different provider, save first to see the URL again.
 :::
 
-Once a provider is connected, staff with permission to send texts see a **Text** button on the page of a group (**Text this group**) and of a person with a mobile phone (**Send text message**). Type your message and click **Send**. The dialog counts characters and SMS segments. For a group, it shows how many members will get the text before you send:
+Once a provider is connected, staff with permission to send texts see a **Text** button on the page of a group (**Text this group**) and of a person with a mobile phone (**Send text message**). Type your message and click **Send**. The dialog counts characters and SMS segments. (With WhatsApp, you can also [pick an approved template](./whatsapp.md#sending-messages).) For a group, it shows how many members will get the text before you send:
 
 - Members with no mobile phone on file are skipped.
 - Members who chose **Hide me from the member directory** are counted as opted out and skipped.
@@ -148,7 +149,7 @@ Below the message box, the Text dialog shows placeholder chips: **First Name**, 
 To reuse a message, save it as a [text template](./email-templates.md#text-templates) (an email template with the **Text** category) and pick it from **Load Template (optional)** at the top of the Text window.
 
 :::info
-The 1,600-character limit applies to the message as you type it. After the placeholders are filled in, any text longer than 1,600 characters is cut off at that length.
+The 1,600-character limit (900 for WhatsApp) applies to the message as you type it. After the placeholders are filled in, any text longer than 1,600 characters is cut off at that length.
 :::
 
 Texts can also go out automatically from a [workflow](../serving/workflows.md#sending-a-text) step with the **Send Text** action, which uses the same provider and placeholders.

@@ -72,7 +72,7 @@ A template with the **Text** category is a plain-text message for texting rather
 - They also show up in the **Start from a template** list of the workflow [Send Text](../serving/workflows.md#sending-a-text) action.
 - They are left out of the email template pickers, including the workflow **Send Email** action.
 
-Texting requires a connected [texting provider](./church-settings.md#texting).
+Texting requires a connected [texting provider](./church-settings.md#texting). If your provider is WhatsApp, these are not the templates that Meta approves: a text template here goes out inside your general announcement, on one line and with up to 900 characters. See [WhatsApp Texting](./whatsapp.md#sending-messages).
 
 ## Previewing a Template
 

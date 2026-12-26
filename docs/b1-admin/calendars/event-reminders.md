@@ -78,6 +78,8 @@ Staff with permission to send texts can turn **Text reminders** on for a person 
 
 Each text starts with your church's name, is kept to a single text message, and ends with "Reply STOP to opt out." Anyone who replies STOP stops receiving texts from your church. For STOP replies to reach B1, paste the **Inbound (STOP) webhook URL** from your [texting settings](../settings/church-settings.md#texting) into your provider's inbound message webhook.
 
+If your church texts over [WhatsApp](../settings/whatsapp.md), the channel is labeled **WhatsApp** in the B1 app, and reminders go out in your approved **Reminder** template.
+
 ## What Members Can Control
 
 Reminders always respect each member's [Notification Preferences](../../b1-church/getting-started/notification-preferences.md). A member can:

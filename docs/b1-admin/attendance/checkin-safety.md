@@ -86,7 +86,7 @@ Add photos to trusted pickup people whenever possible — the check-out screen s
 
 ## Page-a-Parent and Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
-Both features send text messages through your church's connected texting provider — there is no built-in SMS service, so one of the supported providers must be configured first.
+Both features send text messages through your church's connected texting provider — there is no built-in SMS service, so one of the supported providers must be configured first. If yours is [WhatsApp](../settings/whatsapp.md), have a second way to reach parents, because delivery is not guaranteed.
 
 - **Page a parent** -- From [Live Check-in](live-check-in.md#paging-a-parent) in B1 Admin, staff click **Page parent** on a checked-in child's row to text the adults in the child's household (for example, "Please come to the nursery").
 - **Emergency broadcast** -- From [Live Check-in](live-check-in.md#emergency-broadcast), staff can text every checked-in household's adults for the selected service at once. Sending requires typing **SEND** to confirm.
