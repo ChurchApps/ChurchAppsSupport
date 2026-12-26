@@ -16,7 +16,7 @@ Everything in Serving hangs off three building blocks. A **ministry** is a depar
 
 - Add your volunteers to the [people directory](../people/adding-people.md)
 - To create ministries and teams you need the **Edit Groups** permission (see [Roles & Permissions](../settings/roles-permissions.md)); ministries and teams are groups behind the scenes
-- To create plan types you need either the **Plans Edit** permission or membership in the ministry
+- To create plan types you need either the **Plans Edit** permission or to be a leader of the ministry
 
 </div>
 
@@ -29,7 +29,7 @@ Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the 
 - When your church has more than six ministries, a **Find a ministry** box appears so you can filter the tabs by name.
 - The selected ministry shows three cards: **Plan Types** and **Serving Teams** side by side, and **Content Providers** underneath.
 
-Staff who are not admins see only the ministries they belong to. They can still create plan types and plans and manage the serving team for those ministries without the Plans Edit permission.
+Staff who are not admins see only the ministries they belong to. Leaders of a ministry can create plan types and plans and manage the serving team for it without the Plans Edit permission. Its other members can view the plans but not change them.
 
 ## Creating a Ministry
 
@@ -110,9 +110,9 @@ The **Content Providers** card at the bottom of the ministry's Serving page conn
 | Task | Needs |
 |---|---|
 | Add a ministry, add a team, rename or delete either, change members and leaders | **Edit Groups** permission |
-| Add, edit, or delete a plan type; create and edit plans, positions, assignments, times, and the order of service | **Plans Edit** permission, or membership in the plan's ministry |
+| Add, edit, or delete a plan type; create and edit plans, positions, assignments, times, and the order of service | **Plans Edit** permission, or being a leader of the plan's ministry |
 | Record block-out dates for a volunteer on the team page | **Plans Edit** permission |
-| Use the Plans Overview's editing tools (assign from the grid, Auto-schedule, Email or Text Volunteers) | **Plans Edit** permission (ministry members without it see the grid read-only) |
+| Use the Plans Overview's editing tools (assign from the grid, Auto-schedule, Email or Text Volunteers) | **Plans Edit** permission (ministry leaders and members without it see the grid read-only) |
 | Link or unlink a content provider | Access to the ministry's Serving page |
 
 ## Related Articles

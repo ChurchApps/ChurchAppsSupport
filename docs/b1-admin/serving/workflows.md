@@ -88,7 +88,19 @@ In the step editor, open **Automated actions**, click **Add Action**, choose a t
 | **Create Task** | Creates a [task](./tasks.md) with the **Task title** and optional description you enter, assigned to whoever you pick. Fill in **Task due in days** to give the task a due date. |
 | **Notify Person** | Sends a staff member or volunteer you pick an email and a B1 notification about the card (see below). |
 
-The table follows the order of the action type list. A new action starts out as **Wait** until you choose another type. [Serving assignment confirmation](#serving-assignment-confirmations) workflows offer a slightly different list, with **Send serving request** in place of **Send Email**, **Send Text**, and **Add to Workflow**.
+Some actions also need the permission for doing the same thing by hand. The action type list leaves out the ones you can't add:
+
+| Action | Also needs |
+|---|---|
+| **Send Email**, **Add to Group**, **Remove from Group** | **Edit Group Members** |
+| **Send Text** | **Send Text Messages** |
+| **Record Attendance** | **Edit Attendance** or **Checkin** |
+| **Call Webhook** | **Edit Church Settings** |
+| **Set Field** | The field's own edit permission, if it has one |
+
+You can still save a step that already has one of these actions, as long as you don't change that action. To duplicate a workflow, you need the permission for every action in it.
+
+The table of actions follows the order of the action type list. A new action starts out as **Wait** until you choose another type. [Serving assignment confirmation](#serving-assignment-confirmations) workflows offer a slightly different list, with **Send serving request** in place of **Send Email**, **Send Text**, and **Add to Workflow**.
 
 After all of a step's actions finish, the card **rests on that step** so a person can work it -- unless the step has an automatic route that moves it onward (see [Fully automated steps](#fully-automated-steps)).
 
