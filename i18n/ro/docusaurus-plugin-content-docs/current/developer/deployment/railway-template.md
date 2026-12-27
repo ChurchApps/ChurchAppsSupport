@@ -55,7 +55,7 @@ Schemele bazei de date sunt create automat la prima pornire, de migrarea de porn
 
 Acum că instanța funcționează, iată lucrurile pe care majoritatea bisericilor le configurează în continuare, aproximativ în ordinea priorității.
 
-### 1. E-mail (foarte recomandat)
+### 1. E-mail (foarte recomandat) {#1-email-highly-recommended}
 
 Fără e-mail, membrii se pot înregistra și pot folosi sistemul, dar **nu își pot reseta parolele uitate** — un administrator trebuie să o facă pentru ei. Configurarea SMTP durează aproximativ 5 minute.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Simbolul `{subdomain}` este literal — este înlocuit la rulare cu subdomeniul fiecărei biserici (vezi Multi-Site mai jos).
 
-### 3. Multi-Site (mai multe biserici pe o singură instanță)
+### 3. Multi-Site (mai multe biserici pe o singură instanță) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps este multi-tenant prin design — o singură implementare poate găzdui oricâte biserici, fiecare cu propriii membri, grupuri și site-ul web. Bisericile noi se adaugă exclusiv din interfața de administrare; nu sunt necesare modificări de infrastructură.
 
@@ -157,7 +157,7 @@ După redeploy, site-ul fiecărei biserici este servit automat la `<subdomeniul-
 Domeniile personalizate wildcard necesită un plan Railway plătit. Direcționarea pe bază de cale funcționează pe toate planurile și este identică din punct de vedere funcțional — doar mai puțin elegantă în bara de adrese.
 :::
 
-### 4. Donații online (Stripe / PayPal)
+### 4. Donații online (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Donațiile se configurează **pentru fiecare biserică în interfața de administrare**, nu prin variabile de mediu — astfel, fiecare biserică își poate folosi propriul cont comercial.
 
@@ -166,7 +166,7 @@ Donațiile se configurează **pentru fiecare biserică în interfața de adminis
 3. Alege furnizorul, lipește cheile Publică și Secretă și configurează modul de gestionare a comisioanelor.
 4. Opțional, adaugă `GOOGLE_RECAPTCHA_SECRET_KEY` la serviciul **Api** în Railway, pentru a proteja formularele publice de donații de boți.
 
-### 5. Stocarea fișierelor
+### 5. Stocarea fișierelor {#5-file-storage}
 
 Șablonul pregătește un **volum persistent de 1 GB** montat pe serviciul Api, pentru fotografiile membrilor, fișierele cu predici și documentele încărcate.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Fișierele existente din volum nu se migrează automat — copiază-le în bucket înainte de a schimba variabila.
 
-### 6. Integrări opționale de funcționalități
+### 6. Integrări opționale de funcționalități {#6-optional-feature-integrations}
 
 Acestea activează funcționalități specifice și pot fi adăugate oricând mai târziu din panoul Railway. Setează-le pe serviciul **Api**.
 

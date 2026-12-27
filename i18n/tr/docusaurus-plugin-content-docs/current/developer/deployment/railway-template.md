@@ -55,7 +55,7 @@ Veritabanı şemaları, API'nin başlangıç geçişi tarafından ilk çalışt�
 
 Artık sisteminiz ayakta. Çoğu kilisenin bundan sonra kurduğu ayarlar, öncelik sırasına göre aşağıda yer almaktadır.
 
-### 1. E-posta (Kesinlikle Önerilir)
+### 1. E-posta (Kesinlikle Önerilir) {#1-email-highly-recommended}
 
 E-posta olmadan üyeler yine kayıt olabilir ve sistemi kullanabilir, ancak **unutulan şifrelerini sıfırlayamazlar**. Bunu bir yöneticinin onlar adına yapması gerekir. SMTP kurulumu yaklaşık 5 dakika sürer.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 `{subdomain}` ifadesi olduğu gibi yazılmalıdır. Çalışma zamanında her kilisenin alt alan adıyla değiştirilir (aşağıdaki Çoklu Site bölümüne bakın).
 
-### 3. Çoklu Site (Tek Örnekte Birden Fazla Kilise)
+### 3. Çoklu Site (Tek Örnekte Birden Fazla Kilise) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps tasarım gereği çok kiracılıdır. Tek bir dağıtım, her biri kendi insanları, grupları ve web sitesine sahip sınırsız sayıda kiliseye ev sahipliği yapabilir. Yeni kiliseler tamamen yönetici arayüzü üzerinden eklenir. Altyapıda herhangi bir değişiklik gerekmez.
 
@@ -157,7 +157,7 @@ Yeniden dağıtımdan sonra her kilisenin sitesi otomatik olarak `<alt-alan-adla
 Joker özel alan adları ücretli bir Railway planı gerektirir. Yola dayalı yönlendirme her planda çalışır ve işlevsel olarak aynıdır. Yalnızca adres çubuğunda daha az şık görünür.
 :::
 
-### 4. Çevrimiçi Bağış (Stripe / PayPal)
+### 4. Çevrimiçi Bağış (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Bağış ayarları ortam değişkenleri yerine **her kilise için yönetici arayüzünde** yapılandırılır. Böylece her kilise kendi ticari hesabını kullanabilir.
 
@@ -166,7 +166,7 @@ Bağış ayarları ortam değişkenleri yerine **her kilise için yönetici aray
 3. Sağlayıcınızı seçin, Genel ve Gizli anahtarları yapıştırın ve ücret işlemlerini yapılandırın.
 4. İsteğe bağlı olarak, herkese açık bağış formlarını botlara karşı korumak için Railway'deki **Api** servisine `GOOGLE_RECAPTCHA_SECRET_KEY` ekleyebilirsiniz.
 
-### 5. Dosya Depolama
+### 5. Dosya Depolama {#5-file-storage}
 
 Şablon, üye fotoğrafları, vaaz dosyaları ve yüklenen belgeler için Api servisine bağlı **1 GB kalıcı birim** oluşturur.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Birimdeki mevcut dosyalar otomatik olarak taşınmaz. Değişkeni değiştirmeden önce bunları bucket'a kopyalayın.
 
-### 6. İsteğe Bağlı Özellik Entegrasyonları
+### 6. İsteğe Bağlı Özellik Entegrasyonları {#6-optional-feature-integrations}
 
 Bunlar belirli özellikleri açar ve istediğiniz zaman Railway kontrol panelinden eklenebilir. Bunları **Api** servisinde ayarlayın.
 

@@ -55,7 +55,7 @@ Az adatbázis-sémákat az API indulási migrációja automatikusan hozza létre
 
 Most, hogy a rendszer fut, íme azok a dolgok, amelyeket a legtöbb gyülekezet ezután állít be, nagyjából prioritási sorrendben.
 
-### 1. E-mail (erősen ajánlott)
+### 1. E-mail (erősen ajánlott) {#1-email-highly-recommended}
 
 E-mail nélkül a tagok továbbra is regisztrálhatnak és használhatják a rendszert, de **nem tudják visszaállítani elfelejtett jelszavukat**. Ezt helyettük egy adminisztrátornak kell elvégeznie. Az SMTP beállítása körülbelül 5 percet vesz igénybe.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 A `{subdomain}` tokent szó szerint kell megadni. Futásidőben minden gyülekezet alterületének nevével helyettesítődik (lásd lent: Több webhely).
 
-### 3. Több webhely (több gyülekezet egy példányon)
+### 3. Több webhely (több gyülekezet egy példányon) {#3-multi-site-multiple-churches-on-one-instance}
 
 A ChurchApps eleve több bérlős (multi-tenant) rendszer. Egyetlen telepítésen tetszőleges számú gyülekezet futhat, mindegyik saját tagokkal, csoportokkal és weboldallal. Új gyülekezeteket teljes egészében az adminfelületen keresztül lehet hozzáadni, infrastruktúra-módosításra nincs szükség.
 
@@ -157,7 +157,7 @@ Az újratelepítés után minden gyülekezet weboldala automatikusan a `<az-alte
 A helyettesítő karakteres egyéni domainekhez fizetős Railway-csomag szükséges. Az útvonal-alapú útválasztás minden csomagban működik, funkcionálisan azonos, csak a böngészősávban kevésbé szép az URL.
 :::
 
-### 4. Online adakozás (Stripe / PayPal)
+### 4. Online adakozás (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Az adakozás **gyülekezetenként, az adminfelületen belül** állítható be, nem környezeti változókkal. Így minden gyülekezet saját kereskedői fiókot használhat.
 
@@ -166,7 +166,7 @@ Az adakozás **gyülekezetenként, az adminfelületen belül** állítható be, 
 3. Válassza ki a szolgáltatót, illessze be a nyilvános és a titkos kulcsot, majd állítsa be a díjkezelést.
 4. Opcionálisan adja hozzá a `GOOGLE_RECAPTCHA_SECRET_KEY` változót az **Api** szolgáltatáshoz a Railway-en, hogy a nyilvános adományozási űrlapokat védje a botok ellen.
 
-### 5. Fájltárolás
+### 5. Fájltárolás {#5-file-storage}
 
 A sablon egy **1 GB-os tartós kötetet** hoz létre, amely az Api szolgáltatáshoz csatolódik. Ez tárolja a tagi fotókat, az igehirdetési fájlokat és a feltöltött dokumentumokat.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 A kötetben lévő meglévő fájlok nem migrálódnak automatikusan. A változó átállítása előtt másolja át őket a bucketbe.
 
-### 6. Opcionális funkcióintegrációk
+### 6. Opcionális funkcióintegrációk {#6-optional-feature-integrations}
 
 Ezek specifikus funkciókat oldanak fel, és később is hozzáadhatók a Railway irányítópultján. Az **Api** szolgáltatáson állítsa be őket.
 

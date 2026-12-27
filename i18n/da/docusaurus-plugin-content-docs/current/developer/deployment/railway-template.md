@@ -55,7 +55,7 @@ Databaseskemaerne oprettes automatisk ved første opstart af API'ets migrering v
 
 Nu hvor systemet kører, er her de ting, de fleste kirker sætter op næst, nogenlunde i prioriteret rækkefølge.
 
-### 1. E-mail (anbefales kraftigt)
+### 1. E-mail (anbefales kraftigt) {#1-email-highly-recommended}
 
 Uden e-mail kan medlemmer stadig registrere sig og bruge systemet, men **de kan ikke nulstille glemte adgangskoder** — en administrator skal gøre det for dem. Opsætning af SMTP tager cirka 5 minutter.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Tokenet `{subdomain}` er bogstaveligt — det bliver erstattet under kørsel med hver kirkes underdomæne (se Multi-Site nedenfor).
 
-### 3. Multi-Site (flere kirker på én instans)
+### 3. Multi-Site (flere kirker på én instans) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps er multi-tenant i sit design — én udrulning kan huse et vilkårligt antal kirker, hver med egne personer, grupper og hjemmeside. Nye kirker tilføjes udelukkende via admin-brugerfladen; der kræves ingen infrastrukturændringer.
 
@@ -157,7 +157,7 @@ Efter ny udrulning serveres hver kirkes side automatisk på `<deres-underdomæne
 Wildcard-domæner kræver en betalt Railway-plan. Stibaseret routing virker på alle planer og er funktionelt identisk — blot mindre pæn i adresselinjen.
 :::
 
-### 4. Online-donationer (Stripe / PayPal)
+### 4. Online-donationer (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Donationer konfigureres **pr. kirke i admin-brugerfladen**, ikke via miljøvariabler — på den måde kan hver kirke bruge sin egen forhandlerkonto.
 
@@ -166,7 +166,7 @@ Donationer konfigureres **pr. kirke i admin-brugerfladen**, ikke via miljøvaria
 3. Vælg din udbyder, indsæt de offentlige og hemmelige nøgler, og konfigurer håndteringen af gebyrer.
 4. Tilføj eventuelt `GOOGLE_RECAPTCHA_SECRET_KEY` til tjenesten **Api** i Railway for at beskytte offentlige donationsformularer mod bots.
 
-### 5. Fillagring
+### 5. Fillagring {#5-file-storage}
 
 Skabelonen opretter en **1 GB vedvarende volumen**, monteret på tjenesten Api, til medlemsfotos, prædikenfiler og uploadede dokumenter.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Eksisterende filer på volumen migreres ikke automatisk — kopiér dem til bucketen, før du ændrer variablen.
 
-### 6. Valgfrige funktionsintegrationer
+### 6. Valgfrige funktionsintegrationer {#6-optional-feature-integrations}
 
 Disse åbner for specifikke funktioner og kan alle tilføjes senere via Railway-dashboardet. Sæt dem på tjenesten **Api**.
 

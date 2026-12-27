@@ -55,7 +55,7 @@ Databasscheman skapas automatiskt vid första starten av API:ets startmigrering.
 
 Nu när allt är igång följer här de saker som de flesta kyrkor ställer in härnäst, ungefär i prioritetsordning.
 
-### 1. E-post (starkt rekommenderat)
+### 1. E-post (starkt rekommenderat) {#1-email-highly-recommended}
 
 Utan e-post kan medlemmar fortfarande registrera sig och använda systemet, men **de kan inte återställa glömda lösenord**. En administratör måste göra det åt dem. Att konfigurera SMTP tar cirka 5 minuter.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Token:en `{subdomain}` är bokstavlig. Den ersätts vid körning med varje kyrkas underdomän (se Flera webbplatser nedan).
 
-### 3. Flera webbplatser (flera kyrkor på en instans)
+### 3. Flera webbplatser (flera kyrkor på en instans) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps är till sin design flerhyresgäst. En enda driftsättning kan vara värd för hur många kyrkor som helst, där var och en har sina egna personer, grupper och webbplats. Nya kyrkor läggs till helt via administrationsgränssnittet, utan några infrastrukturändringar.
 
@@ -157,7 +157,7 @@ Efter omstart serveras varje kyrkas webbplats automatiskt på `<deras-underdomä
 Wildcard-domäner kräver en betald Railway-plan. Routning via sökväg fungerar på alla planer och är funktionellt identisk, den ser bara sämre ut i adressfältet.
 :::
 
-### 4. Onlinegivande (Stripe / PayPal)
+### 4. Onlinegivande (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Givande konfigureras **per kyrka i administrationsgränssnittet**, inte via miljövariabler. På så sätt kan varje kyrka använda sitt eget handlarkonto.
 
@@ -166,7 +166,7 @@ Givande konfigureras **per kyrka i administrationsgränssnittet**, inte via milj
 3. Välj leverantör, klistra in de publika och hemliga nycklarna och konfigurera hur avgifter hanteras.
 4. Lägg eventuellt till `GOOGLE_RECAPTCHA_SECRET_KEY` på tjänsten **Api** i Railway för att skydda offentliga gåvoformulär mot bottar.
 
-### 5. Fillagring
+### 5. Fillagring {#5-file-storage}
 
 Mallen skapar en **beständig volym på 1 GB** som monteras på tjänsten Api för medlemsfoton, predikningsfiler och uppladdade dokument.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Befintliga filer i volymen flyttas inte automatiskt. Kopiera dem till bucketen innan du ändrar variabeln.
 
-### 6. Valfria funktionsintegrationer
+### 6. Valfria funktionsintegrationer {#6-optional-feature-integrations}
 
 Dessa aktiverar särskilda funktioner och kan alla läggas till senare via Railway-instrumentpanelen. Ange dem på tjänsten **Api**.
 

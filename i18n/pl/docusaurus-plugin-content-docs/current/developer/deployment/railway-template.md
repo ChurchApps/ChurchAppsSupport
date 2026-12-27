@@ -55,7 +55,7 @@ Schematy bazy danych są tworzone automatycznie przy pierwszym uruchomieniu prze
 
 Skoro system już działa, oto rzeczy, które większość kościołów konfiguruje jako następne, w przybliżonej kolejności ważności.
 
-### 1. E-mail (zdecydowanie zalecane)
+### 1. E-mail (zdecydowanie zalecane) {#1-email-highly-recommended}
 
 Bez poczty e-mail członkowie nadal mogą się rejestrować i korzystać z systemu, ale **nie mogą zresetować zapomnianych haseł** — musi to zrobić za nich administrator. Konfiguracja SMTP zajmuje około 5 minut.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Token `{subdomain}` jest dosłowny — w czasie działania zostanie zastąpiony poddomeną każdego kościoła (zobacz Wiele witryn poniżej).
 
-### 3. Wiele witryn (kilka kościołów na jednej instancji)
+### 3. Wiele witryn (kilka kościołów na jednej instancji) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps jest z założenia wielodostępne — jedno wdrożenie może obsługiwać dowolną liczbę kościołów, z których każdy ma własnych ludzi, grupy i witrynę. Nowe kościoły dodaje się wyłącznie przez interfejs administratora; nie są potrzebne żadne zmiany infrastruktury.
 
@@ -157,7 +157,7 @@ Po ponownym wdrożeniu witryna każdego kościoła będzie automatycznie dostęp
 Wildcardowe własne domeny wymagają płatnego planu Railway. Routing oparty na ścieżce działa w każdym planie i jest funkcjonalnie identyczny — tyle że mniej ładny w pasku adresu.
 :::
 
-### 4. Darowizny online (Stripe / PayPal)
+### 4. Darowizny online (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Darowizny konfiguruje się **dla każdego kościoła osobno w interfejsie administratora**, a nie przez zmienne środowiskowe — dzięki temu każdy kościół może używać własnego konta sprzedawcy.
 
@@ -166,7 +166,7 @@ Darowizny konfiguruje się **dla każdego kościoła osobno w interfejsie admini
 3. Wybierz dostawcę, wklej klucze publiczny i sekretny oraz skonfiguruj sposób naliczania opłat.
 4. Opcjonalnie dodaj `GOOGLE_RECAPTCHA_SECRET_KEY` do usługi **Api** w Railway, aby chronić publiczne formularze darowizn przed botami.
 
-### 5. Przechowywanie plików
+### 5. Przechowywanie plików {#5-file-storage}
 
 Szablon udostępnia **trwały wolumen 1 GB** podłączony do usługi Api, na zdjęcia członków, pliki kazań i przesłane dokumenty.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Istniejące pliki na wolumenie nie migrują automatycznie — skopiuj je do bucketu, zanim zmienisz tę zmienną.
 
-### 6. Opcjonalne integracje funkcji
+### 6. Opcjonalne integracje funkcji {#6-optional-feature-integrations}
 
 Odblokowują one konkretne funkcje i można je dodać później w panelu Railway. Ustaw je w usłudze **Api**.
 

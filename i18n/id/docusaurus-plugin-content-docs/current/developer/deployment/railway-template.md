@@ -55,7 +55,7 @@ Skema basis data dibuat secara otomatis saat pertama kali dijalankan oleh migras
 
 Sekarang setelah layanan berjalan, berikut hal-hal yang paling sering diatur gereja selanjutnya, urutannya kurang lebih berdasarkan prioritas.
 
-### 1. Email (Sangat Disarankan)
+### 1. Email (Sangat Disarankan) {#1-email-highly-recommended}
 
 Tanpa email, anggota tetap bisa mendaftar dan menggunakan sistem, tetapi **mereka tidak bisa mengatur ulang kata sandi yang terlupa** — admin harus melakukannya untuk mereka. Menyiapkan SMTP membutuhkan sekitar 5 menit.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Token `{subdomain}` ini bersifat harfiah — token tersebut akan diganti saat runtime dengan subdomain setiap gereja (lihat Multi-Situs di bawah).
 
-### 3. Multi-Situs (Banyak Gereja dalam Satu Instans)
+### 3. Multi-Situs (Banyak Gereja dalam Satu Instans) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps dirancang dengan arsitektur multi-penyewa — satu deployment dapat menampung berapa pun jumlah gereja, masing-masing dengan jemaat, kelompok, dan situs webnya sendiri. Gereja baru ditambahkan sepenuhnya melalui antarmuka admin; tidak perlu perubahan infrastruktur.
 
@@ -157,7 +157,7 @@ Setelah di-deploy ulang, situs setiap gereja akan otomatis dilayani di `<subdoma
 Domain kustom wildcard memerlukan paket Railway berbayar. Perutean berbasis path berfungsi di semua paket dan secara fungsional identik — hanya kurang rapi di bilah URL.
 :::
 
-### 4. Pemberian Online (Stripe / PayPal)
+### 4. Pemberian Online (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Pemberian diatur **per gereja di dalam antarmuka admin**, bukan melalui variabel lingkungan — dengan begitu setiap gereja dapat menggunakan akun merchant-nya sendiri.
 
@@ -166,7 +166,7 @@ Pemberian diatur **per gereja di dalam antarmuka admin**, bukan melalui variabel
 3. Pilih penyedia Anda, tempelkan kunci Public dan Secret, lalu atur penanganan biaya.
 4. Opsional: tambahkan `GOOGLE_RECAPTCHA_SECRET_KEY` ke layanan **Api** di Railway untuk melindungi formulir donasi publik dari bot.
 
-### 5. Penyimpanan File
+### 5. Penyimpanan File {#5-file-storage}
 
 Templat ini menyediakan **volume persisten 1 GB** yang terpasang pada layanan Api untuk foto anggota, file khotbah, dan dokumen yang diunggah.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 File yang sudah ada di volume tidak otomatis dipindahkan — salin ke bucket sebelum mengubah variabel.
 
-### 6. Integrasi Fitur Opsional
+### 6. Integrasi Fitur Opsional {#6-optional-feature-integrations}
 
 Integrasi ini membuka fitur tertentu dan semuanya dapat ditambahkan nanti melalui dasbor Railway. Atur pada layanan **Api**.
 

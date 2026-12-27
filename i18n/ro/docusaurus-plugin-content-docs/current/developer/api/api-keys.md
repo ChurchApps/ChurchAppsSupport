@@ -47,7 +47,7 @@ Stratul de autentificare API direcționează orice token care începe cu `cak_` 
 3. Faceți clic pe **Cheie API nouă**, dați-i un nume ușor de recunoscut (de exemplu „Zapier — sincronizare donații”), selectați scope-urile pe care trebuie să le aibă cheia și apăsați **Salvează**.
 4. Cheia completă `cak_…` este afișată **o singură dată**, într-o fereastră de dialog. Copiați-o în configurația integrării înainte de a închide fereastra — nu mai poate fi recuperată ulterior. Puteți oricând să creați o cheie nouă.
 
-## Scope-uri
+## Scope-uri {#scopes}
 
 Un scope **restrânge** ce poate face o cheie — niciodată nu poate acorda o permisiune pe care persoana de bază nu o are. Lipsa scope-urilor înseamnă că cheia are întregul set de permisiuni al persoanei.
 

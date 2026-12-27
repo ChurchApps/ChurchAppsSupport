@@ -47,7 +47,7 @@ Lớp xác thực API chuyển mọi token bắt đầu bằng `cak_` vào luồ
 3. Nhấn **New API Key**, đặt một tên dễ nhận biết (ví dụ: "Zapier — donations sync"), chọn các phạm vi mà khóa cần có, rồi nhấn **Save**.
 4. Khóa `cak_…` đầy đủ sẽ được hiển thị **một lần** trong hộp thoại. Hãy sao chép vào cấu hình tích hợp trước khi đóng — sau đó không có cách nào lấy lại. Bạn luôn có thể tạo khóa mới.
 
-## Phạm vi (Scopes)
+## Phạm vi (Scopes) {#scopes}
 
 Phạm vi **thu hẹp** những gì một khóa có thể làm — nó không bao giờ cấp một quyền mà người sở hữu bên dưới không có. Nếu không có phạm vi nào (hoặc để trống), khóa sẽ mang toàn bộ quyền của người đó.
 

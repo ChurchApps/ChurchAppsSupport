@@ -47,7 +47,7 @@ API:n todennuskerros ohjaa kaikki `cak_`-alkuiset tunnisteet API-avainpolulle, t
 3. Valitse **Uusi API-avain**, anna sille tunnistettava nimi (esim. "Zapier — lahjoitusten synkronointi"), valitse avaimelle sopivat käyttöoikeusalueet ja valitse **Tallenna**.
 4. Koko `cak_…`-avain näytetään **kerran** ikkunassa. Kopioi se integraatiosi asetuksiin ennen ikkunan sulkemista, sillä sitä ei voi myöhemmin hakea uudelleen. Voit aina luoda uuden avaimen.
 
-## Käyttöoikeusalueet (scopes)
+## Käyttöoikeusalueet (scopes) {#scopes}
 
 Käyttöoikeusalue **rajaa** sitä, mitä avain voi tehdä. Se ei koskaan voi antaa oikeutta, jota taustalla oleva henkilö ei itse omaa. Jos alueita ei ole tai ne ovat tyhjiä, avain saa henkilön koko käyttöoikeusjoukon.
 

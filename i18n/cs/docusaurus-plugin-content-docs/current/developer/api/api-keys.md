@@ -47,7 +47,7 @@ Vrstva ověřování API směruje každý token začínající na `cak_` na cest
 3. Klikněte na **Nový klíč API**, zadejte rozpoznatelný název (např. „Zapier — synchronizace darů“), vyberte rozsahy, které má klíč mít, a klikněte na **Uložit**.
 4. Celý klíč `cak_…` se zobrazí **jen jednou** v dialogovém okně. Před zavřením jej zkopírujte do konfigurace své integrace – později ho už nelze získat. Vždy můžete vytvořit nový klíč.
 
-## Rozsahy (scopes)
+## Rozsahy (scopes) {#scopes}
 
 Rozsah klíč **omezuje** – nikdy nemůže udělit oprávnění, které podkladová osoba nemá. Prázdné nebo žádné rozsahy znamenají, že klíč nese celou sadu oprávnění osoby.
 

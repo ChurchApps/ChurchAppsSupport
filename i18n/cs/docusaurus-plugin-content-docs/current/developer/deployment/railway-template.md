@@ -55,7 +55,7 @@ Databázová schémata se při prvním spuštění vytvoří automaticky pomocí
 
 Když už máte systém spuštěný, zde jsou věci, které si většina církví nastaví jako další, přibližně v pořadí priority.
 
-### 1. E-mail (vysoce doporučeno)
+### 1. E-mail (vysoce doporučeno) {#1-email-highly-recommended}
 
 Bez e-mailu se členové mohou stále registrovat a používat systém, ale **nemohou obnovit zapomenutá hesla**. To musí za ně udělat administrátor. Nastavení SMTP zabere asi 5 minut.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Token `{subdomain}` je doslovný. Za běhu se nahradí subdoménou každé církve (viz Více webů níže).
 
-### 3. Více webů (více církví v jedné instanci)
+### 3. Více webů (více církví v jedné instanci) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps je od začátku navrženo jako multi-tenant. Jedno nasazení může hostit libovolný počet církví, každou se svými lidmi, skupinami a webovými stránkami. Nové církve se přidávají výhradně přes administrační rozhraní a žádné změny infrastruktury nejsou potřeba.
 
@@ -157,7 +157,7 @@ Po novém nasazení bude web každé církve automaticky dostupný na `<jejich-s
 Wildcard vlastní domény vyžadují placený tarif Railway. Směrování podle cesty funguje na každém tarifu a je funkčně stejné. Je jen méně hezké v adresním řádku.
 :::
 
-### 4. Online dary (Stripe / PayPal)
+### 4. Online dary (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Dary se nastavují **pro každou církev zvlášť v administračním rozhraní**, ne pomocí proměnných prostředí. Každá církev tak může používat vlastní obchodní účet.
 
@@ -166,7 +166,7 @@ Dary se nastavují **pro každou církev zvlášť v administračním rozhraní*
 3. Vyberte poskytovatele, vložte veřejný a tajný klíč a nastavte zpracování poplatků.
 4. Volitelně přidejte `GOOGLE_RECAPTCHA_SECRET_KEY` do služby **Api** na Railway, aby veřejné formuláře darů chránily před boty.
 
-### 5. Úložiště souborů
+### 5. Úložiště souborů {#5-file-storage}
 
 Šablona vytvoří **1 GB trvalý svazek** připojený ke službě Api pro fotografie členů, soubory kázání a nahrané dokumenty.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Stávající soubory ve svazku se automaticky nepřenesou. Před přepnutím proměnné je zkopírujte do bucketu.
 
-### 6. Volitelné integrace funkcí
+### 6. Volitelné integrace funkcí {#6-optional-feature-integrations}
 
 Tyto proměnné odemknou konkrétní funkce a všechny je lze přidat později v přehledu Railway. Nastavte je u služby **Api**.
 

@@ -47,7 +47,7 @@ Warstwa uwierzytelniania API kieruje każdy token zaczynający się od `cak_` do
 3. Kliknij **Nowy klucz API**, nadaj mu rozpoznawalną nazwę (np. „Zapier — synchronizacja darowizn”), wybierz zakresy, jakie ma mieć klucz, i kliknij **Zapisz**.
 4. Pełny klucz `cak_…` zostanie wyświetlony **jeden raz** w oknie dialogowym. Skopiuj go do konfiguracji swojej integracji, zanim zamkniesz okno — później nie da się go odzyskać. Zawsze możesz utworzyć nowy klucz.
 
-## Zakresy
+## Zakresy {#scopes}
 
 Zakres **zawęża** to, co może robić klucz — nigdy nie może przyznać uprawnienia, którego nie ma osoba, do której klucz jest przypisany. Brak zakresów oznacza, że klucz ma pełny zestaw uprawnień tej osoby.
 

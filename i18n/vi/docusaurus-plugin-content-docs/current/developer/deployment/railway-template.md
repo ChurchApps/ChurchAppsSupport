@@ -55,7 +55,7 @@ Các schema cơ sở dữ liệu được tạo tự động khi khởi chạy l
 
 Bây giờ hệ thống đã hoạt động, sau đây là những việc mà hầu hết nhà thờ thiết lập tiếp theo, theo thứ tự ưu tiên tương đối.
 
-### 1. Email (Rất nên có)
+### 1. Email (Rất nên có) {#1-email-highly-recommended}
 
 Nếu không có email, thành viên vẫn có thể đăng ký và sử dụng hệ thống, nhưng **họ không thể đặt lại mật khẩu đã quên** — quản trị viên phải làm việc đó thay họ. Thiết lập SMTP mất khoảng 5 phút.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Mã thông báo `{subdomain}` là nguyên văn — nó sẽ được thay thế khi chạy bằng subdomain của từng nhà thờ (xem Multi-Site bên dưới).
 
-### 3. Nhiều trang (nhiều nhà thờ trên một phiên bản)
+### 3. Nhiều trang (nhiều nhà thờ trên một phiên bản) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps được thiết kế theo kiến trúc đa tenant — một lần triển khai có thể chứa bất kỳ số lượng nhà thờ nào, mỗi nhà thờ có thành viên, nhóm và website riêng. Nhà thờ mới được thêm hoàn toàn qua giao diện quản trị; không cần thay đổi hạ tầng.
 
@@ -157,7 +157,7 @@ Sau khi triển khai lại, website của mỗi nhà thờ sẽ tự động đ�
 Tên miền tùy chỉnh wildcard yêu cầu gói Railway trả phí. Định tuyến dựa trên đường dẫn hoạt động trên mọi gói và có chức năng tương đương — chỉ kém đẹp hơn trên thanh địa chỉ.
 :::
 
-### 4. Quyên góp trực tuyến (Stripe / PayPal)
+### 4. Quyên góp trực tuyến (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Quyên góp được cấu hình **theo từng nhà thờ trong giao diện quản trị**, không qua biến môi trường — nhờ vậy mỗi nhà thờ có thể dùng tài khoản thương gia riêng.
 
@@ -166,7 +166,7 @@ Quyên góp được cấu hình **theo từng nhà thờ trong giao diện qu�
 3. Chọn nhà cung cấp, dán khóa Public và Secret, rồi cấu hình cách xử lý phí.
 4. Tùy chọn: thêm `GOOGLE_RECAPTCHA_SECRET_KEY` vào dịch vụ **Api** trong Railway để bảo vệ các biểu mẫu quyên góp công khai khỏi bot.
 
-### 5. Lưu trữ tệp
+### 5. Lưu trữ tệp {#5-file-storage}
 
 Mẫu này tạo một **volume lưu trữ bền vững 1 GB** được gắn vào dịch vụ Api, dùng cho ảnh thành viên, tệp bài giảng và tài liệu đã tải lên.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Các tệp hiện có trong volume sẽ không tự động chuyển sang. Hãy sao chép chúng vào bucket trước khi đổi biến.
 
-### 6. Tích hợp tính năng tùy chọn
+### 6. Tích hợp tính năng tùy chọn {#6-optional-feature-integrations}
 
 Các biến này mở khóa những tính năng cụ thể và đều có thể thêm sau qua bảng điều khiển Railway. Hãy đặt chúng trên dịch vụ **Api**.
 

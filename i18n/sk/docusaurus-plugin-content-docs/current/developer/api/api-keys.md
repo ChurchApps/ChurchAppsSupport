@@ -47,7 +47,7 @@ Autentifikačná vrstva API smeruje každý token začínajúci na `cak_` do ces
 3. Kliknite na **Nový API kľúč**, zadajte rozpoznateľný názov (napr. „Zapier — synchronizácia darov“), vyberte rozsahy, ktoré má kľúč mať, a kliknite na **Uložiť**.
 4. Úplný kľúč `cak_…` sa zobrazí **iba raz** v dialógovom okne. Skopírujte ho do konfigurácie svojej integrácie ešte pred zatvorením okna – neskôr ho už nebude možné získať. Nový kľúč môžete kedykoľvek vytvoriť znova.
 
-## Rozsahy (scopes)
+## Rozsahy (scopes) {#scopes}
 
 Rozsah kľúč **zužuje** – nikdy nemôže udeliť oprávnenie, ktoré osoba nemá. Prázdny zoznam rozsahov znamená, že kľúč má celú sadu oprávnení danej osoby.
 

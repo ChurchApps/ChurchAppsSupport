@@ -47,7 +47,7 @@ API:ets autentiseringslager skickar alla token som börjar med `cak_` till API-n
 3. Klicka på **New API Key**, ge den ett igenkännbart namn (t.ex. "Zapier — synk av donationer), välj de omfattningar nyckeln ska ha och klicka på **Save**.
 4. Den fullständiga `cak_…`-nyckeln visas **en gång** i en dialogruta. Kopiera den till integrationens konfiguration innan du stänger dialogrutan. Det finns inget sätt att hämta den senare, men du kan alltid skapa en ny nyckel.
 
-## Omfattningar
+## Omfattningar {#scopes}
 
 En omfattning **begränsar** vad en nyckel kan göra. Den kan aldrig ge en behörighet som den underliggande personen inte har. Om inga omfattningar anges får nyckeln hela personens behörighetsuppsättning.
 

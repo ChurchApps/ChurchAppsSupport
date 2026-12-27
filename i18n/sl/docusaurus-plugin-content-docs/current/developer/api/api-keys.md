@@ -47,7 +47,7 @@ Sloj za avtentikacijo API-ja vsak žeton, ki se začne s `cak_`, preusmeri na po
 3. Kliknite **Nov ključ API**, mu dajte prepoznavno ime (npr. "Zapier — sinhronizacija darov"), izberite obsege, ki naj jih ključ ima, in kliknite **Shrani**.
 4. Celoten ključ `cak_…` se enkrat prikaže v pogovornem oknu. Preden okno zaprete, ga kopirajte v nastavitve svoje integracije — kasneje ga ni mogoče ponovno prebrati. Vedno lahko ustvarite nov ključ.
 
-## Obsegi
+## Obsegi {#scopes}
 
 Obseg **omeji**, kaj lahko ključ počne — nikoli ne more podeliti dovoljenja, ki ga osnovna oseba nima. Prazen seznam obsegov pomeni, da ključ dobi celoten nabor dovoljenj osebe.
 

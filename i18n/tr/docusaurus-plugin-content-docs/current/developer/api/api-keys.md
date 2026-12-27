@@ -47,7 +47,7 @@ API kimlik doğrulama katmanı, `cak_` ile başlayan her belirteci API anahtarı
 3. **Yeni API Anahtarı**'na tıklayın, anahtara tanınabilir bir ad verin (ör. "Zapier — bağış senkronizasyonu"), anahtarın sahip olması gereken kapsamları seçin ve **Kaydet**'e tıklayın.
 4. Tam `cak_…` anahtarı bir iletişim kutusunda **yalnızca bir kez** gösterilir. Kapatmadan önce entegrasyonunuzun yapılandırmasına kopyalayın. Anahtarı daha sonra geri almanın bir yolu yoktur, ancak istediğiniz zaman yeni bir anahtar oluşturabilirsiniz.
 
-## Kapsamlar
+## Kapsamlar {#scopes}
 
 Bir kapsam, bir anahtarın neler yapabileceğini **daraltır**. Anahtar, altta yatan kişinin sahip olmadığı bir izni asla veremez. Kapsam belirtilmemiş veya boş ise anahtar kişinin tüm izin kümesini taşır.
 

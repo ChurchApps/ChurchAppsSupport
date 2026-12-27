@@ -55,7 +55,7 @@ Podatkovne sheme se ob prvem zagonu samodejno ustvarijo z zagonsko migracijo API
 
 Zdaj, ko ste pripravljeni, so tukaj stvari, ki jih večina cerkva nastavi najprej, približno po prednosti.
 
-### 1. E-pošta (zelo priporočljivo)
+### 1. E-pošta (zelo priporočljivo) {#1-email-highly-recommended}
 
 Brez e-pošte se lahko člani še vedno registrirajo in uporabljajo sistem, vendar **ne morejo ponastaviti pozabljenih gesel** – to mora namesto njih storiti skrbnik. Nastavitev SMTP traja približno 5 minut.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Oznaka `{subdomain}` je dobesedna – med izvajanjem jo nadomesti poddomena vsake cerkve (glejte Več spletnih mest spodaj).
 
-### 3. Več spletnih mest (več cerkva na eni instanci)
+### 3. Več spletnih mest (več cerkva na eni instanci) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps je po zasnovi več-najemniški – ena namestitev lahko gosti poljubno število cerkva, vsaka s svojimi člani, skupinami in spletnim mestom. Nove cerkve se dodajajo izključno prek skrbniškega vmesnika; infrastrukturnih sprememb ni treba.
 
@@ -157,7 +157,7 @@ Po ponovni namestitvi bo spletno mesto vsake cerkve samodejno dostopno na `<njih
 Džoker lastne domene zahtevajo plačni paket Railway. Usmerjanje na podlagi poti deluje v vseh paketih in je funkcionalno enako – le manj lepo v naslovni vrstici.
 :::
 
-### 4. Spletno darovanje (Stripe / PayPal)
+### 4. Spletno darovanje (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Darovanja se nastavljajo **za vsako cerkev posebej v skrbniškem vmesniku**, ne prek spremenljivk okolja – tako lahko vsaka cerkev uporablja svoj trgovski račun.
 
@@ -166,7 +166,7 @@ Darovanja se nastavljajo **za vsako cerkev posebej v skrbniškem vmesniku**, ne 
 3. Izberite ponudnika, prilepite javni in tajni ključ ter nastavite obravnavo provizij.
 4. Neobvezno dodajte `GOOGLE_RECAPTCHA_SECRET_KEY` na storitev **Api** v Railwayu, da zaščitite javne obrazce za darovanja pred botovi.
 
-### 5. Shranjevanje datotek
+### 5. Shranjevanje datotek {#5-file-storage}
 
 Predloga ustvari **1 GB trajen zvezek**, pripet na storitev Api, za fotografije članov, datoteke pridig in naložene dokumente.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Obstoječe datoteke na zvezku se ne selijo samodejno – pred preklopom spremenljivke jih kopirajte v bucket.
 
-### 6. Neobvezne funkcijske integracije
+### 6. Neobvezne funkcijske integracije {#6-optional-feature-integrations}
 
 Te omogočajo določene funkcije in jih je mogoče dodati kasneje prek nadzorne plošče Railway. Nastavite jih na storitvi **Api**.
 

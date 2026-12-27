@@ -47,7 +47,7 @@ Autentifikavimo sluoksnis bet kurį žetoną, prasidedantį `cak_`, nukreipia į
 3. Spustelėkite **New API Key**, suteikite lengvai atpažįstamą pavadinimą (pvz., „Zapier – aukų sinchronizavimas“), pasirinkite apimtis, kurias turės raktas, ir spustelėkite **Save**.
 4. Visas `cak_…` raktas dialogo lange rodomas **tik vieną kartą**. Prieš uždarydami nukopijuokite jį į savo integracijos konfigūraciją – vėliau jo atkurti neįmanoma. Visada galite sukurti naują raktą.
 
-## Apimtys
+## Apimtys {#scopes}
 
 Apimtis **susiaurina**, ką raktas gali daryti – ji niekada negali suteikti leidimo, kurio pagrindinis asmuo neturi. Jei apimčių nenurodyta arba jų nėra, raktas turi visą asmens leidimų rinkinį.
 

@@ -55,7 +55,7 @@ De databaseschema's worden automatisch aangemaakt bij de eerste start, via de st
 
 Nu je online bent, volgen hier de dingen die de meeste kerken hierna instellen, ongeveer in volgorde van belangrijkheid.
 
-### 1. E-mail (sterk aanbevolen)
+### 1. E-mail (sterk aanbevolen) {#1-email-highly-recommended}
 
 Zonder e-mail kunnen leden zich nog steeds registreren en het systeem gebruiken, maar **ze kunnen geen vergeten wachtwoorden opnieuw instellen**. Een beheerder moet dat dan voor hen doen. SMTP instellen duurt ongeveer 5 minuten.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.uwkerk.org
 
 Het token `{subdomain}` is letterlijk bedoeld. Het wordt tijdens het draaien vervangen door het subdomein van elke kerk (zie Meerdere locaties hieronder).
 
-### 3. Meerdere locaties (meerdere kerken op één instantie)
+### 3. Meerdere locaties (meerdere kerken op één instantie) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps is van oorsprong multi-tenant. Eén deployment kan een willekeurig aantal kerken hosten, elk met eigen mensen, groepen en website. Nieuwe kerken worden volledig via de beheerinterface toegevoegd. Er zijn geen wijzigingen aan de infrastructuur nodig.
 
@@ -166,7 +166,7 @@ Giving wordt **per kerk ingesteld in de beheerinterface**, niet via omgevingsvar
 3. Kies je provider, plak de publieke en geheime sleutels en stel de kostenverwerking in.
 4. Voeg eventueel `GOOGLE_RECAPTCHA_SECRET_KEY` toe aan de service **Api** in Railway om openbare donatieformulieren tegen bots te beschermen.
 
-### 5. Bestandsopslag
+### 5. Bestandsopslag {#5-file-storage}
 
 Het sjabloon zet een **persistent volume van 1 GB** klaar, gekoppeld aan de service Api, voor ledenfoto's, preekbestanden en geüploade documenten.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Bestaande bestanden in het volume worden niet automatisch gemigreerd. Kopieer ze naar de bucket voordat je de variabele omzet.
 
-### 6. Optionele functie-integraties
+### 6. Optionele functie-integraties {#6-optional-feature-integrations}
 
 Deze activeren specifieke functies en kunnen later allemaal via het Railway-dashboard worden toegevoegd. Stel ze in op de service **Api**.
 
