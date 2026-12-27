@@ -1,13 +1,13 @@
 ---
 title: "Giving Architecture"
-description: "Developer guide to ChurchApps giving: how B1 Admin and B1.church send donations through Stripe, PayPal, Kingdom Funding, or Paystack gateways."
+description: "Developer guide to ChurchApps giving: how B1 Admin and B1.church send donations through Stripe, PayPal, Kingdom Funding, Paystack, or PawaPay gateways."
 ---
 
 # Giving Architecture
 
 <div class="article-intro">
 
-ChurchApps runs donations on a gateway-rail model: the church keeps its own Stripe (or PayPal, Kingdom Funding, or Paystack) account, and B1 never sits in the money path as a platform processor. Card data is tokenized in the browser and never reaches a ChurchApps server. This page maps the whole stack — the client-side provider registry in `@churchapps/apphelper`, the GivingApi gateway abstraction, the donation data model, and how gateway webhooks reconcile back into the database.
+ChurchApps runs donations on a gateway-rail model: the church keeps its own Stripe (or PayPal, Kingdom Funding, Paystack, or PawaPay) account, and B1 never sits in the money path as a platform processor. Card data is tokenized in the browser and never reaches a ChurchApps server. This page maps the whole stack — the client-side provider registry in `@churchapps/apphelper`, the GivingApi gateway abstraction, the donation data model, and how gateway webhooks reconcile back into the database.
 
 </div>
 
@@ -47,12 +47,12 @@ Three principles hold across the stack:
 
 ## Client-side: the payment provider registry (`@churchapps/apphelper`)
 
-The registry lives in `Packages/apphelper/src/donations/providers/`, with each provider's widgets and helpers under its own subfolder (`providers/stripe/`, `providers/paypal/`, `providers/kingdomfunding/`, `providers/paystack/`) — nothing outside `providers/` branches on a provider name. A `PaymentProvider` (see `providers/types.ts`) bundles everything a host app needs for one gateway: a `descriptor` (admin labels, supported currencies, fee fields, default fee rates, dashboard/signup URLs), a `capabilities` flag set (saved cards, ACH, recurring, inline new-card entry, implicit save-on-tokenize), the React widgets for member entry (`MemberWrapper`/`MemberEntry`), guest giving (`GuestForm`), saved-method editing (`MethodEditForm`), and form-question payments (`FormPayment`), plus `buildChargeRequest(ctx, token)` — the one place the charge payload shape differs per provider. Each provider's `MemberWrapper` loads its own SDK from the gateway record's public key, so host apps never import a gateway SDK (B1App and B1Admin have no `@stripe/*` dependency). `pickDefaultGateway(gateways, capability?)` centralizes which of a church's gateways a surface should use.
+The registry lives in `Packages/apphelper/src/donations/providers/`, with each provider's widgets and helpers under its own subfolder (`providers/stripe/`, `providers/paypal/`, `providers/kingdomfunding/`, `providers/paystack/`, `providers/pawapay/`) — nothing outside `providers/` branches on a provider name. A `PaymentProvider` (see `providers/types.ts`) bundles everything a host app needs for one gateway: a `descriptor` (admin labels, supported currencies, fee fields, default fee rates, dashboard/signup URLs), a `capabilities` flag set (saved cards, ACH, recurring, inline new-card entry, implicit save-on-tokenize), the React widgets for member entry (`MemberWrapper`/`MemberEntry`), guest giving (`GuestForm`), saved-method editing (`MethodEditForm`), and form-question payments (`FormPayment`), plus `buildChargeRequest(ctx, token)` — the one place the charge payload shape differs per provider. Each provider's `MemberWrapper` loads its own SDK from the gateway record's public key, so host apps never import a gateway SDK (B1App and B1Admin have no `@stripe/*` dependency). `pickDefaultGateway(gateways, capability?)` centralizes which of a church's gateways a surface should use.
 
 `providers/registry.ts` holds the built-ins. They are **referenced by value**, not registered through a module side-effect, so a bundler's tree-shaking can never drop the registration:
 
 ```typescript
-for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider]) builtins.set(p.key, p);
+for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider, PawaPayProvider]) builtins.set(p.key, p);
 ```
 
 | Function | Purpose |
@@ -62,7 +62,7 @@ for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, Paystac
 | `listPaymentProviders()` | Enumerate built-ins + custom — used to build the admin gateway dropdown |
 | `hasPaymentProvider(name)` | Membership check |
 
-**Built-in client providers: Stripe, PayPal, Kingdom Funding, Paystack.** B1App and B1Admin only *read* the registry (`getPaymentProvider`, `listPaymentProviders`); neither calls `registerPaymentProvider` — registration stays inside apphelper.
+**Built-in client providers: Stripe, PayPal, Kingdom Funding, Paystack, PawaPay.** B1App and B1Admin only *read* the registry (`getPaymentProvider`, `listPaymentProviders`); neither calls `registerPaymentProvider` — registration stays inside apphelper.
 
 Each provider tokenizes differently, but all keep the card out of B1:
 
@@ -72,6 +72,7 @@ Each provider tokenizes differently, but all keep the card out of B1:
 | Kingdom Funding | Hosted tokenizer form keyed by the gateway public key | single-use nonce |
 | PayPal | PayPal Hosted Fields (card, recurring) plus PayPal Smart Buttons with Venmo funding (one-time); both share one SDK load and the server order built via `/donate/client-token` + `/donate/create-order` | captured order id |
 | Paystack | Paystack Inline popup (`js.paystack.co/v2/inline.js`) — the popup itself takes the payment (card, mobile money, bank transfer, USSD) | paid transaction reference; saved methods are Paystack `AUTH_…` authorization codes |
+| PawaPay | `MobileMoneyEntry` (network + phone number); `tokenize()` starts the payment, polls until the donor has approved it on the phone, and only then resolves | PawaPay deposit id, already paid (`type: "mobile"`) |
 
 Stripe's `finalizeResult` runs 3-D Secure / SCA in the browser (`providers/stripe/stripe3DS.ts` → `stripe.confirmCardPayment`) before the donation is considered complete; the shared form just calls `provider.finalizeResult(result)` with no knowledge of what it does.
 
@@ -96,10 +97,20 @@ DonateController ─▶ GatewayService ─▶ GatewayFactory.getProvider(name) �
 | PayPal | Always on |
 | Kingdom Funding | Always on |
 | Paystack | Always on (Nigeria, Ghana, South Africa, Kenya, Côte d'Ivoire merchants; currencies NGN/GHS/ZAR/KES/XOF/USD) |
+| PawaPay | Always on (mobile money; currencies ZMW/UGX/TZS/RWF/KES/GHS/NGN/MWK/MZN/XOF/XAF/CDF/ETB/LSL/SLE/USD, limited to what the church's PawaPay account has active) |
 | Square | Opt-in via the `ENABLE_SQUARE` environment flag |
 | ePayMints | Opt-in via the `ENABLE_EPAYMINTS` environment flag |
 
 Paystack differs from the others in that money moves before GivingApi is involved: the popup charges the donor, `processCharge` is a `GET /transaction/verify/:reference` whose paid amount and currency must match the donation being recorded (a reference already on file is never logged twice), and the first gift of a recurring schedule is logged from `finalizeSubscription` (verify → `POST /plan` → `POST /subscription` with `start_date` one interval out). Webhooks are signed with the secret key itself (`x-paystack-signature`, HMAC-SHA512 over the raw body) and Paystack has no webhook-management API, so the admin screen shows the URL for the church to paste into its dashboard. Renewal `charge.success` events carry no fund split; the provider recovers it from the donor's local `subscriptions`/`subscriptionFunds` rows. Only card authorizations are `reusable` — mobile money gifts are one-time only, so `createSubscription` refuses them. The demo data seeds a second church (Accra Community Church, `CHU00000002`) on a Paystack test-mode GHS gateway so the Paystack Playwright suite runs beside Grace's Stripe one.
+
+PawaPay also takes the money before the charge, but without a popup:
+
+1. `GET /giving/donate/mobile-money/networks/:churchId` lists the networks active on the church's account for its currency, with limits, decimals and approval type (PIN prompt, one-time code, or redirect).
+2. `POST /giving/donate/mobile-money/start` stores the gift (funds, person, notes, purpose) in `eventLogs` as `mobile:<depositId>` **before** asking PawaPay for the money, so the callback can record the gift with its fund split even when the donor has closed the page. The browser picks the deposit id, so a retry can never start a second payment.
+3. `GET /giving/donate/mobile-money/status/:churchId/:id` reports `pending`, `complete` or `failed`. It returns a fresh captcha pass on completion, since an approval can outlast the first one.
+4. `POST /giving/donate/charge` with the deposit id looks the payment up at PawaPay, checks amount, currency and purpose, and logs the gift unless the callback already did.
+
+The body of a PawaPay callback is only a hint: `verifyWebhookSignature` looks the payment up with the church's own token and ignores it unless its metadata names that church. The token is checked when a gateway is saved (`validateCredentials`), and `gateways.environment` (`sandbox` or anything else for live) picks the PawaPay host. For local testing, `PAWAPAY_API_URL` points the Api at a stand-in server. There is no recurring support.
 
 Custom providers can be registered at runtime when `ENABLE_CUSTOM_GATEWAY_PROVIDERS` is set; `AbstractExperimentalGatewayProvider` is the base class for those. Provider names are matched case-insensitively.
 
@@ -189,6 +200,7 @@ Refunds can start in B1 Admin or in the provider's own dashboard. Either way `Do
 | Stripe | `charge.refunded`, and `charge.dispute.closed` when the dispute is lost |
 | PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (gateways saved before these were added must be re-saved to subscribe) |
 | Paystack | `refund.processed` |
+| PawaPay | The refund callback (`refund.completed`). `refundCharge` waits about 12 seconds; after that `/donate/refund/:id` answers `{ success: true, pending: true, refundId }` and the gift stays `complete` until the callback |
 | Kingdom Funding | A void before settlement only (`transaction.void.success`, turned on in the merchant portal). Refunds after settlement don't arrive and are entered by hand |
 
 Registration charges are tagged as such and credited to the registration (see [Registrations](./registrations.md)); the webhook never logs them as gifts.
@@ -201,7 +213,7 @@ Registration charges are tagged as such and credited to the registration (see [R
 
 A `failed` donation is the unit of work for recovery. `GET /giving/donations/failed` lists them with the newest gateway failure message from `eventLogs` and a `canRetry` flag from the gateway's capabilities; `POST /giving/donate/retry/:donationId` calls the provider's `retryFailedPayment` (Stripe pays the open invoice), and the resulting webhook promotes the row to `complete` through the normal dedup path. Dunning emails go to the donor from the webhook handler on day 0, then from `DunningHelper.run` in the midnight timer (wired in both `lambda/timer-handler.ts` and `RailwayCron.ts`) at 3 and 7 days; each send is recorded in `eventLogs` as `provider: "dunning"`, `providerId: "<donationId>:<day>"`, so a rerun never emails twice. When Stripe gives up and cancels the subscription (`customer.subscription.deleted` with `cancellation_details.reason: "payment_failed"`), `DunningHelper.notifyCanceled` emails the donor once (`providerId: "<subscriptionId>:canceled"`); donor- or admin-initiated cancels stay silent. Stripe never adds events to an existing endpoint: after changing `StripeHelper.webhookEvents`, either re-save the gateway or run `tools/manual/stripe-webhook-events.ts` (dry run by default, `--apply` to write) against prod.
 
-Providers with `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack) have their charges logged from the `/charge` response (no webhook round-trip required for the happy path), while Stripe relies on `payment_intent.succeeded` / `invoice.paid` and ACH `payment_intent.processing`. Fee handling (`POST /giving/donate/fee`, the `payFees` gateway flag, and each provider's `calculateFees`) computes the "cover the fees" gross-up on the donor side — B1 takes no platform cut, so no application fee is ever added. The fee request's `type` picks the rate set: `type: "ach"` makes `DonateController.calculateFee` pass `paymentType: "bank"` to `GatewayService.calculateFees`, anything else passes `"card"`. Stripe's bank path uses `flatRateACH` (a percent) capped at `hardLimitACH`; Kingdom Funding's uses `flatRateKFACH` / `transFeeKFACH`, each falling back to `flatRateKF` / `transFeeKF` when unset or empty (`0` is a real value). The Stripe, Kingdom Funding and member (`MultiGatewayDonationForm`) forms send `type: "ach"` for bank gifts, and the Kingdom Funding guest form re-requests the fee when the donor toggles Card / Bank.
+Providers with `logsDonationsImmediately` (PayPal, Kingdom Funding, Paystack, PawaPay) have their charges logged from the `/charge` response (no webhook round-trip required for the happy path), while Stripe relies on `payment_intent.succeeded` / `invoice.paid` and ACH `payment_intent.processing`. Fee handling (`POST /giving/donate/fee`, the `payFees` gateway flag, and each provider's `calculateFees`) computes the "cover the fees" gross-up on the donor side — B1 takes no platform cut, so no application fee is ever added. The fee request's `type` picks the rate set: `type: "ach"` makes `DonateController.calculateFee` pass `paymentType: "bank"` to `GatewayService.calculateFees`, anything else passes `"card"`. Stripe's bank path uses `flatRateACH` (a percent) capped at `hardLimitACH`; Kingdom Funding's uses `flatRateKFACH` / `transFeeKFACH`, each falling back to `flatRateKF` / `transFeeKF` when unset or empty (`0` is a real value). The Stripe, Kingdom Funding and member (`MultiGatewayDonationForm`) forms send `type: "ach"` for bank gifts, and the Kingdom Funding guest form re-requests the fee when the donor toggles Card / Bank.
 
 :::info
 The charge and webhook paths write the same `donations` / `fundDonations` rows. The `transactionId` is the join key that keeps an optimistic charge log and its later webhook from producing two donations for one gift.
