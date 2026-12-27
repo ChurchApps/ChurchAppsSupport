@@ -35,7 +35,7 @@ Each plan page shows links back to its plan type and to **Plans**, so you can mo
 To move to the plan before or after this one, use the arrows on either side of the service date at the top of the page. They step through plans of the same plan type in service date order, and keep you on the same page, so if you are on the order of service or the serving team page, the arrow opens that same page on the neighboring plan. Hover over an arrow to see which plan it goes to.
 
 :::info
-Full admin access is not required to manage plans. Anyone who is a member of a ministry can navigate to Serving and create, edit, and schedule plans for their own ministry without needing the Plans Edit permission. Editors with the Plans Edit role can manage plans across every ministry.
+Full admin access is not required to manage plans. A leader of a ministry can navigate to Serving and create, edit, and schedule plans for that ministry without needing the Plans Edit permission. Other members of the ministry can view its plans but not change them. Editors with the Plans Edit role can manage plans across every ministry.
 :::
 
 ## Creating a Plan {#creating-a-plan}
