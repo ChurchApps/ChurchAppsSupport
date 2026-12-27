@@ -139,7 +139,7 @@ Choose **Send Text** and type the **Text message** (up to 1,600 characters). If 
 - When the text goes out, the card's history records **Text sent**. If the send fails -- for example, because no texting provider is connected or your church is out of texting credits -- the failure is logged in the card's history and the step's remaining actions still run.
 
 :::warning
-Texts are sent through your church's own [texting provider](../settings/church-settings.md#texting). If no provider is connected, the action editor warns *"No texting provider is set up"* and texts will not send.
+Texts are sent through your church's own [texting provider](../settings/church-settings.md#texting). If no provider is connected, the action editor warns *"No texting provider is set up"* and texts will not send. With WhatsApp, the text is limited to about 900 characters and goes out in a template that Meta has approved. See [WhatsApp Texting](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Sending to the head of household {#head-of-household-fallback}

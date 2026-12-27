@@ -50,6 +50,7 @@ For information about how your data is protected, see [Data Security](./data-sec
 ## Next Steps
 
 - [Church Settings](./church-settings.md) -- Configure your church information and branding
+- [WhatsApp Texting](./whatsapp.md) -- Send your church's texts over WhatsApp
 - [Campuses](./campuses.md) -- Add locations for multi-site churches
 - [Customizations](./customizations.md) -- Add fields, cards, buttons and columns to B1 Admin screens with a JSON pack
 - [Roles & Permissions](./roles-permissions.md) -- Set up user roles and access control
