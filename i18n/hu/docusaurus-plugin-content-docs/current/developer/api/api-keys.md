@@ -47,7 +47,7 @@ Az API hitelesítési rétege minden `cak_`-kal kezdődő tokent az API-kulcs ú
 3. Kattintson az **Új API-kulcs** gombra, adjon neki felismerhető nevet (pl. „Zapier — adományszinkronizálás”), jelölje ki a kulcsnak szánt hatóköröket, majd kattintson a **Mentés** gombra.
 4. A teljes `cak_…` kulcs egyszer jelenik meg egy párbeszédpanelen. A bezárás előtt másolja be az integrációja konfigurációjába, mert később nincs mód visszakérni. Mindig létrehozhat új kulcsot.
 
-## Hatókörök
+## Hatókörök {#scopes}
 
 A hatókör **szűkíti**, hogy mit tehet a kulcs. Soha nem adhat olyan jogosultságot, amellyel az alapul szolgáló személy nem rendelkezik. Ha nincs megadva hatókör, a kulcs a személy teljes jogosultságkészletével rendelkezik.
 

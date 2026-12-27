@@ -55,7 +55,7 @@ Ema-schema e-database akhiwa ngco ekucaleni kokugijimiswa ngeluhambo lwe-startup
 
 Njengobe sewusebenta, nawa emazinga lamanyenti emabandla lawahlelako kamuva, ngekulandzelana kwebubaluleko.
 
-### 1. I-Email (Kuncocedwa Kakhulu)
+### 1. I-Email (Kuncocedwa Kakhulu) {#1-email-highly-recommended}
 
 Ngaphandle kwe-email, emalungu asakwati kubhalisa nekusebentisa luhlelo, kodvwa **akakwati kubuyisela emaphasiwedi labakhohliwe** -- umphatsi kufanele awenzele loko. Kuhlela i-SMTP kutsatsa emaminithi lacishe abe ngu-5.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Lithokheni le-`{subdomain}` licwebekile -- lishintjwa nge-runtime ngesubdomain yebandla ngalinye (bona Multi-Site ngentasi).
 
-### 3. Emasayithi Lamanyenti (Emabandla Lamanyenti ku-Instance Yinye)
+### 3. Emasayithi Lamanyenti (Emabandla Lamanyenti ku-Instance Yinye) {#3-multi-site-multiple-churches-on-one-instance}
 
 I-ChurchApps yakhelwe kutsi ibe multi-tenant -- kufakwa kunye kungasingatsa noma ngumaphi emabandla, ngalinye linebantfu balo, emacembu, kanye nesayithi yalo. Emabandla lamasha engetwa ngco ngeluhambo lwe-admin UI; akudzingi kushintjwa kwe-infrastructure.
 
@@ -157,7 +157,7 @@ Ngemuva kwekufaka kabusha, sayithi yebandla ngalinye ikhontiswa ku-`<their-subdo
 Emadomeni lakhetsekile la-wildcard adzinga luhlelo lolukhokhelwako lwe-Railway. Kusombulula ngendlela (path-based) kusebenta kuwo onkhe emahlelo futsi kuyafana ngekusebenta -- kumane kungabukeki kahle ku-URL bar.
 :::
 
-### 4. Kunikela Ngco (Stripe / PayPal)
+### 4. Kunikela Ngco (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Kunikela kuhlelwa **ngalinye libandla ngekhatsi kwe-admin UI**, hhayi ngemavariyebuli endzawo -- ngendlela leyo ibandla ngalinye lingasebentisa i-akhawunti yalo yekukhokha.
 
@@ -166,7 +166,7 @@ Kunikela kuhlelwa **ngalinye libandla ngekhatsi kwe-admin UI**, hhayi ngemavariy
 3. Khetsa umniketi wakho, faka Ema-key la-Public ne-Secret, bese uhlela kuphatfwa kwemalipesenti.
 4. Ungangeta i-`GOOGLE_RECAPTCHA_SECRET_KEY` kusisita se-**Api** ku-Railway kute uvikele ema-fomu enikelo emphakatsini kuma-bot.
 
-### 5. Kugcinwa Kwemafayela
+### 5. Kugcinwa Kwemafayela {#5-file-storage}
 
 Ithempuleti inika i-**1 GB persistent volume** legcotjwe kusisita se-Api yemidvwebo yemalungu, emafayela etshumayelo, kanye nemibhalo lelayishiwe.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Emafayela lakhona ku-volume akatfutfuki ngco -- akopishe ku-bucket ngaphambi kwekushintja livariyebuli.
 
-### 6. Kuhlanganiswa Kwemisebenti Lokungakhetsakala
+### 6. Kuhlanganiswa Kwemisebenti Lokungakhetsakala {#6-optional-feature-integrations}
 
 Loku kuvula tici letikhetsekile futsi konkhe kungangeta kamuva ngeluhambo lwe-dashboard ye-Railway. Kuhlele kusisita se-**Api**.
 

@@ -55,7 +55,7 @@ Schémy databázy sa pri prvom spustení automaticky vytvoria pomocou štartovac
 
 Keď je systém spustený, tu sú veci, ktoré si väčšina kostolov nastaví ako ďalšie, zhruba v poradí priority.
 
-### 1. E-mail (dôrazne odporúčané)
+### 1. E-mail (dôrazne odporúčané) {#1-email-highly-recommended}
 
 Bez e-mailu sa členovia môžu registrovať a používať systém, ale **nemôžu si obnoviť zabudnuté heslá**. Musí to za nich urobiť administrátor. Nastavenie SMTP trvá asi 5 minút.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Token `{subdomain}` je doslovný. Za behu sa nahradí subdoménou každého kostola (pozri Viacero webov nižšie).
 
-### 3. Viacero webov (viacero kostolov na jednej inštancii)
+### 3. Viacero webov (viacero kostolov na jednej inštancii) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps je navrhnutý ako multi-tenant. Jedno nasadenie môže hostiť ľubovoľný počet kostolov, každý s vlastnými ľuďmi, skupinami a webovou stránkou. Nové kostoly sa pridávajú výhradne cez administračné rozhranie, bez zmien infraštruktúry.
 
@@ -157,7 +157,7 @@ Po opätovnom nasadení sa web každého kostola automaticky sprístupní na `<t
 Wildcard vlastné domény vyžadujú platený plán Railway. Smerovanie podľa cesty funguje na každom pláne a je funkčne rovnaké. V paneli s URL je len menej pekné.
 :::
 
-### 4. Online dary (Stripe / PayPal)
+### 4. Online dary (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Dary sa nastavujú **pre každý kostol v administračnom rozhraní**, nie cez premenné prostredia. Tak môže každý kostol používať vlastný obchodný účet.
 
@@ -166,7 +166,7 @@ Dary sa nastavujú **pre každý kostol v administračnom rozhraní**, nie cez p
 3. Vyberte svojho poskytovateľa, vložte verejný a tajný kľúč a nastavte spracovanie poplatkov.
 4. Voliteľne pridajte `GOOGLE_RECAPTCHA_SECRET_KEY` do služby **Api** v Railway, aby ste verejné formuláre darov chránili pred botmi.
 
-### 5. Úložisko súborov
+### 5. Úložisko súborov {#5-file-storage}
 
 Šablóna pripraví **trvalý zväzok 1 GB** pripojený k službe Api pre fotografie členov, súbory kázní a nahrané dokumenty.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Existujúce súbory v zväzku sa automaticky neprenesú. Pred zmenou premennej ich skopírujte do bucketu.
 
-### 6. Voliteľné integrácie funkcií
+### 6. Voliteľné integrácie funkcií {#6-optional-feature-integrations}
 
 Tieto integrácie odomykajú konkrétne funkcie a dajú sa pridať neskôr cez panel Railway. Nastavte ich v službe **Api**.
 

@@ -47,7 +47,7 @@ Lapisan autentikasi API mengarahkan setiap token yang diawali `cak_` ke jalur ku
 3. Klik **New API Key**, beri nama yang mudah dikenali (misalnya "Zapier — sinkronisasi donasi), pilih cakupan yang harus dimiliki kunci tersebut, lalu klik **Save**.
 4. Kunci `cak_…` lengkap ditampilkan **sekali** dalam sebuah dialog. Salin ke konfigurasi integrasi Anda sebelum menutup dialog — tidak ada cara untuk mengambilnya kembali nanti. Anda selalu dapat membuat kunci baru.
 
-## Cakupan
+## Cakupan {#scopes}
 
 Cakupan **mempersempit** apa yang dapat dilakukan sebuah kunci — cakupan tidak pernah dapat memberikan izin yang tidak dimiliki oleh orang yang mendasarinya. Cakupan kosong atau tidak ada berarti kunci memiliki seluruh rangkaian izin orang tersebut.
 

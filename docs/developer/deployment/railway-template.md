@@ -67,7 +67,7 @@ Database schemas are created automatically on first launch by the API's startup 
 
 Now that you're up, here are the things most churches set up next, roughly in priority order.
 
-### 1. Email (Highly Recommended)
+### 1. Email (Highly Recommended) {#1-email-highly-recommended}
 
 Without email, members can still register and use the system, but **they can't reset forgotten passwords** — an admin has to do it for them. Setting up SMTP takes about 5 minutes.
 
@@ -141,7 +141,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 The `{subdomain}` token is literal — it's replaced at runtime with each church's subdomain (see Multi-Site below).
 
-### 3. Multi-Site (Multiple Churches on One Instance)
+### 3. Multi-Site (Multiple Churches on One Instance) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps is multi-tenant by design — one deployment can host any number of churches, each with its own people, groups, and website. New churches are added entirely through the admin UI; no infrastructure changes needed.
 
@@ -172,7 +172,7 @@ After redeploy, each church's site is served at `<their-subdomain>.yourchurch.or
 Wildcard custom domains require a paid Railway plan. Path-based routing works on every plan and is functionally identical — just less pretty in the URL bar.
 :::
 
-### 4. Online Giving (Stripe / PayPal)
+### 4. Online Giving (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Giving is configured **per-church inside the admin UI**, not via environment variables — that way each church can use its own merchant account.
 
@@ -181,7 +181,7 @@ Giving is configured **per-church inside the admin UI**, not via environment var
 3. Choose your provider, paste the Public and Secret keys, and configure fee handling.
 4. Optionally add `GOOGLE_RECAPTCHA_SECRET_KEY` to the **Api** service in Railway to protect public donation forms from bots.
 
-### 5. File Storage
+### 5. File Storage {#5-file-storage}
 
 The template provisions a **1 GB persistent volume** mounted on the Api service for member photos, sermon files, and uploaded documents.
 
@@ -199,7 +199,7 @@ AWS_REGION=us-east-2
 
 Existing files in the volume don't migrate automatically — copy them to the bucket before flipping the variable.
 
-### 6. Optional Feature Integrations
+### 6. Optional Feature Integrations {#6-optional-feature-integrations}
 
 These unlock specific features and can all be added later via the Railway dashboard. Set them on the **Api** service.
 

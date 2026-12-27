@@ -47,7 +47,7 @@ Umcuba wekutivakalisa we-API uhambisa nome ngutoken lesucala nge-`cak_` endlelen
 3. Chofota **New API Key**, unike ligama lelicaciswako (sibonelo "Zapier — donations sync"), ukhetse ema-scope lokufanele abe nawo sikhiya, bese **Save**.
 4. Sikhiya lesigcwele se-`cak_…` sikhonjiswa **kanye kuphela** ku-dialog. Kopisha usifake ku-config yelucezu lwakho ngaphambi kwekuvala — akukho lendlela yekusitfola futsi. Ungasho wakha sikhiya lesisha noma nini.
 
-## Ema-Scope
+## Ema-Scope {#scopes}
 
 I-scope **iyancisha** loko sikhiya lesikwentako — ayikwati nakanjani kuniketa imvumo umuntfu longayinawo. Kungaba nema-scope lokungu-nga (empty) kusho kutsi sikhiya sitfwele lonkhe luhla lwetinsayeya temuntfu.
 

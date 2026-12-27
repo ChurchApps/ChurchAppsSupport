@@ -55,7 +55,7 @@ Tietokantaskeemat luodaan automaattisesti ensimmäisen käynnistyksen yhteydess�
 
 Kun olet nyt käynnissä, tässä ovat asiat, jotka useimmat seurakunnat määrittävät seuraavaksi, suunnilleen tärkeysjärjestyksessä.
 
-### 1. Sähköposti (erittäin suositeltava)
+### 1. Sähköposti (erittäin suositeltava) {#1-email-highly-recommended}
 
 Ilman sähköpostia jäsenet voivat silti rekisteröityä ja käyttää järjestelmää, mutta **he eivät voi palauttaa unohtuneita salasanoja**. Ylläpitäjän täytyy tehdä se heidän puolestaan. SMTP:n määrittäminen vie noin 5 minuuttia.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 `{subdomain}`-merkkijono on kirjaimellinen. Ajonaikaisesti se korvataan kunkin seurakunnan alidomainilla (katso Monisivusto alla).
 
-### 3. Monisivusto (useita seurakuntia yhdessä ilmentymässä)
+### 3. Monisivusto (useita seurakuntia yhdessä ilmentymässä) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps on suunniteltu alun perin monivuokralaisuudelle. Yksi julkaisu voi isännöidä mielivaltaisen määrän seurakuntia, joilla kullakin on omat jäsenet, ryhmät ja verkkosivusto. Uudet seurakunnat lisätään kokonaan ylläpitokäyttöliittymän kautta, eikä infrastruktuurimuutoksia tarvita.
 
@@ -157,7 +157,7 @@ Uudelleenjulkaisun jälkeen kunkin seurakunnan sivusto palvellaan automaattisest
 Jokerimerkkiset mukautetut verkkotunnukset vaativat maksullisen Railway-tilauksen. Polkupohjainen reititys toimii kaikilla tilauksilla ja on toiminnallisesti identtinen. Ero on vain osoitepalkin ulkoasussa.
 :::
 
-### 4. Verkkolahjoitukset (Stripe / PayPal)
+### 4. Verkkolahjoitukset (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Lahjoitukset määritetään **seurakuntakohtaisesti ylläpitokäyttöliittymässä**, eikä ympäristömuuttujien kautta. Näin kukin seurakunta voi käyttää omaa kauppiastiliään.
 
@@ -166,7 +166,7 @@ Lahjoitukset määritetään **seurakuntakohtaisesti ylläpitokäyttöliittymäs
 3. Valitse palveluntarjoaja, liitä julkinen ja salainen avain ja määritä maksujen käsittely.
 4. Voit halutessasi lisätä `GOOGLE_RECAPTCHA_SECRET_KEY`-muuttujan **Api**-palveluun Railwayssa, jotta julkiset lahjoituslomakkeet suojataan botteja vastaan.
 
-### 5. Tiedostojen tallennus
+### 5. Tiedostojen tallennus {#5-file-storage}
 
 Mallipohja ottaa käyttöön **1 Gt:n pysyvän levyn**, joka on kytketty Api-palveluun jäsenkuvia, saarnatiedostoja ja ladattuja asiakirjoja varten.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Levyllä olevat tiedostot eivät siirry automaattisesti. Kopioi ne bucketiin ennen muuttujan vaihtamista.
 
-### 6. Valinnaiset ominaisuusintegraatiot
+### 6. Valinnaiset ominaisuusintegraatiot {#6-optional-feature-integrations}
 
 Nämä ottavat käyttöön tiettyjä ominaisuuksia, ja ne voi kaikki lisätä myöhemmin Railway-hallintanäkymän kautta. Aseta ne **Api**-palveluun.
 

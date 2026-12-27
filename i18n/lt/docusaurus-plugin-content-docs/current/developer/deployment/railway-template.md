@@ -55,7 +55,7 @@ Duomenų bazės schemas automatiškai sukuria API paleidimo migracija pirmojo pa
 
 Dabar, kai sistema veikia, štai dalykai, kuriuos dauguma bažnyčių nustato toliau, maždaug pagal prioritetą.
 
-### 1. El. paštas (labai rekomenduojama)
+### 1. El. paštas (labai rekomenduojama) {#1-email-highly-recommended}
 
 Be el. pašto nariai vis tiek gali registruotis ir naudotis sistema, tačiau **negali atkurti pamirštų slaptažodžių**. Tai turi padaryti administratorius. SMTP nustatymas trunka apie 5 minutes.
 
@@ -126,7 +126,7 @@ REACT_APP_B1_WEBSITE_URL=https://{subdomain}.yourchurch.org
 
 Žymė `{subdomain}` yra pažodinė. Veikimo metu ji pakeičiama kiekvienos bažnyčios subdomenu (žr. skyrių „Keli bažnyčių vienoje instancijoje“ žemiau).
 
-### 3. Keli bažnyčių vienoje instancijoje (Multi-Site)
+### 3. Keli bažnyčių vienoje instancijoje (Multi-Site) {#3-multi-site-multiple-churches-on-one-instance}
 
 ChurchApps iš esmės yra daugianuomenė sistema. Vienas diegimas gali talpinti bet kokį bažnyčių skaičių, kiekviena su savo žmonėmis, grupėmis ir svetaine. Naujos bažnyčios pridedamos visiškai per administravimo sąsają, infrastruktūros pakeitimų nereikia.
 
@@ -157,7 +157,7 @@ Po perdiegimo kiekvienos bažnyčios svetainė automatiškai pasiekiama adresu `
 Pakaitiniams pasirinktiniams domenams reikalingas mokamas Railway planas. Nukreipimas pagal kelią veikia visuose planuose ir yra funkciškai identiškas. Skirtumas tik tas, kad URL juostoje jis atrodo mažiau gražiai.
 :::
 
-### 4. Internetinės aukos (Stripe / PayPal)
+### 4. Internetinės aukos (Stripe / PayPal) {#4-online-giving-stripe--paypal}
 
 Aukos konfigūruojamos **kiekvienai bažnyčiai atskirai administravimo sąsajoje**, o ne per aplinkos kintamuosius. Taip kiekviena bažnyčia gali naudoti savo prekybininko sąskaitą.
 
@@ -166,7 +166,7 @@ Aukos konfigūruojamos **kiekvienai bažnyčiai atskirai administravimo sąsajoj
 3. Pasirinkite teikėją, įklijuokite viešąjį ir slaptąjį raktus bei sukonfigūruokite mokesčių tvarkymą.
 4. Neprivaloma: pridėkite `GOOGLE_RECAPTCHA_SECRET_KEY` į **Api** paslaugą Railway, kad apsaugotumėte viešas aukojimo formas nuo botų.
 
-### 5. Failų saugykla
+### 5. Failų saugykla {#5-file-storage}
 
 Šablonas sukuria **1 GB nuolatinį tomą**, prijungtą prie Api paslaugos. Jame saugomos narių nuotraukos, pamokslų failai ir įkelti dokumentai.
 
@@ -184,7 +184,7 @@ AWS_REGION=us-east-2
 
 Esami failai tome automatiškai nekeliauja. Prieš pakeisdami kintamąjį, nukopijuokite juos į bucket.
 
-### 6. Papildomos funkcijų integracijos
+### 6. Papildomos funkcijų integracijos {#6-optional-feature-integrations}
 
 Šie kintamieji įjungia konkrečias funkcijas. Visus juos galima pridėti vėliau per Railway valdymo skydelį. Nustatykite juos **Api** paslaugoje.
 
