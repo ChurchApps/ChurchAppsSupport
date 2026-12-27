@@ -49,7 +49,7 @@ Outside the Donations section, every person record in **People** has a **Donatio
 
 ## Online Giving
 
-B1 Admin integrates with **Stripe**, **Kingdom Funding** and **Paystack** for accepting online donations. Once configured, members can give through your B1.church site and those donations automatically appear in your records. See [Online Giving Setup](online-giving-setup.md) to get started, and the [Giving Settings Reference](giving-settings.md) for what every field under **Settings > Giving** does.
+B1 Admin integrates with **Stripe**, **Kingdom Funding**, **Paystack** and **PawaPay** (mobile money) for accepting online donations. Once configured, members can give through your B1.church site and those donations automatically appear in your records. See [Online Giving Setup](online-giving-setup.md) to get started, and the [Giving Settings Reference](giving-settings.md) for what every field under **Settings > Giving** does.
 
 ## Who Can See What {#who-can-see-what}
 
@@ -83,7 +83,7 @@ If you are new to donations in B1 Admin, start by [setting up your funds](funds.
 - [Managing Funds](funds.md) -- set up and manage giving categories
 - [Campaigns & Pledges](campaigns.md) -- track a fundraising goal and member pledges
 - [Giving Statements](giving-statements.md) -- generate tax statements for donors
-- [Online Giving Setup](online-giving-setup.md) -- connect Stripe, Kingdom Funding or Paystack
+- [Online Giving Setup](online-giving-setup.md) -- connect Stripe, Kingdom Funding, Paystack or PawaPay
 - [Giving Settings Reference](giving-settings.md) -- every field under Settings > Giving
 - [Failed Gifts](failed-gifts.md) -- retry declined recurring charges and follow up with donors
 - [Multi-Currency Support](multi-currency.md) -- gifts and totals in more than one currency

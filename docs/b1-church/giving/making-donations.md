@@ -82,9 +82,21 @@ Donations are processed securely by the payment provider your church has connect
 - **Stripe** -- credit or debit card (including Apple Pay and Google Pay for one-time gifts), or a bank account (ACH in the US, pre-authorized debit in Canada).
 - **Kingdom Funding** -- credit or debit card, or a bank account (ACH), chosen with the **Card** / **Bank (ACH)** toggle. Your church may set a different processing fee for bank gifts, so the fee you're offered to cover updates when you switch between **Card** and **Bank (ACH)**.
 - **Paystack** (churches in Africa) -- local cards, mobile money, and bank transfer, in your local currency; payment finishes in a secure Paystack window.
+- **PawaPay** (mobile money in Africa) -- choose your **Mobile money network**, enter your **Mobile money phone number**, and approve the gift with your PIN on that phone. See [Giving with Mobile Money](#mobile-money).
 - **PayPal and Venmo** -- churches that already had PayPal set up show **PayPal** and **Venmo** buttons above the card fields for one-time gifts. Recurring gifts use the card fields.
 
 When you are logged in, your payment methods can be saved for future use, making it faster to give next time.
+
+### Giving with Mobile Money {#mobile-money}
+
+When your church uses PawaPay, the giving form asks for a **Mobile money network** and **Mobile money phone number** instead of a card:
+
+1. Choose your network and enter your number the way you normally say it, with or without the country code.
+2. A few networks need a one-time code first. The form tells you what to dial, and you enter the code under **Code from your network**.
+3. Click **Donate**. **Approve the payment** appears, and your phone asks for your mobile money PIN. With Wave, click **Open Wave** and approve it there.
+4. Keep the page open until "Thank you for your donation." appears.
+
+If you click **Stop waiting** and approve the payment afterwards, press the donate button again with the same details. The payment you already made is used, and you are not asked to pay twice. Mobile money gifts are one-time only.
 
 :::info Giving by bank account without signing in
 If you give as a guest (without logging in) by bank account, the account has to be verified instantly by signing in to your bank. If it can't be, you'll see "This bank account couldn't be verified instantly. Please give by card, or sign in and add the bank account under your giving profile." Bank accounts that need a few days of verification can only be added after you sign in.

@@ -84,7 +84,7 @@ Changing, pausing, or cancelling someone else's recurring gift needs **Edit Dona
 
 ## Managing a Donor's Payment Methods
 
-Click **Payment methods** to open **Payment Methods**, a list of the donor's saved cards and bank accounts with their last four digits ("No saved payment methods." when there are none). The list only appears when your provider can store payment methods (Stripe, Kingdom Funding, or Paystack); with PayPal the view is empty.
+Click **Payment methods** to open **Payment Methods**, a list of the donor's saved cards and bank accounts with their last four digits ("No saved payment methods." when there are none). The list only appears when your provider can store payment methods (Stripe, Kingdom Funding, or Paystack); with PayPal and PawaPay the view is empty.
 
 - Click the **+** button and choose **Add Card** or **Add Bank Account** (bank accounts are offered for Stripe and Kingdom Funding). Enter the details in the form that opens and save.
 - A bank account added without instant verification shows a **Verify Account** link until the donor's micro-deposit amounts have been entered.

@@ -96,7 +96,7 @@ Tap **Manage** in the **Payment methods** section to open the **Payment Methods*
 - **Add Bank Account** (Stripe) -- **Connect Bank Account** signs you in to your bank through Stripe Financial Connections ("Your bank credentials are never shared with us."). Most banks verify instantly; if yours can't, the account is added with a note to check your statement for two small micro-deposits. When they arrive, click **Verify Account** next to the bank account, enter the **First Deposit** and **Second Deposit** amounts, and save ("Bank account verified."). Until then the account can't be used for a gift. The pencil on a bank account lets you correct the **Account Holder Name** and whether the holder is an **Individual** or a **Company**.
 - **Delete** -- the trash icon asks "Are you sure you wish to delete this payment method?" and removes it.
 
-Churches on Paystack save a card when you check **Save this card** while giving; churches on PayPal have no saved payment methods to manage.
+Churches on Paystack save a card when you check **Save this card** while giving; churches on PayPal or PawaPay (mobile money) have no saved payment methods to manage.
 
 :::info
 You can't delete a card or bank account that one of your recurring gifts is charged to. You'll see "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one." Edit the recurring gift to use a different payment method (or cancel it), then delete the old one.
