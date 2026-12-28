@@ -62,6 +62,10 @@ Appuyez sur **Échap** pour fermer la palette. Si rien ne correspond à ce que v
 
 Cliquez sur votre nom ou votre avatar en haut à droite pour ouvrir le menu utilisateur. Outre le changement d'église et la déconnexion, il comporte un bouton **Thème** avec **Clair** et **Sombre**. FreePlay Admin démarre dans le mode préféré de votre appareil et mémorise votre choix dans ce navigateur.
 
+## Langue {#language}
+
+FreePlay Admin s'affiche dans la langue préférée de votre navigateur, avec les dates et heures écrites en conséquence. Il propose les [mêmes langues que l'application TV](../getting-started/index.md#language), plus le roumain, et affiche l'anglais pour toute autre langue. Pour le modifier, changez la langue préférée dans les paramètres de votre navigateur et rechargez la page. Les noms des écrans, des listes de lecture et des calendriers restent tels que vous les avez saisis.
+
 ## La liste de démarrage
 
 Tant que chaque étape n'est pas terminée, la page **Écrans** affiche une liste **Démarrer** de quatre étapes, avec un lien pour chacune : **Connecter un fournisseur**, **Créer une liste de lecture**, **Placer sur le calendrier** et **Jumeler un écran**. Les étapes terminées affichent une coche. Cliquez sur **Masquer** pour fermer définitivement la liste dans ce navigateur. Consultez [Mode planifié](./index.md#getting-started) pour savoir ce que demande chaque étape.

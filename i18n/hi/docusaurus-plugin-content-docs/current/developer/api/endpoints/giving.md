@@ -107,7 +107,16 @@ Base path: `/giving/donate`
 | POST | `/captcha-verify` | Public | — | reCAPTCHA टोकन सत्यापित करें। बॉडी: `{ token, churchId? }`। मानवीय उत्तर `{ response: "human", pass }` लौटाता है, जहाँ `pass` 10 मिनट तक वैध एक हस्ताक्षरित guest-giving pass है (और केवल तभी `churchId` के लिए, जब वह भेजा गया हो) |
 | POST | `/register-domain` | Public | — | चर्च के Stripe गेटवे के साथ वेबसाइट डोमेन को payment method domain के रूप में पंजीकृत करें, जिसकी आवश्यकता Apple Pay जैसे वॉलेट भुगतानों को उस होस्ट पर होती है। बॉडी: `{ churchId, domain }`। डोमेन चर्च का अपना `b1.church` सबडोमेन या चर्च से संबंधित कस्टम डोमेन होना चाहिए, अन्यथा `400`। `{ registered: true, created }` लौटाता है, या `{ registered: false, reason }` जिसमें `reason` `local` (localhost) या `unsupported` होता है। एक घंटे के भीतर उसी चर्च और डोमेन के लिए दोबारा कॉल `{ registered: true, created: false }` लौटाती है, बिना गेटवे से संपर्क किए। चर्च के पास Stripe गेटवे न होने पर `404`; गेटवे कॉल विफल होने पर `502` |
 
-जब API `CAPTCHA_ENFORCE=true` के साथ चलता है, तो गैर-साइन-इन (guest) कॉल `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, और `/giving/paymentmethods/ach-setup-intent-anon` (और guest मूल्य वाले `POST /content/registrations/register` कॉल) को बॉडी में वह `captchaPass` शामिल करना होगा, अन्यथा वे 403 `Captcha verification required` लौटाते हैं। पास समाप्त होने तक पुन: उपयोग किया जा सकता है, क्योंकि Stripe guest प्रवाह दो कॉल करता है (कार्ड जोड़ना, फिर चार्ज)। साइन-इन कॉल प्रभावित नहीं होती। `CAPTCHA_ENFORCE` डिफ़ॉल्ट रूप से `false` है; `@churchapps/apphelper` के guest giving फ़ॉर्म पास को अपने आप भेजते हैं।
+जो कॉलर साइन इन नहीं है, या जिसका लॉगिन अभी किसी चर्च का नहीं है, वह भुगतान वाले रूटों पर **अतिथि** है।
+
+जब API `CAPTCHA_ENFORCE=true` के साथ चलता है, तो अतिथि कॉल `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, और `/giving/paymentmethods/ach-setup-intent-anon` (और अतिथि मूल्य वाले `POST /content/registrations/register` कॉल) को बॉडी में वह `captchaPass` शामिल करना होगा, अन्यथा वे 403 `Captcha verification required` लौटाते हैं। पास समाप्त होने तक पुन: उपयोग किया जा सकता है, क्योंकि Stripe guest प्रवाह दो कॉल करता है (कार्ड जोड़ना, फिर चार्ज)। साइन-इन चर्च सदस्यों की कॉल प्रभावित नहीं होती। `CAPTCHA_ENFORCE` डिफ़ॉल्ट रूप से `false` है; `@churchapps/apphelper` के guest giving फ़ॉर्म पास को अपने आप भेजते हैं।
+
+ये `/giving` रूट एक घंटे में बहुत अधिक प्रयासों के बाद भी `429` लौटाते हैं। जिन कॉलर के पास Donations.Edit है उन्हें छूट है, सिवाय `create-order` के। `ach-setup-intent-anon` हमेशा एक अतिथि प्रयास गिनता है।
+
+| कॉलर | प्रति घंटे प्रयास | प्रति घंटे अस्वीकृत भुगतान |
+|---|---|---|
+| अतिथि | प्रति IP पता 60, और पूरे चर्च के लिए 600 अतिथि प्रयास | प्रति IP पता 15 |
+| साइन इन सदस्य | प्रति लॉगिन 200 | प्रति लॉगिन 15 |
 
 ### उदाहरण: एकबारगी दान चार्ज प्रसंस्कृत करना
 

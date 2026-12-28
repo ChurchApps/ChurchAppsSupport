@@ -62,6 +62,10 @@ Pindutin ang **Esc** para isara ang palette. Kung walang tumutugma sa tina-type 
 
 I-click ang pangalan o avatar mo sa kanang itaas para buksan ang user menu. Bukod sa pagpapalit ng simbahan at pag-sign out, may **Theme** toggle ito na may **Light** at **Dark**. Nagsisimula ang FreePlay Admin sa mode na gusto ng iyong device at tinatandaan ang pinili mo sa browser na iyon.
 
+## Wika {#language}
+
+Lumalabas ang FreePlay Admin sa wikang nakalagay sa iyong browser, at isinusulat nang tugma ang mga petsa at oras. Nag-aalok ito ng [parehong wika ng TV app](../getting-started/index.md#language), dagdag ang Romanian, at ipinapakita ang English para sa anumang iba pa. Para baguhin ito, palitan ang preferred language sa settings ng iyong browser at i-reload ang pahina. Nananatili ang mga pangalan ng screen, playlist, at calendar gaya ng tinype mo ang mga ito.
+
 ## Ang Get Started Checklist
 
 Hangga't hindi pa natatapos ang bawat hakbang, ang **Screens** page ay nagpapakita ng **Get started** checklist na may apat na hakbang at link para sa bawat isa: **Connect a provider**, **Build a playlist**, **Put it on the calendar**, at **Pair a screen**. Ipinapakita ng mga natapos na hakbang ang check mark. I-click ang **Hide** para tuluyang itago ang checklist sa browser na ito. Tingnan ang [Scheduled Mode](./index.md#getting-started) para sa kung ano ang kinasasangkutan ng bawat hakbang.

@@ -44,7 +44,7 @@ Stripe 负责所有支付处理。您需要将 Stripe 账户连接到 B1 Admin�
 2. 在 B1 Admin 中，前往**设置**，点击**奉献**部分中的**编辑**，并将**提供商**设置为 **Stripe**。
 3. 将可发布密钥粘贴到**公钥**中，将密钥粘贴到**密钥**中，核对**货币**，然后点击**保存**。
 
-B1 还支持 **Kingdom Funding** 和 **Paystack**（适用于非洲的教会）作为奉献提供商——参见[在线奉献设置](../donations/online-giving-setup.md)。
+B1 还支持 **Kingdom Funding**、**Paystack**（适用于非洲的教会）和 **PawaPay**（非洲的移动货币）作为奉献提供商——参见[在线奉献设置](../donations/online-giving-setup.md)。
 
 :::warning
 Stripe 只会显示一次您的密钥。请在离开 Stripe 控制台之前复制并保存它。如果您丢失了它，则需要重新生成一个新的密钥。

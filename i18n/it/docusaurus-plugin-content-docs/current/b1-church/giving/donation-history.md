@@ -96,7 +96,7 @@ Tocca **Gestisci** nella sezione **Metodi di pagamento** per aprire il riquadro 
 - **Aggiungi conto bancario** (Stripe) -- **Collega conto bancario** ti fa accedere alla tua banca tramite Stripe Financial Connections ("Le credenziali della tua banca non vengono mai condivise con noi."). La maggior parte delle banche verifica subito; se la tua no, il conto viene aggiunto con una nota che ti invita a controllare l'estratto conto per due piccoli micro-accrediti. Quando arrivano, fai clic su **Verifica conto** accanto al conto bancario, inserisci gli importi del **Primo accredito** e del **Secondo accredito** e salva ("Conto bancario verificato."). Fino ad allora il conto non può essere usato per un'offerta. La matita su un conto bancario ti permette di correggere il **Nome del titolare del conto** e se il titolare è un **Individuo** o un'**Azienda**.
 - **Elimina** -- l'icona del cestino chiede "Sei sicuro di voler eliminare questo metodo di pagamento?" e lo rimuove.
 
-Le chiese che usano Paystack salvano una carta quando selezioni **Salva questa carta** durante l'offerta; le chiese che usano PayPal non hanno metodi di pagamento salvati da gestire.
+Le chiese che usano Paystack salvano una carta quando selezioni **Salva questa carta** durante l'offerta; le chiese che usano PayPal o PawaPay (denaro mobile) non hanno metodi di pagamento salvati da gestire.
 
 :::info
 Non puoi eliminare una carta o un conto bancario su cui è addebitata una tua donazione ricorrente. Vedrai "Questo metodo di pagamento è usato da una donazione ricorrente. Sposta l'offerta su un altro metodo di pagamento, poi elimina questo." Modifica la donazione ricorrente in modo che usi un altro metodo di pagamento (oppure annullala), poi elimina quello vecchio.

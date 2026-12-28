@@ -21,17 +21,21 @@ Base path: `/messaging/conversations`
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | I-load ang mga usapan ayon sa mga ID na pinaghihiwalay ng kuwit, kasama ang unang/huling mensahe |
 | GET | `/messages/:contentType/:contentId` | JWT | — | I-load ang mga usapan para sa content na may paginated na mensahe (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | Kunin ang mga usapang uri ng post para sa mga grupo ng kasalukuyang user |
+| GET | `/posts` | JWT | — | Kunin ang mga usapang uri ng post para sa mga grupo ng kasalukuyang user. Hindi kailanman kasama ang mga thread ng private message |
 | GET | `/posts/group/:groupId` | JWT | — | Kunin ang mga usapang uri ng post para sa isang partikular na grupo |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Pinakabagong notes sa bawat record para sa pahina ng Notes ng B1 Admin. Ang `section` ay `people`, `groups`, `events`, o `workflows` (400 kung iba); ang `limit` ay default na 25 (max 100); ang `before` ay cursor mula sa nakaraang pahina. Dumadaan pa rin ang bawat note sa sarili nitong patakaran ng uri (People Edit / pahintulot sa confidential notes, mga lider ng grupo, mga viewer ng event, mga viewer ng workflow card), kaya tanging mga note na mabubuksan nila ang nakikita ng tumatawag. Pinuputol sa 300 karakter ang teksto ng note |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | Mga bilang ng mensahe para sa mga usapan tungkol sa event request: isang hilera ng `{ eventId, postCount }` bawat kahilingang may thread. Hanggang 200 event id na pinaghihiwalay ng kuwit. Nakakakuha ang calendar staff (Content Edit o Calendars Admin) ng bawat id; ang iba ay ang mga kahilingang sila mismo ang gumawa lamang |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Kunin o gumawa ng kasalukuyang usapan para sa content (awtomatikong dine-decrypt ang contentId) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | I-load ang mga usapan ayon sa uri at ID ng content |
 | GET | `/:churchId/:id` | Public | — | I-load ang isang usapan ayon sa ID |
-| POST | `/` | JWT | — | Gumawa o mag-update ng mga usapan (batch) |
-| POST | `/start` | JWT | — | Magsimula ng bagong usapan na may paunang comment na mensahe |
+| POST | `/` | JWT | — | Gumawa o mag-update ng mga usapan (batch). Para magsimula ng usapan gamit ang `groupId`, dapat kabilang ang tumatawag sa grupong iyon o may `content.edit` |
+| POST | `/start` | JWT | — | Magsimula ng bagong usapan na may paunang comment na mensahe. Pareho ang mga patakaran ng `POST /` |
 | POST | `/ensure` | JWT | — | Kunin o gumawa ng public live stream chat room para sa simbahan ng tumatawag. Body: `{ contentType, contentId }`, kung saan dapat `streamingLive` ang `contentType`. Nagbabalik ng kasalukuyang usapan para sa `contentId` na iyon, at gagawa nito (public, pinapayagan ang anonymous na post) kung wala pa. `401` kapag walang naka-sign in na user, para sa ibang `contentType`, o kapag kulang ang `contentId` |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | Burahin ang isang usapan |
+
+### Kontrol sa access ng mga private message {#private-message-access-control}
+
+Ang mga usapang may `contentType: "privateMessage"` ay mababasa at masasagot lamang ng dalawang taong kasali rito. Walang permiso ang nagbibigay ng access, kabilang ang `content.edit`: hindi mababasa, maeedit, o mabubura ng staff ang isang private message o ang thread nito sa anumang route sa pahinang ito. Nakakakuha ng `401` ang ganitong mga tawag, at ang mga route na nagbabalik ng listahan ay hindi kasama ang mga private thread. Palaging nagbabalik ng `401` ang `GET /current/:churchId/privateMessage/:contentId`; sa halip, buksan ang thread sa pamamagitan ng conversation ID nito.
 
 ### Kontrol sa pag-access ng notes ng tao {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Base path: `/messaging/messages`
 | GET | `/conversation/:conversationId` | JWT | — | I-load ang lahat ng mensahe ng isang usapan |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | I-load ang lahat ng mensahe ng isang usapan (pampublikong catchup para sa live chat) |
 | GET | `/:churchId/:id` | Public | — | I-load ang isang mensahe ayon sa ID |
-| POST | `/` | JWT | — | I-save ang mga mensahe (batch). Nagpapadala ng real-time na update at nagti-trigger ng mga notification. Ang pag-update ng umiiral na mensahe ay nangangailangan na ikaw ang may-akda nito o may hawak ng `content.edit`; hindi kailanman maililipat sa iba ang nakatalang may-akda |
+| POST | `/` | JWT | — | I-save ang mga mensahe (batch). Nagpapadala ng real-time na update at nagti-trigger ng mga notification. Palaging ise-save ang bagong mensahe bilang naka-sign in na tao, anuman ang ipinadalang `personId`. Ang pag-update ng umiiral na mensahe ay nangangailangan na ikaw ang may-akda nito o may hawak ng `content.edit` (may-akda lamang sa private message); hindi mababago ang may-akda at usapan nito. `404` kapag hindi nahanap ang mensahe |
 | POST | `/send` | Public | — | Magpadala ng mga mensahe (batch, pampubliko). Nagpapadala ng real-time na update sa pamamagitan ng WebSocket at nagti-trigger ng mga notification |
 | POST | `/setCallout` | JWT | — | (legacy) Mag-broadcast ng callout message nang real time. Walang aktibong client; hindi na nire-render ng live stream chat ang mga callout |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | I-toggle ang emoji reaction para sa kasalukuyang user. Body: `{ emoji }`. Idinadagdag ang reaction, o inaalis kapag nag-react na ang tumatawag gamit ang emoji na iyon, at nagbo-broadcast ng `reaction` event sa usapan. Nagbabalik ng `{ messageId, emoji, added }`. Pinapayagan para sa mga miyembro ng grupo sa feed ng kanilang grupo (kasama ang mga feed na hindi nila makapag-post), ang dalawang tao sa pribadong mensahe, mga host na may `chat.host` sa host chat, sinumang makakapag-post sa note na iyon o makakabukas ng workflow card o task, sinumang naka-sign in na user ng simbahan sa public live stream room, at staff na may `content.edit` saanman; kung hindi, `401`. `400` kapag walang `emoji`; `404` kapag hindi nahanap ang mensahe o ang usapan nito |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | I-toggle ang emoji reaction para sa kasalukuyang user. Body: `{ emoji }`. Idinadagdag ang reaction, o inaalis kapag nag-react na ang tumatawag gamit ang emoji na iyon, at nagbo-broadcast ng `reaction` event sa usapan. Nagbabalik ng `{ messageId, emoji, added }`. Pinapayagan para sa mga miyembro ng grupo sa feed ng kanilang grupo (kasama ang mga feed na hindi nila makapag-post), ang dalawang tao sa private message, mga host na may `chat.host` sa host chat, sinumang makakapag-post sa note na iyon o makakabukas ng workflow card o task, sinumang naka-sign in na user ng simbahan sa public live stream room, at staff na may `content.edit` saanman maliban sa mga private message; kung hindi, `401`. `400` kapag walang `emoji`; `404` kapag hindi nahanap ang mensahe o ang usapan nito |
 | DELETE | `/:id` | JWT | Author or moderator | Burahin ang isang mensahe at i-broadcast ang pagbura nang real time. `404` kapag hindi nahanap ang mensahe; `401` kapag hindi siya ang may-akda nito at hindi rin pinapayagang mag-moderate nito. Tingnan ang [Moderation ng mensahe](#message-moderation) |
 
 ### Moderation ng mensahe {#message-moderation}
@@ -97,7 +101,7 @@ Base path: `/messaging/messages`
 Pinapayagan ang pagbura ng mensahe para sa:
 
 - ang may-akda ng mensahe;
-- staff na may `content.edit` (saanman sa simbahan);
+- staff na may `content.edit` (saanman sa simbahan maliban sa mga private message);
 - **mga lider ng grupo**, para sa mga usapang may `contentType` na `group` o `groupAnnouncement` na ang `contentId` ay grupong pinamumunuan nila (`leaderGroupIds` sa JWT).
 
 Ang mga usapan tungkol sa event request (`contentType` na `eventRequest`, `contentId` ang event id) ay binabasa at isinusulat lamang ng calendar staff (Content Edit o Calendars Admin) at ng taong humiling ng event. Hiwalay ang mga ito sa `eventNote` staff notes ng event. Maaaring burahin ng humiling ang sarili niyang mga mensahe lamang; maaaring burahin ng calendar staff ang alinmang mensahe sa thread.
@@ -164,7 +168,7 @@ Base path: `/messaging/notifications`
 | POST | `/create` | JWT | `messaging.admin` | Gumawa ng mga notification para sa maraming tao. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Markahang nabasa ang lahat ng notification ng isang tao |
 | POST | `/sendTest` | JWT | — | Magpadala ng test push notification. Body: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | Gumawa ng notification para sa isang tao sa simbahan ng tumatawag. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Hindi binabasa ang `churchId` sa body |
+| POST | `/ping` | JWT | `messaging.admin` | Gumawa ng notification para sa isang tao sa simbahan ng tumatawag. Body: `{ personId, contentType, contentId, message }`. Ang tumatawag ay itinatala bilang taong nagpasimula nito. Hindi binabasa ang `churchId` o `triggeredByPersonId` sa body |
 | DELETE | `/my` | JWT | — | Burahin ang lahat ng notification ng kasalukuyang user. Nananatili ang mga nakatagong entry na sumusubaybay sa mga hindi pa nababasang pribadong mensahe |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Burahin ang isang notification |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Bilangin kung ilan sa mga miyembro ng grupo ang maaabot ng isang push |
@@ -311,7 +315,7 @@ Mga subscription ng browser push (W3C Web Push na may VAPID key). Ang subscripti
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: ang VAPID public key ng server (`""` kapag walang nakatakda) at kung naka-configure ang web push, ibig sabihin parehong naroon ang dalawang VAPID key |
-| POST | `/subscribe` | JWT | — | I-save ang browser subscription ng kasalukuyang user. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; ang `endpoint` ay dapat `https` URL at ang `appName` ay default na `B1AppPwa`. In-update ang device ng simbahan na mayroon na ng subscription o endpoint na iyon (kung wala, gagawa ng bago), iniuugnay ito sa tumatawag, at inaalis ang iba pang device row ng simbahan para sa parehong endpoint. Nagbabalik ng `{ success: true, id }`; ang maling body ay nagbabalik ng `200` na may `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | I-save ang browser subscription ng kasalukuyang user. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; ang `endpoint` ay dapat `https` URL sa public host at ang `appName` ay default na `B1AppPwa`. In-update ang device ng simbahan na mayroon na ng subscription o endpoint na iyon (kung wala, gagawa ng bago), iniuugnay ito sa tumatawag, at inaalis ang iba pang device row ng simbahan para sa parehong endpoint. Nagbabalik ng `{ success: true, id }`; ang maling body ay nagbabalik ng `200` na may `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | Burahin ang bawat device row na may hawak na subscription endpoint, sa anumang simbahan. Body: `{ endpoint }`, isang `https` URL na hindi bababa sa 40 karakter (kung hindi, `{ success: false }`). Hindi kailangan ng sign-in; ang pagkakaalam sa endpoint URL ang tanging pagsusuri. Nagbabalik ng `{ success: true }` |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Burahin ang subscription ayon sa device ID nito. Nagbabalik ng `{ success: true }`. `401` kapag hindi sa tumatawag ang device o hindi ito umiiral |
 
@@ -319,14 +323,19 @@ Mga subscription ng browser push (W3C Web Push na may VAPID key). Ang subscripti
 
 Base path: `/messaging/texting`
 
-Pinamamahalaan ang mga SMS texting provider, group text messaging, at pagsubaybay sa paghahatid.
+Pinamamahalaan ang mga SMS at WhatsApp texting provider, group text messaging, at pagsubaybay sa paghahatid.
 
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | I-load ang mga texting provider ng simbahan (minamaskara ang mga credential) |
-| GET | `/status` | JWT | — | `{ enabled }` -- kung may naka-enable na texting provider ang simbahan. Sinumang naka-sign in na user ng simbahan; ginagamit para ipakita ang mga opsyong **Text** lamang kapag maaari nang magpadala ng text |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- ang inbound (STOP) webhook URL ng simbahan na ipe-paste sa provider |
-| POST | `/inbound/:churchId/:token` | Public | — | Inbound-message webhook ng provider. Ang `token` ay HMAC ng church id (`401` kapag hindi ito tugma). Ang reply na eksaktong stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) ay minamarkahang `smsOptedOut` ang bawat taong may mobile number na iyon at pinapatay ang kanilang `allowSms`, at nagbabalik ng `{ optedOut: <count> }`. Ang reply na `START` o `UNSTOP` ay nag-aalis ng `smsOptedOut` para sa mga taong iyon at nagbabalik ng `{ optedIn: <count> }`; hindi nito ibinabalik ang `allowSms`. Anumang ibang reply ay nagbabalik ng `{ optedOut: 0 }` |
+| GET | `/status` | JWT | — | `{ enabled, channel }` — kung may naka-enable na texting provider ang simbahan, at kung ang mga text nito ay ipinapadala bilang `sms` o `whatsapp`. Sinumang naka-sign in na user ng simbahan; ginagamit para ipakita ang mga opsyong **Text** lamang kapag maaari nang magpadala ng text |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` — ang inbound (STOP) webhook URL ng simbahan na ipe-paste sa provider, at ang verify token na hinihingi ng Meta para sa WhatsApp |
+| GET | `/inbound/:churchId/:token` | Public | — | Pagsusuri ng webhook ng Meta para sa WhatsApp. Nagbabalik ng `hub.challenge` bilang plain text kapag tugma ang path token at `hub.verify_token` sa simbahan, kung hindi ay `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | Inbound-message webhook ng provider. Ang `token` ay HMAC ng church id (`401` kapag hindi ito tugma). Ang reply na eksaktong stop word (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) ay minamarkahang `smsOptedOut` ang bawat taong may mobile number na iyon at pinapatay ang kanilang `allowSms`, at nagbabalik ng `{ optedOut: <count> }`. Ang reply na `START` o `UNSTOP` ay nag-aalis ng `smsOptedOut` para sa mga taong iyon at nagbabalik ng `{ optedIn: <count> }`; hindi nito ibinabalik ang `allowSms`. Anumang ibang reply ay nagbabalik ng `{ optedOut: 0 }`. Maaaring maglaman ang WhatsApp webhook (`object: "whatsapp_business_account"`) ng ilang reply at pagkabigo sa paghahatid nang sabay-sabay, at nagbabalik ito ng `{ optedOut, optedIn, failed }` |
+| GET | `/whatsapp/number` | JWT | `texting.send` | Ang WhatsApp number ng simbahan gaya ng iniulat ng Meta: `{ displayNumber, verifiedName, status }`, kung saan ang `status` ay `CONNECTED` kapag nairehistro na ito. `{ error: "number_unavailable" }` kapag hindi maabot ang Meta. `400` kapag hindi WhatsApp ang provider ng simbahan |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | Irehistro ang number sa Meta para makapagpadala ito. Body: `{ pin }` (6 na digit; hindi ito sine-save). Nagbabalik ng `{ success: true }`, o `400` na may mensahe ng Meta. Huwag subukang muli nang kusa: pinapayagan ng Meta ang 10 pagtatangka sa loob ng 72 oras |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | Ang mga WhatsApp template ng simbahan: `{ templates, starters, languages }`. Ang `starters` ay ang mga pangkalahatang template na maaaring isumite ng B1. Kapag hindi maabot ang Meta, walang laman ang `templates` at `templates_unavailable` ang `error`. `400` kapag hindi WhatsApp ang provider ng simbahan |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | Ipadala ang isang pangkalahatang template sa Meta para sa pagsusuri at i-subscribe ang app sa mga webhook ng account. Body: `{ starter, language }`, kung saan ang `starter` ay `notice` o `announcement` at ang `language` ay `en`, `fr`, `pt_PT`, o `sw`. Nagbabalik ng `{ status }`, kasama ang `webhookError` kapag tinanggap ang template pero pumalya ang subscription. `400` na may mensahe ng Meta kapag tinanggihan ang template |
 | GET | `/credits` | JWT | — | Katayuan ng texting credit ng simbahan. Walang naka-enable na texting provider: `{ configured: false, supported: false }`. Provider na iba sa MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` kasama ang mga credit field na iniuulat ng serbisyong iyon, o `hasCredits: false, error: "unavailable"` kapag hindi makuha ang balanse. Read-only; walang credit na nagagamit |
 | GET | `/preview/:groupId` | JWT | `texting.send` | I-preview ang mga tatanggap ng group text (bilang ng eligible, opted-out, at walang phone) |
 | POST | `/preview` | JWT | `texting.send` | I-preview ang mga tatanggap ng text para sa mga partikular na tao. Body: `{ personIds }`. Bilang lamang ang ibinabalik: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Ang mga taong nagbabahagi ng mobile number ay binibilang nang isang beses sa `eligibleCount`. Walang ipinapadala |

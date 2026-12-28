@@ -185,12 +185,15 @@ Fichier exemple : `dotenv.sample.txt`
 
 | Variable | Description | Exemple |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | Détermine le jeu d'API auquel l'application se connecte : `dev` (API locale à `http://127.0.0.1:8084`), `staging` ou `prod` (valeur par défaut si non défini) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Détermine le jeu d'API auquel l'application se connecte : `dev` (API locale à `http://127.0.0.1:8084`), `staging`, `selfhost`, ou vide pour la production | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | `selfhost` uniquement : adresse de base de votre API | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | `selfhost` uniquement : adresse de base des fichiers téléversés | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | `selfhost` uniquement : adresse du site B1App de l'église | `https://church.example.org` |
 
-B1Checkin utilise uniquement les modules d'API Membership et Attendance, ainsi que l'URL de diffusion du contenu. Leurs adresses pour chaque étape sont définies dans `src/helpers/EnvironmentHelper.ts`.
+B1Checkin utilise uniquement les modules d'API Membership et Attendance, ainsi que l'URL de diffusion du contenu. Leurs adresses pour chaque étape sont définies dans `src/helpers/EnvironmentHelper.ts`. Une adresse de serveur saisie sur la tablette (`src/helpers/ServerHelper.ts`) remplace l'étape.
 
 :::info
-Expo n'intègre dans le bundle de l'application que les variables préfixées par `EXPO_PUBLIC_`. Redémarrez le serveur de développement avec `yarn start --reset-cache` après avoir modifié `.env`.
+Expo n'intègre dans le bundle de l'application que les variables préfixées par `EXPO_PUBLIC_`. Redémarrez le serveur de développement avec `yarn start --clear` après avoir modifié `.env`.
 :::
 
 ---

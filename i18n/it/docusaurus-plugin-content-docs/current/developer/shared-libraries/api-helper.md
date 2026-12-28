@@ -1,13 +1,13 @@
 ---
 title: "ApiHelper"
-description: "Riferimento per il pacchetto @churchapps/apihelper usato da tutte le API Express di ChurchApps nel workspace Packages, che copre build locale, test con un Yarn portal e pubblicazione con changeset."
+description: "Riferimento per il pacchetto @churchapps/apihelper usato dalle API Express di ChurchApps nel workspace Packages, che copre build locale, test con un Yarn portal e pubblicazione con changeset."
 ---
 
 # ApiHelper
 
 <div class="article-intro">
 
-Il pacchetto `@churchapps/apihelper` fornisce utilità lato server per tutte le API Express.js di ChurchApps. Include la classe base dei controller, l'autenticazione JWT, le utilità per il database e le integrazioni AWS da cui dipende ogni progetto API.
+Il pacchetto `@churchapps/apihelper` fornisce utilità lato server per le API Express.js di ChurchApps. Include la classe base dei controller, l'autenticazione JWT, le utilità per il database e le integrazioni AWS.
 
 </div>
 
@@ -24,11 +24,12 @@ Il pacchetto `@churchapps/apihelper` fornisce utilità lato server per tutte le 
 
 - **CustomBaseController** -- classe base per i controller delle API, costruita su `inversify-express-utils`
 - **Auth** -- autenticazione JWT tramite `CustomAuthProvider`, `AuthenticatedUser` e `Principal`
-- **Utilità per il database** -- `DB.query` / `DB.queryOne` e la classe `Pool` per la gestione delle connessioni MySQL, più `MySqlHelper` e `DBCreator` per la configurazione dello schema. Api e LessonsApi memorizzano i dati in SQLite e non usano più questi strumenti
+- **Utilità per il database** -- `DB.query` / `DB.queryOne` e la classe `Pool` per la gestione delle connessioni MySQL, più `MySqlHelper` e `DBCreator` per la configurazione dello schema. Api memorizza i dati in SQLite e non usa questi strumenti. Dalla versione 2.0.0, `mysql2` è una dipendenza peer opzionale: un'app che usa `Pool`, `DB` o `DBCreator` deve aggiungere `mysql2` alle proprie dipendenze, altrimenti `Pool.initPool()` genera un errore che lo indica
 - **Integrazioni AWS** -- `AwsHelper` per l'archiviazione di file su S3 e la lettura da SSM Parameter Store
 - **Email** -- `EmailHelper` che supporta i trasporti SES e SMTP
 - **Caricamento della configurazione** -- `EnvironmentBase` legge le stringhe di connessione e i segreti dalle variabili d'ambiente o da Parameter Store
-- **Varie** -- `EncryptionHelper`, `FileStorageHelper`, `LoggingHelper`, `BasePermissions`, `SlugHelper`
+- **Logging** -- `LoggingHelper` scrive una riga JSON per messaggio su stdout. Su Lambda le righe vanno nel gruppo di log CloudWatch della funzione; prima della 2.0.0 andavano in un gruppo separato `<appName>_<appEnv>`
+- **Varie** -- `EncryptionHelper`, `FileStorageHelper`, `BasePermissions`, `SlugHelper`
 
 ## Configurazione per lo Sviluppo Locale
 
@@ -61,7 +62,7 @@ Per testare le modifiche all'interno di un'API che le utilizza, usa uno Yarn por
 I rilasci passano attraverso i changeset: esegui `yarn changeset` alla radice del workspace per ogni modifica, poi `yarn publish-all` quando sei pronto a rilasciare. Per il flusso completo vedi la [Panoramica delle Librerie Condivise](./index.md#releasing-with-changesets).
 
 :::info
-Questo pacchetto è una dipendenza di ogni API di ChurchApps -- l'Api principale, AskApi e LessonsApi. Quando apporti modifiche, testale con un'API in locale prima di pubblicare.
+L'Api principale e AskApi dipendono da questo pacchetto (AskApi è ancora su una versione 0.x più vecchia). LessonsApi non lo usa più e mantiene i propri piccoli helper in `src/shared/` e `src/http/`. Quando apporti modifiche, testale con l'Api principale in locale prima di pubblicare.
 :::
 
 ## Articoli Correlati

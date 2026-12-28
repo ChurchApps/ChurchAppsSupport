@@ -28,6 +28,7 @@ Nuestra **<a href="/guides/freeplay-b1admin" target="_blank">guía de configurac
 - **Proveedores de contenido** - Explore y descargue contenido de fuentes externas como [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox y OneDrive
 - **Anuncios** - Reproduzca en bucle una carpeta de diapositivas de un proveedor conectado. Consulte [Anuncios](./content-providers/announcements.md)
 - **Compatible con el control remoto del televisor** - Navegue por toda la app con un control remoto estándar usando los botones direccionales y seleccionar
+- **29 idiomas** - FreePlay sigue la configuración de idioma del televisor -- consulte [Idioma](./getting-started/index.md#language)
 - **Barra lateral plegable** - Una barra lateral delgada mantiene la navegación accesible sin saturar la pantalla
 
 ## Cómo funciona

@@ -88,7 +88,19 @@ Dans l'éditeur d'étape, ouvrez **Actions automatisées**, cliquez sur **Ajoute
 | **Créer une tâche** | Crée une [tâche](./tasks.md) avec le **Titre de la tâche** et la description facultative que vous saisissez, assignée à la personne de votre choix. Renseignez **Échéance de la tâche (en jours)** pour lui donner une date d'échéance. |
 | **Notifier une personne** | Envoie à un membre du personnel ou à un bénévole que vous choisissez un courriel et une notification B1 concernant la carte (voir ci-dessous). |
 
-Le tableau suit l'ordre de la liste des types d'action. Une nouvelle action commence par **Attendre** jusqu'à ce que vous choisissiez un autre type. Les flux de travail de [confirmation d'affectation au service](#serving-assignment-confirmations) proposent une liste légèrement différente, avec **Envoyer une demande de service** à la place de **Envoyer un courriel**, **Envoyer un texto** et **Ajouter à un flux de travail**.
+Certaines actions exigent aussi l'autorisation de faire manuellement la même chose. La liste des types d'action ne présente pas celles que vous ne pouvez pas ajouter :
+
+| Action | Autorisation également requise |
+|---|---|
+| **Envoyer un courriel**, **Ajouter au groupe**, **Retirer du groupe** | **Modifier les membres du groupe** |
+| **Envoyer un texto** | **Envoyer des textos** |
+| **Enregistrer les présences** | **Modifier les présences** ou **Checkin** |
+| **Appeler un webhook** | **Modifier les paramètres de l'église** |
+| **Définir un champ** | L'autorisation de modification propre au champ, s'il en a une |
+
+Vous pouvez encore enregistrer une étape qui contient déjà l'une de ces actions, tant que vous ne modifiez pas cette action. Pour dupliquer un flux de travail, vous avez besoin de l'autorisation pour chaque action qu'il contient.
+
+Le tableau des actions suit l'ordre de la liste des types d'action. Une nouvelle action commence par **Attendre** jusqu'à ce que vous choisissiez un autre type. Les flux de travail de [confirmation d'affectation au service](#serving-assignment-confirmations) proposent une liste légèrement différente, avec **Envoyer une demande de service** à la place de **Envoyer un courriel**, **Envoyer un texto** et **Ajouter à un flux de travail**.
 
 Une fois toutes les actions d'une étape terminées, la carte **reste sur cette étape** pour qu'une personne puisse la traiter -- sauf si l'étape comporte un acheminement automatique qui la fait avancer (voir [Étapes entièrement automatisées](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Choisissez **Envoyer un texto** et saisissez le **Message texte** (jusqu'à 1 60
 - Lorsque le texto est envoyé, l'historique de la carte indique **Texto envoyé**. Si l'envoi échoue -- par exemple parce qu'aucun fournisseur de messagerie texte n'est connecté ou que votre église n'a plus de crédits de messagerie texte -- l'échec est consigné dans l'historique de la carte et les autres actions de l'étape s'exécutent tout de même.
 
 :::warning
-Les textos sont envoyés via le [fournisseur de messagerie texte](../settings/church-settings.md#texting) propre à votre église. Si aucun fournisseur n'est connecté, l'éditeur d'action affiche *« Aucun fournisseur de messagerie texte n'est configuré »* et les textos ne seront pas envoyés.
+Les textos sont envoyés via le [fournisseur de messagerie texte](../settings/church-settings.md#texting) propre à votre église. Si aucun fournisseur n'est connecté, l'éditeur d'action affiche *« Aucun fournisseur de messagerie texte n'est configuré »* et les textos ne seront pas envoyés. Avec WhatsApp, le texte est limité à environ 900 caractères et part dans un modèle approuvé par Meta. Voir [Envoi de messages WhatsApp](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Envoyer au chef de famille {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Un déclencheur **Don · Créé** démarre pour un don qui a un donateur et un p
 - Pour un don réparti entre plusieurs fonds, **Fonds** *est* (ou *est l'un de*) correspond lorsqu'un des fonds du don correspond, **Fonds** *n'est pas* (ou *n'est pas l'un de*) ne correspond que si aucun de ses fonds ne correspond, et **Montant** compare le total du don, et non la part d'un seul fonds.
 
 Sous **Seulement si**, ajoutez des conditions pour que seuls les enregistrements correspondants démarrent une carte. Chaque ligne de condition comporte un **Champ**, un **Opérateur** et une **Valeur** : les champs texte proposent *est*, *n'est pas*, *contient*, *est l'un de* et *n'est pas l'un de* ; les nombres proposent *est*, *n'est pas*, *supérieur à*, *inférieur à*, *au moins* et *au plus* ; et les champs à choix comme Fonds, Groupe ou État d'adhésion proposent *est*, *n'est pas*, *est l'un de* et *n'est pas l'un de*, avec une liste déroulante des valeurs de votre église. Choisissez **Respecter TOUTES les conditions** ou **Respecter N'IMPORTE QUELLE condition** pour déterminer la façon dont plusieurs lignes se combinent. Sans aucune ligne, le déclencheur indique *« S'exécute pour chaque événement correspondant. »*
+
+Ajouter un déclencheur **Don** ou **Don récurrent**, ou en faire pointer un vers un autre flux de travail, exige aussi l'autorisation de voir les dons, car chaque carte indique qui a donné.
 
 ### Déclencheurs planifiés {#schedule-triggers}
 

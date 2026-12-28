@@ -16,7 +16,7 @@ Nakasabit sa tatlong pundasyon ang lahat sa Serving. Ang **ministry** ay isang d
 
 - Idagdag ang iyong mga volunteer sa [people directory](../people/adding-people.md)
 - Para gumawa ng mga ministry at team, kailangan mo ang permiso na **Edit Groups** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)); ang mga ministry at team ay mga grupo sa likod ng eksena
-- Para gumawa ng mga plan type, kailangan mo ang permiso na **Plans Edit** o pagiging miyembro ng ministry
+- Para gumawa ng mga plan type, kailangan mo ang permiso na **Plans Edit** o maging leader ng ministry
 
 </div>
 
@@ -27,9 +27,9 @@ Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (an
 - Lumalabas ang iyong mga ministry bilang mga tab sa itaas. I-click ang isang tab para magtrabaho sa ministry na iyon; nagiging titulo ng pahina ang pangalan nito.
 - Kung admin ka, tinutukoy ng switch na **Mine** / **All** kung aling mga tab ang makikita mo. Ipinapakita ng **Mine** ang mga ministry na kinabibilangan mo kasama ang anumang ministry na wala pang miyembro; ipinapakita ng **All** ang bawat ministry. Kung pipili ka ng ministry na hindi ka miyembro nito at bumalik sa **Mine**, sasabihin ng pahina *"Your ministries are hidden because you're not a member. Choose "All" above to see them."*
 - Kapag may higit sa anim na ministry ang iyong simbahan, lalabas ang kahong **Find a ministry** para ma-filter mo ang mga tab ayon sa pangalan.
-- Ang napiling ministry ay nagpapakita ng tatlong card: ang **Plan Types** at **Serving Teams** sa tabi ng isa't isa, at ang **Content Providers** sa ilalim.
+- Ang napiling ministry ay nagpapakita ng tatlong card: ang **Plan Types** at **Serving Teams** sa tabi ng isa't isa, at ang **Content Providers** sa ilalim. Makikita lamang ang **Content Providers** card ng mga taong may permiso na **Plans Edit**.
 
-Ang mga staff na hindi admin ay makakakita lamang ng mga ministry na kinabibilangan nila. Makakagawa pa rin sila ng mga plan type at plan at mapapamahalaan ang serving team para sa mga ministry na iyon nang walang permiso na Plans Edit.
+Ang mga staff na hindi admin ay makakakita lamang ng mga ministry na kinabibilangan nila. Maaaring gumawa ng plan type at plan ang mga leader ng isang ministry at pamahalaan ang serving team nito nang walang permiso na Plans Edit. Maaari lamang tingnan ng ibang miyembro nito ang mga plan pero hindi ito mabago.
 
 ## Paggawa ng Ministry
 
@@ -43,7 +43,7 @@ Awtomatikong idinadagdag ka bilang miyembro ng bagong ministry, kaya agad itong 
 
 I-click ang **Edit Ministry** sa itaas ng Serving page para buksan ang group page ng ministry. Grupo ang ministry na may tag na *ministry*, kaya pamahalaan mo ito gaya ng alinmang grupo:
 
-- Magdagdag o mag-alis ng mga staff at volunteer na kabilang dito sa ilalim ng **Members** (tingnan ang [Group Members](../groups/group-members.md)). Mapapamahalaan ng mga miyembro ng ministry ang mga plan nito sa B1 Admin.
+- Magdagdag o mag-alis ng mga staff at volunteer na kabilang dito sa ilalim ng **Members** (tingnan ang [Group Members](../groups/group-members.md)). Maaaring tingnan ng mga miyembro ng ministry ang mga plan nito sa B1 Admin, at maaaring i-edit ng mga leader nito ang mga ito. Hindi makakasali ang mga tao sa isang ministry nang mag-isa sa B1.church, anuman ang nakatakda sa **Enrollment** nito.
 - I-click ang bituin (**Make Leader**) sa tabi ng isang miyembro para markahan siyang lider. Ang mga lider ng ministry ang inaabisuhan ng B1 kapag tumanggap o tumanggi ang isang volunteer sa isang takda, kapag hindi na-trim ayon sa inaasahan ang isang nakaiskedyul na leksyon, at kapag nagpapadala ng [leader gap alerts](./plans.md#leader-gap-alerts). Ang hakbang na [Serving Assignment Confirmation](./workflows.md#serving-assignment-confirmations) na walang default na assignee ay bumabalik din sa lider ng ministry.
 - Gamitin ang button na **Edit** ng grupo para palitan ang pangalan ng ministry o burahin ito.
 
@@ -110,10 +110,10 @@ Ikinokonekta ng card na **Content Providers** sa ilalim ng Serving page ng minis
 | Gawain | Kailangan |
 |---|---|
 | Magdagdag ng ministry, magdagdag ng team, palitan ang pangalan o burahin ang alinman, baguhin ang mga miyembro at lider | Permiso na **Edit Groups** |
-| Magdagdag, mag-edit, o magbura ng plan type; gumawa at mag-edit ng mga plan, posisyon, takda, oras, at order of service | Permiso na **Plans Edit**, o pagiging miyembro ng ministry ng plan |
+| Magdagdag, mag-edit, o magbura ng plan type; gumawa at mag-edit ng mga plan, posisyon, takda, oras, at order of service | Permiso na **Plans Edit**, o pagiging leader ng ministry ng plan |
 | Magtala ng block-out date para sa isang volunteer sa team page | Permiso na **Plans Edit** |
-| Gamitin ang mga tool sa pag-edit ng Plans Overview (mag-assign mula sa grid, Auto-schedule, Email o Text Volunteers) | Permiso na **Plans Edit** (ang mga miyembro ng ministry na wala nito ay makakakita ng grid na read-only) |
-| Ikonekta o idiskonekta ang isang content provider | Access sa Serving page ng ministry |
+| Gamitin ang mga tool sa pag-edit ng Plans Overview (mag-assign mula sa grid, Auto-schedule, Email o Text Volunteers) | Permiso na **Plans Edit** (ang mga leader ng ministry at mga miyembrong wala nito ay makakakita ng grid na read-only) |
+| Ikonekta o idiskonekta ang isang content provider | Permiso na **Plans Edit** |
 
 ## Mga Kaugnay na Artikulo
 

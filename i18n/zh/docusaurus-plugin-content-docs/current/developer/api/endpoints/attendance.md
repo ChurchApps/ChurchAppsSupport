@@ -137,7 +137,7 @@ Authorization: Bearer <token>
 | 方法 | 路径 | 认证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | 列出所有访问记录。可使用 `?personId=` 筛选 |
-| GET | `/:id` | JWT | Attendance.View | 按 ID 获取访问记录 |
+| GET | `/:id` | JWT | Attendance.View | 按 ID 获取访问记录。若不存在则返回 `404` |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 加载某服务中指定人员的签到数据。返回包含最近一次记录日期的访问会话的访问记录 |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 当前访问记录（参见[下文](#current-visits)），针对以逗号分隔的人员 ID 列表，且尚未签退。每条记录包含其 `visitSessions`，每个访问会话都包含其 `session`。`peopleIds` 为空时返回 `400` |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 当前访问记录（参见[下文](#current-visits)），尚未签退且带有安全码 `code`（不区分大小写），包含 `visitSessions` 及其 `session`。签退时用于查找使用同一安全码签到的所有人 |

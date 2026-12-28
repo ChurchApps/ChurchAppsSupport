@@ -17,7 +17,7 @@ B1 Admin støtter selvinnsjekking til gudstjenester gjennom den tilhørende appe
 
 - Menighetene, gudstjenestetidspunktene og gruppene dine må være satt opp i [oppmøteoppsett](setup.md).
 - Du trenger [personer i databasen](../people/adding-people.md) med [husstander](../people/adding-people.md#managing-households) satt opp, slik at familier kan sjekke inn sammen.
-- Du trenger et nettbrett og eventuelt en Brother- eller Zebra-etikettskriver (se [maskinvareanbefalinger](#recommended-hardware) nedenfor).
+- Du trenger et nettbrett og eventuelt en nettverksbasert etikettskriver (se [maskinvareanbefalinger](#recommended-hardware) nedenfor).
 
 </div>
 
@@ -68,7 +68,7 @@ Under en gudstjeneste fører ansatte tilsyn med rommene, tilkaller foreldre og s
 - **Stor skjerm:** Samsung Galaxy Tab A8 10,5"
 - **Budsjett:** Amazon Fire HD 10
 
-**Skrivere** — innsjekking skriver ut navnelapper på Brother QL- og Zebra-etikettskrivere som er koblet til samme WiFi-nettverk som nettbrettet. Anbefalte Brother-modeller:
+**Skrivere** — innsjekking skriver ut navnelapper på Brother QL- og Zebra-etikettskrivere som er koblet til samme WiFi-nettverk som nettbrettet. Andre nettverksbaserte etikettskrivere som forstår ZPL eller TSPL, og 80 mm ESC/POS-kvitteringsskrivere, fungerer når du [legger inn IP-adressen deres](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Anbefalte Brother-modeller:
 
 - **Best:** Brother QL-1110NWB (støtter flere nettbrett via WiFi)
 - **God:** Brother QL-810W (støtter flere nettbrett via WiFi)
@@ -77,7 +77,7 @@ Under en gudstjeneste fører ansatte tilsyn med rommene, tilkaller foreldre og s
 **Etiketter:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Appen B1 Checkin finner skrivere bare over WiFi; Bluetooth- og USB-tilkoblinger brukes ikke, og andre merker enn Brother QL og Zebra skriver ikke ut navnelapper. Se [Skriveroppsett](../../b1-checkin/getting-started/printer-setup.md) for oppdagelse, testutskrifter og diagnoselogg, og [Kioskvisning](../../b1-checkin/getting-started/kiosk-display.md) for logo, farger, hvilebilde og språk som vises på kiosken.
+Appen B1 Checkin skriver bare ut over nettverk; Bluetooth- og USB-tilkoblinger brukes ikke. Se [Skriveroppsett](../../b1-checkin/getting-started/printer-setup.md) for oppdagelse, testutskrifter og diagnoselogg, og [Kioskvisning](../../b1-checkin/getting-started/kiosk-display.md) for logo, farger, hvilebilde og språk som vises på kiosken.
 :::
 
 :::info

@@ -21,7 +21,7 @@ Das Paket `@churchapps/helpers` bietet Basis-Dienstprogramme, die von allen Chur
 
 ## Wer verbraucht dieses
 
-Jede ChurchApps API (die Core Api, AskApi und LessonsApi) und jedes Web-Frontend (B1Admin, B1App, B1Transfer, LessonsApp) hängt direkt von diesem Paket ab. Frontends erhalten auch viele seiner Exporte (`ApiHelper`, `DateHelper`, `UserHelper` und andere Schnittstellen) re-exported durch [`@churchapps/apphelper`](./app-helper.md). Die anderen gemeinsamen Pakete deklarieren es als Peer-Abhängigkeit, so dass jede App genau eine Kopie auflöst.
+Die Core Api, AskApi und alle Web-Frontends (B1Admin, B1App, B1Transfer, LessonsApp) hängen direkt von diesem Paket ab. LessonsApi nicht. Frontends erhalten außerdem viele seiner Exporte (`ApiHelper`, `DateHelper`, `UserHelper` und andere Schnittstellen), re-exported durch [`@churchapps/apphelper`](./app-helper.md). Die anderen gemeinsamen Pakete deklarieren es als Peer-Abhängigkeit, so dass jede App genau eine Kopie auflöst.
 
 ## Setup für lokale Entwicklung
 
@@ -59,7 +59,7 @@ Releases gehen durch Changesets, anstatt manuelle Versions-Bumps:
 Neue gemeinsame Schnittstellen gehen in `helpers/src/interfaces/` und werden durch die Paket-Barrel exportiert. Der Element-Typ-Katalog des Website-Builders (`ElementTypes.ts` – 35 Typen mit ihren Antwort-Schemas) lebt auch hier; er ist der Vertrag, der durch die AppHelper-Renderer, die B1Admin-Editor-Formulare und die AI-Generierungs-Eingabeaufforderungen geteilt wird (siehe [Website Builder Architecture](../architecture/website-builder.md)).
 
 :::warning
-Da dieses Paket von jedem ChurchApps-Projekt verwendet wird, haben Änderungen hier breite Auswirkungen. Eine Veröffentlichung von `helpers` bummert automatisch `apihelper` und `apphelper`, so dass ihre Abhängigkeitsbereiche aktuell bleiben. Testen Sie mit einem Yarn-Portal in mindestens einer verbrauchenden API und einer verbrauchenden Web-App, bevor Sie veröffentlichen.
+Da dieses Paket von fast jedem ChurchApps-Projekt verwendet wird, haben Änderungen hier breite Auswirkungen. Eine Veröffentlichung von `helpers` aktualisiert automatisch `apihelper` und `apphelper`, damit ihre Abhängigkeitsbereiche aktuell bleiben. Testen Sie mit einem Yarn-Portal in mindestens einer verbrauchenden API und einer verbrauchenden Web-App, bevor Sie veröffentlichen.
 :::
 
 ## Verwandte Artikel

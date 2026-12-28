@@ -78,6 +78,8 @@ Il personale con il permesso di inviare SMS può attivare **Promemoria via SMS**
 
 Ogni SMS inizia con il nome della tua chiesa, è contenuto in un singolo messaggio e termina con "Rispondi STOP per disiscriverti." Chi risponde STOP smette di ricevere SMS dalla tua chiesa. Perché le risposte STOP arrivino a B1, incolla l'**URL del webhook dei messaggi in arrivo (STOP)** dalle tue [impostazioni SMS](../settings/church-settings.md#texting) nel webhook dei messaggi in arrivo del tuo fornitore.
 
+Se la tua chiesa invia messaggi tramite [WhatsApp](../settings/whatsapp.md), il canale è indicato come **WhatsApp** nell'app B1, e i promemoria vengono inviati con il tuo modello approvato **Reminder**.
+
 ## Cosa possono controllare i membri {#what-members-can-control}
 
 I promemoria rispettano sempre le [Preferenze di notifica](../../b1-church/getting-started/notification-preferences.md) di ciascun membro. Un membro può:

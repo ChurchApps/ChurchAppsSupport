@@ -37,18 +37,18 @@ Ginagabayan ka ng transfer tool sa apat na hakbang: Source, Preview, Destination
 
 ## Hakbang 1 - Piliin ang Iyong Source {#step-1---choose-your-source}
 
-Piliin kung saan galing ang iyong datos. May walong opsyon:
+Piliin kung saan galing ang iyong datos, o i-click ang **Detect format from file** at hayaang magmungkahi ang tool ng isa.
 
-- **B1 Database** — Kinukuha ang datos direkta mula sa umiiral mong simbahan sa B1. Kapaki-pakinabang para sa backup o para i-convert ang datos mo sa ibang format. Kailangan mong naka-log in para magamit ang opsyong ito.
-- **B1 Backup** -- Ang file na `.sqlite` mula sa B1 Backup export. Kapag na-load ito sa **B1 Database**, naibabalik ang nilalaman ng backup, maliban sa mga recurring na handog (tingnan ang [What the Backup Holds](./exporting-data.md#b1-backup-contents)). Kung sira ang file o hindi ito B1 backup, sasabihin ito ng tool at walang ii-import.
-- **B1 Import Zip** -- Isang zip file ng mga CSV sa mas lumang format ng B1. Gamitin ito para maibalik ang export na ginawa bago naging iisang `.sqlite` file ang mga backup noong Disyembre 23, 2026. Walang note, campaign, pledge, o recurring na handog ang mga zip na ito.
-- **Breeze Import Zip** — Isang zip file na naglalaman ng mga na-export na file mula sa Breeze ChMS.
-- **Planning Center Zip** — Isang zip o CSV file na na-export mula sa Planning Center.
+- **B1 Database** — Nagbabasa nang direkta mula sa isang simbahan sa B1. Piliin ang **Hosted B1** o **My own server**, mag-sign in, pagkatapos i-click ang **Load this church's data**. Tingnan ang [Moving Between Hosted B1 and Your Own Server](#moving-servers).
+- **B1 Backup** — Ang file na `.sqlite` mula sa B1 Backup export. Kapag na-load ito sa **B1 Database**, naibabalik ang nilalaman ng backup, maliban sa mga recurring na handog (tingnan ang [What the Backup Holds](./exporting-data.md#b1-backup-contents)). Kung sira ang file o hindi ito B1 backup, sasabihin ito ng tool at walang ii-import. Para subukan muna ang tool, gamitin ang link para mag-download ng sample na simbahan.
 - **Custom CSV / Excel** — Anumang CSV o Excel file na may datos ng tao. Pagkatapos i-upload, imamapa mo ang iyong mga column sa mga field ng B1 bago magpatuloy ang import.
-- **Tithe.ly CSV** — Isang people o giving export file mula sa Tithe.ly (tinatanggap ang CSV o Excel format).
-- **CCB / Pushpay CSV** — Isang people o giving export na CSV mula sa Church Community Builder o Pushpay.
+- **B1 Import Zip** -- Isang zip file ng mga CSV sa mas lumang format ng B1. Gamitin ito para maibalik ang export na ginawa bago naging iisang `.sqlite` file ang mga backup noong Disyembre 23, 2026. Walang note, campaign, pledge, o recurring na handog ang mga zip na ito.
+- **Breeze** — Mga tao, tag (bilang mga grupo), kontribusyon, at notes.
+- **Planning Center** — Mga tao, household, at donasyon.
+- **Tithe.ly** — Mga tao, transaksyon, at grupo.
+- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, **Servant Keeper**, **ACS**, **ShelbyNext**, **Subsplash**, at **TouchPoint** — Mga tao at giving.
 
-Maaari mong i-drag at i-drop ang iyong file sa upload area, o i-click para hanapin ito.
+Maaari mong i-drag at i-drop ang iyong mga file sa upload area, o i-click para hanapin ang mga ito. Para sa ibang platform, piliin nang **sabay** ang people at giving file; hindi na kailangang i-zip muna ang mga ito. Kung hindi mabasa ang isang file, ipapakita ng tool ang error sa halip na magsimulang muli.
 
 ---
 
@@ -93,7 +93,7 @@ Pagkatapos mag-upload, ipinapakita ng tool ang preview ng lahat ng ii-import. Ga
 - **Donations** — Mga batch, fund, donor, at halaga.
 - **Forms** — Mga pangalan ng form at uri ng nilalaman.
 
-Sa itaas ng mga tab, binibilang ng tool ang mga **People**, **Households**, **Groups**, **Gifts**, **Attendance**, at **Forms** na nabasa nito, at nagpapatakbo ng hanay ng mga pagsusuri. Ang berdeng box ay nangangahulugang walang humahadlang sa transfer; ang dilaw na box ay naglilista ng mga pagsusuring nangangailangan ng pansin (halimbawa, mga gift na ang donor ay wala sa file) at kung ilang tao ang mukhang posibleng duplicate ng isa't isa. Pinapangalanan din nito ang anumang column na may datos na hindi isasave ng B1, kaya itago ang orihinal mong file. Kung may gift ang file, ipinapakita ng **Giving summary** ang mga kabuuan ayon sa currency para maihambing mo ang mga ito sa dati mong sistema.
+Sa itaas ng mga tab, binibilang ng tool ang mga **People**, **Households**, **Groups**, **Gifts**, **Attendance**, at **Forms** na nabasa nito, at nagpapatakbo ng hanay ng mga pagsusuri. Ang berdeng box ay nangangahulugang walang humahadlang sa transfer; ang dilaw na box ay naglilista ng mga pagsusuring nangangailangan ng pansin (halimbawa, mga gift na ang donor ay wala sa file) at kung ilang tao ang mukhang posibleng duplicate ng isa't isa. Ang gift na may problema, gaya ng nawawalang halaga o fund amount na hindi tumutugma sa kabuuan ng gift, ay pinapangalanan ayon sa halaga, petsa, donor, batch at fund nito para mahanap mo ito. Kung galing sa **B1 Database** ang mga gift, itama ang mga ito sa B1 Admin at pagkatapos magsimulang muli mula sa unang hakbang. Pinapangalanan din nito ang anumang column na may datos na hindi isasave ng B1, kaya itago ang orihinal mong file. Kung may gift ang file, ipinapakita ng **Giving summary** ang mga kabuuan ayon sa currency para maihambing mo ang mga ito sa dati mong sistema.
 
 Buksan ang **Review and repair records** para ayusin ang mga problema nang hindi ine-edit ang iyong file. Tanging sa transfer na ito nakakaapekto ang mga pagbabago rito:
 
@@ -116,7 +116,7 @@ Suriin ito nang mabuti bago magpatuloy. Kung may mali, i-click ang **Start Over*
 
 Sa ilalim ng **Data to include**, alisin ang check sa anumang ayaw mong ilipat: **People & Households**, **Groups & Members**, **Attendance**, **Donations**, o **Forms & Submissions**. Pagkatapos, sa ilalim ng **Send it to**, piliin kung saan mo gustong mapunta ang datos:
 
-- **B1 Database** — Direktang nag-i-import sa database ng B1 ng iyong simbahan. Pagkatapos piliin ito, sinusuri ng tool ang kasalukuyang mga record mo sa B1 at ipinapakita ang **Review changes to** ng pangalan ng iyong simbahan (tingnan ang [Pagrepaso sa mga Tugma sa Umiiral nang Tao](#reviewing-matches)), pagkatapos ang panghuling bilang ng mga record na idaragdag. I-click ang **Start Transfer** para kumpirmahin.
+- **B1 Database** — Direktang nag-i-import sa isang simbahan sa B1, sa hosted B1 o sa sarili mong server. Pagkatapos mag-sign in, sinusuri ng tool ang kasalukuyang mga record mo sa B1 at ipinapakita ang **Review changes to** ng pangalan ng iyong simbahan (tingnan ang [Pagrepaso sa mga Tugma sa Umiiral nang Tao](#reviewing-matches)), pagkatapos ang panghuling bilang ng mga record na idaragdag. I-click ang **Start Transfer** para kumpirmahin.
 - **B1 Backup** — Dina-download ang iyong datos, kasama ang mga larawan, bilang isang `.sqlite` file na maibabalik sa ibang pagkakataon. Hindi naka-encrypt ang file, kaya panatilihin itong pribado. Tingnan ang [Exporting Data](./exporting-data.md#full-data-export-from-settings).
 - **Breeze Export Zip** — Kinoconvert ang iyong datos sa format ng Breeze.
 - **Planning Center Zip** — Kinoconvert ang iyong datos sa format ng Planning Center.
@@ -136,7 +136,7 @@ Kapag nag-import ka sa **B1 Database**, inihahambing ng tool ang bawat papasok n
 Ang **Link all unique name and contact matches** ay nagli-link sa bawat taong ang pangalan at contact details ay eksaktong tumutugma sa isang tao sa B1. Ibinabalik ng **Reset all** ang lahat sa **Keep both**. Ang linya sa ilalim ng listahan ay nagbubuod ng ili-link, ia-update, lalaktawan, at kung ilang gift ang ie-exclude. Kung may taong pagsasamahin, lagyan ng check ang **Apply the reviewed profile updates. Back up B1 first.** bago maging available ang **Start Transfer**.
 
 :::warning
-Hindi maaaring pareho ang source at destination na format. Kapag pareho sila, babalaan ka ng tool para maiwasan ang hindi sinasadyang pagdodoble.
+Ang pagkopya ng simbahan sa sarili nito ay magdodoble ng lahat. Kapag galing sa simbahan sa B1 ang datos, hihingi ang tool ng ibang server o simbahan bilang destinasyon.
 :::
 
 ---
@@ -147,7 +147,7 @@ Pinoproseso ng tool ang transfer at ipinapakita ang progreso ng bawat hakbang:
 
 - Campuses, Services, at Times
 - People
-- Photos
+- Mga larawan, at mga larawan ng grupo, pickup, at form
 - Notes
 - Groups at Group Members
 - Donations, Campaigns, and Pledges
@@ -174,50 +174,48 @@ Huwag isara ang iyong browser habang tumatakbo ang transfer. Hintayin hanggang i
 
 ---
 
-## Paghahanda ng Breeze Import Zip {#preparing-a-breeze-import-zip}
+## Paglipat sa Pagitan ng Hosted B1 at Sarili Mong Server {#moving-servers}
 
-1. Sa Breeze, pumunta sa **Settings** at i-click ang **Export** sa kaliwang sidebar.
-2. I-export ang tatlong magkakahiwalay na file: **People**, **Tags**, at **Contributions**.
-3. Piliin ang lahat ng tatlong file, i-right-click, at i-compress ang mga ito sa iisang zip file.
-   - Sa Mac: piliin ang mga file, i-right-click, at piliin ang **Compress**.
-   - Sa PC: piliin ang mga file, i-right-click, piliin ang **Send to**, pagkatapos ang **Compressed (zipped) folder**.
-4. I-upload ang zip file gamit ang opsyong **Breeze Import Zip** sa Hakbang 1.
+Maaari mong ilipat ang isang simbahan mula sa hosted B1 papunta sa server na pinapatakbo mo, o sa kabaligtaran:
 
-Awtomatikong inililipat ng Breeze import ang mga tao, group (tags), at mga tala ng donasyon.
+1. Sa ilalim ng **Choose a data source**, i-click ang **B1 Database** at piliin kung nasaan ang simbahan ngayon: **Hosted B1** o **My own server**.
+2. Para sa sarili mong server, ilagay ang **API address** nito, karaniwang ang address ng iyong B1 site na sinusundan ng `/api`, at i-click ang **Connect**. Dapat gumamit ng HTTPS ang server.
+3. Mag-sign in gamit ang iyong account sa server na iyon, pagkatapos i-click ang **Load this church's data**.
+4. Suriin ang preview at i-click ang **Continue to Destination**.
+5. I-click muli ang **B1 Database**, piliin ang kabilang server, at mag-sign in doon. Dapat nang umiral ang simbahan sa server na iyon.
+6. Suriin ang review, pagkatapos i-click ang **Start Transfer**. Panatilihing bukas ang tab hanggang matapos ito.
 
----
+Kinokopya sa bagong server ang mga larawan ng tao at ang mga larawan ng grupo, pickup contact, at form. Hindi nailipat ang mga login, role, payment setting, naka-save na card, website page, mensahe, at plano, at kailangang i-set up muli ng mga donor na may recurring na regalo ang mga ito.
 
-## Paghahanda ng Planning Center Export {#preparing-a-planning-center-export}
-
-1. Mag-log in sa Planning Center at buksan ang produktong **People**.
-2. Sa kaliwang sidebar, i-click ang **Lists** at gumawa ng listahan na kasama ang lahat ng gusto mong dalhin. (Kung mayroon ka nang listahan ng buong kongregasyon mo, gamitin iyon.)
-3. Buksan ang listahan at gamitin ang opsyong **export** nito para i-download ang iyong mga tao bilang **CSV** file. Isama ang mga field na gusto mong panatilihin — ang pangalan, email, telepono, address, birthdate, kasarian, at membership status ay lahat nama-map sa B1.
-4. Kung higit sa isang file ang ibinigay ng Planning Center, piliin silang lahat, i-right-click, at i-compress sa iisang zip.
-   - Sa Mac: piliin ang mga file, i-right-click, at piliin ang **Compress**.
-   - Sa PC: piliin ang mga file, i-right-click, piliin ang **Send to**, pagkatapos ang **Compressed (zipped) folder**.
-5. I-upload ang CSV o zip gamit ang opsyong **Planning Center Zip** sa Hakbang 1.
-
-Pagkatapos mag-upload, magpatuloy sa preview at kumpirmahing tama ang iyong mga tao at household bago patakbuhin ang import.
+Kung binuksan mo ang tool mula sa sarili mong server, ang mga pagpipilian ay **This server**, **Hosted B1**, at **Another server**.
 
 ---
 
-## Paghahanda ng Tithe.ly Export {#preparing-a-tithely-export}
+## Paghahanda ng mga File mula sa Ibang Platform {#preparing-files-from-other-platforms}
 
-1. Sa Tithe.ly, i-export ang iyong datos na **People** bilang CSV o Excel file. Maaari ka ring mag-export ng hiwalay na **Giving** file kung gusto mong dalhin ang mga tala ng donasyon.
-2. Awtomatikong tutukuyin ng tool kung ang file ay naglalaman ng datos ng tao o giving batay sa mga pangalan ng column.
-3. I-upload ang file gamit ang opsyong **Tithe.ly CSV** sa Hakbang 1.
+I-export ang bawat uri ng datos sa CSV o Excel, pagkatapos piliin nang sabay-sabay ang lahat ng file sa Hakbang 1. Maaaring nasa anumang ayos ang mga column, pero panatilihin ang header row at ang mga ID column. Para mag-import ng mga larawan, magdagdag ng zip ng mga larawang pinangalanan ayon sa ID ng bawat tao.
 
-:::info
-Ang mga export ng Tithe.ly ay maaaring i-import nang isang file sa isang pagkakataon. Patakbuhin ang proseso nang dalawang beses kung kailangan mong i-import nang hiwalay ang mga tao at giving records.
+| Platform | Ano ang i-export |
+|---|---|
+| Breeze | **People**, **Tags**, **Contributions**, at **Notes**, mula sa export page sa **Settings**. Panatilihin ang mga file name ng Breeze, dahil nakikilala ang mga tag sa pamamagitan ng mga ito. |
+| Planning Center | Isang People list (o lahat) bilang CSV, kasama ang mga column na **Person ID** at **Household**. Mga donasyon bilang CSV, kasama ang **Person ID** ng donor. |
+| Tithe.ly | People, at mga transaksyon na may mga column na name, email, date, amount, at fund. |
+| CCB / Pushpay | Individuals at ang **Transaction Detail** report, bawat isa kasama ang individual at family ID. Mula sa Pushpay Giving, i-export ang **Transactions** kasama ang mga pangalan at email ng nagbabayad. |
+| Elvanto | Isang people report na may **Member ID** at mga family column, at ang **Transactions** report sa ilalim ng **Reports > Financial**. Itinutugma ang mga nagbibigay sa pamamagitan ng pangalan. |
+| FellowshipOne | Report **P9400** para sa mga tao at **G1050** para sa giving. |
+| Realm | Isang custom query bilang **Individual List (.csv)** kasama ang **Individual Id** at **Family Id**, at ang **Detailed Giving** report. |
+| Servant Keeper | People at contributions sa Excel, na may **Individual ID** sa bawat isa at **Family ID** para sa people. Panatilihin ang **Account Name**, **Pay Type** at **Batch Date** para sa contributions. |
+| ACS | **Advanced Export** para sa people, kasama ang **Individual ID** at **Family ID**, at ang **Gift Detail Listing** report. |
+| ShelbyNext | **Export People to CSV** gamit ang **Full** field option, at giving gamit ang **User Id**. |
+| Subsplash | **Transactions** mula sa **Giving**. Idinadagdag ang mga nagbibigay mula sa file na ito. |
+| TouchPoint | Ang karaniwang Excel export para sa people, kasama ang **PeopleId** at **FamilyId**, at mga detalye ng donor o contributions. |
+| ChurchTrac, Rock RMS, Shelby v5, Church Windows, PowerChurch, at iba pa | Isang people spreadsheet, gamit ang **Custom CSV / Excel**. Hindi kasama sa ChurchTrac ang mga pangalan ng column, kaya magdagdag muna ng header row. |
+
+Itinutugma ang mga gift sa mga tao ayon sa ID, o ayon sa pangalan at email kapag walang ID. Idinadagdag ang donor na may pangalan na wala sa people file. Nilalaktawan ang mga bayad na failed, voided, at refunded. Nakalista sa preview ang lahat ng nilaktawan.
+
+:::warning
+Hinahayaan ka ng mga platform na ito na piliin kung aling mga column ang ie-export, at maaari itong baguhin anumang oras. Ihambing ang bilang ng tao at ang **Giving summary** sa preview sa dati mong sistema bago ka mag-transfer.
 :::
-
----
-
-## Paghahanda ng CCB o Pushpay Export {#preparing-a-ccb-or-pushpay-export}
-
-1. Sa Church Community Builder o Pushpay, i-export ang iyong datos na **People** bilang CSV file. Maaari ka ring mag-export ng hiwalay na giving/contributions file.
-2. Awtomatikong tutukuyin ng tool kung ang file ay naglalaman ng datos ng tao o giving batay sa mga pangalan ng column.
-3. I-upload ang file gamit ang opsyong **CCB / Pushpay CSV** sa Hakbang 1.
 
 ---
 

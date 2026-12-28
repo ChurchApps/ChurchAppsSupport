@@ -15,12 +15,12 @@ Il codice condiviso di ChurchApps viene pubblicato su npm sotto lo scope `@churc
 
 | Pacchetto | Descrizione | Usato da |
 |---------|-------------|---------|
-| [`@churchapps/helpers`](./helpers.md) | Livello di base: funzioni di supporto senza dipendenze dal framework e le interfacce TypeScript condivise che formano il contratto dati tra le applicazioni | Tutti i progetti |
-| [`@churchapps/apihelper`](./api-helper.md) | Utilità Express lato server: autenticazione, controller di base, accesso al database, integrazioni AWS ed email | Tutte le API |
+| [`@churchapps/helpers`](./helpers.md) | Livello di base: funzioni di supporto senza dipendenze dal framework e le interfacce TypeScript condivise che formano il contratto dati tra le applicazioni | Tutti i progetti tranne LessonsApi |
+| [`@churchapps/apihelper`](./api-helper.md) | Utilità Express lato server: autenticazione, controller di base, accesso al database, integrazioni AWS ed email | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | Componenti React condivisi e moduli funzionali (login, donazioni, moduli, markdown, sito web) | Tutte le app web |
 | `@churchapps/content-providers` | Astrazione sui provider di contenuti di terze parti (Lessons.church, Planning Center, Dropbox e altri) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Toolkit per costruire integrazioni con B1.church: verifica dei webhook, client REST tipizzato, helper OAuth | Sviluppatori di integrazioni esterne |
-| `@churchapps/texting` | Astrazione sui provider SMS (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | Astrazione sui provider SMS (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 La direzione delle dipendenze è rigorosamente verso il basso: le app dipendono da `apihelper` e `apphelper`, che dichiarano `@churchapps/helpers` come **dipendenza peer** in modo che ciascuna app risolva esattamente una copia del pacchetto.
 

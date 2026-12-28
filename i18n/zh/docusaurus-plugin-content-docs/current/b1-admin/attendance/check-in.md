@@ -17,7 +17,7 @@ B1 Admin 支持通过配套的 **B1 Checkin** 应用在聚会时进行自助签�
 
 - 你的堂区、聚会时间和小组必须已在[考勤设置](setup.md)中配置完成。
 - 你需要在数据库中有[人员](../people/adding-people.md)，并设置好[家庭](../people/adding-people.md#managing-households)，以便家人可以一起签到。
-- 你需要一台平板电脑，另外可选配 Brother 或 Zebra 标签打印机（参见下方的[硬件推荐](#recommended-hardware)）。
+- 你需要一台平板电脑，另外可选配网络标签打印机（参见下方的[硬件推荐](#recommended-hardware)）。
 
 </div>
 
@@ -68,7 +68,7 @@ B1 Checkin 应用与你的 B1 Admin 考勤设置相连接。成员签到时，�
 - **大屏型：** Samsung Galaxy Tab A8 10.5"
 - **经济型：** Amazon Fire HD 10
 
-**打印机**——签到会在与平板连接同一 Wi-Fi 网络的 Brother QL 和 Zebra 标签打印机上打印姓名牌。推荐的 Brother 型号：
+**打印机**——签到会在与平板连接同一 Wi-Fi 网络的 Brother QL 和 Zebra 标签打印机上打印姓名牌。只要您[输入其 IP 地址](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address)，其他支持 ZPL 或 TSPL 的网络标签打印机以及 80 mm ESC/POS 收据打印机也可以使用。推荐的 Brother 型号：
 
 - **最佳：** Brother QL-1110NWB（支持通过 WiFi 连接多台平板）
 - **良好：** Brother QL-810W（支持通过 WiFi 连接多台平板）
@@ -77,7 +77,7 @@ B1 Checkin 应用与你的 B1 Admin 考勤设置相连接。成员签到时，�
 **标签纸：** Brother DK-1201（1-1/7" x 3-1/2"）
 
 :::warning
-B1 Checkin 应用仅通过 Wi-Fi 查找打印机，不使用蓝牙和 USB 连接；除 Brother QL 和 Zebra 以外的品牌无法打印姓名牌。有关发现打印机、测试打印和诊断日志，请参阅[打印机设置](../../b1-checkin/getting-started/printer-setup.md)；有关签到亭显示的徽标、颜色、待机屏幕和语言，请参阅[签到亭显示](../../b1-checkin/getting-started/kiosk-display.md)。
+B1 Checkin 应用仅通过网络打印；不使用蓝牙和 USB 连接。有关发现打印机、测试打印和诊断日志，请参阅[打印机设置](../../b1-checkin/getting-started/printer-setup.md)；有关签到亭显示的徽标、颜色、待机屏幕和语言，请参阅[签到亭显示](../../b1-checkin/getting-started/kiosk-display.md)。
 :::
 
 :::info

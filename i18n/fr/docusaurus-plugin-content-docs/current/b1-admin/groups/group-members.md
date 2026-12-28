@@ -131,6 +131,8 @@ Une fois que votre église a connecté un [fournisseur de messagerie texte](../s
 4. Saisissez ou modifiez votre message. Pour le personnaliser, cliquez sur une pastille de champ sous la zone de message -- **Prénom**, **Nom**, **Nom d'affichage**, **Nom de l'église** ou **Nom du groupe** -- pour l'insérer à l'emplacement du curseur. Chaque champ est remplacé par les renseignements propres au destinataire lors de l'envoi du texto ; **Nom du groupe** devient le nom du groupe.
 5. Cliquez sur **Envoyer**.
 
+Si votre église envoie des textos via WhatsApp, vous pouvez aussi choisir un **modèle WhatsApp** approuvé et remplir ses champs. Voir [Envoi de messages WhatsApp](../settings/whatsapp.md#sending-messages).
+
 Voir [Personnaliser les textos avec des champs de fusion](../settings/church-settings.md#personalizing-texts-with-merge-fields) pour plus de détails.
 
 ## Exporter les données du groupe {#exporting-group-data}

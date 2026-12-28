@@ -75,6 +75,7 @@ L'écran d'accueil indique ce qu'il fait : **Initialisation...**, **Recherche de
    - Vérifiez que l'imprimante est sous tension et sur le **même réseau Wi-Fi** que la tablette. La borne imprime par le réseau, et non par USB ou Bluetooth.
    - Touchez **Rechercher à nouveau**. Si l'imprimante n'est pas trouvée, [saisissez-la par son adresse IP](./printer-setup.md#entering-a-printer-by-ip-address). Les imprimantes qui reçoivent une nouvelle adresse du routeur à chaque mise sous tension cesseront d'imprimer jusqu'à ce que vous les sélectionniez à nouveau ; donnez donc à l'imprimante une adresse réservée.
    - Les imprimantes Brother QL n'impriment que lorsque le rouleau chargé correspond au format d'étiquette, **DK-1201 (1,1" x 3,5")**. Un mauvais rouleau échoue silencieusement.
+   - Si une imprimante ZPL, TSPL ou ESC/POS imprime des lignes de code, rien, ou une étiquette de la mauvaise taille, choisissez un autre langage ou une autre résolution. Voir [Saisir une imprimante par adresse IP](./printer-setup.md#entering-a-printer-by-ip-address).
    - Après avoir modifié la sélection, touchez **Enregistrer et redémarrer**.
 4. Développez **Diagnostic** au bas des paramètres de l'imprimante pour voir le journal de l'imprimante. Il enregistre chaque tâche d'impression, le nombre d'étiquettes produites et toute erreur renvoyée par le pilote de l'imprimante. Touchez **Partager** pour envoyer le journal à votre contact de support, ou **Effacer** pour repartir de zéro.
 

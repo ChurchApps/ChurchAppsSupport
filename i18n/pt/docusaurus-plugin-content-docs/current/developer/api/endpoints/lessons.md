@@ -358,8 +358,8 @@ Caminho base: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Obtém uma das variantes da igreja pelo ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | As variantes da igreja de cada recurso de um item de conteúdo, ordenadas por `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | As variantes da igreja de um recurso, ordenadas por `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Manutenção. Inicia uma transcodificação WEBM para cada recurso, em qualquer igreja, que tenha uma variante MP4 e ainda não tenha uma variante `WEBM`. Retorna `{}` |
-| POST | `/` | JWT | Lessons.Edit | Cria ou atualiza variantes (lote). Cada item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 se `resourceId` não for da igreja. Marca o pacote para compactação e inicia uma transcodificação WEBM quando o recurso tem um MP4 e não tem uma variante `WEBM` |
+| GET | `/createWebms` | JWT | Lessons.Edit | Manutenção. Não faz nada agora: a AWS encerrou o serviço de transcodificação que usava em 13 de novembro de 2025, então nenhuma nova cópia WEBM é criada e os vídeos são reproduzidos pelo MP4. Retorna `{}` |
+| POST | `/` | JWT | Lessons.Edit | Cria ou atualiza variantes (lote). Cada item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 se `resourceId` não for da igreja. Marca o pacote para compactação |
 | DELETE | `/:id` | JWT | Lessons.Edit | Exclui uma variante e seu arquivo armazenado, e marca o pacote para compactação. Retorna `{}` |
 
 ## Assets

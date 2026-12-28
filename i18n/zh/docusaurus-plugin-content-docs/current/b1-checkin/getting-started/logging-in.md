@@ -71,9 +71,32 @@ description: "使用 ChurchApps 帐户登录 B1 Church Checkin 自助签到应�
 由于签到终端会自动登录，您只需在初始设置时输入一次凭据。之后只要开启平板电源，即可直接使用。
 :::
 
+## 使用您自己的 B1 服务器 {#using-your-own-b1-server}
+
+除非您的教会[运行自有 B1 服务器](../../developer/deployment/docker.md)，否则请跳过本节。除非您进行更改，否则应用会连接到标准的 ChurchApps 服务器。
+
+1. 在登录界面上，点击登录卡片下方的 **Server**。若平板电脑已登录，请打开[管理员设置](./admin-settings.md)并点击 **Server**。
+2. 输入您的 **Server address**（服务器地址），例如 `https://church.example.org/api`。它必须是平板电脑信任证书的 `https://` 地址。您可以省略 `https://`；若您只输入网站地址，应用还会尝试在其末尾加上 `/api`。
+3. 点击 **Connect**。应用会检查该地址上是否有 B1 服务器响应。
+4. 若平板电脑已登录或仍设有 PIN，**Change servers?** 窗口会提示：*This station will sign out and clear its PIN and waiting lists.*（此站点将退出登录，并清除其 PIN 和等候名单。）点击 **Change server** 以继续。
+5. 使用您自己服务器上的账户登录。
+
+正在使用的地址会显示在登录界面的 **Server** 旁边。若要返回，请打开同一界面并点击 **Use the standard server**（使用标准服务器）。
+
+| 消息 | 应采取的操作 |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | 地址无效或以 `http://` 开头。 |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | 无人响应。请检查地址、服务器以及平板电脑的 Wi-Fi。 |
+| **That address answered, but it isn't a B1 server.** | 该地址有响应，但不是 B1 服务器。网站响应了，但并非 B1 API。请包含 API 的路径，通常为 `/api`。 |
+
+:::info
+- 使用自有服务器地址的平板电脑不会显示[访客报名二维码](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code)，因为应用不知道您会员网站的地址。志愿者仍可在签到亭上[添加访客](../check-in/adding-guests.md)。
+- 如果您看不到 **Server**，请从应用商店更新 B1 Church Checkin。
+:::
+
 ## 管理员设置
 
-管理员设置隐藏在页眉标志之后：快速连续点击**教会标志七次**，若已设置终端 PIN，则请输入该 PIN。在这里，您可以选择站点模式（自助签到、协助签到或签出）、更改服务或打印机、运行站点诊断、更改 PIN 码、选择扫描器摄像头、从扫描器开始、将平板注册为受管站点，或退出登录。每个选项的说明请参见[管理员设置与终端 PIN](./admin-settings.md)。
+管理员设置隐藏在页眉标志之后：快速连续点击**教会标志七次**，若已设置终端 PIN，则请输入该 PIN。在这里，您可以选择站点模式（自助签到、协助签到或签出）、更改服务或打印机、运行站点诊断、更改 PIN 码、选择扫描器摄像头、从扫描器开始、将平板注册为受管站点、更改服务器，或退出登录。每个选项的说明请参见[管理员设置与终端 PIN](./admin-settings.md)。
 
 :::warning
 退出登录会清除已保存的登录信息、教会选择以及终端 PIN。若要再次使用签到终端，您需要重新输入邮箱和密码。请仅在需要切换账户或重新配置签到终端时退出登录。

@@ -55,7 +55,7 @@ B1 会为该人员创建一个新家庭，并以其姓氏命名。
 
 如果你修改了与他人共享同一家庭的成员的地址或家庭电话，B1 会询问是否将新值应用于整个家庭。对话框标题会根据更改的内容显示为 **Update Address**、**Update Home Phone** 或 **Update Address and Home Phone**。点击 **Yes** 可将其复制给家庭中的所有人，点击 **No** 则只更改该人员。你未修改的电话号码会保持原样，因此编辑其他字段时不会改变其格式。档案中所有电话号码都会以统一的样式显示：美国号码显示为 (555) 123-4567，其他号码则显示国家代码，后接一个空格。如果你的教会在[地区设置](../settings/church-settings.md#region-date-and-phone-format)中使用 **Local (as typed)** 电话格式，则号码会完全按照存储时的样子显示。
 
-表单还包含 **Delete** 按钮（用于删除该人员），以及用于导出或匿名化该人员数据的 **Data Management** 部分（参见[数据安全](../settings/data-security.md#using-the-data-management-tools)）。
+表单还包含 **Delete** 按钮（用于删除该人员），以及仅对 **Domain Admins** 显示的 **Data Management** 部分，用于导出或匿名化该人员数据（参见[数据安全](../settings/data-security.md#using-the-data-management-tools)）。
 
 档案左侧显示该人员的照片、姓名、年龄、性别、婚姻状况、校区、会籍状态、联系方式、任何[自定义字段](../settings/custom-fields.md)的值，以及其所属家庭。姓名下方的标签会显示该人员是否 **Has login**（拥有 B1 账户）、是否 **Hidden from directory**（在通讯录中隐藏）、是否 **Opted out of texts**（已退订短信）、是否 **Private messages off**（已关闭私人消息），或是否带有名牌备注。**Opted out of texts** 表示该人员曾回复 STOP 退订教会发送的短信；这与在通讯录中隐藏该人员是两回事，只有该人员回复 START 才会取消此状态。如果发送到该人员当前邮箱的最后一封邮件被退回，其电子邮件旁会出现一个小警告图标；将鼠标悬停其上即可读到“The last email to this address bounced.”（只有有权查看或编辑人员的员工才能看到此图标。）在家庭区域中，会籍状态为 **Inactive** 或 **Deceased** 的成员，其状态会显示在照片下方。在家庭上方，**Added** 显示记录的创建日期（仅适用于 2026 年 10 月下旬之后添加的人员）。点击照片即可更换。家庭下方是 **Edit**、**Email** 和 **Text** 按钮（见下文），以及其他几个操作：**Workflow**（将该人员添加到[工作流](../serving/workflows.md)）、**Merge**（参见[合并重复记录](#merging-duplicate-records)）、**Export**（导出其详细信息和表单回答的 CSV 文件），以及 **Export Data**（B1 所保存的关于其全部信息的 JSON 副本）。关于这两种导出方式，请参阅[导出单个人员的记录](./exporting-data.md#exporting-one-persons-record)。如果该人员属于某个家庭，则会显示 **Pickup** 部分，列出被允许在[签到](../attendance/checkin-safety.md#trusted-and-not-authorized-pickup-people)时接走儿童的人员。
 

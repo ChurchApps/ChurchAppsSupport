@@ -21,7 +21,7 @@ Il pacchetto `@churchapps/helpers` fornisce le utilità di base usate da tutti i
 
 ## Chi lo utilizza
 
-Ogni API di ChurchApps (l'Api principale, AskApi e LessonsApi) e ogni frontend web (B1Admin, B1App, B1Transfer, LessonsApp) dipende direttamente da questo pacchetto. I frontend ricevono anche molte delle sue esportazioni (`ApiHelper`, `DateHelper`, `UserHelper` e altre interfacce) riesportate tramite [`@churchapps/apphelper`](./app-helper.md). Gli altri pacchetti condivisi lo dichiarano come peer dependency, così ogni app risolve esattamente una copia.
+L'Api principale, AskApi e ogni frontend web (B1Admin, B1App, B1Transfer, LessonsApp) dipendono direttamente da questo pacchetto. LessonsApi no. I frontend ricevono anche molte delle sue esportazioni (`ApiHelper`, `DateHelper`, `UserHelper` e altre interfacce) riesportate tramite [`@churchapps/apphelper`](./app-helper.md). Gli altri pacchetti condivisi lo dichiarano come peer dependency, così ogni app risolve esattamente una copia.
 
 ## Configurazione per lo sviluppo locale
 
@@ -59,7 +59,7 @@ I rilasci passano attraverso i changeset invece che tramite aggiornamenti manual
 Le nuove interfacce condivise vanno in `helpers/src/interfaces/` e vengono riesportate tramite il barrel del pacchetto. Il catalogo dei tipi di elemento del website builder (`ElementTypes.ts` -- 35 tipi con i rispettivi schemi delle risposte) si trova anch'esso qui; è il contratto condiviso dai renderer di apphelper, dai moduli di modifica di B1Admin e dai prompt per la generazione con l'AI (vedi [Architettura del Website Builder](../architecture/website-builder.md)).
 
 :::warning
-Poiché questo pacchetto è usato da ogni progetto ChurchApps, le modifiche qui hanno un impatto ampio. Un rilascio di `helpers` aggiorna automaticamente `apihelper` e `apphelper` in modo che i loro intervalli di dipendenza restino aggiornati. Prima di pubblicare, testa con un portal Yarn in almeno un'API e un'app web che lo utilizzano.
+Poiché questo pacchetto è usato quasi da ogni progetto ChurchApps, le modifiche qui hanno un impatto ampio. Un rilascio di `helpers` aggiorna automaticamente `apihelper` e `apphelper` in modo che i loro intervalli di dipendenza restino aggiornati. Prima di pubblicare, testa con un portal Yarn in almeno un'API e un'app web che lo utilizzano.
 :::
 
 ## Articoli correlati

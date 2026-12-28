@@ -107,7 +107,16 @@ Gestiona el flujo de donación de cara al público, incluidos los cargos, las su
 | POST | `/captcha-verify` | Public | — | Verifica un token de reCAPTCHA. Cuerpo: `{ token, churchId? }`. Una respuesta humana devuelve `{ response: "human", pass }`, donde `pass` es un pase firmado de donación para invitados válido por 10 minutos (y solo para `churchId` cuando se envía uno) |
 | POST | `/register-domain` | Public | — | Registra un dominio del sitio web en la pasarela Stripe de la iglesia como dominio de método de pago, lo que los pagos con monedero digital, como Apple Pay, necesitan en ese host. Cuerpo: `{ churchId, domain }`. El dominio debe ser el subdominio `b1.church` de la iglesia o un dominio personalizado que le pertenezca; de lo contrario, `400`. Devuelve `{ registered: true, created }`, o `{ registered: false, reason }` con `reason` `local` (localhost) o `unsupported`. Una llamada repetida para la misma iglesia y dominio dentro de una hora devuelve `{ registered: true, created: false }` sin contactar a la pasarela. `404` cuando la iglesia no tiene pasarela Stripe; `502` cuando falla la llamada a la pasarela |
 
-Cuando la API se ejecuta con `CAPTCHA_ENFORCE=true`, las llamadas de invitados (no autenticados) a `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` y `/giving/paymentmethods/ach-setup-intent-anon` (y a las llamadas `POST /content/registrations/register` de invitados con precio) deben incluir ese `captchaPass` en el cuerpo; de lo contrario, devuelven 403 `Captcha verification required`. El pase puede reutilizarse hasta que venza, porque el flujo de invitados de Stripe hace dos llamadas (agregar tarjeta y luego cargar). Las llamadas con sesión iniciada no se ven afectadas. `CAPTCHA_ENFORCE` tiene como valor predeterminado `false`; los formularios de donación para invitados de `@churchapps/apphelper` envían el pase automáticamente.
+Quien llama que no ha iniciado sesión, o cuyo inicio de sesión todavía no pertenece a una iglesia, es un **invitado** en las rutas de dinero.
+
+Cuando la API se ejecuta con `CAPTCHA_ENFORCE=true`, las llamadas de invitados a `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` y `/giving/paymentmethods/ach-setup-intent-anon` (y a las llamadas `POST /content/registrations/register` de invitados con precio) deben incluir ese `captchaPass` en el cuerpo; de lo contrario, devuelven 403 `Captcha verification required`. El pase puede reutilizarse hasta que venza, porque el flujo de invitados de Stripe hace dos llamadas (agregar tarjeta y luego cargar). Las llamadas de miembros de la iglesia con sesión iniciada no se ven afectadas. `CAPTCHA_ENFORCE` tiene como valor predeterminado `false`; los formularios de donación para invitados de `@churchapps/apphelper` envían el pase automáticamente.
+
+Esas rutas de `/giving` también devuelven `429` después de demasiados intentos en una hora. Quienes tienen Donations.Edit están exentos, salvo en `create-order`. `ach-setup-intent-anon` siempre cuenta como un intento de invitado.
+
+| Quien llama | Intentos por hora | Pagos rechazados por hora |
+|---|---|---|
+| Invitado | 60 por dirección IP, y 600 intentos de invitado para toda la iglesia | 15 por dirección IP |
+| Miembro con sesión iniciada | 200 por inicio de sesión | 15 por inicio de sesión |
 
 ### Ejemplo: procesar un cargo de donación
 

@@ -50,6 +50,7 @@ description: "B1 Admin의 설정을 둘러보세요. 교회 정보, 브랜딩, �
 ## 다음 단계 {#next-steps}
 
 - [교회 설정](./church-settings.md) -- 교회 정보와 브랜딩 구성
+- [WhatsApp 문자 보내기](./whatsapp.md) -- 교회의 문자를 WhatsApp으로 보냅니다
 - [캠퍼스](./campuses.md) -- 여러 장소를 운영하는 교회를 위한 위치 추가
 - [사용자 지정](./customizations.md) -- JSON 팩으로 B1 Admin 화면에 필드, 카드, 버튼, 열을 추가
 - [역할 및 권한](./roles-permissions.md) -- 사용자 역할과 접근 제어 설정

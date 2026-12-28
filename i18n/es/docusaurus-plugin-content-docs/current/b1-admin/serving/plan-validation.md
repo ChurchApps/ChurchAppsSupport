@@ -17,7 +17,7 @@ B1 Admin revisa automáticamente sus planes antes del domingo en busca de proble
 - Cree un [plan de servicio](./plans.md) y asigne voluntarios a los puestos
 - Agregue [horarios de servicio](./plans.md) al plan para que la detección de conflictos pueda revisar los solapamientos
 - Asegúrese de que los voluntarios tengan [instalada la aplicación B1](../../b1-church/getting-started/installing-pwa.md) para recibir notificaciones push
-- Para enviar notificaciones, necesita poder editar el plan: que su rol tenga el permiso **Plans** > **Edit** (consulte [Roles y permisos](../settings/roles-permissions.md)), o que sea miembro del ministerio al que pertenece el plan
+- Para enviar notificaciones, necesita poder editar el plan: que su rol tenga el permiso **Plans** > **Edit** (consulte [Roles & Permissions](../settings/roles-permissions.md)), o que sea líder del ministerio al que pertenece el plan
 
 </div>
 

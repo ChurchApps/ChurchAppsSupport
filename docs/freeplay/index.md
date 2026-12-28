@@ -28,6 +28,7 @@ Our **<a href="/guides/freeplay-b1admin" target="_blank">full setup guide</a>** 
 - **Content providers** - Browse and download content from external sources like [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox, and OneDrive
 - **Announcements** - Loop a folder of slides from a connected provider -- see [Announcements](./content-providers/announcements.md)
 - **TV remote friendly** - Navigate the entire app with a standard TV remote using directional buttons and select
+- **29 languages** - FreePlay follows the TV's language setting -- see [Language](./getting-started/index.md#language)
 - **Collapsible sidebar** - A slim sidebar keeps navigation accessible without cluttering the screen
 
 ## How It Works

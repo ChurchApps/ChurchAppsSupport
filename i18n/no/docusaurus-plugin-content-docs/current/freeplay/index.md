@@ -28,6 +28,7 @@ Den **<a href="/guides/freeplay-b1admin" target="_blank">fullstendige oppsettsgu
 - **Innholdsleverandører** – bla gjennom og last ned innhold fra eksterne kilder som [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox og OneDrive
 - **Kunngjøringer** – loop en mappe med lysbilder fra en tilkoblet leverandør – se [Kunngjøringer](./content-providers/announcements.md)
 - **Vennlig for TV-fjernkontroll** – naviger i hele appen med en vanlig TV-fjernkontroll ved hjelp av retningsknapper og valg
+- **29 språk** - FreePlay følger TV-ens språkinnstilling -- se [Språk](./getting-started/index.md#language)
 - **Sammenleggbar sidefelt** – et smalt sidefelt holder navigasjonen tilgjengelig uten å rote til skjermen
 
 ## Hvordan det fungerer

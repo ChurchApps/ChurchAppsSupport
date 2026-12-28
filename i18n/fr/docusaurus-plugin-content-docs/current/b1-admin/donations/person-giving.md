@@ -84,7 +84,7 @@ Modifier, suspendre ou annuler le don récurrent de quelqu'un d'autre nécessite
 
 ## Gérer les moyens de paiement d'un donateur {#managing-a-donors-payment-methods}
 
-Cliquez sur **Moyens de paiement** pour ouvrir **Moyens de paiement**, la liste des cartes et comptes bancaires enregistrés du donateur avec leurs quatre derniers chiffres (« Aucun moyen de paiement enregistré. » s'il n'y en a aucun). La liste n'apparaît que lorsque votre fournisseur peut enregistrer des moyens de paiement (Stripe, Kingdom Funding ou Paystack) ; avec PayPal, la vue est vide.
+Cliquez sur **Payment methods** pour ouvrir **Payment Methods**, la liste des cartes et comptes bancaires enregistrés du donateur avec leurs quatre derniers chiffres (« Aucun moyen de paiement enregistré. » s'il n'y en a aucun). La liste n'apparaît que lorsque votre fournisseur peut enregistrer des moyens de paiement (Stripe, Kingdom Funding ou Paystack) ; avec PayPal et PawaPay, la vue est vide.
 
 - Cliquez sur le bouton **+** et choisissez **Ajouter une carte** ou **Ajouter un compte bancaire** (les comptes bancaires sont proposés pour Stripe et Kingdom Funding). Saisissez les détails dans le formulaire qui s'ouvre, puis enregistrez.
 - Un compte bancaire ajouté sans vérification instantanée affiche un lien **Vérifier le compte** jusqu'à ce que les montants des micro-dépôts du donateur aient été saisis.

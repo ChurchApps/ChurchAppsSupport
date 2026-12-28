@@ -29,7 +29,7 @@ Planoversikten gir deg et fugleperspektiv på alle frivillige oppdrag over flere
 Oversikten gjelder plantypen du åpnet den fra. Klikk på plantypens navn øverst i oversikten for å gå tilbake til planlisten.
 
 :::info
-Alle som kan åpne plantypen, kan lese rutenettet, men redigeringsverktøyene i oversikten -- å klikke på en celle for å tildele, **Planlegg automatisk**, **Send e-post til frivillige** og **Send tekstmelding til frivillige** -- krever tillatelsen **Planer: Rediger** (se [Roller og tillatelser](../settings/roles-permissions.md)). Medlemmer av tjenesteområdet som administrerer planer uten den tillatelsen, ser oversikten skrivebeskyttet og tildeler i stedet fra tjenestelagssiden til planen. **Eksporter CSV** fungerer for alle som kan se rutenettet.
+Alle som kan åpne plantypen, kan lese rutenettet, men redigeringsverktøyene i oversikten -- å klikke på en celle for å tildele, **Planlegg automatisk**, **Send e-post til frivillige** og **Send tekstmelding til frivillige** -- krever tillatelsen **Planer: Rediger** (se [Roller og tillatelser](../settings/roles-permissions.md)). Tjenesteledere som administrerer planer uten den tillatelsen, ser oversikten skrivebeskyttet og tildeler i stedet fra tjenestelagssiden til planen. **Eksporter CSV** fungerer for alle som kan se rutenettet.
 :::
 
 ## Lese oversiktsrutenettet {#reading-the-overview-grid}

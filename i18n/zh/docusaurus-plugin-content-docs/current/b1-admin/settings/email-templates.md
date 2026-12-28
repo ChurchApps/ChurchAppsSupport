@@ -72,7 +72,7 @@ description: "在 B1 Admin 中设置电子邮件和短信模板，包括合并�
 - 它们也会显示在工作流 [Send Text](../serving/workflows.md#sending-a-text) 操作的 **Start from a template**（从模板开始）列表中。
 - 它们不会出现在电子邮件模板选择器中，包括工作流的 **Send Email**（发送电子邮件）操作。
 
-发送短信需要已连接[短信服务商](./church-settings.md#texting)。
+发送短信需要已连接[短信服务商](./church-settings.md#texting)。如果您的服务商是 WhatsApp，这些并非 Meta 批准的模板：此处的短信模板会以一行文本、最多 900 个字符的形式，包含在您的通用公告中发出。请参阅 [WhatsApp 短信](./whatsapp.md#sending-messages)。
 
 ## 预览模板 {#previewing-a-template}
 

@@ -358,8 +358,8 @@ GET https://api.lessons.church/lessons/public/tree
 | GET | `/:id` | JWT | Lessons.Edit | 根据 ID 获取教会的某个变体 |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | 教会某一内容项上每个资源的变体，按 `name` 排序 |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | 教会某资源的变体，按 `name` 排序 |
-| GET | `/createWebms` | JWT | Lessons.Edit | 维护操作。为任意教会中每个拥有 MP4 变体但尚无 `WEBM` 变体的资源启动 WEBM 转码。返回 `{}` |
-| POST | `/` | JWT | Lessons.Edit | 创建或更新变体（批量）。每项：`{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`。若 `resourceId` 不属于该教会，返回 404。将资源包标记为待打包 zip；若资源有 MP4 而没有 `WEBM` 变体，则启动 WEBM 转码 |
+| GET | `/createWebms` | JWT | Lessons.Edit | 维护操作。目前不执行任何操作：AWS 已于 2025 年 11 月 13 日停止其所使用的转码服务，因此不再生成新的 WEBM 副本，视频将从 MP4 播放。返回 `{}` |
+| POST | `/` | JWT | Lessons.Edit | 创建或更新变体（批量）。每项：`{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`。若 `resourceId` 不属于该教会，返回 404。将资源包标记为待打包 zip |
 | DELETE | `/:id` | JWT | Lessons.Edit | 删除变体及其已存储的文件，并将资源包标记为待打包 zip。返回 `{}` |
 
 ## 素材

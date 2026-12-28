@@ -1,13 +1,13 @@
 ---
 title: "Oppsett av nettgivning"
-description: "Koble Stripe, Kingdom Funding eller Paystack til B1 Admin, slik at medlemmene kan gi på nett via B1.church-nettstedet ditt, og gavene synkroniseres til postene dine."
+description: "Koble Stripe, Kingdom Funding, Paystack eller PawaPay til B1 Admin, slik at medlemmene kan gi på nett via B1.church-nettstedet ditt, og gavene synkroniseres til postene dine."
 ---
 
 # Oppsett av nettgivning
 
 <div class="article-intro">
 
-B1 Admin integreres med **Stripe**, **Kingdom Funding** og **Paystack** (for menigheter i Afrika), slik at medlemmene kan gi på nett via B1.church-nettstedet ditt. Når det er konfigurert, vises nettgaver automatisk i giverregistrene dine sammen med gaver som er registrert manuelt, og alt holdes i ett system.
+B1 Admin integreres med **Stripe**, **Kingdom Funding**, **Paystack** (for menigheter i Afrika) og **PawaPay** (mobilpenger i Afrika), slik at medlemmene kan gi på nett via B1.church-nettstedet ditt. Når det er konfigurert, vises nettgaver automatisk i giverregistrene dine sammen med gaver som er registrert manuelt, og alt holdes i ett system.
 
 </div>
 
@@ -193,6 +193,27 @@ Givere fullfører betalingen i et sikkert Paystack-vindu, og kan velge kort, mob
 - **Gjentakende gaver** krever et kort; mobilpenger kan ikke belastes automatisk igjen, så Paystack tillater bare engangsgaver med mobilpenger.
 - Gjentakende gaver via Paystack kan kanselleres fra B1, men ikke settes på pause eller redigeres -- kanseller og opprett en ny for å endre beløpet.
 - Standardene for **Processing Fee** speiler Paystacks lokale kortsatser for valutaen din; endre dem hvis dine avtalte satser er annerledes.
+
+## Oppsett av PawaPay (mobilpenger) {#pawapay}
+
+[PawaPay](https://pawapay.io) tar imot **mobilpenger** i rundt 20 afrikanske land gjennom én konto, blant annet M-Pesa, MTN MoMo, Airtel Money, Orange Money og Wave. Givere skriver inn telefonnummeret sitt på gavesiden din og godkjenner gaven med PIN-koden til mobilpengene sine. Det trengs verken kort eller bankkonto. Hvilke nettverk du kan bruke, avhenger av hva PawaPay har slått på for kontoen din.
+
+1. Opprett en konto hos [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup). Du starter i testdashbordet deres (sandboksen); livedashbordet åpnes når PawaPay har godkjent menigheten din.
+2. I B1 Admin går du til **Settings**, åpner **Giving**-delen og klikker på redigering. Sett **Provider** til **PawaPay**, og kopier **webhook-URL**-en som vises under den.
+3. I PawaPay-dashbordet åpner du **System Configuration → Callback URLs** og limer inn adressen for både **deposits** og **refunds**. PawaPay krever dette før de lar deg opprette et token.
+4. Fortsatt i **System Configuration** åpner du **API Tokens**, lager et token og kopierer det. PawaPay viser det bare én gang.
+5. Tilbake i B1 Admin limer du det inn i **API Token**, setter **Mode** til samme dashbord som det kommer fra (**Test (sandbox)** eller **Live**), og velger **Currency**.
+6. Legg inn PawaPay-satsene dine under **Fees & Statements** hvis du vil at givere skal kunne dekke avgiften.
+7. Lagre. B1 sjekker tokenet hos PawaPay og gir deg beskjed hvis det ikke godtas, eller hvis kontoen din ikke kan motta valutaen du valgte.
+
+Merknader:
+
+- **Gå live** krever et nytt token fra livedashbordet, med callback-URL-ene satt der også. Endre **Mode** til **Live** og lim inn det nye tokenet.
+- **Gjentakende gaver** er ikke tilgjengelige, fordi hver betaling med mobilpenger må godkjennes på giverens telefon.
+- **Én valuta om gangen.** Givere ser nettverkene som tar imot valutaen du valgte.
+- Noen nettverk godtar bare hele beløp, og hvert av dem har sin egen minste og største betaling. Gaveskjemaet informerer giveren om dette.
+- La **only accept signed requests** være av i PawaPay. B1 signerer ikke forespørslene sine og vil nekte å lagre hvis den er på.
+- **Refusjoner** startet i B1 kan ta litt tid. Hvis PawaPay fortsatt sender pengene tilbake, endres gaven til **Refunded** når PawaPay bekrefter det.
 
 ## Neste steg
 

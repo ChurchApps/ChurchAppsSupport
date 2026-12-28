@@ -27,7 +27,7 @@ Ouvrez le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), cli
 
 ### Fournisseur {#provider}
 
-L'entreprise qui traite vos dons en ligne : **Aucun**, **Stripe**, **Kingdom Funding** ou **Paystack**. **PayPal** n'apparaît que si votre église y était déjà connectée ; il n'est pas proposé pour les nouvelles configurations. Le choix d'un fournisseur affiche sa phrase de configuration avec un lien vers son tableau de bord et les champs clés ci-dessous.
+L'entreprise qui traite vos dons en ligne : **Aucun**, **Stripe**, **Kingdom Funding**, **Paystack**, ou **PawaPay** (argent mobile). **PayPal** n'apparaît que si votre église y était déjà connectée ; il n'est pas proposé pour les nouvelles configurations. Le choix d'un fournisseur affiche sa phrase de configuration avec un lien vers son tableau de bord et les champs clés ci-dessous.
 
 Choisissez **Aucun** pour désactiver les dons en ligne. B1 supprime la passerelle enregistrée (clés comprises), et la page publique de dons cesse d'accepter des dons. Vos dons enregistrés ne sont pas touchés, et vous pouvez toujours choisir une **Devise** pour les dons que vous saisissez à la main.
 
@@ -40,11 +40,12 @@ Les champs dépendent du fournisseur :
 | Stripe | **Clé publique**, **Clé secrète** |
 | Kingdom Funding | **Clé de tokenisation**, **Clé source**, **Clé de webhook** |
 | Paystack | **Clé publique**, **Clé secrète** |
+| PawaPay | **Mode** (**Live** ou **Test (sandbox)**), **API Token** |
 | PayPal (églises existantes) | **ID client**, **Secret client** |
 
 Les champs secrets ne sont plus jamais affichés après l'enregistrement ; ils apparaissent sous la forme `********`. Laissez un champ secret vide pour conserver la valeur enregistrée, ou collez une nouvelle clé pour la remplacer. La première fois que vous choisissez un fournisseur, et chaque fois que vous passez d'un fournisseur à un autre, la clé secrète est obligatoire, et B1 refuse d'enregistrer avec le message « Veuillez saisir la clé secrète/privée de ce fournisseur avant d'enregistrer. »
 
-Pour Kingdom Funding et Paystack, une **URL de webhook** s'affiche sous la phrase du fournisseur, avec un bouton de copie ; collez-la dans le tableau de bord de votre fournisseur pour que B1 soit informé des paiements effectués et récurrents. Si la **Clé de webhook** Kingdom Funding est absente, un avertissement indique que les mises à jour de paiement sont rejetées : saisissez la clé et enregistrez, puis utilisez **Importer les dons manquants** pour récupérer les dons dont B1 n'a pas été informé. Stripe ne demande aucune étape manuelle de webhook : B1 enregistre son propre webhook auprès de Stripe à l'enregistrement, ce qui explique aussi qu'un nouvel enregistrement rafraîchit les événements que Stripe envoie (voir [Dons échoués](failed-gifts.md)).
+Pour Kingdom Funding, Paystack et PawaPay, une **URL de webhook** s'affiche sous la phrase du fournisseur, avec un bouton de copie ; collez-la dans le tableau de bord de votre fournisseur pour que B1 soit informé des paiements effectués et récurrents. Si la **Clé de webhook** Kingdom Funding est absente, un avertissement indique que les mises à jour de paiement sont rejetées : saisissez la clé et enregistrez, puis utilisez **Importer les dons manquants** pour récupérer les dons dont B1 n'a pas été informé. Stripe ne demande aucune étape manuelle de webhook : B1 enregistre son propre webhook auprès de Stripe à l'enregistrement, ce qui explique aussi qu'un nouvel enregistrement rafraîchit les événements que Stripe envoie (voir [Dons échoués](failed-gifts.md)).
 
 ### Interrupteur des frais de transaction {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Ces taux servent à calculer les frais affichés aux donateurs (et aux inscripti
 | Stripe, USD seulement | **Taux fixe [ ACH ]** (pourcentage), **Plafond [ ACH ]** (montant) | 0,8 et 5 |
 | PayPal | **Taux fixe [ PayPal ]**, **Frais de transaction [ PayPal ]** | 0,30 et 2,9 |
 | Kingdom Funding | **Taux fixe [ Kingdom Funding ]**, **Frais de transaction [ Kingdom Funding ]** | 0,30 et 2,9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Vide (aucun frais n'est proposé tant que vous n'avez pas saisi vos tarifs) |
 | Kingdom Funding, dons bancaires | **Taux forfaitaire [ Kingdom Funding ACH ]**, **Frais de transaction [ Kingdom Funding ACH ]** | Vide (les dons bancaires utilisent les taux carte de Kingdom Funding) |
 
 Les frais sur carte sont calculés de façon que votre église reçoive le don complet après la part prélevée par le processeur : `(gift + flat rate) / (1 − percent) − gift`. Pour un don de 100,00 par carte à 0,30 et 2,9 %, on demande 3,30 au donateur. Les frais ACH Stripe se calculent de la même façon à partir du pourcentage ACH (sans montant fixe), puis sont plafonnés au **Plafond** : un don bancaire de 100,00 à 0,8 % est facturé 0,81 au donateur. Si vous avez négocié des taux avec votre fournisseur, saisissez-les ici afin que le montant demandé aux donateurs corresponde à ce qui vous est facturé. Vider un champ rétablit la valeur par défaut.

@@ -88,11 +88,11 @@ description: "B1 Admin में बच्चों का चेक-इन स�
 
 कम से कम:
 - **एक iPad, Android, या Amazon Fire टैबलेट** -- [अनुशंसित टैबलेट](../attendance/check-in.md#recommended-hardware) देखें
-- **एक लेबल प्रिंटर जो आपके नेटवर्क से जुड़ता है** -- एक Brother QL मॉडल जैसे QL-1110NWB, या एक Zebra नेटवर्क लेबल प्रिंटर
-- **लेबल** -- Brother प्रिंटर के लिए Brother DK-1201 (1.1" x 3.5"), या Zebra के लिए 1.1" x 3.5" लेबल
+- **एक लेबल प्रिंटर जो आपके नेटवर्क से जुड़ता है** — एक Brother QL मॉडल जैसे QL-1110NWB, या एक Zebra नेटवर्क लेबल प्रिंटर। ZPL या TSPL समझने वाले अन्य नेटवर्क लेबल प्रिंटर भी काम करते हैं
+- **लेबल** — Brother प्रिंटर के लिए Brother DK-1201 (1.1" x 3.5"), या किसी भी अन्य लेबल प्रिंटर के लिए 1.1" x 3.5" लेबल
 
 :::warning
-B1 Checkin ऐप केवल टैबलेट के समान नेटवर्क पर मौजूद Brother QL और Zebra प्रिंटर पर प्रिंट करता है। केवल USB या केवल Bluetooth वाले प्रिंटर काम नहीं करेंगे। देखें [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)।
+B1 Checkin ऐप टैबलेट के समान नेटवर्क पर मौजूद केवल प्रिंटरों पर प्रिंट करता है। केवल USB या केवल Bluetooth वाले प्रिंटर काम नहीं करेंगे। देखें [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)।
 :::
 
 ## चरण 6: एक परीक्षण चेक-इन करें {#step-6-run-a-test-check-in}

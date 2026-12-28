@@ -27,7 +27,7 @@ Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu) (the 
 - Your ministries appear as tabs across the top. Click a tab to work in that ministry; its name becomes the page title.
 - If you are an admin, the **Mine** / **All** switch decides which tabs you see. **Mine** shows the ministries you belong to plus any ministry with no members yet; **All** shows every ministry. If you choose a ministry you are not a member of and switch back to **Mine**, the page tells you *"Your ministries are hidden because you're not a member. Choose "All" above to see them."*
 - When your church has more than six ministries, a **Find a ministry** box appears so you can filter the tabs by name.
-- The selected ministry shows three cards: **Plan Types** and **Serving Teams** side by side, and **Content Providers** underneath.
+- The selected ministry shows three cards: **Plan Types** and **Serving Teams** side by side, and **Content Providers** underneath. The **Content Providers** card is only shown to people with the **Plans Edit** permission.
 
 Staff who are not admins see only the ministries they belong to. Leaders of a ministry can create plan types and plans and manage the serving team for it without the Plans Edit permission. Its other members can view the plans but not change them.
 
@@ -43,7 +43,7 @@ You are added as a member of the new ministry automatically, so it appears under
 
 Click **Edit Ministry** at the top of the Serving page to open the ministry's group page. A ministry is a group with the *ministry* tag, so you manage it like any other group:
 
-- Add or remove the staff and volunteers who belong to it under **Members** (see [Group Members](../groups/group-members.md)). Members of a ministry can manage its plans in B1 Admin.
+- Add or remove the staff and volunteers who belong to it under **Members** (see [Group Members](../groups/group-members.md)). Members of a ministry can view its plans in B1 Admin, and its leaders can edit them. People can't join a ministry themselves on B1.church, whatever its **Enrollment** setting says.
 - Click the star (**Make Leader**) next to a member to mark them as a leader. Ministry leaders are who B1 notifies when a volunteer accepts or declines an assignment, when a scheduled lesson could not be trimmed as expected, and when [leader gap alerts](./plans.md#leader-gap-alerts) go out. A [Serving Assignment Confirmation](./workflows.md#serving-assignment-confirmations) call step with no default assignee also falls back to the ministry's leader.
 - Use the group's **Edit** button to rename the ministry or delete it.
 
@@ -113,7 +113,7 @@ The **Content Providers** card at the bottom of the ministry's Serving page conn
 | Add, edit, or delete a plan type; create and edit plans, positions, assignments, times, and the order of service | **Plans Edit** permission, or being a leader of the plan's ministry |
 | Record block-out dates for a volunteer on the team page | **Plans Edit** permission |
 | Use the Plans Overview's editing tools (assign from the grid, Auto-schedule, Email or Text Volunteers) | **Plans Edit** permission (ministry leaders and members without it see the grid read-only) |
-| Link or unlink a content provider | Access to the ministry's Serving page |
+| Link or unlink a content provider | **Plans Edit** permission |
 
 ## Related Articles
 

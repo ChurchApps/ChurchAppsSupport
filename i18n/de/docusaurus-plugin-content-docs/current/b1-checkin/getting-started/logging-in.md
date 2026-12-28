@@ -71,9 +71,32 @@ Ein Tablet, das [als verwaltete Station registriert](./admin-settings.md#registe
 Da sich der Kiosk automatisch anmeldet, müssen Sie Ihre Zugangsdaten nur einmal bei der Ersteinrichtung eingeben. Danach können Sie das Tablet einschalten und es ist sofort einsatzbereit.
 :::
 
+## Eigenen B1-Server verwenden {#using-your-own-b1-server}
+
+Überspringen Sie diesen Abschnitt, sofern Ihre Gemeinde nicht [einen eigenen B1-Server betreibt](../../developer/deployment/docker.md). Die App verbindet sich mit den Standardservern von ChurchApps, sofern Sie das nicht ändern.
+
+1. Tippen Sie auf dem Anmeldebildschirm unter der Anmeldekarte auf **Server**. Auf einem bereits angemeldeten Tablet öffnen Sie die [Admin-Einstellungen](./admin-settings.md) und tippen auf **Server**.
+2. Geben Sie Ihre **Server address** ein, zum Beispiel `https://church.example.org/api`. Sie muss eine `https://`-Adresse mit einem Zertifikat sein, dem das Tablet vertraut. Sie können `https://` weglassen; wenn Sie nur die Adresse Ihrer Website eingeben, versucht die App zusätzlich, sie mit `/api` am Ende zu verwenden.
+3. Tippen Sie auf **Connect**. Die App prüft, ob unter dieser Adresse ein B1-Server antwortet.
+4. Wenn das Tablet angemeldet war oder noch eine PIN hat, warnt ein Fenster **Change servers?**, dass *This station will sign out and clear its PIN and waiting lists.* Tippen Sie auf **Change server**, um fortzufahren.
+5. Melden Sie sich mit einem Konto auf Ihrem eigenen Server an.
+
+Die verwendete Adresse wird auf dem Anmeldebildschirm neben **Server** angezeigt. Um zurückzugehen, öffnen Sie denselben Bildschirm und tippen Sie auf **Use the standard server**.
+
+| Meldung | Was zu tun ist |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | Die Adresse ist ungültig oder beginnt mit `http://`. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | Es hat niemand geantwortet. Prüfen Sie die Adresse, den Server und das WLAN des Tablets. |
+| **That address answered, but it isn't a B1 server.** | Eine Website hat geantwortet, aber nicht die B1-API. Geben Sie den Pfad zur API an, meist `/api`. |
+
+:::info
+- Der [QR-Code zur Gästeregistrierung](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) wird auf einem Tablet mit einer eigenen Serveradresse nicht angezeigt, da die App die Adresse Ihrer Mitgliederseite nicht kennt. Ehrenamtliche können trotzdem am Kiosk [Gäste hinzufügen](../check-in/adding-guests.md).
+- Wenn Sie **Server** nicht sehen, aktualisieren Sie B1 Church Checkin über den App Store.
+:::
+
 ## Administratoreinstellungen
 
-Die Administratoreinstellungen sind hinter dem Kirchenlogo verborgen: Tippen Sie **siebenmal** schnell hintereinander auf das **Kirchenlogo** und geben Sie die Kiosk-PIN ein, falls eine festgelegt ist. Von dort aus können Sie den Stationsmodus wählen (Selbst-Check-in, Assistierter Check-in oder Auschecken), den Gottesdienst oder den Drucker ändern, Stationsdiagnosen ausführen, die PIN ändern, die Scanner-Kamera wählen, mit dem Scanner beginnen, das Tablet als verwaltete Station registrieren oder sich abmelden. Alle Optionen finden Sie unter [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md).
+Die Administratoreinstellungen sind hinter dem Kirchenlogo verborgen: Tippen Sie **siebenmal** schnell hintereinander auf das **Kirchenlogo** und geben Sie die Kiosk-PIN ein, falls eine festgelegt ist. Von dort aus können Sie den Stationsmodus wählen (Selbst-Check-in, Assistierter Check-in oder Auschecken), den Gottesdienst oder den Drucker ändern, Stationsdiagnosen ausführen, die PIN ändern, die Scanner-Kamera wählen, mit dem Scanner beginnen, das Tablet als verwaltete Station registrieren, den Server ändern oder sich abmelden. Alle Optionen finden Sie unter [Admin-Einstellungen und Kiosk-PIN](./admin-settings.md).
 
 :::warning
 Beim Abmelden werden die gespeicherte Anmeldung, die Kirchenauswahl und die Kiosk-PIN gelöscht. Um den Kiosk erneut zu nutzen, müssen Sie E-Mail-Adresse und Passwort erneut eingeben. Melden Sie sich nur ab, wenn Sie das Konto wechseln oder den Kiosk neu konfigurieren möchten.

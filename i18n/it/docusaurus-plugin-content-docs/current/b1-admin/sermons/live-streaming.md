@@ -14,7 +14,7 @@ La pagina Orari trasmissioni in diretta ti permette di configurare il calendario
 
 ## Video di formazione {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Configurare la trasmissione in diretta in B1" next="Personalizzare l'app per i membri della tua chiesa in B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Configurare la trasmissione in diretta in B1" next="Personalizzare l'app per i membri della tua chiesa in B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Prima di iniziare</h4>

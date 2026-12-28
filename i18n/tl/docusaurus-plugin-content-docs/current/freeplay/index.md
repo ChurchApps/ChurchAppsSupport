@@ -28,6 +28,7 @@ Ginagabayan ka ng aming **<a href="/guides/freeplay-b1admin" target="_blank">buo
 - **Content providers** - Mag-browse at mag-download ng nilalaman mula sa mga external na pinagmulan gaya ng [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox, at OneDrive
 - **Mga anunsyo** - I-loop ang isang folder ng mga slide mula sa konektadong provider -- tingnan ang [Mga Anunsyo](./content-providers/announcements.md)
 - **Madaling gamitin gamit ang TV remote** - I-navigate ang buong app gamit ang karaniwang TV remote sa pamamagitan ng directional buttons at select
+- **29 na wika** - Sinusunod ng FreePlay ang setting ng wika ng TV -- tingnan ang [Wika](./getting-started/index.md#language)
 - **Collapsible sidebar** - Pinananatiling abot-kamay ng manipis na sidebar ang navigation nang hindi sinisiksik ang screen
 
 ## Paano Ito Gumagana {#how-it-works}

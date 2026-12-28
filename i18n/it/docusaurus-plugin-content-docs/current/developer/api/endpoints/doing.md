@@ -13,7 +13,7 @@ Il modulo Doing gestisce la pianificazione dei servizi, la programmazione dei vo
 
 **Percorso base:** `/doing`
 
-Nella colonna Permesso, **Modifica del ministero** indica che il chiamante ha Plans.Edit oppure è membro del ministero (il gruppo a cui appartiene un piano o un tipo di piano), e **Modifica del piano** indica la stessa verifica sul ministero che possiede il piano. Un chiamante che non supera un controllo elencato riceve un 401.
+Nella colonna Permesso, **Modifica del ministero** indica che il chiamante ha Plans.Edit oppure è responsabile del ministero (il gruppo a cui appartiene un piano o un tipo di piano, con tag `ministry`), e **Modifica del piano** indica la stessa verifica sul ministero che possiede il piano. Un chiamante che non supera un controllo elencato riceve un 401.
 
 ## Piani
 
@@ -73,7 +73,7 @@ Percorso base: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Ottiene un tipo di piano per ID |
 | GET | `/ids?ids=` | JWT | — | Ottiene più tipi di piano tramite ID separati da virgole |
 | GET | `/ministryId/:ministryId` | JWT | — | Ottiene i tipi di piano di un ministero |
-| POST | `/` | JWT | Ministry edit | Crea o aggiorna i tipi di piano |
+| POST | `/` | JWT | Ministry edit | Crea o aggiorna i tipi di piano. Spostare un tipo di piano in un altro ministero richiede Ministry edit in entrambi |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Salva il taglio delle lezioni del tipo di piano: le parti di una lezione che un piano personalizzato ha mantenuto nel suo ordine del culto, riapplicate alle lezioni programmate in questo tipo di piano. Corpo: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` deve essere un piano collegato a una lezione di questo tipo di piano il cui ordine del culto contiene ancora elementi di lezione (altrimenti 400). Con `preview: true` non viene salvato nulla e il risultato è `{ keep, upcoming: [{ planId, name, serviceDate }] }`, cioè le lezioni future a cui il taglio verrebbe applicato. Altrimenti restituisce `{ keep, applied }`; `applyUpcoming: true` ritaglia di nuovo quelle lezioni future, sostituendo il loro ordine del culto, ed elenca in `applied` ciascuna come `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Cancella il taglio delle lezioni salvato per il tipo di piano |
 | DELETE | `/:id` | JWT | Ministry edit | Elimina un tipo di piano |
@@ -289,7 +289,7 @@ Un flusso di lavoro il cui `workflowType` è `assignmentConfirmation` è un flus
 | GET | `/templates` | JWT | Tasks.Admin | Modelli iniziali per nuovi flussi di lavoro: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Crea o aggiorna flussi di lavoro (in batch). Campi: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` deve essere vuoto oppure `assignmentConfirmation`, e non può essere cambiato una volta che il flusso esiste (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Crea un flusso di lavoro da un modello iniziale, con i passaggi, le azioni dei passaggi e le route del modello. Corpo: `{ templateKey, name? }`. 404 per una chiave sconosciuta. Il modello `assignmentConfirmation` invia SMS, quindi richiede anche Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia un flusso di lavoro, con nome dell'originale più `(copy)`, con i suoi passaggi e le azioni dei passaggi. Le route dei passaggi e le loro condizioni vengono copiate solo per un flusso di conferma del servizio; trigger e schede non vengono mai copiati. Restituisce il nuovo flusso; 404 se l'origine non è trovata |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia un flusso di lavoro, con nome dell'originale più `(copy)`, con i suoi passaggi e le azioni dei passaggi. Le route dei passaggi e le loro condizioni vengono copiate solo per un flusso di conferma del servizio; trigger e schede non vengono mai copiati. Restituisce il nuovo flusso; 404 se l'origine non è trovata, e 401 se il chiamante non ha l'autorizzazione per una delle sue [azioni dei passaggi](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Elimina un flusso di lavoro con i suoi trigger, passaggi, azioni dei passaggi e route dei passaggi. Le sue schede aperte vengono chiuse, non eliminate |
 
 ## Categorie di flusso di lavoro
@@ -329,7 +329,7 @@ Una route appartiene a un passaggio (`stepId`, con il suo `workflowId`) e ha un 
 | POST | `/` | JWT | Tasks.Admin | Crea o aggiorna route (in batch). Salvare una route `personMatch` crea anche la sua congiunzione radice (`groupType` `and`) quando non ne ha una, pronta per le condizioni |
 | DELETE | `/:id` | JWT | Tasks.Admin | Elimina una route con le sue condizioni e congiunzioni |
 
-## Azioni dei passaggi del flusso di lavoro
+## Azioni dei passaggi del flusso di lavoro {#workflow-step-actions}
 
 Percorso base: `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Un'esecuzione è `{ id, triggerId, workflowId, subjectType, subjectId, subjectLa
 | GET | `/:id/executions` | JWT | Tasks.View | Le 100 esecuzioni più recenti di un trigger, dalla più recente |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | Le 200 esecuzioni più recenti di un flusso di lavoro, dalla più recente |
 | GET | `/check` | Internal | — | Esegue ora ogni trigger `schedule` attivo, per tutte le chiese. Un ripiego server-to-server per il timer pianificato, protetto dall'header della chiave API interna (401 senza). Restituisce `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Crea o aggiorna trigger (in batch). Salvare un trigger `schedule` crea anche la sua congiunzione radice (`groupType` `and`) quando non ne ha una |
+| POST | `/` | JWT | Tasks.Admin | Crea o aggiorna trigger (in batch). Aggiungere un trigger per un evento `donation.` o `subscription.`, o farne puntare uno a un altro flusso di lavoro, richiede anche Donations.View (401 senza di essa). Salvare un trigger `schedule` crea anche la sua congiunzione radice (`groupType` `and`) quando non ne ha una |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Applica un trigger a tutti quelli che corrispondono in questo momento. Un trigger `schedule` esegue le sue condizioni con le sue solite regole di una volta per periodo e una volta per persona. Un trigger `event` è supportato per `person.created` e `person.updated` (tutti quelli che corrispondono alle sue condizioni) e per `group.member.added` e `list.member.added` (membri attuali del gruppo o della lista indicati nelle sue condizioni), saltando chiunque abbia mai avuto una scheda nel flusso. Restituisce `{ created, skipped }`; 400 con `{ error }` per qualsiasi altro tipo di evento o per una condizione di gruppo o lista mancante; 404 se non trovato |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Disattiva un trigger e mette in pausa le sue esecuzioni in attesa. Restituisce il trigger; 404 se non trovato |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Riattiva un trigger e riporta le sue esecuzioni in pausa in attesa, scadute subito. Restituisce il trigger; 404 se non trovato |

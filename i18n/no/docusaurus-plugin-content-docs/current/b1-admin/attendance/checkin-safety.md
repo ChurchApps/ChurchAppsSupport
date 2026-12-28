@@ -86,7 +86,7 @@ Legg til bilder av betrodde hentepersoner når det er mulig – utsjekkingsskjer
 
 ## Tilkalling av foresatte og nødvarsling {#page-a-parent-and-emergency-broadcast}
 
-Begge funksjonene sender tekstmeldinger via menighetens tilkoblede tekstmeldingstjeneste – det finnes ingen innebygd SMS-tjeneste, så en av de støttede tjenestene må settes opp først.
+Begge funksjonene sender tekstmeldinger via menighetens tilkoblede tekstmeldingstjeneste – det finnes ingen innebygd SMS-tjeneste, så en av de støttede tjenestene må settes opp først. Hvis din er [WhatsApp](../settings/whatsapp.md), må du ha en annen måte å nå foreldrene på, fordi levering ikke er garantert.
 
 - **Tilkalle en forelder** -- Fra [Live Check-in](live-check-in.md#paging-a-parent) i B1 Admin klikker ansatte på **Page parent** på et innsjekket barns rad for å sende tekstmelding til de voksne i barnets husstand (for eksempel «Kom til barnehagen, takk»).
 - **Nødvarsling** -- Fra [Live Check-in](live-check-in.md#emergency-broadcast) kan ansatte sende tekstmelding til de voksne i alle innsjekkede husstander for den valgte gudstjenesten på én gang. For å sende må du skrive **SEND** som bekreftelse.

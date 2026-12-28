@@ -107,6 +107,8 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **STOP 退订。** `POST /messaging/texting/inbound/:churchId/:token` 是一个匿名 webhook，教会需将其粘贴到服务商处（B1Admin 会在短信设置中显示来自 `GET /messaging/texting/inboundUrl` 的 URL）。令牌是教会 ID 的 HMAC（`SmsOptOutHelper.token`）。`SmsOptOutHelper.parse` 同时接受 Twilio 风格的表单字段，以及 Clearstream/TextInChurch 风格的 JSON；如果回复恰好为运营商的停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则教会中手机号码匹配的每位未被移除的人员都会被设置 `people.smsOptedOut = true` 和 `allowSms = false`。（`people.optedOut` 是另一个标记：它会将该人员从成员目录中隐藏。）其他回复会被确认并忽略。
 
+**WhatsApp。** `whatsapp` 服务商使用教会自己的凭据调用 Meta 的 Cloud API：`apiKey` 为访问令牌，`apiSecret` 为 WhatsApp Business Account ID，`fromNumber` 为电话号码 ID。每条消息均以已获批准的模板发出。`WhatsAppProvider` 会先查找措辞与最终文本相符的模板；若找不到，则将文本填入通用模板的空白处：当调用者传入 `purpose: "notice"`（提醒、服事请求、签到）时使用 `b1_church_notice`，否则使用 `b1_church_announcement`。同一个入站网址也会接收 Meta 的 webhook。`WhatsAppHelper` 会从中读取 STOP 和 START 回复，并在 Meta 报告消息无法送达时，将已接受的消息标记为失败。要查找对应的记录，`deliveryLogs.errorMessage` 在消息被视为已发送时保存 Meta 的消息 ID（`wamid.…`）。
+
 内部事件总线会对实体变更作出响应，无需等待夜间展开：内容事件（通过 webhook 分发器）以及计划/任务更新事件会立即为受影响的实体重新展开或取消，并且计划更新还会重新展开与其计划类型相关联的任何范围定义。
 
 ### 适配器 {#adapters}

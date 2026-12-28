@@ -88,7 +88,19 @@ En el editor del paso, abra **Acciones automatizadas**, haga clic en **Agregar a
 | **Crear tarea** | Crea una [tarea](./tasks.md) con el **Título de la tarea** y la descripción opcional que ingrese, asignada a quien usted elija. Complete **Tarea vence en días** para darle una fecha de vencimiento. |
 | **Notificar a una persona** | Envía a un miembro del personal o voluntario que usted elija un correo electrónico y una notificación de B1 sobre la tarjeta (vea más abajo). |
 
-La tabla sigue el orden de la lista de tipos de acción. Una acción nueva empieza como **Esperar** hasta que elija otro tipo. Los flujos de trabajo de [confirmación de asignación de servicio](#serving-assignment-confirmations) ofrecen una lista ligeramente distinta, con **Enviar solicitud de servicio** en lugar de **Enviar correo electrónico**, **Enviar mensaje de texto** y **Agregar a flujo de trabajo**.
+Algunas acciones también requieren el permiso para hacer lo mismo a mano. La lista de tipos de acción omite las que no puede agregar:
+
+| Acción | También requiere |
+|---|---|
+| **Enviar correo electrónico**, **Add to Group**, **Remove from Group** | **Edit Group Members** |
+| **Enviar mensaje de texto** | **Send Text Messages** |
+| **Record Attendance** | **Edit Attendance** o **Checkin** |
+| **Call Webhook** | **Edit Church Settings** |
+| **Set Field** | El propio permiso de edición del campo, si tiene uno |
+
+Puede seguir guardando un paso que ya tiene una de estas acciones, siempre que no cambie esa acción. Para duplicar un flujo de trabajo, necesita el permiso de cada acción que contiene.
+
+La tabla de acciones sigue el orden de la lista de tipos de acción. Una acción nueva empieza como **Esperar** hasta que elija otro tipo. Los flujos de trabajo de [confirmación de asignación de servicio](#serving-assignment-confirmations) ofrecen una lista ligeramente distinta, con **Enviar solicitud de servicio** en lugar de **Enviar correo electrónico**, **Enviar mensaje de texto** y **Agregar a flujo de trabajo**.
 
 Cuando terminan todas las acciones de un paso, la tarjeta **se queda en ese paso** para que una persona pueda trabajarla, a menos que el paso tenga una ruta automática que la mueva hacia adelante (vea [Pasos completamente automatizados](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Elija **Enviar mensaje de texto** y escriba el **Mensaje de texto** (hasta 1,600
 - Cuando sale el texto, el historial de la tarjeta registra **Texto enviado**. Si el envío falla (por ejemplo, porque no hay ningún proveedor de mensajes conectado o su iglesia se quedó sin créditos de mensajes), el fallo queda registrado en el historial de la tarjeta y las acciones restantes del paso se siguen ejecutando.
 
 :::warning
-Los mensajes de texto se envían a través del [proveedor de mensajes de texto](../settings/church-settings.md#texting) propio de su iglesia. Si no hay ningún proveedor conectado, el editor de acciones muestra la advertencia *"No hay un proveedor de mensajes de texto configurado"* y los textos no se enviarán.
+Los mensajes de texto se envían a través del [proveedor de mensajes de texto](../settings/church-settings.md#texting) propio de su iglesia. Si no hay ningún proveedor conectado, el editor de acciones muestra la advertencia *"No hay un proveedor de mensajes de texto configurado"* y los textos no se enviarán. Con WhatsApp, el texto se limita a unos 900 caracteres y se envía en una plantilla que Meta ha aprobado. Consulte [Mensajes de texto por WhatsApp](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Enviar al jefe de familia {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Un activador **Donation · Created** se inicia para una ofrenda que tiene un don
 - Para una ofrenda dividida entre varios fondos, **Fund** *is* (o *is one of*) coincide cuando cualquier fondo de la ofrenda coincide, **Fund** *is not* (o *is not one of*) coincide solo cuando ninguno de sus fondos coincide, y **Amount** compara el total de la ofrenda, no la parte de un solo fondo.
 
 Bajo **Solo si**, agregue condiciones para que solo los registros que coincidan inicien una tarjeta. Cada fila de condición tiene un **Campo**, un **Operador** y un **Valor**: los campos de texto ofrecen *es*, *no es*, *contiene*, *es uno de* y *no es uno de*; los números ofrecen *es*, *no es*, *mayor que*, *menor que*, *al menos* y *como máximo*; y los campos de opción como Fondo, Grupo o Estado de membresía ofrecen *es*, *no es*, *es uno de* y *no es uno de*, con un menú desplegable de los valores de su iglesia. Elija **Cumplir TODAS las condiciones** o **Cumplir ALGUNA condición** para decidir cómo se combinan varias filas. Sin filas, el activador dice *"Se ejecuta para cada evento que coincida."*
+
+Agregar un disparador de **Donation** o **Recurring gift**, o dirigir uno a otro flujo de trabajo, también requiere permiso para ver donaciones, porque cada tarjeta muestra quién dio.
 
 ### Activadores programados {#schedule-triggers}
 

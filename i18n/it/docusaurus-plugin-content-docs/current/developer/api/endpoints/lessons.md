@@ -358,8 +358,8 @@ Percorso base: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Ottiene una delle varianti della chiesa per ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Le varianti della chiesa per ogni risorsa di un elemento di contenuto, ordinate per `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Le varianti della chiesa per una risorsa, ordinate per `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Manutenzione. Avvia una transcodifica WEBM per ogni risorsa, in qualsiasi chiesa, che ha una variante MP4 e non ha ancora una variante `WEBM`. Restituisce `{}` |
-| POST | `/` | JWT | Lessons.Edit | Crea o aggiorna le varianti (batch). Ogni elemento: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 se `resourceId` non appartiene alla chiesa. Contrassegna il bundle per la creazione dello zip e avvia una transcodifica WEBM quando la risorsa ha un MP4 e nessuna variante `WEBM` |
+| GET | `/createWebms` | JWT | Lessons.Edit | Manutenzione. Ora non fa nulla: AWS ha terminato il servizio di transcodifica che usava il 13 novembre 2025, quindi non vengono create nuove copie WEBM e i video vengono riprodotti dal loro MP4. Restituisce `{}` |
+| POST | `/` | JWT | Lessons.Edit | Crea o aggiorna le varianti (batch). Ogni elemento: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 se `resourceId` non appartiene alla chiesa. Contrassegna il bundle per la creazione dello zip |
 | DELETE | `/:id` | JWT | Lessons.Edit | Elimina una variante e il suo file memorizzato, e contrassegna il bundle per la creazione dello zip. Restituisce `{}` |
 
 ## Asset

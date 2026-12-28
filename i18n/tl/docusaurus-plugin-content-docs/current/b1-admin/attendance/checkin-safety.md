@@ -86,7 +86,7 @@ Magdagdag ng mga larawan sa mga mapagkakatiwalaang sumusundo hangga't maaari —
 
 ## Page-a-Parent at Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
-Parehong nagpapadala ng text message ang dalawang tampok sa pamamagitan ng nakakonektang texting provider ng inyong simbahan — walang built-in na SMS service, kaya dapat munang i-configure ang isa sa mga sinusuportahang provider.
+Parehong nagpapadala ng text message ang dalawang tampok sa pamamagitan ng nakakonektang texting provider ng inyong simbahan — walang built-in na SMS service, kaya dapat munang i-configure ang isa sa mga sinusuportahang provider. Kung [WhatsApp](../settings/whatsapp.md) ang sa inyo, magkaroon ng pangalawang paraan para maabot ang mga magulang, dahil hindi garantisado ang paghahatid.
 
 - **Page a parent** -- Mula sa [Live Check-in](live-check-in.md#paging-a-parent) sa B1 Admin, ini-click ng staff ang **Page parent** sa row ng batang naka-check in para i-text ang mga adult sa sambahayan ng bata (halimbawa, "Pakipuntahan po ang nursery").
 - **Emergency broadcast** -- Mula sa [Live Check-in](live-check-in.md#emergency-broadcast), maaaring i-text ng staff nang sabay-sabay ang mga adult ng bawat naka-check in na sambahayan para sa napiling serbisyo. Kailangang i-type ang **SEND** para makumpirma ang pagpapadala.

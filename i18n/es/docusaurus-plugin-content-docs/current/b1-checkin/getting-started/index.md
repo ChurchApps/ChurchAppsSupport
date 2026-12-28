@@ -17,7 +17,7 @@ Configurar B1 Church Checkin solo lleva unos minutos. Esta sección te guía par
 - **Una tableta iPad o Android** -- Una tableta de 10 pulgadas funciona mejor para la experiencia de quiosco. La aplicación se ejecuta en orientación vertical.
 - **Una cuenta de ChurchApps con acceso al registro** -- El correo electrónico y la contraseña que usas en B1 Admin u otros productos de ChurchApps, con el permiso **Registro** en tu iglesia (consulta [Cuentas de quiosco de registro](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **Wi-Fi** -- El quiosco necesita conexión a Internet para cada registro; consulta [Solución de problemas y funcionamiento sin conexión](./troubleshooting.md).
-- **Una impresora de etiquetas de red** (opcional) -- Una impresora de etiquetas Brother QL o Zebra en la misma red Wi-Fi, para imprimir etiquetas con nombres y comprobantes de recogida para padres. La aplicación puede buscar en tu red local para encontrarla.
+- **Una impresora de etiquetas de red** (opcional) -- Una impresora Brother QL, Zebra u otra [impresora de etiquetas compatible](./printer-setup.md#supported-printers-and-labels) en la misma red Wi-Fi, para imprimir etiquetas con nombres y comprobantes de recogida para padres. La aplicación puede buscar en su red local para encontrar los modelos Brother QL y Zebra.
 
 ## Instalación {#installation}
 

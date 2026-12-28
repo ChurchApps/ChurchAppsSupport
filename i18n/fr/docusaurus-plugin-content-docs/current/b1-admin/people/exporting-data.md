@@ -33,6 +33,7 @@ Le fichier comporte aussi une colonne pour chacun des [champs personnalisés](..
 - Les textes et les nombres apparaissent tels qu'ils ont été saisis, les dates au format court, les champs Oui/Non sous la forme *Yes* ou *No*, et les champs à choix multiple sous le libellé de l'option.
 - La cellule est vide pour les personnes qui n'ont aucune valeur, et un champ que personne n'a rempli obtient tout de même sa colonne.
 - Un champ personnalisé portant le même nom qu'une colonne standard reçoit " (custom)" ajouté à son en-tête. Par exemple, un champ personnalisé nommé *Grade* est exporté sous le nom *Grade (custom)*.
+- Une valeur qui commence par `=` ou `@`, ou par `+` ou `-` lorsqu'elle n'est pas un nombre, reçoit une apostrophe simple (`'`) devant elle, afin qu'Excel et Google Sheets l'affichent comme du texte au lieu de l'exécuter comme une formule. Les numéros de téléphone comme *+1 555 0100* ne sont pas modifiés. Les autres boutons **Export** de B1 Admin font de même.
 - Si B1 ne peut pas charger les valeurs d'un champ, cette colonne est omise et vous voyez le message *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
@@ -45,7 +46,7 @@ Pour un export complet de toutes vos données B1 (pas seulement les personnes), 
 
 1. Dans le menu Accès rapide, choisissez **Paramètres > Paramètres**.
 2. Cliquez sur le lien **Importer/Exporter** sous le nom de votre église, en haut du menu de paramètres à gauche.
-3. Sous **Choisir une source de données**, cliquez sur la carte **Base de données B1**.
+3. Sous **Choisir une source de données**, cliquez sur la carte **Base de données B1**. Choisissez **Hosted B1** ou votre propre serveur, connectez-vous si on vous le demande, et cliquez sur **Load this church's data**.
 4. Vérifiez l'aperçu des données, puis cliquez sur **Continuer vers la destination**.
 5. Sous **Données à inclure**, laissez toutes les cases cochées pour une sauvegarde complète.
 6. Sous **Envoyer vers**, cliquez sur **Sauvegarde B1**, puis cliquez sur **Démarrer l'export**.
@@ -62,6 +63,7 @@ Le fichier de sauvegarde n'est pas chiffré. Il contient les coordonnées, les e
 - notes sur les personnes
 - les campus, les cultes et les horaires de culte
 - les groupes et leurs membres
+- images pour les groupes, les contacts de retrait et les formulaires
 - les fonds et les dons, y compris les dons répartis sur plusieurs fonds
 - campagnes et engagements
 - dons récurrents, à titre d'historique seulement
@@ -72,7 +74,7 @@ Le fichier de sauvegarde n'est pas chiffré. Il contient les coordonnées, les e
 
 Elle ne contient pas les identifiants de connexion, les rôles, les moyens de paiement enregistrés, les paramètres de l'église et des paiements, les messages, les plans et horaires de service, les tâches, les calendriers, les pages du site web, les fichiers téléversés, les groupes et formulaires archivés, ni les listes privées créées par d'autres personnes.
 
-**La sauvegarde ne contient que ce que vous êtes autorisé à voir.** Si votre rôle ne couvre pas certains éléments, B1 Transfer les répertorie sous **Exclus** avant l'exportation, puis de nouveau à l'ouverture du fichier. Pour une sauvegarde complète, faites-la réaliser par une personne disposant de l'accès complet. Une photo qui ne peut pas être téléchargée est ignorée et signalée dans le fichier.
+**La sauvegarde ne contient que ce que vous êtes autorisé à voir.** Si votre rôle ne couvre pas certains éléments, B1 Transfer les répertorie sous **Exclus** avant l'exportation, puis de nouveau à l'ouverture du fichier. Pour une sauvegarde complète, faites-la réaliser par une personne disposant de l'accès complet. Une photo ou une image qui ne peut pas être téléchargée est ignorée et signalée dans le fichier.
 
 ### Restaurer une sauvegarde {#restoring-a-backup}
 
@@ -87,7 +89,7 @@ Les exportations réalisées avant le 23 décembre 2026 étaient des fichiers zi
 
 ### Obtenir des feuilles de calcul à la place {#getting-spreadsheets-instead}
 
-La sauvegarde est un fichier de base de données, que Excel et Google Sheets ne peuvent pas ouvrir. Pour des fichiers que vous pouvez ouvrir dans un tableur, choisissez **Archive ZIP d'exportation Breeze** (personnes, événements et dons), **Exportation Tithe.ly** (personnes, groupes et dons) ou **Exportation CCB / Pushpay** (personnes et dons) sous **Envoyer vers**. Si vous n'avez besoin que des personnes, [exportez depuis la page Personnes](#exporting-from-the-people-page).
+La sauvegarde est un fichier de base de données, que Excel et Google Sheets ne peuvent pas ouvrir. Pour des fichiers que vous pouvez ouvrir dans un tableur, choisissez **Archive ZIP d'exportation Breeze** (personnes, étiquettes et dons), **Exportation Tithe.ly** (personnes, groupes et dons) ou **Exportation CCB / Pushpay** (personnes et dons) sous **Envoyer vers**. Si vous n'avez besoin que des personnes, [exportez depuis la page Personnes](#exporting-from-the-people-page).
 
 ## Exporter le dossier d'une personne {#exporting-one-persons-record}
 
@@ -103,9 +105,9 @@ La fiche d'une personne comporte deux actions d'export dans la rangée de liens 
 
 Le téléchargement porte le nom de la personne (par exemple `Jane_Smith_details.csv`). Il commence par une section **Personne** -- nom d'affichage, prénom, deuxième prénom, nom, surnom, courriel, notes pour l'étiquette, numéro de donateur, statut d'appartenance, genre, état civil, date de naissance, anniversaire de mariage, adresse, téléphones domicile, travail et mobile (avec postes), et indication si la personne est masquée du répertoire des membres -- suivie d'une section par formulaire comportant une ligne pour chaque question et sa réponse. Les questions de titre et de paiement sont omises. Les réponses Oui/Non s'affichent *Yes* ou *No*, et les dates sont écrites au format court.
 
-### Exporter les données (tout ce que B1 détient, en JSON)
+### Exporter les données (ce que B1 détient, en JSON) {#export-data-what-b1-holds-as-json}
 
-**Exporter les données** télécharge un seul fichier JSON contenant toutes les données conservées pour la personne dans B1 : sa fiche, son foyer, ses appartenances à des groupes, ses présences, ses dons, ses notes, ses documents et ses soumissions de formulaires. Il est destiné aux demandes d'accès aux données au titre du RGPD et à la remise d'une copie complète de ses données à un membre. Il apparaît pour le personnel qui peut modifier les personnes ; le même bouton **Exporter les données** figure aussi dans la section **Gestion des données** du formulaire de modification de la personne. Le fichier se nomme `person-data-<id>.json`. Voir [Utiliser les outils de gestion des données](../settings/data-security.md#using-the-data-management-tools).
+**Exporter les données** télécharge un seul fichier JSON contenant les données conservées pour la personne dans B1 : sa fiche, son foyer, ses appartenances à des groupes, ses présences, ses dons, ses notes, ses documents et ses soumissions de formulaires. Il est destiné aux demandes d'accès aux données au titre du RGPD et à la remise d'une copie complète de ses données à un membre. Les messages privés sont exclus, car seules les personnes d'une conversation peuvent les lire. Il n'apparaît que pour les **Domain Admins**, et le même bouton **Exporter les données** figure aussi dans la section **Gestion des données** du formulaire de modification de la personne. Le fichier se nomme `person-data-<id>.json`. Voir [Utiliser les outils de gestion des données](../settings/data-security.md#using-the-data-management-tools).
 
 :::tip
 Utilisez **Exporter** lorsqu'un responsable de ministère a besoin des réponses d'inscription ou d'accueil d'une personne dans un tableur. Utilisez **Exporter les données** lorsque la personne elle-même demande ses données.

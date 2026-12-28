@@ -82,9 +82,21 @@ Le donazioni vengono elaborate in modo sicuro dal fornitore di pagamenti collega
 - **Stripe** -- carta di credito o di debito (inclusi Apple Pay e Google Pay per le donazioni una tantum), oppure conto bancario (ACH negli Stati Uniti, addebito diretto pre-autorizzato in Canada).
 - **Kingdom Funding** -- carta di credito o di debito, oppure conto bancario (ACH), scelto con l'interruttore **Carta** / **Conto bancario (ACH)**. La tua chiesa può applicare una commissione di elaborazione diversa per le donazioni da conto bancario, quindi la commissione proposta per coprire le spese si aggiorna quando passi da **Carta** a **Conto bancario (ACH)**.
 - **Paystack** (chiese in Africa) -- carte locali, denaro mobile e bonifico bancario, nella tua valuta locale; il pagamento si completa in una finestra Paystack sicura.
+- **PawaPay** (denaro mobile in Africa) -- scegli la tua **Rete di denaro mobile**, inserisci il tuo **Numero di telefono per denaro mobile**, e approva l'offerta con il tuo PIN su quel telefono. Vedi [Donare con il denaro mobile](#mobile-money).
 - **PayPal e Venmo** -- le chiese che hanno già attivato PayPal mostrano i pulsanti **PayPal** e **Venmo** sopra i campi della carta per le offerte una tantum. Le donazioni ricorrenti usano i campi della carta.
 
 Quando hai effettuato l'accesso, i tuoi metodi di pagamento possono essere salvati per usi futuri, così la prossima volta doni più velocemente.
+
+### Donare con il denaro mobile {#mobile-money}
+
+Quando la tua chiesa usa PawaPay, il modulo delle offerte chiede una **Rete di denaro mobile** e un **Numero di telefono per denaro mobile** invece di una carta:
+
+1. Scegli la tua rete e inserisci il numero nel modo in cui lo diresti di solito, con o senza prefisso internazionale.
+2. Alcune reti richiedono prima un codice una tantum. Il modulo ti dice cosa comporre, e inserisci il codice in **Codice dalla tua rete**.
+3. Fai clic su **Dona**. Compare **Approva il pagamento**, e il telefono chiede il tuo PIN del denaro mobile. Con Wave, fai clic su **Apri Wave** e approva lì.
+4. Tieni aperta la pagina finché non compare "Grazie per la tua donazione."
+
+Se fai clic su **Smetti di attendere** e approvi il pagamento in seguito, premi di nuovo il pulsante di donazione con gli stessi dati. Viene usato il pagamento che hai già effettuato, e non ti viene chiesto di pagare due volte. Le offerte con denaro mobile sono solo una tantum.
 
 :::info Donare con conto bancario senza accedere
 Se doni come ospite (senza aver effettuato l'accesso) tramite conto bancario, il conto deve essere verificato istantaneamente accedendo al proprio istituto bancario. Se non è possibile, vedrai il messaggio: "Impossibile verificare istantaneamente questo conto bancario. Dona con carta oppure accedi e aggiungi il conto bancario nel tuo profilo delle donazioni." I conti bancari che richiedono alcuni giorni di verifica possono essere aggiunti solo dopo aver effettuato l'accesso.

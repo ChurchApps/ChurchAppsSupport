@@ -96,7 +96,7 @@ Tippe im Abschnitt **Zahlungsmethoden** auf **Verwalten**, um das Feld **Zahlung
 - **Bankkonto hinzufügen** (Stripe) -- **Bankkonto verbinden** meldet dich über Stripe Financial Connections bei deiner Bank an ("Deine Bankdaten werden nie an uns weitergegeben."). Die meisten Banken bestätigen sofort; kann deine Bank das nicht, wird das Konto mit dem Hinweis hinzugefügt, auf deinem Kontoauszug zwei kleine Probeüberweisungen zu prüfen. Sobald sie eingehen, klicke neben dem Bankkonto auf **Konto bestätigen**, gib die Beträge **Erste Einzahlung** und **Zweite Einzahlung** ein und speichere ("Bankkonto bestätigt."). Bis dahin kann das Konto nicht für eine Gabe verwendet werden. Über den Stift bei einem Bankkonto kannst du den **Name des Kontoinhabers** korrigieren und festlegen, ob der Inhaber eine **Privatperson** oder ein **Unternehmen** ist.
 - **Löschen** -- Das Papierkorb-Symbol fragt "Möchtest du diese Zahlungsmethode wirklich löschen?" und entfernt sie.
 
-Gemeinden mit Paystack speichern eine Karte, wenn du beim Geben **Diese Karte speichern** ankreuzt; Gemeinden mit PayPal haben keine gespeicherten Zahlungsmethoden zu verwalten.
+Gemeinden mit Paystack speichern eine Karte, wenn du beim Geben **Diese Karte speichern** ankreuzt; Gemeinden mit PayPal oder PawaPay (Mobile Money) haben keine gespeicherten Zahlungsmethoden zu verwalten.
 
 :::info
 Eine Karte oder ein Bankkonto, über das eine deiner wiederkehrenden Gaben abgebucht wird, kannst du nicht löschen. Du siehst dann: "Diese Zahlungsmethode wird von einer wiederkehrenden Gabe verwendet. Verschiebe die Gabe auf eine andere Zahlungsmethode und lösche dann diese." Bearbeite die wiederkehrende Gabe, damit sie eine andere Zahlungsmethode verwendet (oder beende sie), und lösche danach die alte.

@@ -131,6 +131,8 @@ Når menigheten din har koblet til en [leverandør for tekstmeldinger](../settin
 4. Skriv eller rediger meldingen din. For å personalisere den klikker du en plassholderbrikke under meldingsboksen – **First Name**, **Last Name**, **Display Name**, **Church Name** eller **Group Name** – for å sette den inn ved markøren. Hver plassholder fylles ut med mottakerens egne opplysninger når teksten sendes; **Group Name** blir gruppens navn.
 5. Klikk **Send**.
 
+Hvis menigheten din sender tekst via WhatsApp, kan du også velge en godkjent **WhatsApp-mal** og fylle inn feltene. Se [WhatsApp-tekstmeldinger](../settings/whatsapp.md#sending-messages).
+
 Se [Personliggjøre tekster med flettefelt](../settings/church-settings.md#personalizing-texts-with-merge-fields) for mer informasjon.
 
 ## Eksportere gruppedata {#exporting-group-data}

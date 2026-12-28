@@ -29,7 +29,7 @@ La Panoramica dei piani ti offre una visione d'insieme di tutte le assegnazioni 
 La panoramica riguarda il tipo di piano da cui l'hai aperta. Fai clic sul nome del tipo di piano in cima alla panoramica per tornare al suo elenco di piani.
 
 :::info
-Chiunque possa aprire il tipo di piano vede la griglia, ma gli strumenti di modifica della panoramica -- fare clic su una cella per assegnare, **Pianificazione automatica**, **Invia email ai volontari** e **Invia SMS ai volontari** -- richiedono l'autorizzazione **Modifica piani** (vedi [Ruoli e autorizzazioni](../settings/roles-permissions.md)). I membri del ministero che gestiscono i piani senza quell'autorizzazione vedono la panoramica in sola lettura e assegnano dalla pagina del team di servizio del piano. **Esporta CSV** funziona per chiunque possa vedere la griglia.
+Chiunque possa aprire il tipo di piano vede la griglia, ma gli strumenti di modifica della panoramica -- fare clic su una cella per assegnare, **Pianificazione automatica**, **Invia email ai volontari** e **Invia SMS ai volontari** -- richiedono l'autorizzazione **Modifica piani** (vedi [Ruoli e autorizzazioni](../settings/roles-permissions.md)). I responsabili del ministero che gestiscono i piani senza quell'autorizzazione vedono la panoramica in sola lettura e assegnano dalla pagina del team di servizio del piano. **Esporta CSV** funziona per chiunque possa vedere la griglia.
 :::
 
 ## Leggere la griglia della panoramica {#reading-the-overview-grid}

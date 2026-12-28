@@ -65,8 +65,8 @@ Delt kode publiseres til npm under `@churchapps`-omfanget og brukes som vanlige 
 
 | Pakke | Formål | Brukes av |
 |---------|---------|-----------|
-| `@churchapps/helpers` | Grunnleggende verktøy og delte TypeScript-grensesnitt (DateHelper, ApiHelper, CurrencyHelper osv.) | Alle prosjekter |
-| `@churchapps/apihelper` | Verktøy for Express-server (autentisering, grunnkontrollere, databasetilgang, AWS-integrasjoner) | Alle API-er |
+| `@churchapps/helpers` | Grunnleggende verktøy og delte TypeScript-grensesnitt (DateHelper, ApiHelper, CurrencyHelper osv.) | Alle prosjekter unntatt LessonsApi |
+| `@churchapps/apihelper` | Verktøy for Express-server (autentisering, grunnkontrollere, databasetilgang, AWS-integrasjoner) | Api, AskApi |
 | `@churchapps/apphelper` | React-komponentbibliotek med undermoduler for innlogging, donasjoner, skjemaer, markdown og nettstedbygging | Alle web-apper |
 | `@churchapps/content-providers` | Abstraksjon for tredjeparts innholdsleverandører (Lessons.church, Planning Center, Dropbox og flere) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Verktøysett for B1.church-integrasjoner: webhooks, REST-klient, OAuth | Eksterne integrasjonsutviklere |
@@ -81,12 +81,12 @@ Frontend-apper             Delte biblioteker          Backend-API-er
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-Alle frontend-apper er avhengige av `@churchapps/helpers`. Web-apper er i tillegg avhengige av pakkene i `@churchapps/apphelper`. Alle backend-API-er er avhengige av både `@churchapps/helpers` og `@churchapps/apihelper`.
+Alle frontend-apper er avhengige av `@churchapps/helpers`. Web-apper er i tillegg avhengige av pakkene i `@churchapps/apphelper`. Api og AskApi er avhengige av både `@churchapps/helpers` og `@churchapps/apihelper`. LessonsApi bruker ingen delte pakker.
 
 ## Neste steg
 

@@ -15,12 +15,12 @@ ChurchApps का साझा कोड `@churchapps/*` स्कोप के 
 
 | पैकेज | विवरण | उपयोग करने वाले |
 |---------|-------------|-----------------|
-| [`@churchapps/helpers`](./helpers.md) | आधार परत: फ़्रेमवर्क-मुक्त हेल्पर फ़ंक्शन और साझा TypeScript इंटरफ़ेस जो ऐप्स के बीच डेटा अनुबंध बनाते हैं | सभी प्रोजेक्ट |
-| [`@churchapps/apihelper`](./api-helper.md) | सर्वर-साइड Express उपयोगिताएँ: auth, बेस कंट्रोलर, डेटाबेस एक्सेस, AWS और ईमेल एकीकरण | सभी APIs |
+| [`@churchapps/helpers`](./helpers.md) | आधार परत: फ़्रेमवर्क-मुक्त हेल्पर फ़ंक्शन और साझा TypeScript इंटरफ़ेस जो ऐप्स के बीच डेटा अनुबंध बनाते हैं | LessonsApi को छोड़कर सभी प्रोजेक्ट |
+| [`@churchapps/apihelper`](./api-helper.md) | सर्वर-साइड Express उपयोगिताएँ: auth, बेस कंट्रोलर, डेटाबेस एक्सेस, AWS और ईमेल एकीकरण | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | साझा React कंपोनेंट और फ़ीचर मॉड्यूल (लॉगिन, दान, फ़ॉर्म, markdown, वेबसाइट) | सभी वेब ऐप्स |
 | `@churchapps/content-providers` | तृतीय-पक्ष कंटेंट प्रदाताओं (Lessons.church, Planning Center, Dropbox, और अन्य) के लिए एब्स्ट्रैक्शन | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | B1.church एकीकरण बनाने के लिए टूलकिट: webhook सत्यापन, टाइप्ड REST क्लाइंट, OAuth हेल्पर | बाहरी एकीकरण डेवलपर |
-| `@churchapps/texting` | SMS प्रदाता एब्स्ट्रैक्शन (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | SMS और WhatsApp प्रदाता एब्स्ट्रैक्शन (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 निर्भरता की दिशा सख़्ती से नीचे की ओर है: ऐप्स `apihelper` और `apphelper` पर निर्भर करते हैं, और ये दोनों `@churchapps/helpers` को **peer dependency** के रूप में घोषित करते हैं ताकि हर ऐप ठीक एक प्रति को हल करे।
 

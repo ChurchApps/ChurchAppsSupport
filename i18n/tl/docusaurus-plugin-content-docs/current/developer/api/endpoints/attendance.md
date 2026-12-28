@@ -137,7 +137,7 @@ Ang B1Checkin tablet na nairehistro bilang managed station ay nag-a-authenticate
 | Method | Path | Auth | Permission | Paglalarawan |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | Ilista ang lahat ng visit. I-filter gamit ang `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Kunin ang isang visit ayon sa ID |
+| GET | `/:id` | JWT | Attendance.View | Kunin ang isang visit ayon sa ID. `404` kapag wala ito |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Iload ang datos ng check-in para sa mga tao sa isang serbisyo. Nagbabalik ng mga visit kasama ang mga visit session mula sa huling naitalang petsa |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Mga kasalukuyang visit (tingnan ang [sa ibaba](#current-visits)) na hindi pa na-checkout, para sa comma-separated na listahan ng person ID. Bawat visit ay may kasamang `visitSessions`, bawat isa ay may `session` nito. `400` kapag walang laman ang `peopleIds` |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Mga kasalukuyang visit (tingnan ang [sa ibaba](#current-visits)) na hindi pa na-checkout at may security code na `code` (hindi sensitibo sa case), kasama ang `visitSessions` at ang kanilang `session`. Ginagamit sa checkout para mahanap ang lahat ng na-check in sa ilalim ng iisang code |

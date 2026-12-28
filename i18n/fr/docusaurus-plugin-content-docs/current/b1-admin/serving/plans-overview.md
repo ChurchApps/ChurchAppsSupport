@@ -29,7 +29,7 @@ La vue d'ensemble des plans vous offre une vue d'ensemble de toutes vos affectat
 La vue d'ensemble porte sur le type de plan à partir duquel vous l'avez ouverte. Cliquez sur le nom du type de plan en haut de la vue d'ensemble pour revenir à sa liste de plans.
 
 :::info
-Toute personne qui peut ouvrir le type de plan peut lire la grille, mais les outils de modification de la vue d'ensemble -- cliquer sur une cellule pour affecter, **Planification automatique**, **Écrire aux bénévoles** et **Envoyer un texto aux bénévoles** -- exigent l'autorisation **Modifier les plans** (voir [Rôles et autorisations](../settings/roles-permissions.md)). Les membres d'un ministère qui gèrent les plans sans cette autorisation voient la vue d'ensemble en lecture seule et font leurs affectations depuis la page d'équipe de service du plan. **Exporter en CSV** est accessible à toute personne qui peut voir la grille.
+Toute personne qui peut ouvrir le type de plan peut lire la grille, mais les outils de modification de la vue d'ensemble -- cliquer sur une cellule pour affecter, **Planification automatique**, **Écrire aux bénévoles** et **Envoyer un texto aux bénévoles** -- exigent l'autorisation **Modifier les plans** (voir [Rôles et autorisations](../settings/roles-permissions.md)). Les responsables de ministère qui gèrent les plans sans cette autorisation voient la vue d'ensemble en lecture seule et font leurs affectations depuis la page d'équipe de service du plan. **Exporter en CSV** est accessible à toute personne qui peut voir la grille.
 :::
 
 ## Lire la grille de la vue d'ensemble {#reading-the-overview-grid}

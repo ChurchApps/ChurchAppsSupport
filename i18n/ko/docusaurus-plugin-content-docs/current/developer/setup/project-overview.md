@@ -65,8 +65,8 @@ ChurchApps는 약 20개의 독립된 저장소로 이루어져 있으며, 각각
 
 | 패키지 | 목적 | 사용처 |
 |---------|---------|---------|
-| `@churchapps/helpers` | 기본 유틸리티와 공유 TypeScript 인터페이스(DateHelper, ApiHelper, CurrencyHelper 등) | 모든 프로젝트 |
-| `@churchapps/apihelper` | Express 서버 유틸리티(인증, 기본 컨트롤러, 데이터베이스 접근, AWS 연동) | 모든 API |
+| `@churchapps/helpers` | 기본 유틸리티와 공유 TypeScript 인터페이스(DateHelper, ApiHelper, CurrencyHelper 등) | LessonsApi를 제외한 모든 프로젝트 |
+| `@churchapps/apihelper` | Express 서버 유틸리티(인증, 기본 컨트롤러, 데이터베이스 접근, AWS 연동) | Api, AskApi |
 | `@churchapps/apphelper` | 로그인, 헌금, 양식, 마크다운, 웹사이트 빌드를 위한 하위 경로 모듈이 있는 React 컴포넌트 라이브러리 | 모든 웹 앱 |
 | `@churchapps/content-providers` | 타사 콘텐츠 제공자 추상화(Lessons.church, Planning Center, Dropbox 등) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | B1.church 연동 도구 모음: 웹후크, REST 클라이언트, OAuth | 외부 연동 개발자 |
@@ -81,12 +81,12 @@ Frontend Apps              Shared Libraries           Backend APIs
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-모든 프런트엔드 앱은 `@churchapps/helpers`에 의존합니다. 웹 앱은 추가로 `@churchapps/apphelper` 패키지에도 의존합니다. 모든 백엔드 API는 `@churchapps/helpers`와 `@churchapps/apihelper` 둘 다에 의존합니다.
+모든 프런트엔드 앱은 `@churchapps/helpers`에 의존합니다. 웹 앱은 추가로 `@churchapps/apphelper` 패키지에도 의존합니다. Api와 AskApi는 `@churchapps/helpers`와 `@churchapps/apihelper` 둘 다에 의존합니다. LessonsApi는 공유 패키지를 사용하지 않습니다.
 
 ## 다음 단계
 

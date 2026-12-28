@@ -15,12 +15,12 @@ Der gemeinsam genutzte ChurchApps-Code wird unter dem npm-Scope `@churchapps/*` 
 
 | Paket | Beschreibung | Verwendet von |
 |-------|--------------|---------------|
-| [`@churchapps/helpers`](./helpers.md) | Grundlagenschicht: framework-unabhängige Hilfsfunktionen und die gemeinsamen TypeScript-Schnittstellen, die den anwendungsübergreifenden Datenvertrag bilden | Alle Projekte |
-| [`@churchapps/apihelper`](./api-helper.md) | Serverseitige Express-Hilfsfunktionen: Authentifizierung, Basis-Controller, Datenbankzugriff, AWS- und E-Mail-Integrationen | Alle APIs |
+| [`@churchapps/helpers`](./helpers.md) | Grundlagenschicht: framework-unabhängige Hilfsfunktionen und die gemeinsamen TypeScript-Schnittstellen, die den anwendungsübergreifenden Datenvertrag bilden | Alle Projekte außer LessonsApi |
+| [`@churchapps/apihelper`](./api-helper.md) | Serverseitige Express-Hilfsfunktionen: Authentifizierung, Basis-Controller, Datenbankzugriff, AWS- und E-Mail-Integrationen | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | Gemeinsame React-Komponenten und Funktionsmodule (Anmeldung, Spenden, Formulare, Markdown, Website) | Alle Web-Apps |
 | `@churchapps/content-providers` | Abstraktion über Drittanbieter für Inhalte (Lessons.church, Planning Center, Dropbox und weitere) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Werkzeugkasten für den Aufbau von B1.church-Integrationen: Webhook-Verifizierung, typisierter REST-Client, OAuth-Hilfsfunktionen | Externe Integrationsentwickler |
-| `@churchapps/texting` | Abstraktion für SMS-Anbieter (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | Abstraktion für Texting-Anbieter (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 Die Abhängigkeitsrichtung verläuft strikt nach unten: Apps hängen von `apihelper` und `apphelper` ab, und diese deklarieren `@churchapps/helpers` als **Peer-Abhängigkeit**, damit jede App genau eine Kopie davon auflöst.
 

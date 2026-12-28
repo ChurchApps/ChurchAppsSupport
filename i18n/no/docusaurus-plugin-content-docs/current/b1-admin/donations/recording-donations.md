@@ -32,7 +32,7 @@ Gaver registreres i B1 Admin gjennom batchsystemet. Du oppretter en batch som re
 ## Legge inn enkeltgaver {#entering-individual-donations}
 
 1. På detaljsiden for batchen vises panelet for innlegging av gaver ved siden av gavelisten. Under **Select Person or Anonymous** skriver du giverens navn i søkefeltet for å finne vedkommende, eller klikker **Anonymous**. (Å klikke **Add Donation** øverst på siden hopper til dette panelet.)
-2. Etter at du har valgt en person, viser skjemaet feltene **Date** (starter på batchdatoen), **Method** (Check, Cash, Card eller In-Kind), **Fund** (vises når menigheten din har mer enn ett fond), **Memo (prints on statement)**, **Notes (internal)**, **Amount** og **Check #** (eller **Last 4 digits** for kortgaver, eller **Item** for å beskrive en gave i naturalier; kontantgaver har ikke et detaljfelt). Klikk **Change** ved siden av giverens navn for å velge noen andre.
+2. Etter at du har valgt en person, viser skjemaet feltene **Date** (starter på batchdatoen), **Method** (Check, Cash, Card, Mobile Money eller In-Kind), **Fund** (vises når menigheten din har mer enn ett fond), **Memo (prints on statement)**, **Notes (internal)**, **Amount** og **Check #** (eller **Last 4 digits** for kortgaver, eller **Item** for å beskrive en gave i naturalier; kontantgaver har ikke et detaljfelt). Klikk **Change** ved siden av giverens navn for å velge noen andre.
 3. Fyll inn detaljene og klikk **Add Donation** (eller trykk Enter). Hvis beløpet er tomt eller null, ber skjemaet deg om å skrive inn et beløp større enn null i stedet for å lagre. Det eneste unntaket er en [naturalgave](#in-kind-gifts), som kan lagres uten beløp.
 4. Gaven legges til i gavelisten, og skjemaet nullstilles slik at du kan legge inn neste. Datoen, metoden, fondet, memoet og notatene beholder verdiene du har satt, så en stabel med lignende sjekker krever bare giver, beløp og sjekknummer.
 
@@ -46,6 +46,16 @@ På giverens [giveroppgave](giving-statements.md#in-kind-gifts) vises gaven som 
 
 For å fjerne et anslag fra en gave du allerede har lagt inn, klikk **Edit** på gaven, sørg for at feltet **Item** er fylt ut, tøm beløpet, og klikk **Save**.
 
+### Legge til en giver som ikke finnes i databasen ennå {#adding-a-donor-who-isnt-in-the-database-yet}
+
+Hvis søket etter giver ikke finner noen, viser panelet **No records found** med en lenke **Add New Person**.
+
+1. Klikk på **Add New Person**.
+2. Skriv inn giverens **First Name** og **Last Name**, og eventuelt **Email**, og klikk deretter på **Add**. Hvis B1 finner personer som kan være den samme giveren, lister den dem slik at du kan velge **Use Existing** eller **Create Anyway**.
+3. Den nye personen velges som giver med én gang, slik at du kan fullføre innleggingen av gaven uten å forlate batchen.
+
+Den samme lenken vises i giversøket i den fullstendige donasjonseditoren. Den tilbys bare personer som kan redigere personregistreringer; andre kan fortsatt søke etter eksisterende givere.
+
 :::tip Memo eller Notes?
 **Memo** skrives ut på giverens gaveoversikt og kvittering, ved siden av gaven. Bruk det til det giveren bør se, for eksempel formålet med en øremerket gave («Ungdomstur»). **Notes** er bare for de ansatte og skrives aldri ut. Når noen gir på nett, lagres det de skriver i memo-feltet på giveskjemaet som gavens memo.
 :::
@@ -58,16 +68,6 @@ Hvis batchen er [lukket](batches.md#closing-and-reopening-a-batch), er innleggin
 Du kan raskt legge inn flere gaver på rad uten å forlate batchsiden. Skjemaet nullstilles etter hver registrering, slik at du kan gå effektivt gjennom en stabel med sjekker eller konvolutter.
 :::
 
-### Legge til en giver som ikke finnes i databasen ennå {#adding-a-donor-who-isnt-in-the-database-yet}
-
-Hvis søket etter giver ikke finner noen, viser panelet **No records found** med en lenke **Add New Person**.
-
-1. Klikk på **Add New Person**.
-2. Skriv inn giverens **First Name** og **Last Name**, og eventuelt **Email**, og klikk deretter på **Add**. Hvis B1 finner personer som kan være den samme giveren, lister den dem slik at du kan velge **Use Existing** eller **Create Anyway**.
-3. Den nye personen velges som giver med én gang, slik at du kan fullføre innleggingen av gaven uten å forlate batchen.
-
-Den samme lenken vises i giversøket i den fullstendige donasjonseditoren. Den tilbys bare personer som kan redigere personregistreringer; andre kan fortsatt søke etter eksisterende givere.
-
 ## Importere gaver fra en CSV-fil {#importing-donations-from-a-csv-file}
 
 Hvis gavene dine allerede ligger i et regneark – for eksempel en eksport fra et annet giving-system eller telleteamets tellingsark – kan du importere dem til en batch i stedet for å skrive inn hver enkelt.
@@ -77,7 +77,7 @@ Hvis gavene dine allerede ligger i et regneark – for eksempel en eksport fra e
    - **Amount** (påkrevd; `Total` fungerer også) -- valutasymboler og komma ignoreres, så `$1,250.00` er greit. Beløpet må være større enn null, også for naturalgaver.
    - **Date** – bruk et format som `2026-10-25` eller `10/25/2026`. Hvis feltet er tomt, brukes batchdatoen.
    - **Fund** – fondets navn, uten hensyn til store og små bokstaver. Hvis feltet er tomt, brukes ditt første fond.
-   - **Method** – **Check**, **Cash**, **Card** eller **In-Kind**. Hvis feltet er tomt, brukes **Check**.
+   - **Method** -- **Check**, **Cash**, **Card**, **Mobile Money** eller **In-Kind**. Hvis feltet er tomt, brukes **Check**.
    - **Check Number** – sjekknummeret (eller annen betalingsdetalj).
    - **Notes**
    - **Email**, **Name**, eller **First Name** og **Last Name** – brukes til å finne giveren blant personene i databasen din. Et navn skrevet som «Smith, John» leses som «John Smith».
@@ -96,7 +96,7 @@ Etter importen bruker du **Edit** på en anonym gave for å velge riktig person.
 For å registrere én enkelt gave uten å åpne en batch, åpner du giverens post i **People** og klikker **Log a gift** (i giving-oversikten, eller i personens giving-visning).
 
 1. Angi **Date** og **Amount**. (En [naturalgave](#in-kind-gifts) kan lagres uten beløp.)
-2. Velg **Fund** og **Method** (Check, Cash, Card eller In-Kind), og skriv inn **Check #**, **Last 4 digits** eller **Item** (for gaver i naturalier) om nødvendig.
+2. Velg **Fund** og **Method** (Check, Cash, Card, Mobile Money eller In-Kind), og skriv inn **Check #**, **Last 4 digits** eller **Item** (for gaver i naturalier) om nødvendig.
 3. Legg eventuelt til **Notes**, og klikk deretter **Save**.
 
 Gaven lagres i batchen for den datoen. Hvis det ikke finnes noen batch for datoen ennå, opprettes en automatisk og får datoen som navn.
@@ -115,7 +115,7 @@ Noen ganger gir en giver til flere fond i én transaksjon. Slik håndterer du de
 
 ## Redigere eller fjerne gaver {#editing-or-removing-donations}
 
-For å redigere en gave klikker du på knappen **Edit** på raden i batchen. Du kan endre datoen, beløpet, fondet, betalingsmetoden (Check, Cash, Card eller In-Kind) eller andre detaljer, inkludert **Memo** og **Notes**. For en gave i naturalier merker editoren detaljfeltet **Item**, slik at du kan beskrive hva som ble gitt. Klikk **Save** når du er ferdig.
+For å redigere en gave klikker du på knappen **Edit** på raden i batchen. Du kan endre datoen, beløpet, fondet, betalingsmetoden (Check, Cash, Card, Mobile Money eller In-Kind) eller andre detaljer, inkludert **Memo** og **Notes**. For en gave i naturalier merker editoren detaljfeltet **Item**, slik at du kan beskrive hva som ble gitt. Klikk **Save** når du er ferdig.
 
 :::tip
 Linjen under batchnavnet øverst på siden oppdateres automatisk og viser batchdatoen, antall gaver og det samlede beløpet i dollar når du legger til eller endrer registreringer. Bruk den til å avstemme mot innskuddsseddelen din.
@@ -156,6 +156,8 @@ Gaven refunderes i sin helhet gjennom den opprinnelige betalingsløsningen og me
 Knappen **Refund** vises bare for personer med **Edit Donations**, og bare for gaver som er betalt på nett (de har en transaksjon i betalingsløsningen) og fortsatt har status **Complete**. Manuelt registrerte gaver (kontanter, sjekk) har ingen betalingstransaksjon å refundere – rediger eller slett dem i stedet.
 :::
 
+Refusjoner av mobilpenger via **PawaPay** kan ta lengre tid enn refusjon til kort. Hvis pengene fortsatt er på vei, sier B1 fra om det, og gaven endres til **Refunded** når PawaPay bekrefter det.
+
 ### Refusjoner gjort i leverandørens dashbord {#refunds-in-provider-dashboard}
 
 Når du refunderer en gave i dashbordet til **Stripe**, **PayPal** eller **Paystack**, oppdaterer B1 gaven for deg:
@@ -167,6 +169,8 @@ Når du refunderer en gave i dashbordet til **Stripe**, **PayPal** eller **Payst
 **PayPal:** hvis menigheten din koblet til PayPal før desember 2026, åpner du [gaveinnstillingene](online-giving-setup.md) og klikker **Save** én gang, slik at PayPal begynner å informere B1 om refusjoner.
 
 **Kingdom Funding:** B1 blir bare informert når en betaling annulleres før den er avregnet, og bare hvis hendelsen `transaction.void.success` er slått på i handelsportalen din. Registrer en refusjon som er gjort etter avregning, for hånd ved å redigere gaven.
+
+**PawaPay:** B1 kjenner bare til refusjoner du starter i B1 Admin. Hvis du refunderer en gave i PawaPay-dashbordet, må du redigere gaven i B1 manuelt.
 :::
 
 ## Skrive ut en kvittering for én gave {#printing-a-receipt-for-one-gift}

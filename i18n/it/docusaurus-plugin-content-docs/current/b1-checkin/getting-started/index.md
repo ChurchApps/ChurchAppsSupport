@@ -17,7 +17,7 @@ Configurare B1 Church Checkin richiede solo pochi minuti. Questa sezione ti guid
 - **Un tablet iPad o Android** -- Un tablet da 10 pollici funziona al meglio per l'esperienza kiosk. L'app si usa in orientamento verticale.
 - **Un account ChurchApps con accesso al check-in** -- L'email e la password che usi per B1 Admin o altri prodotti ChurchApps, con l'autorizzazione **Checkin** nella tua chiesa (vedi [Account per il kiosk di check-in](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **Wi-Fi** -- Il kiosk ha bisogno di una connessione internet per ogni check-in; vedi [Risoluzione dei problemi e funzionamento offline](./troubleshooting.md).
-- **Una stampante di etichette di rete** (opzionale) -- Una stampante di etichette Brother QL o Zebra sulla stessa rete Wi-Fi, per stampare etichette con il nome e tagliandi di ritiro per i genitori. L'app può scansionare la tua rete locale per trovarla.
+- **Una stampante di etichette di rete** (opzionale) -- Una stampante di etichette Brother QL, Zebra o un'altra [stampante di etichette supportata](./printer-setup.md#supported-printers-and-labels) sulla stessa rete Wi-Fi, per stampare etichette con il nome e tagliandi di ritiro per i genitori. L'app può scansionare la tua rete locale per trovare i modelli Brother QL e Zebra.
 
 ## Installazione
 

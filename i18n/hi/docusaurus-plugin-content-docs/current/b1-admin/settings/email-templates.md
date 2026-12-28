@@ -72,7 +72,7 @@ Subject या Body के ऊपर किसी मर्ज फ़ील्�
 - वे वर्कफ़्लो की [Send Text](../serving/workflows.md#sending-a-text) क्रिया की **Start from a template** सूची में भी दिखते हैं।
 - वे ईमेल टेम्पलेट चयनकर्ताओं से बाहर रखे जाते हैं, वर्कफ़्लो की **Send Email** क्रिया सहित।
 
-टेक्स्टिंग के लिए एक जुड़े [टेक्स्टिंग प्रदाता](./church-settings.md#texting) की आवश्यकता होती है।
+टेक्स्टिंग के लिए एक जुड़े [टेक्स्टिंग प्रदाता](./church-settings.md#texting) की आवश्यकता होती है। यदि आपका प्रदाता WhatsApp है, तो ये वे टेम्पलेट नहीं हैं जिन्हें Meta स्वीकृत करता है: यहाँ का टेक्स्ट टेम्पलेट आपके general announcement के अंदर, एक पंक्ति में और 900 अक्षरों तक जाता है। देखें [WhatsApp Texting](./whatsapp.md#sending-messages)।
 
 ## टेम्पलेट का पूर्वावलोकन {#previewing-a-template}
 

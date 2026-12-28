@@ -135,7 +135,9 @@ Both entry points route through the same code path: `register` (pay at signup) a
 - **No gateway.** The church has no giving gateway (`hasGateway` checks `gateway.loadAll`). The B1App payment step shows **Register and Pay Later** instead of a card form.
 - **Pay later.** The body sends `payLater: true` and the event's `allowPayLater` is on. With a gateway and `allowPayLater` off, `payLater` is refused with a 400. B1App shows the **Register and Pay Later** button beside the card form only when `allowPayLater` is on.
 
-Guest (no `au.id`) priced registrations must carry a `captchaPass` from `POST /giving/donate/captcha-verify`. `CaptchaPass.verify` (now in `shared/helpers`) runs just before the charge, so waitlist and free signups are unaffected. When `CAPTCHA_ENFORCE=true` and the pass is missing or invalid, the new registration is rolled back with `deleteCascade()` and the call returns 403. B1App's `RegistrationPaymentForm` shows the reCAPTCHA checkbox to guests and sends the pass with both the card save and the registration.
+Failed charges are counted in `AnonymousRateLimiter` (15 an hour, per login for members of the church and per IP address for guests). Past the limit, `register` rolls the new registration back and returns 429, and `/:id/pay` returns 429 for anyone without `registrations.edit`. A caller signed in to a different church counts as a guest, and only a payment method the caller owns or has just entered can be charged.
+
+Guest (no `au.id`, or signed in to another church) priced registrations must carry a `captchaPass` from `POST /giving/donate/captcha-verify`. `CaptchaPass.verify` (now in `shared/helpers`) runs just before the charge, so waitlist and free signups are unaffected. When `CAPTCHA_ENFORCE=true` and the pass is missing or invalid, the new registration is rolled back with `deleteCascade()` and the call returns 403. B1App's `RegistrationPaymentForm` shows the reCAPTCHA checkbox to guests and sends the pass with both the card save and the registration.
 
 ## Offline payments and refunds
 

@@ -358,8 +358,8 @@ Basisti: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Hent én av menighetens varianter etter ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Menighetens varianter for hver ressurs på ett innholdselement, sortert etter `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Menighetens varianter for en ressurs, sortert etter `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Vedlikehold. Starter en WEBM-transkoding for hver ressurs, i alle menigheter, som har en MP4-variant og ingen `WEBM`-variant ennå. Returnerer `{}` |
-| POST | `/` | JWT | Lessons.Edit | Opprett eller oppdater varianter (batch). Hvert element: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 hvis `resourceId` ikke tilhører menigheten. Flagger pakken for zipping og starter en WEBM-transkoding når ressursen har en MP4 og ingen `WEBM`-variant |
+| GET | `/createWebms` | JWT | Lessons.Edit | Vedlikehold. Gjør ingenting nå: AWS avsluttet transkodingstjenesten den brukte 13. november 2025, så det lages ingen nye WEBM-kopier, og videoer spilles av fra MP4. Returnerer `{}` |
+| POST | `/` | JWT | Lessons.Edit | Opprett eller oppdater varianter (batch). Hvert element: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 hvis `resourceId` ikke tilhører menigheten. Flagger pakken for zipping |
 | DELETE | `/:id` | JWT | Lessons.Edit | Slett en variant og dens lagrede fil, og flagg pakken for zipping. Returnerer `{}` |
 
 ## Eiendeler

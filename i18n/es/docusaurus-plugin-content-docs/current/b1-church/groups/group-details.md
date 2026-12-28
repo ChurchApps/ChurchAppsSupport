@@ -176,7 +176,7 @@ Después de enviar una solicitud, el botón se reemplaza por un aviso de **Solic
 
 Si no había iniciado sesión y tocó **Inicie sesión para unirse**, regresará al grupo después de iniciar sesión y el paso de unirse comienza automáticamente: un grupo abierto lo agrega de inmediato, y un grupo que requiere aprobación abre el cuadro de diálogo **Solicitar unirse**.
 
-Si no aparece ninguno de los dos botones, el grupo está cerrado y un líder o administrador debe agregar a los miembros manualmente.
+Si no aparece ninguno de los dos botones, el grupo está cerrado y un líder o administrador debe agregar a los miembros manualmente. Los ministerios de servicio nunca muestran un botón para unirse, porque sus líderes eligen quién pertenece.
 
 :::info
 Debe haber iniciado sesión para unirse o solicitar unirse a un grupo. Si un grupo está cerrado y desea unirse, comuníquese con la oficina de su iglesia o con uno de los líderes del grupo.

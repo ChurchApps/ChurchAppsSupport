@@ -16,7 +16,7 @@ Alt i tjenesteområdet bygger på tre byggeklosser. Et **tjenesteområde** er en
 
 - Legg til de frivillige dine i [personkatalogen](../people/adding-people.md)
 - For å opprette tjenesteområder og team trenger du tillatelsen **Rediger grupper** (se [Roller og tillatelser](../settings/roles-permissions.md)); tjenesteområder og team er grupper i bakgrunnen
-- For å opprette plantyper trenger du enten tillatelsen **Planer: Rediger** eller medlemskap i tjenesteområdet
+- For å opprette plantyper trenger du enten tillatelsen **Planer: Rediger** eller å være leder for tjenesteområdet
 
 </div>
 
@@ -27,9 +27,9 @@ Alt i tjenesteområdet bygger på tre byggeklosser. Et **tjenesteområde** er en
 - Tjenesteområdene dine vises som faner øverst. Klikk på en fane for å arbeide i det tjenesteområdet; navnet blir sidetittelen.
 - Hvis du er administrator, bestemmer bryteren **Mine** / **Alle** hvilke faner du ser. **Mine** viser tjenesteområdene du er medlem av, pluss alle tjenesteområder uten medlemmer ennå; **Alle** viser alle tjenesteområdene. Hvis du velger et tjenesteområde du ikke er medlem av, og bytter tilbake til **Mine**, forteller siden deg: *«Tjenesteområdene dine er skjult fordi du ikke er medlem. Velg «Alle» ovenfor for å se dem.»*
 - Når menigheten din har mer enn seks tjenesteområder, vises en boks **Finn et tjenesteområde**, slik at du kan filtrere fanene på navn.
-- Det valgte tjenesteområdet viser tre kort: **Plantyper** og **Tjenestelag** ved siden av hverandre, og **Innholdsleverandører** under.
+- Det valgte tjenesteområdet viser tre kort: **Plantyper** og **Tjenestelag** ved siden av hverandre, og **Innholdsleverandører** under. Kortet **Innholdsleverandører** vises bare for personer med tillatelsen **Planer: Rediger**.
 
-Ansatte som ikke er administratorer, ser bare tjenesteområdene de er medlem av. De kan fortsatt opprette plantyper og planer og administrere tjenestelaget for disse tjenesteområdene uten tillatelsen Planer: Rediger.
+Ansatte som ikke er administratorer, ser bare tjenesteområdene de er medlem av. Ledere for et tjenesteområde kan opprette plantyper og planer og administrere tjenestelaget for det uten tillatelsen Planer: Rediger. Andre medlemmer kan se planene, men ikke endre dem.
 
 ## Opprette et tjenesteområde
 
@@ -43,7 +43,7 @@ Du blir automatisk lagt til som medlem av det nye tjenesteområdet, slik at det 
 
 Klikk på **Rediger tjenesteområde** øverst på tjenestesiden for å åpne gruppesiden til tjenesteområdet. Et tjenesteområde er en gruppe med *tjenesteområde*-merket, så du administrerer det som enhver annen gruppe:
 
-- Legg til eller fjern ansatte og frivillige som hører til under **Medlemmer** (se [Gruppemedlemmer](../groups/group-members.md)). Medlemmer av et tjenesteområde kan administrere planene sine i B1 Admin.
+- Legg til eller fjern ansatte og frivillige som hører til under **Medlemmer** (se [Gruppemedlemmer](../groups/group-members.md)). Medlemmer av et tjenesteområde kan se planene sine i B1 Admin, og lederne kan redigere dem. Personer kan ikke bli med i et tjenesteområde selv på B1.church, uansett hva innstillingen **Enrollment** sier.
 - Klikk på stjernen (**Gjør til leder**) ved siden av et medlem for å merke dem som leder. Tjenesteområdelederne er de B1 varsler når en frivillig godtar eller avslår et oppdrag, når en planlagt leksjon ikke kunne kortes ned som forventet, og når [varsler om lederhull](./plans.md#leader-gap-alerts) sendes ut. Et steg for [bekreftelse av tjenesteoppdrag](./workflows.md#serving-assignment-confirmations) i en arbeidsflyt uten standardmottaker faller også tilbake til tjenesteområdets leder.
 - Bruk gruppens knapp **Rediger** for å gi tjenesteområdet nytt navn eller slette det.
 
@@ -110,10 +110,10 @@ Kortet **Innholdsleverandører** nederst på tjenesteområdets tjenestesiden kob
 | Oppgave | Krever |
 |---|---|
 | Legge til et tjenesteområde, legge til et lag, gi nytt navn til eller slette noe av dette, endre medlemmer og ledere | Tillatelsen **Rediger grupper** |
-| Legge til, redigere eller slette en plantype; opprette og redigere planer, posisjoner, tildelinger, tidspunkter og gudstjenesteorden | Tillatelsen **Planer: Rediger**, eller medlemskap i planens tjenesteområde |
+| Legge til, redigere eller slette en plantype; opprette og redigere planer, posisjoner, tildelinger, tidspunkter og gudstjenesteorden | Tillatelsen **Planer: Rediger**, eller å være leder for planens tjenesteområde |
 | Registrere datoer for fravær for en frivillig på lagsiden | Tillatelsen **Planer: Rediger** |
-| Bruke redigeringsverktøyene i Planoversikten (tildele fra rutenettet, Automatisk planlegging, e-post eller tekst til frivillige) | Tillatelsen **Planer: Rediger** (tjenesteområdemedlemmer uten den ser rutenettet skrivebeskyttet) |
-| Koble til eller fra en innholdsleverandør | Tilgang til tjenesteområdets tjenestesider |
+| Bruke redigeringsverktøyene i Planoversikten (tildele fra rutenettet, Automatisk planlegging, e-post eller tekst til frivillige) | Tillatelsen **Planer: Rediger** (tjenesteledere og medlemmer uten den ser rutenettet skrivebeskyttet) |
+| Koble til eller fra en innholdsleverandør | Tillatelsen **Planer: Rediger** |
 
 ## Relaterte artikler
 

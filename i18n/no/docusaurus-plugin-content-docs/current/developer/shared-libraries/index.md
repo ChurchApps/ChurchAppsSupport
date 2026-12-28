@@ -15,12 +15,12 @@ ChurchApps' delte kode publiseres til npm under `@churchapps/*`-omfanget. Alle d
 
 | Pakke | Beskrivelse | Brukes av |
 |---------|-------------|-----------|
-| [`@churchapps/helpers`](./helpers.md) | Fundamentlaget: rammeuavhengige hjelpefunksjoner og de delte TypeScript-grensesnittene som utgjør den tverrgående dataavtalen mellom appene | Alle prosjekter |
-| [`@churchapps/apihelper`](./api-helper.md) | Serverside Express-verktøy: autentisering, basiskontrollere, databasetilgang, AWS- og e-postintegrasjoner | Alle API-er |
+| [`@churchapps/helpers`](./helpers.md) | Fundamentlaget: rammeuavhengige hjelpefunksjoner og de delte TypeScript-grensesnittene som utgjør den tverrgående dataavtalen mellom appene | Alle prosjekter unntatt LessonsApi |
+| [`@churchapps/apihelper`](./api-helper.md) | Serverside Express-verktøy: autentisering, basiskontrollere, databasetilgang, AWS- og e-postintegrasjoner | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | Delte React-komponenter og funksjonsmoduler (innlogging, gaver, skjemaer, markdown, nettsted) | Alle webapper |
 | `@churchapps/content-providers` | Abstraksjon over tredjeparts innholdsleverandører (Lessons.church, Planning Center, Dropbox og flere) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Verktøysett for å bygge B1.church-integrasjoner: verifisering av webhooks, typet REST-klient, OAuth-hjelpere | Eksterne integrasjonsutviklere |
-| `@churchapps/texting` | SMS-leverandørabstraksjon (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | Abstraksjon for tekstmeldingsleverandører (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 Avhengighetsretningen går strengt nedover: apper er avhengige av `apihelper` og `apphelper`, som deklarerer `@churchapps/helpers` som en **peer dependency**, slik at hver app bruker nøyaktig én kopi av den.
 

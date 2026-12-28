@@ -131,6 +131,8 @@ Kapag nakakonekta na ng iyong simbahan ang isang [texting provider](../settings/
 4. I-type o i-edit ang iyong mensahe. Para gawin itong personal, i-click ang placeholder chip sa ilalim ng message box -- **First Name**, **Last Name**, **Display Name**, **Church Name**, o **Group Name** -- para ipasok ito sa kinaroroonan ng iyong cursor. Pinupunan ang bawat placeholder ng sariling detalye ng tatanggap kapag naipadala na ang text; ang **Group Name** ay nagiging pangalan ng grupo.
 5. I-click ang **Send**.
 
+Kung nagte-text ang inyong simbahan sa WhatsApp, maaari ka ring pumili ng naaprubahang **WhatsApp template** at punan ang mga blangko nito. Tingnan ang [WhatsApp Texting](../settings/whatsapp.md#sending-messages).
+
 Tingnan ang [Personalizing Texts with Merge Fields](../settings/church-settings.md#personalizing-texts-with-merge-fields) para sa mas detalyadong impormasyon.
 
 ## Pag-export ng Datos ng Grupo {#exporting-group-data}

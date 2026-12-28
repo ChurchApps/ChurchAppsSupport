@@ -21,17 +21,21 @@ Base path: `/messaging/conversations`
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | Load conversations by comma-separated IDs with first/last messages |
 | GET | `/messages/:contentType/:contentId` | JWT | — | Load conversations for content with paginated messages (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | Get post-type conversations for the current user's groups |
+| GET | `/posts` | JWT | — | Get post-type conversations for the current user's groups. Private message threads are never included |
 | GET | `/posts/group/:groupId` | JWT | — | Get post-type conversations for a specific group |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Newest notes across every record for the B1 Admin Notes page. `section` is `people`, `groups`, `events` or `workflows` (400 otherwise); `limit` defaults to 25 (max 100); `before` is the cursor from the previous page. Each note still passes its own type's rule (People Edit / confidential notes permission, leaders of the group, event viewers, workflow card viewers), so callers only see notes they could open. Note text is cut to 300 characters |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | Message counts for event request discussions: one `{ eventId, postCount }` row per request that has a thread. Up to 200 comma-separated event ids. Calendar staff (Content Edit or Calendars Admin) get every id; anyone else only the requests they made |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Get or create the current conversation for content (auto-decrypts contentId) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | Load conversations by content type and ID |
 | GET | `/:churchId/:id` | Public | — | Load a single conversation by ID |
-| POST | `/` | JWT | — | Create or update conversations (batch) |
-| POST | `/start` | JWT | — | Start a new conversation with an initial comment message |
+| POST | `/` | JWT | — | Create or update conversations (batch). To start one with a `groupId`, the caller must belong to that group or have `content.edit` |
+| POST | `/start` | JWT | — | Start a new conversation with an initial comment message. Same rules as `POST /` |
 | POST | `/ensure` | JWT | — | Get or create the public live stream chat room for the caller's church. Body: `{ contentType, contentId }`, where `contentType` must be `streamingLive`. Returns the current conversation for that `contentId`, creating it (public, anonymous posts allowed) if there is none. `401` without a signed-in user, for any other `contentType`, or when `contentId` is missing |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | Delete a conversation |
+
+### Private message access control {#private-message-access-control}
+
+Conversations with `contentType: "privateMessage"` can be read and posted to only by the two people in them. No permission grants access, including `content.edit`: staff can't read, edit, or delete a private message or its thread through any route on this page. Such calls get `401`, and routes that return lists leave private threads out. `GET /current/:churchId/privateMessage/:contentId` always returns `401`; open a thread by its conversation ID instead.
 
 ### Person notes access control
 
@@ -86,10 +90,10 @@ Base path: `/messaging/messages`
 | GET | `/conversation/:conversationId` | JWT | — | Load all messages for a conversation |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | Load all messages for a conversation (public catchup for live chat) |
 | GET | `/:churchId/:id` | Public | — | Load a single message by ID |
-| POST | `/` | JWT | — | Save messages (batch). Sends real-time updates and triggers notifications. Updating an existing message requires being its author or holding `content.edit`; the stored author is never reassignable |
+| POST | `/` | JWT | — | Save messages (batch). Sends real-time updates and triggers notifications. A new message is always saved as the signed-in person, whatever `personId` is sent. Updating an existing message requires being its author or holding `content.edit` (author only in a private message); its author and conversation can't be changed. `404` when the message is not found |
 | POST | `/send` | Public | — | Send messages (batch, public). Sends real-time updates via WebSocket and triggers notifications |
 | POST | `/setCallout` | JWT | — | (legacy) Broadcast a callout message in real time. No active client; live stream chat no longer renders callouts |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | Toggle an emoji reaction for the current user. Body: `{ emoji }`. Adds the reaction, or removes it when the caller has already reacted with that emoji, and broadcasts a `reaction` event to the conversation. Returns `{ messageId, emoji, added }`. Allowed for group members in their group's feeds (including feeds they cannot post to), the two people in a private message, hosts with `chat.host` in host chat, anyone who can post to that note or open that workflow card or task, any signed-in church user in a public live stream room, and `content.edit` staff anywhere; otherwise `401`. `400` without `emoji`; `404` when the message or its conversation is not found |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Toggle an emoji reaction for the current user. Body: `{ emoji }`. Adds the reaction, or removes it when the caller has already reacted with that emoji, and broadcasts a `reaction` event to the conversation. Returns `{ messageId, emoji, added }`. Allowed for group members in their group's feeds (including feeds they cannot post to), the two people in a private message, hosts with `chat.host` in host chat, anyone who can post to that note or open that workflow card or task, any signed-in church user in a public live stream room, and `content.edit` staff anywhere except private messages; otherwise `401`. `400` without `emoji`; `404` when the message or its conversation is not found |
 | DELETE | `/:id` | JWT | Author or moderator | Delete a message and broadcast the deletion in real time. `404` when the message is not found; `401` when the caller is neither its author nor allowed to moderate it. See [Message moderation](#message-moderation) |
 
 ### Message moderation
@@ -97,7 +101,7 @@ Base path: `/messaging/messages`
 Deleting a message is allowed for:
 
 - the message's author;
-- staff with `content.edit` (anywhere in the church);
+- staff with `content.edit` (anywhere in the church except private messages);
 - **group leaders**, for conversations with a `contentType` of `group` or `groupAnnouncement` whose `contentId` is a group they lead (`leaderGroupIds` on the JWT).
 
 Event request discussions (`contentType` `eventRequest`, `contentId` the event id) are read and written only by calendar staff (Content Edit or Calendars Admin) and the person who requested the event. They are kept apart from the event's `eventNote` staff notes. The requester can delete only their own messages; calendar staff can delete any in the thread.
@@ -164,7 +168,7 @@ Base path: `/messaging/notifications`
 | POST | `/create` | JWT | `messaging.admin` | Create notifications for multiple people. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Mark all notifications as read for a person |
 | POST | `/sendTest` | JWT | — | Send a test push notification. Body: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | Create a notification for one person in the caller's church. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. A `churchId` in the body is not read |
+| POST | `/ping` | JWT | `messaging.admin` | Create a notification for one person in the caller's church. Body: `{ personId, contentType, contentId, message }`. The caller is recorded as the person who triggered it. A `churchId` or `triggeredByPersonId` in the body is not read |
 | DELETE | `/my` | JWT | — | Delete all of the current user's notifications. The hidden entries that track unread private messages are kept |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Delete a notification |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Count how many of a group's members a push would reach |
@@ -311,7 +315,7 @@ Browser push subscriptions (W3C Web Push with VAPID keys). A subscription is sto
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: the server's VAPID public key (`""` when none is set) and whether web push is configured, meaning both VAPID keys are present |
-| POST | `/subscribe` | JWT | — | Save the current user's browser subscription. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` must be an `https` URL and `appName` defaults to `B1AppPwa`. Updates the church's device that already holds that subscription or endpoint (otherwise creates one), links it to the caller, and removes the church's other device rows for the same endpoint. Returns `{ success: true, id }`; an invalid body returns `200` with `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | Save the current user's browser subscription. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` must be an `https` URL on a public host and `appName` defaults to `B1AppPwa`. Updates the church's device that already holds that subscription or endpoint (otherwise creates one), links it to the caller, and removes the church's other device rows for the same endpoint. Returns `{ success: true, id }`; an invalid body returns `200` with `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | Delete every device row holding a subscription endpoint, in any church. Body: `{ endpoint }`, an `https` URL of at least 40 characters (otherwise `{ success: false }`). No sign-in is needed; knowing the endpoint URL is the only check. Returns `{ success: true }` |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Delete a subscription by its device ID. Returns `{ success: true }`. `401` when the device is not the caller's or does not exist |
 

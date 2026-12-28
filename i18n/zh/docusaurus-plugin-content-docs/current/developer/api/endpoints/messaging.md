@@ -21,17 +21,21 @@ description: "ChurchApps 消息 API 端点参考：对话、备注访问规则�
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | 通过逗号分隔的 ID 加载对话，包含首条和末条消息 |
 | GET | `/messages/:contentType/:contentId` | JWT | — | 加载某内容的对话及分页消息（`?page=&limit=`） |
-| GET | `/posts` | JWT | — | 获取当前用户所在小组的帖子类型对话 |
+| GET | `/posts` | JWT | — | 获取当前用户所在小组的帖子类型对话。私信对话线程从不包括在内 |
 | GET | `/posts/group/:groupId` | JWT | — | 获取特定小组的帖子类型对话 |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | B1 管理后台备注页面中，所有记录的最新备注。`section` 为 `people`、`groups`、`events` 或 `workflows`（否则返回 400）；`limit` 默认为 25（最大 100）；`before` 为上一页的游标。每条备注仍需通过其所属类型的规则检查（人员编辑 / 机密备注权限、小组领袖、活动查看者、工作流卡片查看者），因此调用方只能看到其有权打开的备注。备注文本截取前 300 个字符 |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | 活动申请讨论的消息数量：每个有讨论串的申请返回一行 `{ eventId, postCount }`。最多 200 个以逗号分隔的活动 ID。日历工作人员（Content Edit 或 Calendars Admin）可获得全部 ID；其他人仅能获得自己提交的申请 |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | 获取或创建某内容当前的对话（自动解密 contentId） |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | 按内容类型和 ID 加载对话 |
 | GET | `/:churchId/:id` | Public | — | 按 ID 加载单个对话 |
-| POST | `/` | JWT | — | 创建或更新对话（批量） |
-| POST | `/start` | JWT | — | 以一条初始评论消息开始新对话 |
+| POST | `/` | JWT | — | 创建或更新对话（批量）。若要以 `groupId` 开始对话，调用者必须属于该小组或拥有 `content.edit` |
+| POST | `/start` | JWT | — | 以一条初始评论消息开始新对话。规则与 `POST /` 相同 |
 | POST | `/ensure` | JWT | — | 获取或创建教会直播聊天室的公共对话。请求体：`{ contentType, contentId }`，其中 `contentType` 必须为 `streamingLive`。返回该 `contentId` 当前的对话；若不存在则创建（公开，允许匿名发帖）。未登录时返回 `401`；`contentType` 为其他值或缺少 `contentId` 时同样返回 `401` |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | 删除对话 |
+
+### 私信访问控制 {#private-message-access-control}
+
+`contentType: "privateMessage"` 的对话只能由其中的两个人阅读和发帖。任何权限都不授予访问权，包括 `content.edit`：工作人员无法通过本页面的任何路由阅读、编辑或删除私信或其线程。此类调用将返回 `401`，返回列表的路由会省略私信线程。`GET /current/:churchId/privateMessage/:contentId` 始终返回 `401`；请改用对话 ID 打开线程。
 
 ### 人员备注访问控制 {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Authorization: Bearer <token>
 | GET | `/conversation/:conversationId` | JWT | — | 加载某对话的所有消息 |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | 加载某对话的所有消息（直播聊天的公开追赶接口） |
 | GET | `/:churchId/:id` | Public | — | 按 ID 加载单条消息 |
-| POST | `/` | JWT | — | 保存消息（批量）。发送实时更新并触发通知。更新已有消息需为其作者或拥有 `content.edit` 权限；存储的作者信息不可重新分配 |
+| POST | `/` | JWT | — | 保存消息（批量）。发送实时更新并触发通知。新消息始终以已登录人员的身份保存，无论发送的是什么 `personId`。更新已有消息需为其作者或拥有 `content.edit` 权限（私信中仅限作者）；其作者和对话不可更改。找不到消息时返回 `404` |
 | POST | `/send` | Public | — | 发送消息（批量，公开）。通过 WebSocket 发送实时更新并触发通知 |
 | POST | `/setCallout` | JWT | — | （旧版）实时广播提示消息。目前没有活跃客户端；直播聊天已不再渲染提示 |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | 切换当前用户的表情回应。请求体：`{ emoji }`。若用户尚未以该表情回应则添加，若已回应则移除，并向对话广播 `reaction` 事件。返回 `{ messageId, emoji, added }`。允许的对象包括：小组动态中的小组成员（包括无法发帖的动态）、私信中的两位参与者、主持聊天中拥有 `chat.host` 权限的主持人、可向该备注发帖或打开该工作流卡片或任务的任何人、公开直播聊天室中任何已登录的教会用户，以及任何位置的 `content.edit` 工作人员；否则返回 `401`。缺少 `emoji` 时返回 `400`；找不到消息或其对话时返回 `404` |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | 切换当前用户的表情回应。请求体：`{ emoji }`。若用户尚未以该表情回应则添加，若已回应则移除，并向对话广播 `reaction` 事件。返回 `{ messageId, emoji, added }`。允许的对象包括：小组动态中的小组成员（包括无法发帖的动态）、私信中的两位参与者、主持聊天中拥有 `chat.host` 权限的主持人、可向该备注发帖或打开该工作流卡片或任务的任何人、公开直播聊天室中任何已登录的教会用户，以及除私信外任何位置的 `content.edit` 工作人员；否则返回 `401`。缺少 `emoji` 时返回 `400`；找不到消息或其对话时返回 `404` |
 | DELETE | `/:id` | JWT | Author or moderator | 删除消息并实时广播删除事件。`404` 表示未找到该消息；若调用者既不是作者也无管理权限，则返回 `401`。参见[消息管理](#message-moderation) |
 
 ### 消息管理 {#message-moderation}
@@ -97,7 +101,7 @@ Authorization: Bearer <token>
 以下人员可以删除消息：
 
 - 消息的作者；
-- 拥有 `content.edit` 权限的员工（全教会范围）；
+- 拥有 `content.edit` 权限的员工（除私信外的全教会范围）；
 - **小组领袖**，适用于 `contentType` 为 `group` 或 `groupAnnouncement`、且 `contentId` 为其所领导小组的对话（JWT 中的 `leaderGroupIds`）。
 
 活动申请讨论（`contentType` 为 `eventRequest`、`contentId` 为活动 ID）仅由日历工作人员（Content Edit 或 Calendars Admin）和提出该活动申请的人员读取和写入。它们与活动的 `eventNote` 工作人员备注分开。申请人只能删除自己的消息；日历工作人员可以删除讨论串中的任何消息。
@@ -164,7 +168,7 @@ POST /messaging/messages/send
 | POST | `/create` | JWT | `messaging.admin` | 为多人创建通知。请求体：`{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | 将某人的所有通知标记为已读 |
 | POST | `/sendTest` | JWT | — | 发送测试推送通知。请求体：`{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | 为调用者所在教会中的一位人员创建通知。请求体：`{ personId, contentType, contentId, message, triggeredByPersonId? }`。请求体中的 `churchId` 不会被读取 |
+| POST | `/ping` | JWT | `messaging.admin` | 为调用者所在教会中的一位人员创建通知。请求体：`{ personId, contentType, contentId, message }`。调用者会被记录为触发该通知的人员。请求体中的 `churchId` 或 `triggeredByPersonId` 不会被读取 |
 | DELETE | `/my` | JWT | — | 删除当前用户的所有通知。用于跟踪未读私信的隐藏条目会被保留 |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | 删除通知 |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | 统计推送将覆盖该小组的多少名成员 |
@@ -311,7 +315,7 @@ Authorization: Bearer <token>
 | 方法 | 路径 | 身份验证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`：服务器的 VAPID 公钥（未设置时为 `""`）以及网页推送是否已配置，即两个 VAPID 密钥是否都已设置 |
-| POST | `/subscribe` | JWT | — | 保存当前用户的浏览器订阅。请求体：`{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`；`endpoint` 必须为 `https` 网址，`appName` 默认为 `B1AppPwa`。会更新该教会中已持有该订阅或该端点的设备（否则创建新设备），将其关联到调用者，并删除该教会中同一端点的其他设备记录。返回 `{ success: true, id }`；请求体无效时返回 `200` 及 `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | 保存当前用户的浏览器订阅。请求体：`{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`；`endpoint` 必须为公共主机上的 `https` 网址，`appName` 默认为 `B1AppPwa`。会更新该教会中已持有该订阅或该端点的设备（否则创建新设备），将其关联到调用者，并删除该教会中同一端点的其他设备记录。返回 `{ success: true, id }`；请求体无效时返回 `200` 及 `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | 删除所有保存订阅端点的设备记录，无论属于哪个教会。请求体：`{ endpoint }`，为至少 40 个字符的 `https` 网址（否则返回 `{ success: false }`）。无需登录；知道端点网址是唯一的校验。返回 `{ success: true }` |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | 按设备 ID 删除订阅。返回 `{ success: true }`。设备不属于调用者或不存在时返回 `401` |
 
@@ -319,14 +323,19 @@ Authorization: Bearer <token>
 
 基础路径：`/messaging/texting`
 
-管理短信服务商、小组短信群发以及投递跟踪。
+管理短信和 WhatsApp 服务商、小组短信群发以及投递跟踪。
 
 | 方法 | 路径 | 身份验证 | 权限 | 说明 |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | 加载教会的短信服务商（凭据已隐藏） |
-| GET | `/status` | JWT | — | `{ enabled }` -- 教会是否已启用短信服务商。任何已登录的教会用户均可访问；用于仅在可以发送短信时才显示**短信**选项 |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- 教会的入站（STOP）webhook URL，需粘贴到服务商处 |
-| POST | `/inbound/:churchId/:token` | Public | — | 服务商的入站消息 webhook。`token` 为教会 ID 的 HMAC（不匹配时返回 `401`）。若回复内容恰好为停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则将所有拥有该手机号码的人员标记为 `smsOptedOut`，并关闭其 `allowSms`，返回 `{ optedOut: <count> }`。若回复为 `START` 或 `UNSTOP`，则清除这些人员的 `smsOptedOut`，并返回 `{ optedIn: <count> }`；这不会重新开启其 `allowSms`。其他回复返回 `{ optedOut: 0 }` |
+| GET | `/status` | JWT | — | `{ enabled, channel }` -- 教会是否已启用短信服务商，以及其短信以 `sms` 还是 `whatsapp` 发送。任何已登录的教会用户均可访问；用于仅在可以发送短信时才显示**短信**选项 |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` -- 教会的入站（STOP）webhook URL，需粘贴到服务商处；以及 Meta 在 WhatsApp 中要求的验证令牌 |
+| GET | `/inbound/:churchId/:token` | Public | — | Meta 对 WhatsApp 的 webhook 检查。当路径令牌和 `hub.verify_token` 均与该教会匹配时，以纯文本返回 `hub.challenge`，否则返回 `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | 服务商的入站消息 webhook。`token` 为教会 ID 的 HMAC（不匹配时返回 `401`）。若回复内容恰好为停止词（`STOP`、`STOPALL`、`UNSUBSCRIBE`、`CANCEL`、`END`、`QUIT`、`OPTOUT`、`REVOKE`），则将所有拥有该手机号码的人员标记为 `smsOptedOut`，并关闭其 `allowSms`，返回 `{ optedOut: <count> }`。若回复为 `START` 或 `UNSTOP`，则清除这些人员的 `smsOptedOut`，并返回 `{ optedIn: <count> }`；这不会重新开启其 `allowSms`。其他回复返回 `{ optedOut: 0 }`。WhatsApp webhook（`object: "whatsapp_business_account"`）可能一次包含多条回复和投递失败记录，并返回 `{ optedOut, optedIn, failed }` |
+| GET | `/whatsapp/number` | JWT | `texting.send` | 教会的 WhatsApp 号码，按 Meta 报告的内容返回：`{ displayNumber, verifiedName, status }`，其中 `status` 在注册后为 `CONNECTED`。无法连接 Meta 时返回 `{ error: "number_unavailable" }`。教会的服务商不是 WhatsApp 时返回 `400` |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | 向 Meta 注册该号码，以便其能够发送。请求体：`{ pin }`（6 位数字；不予储存）。返回 `{ success: true }`，或返回 `400` 及 Meta 的消息。请勿自动重试：Meta 允许在 72 小时内尝试 10 次 |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | 教会的 WhatsApp 模板：`{ templates, starters, languages }`。`starters` 为 B1 可提交的通用模板。无法连接 Meta 时，`templates` 为空，且 `error` 为 `templates_unavailable`。教会的服务商不是 WhatsApp 时返回 `400` |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | 将通用模板提交给 Meta 审核，并为该应用订阅账户的 webhook。请求体：`{ starter, language }`，其中 `starter` 为 `notice` 或 `announcement`，`language` 为 `en`、`fr`、`pt_PT` 或 `sw`。返回 `{ status }`；若模板已被接受但订阅失败，则另返回 `webhookError`。模板被拒绝时返回 `400` 及 Meta 的消息 |
 | GET | `/credits` | JWT | — | 教会的短信额度状态。未启用短信服务商：`{ configured: false, supported: false }`。服务商为非 MinistryStuff：`{ configured: true, supported: false }`。MinistryStuff：`{ configured: true, supported: true }`，外加该服务报告的额度字段；若无法获取余额，则返回 `hasCredits: false, error: "unavailable"`。只读；不消耗额度 |
 | GET | `/preview/:groupId` | JWT | `texting.send` | 预览小组短信的接收对象（可接收、已退订、无电话号码的人数） |
 | POST | `/preview` | JWT | `texting.send` | 预览发送给特定人员的短信接收对象。请求体：`{ personIds }`。仅返回计数：`{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`。共享同一手机号码的人员在 `eligibleCount` 中只计一次。不会发送任何短信 |

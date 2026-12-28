@@ -17,7 +17,7 @@ B1 Admin automatically checks your plans for problems before Sunday — unfilled
 - Create a [service plan](./plans.md) and assign volunteers to positions
 - Add [service times](./plans.md) to the plan so conflict detection can check for overlaps
 - Make sure volunteers have the [B1 App installed](../../b1-church/getting-started/installing-pwa.md) to receive push notifications
-- To send notifications, you need to be able to edit the plan: either your role has the **Plans** > **Edit** permission (see [Roles & Permissions](../settings/roles-permissions.md)), or you are a member of the ministry the plan belongs to
+- To send notifications, you need to be able to edit the plan: either your role has the **Plans** > **Edit** permission (see [Roles & Permissions](../settings/roles-permissions.md)), or you are a leader of the ministry the plan belongs to
 
 </div>
 

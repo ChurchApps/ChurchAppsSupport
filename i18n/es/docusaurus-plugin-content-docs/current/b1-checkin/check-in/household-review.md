@@ -58,7 +58,7 @@ Toque la tarjeta del miembro nuevamente para contraerla.
 En una estación en [modo Registro asistido](../getting-started/admin-settings.md#self-service-and-manned-stations), cada tarjeta de miembro tiene un **icono de lápiz** (excepto en una [estación registrada](../getting-started/admin-settings.md#registering-a-managed-station), que no puede editar perfiles). Un voluntario puede tocarlo para corregir un registro en el momento, sin abrir B1 Admin:
 
 1. Toque el **lápiz** en la tarjeta del miembro. La ventana **Editar perfil** carga los datos actuales de la persona.
-2. Cambie cualquiera de **Nombre**, **Apellido**, **Fecha de nacimiento** (introducida como `AAAA-MM-DD`), **Teléfono móvil**, **Correo electrónico** o **Notas de la credencial**.
+2. Cambie cualquiera de **Nombre**, **Apellido**, **Fecha de nacimiento** (introducida como `YYYY-MM-DD`), **Teléfono móvil**, **Correo electrónico** o **Notas de la credencial**. Una fecha de nacimiento que no es un día real, o que está en el futuro, muestra **Enter a real date as YYYY-MM-DD.** y no se guarda.
 3. Toque **Guardar**. **Guardar** permanece desactivado hasta que ambos nombres estén completos. Toque **Cancelar** para cerrar sin guardar.
 
 Solo se cambian esos campos; todo lo demás del registro de la persona se deja igual. Una fecha de nacimiento corregida afecta de inmediato la [orientación por edad](./group-assignment.md#age-and-grade-guidance) y la edad impresa, y las notas de la credencial se imprimen en las etiquetas. Si el registro no se puede cargar o guardar, la ventana muestra **No se pudo cargar a esta persona. Inténtelo de nuevo.** o **No se pudo guardar. Inténtelo de nuevo.**

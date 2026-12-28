@@ -96,7 +96,7 @@ Content-Type: application/json
 | `donation.created` | 헌금이 수동 입력 또는 온라인으로 기록될 때. 처음부터 `pending` 상태인 헌금은 `pending` 상태로 처음 기록될 때 한 번 발생하며, 정산되면 `donation.completed`가 뒤따릅니다 |
 | `donation.updated` | 헌금 기록을 수정하고 저장할 때. 결제 게이트웨이가 보고한 상태 변경은 이 이벤트를 발생시키지 않습니다 |
 | `donation.completed` | 대기 중이던 헌금이 정산되거나, 실패한 헌금이 재시도로 결제될 때. 헌금당 한 번 발생. 기록 시점에 이미 완료된 헌금은 `donation.created`만 발생 |
-| `donation.refunded` | 헌금의 전부 또는 일부가 B1에서 또는 이를 보고하는 게이트웨이(Stripe, PayPal, Paystack; Kingdom Funding은 취소만 보고)에서 환불됨. 환불마다 한 번 발생. `refundAmount`는 이번 환불로 돌려준 금액. 부분 환불 후에도 `status`는 `complete`로 남고 `amount`는 남은 금액; 전액 환불 후 `status`는 `refunded`이고 `amount`는 지급되었던 금액 |
+| `donation.refunded` | 헌금의 전부 또는 일부가 B1에서 또는 이를 보고하는 게이트웨이(Stripe, PayPal, Paystack; Kingdom Funding은 취소만 보고, PawaPay는 B1에서 시작한 환불만 보고)에서 환불됨. 환불마다 한 번 발생. `refundAmount`는 이번 환불로 돌려준 금액. 부분 환불 후에도 `status`는 `complete`로 남고 `amount`는 남은 금액. 전액 환불 후 `status`는 `refunded`이고 `amount`는 지급되었던 금액 |
 | `subscription.created` | 헌금자가 정기 헌금을 시작함(페이로드에 `amount`, `interval`, `subscriptionFunds` 포함) |
 | `subscription.cancelled` | 정기 헌금이 중단됨: 헌금자 또는 직원이 B1에서 취소했거나, 이를 보고하는 게이트웨이(Stripe, PayPal, Paystack)에서 종료됨. 페이로드에는 `subscriptionFunds`가 포함됨. 일시 중지는 이 이벤트를 발생시키지 않음 |
 | `attendance.recorded` | 방문이 기록될 때(수동 입력 또는 체크인) |

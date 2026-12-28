@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ VAPID keys `Environment` में संग्रहीत होती है�
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | VAPID निजी key। हर बाहरी push पर हस्ताक्षर के लिए उपयोग |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | Push सेवाओं को रिपोर्ट किया गया `mailto:` URI। डिफ़ॉल्ट `mailto:support@churchapps.org` |
 
-`WebPushHelper.isEnabled()` तब `false` लौटाता है जब कोई भी key गायब हो -- messaging मॉड्यूल चलता रहता है, push डिलीवरी बस no-op होती हैं। B1App का मोबाइल साइट तब सदस्यों को बताता है कि push चालू नहीं है, सेटअप की पेशकश करने के बजाय।
+`WebPushHelper.isEnabled()` जब कोई भी key गायब हो तो `false` लौटाता है -- messaging मॉड्यूल चलता रहता है, push डिलीवरी बस no-op होती हैं। एन्क्रिप्शन और VAPID साइनिंग npm पैकेज से नहीं, बल्कि messaging मॉड्यूल की `WebPushSender.ts` द्वारा होती है। निजी या लोकल होस्ट की ओर इंगित करने वाले subscription endpoints अस्वीकार किए जाते हैं। B1App का मोबाइल साइट तब सदस्यों को बताता है कि push चालू नहीं है, सेटअप की पेशकश करने के बजाय।
 
 ### VAPID key pair बनाना {#generating-a-vapid-key-pair}
 

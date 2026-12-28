@@ -37,7 +37,7 @@ Les membres sont regroupés sous des intertitres alphabétiques (A, B, C, etc.) 
 
 ## Parcourir par foyer {#browsing-by-household}
 
-Utilisez le commutateur **Personnes** / **Ménages** pour afficher les familles au lieu des individus. Un ménage s'affiche avec les noms de ses membres, par exemple « Clark, Donald & Carol », et la zone de recherche le trouve par le nom de n'importe lequel de ses membres. Touchez-en un pour voir son adresse et ses membres, avec des liens pour les appeler ou leur écrire. Seules les personnes que votre église inscrit dans le répertoire sont incluses. Votre église choisit la liste qui s'ouvre en premier.
+Utilisez le commutateur **Personnes** / **Ménages** pour afficher les familles au lieu des individus. Un ménage s'affiche avec les noms de ses membres, par exemple « Clark, Donald & Carol », et la zone de recherche le trouve par le nom de n'importe lequel de ses membres. Touchez-en un pour voir son adresse et ses membres, avec des liens pour les appeler ou leur écrire. Les membres sont listés en commençant par le chef de famille et le conjoint, puis les enfants du plus âgé au plus jeune, puis les autres personnes. Seules les personnes que votre église inscrit dans le répertoire sont incluses. Votre église choisit la liste qui s'ouvre en premier.
 
 ## Consulter le profil d'un membre {#viewing-a-member-profile}
 

@@ -49,7 +49,7 @@ B1 Admin 中的奉献部分为你管理教会的奉献提供了所需的一切�
 
 ## 在线奉献
 
-B1 Admin 与 **Stripe**、**Kingdom Funding** 和 **Paystack** 集成，用于接受在线奉献。配置完成后，成员可以通过你的 B1.church 网站进行奉献，这些奉献会自动出现在你的记录中。如需入门，请参阅[在线奉献设置](online-giving-setup.md)；有关 **Settings > Giving** 下每个字段的作用，请参阅[奉献设置参考](giving-settings.md)。
+B1 Admin 与 **Stripe**、**Kingdom Funding**、**Paystack** 和 **PawaPay**（移动货币）集成，用于接受在线奉献。配置完成后，成员可以通过你的 B1.church 网站进行奉献，这些奉献会自动出现在你的记录中。如需入门，请参阅[在线奉献设置](online-giving-setup.md)；有关 **Settings > Giving** 下每个字段的作用，请参阅[奉献设置参考](giving-settings.md)。
 
 ## 谁可以查看什么 {#who-can-see-what}
 
@@ -83,7 +83,7 @@ B1 Admin 与 **Stripe**、**Kingdom Funding** 和 **Paystack** 集成，用于�
 - [管理基金](funds.md)——设置和管理奉献类别
 - [活动与认捐](campaigns.md)——追踪筹款目标和成员认捐
 - [奉献报表](giving-statements.md)——为奉献者生成税务报表
-- [在线奉献设置](online-giving-setup.md)——连接 Stripe、Kingdom Funding 或 Paystack
+- [在线奉献设置](online-giving-setup.md)——连接 Stripe、Kingdom Funding、Paystack 或 PawaPay
 - [奉献设置参考](giving-settings.md)——Settings > Giving 下的每个字段
 - [失败的奉献](failed-gifts.md) -- 重试被拒绝的定期扣款，并跟进奉献者
 - [多币种支持](multi-currency.md)——以多种货币记录奉献和汇总金额

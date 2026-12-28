@@ -50,6 +50,7 @@ description: "在 B1 Admin 的设置中找到方向：教会信息、品牌、�
 ## 后续步骤 {#next-steps}
 
 - [教会设置](./church-settings.md) -- 配置教会信息和品牌形象
+- [WhatsApp 短信](./whatsapp.md) -- 通过 WhatsApp 发送教会的短信
 - [校区](./campuses.md) -- 为多校区教会添加地点
 - [自定义配置](./customizations.md) -- 使用 JSON 配置包为 B1 Admin 页面添加字段、卡片、按钮和列
 - [角色与权限](./roles-permissions.md) -- 设置用户角色和访问控制

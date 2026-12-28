@@ -28,6 +28,7 @@ FreePlay 是一款面向教会的电视应用，可在教室电视上显示课�
 - **内容提供方** - 从外部来源浏览和下载内容，例如 [Lessons.church](/docs/lessons-church/)、Bible Project、Dropbox 和 OneDrive
 - **公告** - 循环播放已连接提供方中某个文件夹里的幻灯片 -- 参见[公告](./content-providers/announcements.md)
 - **适用电视遥控器** - 使用方向键和确认键，即可用标准电视遥控器操作整个应用
+- **29 种语言** -- FreePlay 跟随电视的语言设置，请参阅[语言](./getting-started/index.md#language)
 - **可折叠侧边栏** - 纤细的侧边栏让导航随时可用，同时不会占用过多屏幕空间
 
 ## 工作原理

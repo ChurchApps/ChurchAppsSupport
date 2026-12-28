@@ -13,7 +13,7 @@ Doing 모듈은 예배 계획, 봉사자 일정, 할 일, 워크플로, 사이�
 
 **기본 경로:** `/doing`
 
-권한 열에서 **Ministry edit**은 호출자가 Plans.Edit을 가지고 있거나 계획 또는 계획 유형이 속한 사역(ministry)의 구성원인 경우를 뜻하며, **Plan edit**은 계획을 소유한 사역에 대해 같은 확인을 한다는 뜻입니다. 나열된 확인을 통과하지 못한 호출자는 401을 받습니다.
+권한 열에서 **Ministry edit**은 호출자가 Plans.Edit을 가지고 있거나, 사역(계획 또는 계획 유형이 속한 그룹이며 `ministry` 태그가 붙은 그룹)의 리더인 경우를 뜻하며, **Plan edit**은 계획을 소유한 사역에 대해 같은 확인을 한다는 뜻입니다. 나열된 확인을 통과하지 못한 호출자는 401을 받습니다.
 
 ## 계획 {#plans}
 
@@ -73,7 +73,7 @@ Authorization: Bearer <token>
 | GET | `/:id` | JWT | — | ID로 계획 유형 가져오기 |
 | GET | `/ids?ids=` | JWT | — | 쉼표로 구분된 ID로 여러 계획 유형 가져오기 |
 | GET | `/ministryId/:ministryId` | JWT | — | 사역의 계획 유형 가져오기 |
-| POST | `/` | JWT | Ministry edit | 계획 유형 생성 또는 업데이트 |
+| POST | `/` | JWT | Ministry edit | 계획 유형 생성 또는 업데이트. 계획 유형을 다른 사역으로 옮기려면 두 사역 모두에서 Ministry edit 권한이 필요합니다 |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | 계획 유형의 수업 다듬기(lesson trim)를 저장. 사용자가 맞춤 설정한 계획 하나가 예배 순서에 남긴 수업 부분을, 이 계획 유형에 편성된 수업에 다시 적용함. 본문: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId`는 이 계획 유형의 수업 연결 계획이어야 하며, 그 예배 순서에 아직 수업 항목이 남아 있어야 함(그 밖에는 400). `preview: true`이면 아무것도 저장하지 않고 `{ keep, upcoming: [{ planId, name, serviceDate }] }`를 반환하며, 이는 다듬기를 적용할 예정 수업 목록. 그 밖에는 `{ keep, applied }`를 반환. `applyUpcoming: true`이면 예정된 수업을 다시 다듬어 그 예배 순서를 교체하고, 이를 `applied`에 `{ planId, name, serviceDate, warning }`로 나열 |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | 계획 유형에 저장된 수업 다듬기를 지움 |
 | DELETE | `/:id` | JWT | Ministry edit | 계획 유형 삭제 |
@@ -289,7 +289,7 @@ Authorization: Bearer <token>
 | GET | `/templates` | JWT | Tasks.Admin | 새 워크플로를 위한 시작 템플릿: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | 워크플로 생성 또는 업데이트(일괄). 필드: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType`은 비어 있거나 `assignmentConfirmation`이어야 하며, 워크플로가 존재한 뒤에는 바꿀 수 없음(400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | 시작 템플릿으로 워크플로를 만들며, 템플릿의 단계, 단계 동작, 라우트를 포함. 본문: `{ templateKey, name? }`. 알 수 없는 키이면 404. `assignmentConfirmation` 템플릿은 문자를 보내므로 Texting.Send도 필요(401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | 원본 이름에 `(copy)`를 붙인 워크플로를 단계 및 단계 동작과 함께 복사. 단계 라우트와 그 조건은 봉사 확인 워크플로인 경우에만 복사되며, 트리거와 카드는 복사되지 않음. 새 워크플로를 반환하며, 원본이 없으면 404 |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | 원본 이름에 `(copy)`를 붙인 워크플로를 단계 및 단계 동작과 함께 복사. 단계 라우트와 그 조건은 봉사 확인 워크플로인 경우에만 복사되며, 트리거와 카드는 절대 복사되지 않음. 새 워크플로를 반환하며, 원본을 찾을 수 없으면 404, 호출자에게 [단계 동작](#workflow-step-actions) 중 하나에 대한 권한이 없으면 401 |
 | DELETE | `/:id` | JWT | Tasks.Admin | 워크플로를 트리거, 단계, 단계 동작, 단계 라우트와 함께 삭제. 워크플로의 열린 카드는 삭제되지 않고 닫힘 |
 
 ## 워크플로 카테고리 {#workflow-categories}
@@ -331,6 +331,8 @@ Authorization: Bearer <token>
 
 ## 워크플로 단계 동작 {#workflow-step-actions}
 
+기본 경로: `/doing/workflowStepActions`
+
 동작은 단계(`stepId`)에 속하며, `sort`, `actionType`, `config`를 가집니다. `config`는 키가 유형에 따라 달라지는 JSON 문자열입니다.
 
 - `delay`: `days`. 카드를 대기시키며, 기다림이 끝나면 그 단계의 나머지 동작이 실행됨.
@@ -367,7 +369,7 @@ Authorization: Bearer <token>
 | GET | `/:id/executions` | JWT | Tasks.View | 트리거의 가장 최근 실행 100건을 최신순으로 반환 |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | 워크플로의 가장 최근 실행 200건을 최신순으로 반환 |
 | GET | `/check` | Internal | — | 모든 교회의 활성 `schedule` 트리거를 지금 모두 실행. 예약 타이머를 위한 서버 간 대체 수단이며, 내부 API 키 헤더로 보호됨(키가 없으면 401). `{ success: true }`를 반환 |
-| POST | `/` | JWT | Tasks.Admin | 트리거 생성 또는 업데이트(일괄). `schedule` 트리거를 저장할 때 루트 접속사(`groupType` `and`)가 없으면 함께 만듦 |
+| POST | `/` | JWT | Tasks.Admin | 트리거 생성 또는 업데이트(일괄). `donation.` 또는 `subscription.` 이벤트에 대한 트리거를 추가하거나, 그중 하나를 다른 워크플로로 연결하려면 Donations.View도 필요함(없으면 401). `schedule` 트리거를 저장할 때 루트 접속사(`groupType` `and`)가 없으면 함께 만듦 |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | 지금 조건에 맞는 모든 사람에게 트리거를 적용. `schedule` 트리거는 평소의 기간당 한 번, 교인당 한 번 규칙에 따라 조건을 실행. `event` 트리거는 `person.created`와 `person.updated`(조건에 맞는 모든 사람), 그리고 `group.member.added`와 `list.member.added`(조건에 명시된 그룹이나 목록의 현재 구성원)를 지원하며, 워크플로에 카드가 한 번이라도 있었던 사람은 건너뜀. `{ created, skipped }`를 반환. 그 밖의 이벤트 유형이거나 그룹이나 목록 조건이 없으면 `{ error }`와 함께 400. 없으면 404 |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | 트리거를 비활성화하고 대기 중인 실행을 일시 중지. 트리거를 반환하며, 없으면 404 |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | 트리거를 다시 활성화하고 일시 중지된 실행을 즉시 실행 대상인 대기 상태로 되돌림. 트리거를 반환하며, 없으면 404 |

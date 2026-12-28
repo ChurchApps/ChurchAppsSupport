@@ -127,6 +127,8 @@ curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.exa
 
 B1Transfer는 어떤 ChurchApps API에 대해서도 독립적으로 빌드하고 호스팅할 수 있습니다. [B1Transfer 직접 호스팅하기](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md)를 참고하세요.
 
+앱 스토어의 B1 Church Checkin 앱도 별도 빌드 없이 여러분의 서버를 사용할 수 있습니다. 태블릿에 `https://church.example.org/api` 같은 API 주소를 입력하세요. [자체 B1 서버 사용하기](../../b1-checkin/getting-started/logging-in.md#using-your-own-b1-server)를 참고하세요. 앱의 충돌 보고는 여전히 ChurchApps로 전송되고, 업데이트도 여전히 앱 스토어와 ChurchApps에서 제공되므로, 스테이션이 여러분의 네트워크에만 연결되어야 한다면 `--checkin` 사이트나 자체 빌드를 사용하세요.
+
 ## Lessons.church API {#lessons-api}
 
 설치 프로그램에는 Lessons.church가 포함되어 있지 않습니다. 직접 LessonsApi를 실행하려면 [LessonsApi 저장소](https://github.com/ChurchApps/LessonsApi)에서 Docker 이미지를 빌드하고, ChurchApps API가 사용하는 것과 같은 `jwt` 및 `encryption` 키 파일을 전달하세요. 그래야 두 서비스에서 로그인이 작동합니다. 이 서비스는 SQLite 데이터베이스와 업로드된 파일을 하나의 영구 `/data` 볼륨에 저장합니다. 처음 시작할 때 빈 데이터베이스를 만들고, 이후 시작 때 업그레이드합니다. 데이터베이스마다 컨테이너를 하나씩 실행하고, 백업을 위해 볼륨을 복사하기 전에 컨테이너를 중지하세요. 역방향 프록시 뒤에 있을 때는 `CONTENT_ROOT`를 `/content` 경로의 공개 HTTPS 주소로 설정하세요. 이 이미지에는 교육과정이나 성경 데이터가 없으므로, 바로 재생할 수 있는 동영상 파일을 업로드하세요. 명령은 저장소의 README를 참고하세요.

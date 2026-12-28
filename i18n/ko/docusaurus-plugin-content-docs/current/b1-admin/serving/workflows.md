@@ -88,7 +88,19 @@ B1 Admin 왼쪽 상단의 검색창인 [점프 메뉴](../introduction.md#gettin
 | **Create Task**(작업 만들기) | 입력한 **Task title**(작업 제목)과 선택 사항인 설명으로 [작업](./tasks.md)을 만들고, 선택한 사람에게 배정합니다. **Task due in days**(작업 마감 일수)를 입력하면 마감일이 설정됩니다. |
 | **Notify Person**(사람에게 알림) | 선택한 직원이나 자원봉사자에게 카드에 관한 이메일과 B1 알림을 보냅니다(아래 참고). |
 
-이 표는 작업 유형 목록의 순서를 따릅니다. 새 작업은 다른 유형을 선택하기 전까지 기본적으로 **Wait**(대기)입니다. [봉사 배정 확인](#serving-assignment-confirmations) 워크플로는 **Send Email**, **Send Text**, **Add to Workflow** 대신 **Send serving request**(봉사 요청 보내기)를 제공하는 등 약간 다른 목록을 제공합니다.
+일부 작업은 같은 일을 직접 수행하는 데 필요한 권한도 요구합니다. 작업 유형 목록에는 추가할 수 없는 작업이 빠져 있습니다:
+
+| 작업 | 추가로 필요한 권한 |
+|---|---|
+| **Send Email**, **Add to Group**, **Remove from Group** | **Edit Group Members** |
+| **Send Text** | **Send Text Messages** |
+| **Record Attendance** | **Edit Attendance** 또는 **Checkin** |
+| **Call Webhook** | **Edit Church Settings** |
+| **Set Field** | 필드 자체의 편집 권한(있는 경우) |
+
+이미 이런 작업이 있는 단계는, 그 작업을 바꾸지 않는 한 계속 저장할 수 있습니다. 워크플로를 복제하려면 그 안의 모든 작업에 대한 권한이 필요합니다.
+
+작업 표는 작업 유형 목록의 순서를 따릅니다. 새 작업은 다른 유형을 선택하기 전까지 기본적으로 **Wait**(대기)입니다. [봉사 배정 확인](#serving-assignment-confirmations) 워크플로는 **Send Email**, **Send Text**, **Add to Workflow** 대신 **Send serving request**(봉사 요청 보내기)를 제공하는 등 약간 다른 목록을 제공합니다.
 
 단계의 모든 작업이 끝나면 카드는 그 단계에 **머물러서** 사람이 처리할 수 있게 됩니다. 단, 자동 경로가 카드를 다음 단계로 옮기는 경우에는 예외입니다([완전 자동 단계](#fully-automated-steps) 참고).
 
@@ -127,7 +139,7 @@ B1 Admin 왼쪽 상단의 검색창인 [점프 메뉴](../introduction.md#gettin
 - 문자가 발송되면 카드 기록에 **Text sent**(문자 발송됨)가 남습니다. 발송에 실패하면(예: 문자 서비스 제공업체가 연결되지 않았거나 교회의 문자 크레딧이 소진된 경우) 실패 내용이 카드 기록에 남고, 해당 단계의 나머지 작업은 계속 실행됩니다.
 
 :::warning
-문자는 교회의 [문자 서비스 제공업체](../settings/church-settings.md#texting)를 통해 발송됩니다. 제공업체가 연결되어 있지 않으면 작업 편집기에 *"No texting provider is set up"*(문자 서비스 제공업체가 설정되지 않았습니다)이라는 경고가 나타나며, 문자는 발송되지 않습니다.
+문자는 교회의 자체 [문자 서비스 제공업체](../settings/church-settings.md#texting)를 통해 발송됩니다. 제공업체가 연결되어 있지 않으면 작업 편집기에 *"No texting provider is set up"*(문자 서비스 제공업체가 설정되지 않았습니다)이라는 경고가 나타나며, 문자는 발송되지 않습니다. WhatsApp을 사용하면 문자는 약 900자로 제한되며, Meta가 승인한 템플릿으로 발송됩니다. [WhatsApp 문자 보내기](../settings/whatsapp.md#sending-messages)를 참고하세요.
 :::
 
 ### 가구주에게 보내기 {#head-of-household-fallback}
@@ -303,6 +315,8 @@ B1에서 기록이 변경되는 즉시 실행됩니다. **When this happens**(�
 - 여러 기금에 나뉜 헌금의 경우, **Fund** *is*(~와 같음) 또는 *is one of*(~ 중 하나)는 헌금의 어느 기금이든 일치하면 맞고, **Fund** *is not*(~와 같지 않음) 또는 *is not one of*는 어느 기금도 일치하지 않을 때만 맞으며, **Amount**는 한 기금의 몫이 아니라 헌금 전체 금액을 비교합니다.
 
 **Only if**(다음 경우에만) 아래에 조건을 추가하면 일치하는 기록만 카드를 시작합니다. 각 조건 행은 **Field**(필드), **Operator**(연산자), **Value**(값)로 이루어집니다. 텍스트 필드는 *is*(같음), *is not*(같지 않음), *contains*(포함), *is one of*(다음 중 하나), *is not one of*(다음 중 아님)를 제공하고, 숫자는 *is*, *is not*, *greater than*(보다 큼), *less than*(보다 작음), *at least*(이상), *at most*(이하)를 제공합니다. Fund, Group, Membership Status 같은 선택 필드는 *is*, *is not*, *is one of*, *is not one of*를 제공하며, 교회의 값이 드롭다운으로 표시됩니다. 여러 행을 어떻게 결합할지는 **Match ALL conditions**(모든 조건 일치) 또는 **Match ANY condition**(조건 중 하나 일치)으로 정합니다. 행이 없으면 트리거는 *"Runs for every matching event."*(일치하는 모든 이벤트에 대해 실행됩니다.)로 표시됩니다.
+
+**Donation** 또는 **Recurring gift** 트리거를 추가하거나 그중 하나를 다른 워크플로로 연결하려면, 각 카드에 누가 헌금했는지 표시되므로 헌금을 볼 수 있는 권한도 필요합니다.
 
 ### 일정 트리거 {#schedule-triggers}
 

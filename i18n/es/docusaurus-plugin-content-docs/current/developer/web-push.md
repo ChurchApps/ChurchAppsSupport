@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ Las claves VAPID se guardan en `Environment` y deben estar presentes para que el
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | Clave privada VAPID. Se usa para firmar cada push saliente |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | URI `mailto:` que se informa a los servicios de push. Por defecto es `mailto:support@churchapps.org` |
 
-`WebPushHelper.isEnabled()` devuelve `false` si falta cualquiera de las dos claves: el módulo de mensajería sigue funcionando, pero las entregas push simplemente no hacen nada. El sitio móvil de B1App entonces informa a los miembros de que las notificaciones push no están activadas, en lugar de ofrecer la configuración.
+`WebPushHelper.isEnabled()` devuelve `false` si falta cualquiera de las dos claves: el módulo de mensajería sigue funcionando, pero las entregas push simplemente no hacen nada. El cifrado y la firma VAPID los hace `WebPushSender.ts` en el módulo de mensajería, no un paquete npm. Los endpoints de suscripción que apuntan a un host privado o local se rechazan. El sitio móvil de B1App entonces informa a los miembros de que las notificaciones push no están activadas, en lugar de ofrecer la configuración.
 
 ### Generar un par de claves VAPID {#generating-a-vapid-key-pair}
 

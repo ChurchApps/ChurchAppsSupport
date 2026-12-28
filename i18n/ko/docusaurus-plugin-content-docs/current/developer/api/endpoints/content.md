@@ -141,8 +141,8 @@ GET /content/pages/abc-church-id/tree?url=/about
 | GET | `/public/:churchId/categories` | Public | — | 공개된 게시물 전체의 고유 카테고리로, 앞뒤 공백이 제거되고 알파벳순으로 정렬됩니다 |
 | GET | `/public/:churchId/slug/:slug` | Public | — | slug로 공개된 게시물 가져오기 |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | 공개된 게시물의 RSS 2.0 피드(링크는 `{siteUrl}/blog/{slug}` 형식으로 만듦) |
-| GET | `/:id` | JWT | — | ID로 게시물 가져오기 |
-| GET | `/` | JWT | — | 교회의 모든 게시물 목록 |
+| GET | `/:id` | JWT | — | ID로 게시물 가져오기. 호출자가 Content.Edit 권한이 없으면 초안 또는 예약 게시물에는 `null`을 반환 |
+| GET | `/` | JWT | — | 교회의 모든 게시물 목록. Content.Edit 권한이 없는 호출자는 읽을 수 있는 게시된 게시물만 받음 |
 | POST | `/` | JWT | Content.Edit | 게시물 생성 또는 업데이트(일괄) |
 | DELETE | `/:id` | JWT | Content.Edit | 게시물 삭제 |
 
@@ -304,7 +304,7 @@ RSVP는 그룹 이벤트에 속하며, 발생 회차마다 저장됩니다. 즉 
 | GET | `/calendar?startTime=&endTime=&roomId=&resourceId=` | JWT | — | 거절되지 않은 예약을 가용성 캘린더용으로 나열. 각 행에는 `eventTitle`, `eventStart`, `eventEnd`, `eventRecurrenceRule`, `roomName`, `resourceName`이 추가됨. 일회성 이벤트는 기간(기본값: 지금부터 1년 뒤까지)과 겹칠 때 반환되며, 반복 이벤트는 항상 반환되고 클라이언트가 펼침. `roomId`와 `resourceId`는 선택 사항인 필터 |
 | GET | `/pending` | JWT | — | 승인 수신함: 대기 중인 예약을 가장 오래된 요청부터 나열하며, 이벤트, 장소, 자원 세부 정보와 `conflicts` 배열(`POST /content/events/conflicts`와 같은 형태)을 포함. Content.Edit나 Calendars.Admin이 있는 호출자는 대기 중인 모든 예약을 보고, 그 밖의 호출자는 자신이 속한 승인 그룹이 장소나 자원에 있는 예약만 봄 |
 | GET | `/resolved` | JWT | — | 승인 기록: 승인되거나 거절된 예약을 가장 최근에 결정된 순서로 나열하며, `/pending`과 같은 예약으로 제한됨 |
-| POST | `/` | JWT | Content.Edit, Calendars.Admin, or group leader | 예약 생성 또는 업데이트(일괄). 각 항목에는 `eventId`, `roomId` 또는 `resourceId`, `quantity`(기본값 1), 그리고 선택 사항인 `setupMinutes` / `teardownMinutes`(각 발생 회차 전후의 여유 시간) 또는 `startTime` / `endTime`(이벤트 시간 대신 쓰는 절대 기간)이 있음. 리더는 자신이 이끄는 그룹의 이벤트에 대해서만 예약할 수 있음. 새 예약은 호출자를 `requestedBy`로 기록하며, 상태는 위의 승인 그룹 규칙으로 정해짐. 업데이트는 `quantity`, `status`, 설정과 정리 시간, `startTime` / `endTime`만 저장함. 예약의 이벤트, 장소, 자원은 만든 뒤 고정되며, `status`는 Content.Edit 또는 Calendars.Admin이 있는 호출자만 설정할 수 있음(리더의 경우 유지되거나 수량이 바뀌면 다시 계산됨). `id`가 없으면 `404` |
+| POST | `/` | JWT | Content.Edit, Calendars.Admin, or group leader | 예약 생성 또는 업데이트(일괄). 각 항목에는 `eventId`, `roomId` 또는 `resourceId`(둘 다 보내면 `400`), `quantity`(기본값 1), 그리고 선택 사항인 `setupMinutes` / `teardownMinutes`(각 발생 회차 전후의 여유 시간) 또는 `startTime` / `endTime`(이벤트 시간 대신 쓰는 절대 기간)이 있음. 리더는 자신이 이끄는 그룹의 이벤트에 대해서만 예약할 수 있음. 새 예약은 호출자를 `requestedBy`로 기록하며, 상태는 위의 승인 그룹 규칙으로 정해짐. 업데이트는 `quantity`, `status`, 설정과 정리 시간, `startTime` / `endTime`만 저장함. 예약의 이벤트, 장소, 자원은 만든 뒤 고정되며, `status`는 Content.Edit 또는 Calendars.Admin이 있는 호출자만 설정할 수 있음(리더의 경우 유지되거나, 수량, 설정과 정리 시간, `startTime` / `endTime`이 바뀌면 다시 계산되므로 승인된 예약이 `pending`으로 돌아갈 수 있음). `id`가 없으면 `404` |
 | POST | `/:id/approve` | JWT | Content.Edit, Calendars.Admin, or approval group member | 예약 승인: `status`를 `approved`로 설정하고, `resolvedBy`와 `resolvedDate`를 기록하며, 요청자에게 알림. 선택 사항인 본문: `{ publish?, curatedCalendarId? }`. `publish: true`는 예약의 이벤트도 공개로 만들며 Content.Edit 또는 Calendars.Admin이 필요함. `curatedCalendarId`를 보내면 이벤트를 그 큐레이션 캘린더에도 추가하며, Content.Edit가 필요함(캘린더가 없으면 `400`). 예약이 없으면 `404` |
 | POST | `/:id/reject` | JWT | Content.Edit, Calendars.Admin, or approval group member | 예약 거절: `status`를 `rejected`로 설정하고, `resolvedBy`와 `resolvedDate`를 기록하며, 요청자에게 알림. 본문: `{ reason? }`(선택 사항이며, 처음 500자가 알림에 추가됨). 예약이 없으면 `404` |
 | DELETE | `/:id` | JWT | Content.Edit or own request | 예약 삭제. Content.Edit가 없는 호출자는 본인이 요청한 예약만 삭제할 수 있음. 예약이 없으면 `404` |
@@ -417,12 +417,13 @@ RSVP는 그룹 이벤트에 속하며, 발생 회차마다 저장됩니다. 즉 
 `POST /register`는 다음 규칙을 적용합니다. 달리 명시하지 않는 한, 실패하면 아무것도 저장하지 않습니다.
 
 - **이벤트.** 이벤트가 없으면 `404`. 등록이 사용 설정되어 있지 않거나, 아직 열리지 않았거나(`registrationOpenDate`), 이미 닫혔으면(`registrationCloseDate`) `400`.
-- **요청 빈도 제한.** 로그인한 사용자가 없는 호출자는 한 IP 주소에서 시간당 등록 30건을 넘기거나, 손님 이메일 하나에서 시간당 5건을 넘기면 `429`를 받음.
+- **Guests.** 로그인하지 않았거나 다른 교회에 로그인한 호출자는 아래 규칙에서 손님으로 취급됩니다.
+- **요청 빈도 제한.** 손님은 한 IP 주소에서 시간당 등록 30건을 넘기거나, 손님 이메일 하나에서 시간당 5건을 넘기면 `429`를 받습니다. 실패한 청구도 제한됩니다. 시간당 15건을 넘기면 `429`이며, 로그인한 회원은 로그인별로, 손님은 IP 주소별로 집계됩니다.
 - **등록자.** `guestInfo`가 있으면 등록자는 그 이메일을 가진 교회의 교인이거나, 교인 상태 `Guest`로 만든 새 교인. `guestInfo`가 없으면 로그인한 구성원이 본인의 `personId`를 보내 본인을 등록함. 그 교회에서 Registrations.Edit가 있는 호출자가 다른 사람의 `personId`를 보내면 그 교인을 직원 추가로 등록하며(교인이 없으면 `404`), 그 등록에는 절대 청구하지 않음. 등록자가 이미 같은 이벤트에 취소되지 않은 등록을 가지고 있으면 `409`.
 - **참가자와 선택 항목.** 이 이벤트의 활성 참가자 유형이나 선택 항목이 아니면 `400`. 수량이 1 이상의 정수가 아니어도 `400`. 이벤트에 가격이 정해진 참가자 유형이 있을 때 참가자가 없는 요청이나 유형이 없는 참가자가 있는 요청도 `400`. 참가자의 `personId`는 등록자 가구의 교인에 대해서만 유지됨. 직원 추가는 제한되지 않으며, `guestInfo`가 있는 손님 제출에서 교인 기록이 없는 호출자는 누구도 연결할 수 없음. `guestInfo`를 보내지 않았다면, 등록자나 연결된 참가자가 이미 취소되지 않은 다른 등록에 있으면 `status: "already-registered"`와 `personIds`를 담아 `409`를 반환.
 - **가격.** 총액은 각 참가자의 유형 `price`에 각 선택 항목의 `price`에 수량을 곱한 값을 더한 것. `couponCode`는 여기서 다시 검증하며 할인을 적용함. 잘못된 코드는 `reason`과 함께 `400`을 반환(목록은 [등록 쿠폰](#registration-coupons) 참고).
 - **정원.** 이벤트가 가득 차면 이벤트에 `waitlistEnabled`가 있을 때 등록은 `waitlisted`로 저장됨(결제를 받지 않으며, 응답에 `status: "waitlisted"`가 포함됨). 그렇지 않으면 `status: "full"`과 함께 `409`를 반환. 참가자 유형이 가득 차면 `status: "type-full"`과 `registrationTypeId`, 선택 항목이 가득 차면 `status: "selection-full"`과 `selectionId`와 함께 `409`를 반환.
-- **결제.** 총액이 0이면 바로 `confirmed`가 됨. 그 밖의 등록은 `pending`으로 시작하며 같은 호출에서 청구함. 다만 직원이 추가했거나, 교회에 결제 게이트웨이가 없거나, 이벤트가 `allowPayLater`를 허용하면서 `payLater: true`를 보낸 경우에는 청구하지 않음(이벤트가 허용하지 않으면 `400`). 청구액은 지금 내야 하는 금액으로, 선금(`depositAmount`)이 있는 참가자 유형은 그 선금, 그 밖의 모든 항목은 전액이며, 할인된 총액을 넘지 않음. 결제 필드는 `provider` 또는 `gatewayId`(둘 중 하나 필수), `type`(기본값 `card`), `token` 또는 `id`, `customerId`, `paymentMethodId`, `currency`. 청구가 성공하면 결제로 기록하고 등록을 확정하며, 남은 금액은 잔액으로 둠. 청구가 실패하면 `400`. 캡차 적용이 켜져 있을 때 로그인하지 않은 호출자는 `POST /giving/donate/captcha-verify`에서 받은 `captchaPass`도 보내야 하며, 그렇지 않으면 `403`을 반환.
+- **결제.** 총액이 0이면 바로 `confirmed`가 됩니다. 그 밖의 등록은 `pending`으로 시작하며 같은 호출에서 청구됩니다. 다만 직원이 추가했거나, 교회에 결제 게이트웨이가 없거나, 이벤트가 `allowPayLater`를 허용하면서 `payLater: true`를 보낸 경우에는 청구하지 않습니다(이벤트가 허용하지 않으면 `400`). 청구액은 지금 내야 하는 금액으로, 선금(`depositAmount`)이 있는 참가자 유형은 그 선금, 그 밖의 모든 항목은 전액이며, 할인된 총액을 넘지 않습니다. 결제 필드는 `provider` 또는 `gatewayId`(둘 중 하나 필수), `type`(기본값 `card`), `token` 또는 `id`, `customerId`, `paymentMethodId`, `currency`입니다. 청구가 성공하면 결제로 기록하고 등록을 확정하며, 남은 금액은 잔액으로 둡니다. 청구가 실패하면 `400`을 반환합니다. 캡차 적용이 켜져 있을 때 손님은 `POST /giving/donate/captcha-verify`에서 받은 `captchaPass`도 보내야 하며, 그렇지 않으면 `403`을 반환합니다.
 - **이후.** 저장된 등록은 `registration.created` 웹훅을 보내고 등록자에게 확인 이메일을 보냄. 대기자 명단 등록은 이메일은 받지만 웹훅은 받지 않음. 게이트웨이가 추가 고객 인증을 요구하면, 호출은 아직 `pending`인 등록을 `payment` 객체와 함께 반환하며, 결제를 기록하거나 웹훅이나 이메일을 보내지 않음.
 
 ## 등록 결제 {#registration-payments}
@@ -434,7 +435,7 @@ RSVP는 그룹 이벤트에 속하며, 발생 회차마다 저장됩니다. 즉 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/payments/:registrationId` | JWT | Registrations.View or own registration | 등록의 원장 행을 오래된 순서로 나열: `{ id, registrationId, kind, method, amount, currency, provider, transactionId, status, personId, createdDate }`. 등록이 없으면 `404` |
-| POST | `/:id/pay` | JWT | Registrations.Edit or own registration | 교회의 결제 게이트웨이로 남은 잔액 전체를 청구. 본문: `POST /register`의 결제 필드(`provider` 또는 `gatewayId`, `type`, `token` 또는 `id`, `customerId`, `paymentMethodId`, `currency`). `charge` 행을 기록하고, 전액이 결제되면 `pending` 등록을 확정하며, 등록을 반환. 게이트웨이가 추가 고객 인증을 요구하면 등록을 `payment` 객체와 함께 반환하고 아무것도 기록하지 않음. 대기자 명단에 있으면 `409`. 잔액이 없거나 청구가 실패하면 `400`. 등록이 없으면 `404` |
+| POST | `/:id/pay` | JWT | Registrations.Edit or own registration | 교회의 결제 게이트웨이로 남은 잔액 전체를 청구. 본문: `POST /register`의 결제 필드(`provider` 또는 `gatewayId`, `type`, `token` 또는 `id`, `customerId`, `paymentMethodId`, `currency`). `charge` 행을 기록하고, 전액이 결제되면 `pending` 등록을 확정하며, 등록을 반환. 한 시간에 실패한 청구가 15건을 넘으면 `429`(`POST /register`와 공유하며, Registrations.Edit가 있는 호출자는 제외). 게이트웨이가 추가 고객 인증을 요구하면 등록을 `payment` 객체와 함께 반환하고 아무것도 기록하지 않음. `waitlisted` 상태이면 `409`. 잔액이 없거나 청구가 실패하면 `400`. 등록이 없으면 `404` |
 | POST | `/:id/payments` | JWT | Registrations.Edit | 오프라인 결제 기록. 본문: `{ amount, method, checkNumber? }`. `method`는 `cash`, `check`, `other` 중 하나(`checkNumber`는 수표에만 유지됨). `amount`가 0보다 크고, 소수점 둘째 자리까지이며, 남은 잔액 이하가 아니면 `400`. 전액이 결제되면 `pending` 등록을 확정. 취소되었거나 대기자 명단에 있는 등록이면 `409`. 같은 결제를 60초 안에 다시 입력하거나, 저장 중 등록이 바뀌었으면 `409`. `{ registration, payments }`를 반환 |
 | POST | `/:id/refunds` | JWT | Registrations.Edit | 오프라인 환불 기록. 게이트웨이를 호출하지 않음. 본문은 `/:id/payments`와 같음. `amount`가 올바르지 않거나 `amountPaid`보다 크면 `400`. 같은 환불을 60초 안에 다시 입력하거나, 저장 중 등록이 바뀌었으면 `409`. `{ registration, payments }`를 반환 |
 | POST | `/payments/:paymentId/refund` | JWT | Registrations.Edit | 온라인 청구를 전액 또는 일부 환불하며 결제 게이트웨이를 통함. 본문: `{ amount }`. 결제가 온라인 청구가 아니거나, `amount`가 이전 환불 후 그 청구에 남은 금액보다 크거나 등록의 `amountPaid`보다 크거나, 게이트웨이가 환불을 지원하지 않거나, 게이트웨이가 거절하면 `400`. 같은 등록에서 다른 환불이 진행 중이면 `409`. 결제가 없으면 `404`. `{ registration, payments }`를 반환 |
@@ -658,10 +659,10 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/raw/:id` | JWT | — | 찬양곡의 PraiseCharts 원본 데이터 가져오기 |
+| GET | `/raw/:id` | JWT | — | 찬양곡의 PraiseCharts 원본 데이터 가져오기. PraiseCharts에 일치하는 항목이 없으면 `{}`를 반환 |
 | GET | `/hasAccount` | JWT | — | 사용자가 PraiseCharts 계정을 연결했는지 확인 |
 | GET | `/search?q=` | JWT | — | PraiseCharts 카탈로그 검색 |
-| GET | `/products/:id?keys=` | JWT | — | 찬양곡의 제품 가져오기(인증되어 있으면 라이브러리에서, 아니면 카탈로그에서) |
+| GET | `/products/:id?keys=` | JWT | — | 찬양곡의 제품 가져오기(인증되어 있으면 라이브러리에서, 아니면 카탈로그에서). 일치하는 항목이 없으면 `[]`를 반환 |
 | GET | `/arrangement/raw/:id?keys=` | JWT | — | 라이브러리에서 편곡 원본 데이터 가져오기 |
 | GET | `/download?skus=&keys=&file_name=` | JWT | — | PraiseCharts에서 파일(PDF 또는 ZIP) 내려받기. `{ redirectUrl }`을 반환 |
 | GET | `/authUrl?returnUrl=` | Public | — | PraiseCharts용 OAuth 인가 URL 가져오기 |

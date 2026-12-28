@@ -96,7 +96,7 @@ Toca **Administrar** en la sección **Métodos de pago** para abrir el cuadro **
 - **Agregar cuenta bancaria** (Stripe) -- **Conectar cuenta bancaria** te lleva a iniciar sesión en tu banco mediante Stripe Financial Connections ("Tus credenciales bancarias nunca se comparten con nosotros."). La mayoría de los bancos verifican al instante; si el tuyo no puede, la cuenta se agrega con una nota para que revises tu estado de cuenta en busca de dos micro-depósitos pequeños. Cuando lleguen, haz clic en **Verificar cuenta** junto a la cuenta bancaria, ingresa los montos del **Primer depósito** y del **Segundo depósito**, y guarda ("Cuenta bancaria verificada."). Hasta entonces la cuenta no se puede usar para una donación. El lápiz de una cuenta bancaria te permite corregir el **Nombre del titular de la cuenta** y si el titular es un **Individuo** o una **Empresa**.
 - **Eliminar** -- el icono de papelera pregunta "¿Seguro que deseas eliminar este método de pago?" y lo quita.
 
-Las iglesias con Paystack guardan una tarjeta cuando marcas **Guardar esta tarjeta** al donar; las iglesias con PayPal no tienen métodos de pago guardados que administrar.
+Las iglesias con Paystack guardan una tarjeta cuando marca **Guardar esta tarjeta** al donar; las iglesias con PayPal o PawaPay (dinero móvil) no tienen métodos de pago guardados que administrar.
 
 :::info
 No puedes eliminar una tarjeta o cuenta bancaria a la que se cobra una de tus donaciones recurrentes. Verás "Este método de pago lo usa una donación recurrente. Cambia la donación a otro método de pago y luego elimina este." Edita la donación recurrente para usar otro método de pago (o cancélala) y después elimina el anterior.

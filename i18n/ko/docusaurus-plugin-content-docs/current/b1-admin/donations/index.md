@@ -49,7 +49,7 @@ Stripe나 Kingdom Funding으로 온라인 헌금을 받는다면, **[누락된 �
 
 ## 온라인 헌금
 
-B1 Admin은 온라인 헌금을 받기 위해 **Stripe**, **Kingdom Funding**, **Paystack**과 연동됩니다. 설정이 끝나면 교인은 B1.church 사이트를 통해 헌금할 수 있으며, 그 헌금은 자동으로 기록에 나타납니다. 시작하려면 [온라인 헌금 설정](online-giving-setup.md)을, **Settings > Giving** 아래 모든 항목에 대해서는 [헌금 설정 참조](giving-settings.md)를 참고하세요.
+B1 Admin은 온라인 헌금을 받기 위해 **Stripe**, **Kingdom Funding**, **Paystack**, 그리고 **PawaPay**(모바일 머니)와 연동됩니다. 설정이 끝나면 교인은 B1.church 사이트를 통해 헌금할 수 있으며, 그 헌금은 자동으로 기록에 나타납니다. 시작하려면 [온라인 헌금 설정](online-giving-setup.md)을, **Settings > Giving** 아래 모든 항목에 대해서는 [헌금 설정 참조](giving-settings.md)를 참고하세요.
 
 ## 누가 무엇을 볼 수 있는지 {#who-can-see-what}
 
@@ -83,7 +83,7 @@ B1 Admin의 헌금이 처음이라면, 먼저 [기금을 설정](funds.md)하고
 - [기금 관리하기](funds.md) -- 헌금 분류를 설정하고 관리합니다.
 - [캠페인 및 약정](campaigns.md) -- 모금 목표와 교인 약정을 추적합니다.
 - [헌금 명세서](giving-statements.md) -- 헌금자를 위한 세금 명세서를 생성합니다.
-- [온라인 헌금 설정](online-giving-setup.md) -- Stripe, Kingdom Funding 또는 Paystack을 연결합니다.
+- [온라인 헌금 설정](online-giving-setup.md) -- Stripe, Kingdom Funding, Paystack 또는 PawaPay를 연결합니다
 - [헌금 설정 참조](giving-settings.md) -- Settings > Giving 아래 모든 항목
 - [실패한 헌금](failed-gifts.md) -- 거절된 정기 결제를 재시도하고 헌금자에게 후속 연락을 합니다.
 - [다중 통화 지원](multi-currency.md) -- 둘 이상의 통화로 된 헌금과 합계

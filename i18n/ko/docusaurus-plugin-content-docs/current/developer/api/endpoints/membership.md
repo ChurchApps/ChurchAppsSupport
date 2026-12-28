@@ -19,9 +19,11 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 
 행에 **Member**가 적혀 있는 경우, People.View가 없는 호출자는 교회의 `directoryVisibility` 설정에 따라 허용됩니다. `Members`(기본값)는 교인 상태가 Member 또는 Staff인 사람을 허용하고, `Regular Attendees`는 Regular Attendee를 추가하며, `Everyone`은 Visitor를 추가하고, `Staff`는 아무도 허용하지 않습니다.
 
+**Member**로 들어온 호출자 중 People.Edit도 없는 사람은, 사람을 나열하거나 검색하는 경로에서만 디렉터리 필드를 받습니다: `id`, `name`, `contactInfo`, `photo`, `photoUpdated`, `membershipStatus`, `householdId`, `householdRole`, `allowDirectMessages`. `contactInfo`에서는 사람이 숨긴 항목을 제외하며, 이메일이나 전화번호 검색은 호출자가 볼 수 없는 값과 일치하지 않습니다.
+
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/` | JWT | People.View or Member | 교회의 모든 사람 목록. People.View나 People.Edit이 없는 호출자는 디렉터리 필드만 받음: `id`, `name`, `contactInfo`, `photo`, `photoUpdated`, `membershipStatus`, `householdId`, `householdRole`, `allowDirectMessages` |
+| GET | `/` | JWT | People.View or Member | 교회의 모든 사람 목록. People.View 또는 People.Edit이 없는 호출자는 디렉터리 필드만 받습니다. 가구가 있는 모든 사람에게는 `householdOrder`도 포함되며, 0부터 세는 가구 내 순서입니다: 가구주, 배우자, 자녀, 그 밖의 사람 순이며, 각각 나이 많은 순서부터 그다음 이름순입니다. 반환된 사람을 기준으로 계산되며 저장되지 않으므로, 클라이언트는 생년월일 없이도 가족을 정렬할 수 있습니다 |
 | GET | `/list?pageSize=` | JWT | People.View or Member | 알파벳 순서(성, 그다음 이름)의 교인 목록. `pageSize`는 반환할 최대 인원 수입니다. 생략하거나 `0`을 보내면 모든 교인을 반환합니다. People.View가 없는 호출자는 디렉터리 접근 권한이 필요하며 디렉터리 보기를 받습니다. 공개를 거부한 교인과 교회의 `directoryVisibility` 등급 밖에 있는 사람은 제외되고, 호출자가 볼 수 없는 연락처 필드는 제거됩니다 |
 | GET | `/:id` | JWT | People.View or own record | ID로 교인 가져오기(양식 제출 내역 포함) |
 | GET | `/:id/household` | JWT | People.View or Member | 디렉터리에 나열된 대로의 사람의 가구: `[{ id, name: { display }, photo, photoUpdated, membershipStatus, householdRole }]`. 사람이 가구가 없거나 디렉터리에 없으면 `[]` |
@@ -33,22 +35,22 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 | GET | `/guest-register/options?churchId=` | Public | — | QR 손님 가입 체크리스트. `{ email, phone, address, birthDate, gender, maritalStatus, grade, comments }`를 반환하며, 각 값은 `"off"`, `"optional"`, `"required"` 중 하나입니다(공개 `guestRegistrationFields` 설정에서 파싱. 값이 없거나 잘못되어 있으면 이메일과 전화번호는 선택, 나머지는 끔으로 대체). 요청에 일치하는 사이트 또는 교회 토큰이 없으면 `enableQRGuestRegistration`이 필요하며, 요청 빈도가 제한됨(429) |
 | GET | `/search?term=&email=` | JWT | People.View, Member, or People.ViewNames | 이름이나 이메일로 교인 검색(최대 100명, 성, 그다음 이름 순 정렬). People.View 없이 People.ViewNames만 있는 호출자(디렉터리 접근 권한이 있는 교인 포함)는 기본 모델을 반환하는 이름 검색만 받을 수 있으며, `email` 검색은 `[]`를 반환 |
 | GET | `/search/phone?number=` | JWT | People.View or Member | 전화번호로 검색 |
-| GET | `/search/group?groupId=` | JWT | People.View or Member | 특정 그룹의 교인 가져오기 |
+| GET | `/search/group?groupId=` | JWT | People.View or Member | 특정 그룹의 사람 가져오기. 호출자가 GroupMembers.View 권한이 있거나 그 그룹의 구성원이 아니면 `401` |
 | GET | `/household/:householdId` | JWT | People.View, People.Edit, Attendance.Checkin, or own household | 가구의 모든 교인 가져오기. Attendance.Checkin은 있지만 두 가지 교인 권한이 모두 없는 호출자는 체크인 모델(이름, 사진, `membershipStatus`, `householdId`, `householdRole`, `birthDate`, `grade`, `nametagNotes`)을 받음. People.View나 People.Edit이 없는 다른 사람은 본인 가구만 읽을 수 있음(그 밖에는 401) |
 | GET | `/attendance` | JWT | People.Edit | 필터(campusId, serviceId, serviceTimeId, groupId, categoryName, startDate, endDate)로 참석자 불러오기 |
 | GET | `/demographics` | JWT | People.View | 교회 교인의 인구 통계: `{ total, ageGroups, membershipStatus, gender, maritalStatus, campus }`. `ageGroups`에는 연령대(`0-3`부터 `65+`까지, 생년월일이 있는 교인만 집계)마다 `{ group, female, male, unassigned }` 항목이 하나씩 있음. 나머지는 `{ name, count }` 목록이며(`campus`에는 캠퍼스 `id`도 포함), 빈 값은 `Unassigned`로 집계됨 |
 | GET | `/possibleDuplicates` | JWT | People.Edit | 교회 전체에서 중복일 가능성이 있는 기록을 검사. 최대 100쌍을 `{ person1, person2, matchedOn }` 형태로 반환하며, `matchedOn`에는 `email`, `phone`, `nameBirthDate`(이름, 성, 생년월일이 같음) 중 해당하는 항목이 들어감. 이메일과 전화번호가 일치하는 경우에도 이름이 같아야 하며, 여섯 명을 넘는 사람이 공유한 값은 건너뜀 |
-| GET | `/timeline?personIds=&groupIds=` | JWT | — | 교인과 그룹의 타임라인 데이터 불러오기 |
+| GET | `/timeline?personIds=&groupIds=` | JWT | — | 사람과 그룹의 타임라인 데이터 불러오기. People.View가 없으면 사람은 기본 모델로 반환되며, 공개를 거부한 사람은 제외됨. GroupMembers.View가 없으면 호출자가 속하지 않은 기밀 그룹은 제외됨 |
 | GET | `/directory/:id` | JWT | People.View, Member, or own record | 디렉터리 보기용 교인 가져오기(공개 설정을 따름). 전체 디렉터리를 가져오려면 ID로 `all`을 보냄. People.View가 있으면 호출자는 양식 제출 내역을 포함한 전체 기록을 받으며, `all`이면 모든 교인을 받음. 본인 기록을 요청하는 호출자도 전체 기록을 받음. 그 밖의 호출자는 디렉터리 접근 권한이 필요하며(그 밖에는 401), 이름, 사진, `membershipStatus`, 공개 규칙이 허용하는 연락처 필드를 받음. `all`의 경우에는 교회의 `directoryVisibility` 등급에 해당하는 교인 중 공개를 거부하지 않은 사람들의 기본 모델을 받음 |
 | GET | `/claim/:churchId` | JWT | — | 현재 사용자를 위해 교회의 교인 기록을 연결(claim) |
 | POST | `/` | JWT | People.Edit or EditSelf | 교인 생성 또는 업데이트(일괄) |
 | POST | `/search` | JWT | People.View, Member, or People.ViewNames | 교인 검색(POST 버전). 본문: `{ term }` 또는 `{ email }`. `GET /search`와 같은 이름 전용 규칙 적용 |
-| POST | `/advancedSearch` | JWT | People.View or Member | 여러 조건 검색(나이, birthMonth, membershipStatus 등). 본문은 조건의 배열이며, 본문이 비어 있으면 조건이 없는 것으로 봄. 배열이 아닌 다른 본문은 400을 반환 |
+| POST | `/advancedSearch` | JWT | People.View or People.Edit | 여러 조건 검색(나이, birthMonth, membershipStatus 등). 본문은 조건의 배열이며, 본문이 비어 있으면 조건이 없는 것으로 보고, 배열이 아닌 다른 본문은 400을 반환 |
 | POST | `/loadOrCreate` | Public | — | 이메일로 교인을 찾거나 만들기. 본문: `{ churchId, email, firstName, lastName }` |
 | POST | `/guest-register` | Public | — | QR 손님 가입. 본문: `{ churchId, members: [{ firstName, lastName, email?, phone?, birthDate?, gender?, grade? }], address?, maritalStatus?, comments? }`(1~10명. email, phone, maritalStatus는 첫 번째 교인에게만 적용). 교회가 끈 필드는 버리며, 필수 값이 없거나 잘못된 값이면 400을 반환. 먼저 기존 교인을 재사용함. 교인은 같은 이름(대소문자 무시)을 가진 삭제되지 않은 사람이 정확히 한 명일 때, 같은 이메일 또는 전화번호 숫자(집, 직장, 휴대폰)를 가진 경우에 일치함. 이메일과 전화번호가 없는 교인은 일치한 가구 안에서 이름으로 일치함. 일치한 교인은 절대 수정하지 않음. 일치하지 않은 교인은 일치한 가구에 합류하거나, 그렇지 않으면 첫 번째 교인의 성을 이름으로 쓰는 새 가구에 공유 `address`와 함께 `membershipStatus: "Visitor"`로 추가됨. `comments`는 첫 번째 교인의 메모로 저장하며, `guestRegistrationGroupId`가 설정되어 있으면 모든 사람을 그 비공개 그룹에 추가함. `guestRegistrationRecordAttendance`가 `"true"`이면 그 그룹의 예정된 예배 시간 중 지금 체크인 기간이 열려 있는 시간에 출석을 기록함. `{ householdId, people: [{ id, name }] }`를 반환하며, 저장된 이름이 아니라 제출된 이름을 되돌려 줌. 옵션 호출과 같은 옵트인, 토큰, 요청 빈도 규칙 적용 |
 | POST | `/household/:householdId` | JWT | People.Edit | 가구 구성원 배정 업데이트 |
 | POST | `/public/email` | Public | — | 교인에게 이메일 보내기. 본문: `{ churchId, personId, subject, body, appName }` |
-| POST | `/duplicates` | JWT | People.View or Member | 기록을 만들기 전 등에, 한 세트의 정보를 기존 교인과 비교. 본문: `{ email, phone, firstName, lastName, birthDate }`(모두 선택 사항). 이메일이 일치하거나, 집, 직장, 휴대폰 번호의 숫자가 같거나, 이름, 성, 생년월일이 같은 교인을 최대 25명 반환. 본문에 이메일도, 전화번호도, 완전한 이름과 생년월일도 없으면 `[]`를 반환. People.View가 없는 호출자는 `GET /list`와 같은 디렉터리 보기를 받음 |
+| POST | `/duplicates` | JWT | People.View or People.Edit | 기록을 만들기 전 등에, 한 세트의 정보를 기존 사람과 비교. 본문: `{ email, phone, firstName, lastName, birthDate }`(모두 선택 사항). 이메일이 일치하거나, 집, 직장, 휴대폰 번호의 숫자가 같거나, 이름, 성, 생년월일이 같은 사람을 최대 25명 반환. 본문에 이메일도, 전화번호도, 완전한 이름과 생년월일도 없으면 `[]`를 반환. People.View가 없는 호출자는 디렉터리에 등록된 사람만 받음 |
 | POST | `/merge` | JWT | People.Edit, plus access to what moves | 두 기록을 병합. 본문: `{ winnerId, loserId, person? }`, 여기서 `person`은 유지할 필드 값을 담음. 그룹 구성원 자격, 출석, 헌금, 양식, 메모 등은 `winnerId`로 옮겨지고 `loserId`는 제거되며, 전부 아니면 전무(all or nothing). 호출자는 또한 그룹 구성원, 출석, 헌금에 대한 보기 권한, 양식 접근 권한, 제거되는 사람의 기록이 있는 곳에 대한 편집 권한이 있어야 하며, 그렇지 않으면 이유가 `error`에 담긴 `401`. `id`가 없거나, 둘이 같거나, `loserId`가 호출자 본인의 기록이면 `400`; 어느 한 사람이라도 찾을 수 없으면 `404`. `{ id, removedId, sharedLogin }`을 반환 |
 | POST | `/stationGuest` | Station key | Attendance.Checkin | 체크인 스테이션에서 기존 가구에 손님을 추가. 본문: `{ first, last, email, householdId }`. `{ id }`를 반환. 다른 종류의 자격 증명이면 `403`; 필드가 없거나 가구가 존재하지 않으면 `400` |
 | POST | `/familyMember` | JWT | People.EditSelf | 호출자 본인의 가구에 교인 추가. 본문: `{ first, last, prefix, mobilePhone, email, photo, householdRole }`. `first`만 필수(없으면 400). `last`는 호출자의 성, `householdRole`(`Head`, `Spouse`, `Child`, `Other` 중 하나)은 `Other`가 기본값. `photo`는 최대 5MB의 PNG 데이터 URL이며, 그 밖의 값은 무시됨. 교회에 디렉터리 승인 그룹(`directoryApprovalGroupId` 설정)이 있으면 403을 반환하고, 호출자에게 교인 기록이나 가구가 없으면 401을 반환. `person.created`를 보냄 |
@@ -101,7 +103,7 @@ Authorization: Bearer <token>
 | POST | `/updateEmail` | JWT | — | 사용자의 이메일 주소 변경 |
 | POST | `/updatePassword` | JWT | — | 사용자의 비밀번호 변경(최소 6자) |
 | POST | `/updateOptedOut` | JWT | — | 교인의 수신 거부 상태 설정 |
-| POST | `/sendInviteEmail` | JWT | People.Edit | 이 교회의 교인에게 초대 이메일 보내기(`email`, `personName`, `contextName`). 버튼은 계정이 없는 사람에게는 **Sign Up**, 기존 사용자에게는 **Log In**으로 표시됨. 한 번도 로그인하지 않은 사용자에게는 대신 7일 뒤 만료되는 **Set Your Password** 링크가 제공됨. 고정 템플릿이므로 교회의 일일 이메일 한도에는 포함되지 않음 |
+| POST | `/sendInviteEmail` | JWT | People.Edit | 이 교회의 사람에게 초대 이메일 보내기(`email`, `personName`, `contextName`). 버튼은 계정이 없는 사람에게는 **Sign Up**, 기존 사용자에게는 **Log In**으로 표시됨. 한 번도 로그인하지 않은 사용자에게는 대신 7일 뒤 만료되는 **Set Your Password** 링크가 제공됨. 고정 템플릿이므로 교회의 일일 이메일 한도에는 포함되지 않음. 대신 별도의 한도가 있음: 한 주소에 하루 5건, 교회 전체에 하루 300건(초과하면 `429`) |
 | GET | `/search?term=` | JWT | Server.Admin | 이름이나 이메일로 모든 사용자 검색 |
 | DELETE | `/` | JWT | — | 현재 사용자 계정 삭제 |
 
@@ -160,7 +162,7 @@ Authorization: Bearer <token>
 | GET | `/health/summary` | JWT | GroupMembers.View | `standard` 그룹마다 한 행: `{ groupId, name, categoryName, memberCount, leaderCount, averageAge, femaleCount, maleCount, joins90, leaves90, churnRate90 }`. `joins90`과 `leaves90`은 최근 90일을 집계하며, `churnRate90`은 그 기간 시작 시점 그룹 인원 대비 탈퇴 인원의 백분율 |
 | GET | `/:id/health` | JWT | GroupMembers.View or group leader | 그룹 하나의 상태 상세: `{ memberCount, leaderCount, averageAge, joins90, leaves90, churnRate90, monthly, demographics }`. `monthly`에는 최근 12개 달력 월마다 `{ month, joins, leaves }`가 있고, `demographics`에는 구성원의 `gender`와 `ageGroups` 분포가 있음 |
 | GET | `/:id/plans` | JWT | Group member, Groups.Edit, or Plans.Edit | 그룹이 [연결된 그룹](#associated-groups)을 통해 연결된 예배 계획 중 콘텐츠 유형이 `planType`인 것. 최신 예배 날짜가 먼저 옴. `settings`가 `past` 또는 `future`인 연결은 계획을 오늘 기준 해당 쪽으로만 제한함. 구성원이 아니고 두 권한도 없는 호출자는 403을 반환하며, 연결된 계획 유형이 없으면 `[]`를 반환 |
-| POST | `/` | JWT | Groups.Edit | 그룹 생성 또는 업데이트(슬러그 자동 생성) |
+| POST | `/` | JWT | Groups.Edit | 그룹 생성 또는 업데이트(슬러그 자동 생성). 본문은 배열이어야 하며, 배열이 아니거나 그룹에 `name`도 `slug`도 없으면 `400` |
 | DELETE | `/:id` | JWT | Groups.Edit | 그룹 삭제(사역 그룹이면 하위 팀도 함께 삭제) |
 
 ## 그룹 구성원 {#group-members}
@@ -174,11 +176,11 @@ Authorization: Bearer <token>
 | GET | `/my` | JWT | — | 현재 사용자의 그룹 소속 가져오기 |
 | GET | `/basic/:groupId` | JWT | — (confidential groups: group member or GroupMembers.View) | 그룹의 기본 구성원 목록(`id`, `groupId`, `personId`, `displayName`) 가져오기. 기밀 그룹이면 호출자가 그 그룹에 속해 있거나 GroupMembers.View가 있어야 함(그 밖에는 401). 13세 미만인 것으로 알려진 구성원은 호출자가 GroupMembers.View, Attendance.View, Attendance.Edit을 가졌거나 그 그룹을 이끄는 경우가 아니면 제외됨 |
 | GET | `/public/leaders/:churchId/:groupId` | Public | — | 그룹 리더 가져오기(공개) |
-| GET | `/public/:churchId/:groupId` | Public | — | 그룹의 공개 명단 가져오기(최소 필드: `personId`, `displayName`, `leader`, 사진). 그룹이 `publicRoster`로 옵트인한 경우에만 제공. 웹사이트 빌더의 `staffGrid` 요소를 뒷받침 |
+| GET | `/public/:churchId/:groupId` | Public | — | 그룹의 공개 명단 가져오기(최소 필드: `personId`, `displayName`, `leader`, 사진). 그룹이 `publicRoster`로 옵트인하고 보관되지 않았거나 기밀이 아닌 경우에만 제공. 웹사이트 빌더의 `staffGrid` 요소를 뒷받침 |
 | POST | `/` | JWT | GroupMembers.Edit | 그룹 구성원 추가 또는 업데이트 |
 | POST | `/bulk-add` | JWT | GroupMembers.Edit | 여러 교인을 한 그룹에 추가. 본문: `{ groupId, personIds }`. 이미 그룹에 있는 교인은 건너뛰고, 나머지는 리더가 아닌 구성원으로 합류함. `{ success, addedIds, count, batchId }`를 반환(`addedIds`는 교인 ID)하며, 교인마다 `group.member.added`를 보냄. `groupId`나 `personIds`가 없으면 400. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
 | POST | `/bulk-remove` | JWT | GroupMembers.Edit | 여러 교인을 한 그룹에서 제거. 본문: `{ groupId, personIds }`. 그룹에 없는 ID는 무시됨. `{ success, removedIds, count, batchId }`를 반환(`removedIds`는 교인 ID)하며, 교인마다 `group.member.removed`를 보냄. `groupId`나 `personIds`가 없으면 400. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
-| POST | `/self` | JWT | — | 로그인한 교인으로서 그룹에 가입. 본문: `{ groupId }`(없으면 400). 그룹의 `joinPolicy`가 기본값인 `open`일 때만 동작함. 그룹이 가입 요청을 받으면 409와 `{ redirect: "request" }`를 반환([그룹 가입 요청](#group-join-requests) 사용), 그룹이 `closed`이거나 요청을 받지 않는 기밀 그룹이면 403, 그룹이 없거나 보관되었으면 404, 호출자에게 교인 기록이 없으면 401을 반환. 이미 속한 호출자에게는 기존 구성원 자격을 돌려줌. `group.member.added`를 보냄 |
+| POST | `/self` | JWT | — | 로그인한 사람으로서 그룹에 가입. 본문: `{ groupId }`(없으면 400). 그룹의 `joinPolicy`가 기본값인 `open`일 때만 동작함. 그룹이 가입 요청을 받으면 409와 `{ redirect: "request" }`를 반환([그룹 가입 요청](#group-join-requests) 사용), 그룹이 `closed`이거나, 사역(`ministry` 태그가 붙음, `joinPolicy`와 관계없음)이거나, 요청을 받지 않는 기밀 그룹이면 403, 그룹이 없거나 보관되었으면 404, 호출자에게 사람 기록이 없으면 401을 반환. 이미 속한 호출자에게는 기존 구성원 자격을 돌려줌. `group.member.added`를 보냄 |
 | DELETE | `/:id` | JWT | GroupMembers.Edit | 그룹 구성원 제거 |
 
 ## 그룹 가입 요청 {#group-join-requests}
@@ -344,7 +346,7 @@ Authorization: Bearer <token>
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/roles/:id` | JWT | Roles.View | 역할의 권한 가져오기("Everyone" 역할은 ID로 `null` 사용) |
-| POST | `/` | JWT | Roles.Edit | 역할 권한 생성 또는 업데이트 |
+| POST | `/` | JWT | Roles.Edit | 역할 권한 생성 또는 업데이트. 호출자가 서버 관리자가 아니면 `Lessons` 권한(Lessons.church 카탈로그 편집)에는 `400`. 교회 자체의 `Schedules` 권한은 허용됨 |
 | DELETE | `/:id` | JWT | Roles.Edit | 역할 권한 삭제 |
 
 ## 권한 {#permissions}
@@ -572,8 +574,8 @@ Authorization: Bearer <token>
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
-| GET | `/people/:personId/export` | JWT | People.Edit | 교인 한 명에 관해 모든 모듈에 저장된 모든 정보를 하나의 JSON 객체로 반환. 교인과 가구, 그룹과 가입 요청, 공개 설정, 사용자 지정 필드 값, 양식 권한과 제출(답변 포함), 헌금과 결제 기록, 방문, 기기, 알림, 비공개 메시지, 메모, 봉사 배정, 불가능한 날짜와 작업, 등록, 행사 RSVP와 예약, 문서를 포함. 기밀 메모는 호출자에게 People.ViewConfidentialNotes도 있을 때만 포함되며, `confidentialNotesIncluded`가 포함 여부를 알려 줌 |
-| DELETE | `/people/:personId/anonymize` | JWT | People.Edit | 교인 한 명의 개인 정보를 지움. 교인 기록은 남지만 이름이 `Anonymized User`로 바뀌고(이름 `Anonymized`, 성 `User`), 연락처와 개인 필드를 잃으며, 삭제 표시되고 수신 거부 상태가 됨. 그룹 구성원 자격, 결제 수단과 구독, 기기, 알림, 비공개 메시지, 봉사 배정, 불가능한 날짜, 등록, 문서, 사진은 삭제됨. 헌금과 방문은 교인 정보 없이 남고, 교인이 올린 메시지의 내용은 지워짐. 교인의 로그인은 이 교회에서 제거되며, 다른 교회가 쓰지 않으면 삭제됨. 교인이 교회의 유일한 도메인 관리자이면 400을 반환. `person.destroyed`를 보냄. 되돌릴 수 없음 |
+| GET | `/people/:personId/export` | JWT | Domain.Admin | 한 사람에 대해 모든 모듈에 걸쳐 저장된 정보를 하나의 JSON 객체로 반환: 사람과 가구, 그룹과 가입 요청, 공개 설정, 사용자 지정 필드 값, 양식 권한과 제출(답변 포함), 헌금과 결제 기록, 방문, 기기, 알림, 메모, 봉사 배정, 불가능한 날짜와 작업, 등록, 행사 RSVP와 예약, 문서. 비공개 메시지는 제외됨. 기밀 메모는 호출자에게 People.ViewConfidentialNotes도 있을 때만 포함되며, `confidentialNotesIncluded`가 포함 여부를 알려 줌 |
+| DELETE | `/people/:personId/anonymize` | JWT | Domain.Admin | 한 사람의 개인 정보를 지움. 사람 기록은 남지만 이름이 바뀌고(이름 `Anonymized`, 성 `User`), 연락처와 개인 필드를 잃으며, 삭제 표시되고 수신 거부 상태가 됨. 그룹 구성원 자격, 결제 수단과 구독, 기기, 알림, 비공개 메시지, 봉사 배정, 불가능한 날짜, 등록, 문서, 사진은 삭제됨. 헌금과 방문은 사람 정보 없이 남고, 사람이 올린 메시지의 내용은 지워짐. 사람의 로그인은 이 교회에서 제거되며, 다른 교회가 쓰지 않으면 삭제됨. 사람이 교회의 유일한 Domain Admin이면 400을 반환. `person.destroyed`를 보냄. 되돌릴 수 없음 |
 
 ## 서버 상태 {#server-health}
 

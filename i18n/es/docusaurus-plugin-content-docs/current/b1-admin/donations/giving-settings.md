@@ -27,7 +27,7 @@ Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), haga
 
 ### Proveedor {#provider}
 
-La empresa que procesa sus donaciones en línea: **Ninguno**, **Stripe**, **Kingdom Funding** o **Paystack**. **PayPal** solo aparece si su iglesia ya estaba conectada a él; no se ofrece para configuraciones nuevas. Al elegir un proveedor se muestra una frase de configuración de ese proveedor con un enlace a su panel y los campos de claves de abajo.
+Qué empresa procesa sus donaciones en línea: **Ninguno**, **Stripe**, **Kingdom Funding**, **Paystack** o **PawaPay** (dinero móvil). **PayPal** solo aparece si su iglesia ya estaba conectada a él; no se ofrece para configuraciones nuevas. Al elegir un proveedor se muestra una frase de configuración de ese proveedor con un enlace a su panel y los campos de claves de abajo.
 
 Elija **Ninguno** para desactivar las donaciones en línea. B1 elimina la pasarela guardada (incluidas las claves), y la página pública de donaciones deja de aceptar regalos. Sus donaciones registradas no se ven afectadas, y aún puede elegir una **Moneda** para los regalos que introduzca a mano.
 
@@ -40,11 +40,12 @@ Los campos dependen del proveedor:
 | Stripe | **Clave pública**, **Clave secreta** |
 | Kingdom Funding | **Clave de tokenización**, **Clave de origen**, **Clave de webhook** |
 | Paystack | **Clave pública**, **Clave secreta** |
+| PawaPay | **Mode** (**Live** o **Test (sandbox)**), **API Token** |
 | PayPal (iglesias existentes) | **ID de cliente**, **Secreto de cliente** |
 
 Los campos secretos no se vuelven a mostrar después de guardar; aparecen como `********`. Deje un campo secreto en blanco para conservar el valor guardado, o pegue una clave nueva para reemplazarlo. La primera vez que elija un proveedor, y cada vez que cambie de un proveedor a otro, la clave secreta es obligatoria, y B1 no guarda si falta: "Introduzca la clave secreta/privada de este proveedor antes de guardar."
 
-Para Kingdom Funding y Paystack se muestra una **URL de webhook** debajo de la frase del proveedor, con un botón para copiarla; péguela en el panel de su proveedor para que B1 se entere de los pagos completados y recurrentes. Si falta la **Webhook Key** de Kingdom Funding, una advertencia indica que las actualizaciones de pago se están rechazando: ingrese la clave y guarde, luego use **Import Missing Gifts** para importar cualquier ofrenda de la que B1 no haya sido informada. Stripe no requiere un paso manual de webhook: B1 registra su propio webhook en Stripe al guardar, y por eso volver a guardar actualiza los eventos que Stripe envía (consulte [Ofrendas fallidas](failed-gifts.md)).
+Para Kingdom Funding, Paystack y PawaPay se muestra una **URL de webhook** debajo de la frase del proveedor, con un botón para copiarla; péguela en el panel de su proveedor para que B1 se entere de los pagos completados y recurrentes. Si falta la **Webhook Key** de Kingdom Funding, una advertencia indica que las actualizaciones de pago se están rechazando: ingrese la clave y guarde, luego use **Import Missing Gifts** para importar cualquier ofrenda de la que B1 no haya sido informada. Stripe no requiere un paso manual de webhook: B1 registra su propio webhook en Stripe al guardar, y por eso volver a guardar actualiza los eventos que Stripe envía (consulte [Ofrendas fallidas](failed-gifts.md)).
 
 ### Interruptor de comisión por transacción {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Estas tarifas se usan para calcular la comisión que se muestra a los donantes (
 | Stripe, solo USD | **Tarifa fija [ ACH ]** (porcentaje), **Límite máximo [ ACH ]** (monto) | 0.8 y 5 |
 | PayPal | **Tarifa fija [ PayPal ]**, **Comisión por transacción [ PayPal ]** | 0.30 y 2.9 |
 | Kingdom Funding | **Tarifa fija [ Kingdom Funding ]**, **Comisión por transacción [ Kingdom Funding ]** | 0.30 y 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Vacío (no se ofrece ninguna comisión hasta que ingrese sus tarifas) |
 | Kingdom Funding, ofrendas bancarias | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Vacío (las ofrendas bancarias usan las tarifas de tarjeta de Kingdom Funding) |
 
 La comisión con tarjeta se calcula de modo que su iglesia reciba el regalo completo después de que el procesador tome su parte: `(gift + flat rate) / (1 − percent) − gift`. Para un regalo con tarjeta de 100.00 con 0.30 y 2.9%, se le pide al donante 3.30. La comisión ACH de Stripe se calcula de la misma forma a partir del porcentaje ACH (sin monto fijo) y luego se limita al **Límite máximo**: un regalo bancario de 100.00 con 0.8% se le pide como 0.81. Si ha negociado tarifas con su proveedor, introdúzcalas aquí para que el monto que pide a los donantes coincida con lo que se le cobra. Al borrar un campo se restaura el valor predeterminado.

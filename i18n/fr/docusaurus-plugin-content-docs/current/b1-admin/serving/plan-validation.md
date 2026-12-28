@@ -17,7 +17,7 @@ B1 Admin vérifie automatiquement vos plans avant le dimanche : postes non pourv
 - Créez un [plan de service](./plans.md) et affectez des bénévoles à des postes
 - Ajoutez des [horaires de service](./plans.md) au plan afin que la détection des conflits puisse vérifier les chevauchements
 - Assurez-vous que les bénévoles ont [installé l'application B1](../../b1-church/getting-started/installing-pwa.md) pour recevoir les notifications push
-- Pour envoyer des notifications, vous devez pouvoir modifier le plan : soit votre rôle dispose de l'autorisation **Plans** > **Modifier** (voir [Rôles et autorisations](../settings/roles-permissions.md)), soit vous êtes membre du ministère auquel appartient le plan
+- Pour envoyer des notifications, vous devez pouvoir modifier le plan : soit votre rôle dispose de l'autorisation **Plans** > **Modifier** (voir [Rôles et autorisations](../settings/roles-permissions.md)), soit vous êtes responsable du ministère auquel appartient le plan
 
 </div>
 

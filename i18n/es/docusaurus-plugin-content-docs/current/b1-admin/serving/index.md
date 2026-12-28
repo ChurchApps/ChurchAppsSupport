@@ -16,7 +16,7 @@ La sección de Servicio es su centro para coordinar voluntarios y planificar los
 
 Al abrir la página **Servicio**, verá sus ministerios como pestañas en la parte superior. Cada ministerio tiene sus propios tipos de plan y equipos, para que pueda administrar varios ministerios de forma independiente. Por ejemplo, puede tener pestañas separadas para Adoración, Ministerio infantil y Hospitalidad.
 
-El personal que no es administrador, pero que es miembro de un ministerio, también puede acceder a la página de Servicio. Verá solo los ministerios a los que pertenece y puede crear y editar planes, asignaciones, tipos de plan y el orden del servicio de su ministerio sin necesitar permisos completos de administrador.
+El personal que no es administrador y es miembro de un ministerio también puede acceder a la página de Servicio. Solo ve los ministerios a los que pertenece. Los líderes de un ministerio pueden crear y editar sus planes, asignaciones, tipos de plan y el orden del servicio sin necesitar permisos completos de administrador; los demás miembros pueden ver los planes pero no cambiarlos.
 
 :::tip
 Si es administrador, las pestañas muestran los ministerios a los que pertenece, además de cualquier ministerio que aún no tenga miembros (**Míos**). Elija **Todos** para ver todos los ministerios. Esto resulta útil cuando necesita revisar las asignaciones de varios equipos. Si su iglesia tiene muchos ministerios, aparece un cuadro **Buscar un ministerio** para filtrar las pestañas por nombre.

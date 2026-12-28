@@ -1,13 +1,13 @@
 ---
 title: "ApiHelper"
-description: "@churchapps/apihelper 包的参考文档。Packages 工作区中所有 ChurchApps Express API 都使用该包，内容涵盖本地构建、通过 Yarn portal 测试以及 changeset 发布。"
+description: "@churchapps/apihelper 包的参考文档。Packages 工作区中的 ChurchApps Express API 都使用该包，内容涵盖本地构建、通过 Yarn portal 测试以及 changeset 发布。"
 ---
 
 # ApiHelper
 
 <div class="article-intro">
 
-`@churchapps/apihelper` 包为所有 ChurchApps Express.js API 提供服务端工具。它包含基础控制器类、JWT 认证、数据库工具和 AWS 集成，是每个 API 项目都依赖的。
+`@churchapps/apihelper` 包为 ChurchApps Express.js API 提供服务端工具。它包含基础控制器类、JWT 认证、数据库工具和 AWS 集成。
 
 </div>
 
@@ -24,11 +24,12 @@ description: "@churchapps/apihelper 包的参考文档。Packages 工作区中�
 
 - **CustomBaseController** ——API 控制器的基类，构建在 `inversify-express-utils` 之上
 - **认证** ——通过 `CustomAuthProvider`、`AuthenticatedUser` 和 `Principal` 的 JWT 认证
-- **数据库工具** —— `DB.query` / `DB.queryOne` 和用于 MySQL 连接管理的 `Pool` 类，加上用于模式设置的 `MySqlHelper` 和 `DBCreator`。Api 与 LessonsApi 将数据储存在 SQLite 中，不再使用这些工具
+- **数据库工具** —— `DB.query` / `DB.queryOne` 以及用于 MySQL 连接管理的 `Pool` 类，另有用于模式设置的 `MySqlHelper` 和 `DBCreator`。Api 将数据存储在 SQLite 中，不使用这些工具。自 2.0.0 起，`mysql2` 为可选的对等依赖：使用 `Pool`、`DB` 或 `DBCreator` 的应用必须在自身依赖中添加 `mysql2`，否则 `Pool.initPool()` 会抛出一条说明此事的错误
 - **AWS 集成** —— 用于 S3 文件存储和 SSM Parameter Store 读取的 `AwsHelper`
 - **电子邮件** —— `EmailHelper` 支持 SES 和 SMTP 传输
 - **配置加载** —— `EnvironmentBase` 从环境变量或 Parameter Store 读取连接字符串和机密
-- **杂项** —— `EncryptionHelper`、`FileStorageHelper`、`LoggingHelper`、`BasePermissions`、`SlugHelper`
+- **日志** —— `LoggingHelper` 会将每条消息以一行 JSON 写入标准输出。在 Lambda 上，这些日志行进入该函数自己的 CloudWatch 日志组；2.0.0 之前，它们进入单独的 `<appName>_<appEnv>` 日志组
+- **杂项** —— `EncryptionHelper`、`FileStorageHelper`、`BasePermissions`、`SlugHelper`
 
 ## 本地开发设置
 
@@ -61,7 +62,7 @@ description: "@churchapps/apihelper 包的参考文档。Packages 工作区中�
 发布通过 changesets 进行：在工作区根目录为每个更改运行 `yarn changeset`，准备发布时运行 `yarn publish-all`。有关完整流程，请参阅 [共享库概览](./index.md#releasing-with-changesets)。
 
 :::info
-此包是每个 ChurchApps API 的依赖——核心 Api、AskApi 和 LessonsApi。进行更改时，在发布前在 API 本地测试。
+核心 Api 和 AskApi 依赖此包（AskApi 仍使用较旧的 0.x 版本）。LessonsApi 已不再使用此包，而是在 `src/shared/` 和 `src/http/` 中保留其自身的小型辅助函数。进行更改时，请在发布前对核心 Api 进行本地测试。
 :::
 
 ## 相关文章

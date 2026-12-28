@@ -62,19 +62,19 @@ ChurchApps supporta la conformità al GDPR per le chiese con membri nel Regno Un
 
 ChurchApps fornisce strumenti per aiutare le chiese a rispondere alle richieste degli interessati:
 
-- **Diritto di accesso (Articolo 15)** — I membri possono chiedere una copia dei propri dati personali contattando la chiesa. Gli amministratori possono esportare i dati di qualsiasi persona con **Esporta dati** nella scheda della persona, oppure dalla sezione **Gestione dati** del modulo di modifica della persona, in B1.church Admin.
-- **Diritto alla cancellazione (Articolo 17)** — I membri possono chiedere da soli l'eliminazione del proprio account dalla pagina del Profilo (vedi [Gestire le richieste di eliminazione dell'account](../profile/account-deletion.md)), oppure contattando direttamente la chiesa. Gli amministratori possono anche anonimizzare i dati di una persona in tutti i moduli dalla sezione **Gestione dati** nella pagina di dettaglio della persona. L'anonimizzazione sostituisce le informazioni personali con valori generici, conservando però i dati aggregati (totali delle donazioni, conteggi delle presenze) necessari per la rendicontazione finanziaria della chiesa.
+- **Diritto di accesso (Articolo 15)** — I membri possono chiedere una copia dei propri dati personali contattando la chiesa. I **Domain Admins** possono esportare i dati di qualsiasi persona con **Esporta dati** nella scheda della persona, oppure dalla sezione **Gestione dati** del modulo di modifica della persona, in B1.church Admin.
+- **Diritto alla cancellazione (Articolo 17)** — I membri possono chiedere da soli l'eliminazione del proprio account dalla pagina del Profilo (vedi [Gestire le richieste di eliminazione dell'account](../profile/account-deletion.md)), oppure contattando direttamente la chiesa. I **Domain Admins** possono anche anonimizzare i dati di una persona in tutti i moduli dalla sezione **Gestione dati** nella pagina di dettaglio della persona. L'anonimizzazione sostituisce le informazioni personali con valori generici, conservando però i dati aggregati (totali delle donazioni, conteggi delle presenze) necessari per la rendicontazione finanziaria della chiesa.
 - **Diritto di limitazione (Articolo 18)** — I membri possono chiedere la limitazione del trattamento contattando la chiesa, anche revocando il consenso alle comunicazioni.
-- **Diritto alla portabilità dei dati (Articolo 20)** — Gli amministratori possono esportare i dati personali in un formato JSON strutturato e leggibile da una macchina, per conto dei membri che lo richiedono.
+- **Diritto alla portabilità dei dati (Articolo 20)** — I **Domain Admins** possono esportare i dati personali in un formato JSON strutturato e leggibile da una macchina, per conto dei membri che lo richiedono.
 
 ### Usare gli strumenti di gestione dei dati {#using-the-data-management-tools}
 
-Per accedere agli strumenti GDPR per una singola persona:
+Solo i **Domain Admins** possono usare questi strumenti. Per accedere agli strumenti GDPR per una singola persona:
 
 1. Vai su **Persone** in B1 Admin e apri la scheda della persona.
 2. Fai clic su **Modifica** per entrare in modalità di modifica.
 3. Scorri fino alla sezione **Gestione dati** (chiusa per impostazione predefinita) e fai clic per espanderla.
-4. Usa **Esporta dati** per scaricare un file JSON con tutti i dati conservati per quella persona. (Lo stesso collegamento **Esporta dati** è anche tra le azioni sotto il nome della persona, senza bisogno di aprire il modulo di modifica.)
+4. Usa **Esporta dati** per scaricare un file JSON con i dati conservati per quella persona. I messaggi privati non sono inclusi. (Lo stesso collegamento **Esporta dati** è anche tra le azioni sotto il nome della persona, senza bisogno di aprire il modulo di modifica.)
 5. Usa **Anonimizza** per sostituire le informazioni personali con valori generici. Ti verrà chiesto di digitare `ANONYMIZE` per confermare — questa azione non può essere annullata.
 
 :::warning

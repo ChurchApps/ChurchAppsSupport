@@ -135,7 +135,9 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 - **没有网关。** 教会没有奉献网关（由 `gateway.loadAll` 检查 `hasGateway`）。B1App 的付款步骤会显示 **Register and Pay Later**（报名并稍后付款），而不是银行卡表单。
 - **稍后付款。** 请求体发送 `payLater: true`，且活动的 `allowPayLater` 已开启。若存在网关但 `allowPayLater` 关闭，则 `payLater` 会以 400 被拒绝。仅当 `allowPayLater` 开启时，B1App 才会在银行卡表单旁显示 **Register and Pay Later** 按钮。
 
-访客（没有 `au.id`）的付费报名必须携带来自 `POST /giving/donate/captcha-verify` 的 `captchaPass`。`CaptchaPass.verify`（现位于 `shared/helpers`）会在扣款前立即运行，因此候补和免费报名不受影响。当 `CAPTCHA_ENFORCE=true` 且通行证缺失或无效时，新建的报名会通过 `deleteCascade()` 回滚，并返回 403。B1App 的 `RegistrationPaymentForm` 会向访客显示 reCAPTCHA 复选框，并在保存银行卡和提交报名时一并发送通行证。
+失败的收费会计入 `AnonymousRateLimiter`（每小时 15 次，教会会员按每次登录计算，访客按每个 IP 地址计算）。超过限制后，`register` 会回滚新报名并返回 429，而 `/:id/pay` 对没有 `registrations.edit` 的任何人都返回 429。以其他教会身份登录的调用者按访客计算，且只有调用者自己拥有或刚刚输入的付款方式才能被收费。
+
+访客（没有 `au.id`，或已登录其他教会）的付费报名必须携带来自 `POST /giving/donate/captcha-verify` 的 `captchaPass`。`CaptchaPass.verify`（现位于 `shared/helpers`）会在扣款前立即运行，因此候补和免费报名不受影响。当 `CAPTCHA_ENFORCE=true` 且通行证缺失或无效时，新建的报名会通过 `deleteCascade()` 回滚，并返回 403。B1App 的 `RegistrationPaymentForm` 会向访客显示 reCAPTCHA 复选框，并在保存银行卡和提交报名时一并发送通行证。
 
 ## 线下付款与退款
 

@@ -16,7 +16,7 @@ Todo en Servicio depende de tres elementos básicos. Un **ministerio** es un dep
 
 - Agregue a sus voluntarios al [directorio de personas](../people/adding-people.md)
 - Para crear ministerios y equipos necesita el permiso **Editar grupos** (consulte [Roles y permisos](../settings/roles-permissions.md)); los ministerios y equipos son grupos detrás de escena
-- Para crear tipos de plan necesita el permiso **Editar planes** o ser miembro del ministerio
+- Para crear tipos de plan necesita el permiso **Editar planes** o ser líder del ministerio
 
 </div>
 
@@ -27,9 +27,9 @@ Abra el [menú Salto](../introduction.md#getting-around-with-the-jump-menu) (la 
 - Sus ministerios aparecen como pestañas en la parte superior. Haga clic en una pestaña para trabajar en ese ministerio; su nombre se convierte en el título de la página.
 - Si es administrador, el interruptor **Míos** / **Todos** decide qué pestañas ve. **Míos** muestra los ministerios a los que pertenece más cualquier ministerio que todavía no tenga miembros; **Todos** muestra todos los ministerios. Si elige un ministerio al que no pertenece y vuelve a **Míos**, la página le indica *"Sus ministerios están ocultos porque no es miembro. Elija "Todos" arriba para verlos."*
 - Cuando su iglesia tiene más de seis ministerios, aparece un cuadro **Buscar un ministerio** para filtrar las pestañas por nombre.
-- El ministerio seleccionado muestra tres tarjetas: **Tipos de plan** y **Equipos de servicio** una al lado de la otra, y **Proveedores de contenido** debajo.
+- El ministerio seleccionado muestra tres tarjetas: **Tipos de plan** y **Equipos de servicio** una al lado de la otra, y **Proveedores de contenido** debajo. La tarjeta **Proveedores de contenido** solo se muestra a las personas con el permiso **Editar planes**.
 
-El personal que no es administrador solo ve los ministerios a los que pertenece. Puede crear tipos de plan y planes, y administrar el equipo de servicio de esos ministerios, sin el permiso Editar planes.
+El personal que no es administrador solo ve los ministerios a los que pertenece. Los líderes de un ministerio pueden crear tipos de plan y planes, y administrar el equipo de servicio de ese ministerio, sin el permiso Editar planes. Los demás miembros pueden ver los planes pero no cambiarlos.
 
 ## Crear un ministerio
 
@@ -43,7 +43,7 @@ Usted se agrega automáticamente como miembro del nuevo ministerio, así que apa
 
 Haga clic en **Editar ministerio** en la parte superior de la página de Servicio para abrir la página del grupo del ministerio. Un ministerio es un grupo con la etiqueta *ministry*, así que lo administra como cualquier otro grupo:
 
-- Agregue o quite al personal y a los voluntarios que pertenecen a él en **Miembros** (consulte [Miembros del grupo](../groups/group-members.md)). Los miembros de un ministerio pueden administrar sus planes en B1 Admin.
+- Agregue o quite al personal y a los voluntarios que pertenecen a él en **Miembros** (consulte [Miembros del grupo](../groups/group-members.md)). Los miembros de un ministerio pueden ver sus planes en B1 Admin, y sus líderes pueden editarlos. Las personas no pueden unirse a un ministerio por sí mismas en B1.church, sin importar lo que diga su configuración de **Enrollment**.
 - Haga clic en la estrella (**Hacer líder**) junto a un miembro para marcarlo como líder. Los líderes del ministerio son a quienes B1 notifica cuando un voluntario acepta o rechaza una asignación, cuando una lección programada no pudo recortarse como se esperaba, y cuando se envían las [alertas de posiciones sin cubrir para líderes](./plans.md#leader-gap-alerts). Un paso de llamada de [Confirmación de asignación de servicio](./workflows.md#serving-assignment-confirmations) sin responsable predeterminado también recurre al líder del ministerio.
 - Use el botón **Editar** del grupo para cambiar el nombre del ministerio o eliminarlo.
 
@@ -110,10 +110,10 @@ La tarjeta **Proveedores de contenido** en la parte inferior de la página de Se
 | Tarea | Necesita |
 |---|---|
 | Agregar un ministerio, agregar un equipo, cambiar el nombre o eliminar cualquiera de los dos, cambiar miembros y líderes | Permiso **Editar grupos** |
-| Agregar, editar o eliminar un tipo de plan; crear y editar planes, posiciones, asignaciones, horarios y el orden del servicio | Permiso **Editar planes**, o ser miembro del ministerio del plan |
+| Agregar, editar o eliminar un tipo de plan; crear y editar planes, posiciones, asignaciones, horarios y el orden del servicio | Permiso **Editar planes**, o ser líder del ministerio del plan |
 | Registrar fechas de no disponibilidad de un voluntario en la página del equipo | Permiso **Editar planes** |
-| Usar las herramientas de edición del Resumen de planes (asignar desde la cuadrícula, Asignación automática, enviar correo o mensaje de texto a voluntarios) | Permiso **Editar planes** (los miembros del ministerio sin él ven la cuadrícula en solo lectura) |
-| Vincular o desvincular un proveedor de contenido | Acceso a la página de Servicio del ministerio |
+| Usar las herramientas de edición del Resumen de planes (asignar desde la cuadrícula, Auto-schedule, Email or Text Volunteers) | Permiso **Editar planes** (los líderes del ministerio y los miembros sin él ven la cuadrícula en solo lectura) |
+| Vincular o desvincular un proveedor de contenido | Permiso **Editar planes** |
 
 ## Artículos relacionados
 

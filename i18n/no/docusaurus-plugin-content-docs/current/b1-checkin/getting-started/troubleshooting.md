@@ -75,6 +75,7 @@ Velkomstskjermen viser hva den gjør: **Initializing...**, **Checking for update
    - Kontroller at skriveren er slått på og er på **samme Wi-Fi-nettverk** som nettbrettet. Kiosken skriver ut over nettverket, ikke over USB eller Bluetooth.
    - Trykk på **Rescan**. Hvis skriveren ikke blir funnet, [legg den inn med IP-adressen](./printer-setup.md#entering-a-printer-by-ip-address). Skrivere som får ny adresse fra ruteren hver gang de slås på, slutter å skrive ut før de velges på nytt, så gi skriveren en reservert adresse.
    - Brother QL-skrivere skriver bare ut når rullen som er lagt i, har samme etikettstørrelse, **DK-1201 (1.1" x 3.5")**. En feil rull mislykkes uten melding.
+   - Hvis en ZPL-, TSPL- eller ESC/POS-skriver skriver ut kodelinjer, ingenting eller en etikett med feil størrelse, velger du et annet språk eller en annen oppløsning. Se [Legge inn en skriver med IP-adresse](./printer-setup.md#entering-a-printer-by-ip-address).
    - Etter at du har endret valget, trykker du på **Save & Restart**.
 4. Utvid **Diagnostics** nederst i skriverinnstillingene for å se skriverloggen. Den registrerer hver utskriftsjobb, hvor mange etiketter som ble laget, og eventuelle feil skriverdriveren returnerte. Trykk på **Share** for å sende loggen til kontaktpersonen din for support, eller på **Clear** for å starte på nytt.
 

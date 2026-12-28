@@ -17,7 +17,7 @@ Setting up B1 Church Checkin takes just a few minutes. This section walks you th
 - **An iPad or Android tablet** -- A 10-inch tablet works best for the kiosk experience. The app runs in portrait orientation.
 - **A ChurchApps account with check-in access** -- The email and password you use for B1 Admin or other ChurchApps products, with the **Checkin** permission at your church (see [Check-In Kiosk Accounts](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **Wi-Fi** -- The kiosk needs an internet connection for every check-in; see [Troubleshooting and Offline Behavior](./troubleshooting.md).
-- **A network label printer** (optional) -- A Brother QL or Zebra label printer on the same Wi-Fi network, for printing name labels and parent pickup slips. The app can scan your local network to find it.
+- **A network label printer** (optional) -- A Brother QL, Zebra, or other [supported label printer](./printer-setup.md#supported-printers-and-labels) on the same Wi-Fi network, for printing name labels and parent pickup slips. The app can scan your local network to find Brother QL and Zebra models.
 
 ## Installation
 

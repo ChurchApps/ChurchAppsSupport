@@ -49,7 +49,7 @@ Utenfor Donations-delen har hver personpost i **People** et kort **Donations** m
 
 ## Nettbasert giving
 
-B1 Admin integreres med **Stripe**, **Kingdom Funding** og **Paystack** for å ta imot nettgaver. Når det er konfigurert, kan medlemmer gi via B1.church-nettstedet ditt, og disse gavene vises automatisk i registrene dine. Se [Online Giving Setup](online-giving-setup.md) for å komme i gang, og [Giving Settings Reference](giving-settings.md) for hva hvert felt under **Settings > Giving** gjør.
+B1 Admin integreres med **Stripe**, **Kingdom Funding**, **Paystack** og **PawaPay** (mobilpenger) for å ta imot nettgaver. Når det er konfigurert, kan medlemmer gi via B1.church-nettstedet ditt, og disse gavene vises automatisk i registrene dine. Se [Online Giving Setup](online-giving-setup.md) for å komme i gang, og [Giving Settings Reference](giving-settings.md) for hva hvert felt under **Settings > Giving** gjør.
 
 ## Hvem kan se hva {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Hvis du er ny med gaver i B1 Admin, start med å [sette opp fondene dine](funds.
 - [Managing Funds](funds.md) -- sett opp og administrer givingskategorier
 - [Campaigns & Pledges](campaigns.md) -- følg et innsamlingsmål og medlemmers løfter
 - [Giving Statements](giving-statements.md) -- generer skattegrunnlag for givere
-- [Online Giving Setup](online-giving-setup.md) -- koble til Stripe, Kingdom Funding eller Paystack
+- [Online Giving Setup](online-giving-setup.md) -- koble til Stripe, Kingdom Funding, Paystack eller PawaPay
 - [Giving Settings Reference](giving-settings.md) -- alle feltene under Settings > Giving
 - [Mislykkede gaver](failed-gifts.md) -- prøv avviste gjentakende belastninger på nytt og følg opp givere
 - [Multi-Currency Support](multi-currency.md) -- gaver og totaler i mer enn én valuta

@@ -71,9 +71,32 @@ Et nettbrett [registrert som administrert stasjon](./admin-settings.md#registeri
 Fordi kiosken logger inn automatisk, trenger du bare å skrive inn påloggingsopplysningene én gang under førstegangsoppsettet. Deretter kan nettbrettet slås på, og det er klart til bruk.
 :::
 
+## Bruke din egen B1-server {#using-your-own-b1-server}
+
+Hopp over denne delen med mindre menigheten din [kjører sin egen B1-server](../../developer/deployment/docker.md). Appen kobler til de vanlige ChurchApps-serverne med mindre du endrer det.
+
+1. På innloggingsskjermen trykker du på **Server** under innloggingskortet. På et nettbrett som allerede er logget inn, åpner du [Administratorinnstillinger](./admin-settings.md) og trykker på **Server**.
+2. Skriv inn **Server address**, for eksempel `https://church.example.org/api`. Det må være en `https://`-adresse med et sertifikat nettbrettet stoler på. Du kan utelate `https://`, og hvis du bare skriver inn adressen til nettstedet ditt, prøver appen den også med `/api` på slutten.
+3. Trykk på **Connect**. Appen sjekker at en B1-server svarer på den adressen.
+4. Hvis nettbrettet var logget inn eller fortsatt har en PIN, advarer et vindu **Change servers?** om at *This station will sign out and clear its PIN and waiting lists.* Trykk på **Change server** for å fortsette.
+5. Logg inn med en konto på din egen server.
+
+Adressen som brukes, vises ved siden av **Server** på innloggingsskjermen. For å gå tilbake åpner du samme skjerm og trykker på **Use the standard server**.
+
+| Melding | Hva du skal gjøre |
+|---|---|
+| **Skriv inn en sikker adresse, for eksempel https://church.example.org/api** | Adressen er ugyldig eller begynner med `http://`. |
+| **Fant ikke den adressen. Kontroller stavemåten og at serveren kjører.** | Ingen svarte. Sjekk adressen, serveren og nettbrettets Wi-Fi. |
+| **Adressen svarte, men det er ikke en B1-server.** | Et nettsted svarte, men ikke B1-API-et. Ta med stien til API-et, vanligvis `/api`. |
+
+:::info
+- [QR-koden for gjesteregistrering](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) vises ikke på et nettbrett som bruker sin egen serveradresse, fordi appen ikke kjenner adressen til medlemsnettstedet ditt. Frivillige kan fortsatt [legge til gjester](../check-in/adding-guests.md) på kiosken.
+- Hvis du ikke ser **Server**, oppdaterer du B1 Church Checkin fra appbutikken.
+:::
+
 ## Administratorinnstillinger
 
-Administratorinnstillingene er skjult bak logoen i toppteksten: trykk på **menighetslogoen sju ganger** raskt etter hverandre, og skriv inn kiosk-PIN-koden hvis en er satt. Derfra kan du velge stasjonsmodus (Self Check-in, Assisted Check-in eller Checkout), endre tjeneste eller skriver, kjøre stasjonsdiagnostikk, endre PIN-koden, velge skannerkameraet, starte på skanneren, registrere nettbrettet som administrert stasjon, eller logge ut. Se [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) for alle alternativene.
+Administratorinnstillingene er skjult bak logoen i toppteksten: trykk på **menighetslogoen sju ganger** raskt etter hverandre, og skriv inn kiosk-PIN-koden hvis en er satt. Derfra kan du velge stasjonsmodus (Self Check-in, Assisted Check-in eller Checkout), endre tjeneste eller skriver, kjøre stasjonsdiagnostikk, endre PIN-koden, velge skannerkameraet, starte på skanneren, registrere nettbrettet som administrert stasjon, endre serveren eller logge ut. Se [Administratorinnstillinger og kiosk-PIN](./admin-settings.md) for alle alternativene.
 
 :::warning
 Utlogging fjerner den lagrede innloggingen, valget av menighet og kiosk-PIN-koden. Du må skrive inn e-postadressen og passordet ditt på nytt for å bruke kiosken igjen. Logg bare ut når du må bytte konto eller konfigurere kiosken på nytt.

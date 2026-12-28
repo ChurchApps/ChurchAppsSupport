@@ -135,7 +135,9 @@ Begge inngangspunktene går gjennom samme kodesti: `register` (betaling ved påm
 - **Ingen gateway.** Kirken har ingen giving-gateway (`hasGateway` sjekker `gateway.loadAll`). B1Apps betalingssteg viser **Register and Pay Later** i stedet for et kortskjema.
 - **Betal senere.** Body sender `payLater: true`, og arrangementets `allowPayLater` er på. Med gateway og `allowPayLater` av avvises `payLater` med 400. B1App viser knappen **Register and Pay Later** ved siden av kortskjemaet bare når `allowPayLater` er på.
 
-Gjester (uten `au.id`) med prisede påmeldinger må ha en `captchaPass` fra `POST /giving/donate/captcha-verify`. `CaptchaPass.verify` (nå i `shared/helpers`) kjører rett før belastningen, slik at venteliste- og gratis påmeldinger ikke berøres. Når `CAPTCHA_ENFORCE=true` og passet mangler eller er ugyldig, rulles den nye påmeldingen tilbake med `deleteCascade()`, og kallet returnerer 403. B1Apps `RegistrationPaymentForm` viser reCAPTCHA-avkrysningsboksen til gjester og sender passet med både kortlagringen og påmeldingen.
+Mislykkede belastninger telles i `AnonymousRateLimiter` (15 i timen, per innlogging for medlemmer av menigheten og per IP-adresse for gjester). Over grensen returnerer `register` 429 etter å ha rullet tilbake den nye påmeldingen, og `/:id/pay` returnerer 429 for alle uten `registrations.edit`. En innringer innlogget i en annen menighet teller som gjest, og bare en betalingsmetode innringeren eier eller nettopp har lagt inn, kan belastes.
+
+Gjester (uten `au.id`, eller innlogget i en annen menighet) med prisede påmeldinger må ha en `captchaPass` fra `POST /giving/donate/captcha-verify`. `CaptchaPass.verify` (nå i `shared/helpers`) kjører rett før belastningen, slik at venteliste- og gratis påmeldinger ikke berøres. Når `CAPTCHA_ENFORCE=true` og passet mangler eller er ugyldig, rulles den nye påmeldingen tilbake med `deleteCascade()`, og kallet returnerer 403. B1Apps `RegistrationPaymentForm` viser reCAPTCHA-avkrysningsboksen til gjester og sender passet med både kortlagringen og påmeldingen.
 
 ## Manuelle betalinger og refusjoner
 

@@ -185,12 +185,15 @@ Next.js में, जो भी पर्यावरण चर ब्राउ
 
 | वेरिएबल | विवरण | उदाहरण |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | तय करता है कि ऐप किस API सेट से कनेक्ट होगा: `dev` (लोकल API `http://127.0.0.1:8084` पर), `staging`, या `prod` (सेट न होने पर डिफ़ॉल्ट) | `dev` |
+| `EXPO_PUBLIC_STAGE` | तय करता है कि ऐप किस API सेट से कनेक्ट होगा: `dev` (लोकल API `http://127.0.0.1:8084` पर), `staging`, `selfhost`, या production के लिए खाली | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | केवल `selfhost` के लिए: आपके API का बेस पता | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | केवल `selfhost` के लिए: अपलोड की गई फ़ाइलों का बेस पता | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | केवल `selfhost` के लिए: चर्च की B1App साइट का पता | `https://church.example.org` |
 
-B1Checkin केवल Membership और Attendance API मॉड्यूल तथा कंटेंट डिलीवरी URL का उपयोग करता है। हर चरण के लिए उनके पते `src/helpers/EnvironmentHelper.ts` में सेट हैं।
+B1Checkin केवल Membership और Attendance API मॉड्यूल तथा कंटेंट डिलीवरी URL का उपयोग करता है; हर चरण के लिए उनके पते `src/helpers/EnvironmentHelper.ts` में सेट हैं। टैबलेट पर दर्ज सर्वर पता (`src/helpers/ServerHelper.ts`) चरण को ओवरराइड करता है।
 
 :::info
-Expo केवल `EXPO_PUBLIC_` से शुरू होने वाले वेरिएबल ही ऐप बंडल में शामिल करता है। `.env` बदलने के बाद `yarn start --reset-cache` से डेव सर्वर फिर से शुरू करें।
+Expo केवल `EXPO_PUBLIC_` से शुरू होने वाले वेरिएबल ही ऐप बंडल में शामिल करता है। `.env` बदलने के बाद `yarn start --clear` से डेव सर्वर फिर से शुरू करें।
 :::
 
 ---

@@ -14,7 +14,7 @@ A página Horários da transmissão ao vivo permite configurar a agenda de trans
 
 ## Vídeo de treinamento {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Configurando a transmissão ao vivo no B1" next="Personalizando o aplicativo de membros da sua igreja no B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Configurando a transmissão ao vivo no B1" next="Personalizando o aplicativo de membros da sua igreja no B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Antes de começar</h4>

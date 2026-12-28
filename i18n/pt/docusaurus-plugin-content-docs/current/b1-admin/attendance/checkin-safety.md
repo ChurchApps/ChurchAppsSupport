@@ -86,7 +86,7 @@ Adicione fotos a pessoas autorizadas para buscar sempre que possível — a tela
 
 ## Page-a-Parent e Difusão de Emergência {#page-a-parent-and-emergency-broadcast}
 
-Ambos os recursos enviam mensagens de texto através do provedor de mensagens de texto conectado da sua igreja — não há serviço SMS incorporado, portanto um dos provedores suportados deve ser configurado primeiro.
+Os dois recursos enviam mensagens de texto através do provedor de mensagens de texto conectado da sua igreja — não há serviço SMS incorporado, portanto um dos provedores suportados deve ser configurado primeiro. Se o seu for o [WhatsApp](../settings/whatsapp.md), tenha uma segunda forma de contatar os pais, porque a entrega não é garantida.
 
 - **Chamar um pai/mãe** -- No [Live Check-in](live-check-in.md#paging-a-parent) do B1 Admin, a equipe clica em **Chamar responsável** na linha de uma criança com check-in para enviar uma mensagem de texto aos adultos do núcleo familiar da criança (por exemplo, "Por favor, venha para a creche").
 - **Difusão de emergência** -- No [Live Check-in](live-check-in.md#emergency-broadcast), a equipe pode enviar uma mensagem de texto a todos os adultos de cada núcleo familiar com check-in no culto selecionado de uma vez. O envio exige digitar **SEND** para confirmar.

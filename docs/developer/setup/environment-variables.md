@@ -185,12 +185,15 @@ Sample file: `dotenv.sample.txt`
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | Picks the API set the app connects to: `dev` (local API at `http://127.0.0.1:8084`), `staging`, or `prod` (the default when unset) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Picks the API set the app connects to: `dev` (local API at `http://127.0.0.1:8084`), `staging`, `selfhost`, or empty for production | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | `selfhost` only: base address of your API | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | `selfhost` only: base address of uploaded files | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | `selfhost` only: address of the church's B1App site | `https://church.example.org` |
 
-B1Checkin uses only the Membership and Attendance API modules plus the content delivery URL; their addresses for each stage are set in `src/helpers/EnvironmentHelper.ts`.
+B1Checkin uses only the Membership and Attendance API modules plus the content delivery URL; their addresses for each stage are set in `src/helpers/EnvironmentHelper.ts`. A server address entered on the tablet (`src/helpers/ServerHelper.ts`) overrides the stage.
 
 :::info
-Expo inlines only variables prefixed with `EXPO_PUBLIC_` into the app bundle. Restart the dev server with `yarn start --reset-cache` after changing `.env`.
+Expo inlines only variables prefixed with `EXPO_PUBLIC_` into the app bundle. Restart the dev server with `yarn start --clear` after changing `.env`.
 :::
 
 ---

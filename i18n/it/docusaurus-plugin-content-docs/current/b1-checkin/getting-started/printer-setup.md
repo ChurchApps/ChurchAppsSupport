@@ -1,6 +1,6 @@
 ---
 title: "Configurazione della stampante"
-description: "Configura una stampante di etichette Brother QL o Zebra di rete per i chioschi B1 Checkin: trovala sulla tua Wi-Fi o inserisci il suo indirizzo IP, esegui una stampa di prova, leggi il registro diagnostico e salva la selezione."
+description: "Configura una stampante di etichette di rete Brother QL, Zebra o altra per i chioschi B1 Checkin: trovala sulla tua Wi-Fi o inserisci il suo indirizzo IP, esegui una stampa di prova, leggi il registro diagnostico e salva la selezione."
 ---
 
 # Configurazione della stampante
@@ -21,14 +21,20 @@ B1 Church Checkin può stampare etichette con i nomi e tagliandi di ritiro per i
 
 ## Stampanti ed etichette supportate {#supported-printers-and-labels}
 
-Il chiosco stampa attraverso la rete locale (Wi-Fi) su due famiglie di stampanti:
+Il chiosco stampa attraverso la rete locale (Wi-Fi) su queste stampanti:
 
 - Stampanti per etichette **Brother QL** con supporto di rete, come QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W e QL-580N.
 - Stampanti per etichette **Zebra** con supporto di rete.
+- **Altre stampanti di etichette di rete** che comprendono il linguaggio di stampa ZPL o TSPL, a 203 o 300 dpi. La maggior parte delle altre marche usa uno dei due.
+- **Stampanti di ricevute di rete** che comprendono ESC/POS e usano rotoli da 80 mm. Ogni etichetta viene stampata come una striscia lungo il rotolo.
+
+La ricerca trova le stampanti Brother QL e Zebra. Aggiungi qualsiasi altra stampante [inserendo il suo indirizzo IP](#entering-a-printer-by-ip-address). Il manuale della stampante indica quale linguaggio comprende e la sua risoluzione (dpi).
 
 Le stampanti solo USB e solo Bluetooth non sono supportate; la stampante deve avere un indirizzo IP sulla stessa rete del tablet.
 
 Il modello di etichetta predefinito di B1 Checkin è dimensionato per etichette da **1,1" x 3,5"**. Se stai usando una **stampante Brother QL**, devi usare etichette **Brother DK-1201** (1,1" x 3,5"). Le stampanti Brother rilevano le dimensioni dell'etichetta dal rotolo fisico caricato nella stampante: se il rotolo non corrisponde alle dimensioni del modello, la stampante non stamperà. Non sostituirle con un formato diverso.
+
+Per una Zebra o un'altra stampante di etichette, carica etichette da 1.1" x 3.5" ed esegui la calibrazione delle etichette della stampante prima della prima stampa, in modo che sappia dove inizia ogni etichetta.
 
 [Etichette compatibili Brother DK-1201 — 12 rotoli (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
@@ -67,14 +73,24 @@ Il tablet e la stampante devono essere connessi alla stessa rete locale perché 
 
 ## Inserire una stampante tramite indirizzo IP {#entering-a-printer-by-ip-address}
 
-Se la ricerca non trova la stampante (alcune reti bloccano il rilevamento delle stampanti), puoi aggiungerla tramite il suo indirizzo IP. Puoi trovare l'indirizzo nella stampa delle impostazioni di rete della stampante o sul suo display.
+Se la ricerca non trova la stampante (alcune reti bloccano il rilevamento delle stampanti, e la ricerca guarda solo i modelli Brother QL e Zebra), puoi aggiungerla tramite il suo indirizzo IP. Puoi trovare l'indirizzo nella stampa delle impostazioni di rete della stampante o sul suo display.
 
 1. Sotto l'elenco delle stampanti, tocca **Inserisci indirizzo IP**.
 2. Digita l'**indirizzo IP** della stampante, ad esempio `192.168.1.50`.
-3. Sotto **Modello di stampante**, tocca il tuo modello: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N oppure Zebra Printer.
+3. Sotto **Modello di stampante**, tocca il tuo modello:
+   - **Brother** QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W o QL-580N
+   - **Zebra Printer**
+   - Per un'altra stampante di etichette, il suo linguaggio e la sua risoluzione: **ZPL 203 dpi**, **ZPL 300 dpi**, **TSPL 203 dpi** o **TSPL 300 dpi**
+   - Per una stampante di ricevute, **ESC/POS 80 mm**
 4. Tocca **Usa questa stampante**. Il pulsante resta disattivato finché l'indirizzo non è un indirizzo IP valido.
 
 La stampante viene aggiunta all'elenco e selezionata. Esegui una [stampa di prova](#test-printing), poi tocca **Salva e riavvia**. Una stampante inserita in questo modo resta nell'elenco la prossima volta che apri le impostazioni della stampante, anche se la ricerca non la trova.
+
+Le stampanti aggiunte con una scelta ZPL, TSPL o ESC/POS devono accettare la stampa di rete grezza sulla porta 9100, che è il valore predefinito più comune. Se l'etichetta di prova esce della dimensione sbagliata, prova l'altra risoluzione. Se stampa righe di codice o nulla, prova l'altro linguaggio.
+
+:::info
+Se non vedi le scelte ZPL, TSPL e ESC/POS, aggiorna B1 Church Checkin dallo store delle app.
+:::
 
 :::tip
 Assegna alla stampante un indirizzo IP riservato (statico) nel tuo router, così l'indirizzo non cambia e il chiosco continua a stampare.
@@ -95,7 +111,7 @@ Prima di salvare la selezione, verifica che la connessione funzioni:
 
 Se l'etichetta non può essere inviata, compare una finestra **Etichette da controllare**. Controlla la stampante, poi tocca **Riprova stampa**, oppure tocca **Continua senza stampare** per chiuderla.
 
-Se tocchi **Stampa di prova** con **Nessuna stampante** selezionata, l'app mostra un avviso **Nessuna stampante selezionata**.
+**Stampa di prova** non è disponibile finché è selezionato **Nessuna stampante**.
 
 :::tip
 Esegui sempre una stampa di prova dopo aver selezionato una stampante, per confermare la connessione prima del tuo prossimo culto.
@@ -121,10 +137,10 @@ Una volta selezionato un culto, un piccolo punto con uno stato breve compare sul
 | Stato | Punto | Significato |
 |---|---|---|
 | **Ultima stampa OK** | Verde | L'ultima stampa di etichette è riuscita. |
-| **Rilevata** | Verde | Il chiosco ha trovato la stampante selezionata sulla rete. Mentre è visualizzata la schermata di ricerca (o il tastierino di check-out su una postazione Check-out), il chiosco cerca la stampante circa una volta al minuto. |
+| **Rilevata** | Verde | Il chiosco ha trovato la stampante selezionata sulla rete. Mentre è visualizzata la schermata di ricerca (o il tastierino di check-out su una postazione Check-out), il chiosco cerca la stampante circa una volta al minuto. Le stampanti inserite tramite indirizzo IP non vengono verificate in questo modo. |
 | **Non rilevata** | Ambra | L'ultima verifica di rete non ha trovato la stampante al suo indirizzo IP. |
 | **Errore di stampa** / **Scansione non riuscita** | Rosso | La stampante ha segnalato un errore, oppure la verifica di rete non è riuscita. |
-| **Configurata** | Ambra | È selezionata una stampante ma non è ancora stata verificata o usata. |
+| **Configurata** | Ambra | È selezionata una stampante ma non è ancora stata verificata o usata. Una stampante inserita tramite indirizzo IP mostra questo stato finché non stampa la sua prima etichetta. |
 | **Nessuna stampante** | Ambra | **Nessuna stampante** è selezionata su questo tablet. |
 | **Web · nessuna stampa** | Ambra | Il chiosco è in esecuzione in un browser web, che non può stampare etichette. |
 

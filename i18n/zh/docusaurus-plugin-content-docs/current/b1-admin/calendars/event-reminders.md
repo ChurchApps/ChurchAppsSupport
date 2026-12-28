@@ -78,6 +78,8 @@ description: "在 B1 Admin 中设置活动的推送、电子邮件和短信提�
 
 每条短信都以教会名称开头，控制在一条短信之内，并以"回复 STOP 退订"结尾。回复 STOP 的人将不再收到教会发出的短信。为使 STOP 回复能够传送到 B1，请将[短信设置](../settings/church-settings.md#texting)中的 **Inbound (STOP) webhook URL** 粘贴到你的服务提供商的入站消息 webhook 中。
 
+如果您的教会通过 [WhatsApp](../settings/whatsapp.md) 发送短信，该渠道在 B1 应用中标为 **WhatsApp**，提醒将使用您已获批准的 **Reminder** 模板发出。
+
 ## 成员可以控制的内容 {#what-members-can-control}
 
 提醒始终会遵守每位成员的[通知偏好设置](../../b1-church/getting-started/notification-preferences.md)。成员可以：

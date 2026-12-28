@@ -17,7 +17,7 @@ O B1 Admin verifica automaticamente seus planos antes do domingo, em busca de pr
 - Crie um [plano de culto](./plans.md) e atribua voluntários às posições
 - Adicione [horários do culto](./plans.md) ao plano para que a detecção de conflitos possa verificar sobreposições
 - Certifique-se de que os voluntários têm o [aplicativo B1 instalado](../../b1-church/getting-started/installing-pwa.md) para receber notificações push
-- Para enviar notificações, você precisa poder editar o plano: ou sua função tem a permissão **Planos** > **Editar** (veja [Funções e permissões](../settings/roles-permissions.md)), ou você é membro do ministério ao qual o plano pertence
+- Para enviar notificações, você precisa poder editar o plano: ou sua função tem a permissão **Planos** > **Editar** (veja [Funções e permissões](../settings/roles-permissions.md)), ou você é líder do ministério ao qual o plano pertence
 
 </div>
 

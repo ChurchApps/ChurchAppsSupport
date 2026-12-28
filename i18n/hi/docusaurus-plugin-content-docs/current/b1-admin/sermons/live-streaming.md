@@ -14,7 +14,7 @@ Live Stream Times पेज आपको अपने चर्च का स्
 
 ## प्रशिक्षण वीडियो {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="B1 में लाइव स्ट्रीमिंग सेट करना" next="B1 में अपने चर्च का मेंबर ऐप अनुकूलित करना" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="B1 में लाइव स्ट्रीमिंग सेट करना" next="B1 में अपने चर्च का मेंबर ऐप अनुकूलित करना" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>शुरू करने से पहले</h4>

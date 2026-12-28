@@ -113,7 +113,7 @@ Kapag hindi Sunday ang worship day, ipinapakita rin ng entry na Region sa kaliwa
 
 ## Texting {#texting}
 
-Mag-connect ng texting provider para makapagpadala ng SMS sa isang tao o sa buong grupo mula sa B1 Admin. Ipinapadala ang mga text sa sarili mong account sa provider, kaya nalalapat ang kanilang presyo at limitasyon.
+Mag-connect ng texting provider para makapagpadala ng SMS o WhatsApp message sa isang tao o sa buong grupo mula sa B1 Admin. Ipinapadala ang mga text sa sarili mong account sa provider, kaya nalalapat ang kanilang presyo at limitasyon.
 
 1. Sa pahinang Settings, i-click ang **Texting** sa listahan sa kaliwa, pagkatapos i-click ang **Edit** sa seksyong **Texting**.
 2. Pumili ng **Provider**:
@@ -121,6 +121,7 @@ Mag-connect ng texting provider para makapagpadala ng SMS sa isang tao o sa buon
    - **Text In Church** -- maglagay ng **API Key**. Humingi muna ng developer API access sa Text In Church Support, pagkatapos gumawa ng key sa iyong Account Settings > Developer API section.
    - **Nalo Solutions** (Ghana) -- ilagay ang auth key mula sa iyong Nalo Solutions account bilang **API Key**, at ang **Sender ID** (hanggang 11 karakter) na inaprubahan sa iyo ng Nalo.
    - **Twilio** -- gamitin ang sarili mong Twilio account ng simbahan; direktang sinisingil ka ng Twilio. Kopyahin ang **Account SID** at **Auth Token** mula sa [Twilio Console](https://console.twilio.com), at ilagay ang **From Number** -- isang Twilio phone number na nakarehistro para sa A2P 10DLC, sa format na tulad ng `+15551234567` (gumagana rin dito ang Twilio Messaging Service SID). Pagkatapos mag-save, i-paste ang inbound webhook URL (tingnan sa ibaba) sa webhook na **A message comes in** ng numero sa Twilio para maitala rin sa B1 ang mga sagot na STOP.
+   - **WhatsApp** -- gamitin ang sarili ng simbahan mong WhatsApp number; direktang sinisingil ka ng Meta. Maglagay ng **Access Token**, **WhatsApp Business Account ID**, at **Phone Number ID**. Kailangan ng mga mensaheng template na inaprubahan ng Meta, kaya sundin ang [WhatsApp Texting](./whatsapp.md) mula sa simula.
 3. I-click ang **Save**.
 
 Para ihinto ang texting, itakda ang **Provider** sa **None** at i-save. Tinatanggal nito ang naka-save na provider.
@@ -135,7 +136,7 @@ Pagkatapos nito, kapag may sumagot ng **STOP** (o STOPALL, UNSUBSCRIBE, CANCEL, 
 Gumagamit ito ng parehong opt-out setting ng **Hide me from the member directory**, kaya ang mga sumasagot ng STOP ay ipinapakita ring **Hidden from directory** sa kanilang profile. Lumalabas lamang ang field kapag napili ang naka-save na provider -- kung palitan mo ang dropdown sa ibang provider, mag-save muna bago makita muli ang URL.
 :::
 
-Kapag nakakonekta na ang provider, ang staff na may permiso na magpadala ng text ay makakakita ng button na **Text** sa pahina ng grupo (**Text this group**) at ng taong may mobile phone (**Send text message**). I-type ang iyong mensahe at i-click ang **Send**. Binibilang ng dialog ang mga karakter at SMS segment. Para sa grupo, ipinapakita nito kung ilang miyembro ang makakatanggap ng text bago ka magpadala:
+Kapag nakakonekta na ang provider, ang staff na may permiso na magpadala ng text ay makakakita ng button na **Text** sa pahina ng grupo (**Text this group**) at ng taong may mobile phone (**Send text message**). I-type ang iyong mensahe at i-click ang **Send**. Binibilang ng dialog ang mga karakter at SMS segment. (Sa WhatsApp, maaari ka ring [pumili ng naaprubahang template](./whatsapp.md#sending-messages).) Para sa grupo, ipinapakita nito kung ilang miyembro ang makakatanggap ng text bago ka magpadala:
 
 - Nilalaktawan ang mga miyembrong walang mobile phone sa talaan.
 - Ang mga miyembrong pumili ng **Hide me from the member directory** ay binibilang bilang nag-opt out at nilalaktawan.
@@ -148,7 +149,7 @@ Sa ilalim ng kahon ng mensahe, nagpapakita ang Text dialog ng mga placeholder ch
 Para magamit muli ang isang mensahe, i-save ito bilang [text template](./email-templates.md#text-templates) (isang email template na may kategoryang **Text**) at piliin ito mula sa **Load Template (optional)** sa itaas ng Text window.
 
 :::info
-Nalalapat ang limitasyong 1,600 karakter sa mensahe habang tina-type mo ito. Pagkatapos mapuno ang mga placeholder, anumang text na lalampas sa 1,600 karakter ay puputulin sa haba na iyon.
+Nalalapat ang limitasyong 1,600 karakter (900 para sa WhatsApp) sa mensahe habang tina-type mo ito. Pagkatapos mapuno ang mga placeholder, anumang text na lalampas sa 1,600 karakter ay puputulin sa haba na iyon.
 :::
 
 Maaari ring ipadala nang awtomatiko ang mga text mula sa isang hakbang ng [workflow](../serving/workflows.md#sending-a-text) gamit ang aksyong **Send Text**, na gumagamit ng parehong provider at mga placeholder.

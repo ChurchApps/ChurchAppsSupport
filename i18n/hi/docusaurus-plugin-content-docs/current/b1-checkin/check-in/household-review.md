@@ -58,7 +58,7 @@ description: "व्यक्ति चुनने के बाद B1 Checkin 
 [Assisted Check-in मोड](../getting-started/admin-settings.md#self-service-and-manned-stations) वाले स्टेशन पर, हर सदस्य कार्ड में एक **पेंसिल आइकन** होता है ([पंजीकृत स्टेशन](../getting-started/admin-settings.md#registering-a-managed-station) को छोड़कर, जो प्रोफ़ाइल संपादित नहीं कर सकता)। स्वयंसेवक B1 Admin खोले बिना तुरंत रिकॉर्ड ठीक करने के लिए इसे टैप कर सकता है:
 
 1. सदस्य के कार्ड पर **पेंसिल** टैप करें। **Edit Profile** विंडो व्यक्ति का वर्तमान विवरण लोड करती है।
-2. **First Name**, **Last Name**, **Birth Date** (`YYYY-MM-DD` के रूप में दर्ज), **Mobile Phone**, **Email**, या **Name Tag Notes** में से कोई भी बदलें।
+2. **First Name**, **Last Name**, **Birth Date** (`YYYY-MM-DD` के रूप में दर्ज), **Mobile Phone**, **Email**, या **Name Tag Notes** में से कोई भी बदलें। ऐसी जन्मतिथि जो कोई वास्तविक दिन नहीं है, या भविष्य की है, **Enter a real date as YYYY-MM-DD.** दिखाती है और सहेजी नहीं जाती।
 3. **Save** पर टैप करें। जब तक दोनों नाम भरे नहीं जाते, **Save** अक्षम रहता है। बिना सहेजे बंद करने के लिए **Cancel** पर टैप करें।
 
 केवल वे फ़ील्ड बदलते हैं; व्यक्ति के रिकॉर्ड की बाकी हर चीज़ अछूती रहती है। सुधारी गई जन्म तिथि तुरंत [आयु मार्गदर्शन](./group-assignment.md#age-and-grade-guidance) और छपी हुई आयु को प्रभावित करती है, और नेम टैग नोट्स लेबल पर छपते हैं। यदि रिकॉर्ड लोड या सहेजा नहीं जा सका, तो विंडो **Couldn't load this person. Please try again.** या **Couldn't save. Please try again.** दिखाती है।

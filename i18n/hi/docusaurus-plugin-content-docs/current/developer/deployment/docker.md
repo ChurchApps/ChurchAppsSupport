@@ -127,6 +127,8 @@ curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.exa
 
 B1Transfer को किसी भी ChurchApps API के विरुद्ध स्वयं build और होस्ट भी किया जा सकता है। देखें [B1Transfer स्वयं होस्ट करें](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md)।
 
+B1 Church Checkin ऐप स्टोर से आने वाला ऐप भी अलग बिल्ड की ज़रूरत के बिना आपके सर्वर का उपयोग कर सकता है। टैबलेट पर अपना API पता दर्ज करें, जैसे `https://church.example.org/api`। देखें [Using Your Own B1 Server](../../b1-checkin/getting-started/logging-in.md#using-your-own-b1-server)। ऐप से क्रैश रिपोर्ट अब भी ChurchApps को जाती हैं, और अपडेट अब भी ऐप स्टोर और ChurchApps से आते हैं, इसलिए यदि किसी स्टेशन को केवल आपके नेटवर्क से संपर्क करना हो, तो `--checkin` साइट या अपना स्वयं का बिल्ड उपयोग करें।
+
 ## Lessons.church API {#lessons-api}
 
 इंस्टॉलर Lessons.church शामिल नहीं करता। अपना LessonsApi चलाने के लिए, [LessonsApi repository](https://github.com/ChurchApps/LessonsApi) से उसकी Docker image build करें और उसे वही `jwt` और `encryption` key फ़ाइलें दें जो आपका ChurchApps API उपयोग करता है, ताकि दोनों पर साइन-इन काम करे। यह अपना SQLite डेटाबेस और अपलोड की गई फ़ाइलें एक स्थायी `/data` volume पर रखता है; पहली बार शुरू होने पर खाली डेटाबेस बनाता है और बाद के शुरू होने पर उसे अपग्रेड करता है। हर डेटाबेस के लिए एक container चलाएँ, बैकअप के लिए volume कॉपी करने से पहले उसे रोकें, और रिवर्स प्रॉक्सी के पीछे होने पर `CONTENT_ROOT` को उसके `/content` पथ के सार्वजनिक HTTPS पते पर सेट करें। image में कोई curriculum या Scripture डेटा नहीं है; तैयार-चलने योग्य वीडियो फ़ाइलें अपलोड करें। कमांड के लिए repository का README देखें।

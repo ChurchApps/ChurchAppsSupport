@@ -48,6 +48,7 @@ A tela tem duas partes: **Modo da estação** no topo e **Configurações do dis
 | **Câmera do escâner** | Mostra **Frontal** ou **Traseira**. Toque para alternar com qual câmera os escâneres de código são abertos. A câmera frontal é o padrão, para um tablet voltado para a família. |
 | **Iniciar no escâner** | Chave. Abre o escâner da câmera em vez do teclado numérico e volta a ele após cada check-in. Não aparece no modo Check-out. Veja [Iniciando no escâner](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Registrar estação** | Transforma este tablet em uma estação gerenciada com seu próprio login de dispositivo. Só aparece até que o tablet seja registrado. Veja [Registrando uma estação gerenciada](#registering-a-managed-station). |
+| **Servidor** | Mostra **Servidor padrão**, ou o endereço do servidor B1 da sua igreja. Só altere se a sua igreja tiver o próprio servidor; alterá-lo desconecta o tablet. Veja [Usando o seu próprio servidor B1](./logging-in.md#using-your-own-b1-server). |
 | **Sair** | Desconecta o tablet. Veja [Saindo](#logging-out). |
 
 O número da versão do aplicativo aparece na parte inferior da tela. Tenha-o à mão se entrar em contato com o suporte.
@@ -152,7 +153,7 @@ Ative **Iniciar no escâner** em uma estação onde a maioria das famílias faz 
 1. Abra as Configurações de administrador e toque em **Sair**.
 2. Uma janela pergunta **Tem certeza de que deseja sair?** e avisa: *Sair limpa suas listas de espera nesta estação para todos os serviços. Conclua antes os check-ins pendentes.* Toque em **Sair** para confirmar ou em **Cancelar** para continuar conectado.
 
-Sair remove o acesso salvo (ou o registro da estação), a seleção de igreja, o PIN do quiosque e qualquer lista de espera, redefine o modo da estação para **Autoatendimento** e volta para a [tela de login](./logging-in.md). As configurações de impressora selecionada, **Câmera do escâner** e **Iniciar no escâner** permanecem no tablet; então, depois de entrar de novo, você não precisa configurar a impressora outra vez.
+Sair remove o acesso salvo (ou o registro da estação), a seleção de igreja, o PIN do quiosque e qualquer lista de espera, redefine o modo da estação para **Autoatendimento** e volta para a [tela de login](./logging-in.md). As configurações de impressora selecionada, **Câmera do escâner**, **Iniciar no escâner** e **Servidor** permanecem no tablet; então, depois de entrar de novo, você não precisa configurar a impressora outra vez.
 
 :::warning
 Saia somente quando precisar trocar de conta ou de igreja. Um quiosque desconectado precisa do e-mail da conta, da senha e de qualquer código de dois fatores antes de conseguir fazer check-in de alguém.
@@ -169,6 +170,7 @@ Saia somente quando precisar trocar de conta ou de igreja. Um quiosque desconect
 | Lista de espera (somente os últimos quatro dígitos do telefone, por até duas horas) | Lista de chegadas em uma estação de Check-in assistido | Remoção de cada entrada, expiração ou Sair |
 | Impressora selecionada | [Configurações da impressora](./printer-setup.md) | Escolher **Sem impressora** |
 | Câmera do escâner, Iniciar no escâner | Configurações de administrador | Alterar a configuração |
+| Endereço do servidor, se a sua igreja tiver o próprio | Tela de login ou Configurações de administrador | **Usar o servidor padrão** |
 | Modelos de etiqueta em cache e tema do quiosque | Baixados automaticamente | Atualizados a cada carregamento |
 
 ## Artigos Relacionados

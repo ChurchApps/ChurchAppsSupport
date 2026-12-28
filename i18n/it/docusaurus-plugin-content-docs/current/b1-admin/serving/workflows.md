@@ -88,7 +88,19 @@ Nell'editor del passaggio, apri **Azioni automatiche**, fai clic su **Aggiungi a
 | **Crea attività** | Crea un'[attività](./tasks.md) con il **Titolo attività** e la descrizione facoltativa che inserisci, assegnata alla persona che scegli. Compila **Attività scade tra (giorni)** per dare all'attività una data di scadenza. |
 | **Notifica persona** | Invia a un membro dello staff o a un volontario che scegli un'email e una notifica B1 sulla scheda (vedi sotto). |
 
-La tabella segue l'ordine dell'elenco dei tipi di azione. Una nuova azione parte come **Attendi** finché non scegli un altro tipo. I flussi di lavoro [Conferma incarico di servizio](#serving-assignment-confirmations) offrono un elenco leggermente diverso, con **Invia richiesta di servizio** al posto di **Invia email**, **Invia SMS** e **Aggiungi a flusso di lavoro**.
+Alcune azioni richiedono anche l'autorizzazione per fare la stessa cosa a mano. L'elenco dei tipi di azione esclude quelle che non puoi aggiungere:
+
+| Azione | Richiede anche |
+|---|---|
+| **Invia email**, **Aggiungi al gruppo**, **Rimuovi dal gruppo** | **Edit Group Members** |
+| **Invia SMS** | **Send Text Messages** |
+| **Registra presenza** | **Edit Attendance** o **Checkin** |
+| **Chiama webhook** | **Edit Church Settings** |
+| **Imposta campo** | Il permesso di modifica del campo stesso, se ne ha uno |
+
+Puoi comunque salvare un passaggio che ha già una di queste azioni, purché non cambi quell'azione. Per duplicare un flusso di lavoro, ti serve l'autorizzazione per ogni azione al suo interno.
+
+La tabella delle azioni segue l'ordine dell'elenco dei tipi di azione. Una nuova azione parte come **Attendi** finché non scegli un altro tipo. I flussi di lavoro [Conferma incarico di servizio](#serving-assignment-confirmations) offrono un elenco leggermente diverso, con **Invia richiesta di servizio** al posto di **Invia email**, **Invia SMS** e **Aggiungi a flusso di lavoro**.
 
 Dopo che tutte le azioni di un passaggio sono terminate, la scheda **resta su quel passaggio** così una persona può occuparsene -- a meno che il passaggio non abbia un instradamento automatico che la sposta oltre (vedi [Passaggi completamente automatizzati](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Scegli **Invia SMS** e scrivi il **Messaggio di testo** (fino a 1.600 caratteri)
 - Quando l'SMS viene inviato, la cronologia della scheda registra **SMS inviato**. Se l'invio non riesce -- per esempio perché non è collegato alcun fornitore di SMS o la chiesa ha esaurito i crediti SMS -- il problema viene registrato nella cronologia della scheda e le restanti azioni del passaggio vengono comunque eseguite.
 
 :::warning
-Gli SMS vengono inviati tramite il [fornitore di SMS](../settings/church-settings.md#texting) della tua chiesa. Se non è collegato nessun fornitore, l'editor dell'azione mostra l'avviso *"Nessun fornitore di SMS configurato"* e gli SMS non verranno inviati.
+Gli SMS vengono inviati tramite il [fornitore di SMS](../settings/church-settings.md#texting) della tua chiesa. Se non è collegato nessun fornitore, l'editor dell'azione mostra l'avviso *"Nessun fornitore di SMS configurato"* e gli SMS non verranno inviati. Con WhatsApp, il testo è limitato a circa 900 caratteri e viene inviato con un modello approvato da Meta. Vedi [Invio di messaggi WhatsApp](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Inviare al capofamiglia {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Un attivatore **Donazione · Creata** parte per un'offerta che ha un donatore e 
 - Per un'offerta ripartita su più fondi, **Fondo** *è* (o *è uno di*) corrisponde se un fondo qualsiasi dell'offerta corrisponde, **Fondo** *non è* (o *non è uno di*) corrisponde solo se nessuno dei suoi fondi corrisponde, e **Importo** confronta il totale dell'offerta, non la quota di un fondo.
 
 Sotto **Solo se**, aggiungi condizioni in modo che solo i record corrispondenti avviino una scheda. Ogni riga di condizione è composta da un **Campo**, un **Operatore** e un **Valore**: i campi di testo offrono *è*, *non è*, *contiene*, *è uno di*, e *non è uno di*; i numeri offrono *è*, *non è*, *maggiore di*, *minore di*, *almeno* e *al massimo*; i campi a scelta come Fondo, Gruppo o Stato di membro offrono *è*, *non è*, *è uno di* e *non è uno di*, con un menu a tendina dei valori della tua chiesa. Scegli **Corrispondi a TUTTE le condizioni** oppure **Corrispondi a ALMENO UNA condizione** per decidere come si combinano più righe. Senza righe, l'attivatore *"Si attiva per ogni evento corrispondente."*
+
+L'aggiunta di un trigger **Donation** o **Recurring gift**, oppure il collegamento di uno di essi a un altro flusso di lavoro, richiede anche l'autorizzazione a visualizzare le donazioni, perché ogni scheda mostra chi ha donato.
 
 ### Attivatori programmati {#schedule-triggers}
 

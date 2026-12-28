@@ -176,7 +176,7 @@ Etter at du har sendt en forespørsel, erstattes knappen med et varsel **Foresp�
 
 Hvis du ikke var innlogget og trykket **Logg inn for å bli med**, sendes du tilbake til gruppen etter innlogging, og trinnet for å bli med starter automatisk: en åpen gruppe legger deg til med en gang, og en gruppe som krever godkjenning åpner dialogen **Be om å bli med**.
 
-Hvis ingen av knappene vises, er gruppen stengt, og medlemmer må legges til manuelt av en leder eller administrator.
+Hvis ingen av knappene vises, er gruppen stengt, og medlemmer må legges til manuelt av en leder eller administrator. Tjenesteområder viser aldri en knapp for å bli med, fordi lederne deres velger hvem som hører til.
 
 :::info
 Du må være innlogget for å bli med eller be om å bli med i en gruppe. Hvis en gruppe er stengt og du vil bli med, kontakt menighetskontoret eller en av gruppens ledere.

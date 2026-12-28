@@ -13,7 +13,7 @@ Doing-modulen administrerer gudstjenesteplanlegging, planlegging av frivillige, 
 
 **Basissti:** `/doing`
 
-I kolonnen Tillatelse betyr **Ministry edit** at innringeren har Plans.Edit eller er medlem av tjenesten (gruppen en plan eller plantype tilhører), og **Plan edit** betyr den samme sjekken mot tjenesten som eier planen. En innringer som ikke består en oppført sjekk, får 401.
+I kolonnen Tillatelse betyr **Ministry edit** at innringeren har Plans.Edit eller er leder for tjenesten (gruppen en plan eller plantype tilhører, merket `ministry`), og **Plan edit** betyr den samme sjekken mot tjenesten som eier planen. En innringer som ikke består en oppført sjekk, får 401.
 
 ## Planer
 
@@ -73,7 +73,7 @@ Basissti: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Hent en plantype etter ID |
 | GET | `/ids?ids=` | JWT | — | Hent flere plantyper etter kommaseparerte ID-er |
 | GET | `/ministryId/:ministryId` | JWT | — | Hent plantyper for en tjeneste |
-| POST | `/` | JWT | Ministry edit | Opprett eller oppdater plantyper |
+| POST | `/` | JWT | Ministry edit | Opprett eller oppdater plantyper. Å flytte en plantype til en annen tjeneste krever Ministry edit i begge |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Lagre plantypens leksjonsbeskjæring: de delene av en leksjon som én tilpasset plan beholdt i gudstjenesteordenen sin, og som brukes på leksjoner planlagt inn i denne plantypen. Body: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` må være en leksjonskoblet plan av denne plantypen som fortsatt har leksjonselementer i gudstjenesteordenen (ellers 400). Med `preview: true` lagres ingenting, og resultatet er `{ keep, upcoming: [{ planId, name, serviceDate }] }`, altså de kommende leksjonene beskjæringen ville gjelde for. Ellers returneres `{ keep, applied }`; `applyUpcoming: true` beskjærer de kommende leksjonene på nytt, og erstatter gudstjenesteordenen deres, og listes i `applied` som `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Fjern den lagrede leksjonsbeskjæringen for plantypen |
 | DELETE | `/:id` | JWT | Ministry edit | Slett en plantype |
@@ -289,7 +289,7 @@ En arbeidsflyt der `workflowType` er `assignmentConfirmation`, er en bekreftelse
 | GET | `/templates` | JWT | Tasks.Admin | Startmaler for nye arbeidsflyter: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Opprett eller oppdater arbeidsflyter (batch). Felt: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` må være tom eller `assignmentConfirmation`, og kan ikke endres når arbeidsflyten først finnes (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Opprett en arbeidsflyt fra en startmal, med malens steg, steghandlinger og ruter. Body: `{ templateKey, name? }`. 404 for en ukjent nøkkel. Malen `assignmentConfirmation` sender SMS, så den krever også Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Kopier en arbeidsflyt, med navnet på originalen pluss `(copy)`, med dens steg og steghandlinger. Steg-ruter og deres betingelser kopieres bare for en bekreftelsesarbeidsflyt for tjenesteoppdrag; utløsere og kort kopieres aldri. Returnerer den nye arbeidsflyten; 404 hvis kilden ikke finnes |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Kopier en arbeidsflyt, med navnet på originalen pluss `(copy)`, med dens steg og steghandlinger. Steg-ruter og deres betingelser kopieres bare for en bekreftelsesarbeidsflyt for tjenesteoppdrag; utløsere og kort kopieres aldri. Returnerer den nye arbeidsflyten; 404 hvis kilden ikke finnes, og 401 når kalleren mangler tillatelsen for en av dens [steghandlinger](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Slett en arbeidsflyt med dens utløsere, steg, steghandlinger og steg-ruter. Dens åpne kort lukkes, de slettes ikke |
 
 ## Arbeidsflytkategorier
@@ -329,7 +329,7 @@ En rute tilhører et steg (`stepId`, med sin `workflowId`) og har en `trigger` (
 | POST | `/` | JWT | Tasks.Admin | Opprett eller oppdater ruter (batch). Når en `personMatch`-rute lagres, opprettes også dens rotkonjunksjon (`groupType` `and`) hvis den ikke har en, klar for betingelser |
 | DELETE | `/:id` | JWT | Tasks.Admin | Slett en rute med dens betingelser og konjunksjoner |
 
-## Arbeidsflytsteghandlinger
+## Arbeidsflytsteghandlinger {#workflow-step-actions}
 
 Basissti: `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ En kjøring er `{ id, triggerId, workflowId, subjectType, subjectId, subjectLabe
 | GET | `/:id/executions` | JWT | Tasks.View | En utløsers 100 nyeste kjøringer, nyeste først |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | En arbeidsflyts 200 nyeste kjøringer, nyeste først |
 | GET | `/check` | Internal | — | Kjør alle aktive `schedule`-utløsere nå, for alle kirker. En server-til-server-reserve for den planlagte timeren, beskyttet av headeren for den interne API-nøkkelen (401 uten den). Returnerer `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Opprett eller oppdater utløsere (batch). Når en `schedule`-utløser lagres, opprettes også dens rotkonjunksjon (`groupType` `and`) hvis den ikke har en |
+| POST | `/` | JWT | Tasks.Admin | Opprett eller oppdater utløsere (batch). Å legge til en utløser for en `donation.`- eller `subscription.`-hendelse, eller å peke en av dem mot en annen arbeidsflyt, krever også Donations.View (401 uten den). Når en `schedule`-utløser lagres, opprettes også dens rotkonjunksjon (`groupType` `and`) hvis den ikke har en |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Bruk en utløser på alle som samsvarer med den akkurat nå. En `schedule`-utløser kjører sine betingelser med de vanlige reglene for én gang per periode og én gang per person. En `event`-utløser støttes for `person.created` og `person.updated` (alle som samsvarer med betingelsene) og for `group.member.added` og `list.member.added` (nåværende medlemmer av gruppen eller listen som er nevnt i betingelsene), og hopper over alle som noensinne har hatt et kort i arbeidsflyten. Returnerer `{ created, skipped }`; 400 med `{ error }` for andre hendelsestyper eller en manglende gruppe- eller listebetingelse; 404 hvis den ikke finnes |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Deaktiver en utløser og sett dens ventende kjøringer på pause. Returnerer utløseren; 404 hvis den ikke finnes |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Aktiver en utløser igjen og sett dens pausede kjøringer tilbake til ventende, forfalt med en gang. Returnerer utløseren; 404 hvis den ikke finnes |

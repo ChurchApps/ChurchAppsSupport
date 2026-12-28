@@ -48,6 +48,7 @@ Skjermen har to deler: **Station mode** øverst og **Device settings** under den
 | **Scanner camera** | Viser **Front** eller **Rear**. Trykk for å bytte hvilket kamera kodeskannerne åpnes med. Frontkameraet er standard, for et nettbrett som vender mot familien. |
 | **Start on scanner** | Bryter. Åpner kameraskanneren i stedet for tastaturet, og går tilbake til den etter hver innsjekking. Vises ikke i Checkout-modus. Se [Starte på skanneren](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Register station** | Gjør dette nettbrettet til en administrert stasjon med sin egen innlogging for enheter. Vises bare inntil nettbrettet er registrert. Se [Registrere en administrert stasjon](#registering-a-managed-station). |
+| **Server** | Viser **Standard server**, eller adressen til menighetens egen B1-server. Endre den bare hvis menigheten din kjører sin egen server; endring logger nettbrettet av. Se [Bruke din egen B1-server](./logging-in.md#using-your-own-b1-server). |
 | **Logout** | Logger nettbrettet ut. Se [Logge ut](#logging-out). |
 
 Versjonsnummeret for appen vises nederst på skjermen. Ha det klart hvis du må kontakte support.
@@ -152,7 +153,7 @@ Slå på **Start on scanner** på en stasjon der de fleste familiene først [sje
 1. Åpne Admin Settings og trykk på **Logout**.
 2. Et vindu spør **Are you sure you want to logout?** og advarer: *Signing out clears your waiting lists on this station for all services. Complete any pending check-ins first.* Trykk på **Logout** for å bekrefte, eller **Cancel** for å forbli innlogget.
 
-Ved utlogging fjernes den lagrede innloggingen (eller stasjonsregistreringen), menighetsvalget, kiosk-PIN-koden og eventuell venteliste, stasjonsmodusen tilbakestilles til **Self Check-in**, og du sendes tilbake til [innloggingsskjermen](./logging-in.md). Valget av skriver, **Scanner camera** og **Start on scanner** blir værende på nettbrettet, så etter ny innlogging trenger du ikke å sette opp skriveren på nytt.
+Utlogging fjerner den lagrede innloggingen (eller stasjonsregistreringen), menighetsvalget, kiosk-PIN-koden og eventuell venteliste, tilbakestiller stasjonsmodusen til **Self Check-in**, og sender deg tilbake til [innloggingsskjermen](./logging-in.md). Valget av skriver, **Scanner camera**, **Start on scanner** og **Server** blir værende på nettbrettet, så etter ny innlogging trenger du ikke å sette opp skriveren på nytt.
 
 :::warning
 Logg bare ut når du må bytte konto eller menighet. En kiosk som er logget ut, trenger e-postadresse, passord og eventuell tofaktorkode for kontoen før den kan sjekke inn noen.
@@ -169,6 +170,7 @@ Logg bare ut når du må bytte konto eller menighet. En kiosk som er logget ut, 
 | Venteliste (bare de fire siste telefonsifrene, i inntil to timer) | Arrival list på en Assisted Check-in-stasjon | Fjerne hver oppføring, utløp eller Logout |
 | Valgt skriver | [Skriverinnstillinger](./printer-setup.md) | Velge **No Printer** |
 | Scanner camera, Start on scanner | Admin Settings | Endre innstillingen |
+| Serveradresse, hvis menigheten din har sin egen | Innloggingsskjermen eller Admin Settings | **Use the standard server** |
 | Hurtigbufret etikettmaler og kioskens tema | Lastes ned automatisk | Oppdateres ved hver lasting |
 
 ## Relaterte artikler

@@ -58,7 +58,7 @@ Tocca di nuovo la scheda del membro per chiuderla.
 In una postazione in [modalità Check-in assistito](../getting-started/admin-settings.md#self-service-and-manned-stations), ogni scheda membro ha un'**icona a matita** (tranne su una [postazione registrata](../getting-started/admin-settings.md#registering-a-managed-station), che non può modificare i profili). Un volontario può toccarla per correggere una scheda sul momento senza aprire B1 Admin:
 
 1. Tocca la **matita** sulla scheda del membro. La finestra **Modifica profilo** carica i dati attuali della persona.
-2. Cambia uno qualsiasi tra **Nome**, **Cognome**, **Data di nascita** (inserita come `AAAA-MM-GG`), **Telefono cellulare**, **Email** o **Note del cartellino**.
+2. Cambia uno qualsiasi tra **Nome**, **Cognome**, **Data di nascita** (inserita come `YYYY-MM-DD`), **Telefono cellulare**, **Email** o **Note del cartellino**. Una data di nascita che non è un giorno reale, o che è nel futuro, mostra **Enter a real date as YYYY-MM-DD.** e non viene salvata.
 3. Tocca **Salva**. **Salva** resta disattivato finché entrambi i nomi non sono compilati. Tocca **Annulla** per chiudere senza salvare.
 
 Vengono modificati solo questi campi; tutto il resto della scheda della persona resta invariato. Una data di nascita corretta influisce subito sulla [guida alle età](./group-assignment.md#age-and-grade-guidance) e sull'età stampata, e le note del cartellino vengono stampate sulle etichette. Se la scheda non può essere caricata o salvata, la finestra mostra **Impossibile caricare questa persona. Riprova.** oppure **Impossibile salvare. Riprova.**

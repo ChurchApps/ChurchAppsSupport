@@ -14,7 +14,7 @@ Siden for tidspunkt for direktesending lar deg sette opp menighetens strømmepla
 
 ## Opplæringsvideo {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Sette opp direktesending i B1" next="Tilpasse menighetens medlemsapp i B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Sette opp direktesending i B1" next="Tilpasse menighetens medlemsapp i B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Før du begynner</h4>

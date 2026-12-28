@@ -1,6 +1,6 @@
 ---
 title: "Configuração da Impressora"
-description: "Configure uma impressora de etiquetas de rede Brother QL ou Zebra para os quiosques B1 Checkin: encontre-a no Wi-Fi ou informe o endereço IP, faça um teste de impressão, leia o registro de diagnóstico e salve a seleção."
+description: "Configure uma impressora de etiquetas de rede Brother QL, Zebra ou outra para os quiosques B1 Checkin: encontre-a no Wi-Fi ou informe o endereço IP, faça um teste de impressão, leia o registro de diagnóstico e salve a seleção."
 ---
 
 # Configuração da Impressora
@@ -21,14 +21,20 @@ O B1 Church Checkin pode imprimir etiquetas com nomes e comprovantes de retirada
 
 ## Impressoras e Etiquetas Compatíveis {#supported-printers-and-labels}
 
-O quiosque imprime pela rede local (Wi-Fi) em duas famílias de impressoras:
+O quiosque imprime pela rede local (Wi-Fi) nestas impressoras:
 
 - Impressoras de etiquetas **Brother QL** com suporte a rede, como as QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W e QL-580N.
 - Impressoras de etiquetas **Zebra** com suporte a rede.
+- **Outras impressoras de etiquetas de rede** que entendem a linguagem de impressão ZPL ou TSPL, em 203 ou 300 dpi. A maioria das outras marcas usa uma das duas.
+- **Impressoras de recibo de rede** que entendem ESC/POS e usam rolos de 80 mm. Cada etiqueta é impressa como uma faixa ao longo do rolo.
+
+A busca encontra impressoras Brother QL e Zebra. Adicione qualquer outra impressora [informando o endereço IP dela](#entering-a-printer-by-ip-address). O manual da sua impressora informa qual linguagem ela entende e a sua resolução (dpi).
 
 Impressoras somente USB e somente Bluetooth não são compatíveis; a impressora precisa ter um endereço IP na mesma rede do tablet.
 
 O modelo de etiqueta padrão do B1 Checkin é dimensionado para etiquetas de **1,1" x 3,5"**. Se você estiver usando uma **impressora Brother QL**, deve usar etiquetas **Brother DK-1201** (1,1" x 3,5"). As impressoras Brother detectam o tamanho da etiqueta a partir do rolo físico carregado na impressora -- se o rolo não corresponder ao tamanho do modelo, a impressora não imprimirá. Não use um tamanho diferente.
+
+Para uma Zebra ou outra impressora de etiquetas, coloque etiquetas de 1,1" x 3,5" e execute a calibração de etiquetas da própria impressora antes da primeira impressão, para que ela saiba onde cada etiqueta começa.
 
 [Etiquetas Brother DK-1201 Compatíveis -- 12 Rolos (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
@@ -67,14 +73,24 @@ O tablet e a impressora devem estar conectados à mesma rede local para que a bu
 
 ## Informando uma Impressora pelo Endereço IP {#entering-a-printer-by-ip-address}
 
-Se a busca não encontrar sua impressora (algumas redes bloqueiam a descoberta de impressoras), você pode adicioná-la pelo endereço IP. O endereço está na página de configurações de rede impressa pela impressora ou no visor dela.
+Se a busca não encontrar a sua impressora (algumas redes bloqueiam a descoberta de impressoras, e a busca só procura modelos Brother QL e Zebra), você pode adicioná-la pelo endereço IP. O endereço está na página de configurações de rede impressa pela impressora ou no visor dela.
 
 1. Abaixo da lista de impressoras, toque em **Informar endereço IP**.
 2. Digite o **endereço IP** da impressora, por exemplo `192.168.1.50`.
-3. Em **Modelo da impressora**, toque no seu modelo: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N ou Impressora Zebra.
+3. Em **Modelo da impressora**, toque no seu modelo:
+   - **Brother** QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W ou QL-580N
+   - **Impressora Zebra**
+   - Para outra impressora de etiquetas, sua linguagem e resolução: **ZPL 203 dpi**, **ZPL 300 dpi**, **TSPL 203 dpi** ou **TSPL 300 dpi**
+   - Para uma impressora de recibo, **ESC/POS 80 mm**
 4. Toque em **Usar esta impressora**. O botão fica desativado até que o endereço seja um endereço IP válido.
 
 A impressora é adicionada à lista e selecionada. Execute uma [impressão de teste](#test-printing) e depois toque em **Salvar e Reiniciar**. Uma impressora informada dessa forma continua na lista na próxima vez que você abrir as configurações da impressora, mesmo que a busca não a encontre.
+
+Impressoras adicionadas com a escolha ZPL, TSPL ou ESC/POS precisam aceitar impressão de rede bruta na porta 9100, que é o padrão usual. Se a etiqueta de teste sair com o tamanho errado, tente a outra resolução. Se ela imprimir linhas de código ou nada, tente a outra linguagem.
+
+:::info
+Se você não vir as opções ZPL, TSPL e ESC/POS, atualize o B1 Church Checkin na loja de aplicativos.
+:::
 
 :::tip
 Dê à impressora um endereço IP reservado (estático) no seu roteador, para que o endereço não mude e o quiosque continue imprimindo.
@@ -95,7 +111,7 @@ Antes de salvar sua seleção, verifique se a conexão funciona:
 
 Se a etiqueta não puder ser enviada, uma janela **Etiquetas precisam de atenção** aparece. Verifique a impressora e toque em **Tentar imprimir novamente**, ou toque em **Continuar sem imprimir** para fechá-la.
 
-Se você tocar em **Imprimir teste** com **Nenhuma impressora** selecionada, o aplicativo exibirá um alerta **Nenhuma impressora selecionada**.
+**Imprimir teste** fica indisponível enquanto **Nenhuma impressora** estiver selecionada.
 
 :::tip
 Sempre execute uma impressão de teste após selecionar uma impressora para confirmar a conexão antes do seu próximo culto.
@@ -121,10 +137,10 @@ Depois que um serviço é selecionado, um pequeno indicador com um breve status 
 | Status | Indicador | Significado |
 |---|---|---|
 | **Último envio OK** | Verde | O último trabalho de etiquetas foi impresso com sucesso. |
-| **Detectada** | Verde | O quiosque encontrou a impressora selecionada na rede. Enquanto a tela de busca (ou o teclado de check-out em uma estação de Check-out) está aberta, o quiosque procura a impressora cerca de uma vez por minuto. |
+| **Detectada** | Verde | O quiosque encontrou a impressora selecionada na rede. Enquanto a tela de busca (ou o teclado de check-out em uma estação de Check-out) está aberta, o quiosque procura a impressora cerca de uma vez por minuto. Impressoras adicionadas pelo endereço IP não são verificadas dessa forma. |
 | **Não detectada** | Âmbar | A última verificação de rede não encontrou a impressora no endereço IP dela. |
 | **Erro de impressão** / **Falha na busca** | Vermelho | A impressora informou um erro, ou a verificação de rede falhou. |
-| **Configurada** | Âmbar | Uma impressora está selecionada, mas ainda não foi verificada nem usada. |
+| **Configurada** | Âmbar | Uma impressora está selecionada, mas ainda não foi verificada nem usada. Uma impressora adicionada pelo endereço IP exibe isso até que a primeira etiqueta seja impressa. |
 | **Sem impressora** | Âmbar | **Nenhuma impressora** está selecionada neste tablet. |
 | **Web · sem impressão** | Âmbar | O quiosque está rodando em um navegador web, que não pode imprimir etiquetas. |
 

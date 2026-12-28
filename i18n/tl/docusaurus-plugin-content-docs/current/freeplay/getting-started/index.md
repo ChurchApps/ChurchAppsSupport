@@ -50,6 +50,16 @@ Kapag binuksan mo ang FreePlay sa unang pagkakataon, makikita mo ang animated na
 
 Kung nakapares ang TV sa isang calendar sa [Scheduled Mode](../scheduled-mode/index.md), nilalaktawan ng FreePlay ang lahat ng ito at dederetsong bumubukas sa scheduled player.
 
+### Wika {#language}
+
+Sinusunod ng FreePlay ang setting ng wika ng TV. Walang setting ng wika sa loob ng app; baguhin ito sa system settings ng TV at buksan muli ang FreePlay. Ang anumang wikang wala sa listahang ito ay ipapakita sa English.
+
+Arabic, Tsino, Czech, Danes, Olandes, Ingles, Filipino (Tagalog), Pinlandes, Pranses, Aleman, Hindi, Hungaryano, Indones, Italyano, Hapones, Koreano, Lituwano, Norwegian, Polako, Portuges, Ruso, Serbiyano, Slovak, Sloveno, Espanyol, Sweko, Turko, Ukranyo, at Byetnamese.
+
+Sa Arabic, binabaligtad ang screen: nasa kanan ang sidebar, at nagpapalit ng tungkulin ang kaliwa at kanang button para tumugma.
+
+Lumalabas sa wikang isinulat ang mga pamagat ng aralin, pangalan ng playlist, at iba pang content.
+
 ## Pag-navigate gamit ang TV Remote
 
 Ginawa ang FreePlay para sa mga TV remote. Ito ang mga kontrol na gagamitin mo sa buong app:

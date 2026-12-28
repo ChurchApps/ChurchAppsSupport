@@ -78,6 +78,8 @@ description: "B1 Admin में पुश, ईमेल और टेक्स�
 
 हर टेक्स्ट आपके चर्च के नाम से शुरू होता है, एक ही टेक्स्ट संदेश तक सीमित रहता है, और "Reply STOP to opt out." के साथ समाप्त होता है। जो कोई STOP का उत्तर देता है, उसे आपके चर्च से टेक्स्ट मिलना बंद हो जाता है। STOP के उत्तर B1 तक पहुंचने के लिए, अपनी [टेक्स्टिंग सेटिंग](../settings/church-settings.md#texting) से **Inbound (STOP) webhook URL** को अपने प्रदाता के इनबाउंड संदेश webhook में पेस्ट करें।
 
+यदि आपका चर्च [WhatsApp](../settings/whatsapp.md) के माध्यम से टेक्स्ट भेजता है, तो चैनल B1 ऐप में **WhatsApp** लेबल होता है, और रिमाइंडर आपके स्वीकृत **Reminder** टेम्पलेट में भेजे जाते हैं।
+
 ## सदस्य क्या नियंत्रित कर सकते हैं {#what-members-can-control}
 
 रिमाइंडर हमेशा हर सदस्य की [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) का सम्मान करते हैं। एक सदस्य:

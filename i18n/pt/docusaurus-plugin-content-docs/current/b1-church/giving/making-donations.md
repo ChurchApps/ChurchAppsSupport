@@ -82,9 +82,21 @@ As doações são processadas com segurança pelo provedor de pagamentos conecta
 - **Stripe** -- cartão de crédito ou débito (incluindo Apple Pay e Google Pay para contribuições únicas), ou conta bancária (ACH nos EUA, débito pré-autorizado no Canadá).
 - **Kingdom Funding** -- cartão de crédito ou débito, ou conta bancária (ACH), escolhido com o botão **Cartão** / **Banco (ACH)**. Sua igreja pode definir uma taxa de processamento diferente para doações bancárias, então a taxa oferecida para cobrir os custos é atualizada quando você alterna entre **Cartão** e **Banco (ACH)**.
 - **Paystack** (igrejas na África) -- cartões locais, dinheiro móvel e transferência bancária, na sua moeda local; o pagamento é concluído em uma janela segura do Paystack.
+- **PawaPay** (dinheiro móvel na África) -- escolha a sua **Rede de dinheiro móvel**, informe o seu **Número de telefone para dinheiro móvel** e aprove a oferta com o seu PIN nesse telefone. Veja [Doando com dinheiro móvel](#mobile-money).
 - **PayPal e Venmo** -- igrejas que já tinham o PayPal configurado exibem os botões **PayPal** e **Venmo** acima dos campos de cartão para contribuições únicas. As contribuições recorrentes usam os campos de cartão.
 
 Quando você está conectado, suas formas de pagamento podem ser salvas para uso futuro, o que torna a contribuição mais rápida na próxima vez.
+
+### Doando com dinheiro móvel {#mobile-money}
+
+Quando a sua igreja usa o PawaPay, o formulário de contribuição pede uma **Rede de dinheiro móvel** e um **Número de telefone para dinheiro móvel** em vez de um cartão:
+
+1. Escolha a sua rede e informe o seu número da forma como você normalmente o diz, com ou sem o código do país.
+2. Algumas redes precisam primeiro de um código único. O formulário informa o que discar, e você informa o código em **Código da sua rede**.
+3. Clique em **Doar**. **Aprove o pagamento** aparece, e o seu telefone pede o seu PIN de dinheiro móvel. Com o Wave, clique em **Abrir Wave** e aprove o pagamento por lá.
+4. Mantenha a página aberta até que apareça "Obrigado pela sua doação."
+
+Se você clicar em **Parar de esperar** e aprovar o pagamento depois, pressione o botão de doar novamente com os mesmos dados. O pagamento que você já fez será usado, e você não será cobrado duas vezes. Ofertas por dinheiro móvel são sempre pontuais.
 
 :::info Doação por conta bancária sem entrar
 Se você contribuir como convidado (sem entrar) por conta bancária, a conta precisa ser verificada instantaneamente entrando no seu banco. Se isso não for possível, você verá: "Não foi possível verificar esta conta bancária instantaneamente. Doe com cartão ou entre e adicione a conta bancária no seu perfil de ofertas." Contas bancárias que precisam de alguns dias de verificação só podem ser adicionadas depois que você entrar.

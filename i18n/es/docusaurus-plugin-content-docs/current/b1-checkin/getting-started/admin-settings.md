@@ -48,6 +48,7 @@ La pantalla tiene dos partes: **Modo de estación** en la parte superior y **Aju
 | **Cámara del escáner** | Muestra **Frontal** o **Trasera**. Toque para cambiar la cámara con la que se abren los escáneres de códigos. La cámara frontal es la predeterminada, para una tableta que mira a la familia. |
 | **Iniciar en el escáner** | Interruptor. Abre el escáner de cámara en lugar del teclado numérico, y regresa a él después de cada registro. No se muestra en el modo Solo salida. Consulte [Iniciar en el escáner](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Registrar estación** | Convierte esta tableta en una estación administrada con su propio inicio de sesión de dispositivo. Solo se muestra hasta que la tableta está registrada. Consulte [Registrar una estación administrada](#registering-a-managed-station). |
+| **Servidor** | Muestra **Standard server** o la dirección del servidor B1 propio de su iglesia. Cámbielo solo si su iglesia tiene su propio servidor; al cambiarlo, la tableta cierra la sesión. Consulte [Uso de su propio servidor B1](./logging-in.md#using-your-own-b1-server). |
 | **Cerrar sesión** | Cierra la sesión de la tableta. Consulte [Cerrar sesión](#logging-out). |
 
 El número de versión de la aplicación aparece en la parte inferior de la pantalla. Téngalo a mano si contacta a soporte.
@@ -152,7 +153,7 @@ Active **Iniciar en el escáner** en una estación donde la mayoría de las fami
 1. Abra la Configuración de administrador y toque **Cerrar sesión**.
 2. Aparece una ventana que pregunta **¿Está seguro de que desea cerrar sesión?** y advierte: *Cerrar sesión borra sus listas de espera en esta estación para todos los servicios. Complete antes los registros pendientes.* Toque **Cerrar sesión** para confirmar o **Cancelar** para seguir con la sesión iniciada.
 
-Cerrar sesión borra el inicio de sesión guardado (o el registro de la estación), la selección de la iglesia, el PIN del kiosco y cualquier lista de espera; restablece el modo de estación a **Autoregistro** y regresa a la [pantalla de inicio de sesión](./logging-in.md). La selección de la impresora y los ajustes de **Cámara del escáner** e **Iniciar en el escáner** permanecen en la tableta, así que después de volver a iniciar sesión no necesita configurar la impresora otra vez.
+Cerrar sesión elimina el inicio de sesión guardado (o el registro de la estación), la selección de la iglesia, el PIN del kiosco y cualquier lista de espera; restablece el modo de estación a **Autoregistro** y regresa a la [pantalla de inicio de sesión](./logging-in.md). La selección de la impresora y los ajustes de **Cámara del escáner**, **Iniciar en el escáner** y **Servidor** permanecen en la tableta, así que después de volver a iniciar sesión no necesita configurar la impresora otra vez.
 
 :::warning
 Cierre la sesión solo cuando necesite cambiar de cuenta o de iglesia. Un kiosco con la sesión cerrada necesita el correo de la cuenta, la contraseña y cualquier código de dos factores antes de poder registrar a alguien.
@@ -169,6 +170,7 @@ Cierre la sesión solo cuando necesite cambiar de cuenta o de iglesia. Un kiosco
 | Lista de espera (solo los últimos cuatro dígitos del teléfono, hasta dos horas) | Lista de llegadas en una estación de Registro asistido | Quitar cada entrada, vencimiento o Cerrar sesión |
 | Impresora seleccionada | [Configuración de la impresora](./printer-setup.md) | Elegir **Sin impresora** |
 | Cámara del escáner, Iniciar en el escáner | Configuración de administrador | Cambiar el ajuste |
+| Dirección del servidor, si su iglesia tiene uno propio | Pantalla de inicio de sesión o Configuración de administrador | **Use the standard server** |
 | Plantillas de etiquetas y tema del kiosco en caché | Se descargan automáticamente | Se actualizan en cada carga |
 
 ## Artículos relacionados

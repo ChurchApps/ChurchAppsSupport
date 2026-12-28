@@ -84,7 +84,7 @@ Ikonene på hver rad avhenger av leverandøren din:
 
 ## Administrere en givers betalingsmetoder {#managing-a-donors-payment-methods}
 
-Klikk på **Payment methods** for å åpne **Payment Methods**, en liste over giverens lagrede kort og bankkontoer med de fire siste sifrene («No saved payment methods.» når det ikke finnes noen). Listen vises bare når leverandøren din kan lagre betalingsmetoder (Stripe, Kingdom Funding eller Paystack); med PayPal er visningen tom.
+Klikk på **Payment methods** for å åpne **Payment Methods**, en liste over giverens lagrede kort og bankkontoer med de fire siste sifrene («No saved payment methods.» når det ikke finnes noen). Listen vises bare når leverandøren din kan lagre betalingsmetoder (Stripe, Kingdom Funding eller Paystack); med PayPal og PawaPay er visningen tom.
 
 - Klikk på **+**-knappen og velg **Add Card** eller **Add Bank Account** (bankkontoer tilbys for Stripe og Kingdom Funding). Skriv inn opplysningene i skjemaet som åpnes, og lagre.
 - En bankkonto som er lagt til uten umiddelbar verifisering, viser en lenke **Verify Account** til giverens mikroinnskuddsbeløp er oppgitt.

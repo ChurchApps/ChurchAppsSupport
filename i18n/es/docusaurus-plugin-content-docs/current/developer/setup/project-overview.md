@@ -65,8 +65,8 @@ El código compartido se publica en npm bajo el alcance `@churchapps` y los proy
 
 | Paquete | Propósito | Usado por |
 |---------|-----------|-----------|
-| `@churchapps/helpers` | Utilidades base e interfaces TypeScript compartidas (DateHelper, ApiHelper, CurrencyHelper, etc.) | Todos los proyectos |
-| `@churchapps/apihelper` | Utilidades del servidor Express (autenticación, controladores base, acceso a bases de datos, integraciones con AWS) | Todas las APIs |
+| `@churchapps/helpers` | Utilidades base e interfaces TypeScript compartidas (DateHelper, ApiHelper, CurrencyHelper, etc.) | Todos los proyectos excepto LessonsApi |
+| `@churchapps/apihelper` | Utilidades del servidor Express (autenticación, controladores base, acceso a bases de datos, integraciones con AWS) | Api, AskApi |
 | `@churchapps/apphelper` | Biblioteca de componentes React con módulos en subrutas para inicio de sesión, donaciones, formularios, markdown y construcción de sitios web | Todas las aplicaciones web |
 | `@churchapps/content-providers` | Abstracción de proveedores de contenido de terceros (Lessons.church, Planning Center, Dropbox y otros) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Kit de herramientas de integración de B1.church: webhooks, cliente REST, OAuth | Desarrolladores externos de integraciones |
@@ -81,12 +81,12 @@ Aplicaciones de frontend   Bibliotecas compartidas  APIs de backend
 ------------------------   ------------------------ ----------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-Todas las aplicaciones de frontend dependen de `@churchapps/helpers`. Las aplicaciones web además dependen de los paquetes de `@churchapps/apphelper`. Todas las APIs de backend dependen tanto de `@churchapps/helpers` como de `@churchapps/apihelper`.
+Todas las aplicaciones de frontend dependen de `@churchapps/helpers`. Las aplicaciones web además dependen de los paquetes de `@churchapps/apphelper`. Api y AskApi dependen tanto de `@churchapps/helpers` como de `@churchapps/apihelper`. LessonsApi no usa paquetes compartidos.
 
 ## Próximos pasos
 

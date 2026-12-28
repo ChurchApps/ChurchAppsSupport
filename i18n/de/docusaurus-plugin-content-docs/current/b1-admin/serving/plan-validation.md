@@ -17,7 +17,7 @@ B1 Admin prüft Ihre Pläne vor dem Sonntag automatisch auf Probleme – unbeset
 - Erstellen Sie einen [Dienstplan](./plans.md) und weisen Sie Freiwillige Positionen zu
 - Fügen Sie dem Plan [Gottesdienstzeiten](./plans.md) hinzu, damit die Konfliktprüfung Überschneidungen erkennen kann
 - Stellen Sie sicher, dass Freiwillige die [B1-App installiert](../../b1-church/getting-started/installing-pwa.md) haben, um Push-Nachrichten zu erhalten
-- Um Benachrichtigungen zu senden, müssen Sie den Plan bearbeiten können: Entweder hat Ihre Rolle die Berechtigung **Plans** > **Edit** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)), oder Sie sind Mitglied des Dienstbereichs, zu dem der Plan gehört
+- Um Benachrichtigungen zu senden, müssen Sie den Plan bearbeiten können: Entweder hat Ihre Rolle die Berechtigung **Plans** > **Edit** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)), oder Sie leiten den Dienstbereich, zu dem der Plan gehört
 
 </div>
 

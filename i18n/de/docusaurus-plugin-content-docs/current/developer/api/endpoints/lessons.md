@@ -358,8 +358,8 @@ Basispfad: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Eine der Varianten der Gemeinde anhand der ID abrufen |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Die Varianten der Gemeinde für jede Ressource eines Inhaltselements, sortiert nach `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Die Varianten der Gemeinde für eine Ressource, sortiert nach `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Wartung. Startet eine WEBM-Transkodierung für jede Ressource, in jeder Gemeinde, die eine MP4-Variante und noch keine `WEBM`-Variante hat. Gibt `{}` zurück |
-| POST | `/` | JWT | Lessons.Edit | Varianten erstellen oder aktualisieren (Stapel). Jedes Element: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404, wenn `resourceId` nicht zur Gemeinde gehört. Markiert das Bundle zum Zippen und startet eine WEBM-Transkodierung, wenn die Ressource eine MP4 und keine `WEBM`-Variante hat |
+| GET | `/createWebms` | JWT | Lessons.Edit | Wartung. Tut derzeit nichts: AWS hat den dafür genutzten Transkodierdienst am 13. November 2025 eingestellt, daher werden keine neuen WEBM-Kopien erstellt, und Videos werden von ihrer MP4 abgespielt. Gibt `{}` zurück |
+| POST | `/` | JWT | Lessons.Edit | Varianten erstellen oder aktualisieren (Stapel). Jedes Element: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404, wenn `resourceId` nicht zur Gemeinde gehört. Markiert das Bundle zum Zippen |
 | DELETE | `/:id` | JWT | Lessons.Edit | Eine Variante und ihre gespeicherte Datei löschen und das Bundle zum Zippen markieren. Gibt `{}` zurück |
 
 ## Assets

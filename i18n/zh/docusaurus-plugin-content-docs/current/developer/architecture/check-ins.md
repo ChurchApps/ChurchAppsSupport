@@ -33,7 +33,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
   └▶ LabelHelper（标签模板，或内置的 HTML 备用模板）
        └▶ LabelRenderer → HTML 文档 + 内联 SVG 条码
             └▶ PrintUI：WebView 渲染 → ViewShot JPG 截图
-                 └▶ printer-helper 原生模块 → Brother QL / Zebra
+                 └▶ printer-helper native module → Brother QL / Zebra / ZPL, TSPL, ESC/POS
 ```
 
 | 入口 | 代码仓库 | 技术栈 | 角色 |
@@ -170,6 +170,8 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 各屏幕是 `B1Checkin/app/` 下的 expo-router 文件；跨屏幕的状态保存在静态的 `CachedData` 类（`src/helpers/CachedData.ts`）中，而非 React 状态。除原生平板版本外，签到亭还可导出为静态网页签到亭，用于自托管 API（`B1Checkin/SELFHOST.md`、`scripts/selfhost.sh` + `scripts/serve-selfhost.mjs`，端点从 `EXPO_PUBLIC_API_ROOT` 等变量中写入）。网页版本无法驱动标签打印机，会以二维码而非嵌入页面显示访客登记，并且只将已注册站点的密钥保存在内存中。
 
+存储版本还可在运行时指向自托管的 API。`app/server.tsx`（由登录界面上的 `ServerLink` 或从管理员设置打开）会将输入的地址传给 `ServerHelper.find()`，该函数要求使用 HTTPS（仅 localhost 允许纯 HTTP），并依次探测 `GET {base}/health` 和 `{base}/api/health`，直到某一项列出 `membership` 和 `attendance` 模块为止。该地址会保存到 AsyncStorage `@ServerAddress`，`EnvironmentHelper.connect()` 会据此重建 API 配置，文件则从 `{api}/content` 读取。更换服务器前会先调用 `SessionHelper.signOut()`，因此登录信息永远不会发送到其他服务器。设置地址后，`GuestRegisterHelper.isAvailable` 为 false（不显示访客二维码，因为 B1App 地址未知），并且 Firebase 分析功能关闭。
+
 ```
 index（启动/自动登录）→ selectChurch → services ──▶ lookup ──▶ household ──▶ checkinComplete
                                           │             │  ▲         │ │            │
@@ -187,7 +189,7 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 
 站点性质为 `CachedData.stationMode`——`"self"`（**Self Check-in**，自助签到）、`"manned"`（**Assisted Check-in**，协助签到）或 `"checkout"`（**Checkout**，签出）——通过 `app/adminSettings.tsx` 中的单选行选择，并保存到 AsyncStorage 的 `@StationMode` 中（在已注册站点上则从 `GET /membership/apiKeys/station` 获取；参见[受管签到站点](#managed-check-in-stations)）。在签出模式下，`CachedData.home` 为 `/checkout`，否则为 `/lookup`；`app/services.tsx`、签出后、**Back to Kiosk** 以及隐私计时器都会将导航重置到该页面。签出模式会跳过服务界面上"所有礼拜时间均已关闭"的拦截，并且从不自动打开扫描器。协助模式在查询界面上增加签出入口，在家庭界面上增加逐个成员的资料编辑（`POST /membership/people`，在已注册站点上隐藏），以及离线**到达名单**（见下文）。`src/hooks/usePrivacyTimer.ts` 由共享的 `Screen` 组件挂载，会将不属于当前模式的路由退回到 `home`；在家庭相关屏幕（`/lookup`、`/household`、`/checkout`、`/selectGroup`、`/addGuest`、`/guestRegister`、`/scan`、`/checkinComplete`）上，若 120 秒内无触摸，则清除 `CachedData.clearFamily()` 并重置到 `home`，并在最后 15 秒显示 "Still here?" 倒计时。`clearFamily()` 还会递增 `CachedData.familyVersion`，查询和签出在每次 await 之后都会对其进行比较，因此迟到的响应无法重新填充已清除的家庭信息。第二个按平板保存的标志 `@StartOnScanner`（`CachedData.startOnScanner`）会使查询界面挂载时导航至 `/scan`，之后 `scan.tsx` 在每次打印后会停留在摄像头画面，而不是返回查询界面；`@Camera`（`CachedData.camera`，默认为 `front`）设置每个 `CodeScanner` 的初始朝向。内置的签到亭加固措施：只要未存储 PIN 码，服务界面之前就必须先设置 PIN（`app/setPin.tsx`、`src/components/PinEntryModal.tsx`）（教会选择和启动都会路由到 `/setPin`），并用于保护管理员和打印机界面；选择教会后，管理员界面仅能通过快速连续点击标题栏标志 7 次打开；空闲的吸引屏幕（`src/hooks/useInactivityTimer.ts`）会在家庭之间接管查询界面。`app/diagnostics.tsx`（**Station diagnostics**）会探测 `GET /membership/settings/public/:churchId` 和 `GET /attendance/services`，预览摄像头，并打印测试标签。
 
-**服务器确认与打印恢复。** `app/checkinComplete.tsx` 会显示 "Confirming check-in…"（正在确认签到…），直到 `POST /attendance/visits/checkin` 返回非空的 `securityCode`；只有这时才会显示成功并开始打印。非门禁失败会显示 "Check-in unconfirmed"（签到未确认）并返回查询界面，且不打印；防重入引用可阻止重复提交。若标签批次打印失败（`PrintUI` 报告错误或 15 秒渲染超时），则会打开 `PrintRecovery`（"Labels need attention"，标签需要处理），提供 **Retry printing**（重新打印，重新发送整个批次）或 **Continue without printing**（不打印并继续）；网页版本因无法打印，会直接进入该面板。页眉显示状态指示（`src/components/Header.tsx`）：上次打印结果，或在主屏幕上每 60 秒执行一次 `PrinterHelper.scan()`，检查已保存的 IP 是否仍可被发现。
+**服务器确认与打印恢复。** `app/checkinComplete.tsx` 会显示 "Confirming check-in…"（正在确认签到…），直到 `POST /attendance/visits/checkin` 返回非空的 `securityCode`；只有这时才会显示成功并开始打印。非门禁失败会显示 "Check-in unconfirmed"（签到未确认）并返回查询界面，且不打印；防重入引用可阻止重复提交。若标签批次打印失败（`PrintUI` 报告错误或 15 秒渲染超时），则会打开 `PrintRecovery`（"Labels need attention"，标签需要处理），提供 **Retry printing**（重新打印，重新发送整个批次）或 **Continue without printing**（不打印并继续）；网页版本因无法打印，会直接进入该面板。页眉显示状态指示（`src/components/Header.tsx`）：上次打印结果，或在主屏幕上每 60 秒执行一次 `PrinterHelper.scan()`，检查已保存的 IP 是否仍可被发现。手动输入的打印机（`manual`）会跳过该扫描，因为它们可能永远不会响应扫描。
 
 **离线到达。** 在协助模式下，查询界面会显示 `src/components/WaitingList.tsx`（**Arrival list**，到达名单），它每 30 秒探测一次 `GET /membership/settings/public/:churchId`，以显示离线/已连接状态。工作人员保存到达家庭电话号码的后四位；`src/helpers/Arrivals.ts` 最多保留 50 条记录，保留两小时，并按 `[api url, staff/station id, church, service]` 划分范围（`SessionHelper.arrivalScope`，仅当站点处于协助模式且 JWT 未过期时才非空），通过 Promise 链以及网页端的 `navigator.locks` 进行串行化；`ArrivalStore` 将其保存在 SecureStore（原生端），或在浏览器中（`ArrivalStore.web.ts`）以 AES 加密存入 IndexedDB，密钥不可导出。**Look up** 会重新运行一次普通的电话搜索；任何内容都不会重新回放到服务器。`app/services.tsx` 会为每场服务显示 "Resume waiting list (n)"（继续等候名单，附数量，通过 `arrivalCounts`）；`SessionHelper.clear()` 在该账户退出登录时调用 `forgetArrivals`。
 
@@ -224,8 +226,9 @@ index（启动/自动登录）→ selectChurch → services ──▶ lookup ─
 |-------|---------|-----|-------|
 | Brother | `BrotherProvider.kt`（Brother 打印 SDK） | `BrotherProvider.swift`（`BRLMPrinterKit.xcframework`） | QL 系列网络打印机（QL-800/810W/820NWB/1100/1110NWB 等），模切 29×90 标签，为推荐的默认选项 |
 | Zebra | `ZebraProvider.kt`（Link-OS SDK） | `ZebraProvider.swift` + `ZebraBridge` | 网络发现 + 通过 TCP 进行 ZPL 图像打印 |
+| 其他 | `OtherProvider.kt` + `LabelEncoder.kt` | `OtherProvider.swift` + `LabelEncoder.swift` | 任何支持原始端口 9100 上 ZPL 或 TSPL（203/300 dpi）或 ESC/POS（80 mm）的打印机。无发现功能；语言和分辨率从型号名称读取，例如 `ZPL 203 dpi` |
 
-打印机选择位于 `app/printers.tsx`（网络扫描返回 `brand~model~ip` 格式的条目；**Enter IP address**（输入 IP 地址）面板可从固定的 `MANUAL_MODELS` 列表中手动添加一台打印机，并带有 IPv4 验证；已保存的手动打印机会在每次扫描后重新加入列表；所选项持久化到 AsyncStorage），`src/helpers/PrinterLog.ts` 保存一份设备端诊断日志，并在打印机设置中展示；签到亭页眉另有独立的打印机状态标签（见上文）。
+打印机选择位于 `app/printers.tsx`（网络扫描返回 `brand~model~ip` 格式的条目；**Enter IP address** 面板可从 `src/helpers/PrinterList.ts` 中固定的 `MANUAL_MODELS` 列表手动添加打印机，并带有 IPv4 验证；已保存的手动打印机会在每次扫描后重新加入列表；所选项持久化到 AsyncStorage），`src/helpers/PrinterLog.ts` 保存一份设备端诊断日志，并在打印机设置中展示；签到亭页眉另有独立的打印机状态标签（见上文）。
 
 ## 访客登记
 

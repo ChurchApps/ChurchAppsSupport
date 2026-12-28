@@ -14,7 +14,7 @@ La page Horaires de diffusion en direct vous permet de configurer le calendrier 
 
 ## Vidéo de formation {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Configurer la diffusion en direct dans B1" next="Personnaliser l'application membre de votre église dans B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Configurer la diffusion en direct dans B1" next="Personnaliser l'application membre de votre église dans B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Avant de commencer</h4>

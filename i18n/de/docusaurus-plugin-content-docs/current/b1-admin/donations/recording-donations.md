@@ -32,7 +32,7 @@ Spenden erfassen Sie in B1 Admin über das System der Stapel. Sie legen einen St
 ## Einzelne Spenden eingeben {#entering-individual-donations}
 
 1. Auf der Detailseite des Stapels erscheint das Eingabefeld für Spenden neben der Liste der Spenden. Geben Sie unter **Person oder anonym auswählen** den Namen des Spendenden in das Suchfeld ein, um ihn zu finden, oder klicken Sie auf **Anonym**. (Ein Klick auf **Spende hinzufügen** oben auf der Seite springt zu diesem Feld.)
-2. Nachdem Sie eine Person gewählt haben, zeigt das Formular die Felder **Datum** (beginnt mit dem Datum des Stapels), **Art** (Scheck, Bargeld, Karte oder Sachspende), **Fonds** (wird angezeigt, wenn Ihre Kirche mehr als einen Fonds hat), **Memo (wird auf der Bescheinigung gedruckt)**, **Notizen (intern)**, **Betrag** sowie **Scheck-Nr.** (bzw. **Letzte 4 Ziffern** bei Kartengaben oder **Gegenstand** zur Beschreibung einer Sachspende; Bargeldgaben haben kein Detailfeld). Klicken Sie neben dem Namen des Spendenden auf **Ändern**, um eine andere Person zu wählen.
+2. Nachdem Sie eine Person gewählt haben, zeigt das Formular die Felder **Datum** (beginnt mit dem Datum des Stapels), **Art** (Scheck, Bargeld, Karte, Mobile Money oder Sachspende), **Fonds** (wird angezeigt, wenn Ihre Kirche mehr als einen Fonds hat), **Memo (wird auf der Bescheinigung gedruckt)**, **Notizen (intern)**, **Betrag** sowie **Scheck-Nr.** (bzw. **Letzte 4 Ziffern** bei Kartengaben oder **Gegenstand** zur Beschreibung einer Sachspende; Bargeldgaben haben kein Detailfeld). Klicken Sie neben dem Namen des Spendenden auf **Ändern**, um eine andere Person zu wählen.
 3. Füllen Sie die Angaben aus und klicken Sie auf **Spende hinzufügen** (oder drücken Sie die Eingabetaste). Ist der Betrag leer oder null, fordert das Formular einen Betrag größer als null, statt zu speichern. Die einzige Ausnahme ist eine [Sachspende](#in-kind-gifts), die ohne Betrag gespeichert werden kann.
 4. Die Spende wird der Liste hinzugefügt, und das Formular wird zurückgesetzt, damit Sie die nächste eingeben können. Datum, Art, Fonds, Memo und Notizen bleiben so, wie Sie sie eingestellt haben. Bei einem Stapel ähnlicher Schecks müssen Sie nur noch Spendenden, Betrag und Schecknummer eingeben.
 
@@ -77,7 +77,7 @@ Wenn Ihre Spenden bereits in einer Tabelle vorliegen – zum Beispiel als Export
    - **Betrag** (erforderlich; `Total` funktioniert ebenfalls) – Währungssymbole und Kommas werden ignoriert, daher ist `$1,250.00` in Ordnung. Der Betrag muss größer als null sein, auch bei Sachspenden.
    - **Datum** – Verwenden Sie ein Format wie `2026-10-25` oder `10/25/2026`. Ist das Feld leer, wird das Datum des Stapels verwendet.
    - **Fonds** – Der Name des Fonds, ohne Berücksichtigung der Groß- und Kleinschreibung. Ist das Feld leer, wird Ihr erster Fonds verwendet.
-   - **Art** – **Scheck**, **Bargeld**, **Karte** oder **Sachspende**. Ist das Feld leer, wird **Scheck** verwendet.
+   - **Art** – **Scheck**, **Bargeld**, **Karte**, **Mobile Money** oder **Sachspende**. Ist das Feld leer, wird **Scheck** verwendet.
    - **Scheck-Nr.** – Die Schecknummer (oder ein anderes Zahlungsdetail).
    - **Notizen**
    - **E-Mail**, **Name** oder **Vorname** und **Nachname** – dienen dazu, den Spendenden einer Person in Ihrer Datenbank zuzuordnen. Ein Name in der Form „Smith, John“ wird als „John Smith“ gelesen.
@@ -96,7 +96,7 @@ Verwenden Sie nach dem Import **Bearbeiten** bei einer anonymen Spende, um die r
 Um eine einzelne Gabe zu erfassen, ohne einen Stapel zu öffnen, öffnen Sie den Datensatz des Spendenden unter **Personen** und klicken Sie auf **Gabe erfassen** (in der Übersicht der Gaben oder in der Gabenansicht der Person).
 
 1. Legen Sie **Datum** und **Betrag** fest. (Eine [Sachspende](#in-kind-gifts) kann ohne Betrag gespeichert werden.)
-2. Wählen Sie **Fonds** und **Art** (Scheck, Bargeld, Karte oder Sachspende) und geben Sie bei Bedarf die **Scheck-Nr.**, die **Letzten 4 Ziffern** oder den **Gegenstand** (bei Sachspenden) ein.
+2. Wählen Sie **Fonds** und **Art** (Scheck, Bargeld, Karte, Mobile Money oder Sachspende) und geben Sie bei Bedarf die **Scheck-Nr.**, die **Letzten 4 Ziffern** oder den **Gegenstand** (bei Sachspenden) ein.
 3. Fügen Sie optional **Notizen** hinzu und klicken Sie dann auf **Speichern**.
 
 Die Gabe wird für dieses Datum im Stapel gespeichert. Gibt es für dieses Datum noch keinen Stapel, wird automatisch einer angelegt, der nach dem Datum benannt ist.
@@ -115,7 +115,7 @@ Das Aufteilen von Spenden auf mehrere Fonds ist üblich, wenn ein Spendender ein
 
 ## Spenden bearbeiten oder entfernen {#editing-or-removing-donations}
 
-Um eine Spende zu bearbeiten, klicken Sie in ihrer Zeile im Stapel auf die Schaltfläche **Bearbeiten**. Sie können Datum, Betrag, Fonds, Zahlungsart (Scheck, Bargeld, Karte oder Sachspende) oder andere Angaben ändern, einschließlich des **Memos** und der **Notizen**. Bei einer Sachspende beschriftet der Editor das Detailfeld als **Gegenstand**, damit Sie beschreiben können, was gegeben wurde. Klicken Sie auf **Speichern**, wenn Sie fertig sind.
+Um eine Spende zu bearbeiten, klicken Sie in ihrer Zeile im Stapel auf die Schaltfläche **Bearbeiten**. Sie können Datum, Betrag, Fonds, Zahlungsart (Scheck, Bargeld, Karte, Mobile Money oder Sachspende) oder andere Angaben ändern, einschließlich des **Memos** und der **Notizen**. Bei einer Sachspende beschriftet der Editor das Detailfeld als **Gegenstand**, damit Sie beschreiben können, was gegeben wurde. Klicken Sie auf **Speichern**, wenn Sie fertig sind.
 
 :::tip
 Die Zeile unter dem Stapelnamen oben auf der Seite aktualisiert sich automatisch und zeigt das Datum des Stapels, die Anzahl der Gaben und den kombinierten Geldbetrag, während Sie Einträge hinzufügen oder ändern. Nutzen Sie sie, um mit Ihrem Einzahlungsbeleg abzugleichen.
@@ -156,6 +156,8 @@ Die Schaltfläche **Refund** erstattet immer alles, was von der Gabe übrig ist 
 Die Schaltfläche **Erstatten** erscheint nur für Personen mit **Spenden bearbeiten**, und nur bei Spenden, die online bezahlt wurden (sie haben eine Transaktion im Gateway) und sich noch im Status **Abgeschlossen** befinden. Manuell erfasste Spenden (Bargeld, Scheck) haben keine Gateway-Transaktion, die erstattet werden könnte – bearbeiten oder löschen Sie diese stattdessen.
 :::
 
+Rückerstattungen per Mobile Money über **PawaPay** können länger dauern als Kartenrückerstattungen. Ist das Geld noch unterwegs, zeigt B1 dies an, und die Gabe wechselt auf **Refunded**, sobald PawaPay dies bestätigt.
+
 ### Erstattungen im Dashboard Ihres Anbieters {#refunds-in-provider-dashboard}
 
 Wenn Sie eine Gabe im Dashboard von **Stripe**, **PayPal** oder **Paystack** erstatten, aktualisiert B1 die Gabe für Sie:
@@ -167,6 +169,8 @@ Wenn Sie eine Gabe im Dashboard von **Stripe**, **PayPal** oder **Paystack** ers
 **PayPal:** Hat Ihre Gemeinde PayPal vor Dezember 2026 verbunden, öffnen Sie Ihre [Spendeneinstellungen](online-giving-setup.md) und klicken Sie einmal auf **Speichern**, damit PayPal B1 über Erstattungen zu informieren beginnt.
 
 **Kingdom Funding:** B1 wird nur informiert, wenn eine Zahlung storniert wird, bevor sie verrechnet ist, und nur, wenn das Ereignis `transaction.void.success` in Ihrem Händlerportal aktiviert ist. Eine Erstattung nach der Verrechnung tragen Sie von Hand ein, indem Sie die Gabe bearbeiten.
+
+**PawaPay:** B1 kennt nur Erstattungen, die Sie in B1 Admin starten. Wenn Sie eine Gabe im PawaPay-Dashboard erstatten, bearbeiten Sie die Gabe in B1 von Hand.
 :::
 
 ## Eine Quittung für eine einzelne Gabe drucken {#printing-a-receipt-for-one-gift}

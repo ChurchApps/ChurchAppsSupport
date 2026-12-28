@@ -84,7 +84,7 @@ B1 Admin 中的每份人员记录都设有奉献板块。它会显示该人员�
 
 ## 管理捐赠人的付款方式 {#managing-a-donors-payment-methods}
 
-点击 **Payment methods**（付款方式）即可打开 **Payment Methods**（付款方式）列表，其中显示捐赠人已保存的银行卡和银行账户及其后四位数字（若没有则显示 "No saved payment methods."（没有已保存的付款方式。））。只有当你的服务商可以存储付款方式（Stripe、Kingdom Funding 或 Paystack）时，此列表才会出现；使用 PayPal 时，此视图为空。
+点击 **Payment methods** 即可打开 **Payment Methods** 列表，其中显示捐赠人已保存的银行卡和银行账户及其后四位数字（若没有则显示 "No saved payment methods."（没有已保存的付款方式。））。只有当你的服务商可以存储付款方式（Stripe、Kingdom Funding 或 Paystack）时，此列表才会出现；使用 PayPal 或 PawaPay 时，此视图为空。
 
 - 点击 **+** 按钮，选择 **Add Card**（添加银行卡）或 **Add Bank Account**（添加银行账户）（Stripe 和 Kingdom Funding 提供银行账户选项）。在打开的表单中输入详细信息并保存。
 - 未经即时验证添加的银行账户，会显示 **Verify Account**（验证账户）链接，直到捐赠人的小额测试打款金额已被输入。

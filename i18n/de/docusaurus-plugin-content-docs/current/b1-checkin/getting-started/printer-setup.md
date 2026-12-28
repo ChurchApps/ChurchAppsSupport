@@ -1,6 +1,6 @@
 ---
 title: "Druckereinrichtung"
-description: "Richten Sie einen Netzwerk-Etikettendrucker von Brother QL oder Zebra für B1-Checkin-Kioske ein: Drucker im WLAN finden oder seine IP-Adresse eingeben, einen Testdruck ausführen, das Diagnoseprotokoll lesen und die Auswahl speichern."
+description: "Richten Sie einen Netzwerk-Etikettendrucker von Brother QL, Zebra oder einen anderen für B1-Checkin-Kioske ein: Drucker im WLAN finden oder seine IP-Adresse eingeben, einen Testdruck ausführen, das Diagnoseprotokoll lesen und die Auswahl speichern."
 ---
 
 # Druckereinrichtung
@@ -21,14 +21,20 @@ B1 Church Checkin kann Namensschilder und Abholzettel für Eltern auf einem Netz
 
 ## Unterstützte Drucker und Etiketten {#supported-printers-and-labels}
 
-Der Kiosk druckt über das lokale Netzwerk (WLAN) auf zwei Druckerfamilien:
+Der Kiosk druckt über das lokale Netzwerk (WLAN) auf diese Drucker:
 
 - **Brother-QL-Etikettendrucker** mit Netzwerkunterstützung, etwa QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W und QL-580N.
 - **Zebra-Etikettendrucker** mit Netzwerkunterstützung.
+- **Andere Netzwerk-Etikettendrucker**, die die Druckersprache ZPL oder TSPL verstehen, mit 203 oder 300 dpi. Die meisten anderen Marken verwenden eine der beiden.
+- **Netzwerk-Bondrucker**, die ESC/POS verstehen und 80-mm-Rollen verwenden. Jedes Etikett wird als Streifen über die Rolle gedruckt.
+
+Die Suche findet Brother-QL- und Zebra-Drucker. Fügen Sie andere Drucker hinzu, indem Sie [die IP-Adresse eingeben](#entering-a-printer-by-ip-address). Das Handbuch Ihres Druckers sagt, welche Sprache er versteht und welche Auflösung (dpi) er hat.
 
 Drucker, die nur über USB oder nur über Bluetooth angeschlossen werden, werden nicht unterstützt; der Drucker muss eine IP-Adresse im selben Netzwerk wie das Tablet haben.
 
 Die Standardvorlage für Etiketten von B1 Checkin ist für Etiketten im Format **1,1" x 3,5"** ausgelegt. Wenn Sie einen **Brother-QL-Drucker** verwenden, müssen Sie **Brother DK-1201**-Etiketten (1,1" x 3,5") verwenden. Brother-Drucker erkennen die Etikettengröße anhand der im Drucker eingelegten Rolle -- passt die Rolle nicht zur Vorlagengröße, druckt der Drucker nicht. Verwenden Sie keine andere Größe.
+
+Legen Sie bei einem Zebra- oder anderen Etikettendrucker 1.1" x 3.5"-Etiketten ein und führen Sie vor dem ersten Druck die eigene Etikettenkalibrierung des Druckers aus, damit er weiß, wo jedes Etikett beginnt.
 
 [Brother DK-1201 kompatible Etiketten -- 12 Rollen (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
@@ -67,14 +73,24 @@ Tablet und Drucker müssen für die Suche im selben lokalen Netzwerk verbunden s
 
 ## Einen Drucker über die IP-Adresse eingeben {#entering-a-printer-by-ip-address}
 
-Findet die Suche Ihren Drucker nicht (manche Netzwerke blockieren die Druckererkennung), können Sie ihn über seine IP-Adresse hinzufügen. Die Adresse finden Sie auf dem Ausdruck der Netzwerkeinstellungen des Druckers oder auf seinem Display.
+Findet die Suche Ihren Drucker nicht (manche Netzwerke blockieren die Druckererkennung, und die Suche sucht nur nach Brother-QL- und Zebra-Modellen), können Sie ihn über seine IP-Adresse hinzufügen. Die Adresse finden Sie auf dem Ausdruck der Netzwerkeinstellungen des Druckers oder auf seinem Display.
 
 1. Tippen Sie unter der Druckerliste auf **IP-Adresse eingeben**.
 2. Geben Sie die **IP-Adresse** des Druckers ein, zum Beispiel `192.168.1.50`.
-3. Tippen Sie unter **Druckermodell** auf Ihr Modell: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N oder Zebra Printer.
+3. Tippen Sie unter **Druckermodell** auf Ihr Modell:
+   - **Brother** QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W oder QL-580N
+   - **Zebra Printer**
+   - Für einen anderen Etikettendrucker seine Sprache und Auflösung: **ZPL 203 dpi**, **ZPL 300 dpi**, **TSPL 203 dpi** oder **TSPL 300 dpi**
+   - Für einen Bondrucker **ESC/POS 80 mm**
 4. Tippen Sie auf **Diesen Drucker verwenden**. Die Schaltfläche bleibt deaktiviert, bis die Adresse eine gültige IP-Adresse ist.
 
 Der Drucker wird zur Liste hinzugefügt und ausgewählt. Führen Sie einen [Testdruck](#test-printing) durch und tippen Sie dann auf **Speichern und neu starten**. Ein auf diesem Weg eingegebener Drucker bleibt beim nächsten Öffnen der Druckereinstellungen in der Liste, auch wenn die Suche ihn nicht findet.
+
+Mit ZPL, TSPL oder ESC/POS gewählte Drucker müssen rohen Netzwerkdruck über Port 9100 annehmen, was der übliche Standard ist. Wenn das Testetikett die falsche Größe hat, probieren Sie die andere Auflösung. Druckt er Programmzeilen oder gar nichts, probieren Sie die andere Sprache.
+
+:::info
+Wenn Sie die Auswahl ZPL, TSPL und ESC/POS nicht sehen, aktualisieren Sie B1 Church Checkin über den App Store.
+:::
 
 :::tip
 Geben Sie dem Drucker in Ihrem Router eine feste (statische) IP-Adresse, damit sich die Adresse nicht ändert und der Kiosk weiterhin druckt.
@@ -95,7 +111,7 @@ Prüfen Sie vor dem Speichern Ihrer Auswahl, ob die Verbindung funktioniert:
 
 Kann das Etikett nicht gesendet werden, erscheint ein Fenster **Etiketten benötigen Aufmerksamkeit**. Prüfen Sie den Drucker und tippen Sie dann auf **Drucken erneut versuchen**, oder tippen Sie auf **Ohne Drucken fortfahren**, um es zu schließen.
 
-Tippen Sie auf **Testdruck**, während **Kein Drucker** ausgewählt ist, zeigt die App den Hinweis **Kein Drucker ausgewählt**.
+**Test Print** ist nicht verfügbar, solange **No Printer** ausgewählt ist.
 
 :::tip
 Führen Sie nach der Auswahl eines Druckers immer einen Testdruck durch, um die Verbindung vor dem nächsten Gottesdienst zu bestätigen.
@@ -121,10 +137,10 @@ Sobald ein Gottesdienst ausgewählt ist, sitzt auf den Kiosk-Bildschirmen am rec
 | Status | Punkt | Bedeutung |
 |---|---|---|
 | **Letzter Druck OK** | Grün | Der letzte Etikettendruckauftrag wurde erfolgreich gedruckt. |
-| **Erkannt** | Grün | Der Kiosk hat den ausgewählten Drucker im Netzwerk gefunden. Solange der Suchbildschirm (bzw. an einer Auscheck-Station das Auscheck-Tastenfeld) angezeigt wird, sucht der Kiosk etwa einmal pro Minute nach dem Drucker. |
+| **Erkannt** | Grün | Der Kiosk hat den ausgewählten Drucker im Netzwerk gefunden. Solange der Suchbildschirm (bzw. an einer Auscheck-Station das Auscheck-Tastenfeld) angezeigt wird, sucht der Kiosk etwa einmal pro Minute nach dem Drucker. Über IP-Adresse eingegebene Drucker werden auf diese Weise nicht geprüft. |
 | **Nicht erkannt** | Gelb | Die letzte Netzwerkprüfung hat den Drucker unter seiner IP-Adresse nicht gefunden. |
 | **Druckfehler** / **Scan fehlgeschlagen** | Rot | Der Drucker meldete einen Fehler oder die Netzwerkprüfung ist fehlgeschlagen. |
-| **Konfiguriert** | Gelb | Ein Drucker ist ausgewählt, wurde aber noch nicht geprüft oder verwendet. |
+| **Konfiguriert** | Gelb | Ein Drucker ist ausgewählt, wurde aber noch nicht geprüft oder verwendet. Ein über IP-Adresse eingegebener Drucker zeigt diesen Status, bis sein erstes Etikett gedruckt wird. |
 | **Kein Drucker** | Gelb | Auf diesem Tablet ist **Kein Drucker** ausgewählt. |
 | **Web · kein Druck** | Gelb | Der Kiosk läuft in einem Webbrowser, der keine Etiketten drucken kann. |
 

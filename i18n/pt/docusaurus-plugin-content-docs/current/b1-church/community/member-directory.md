@@ -37,7 +37,7 @@ Os membros são agrupados sob títulos de letras (A, B, C e assim por diante) pe
 
 ## Navegando por núcleo familiar {#browsing-by-household}
 
-Use a chave **Pessoas** / **Núcleos familiares** para listar famílias em vez de indivíduos. Um núcleo familiar é exibido com os nomes dos seus membros, como "Clark, Donald & Carol", e a caixa de busca o encontra pelo nome de qualquer membro. Toque em um para ver o endereço e os membros, com links para ligar ou enviar e-mail a eles. Somente pessoas que sua igreja lista no diretório são incluídas. Sua igreja escolhe qual lista abre primeiro.
+Use a chave **Pessoas** / **Núcleos familiares** para listar famílias em vez de indivíduos. Um núcleo familiar é exibido com os nomes dos seus membros, como "Clark, Donald & Carol", e a caixa de busca o encontra pelo nome de qualquer membro. Toque em um para ver o endereço e os membros, com links para ligar ou enviar e-mail a eles. Os membros aparecem com o chefe da família e o cônjuge primeiro, depois os filhos do mais velho ao mais novo, e depois os demais. Somente pessoas que sua igreja lista no diretório são incluídas. Sua igreja escolhe qual lista abre primeiro.
 
 ## Visualizando o perfil de um membro {#viewing-a-member-profile}
 

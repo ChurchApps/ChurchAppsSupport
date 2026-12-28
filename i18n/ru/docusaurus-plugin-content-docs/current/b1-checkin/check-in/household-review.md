@@ -58,7 +58,7 @@ description: "Проверьте состав семьи в B1 Checkin посл�
 На станции в [режиме Assisted Check-in](../getting-started/admin-settings.md#self-service-and-manned-stations) на каждой карточке участника есть **значок карандаша** (кроме [зарегистрированной станции](../getting-started/admin-settings.md#registering-a-managed-station), которая не может редактировать профили). Волонтёр может нажать на него, чтобы исправить запись на месте, не открывая B1 Admin:
 
 1. Нажмите **карандаш** на карточке участника. Окно **Edit Profile** загрузит текущие данные человека.
-2. Измените любое из полей: **First Name**, **Last Name**, **Birth Date** (вводится как `YYYY-MM-DD`), **Mobile Phone**, **Email** или **Name Tag Notes**.
+2. Измените любое из полей: **First Name**, **Last Name**, **Birth Date** (вводится как `YYYY-MM-DD`), **Mobile Phone**, **Email** или **Name Tag Notes**. Дата рождения, которой не существует или которая находится в будущем, показывает **Enter a real date as YYYY-MM-DD.** и не сохраняется.
 3. Нажмите **Save**. Кнопка **Save** остается неактивной, пока не заполнены оба имени. Нажмите **Cancel**, чтобы закрыть окно без сохранения.
 
 Меняются только эти поля; остальные данные в карточке человека не затрагиваются. Исправленная дата рождения сразу влияет на [рекомендации по возрасту](./group-assignment.md#age-and-grade-guidance) и напечатанный возраст, а заметки для именного бейджа печатаются на этикетках. Если запись не удалось загрузить или сохранить, в окне появится **Couldn't load this person. Please try again.** или **Couldn't save. Please try again.**

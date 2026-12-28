@@ -72,7 +72,7 @@ Um modelo da categoria **SMS** é uma mensagem de texto simples, para envio por 
 - Eles também aparecem na lista **Começar a partir de um modelo** da ação [Enviar SMS](../serving/workflows.md#sending-a-text) dos fluxos de trabalho.
 - Eles ficam fora dos seletores de modelos de e-mail, inclusive da ação **Enviar e-mail** dos fluxos de trabalho.
 
-O envio de SMS exige um [provedor de SMS](./church-settings.md#texting) conectado.
+O envio de SMS exige um [provedor de SMS](./church-settings.md#texting) conectado. Se o seu provedor for o WhatsApp, estes não são os modelos que a Meta aprova: um modelo de texto aqui é enviado dentro do seu comunicado geral, em uma linha e com até 900 caracteres. Veja [Envio de textos pelo WhatsApp](./whatsapp.md#sending-messages).
 
 ## Visualizando um modelo {#previewing-a-template}
 

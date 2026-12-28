@@ -96,7 +96,7 @@ Paystack, Kingdom Funding, या PayPal के माध्यम से आव
 - **Add Bank Account** (Stripe) -- **Connect Bank Account** आपको Stripe Financial Connections के माध्यम से आपके बैंक में साइन इन करवाता है ("Your bank credentials are never shared with us.")। अधिकतर बैंक तुरंत सत्यापित करते हैं; यदि आपका नहीं कर पाता, तो खाता इस नोट के साथ जुड़ता है कि अपने स्टेटमेंट में दो छोटे micro-deposits जाँचें। वे आने पर, बैंक खाते के बगल में **Verify Account** पर क्लिक करें, **First Deposit** और **Second Deposit** राशियाँ दर्ज करें, और सहेजें ("Bank account verified.")। तब तक खाते से दान नहीं दिया जा सकता। बैंक खाते पर पेंसिल आपको **Account Holder Name** और यह सुधारने देता है कि धारक **Individual** है या **Company**।
 - **Delete** -- ट्रैश आइकन पूछता है "Are you sure you wish to delete this payment method?" और उसे हटाता है।
 
-Paystack वाले चर्च आपके दान के समय **Save this card** चेक करने पर कार्ड सहेजते हैं; PayPal वाले चर्चों में प्रबंधित करने के लिए कोई सहेजी भुगतान विधि नहीं होती।
+Paystack वाले चर्च आपके दान के समय **Save this card** चेक करने पर कार्ड सहेजते हैं; PayPal या PawaPay (मोबाइल मनी) वाले चर्चों में प्रबंधित करने के लिए कोई सहेजी भुगतान विधि नहीं होती।
 
 :::info
 ऐसा कार्ड या बैंक खाता आप हटा नहीं सकते जिससे आपका कोई आवर्ती उपहार शुल्क लेता है। आपको "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one." दिखेगा। आवर्ती उपहार को किसी दूसरी भुगतान विधि पर संपादित करें (या उसे रद्द करें), फिर पुरानी विधि हटाएँ।

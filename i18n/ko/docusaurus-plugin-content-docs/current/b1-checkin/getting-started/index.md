@@ -17,7 +17,7 @@ B1 Church Checkin 설정은 몇 분이면 완료됩니다. 이 섹션에서는 i
 - **iPad 또는 Android 태블릿** -- 키오스크 환경에는 10인치 태블릿이 가장 적합합니다. 앱은 세로 방향으로 실행됩니다.
 - **체크인 접근 권한이 있는 ChurchApps 계정** -- B1 Admin 또는 다른 ChurchApps 제품에서 사용하는 이메일과 비밀번호이며, 교회에서 **Checkin** 권한이 있어야 합니다([체크인 키오스크 계정](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts) 참조).
 - **Wi-Fi** -- 키오스크는 체크인할 때마다 인터넷 연결이 필요합니다. [문제 해결 및 오프라인 동작](./troubleshooting.md)을 참조하세요.
-- **네트워크 라벨 프린터** (선택 사항) -- 이름 라벨과 부모 픽업 전표를 출력하는 데 사용합니다. 같은 Wi-Fi 네트워크의 Brother QL 또는 Zebra 라벨 프린터를 사용할 수 있으며, 앱이 로컬 네트워크를 스캔하여 프린터를 찾을 수 있습니다.
+- **네트워크 라벨 프린터** (선택 사항) -- 같은 Wi-Fi 네트워크의 Brother QL, Zebra 또는 그 밖의 [지원되는 라벨 프린터](./printer-setup.md#supported-printers-and-labels)로, 이름 라벨과 부모 픽업 전표를 출력하는 데 사용합니다. 앱이 로컬 네트워크를 스캔하여 Brother QL과 Zebra 모델을 찾을 수 있습니다.
 
 ## 설치
 

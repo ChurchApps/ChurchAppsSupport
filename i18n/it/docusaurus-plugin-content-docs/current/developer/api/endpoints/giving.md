@@ -107,7 +107,16 @@ Gestisce il flusso di donazione rivolto al pubblico, inclusi addebiti, abbonamen
 | POST | `/captcha-verify` | Public | — | Verifica il token reCAPTCHA. Corpo: `{ token, churchId? }`. Una risposta umana restituisce `{ response: "human", pass }`, dove `pass` è un lasciapassare firmato per le donazioni degli ospiti valido per 10 minuti (e solo per `churchId` quando ne viene inviato uno) |
 | POST | `/register-domain` | Public | — | Registra un dominio del sito web presso il gateway Stripe della chiesa come dominio per i metodi di pagamento, cosa che i pagamenti con portafoglio digitale come Apple Pay richiedono su quell'host. Corpo: `{ churchId, domain }`. Il dominio deve essere il sottodominio `b1.church` della chiesa o un dominio personalizzato che appartiene alla chiesa, altrimenti `400`. Restituisce `{ registered: true, created }`, oppure `{ registered: false, reason }` con `reason` `local` (localhost) o `unsupported`. Una chiamata ripetuta per la stessa chiesa e lo stesso dominio entro un'ora restituisce `{ registered: true, created: false }` senza contattare il gateway. `404` quando la chiesa non ha un gateway Stripe; `502` quando la chiamata al gateway fallisce |
 
-Quando l'API viene eseguita con `CAPTCHA_ENFORCE=true`, le chiamate degli ospiti (non connessi) a `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` e `/giving/paymentmethods/ach-setup-intent-anon` (e alle chiamate `POST /content/registrations/register` a pagamento fatte da ospiti) devono includere quel `captchaPass` nel corpo, altrimenti restituiscono 403 `Captcha verification required`. Il lasciapassare può essere riutilizzato finché non scade, perché il flusso Stripe per gli ospiti effettua due chiamate (aggiunta della carta, poi addebito). Le chiamate di utenti connessi non sono interessate. `CAPTCHA_ENFORCE` è impostato di default su `false`; i moduli di donazione per gli ospiti di `@churchapps/apphelper` inviano automaticamente il lasciapassare.
+Un chiamante che non ha effettuato l'accesso, o il cui accesso non appartiene ancora a una chiesa, è un **ospite** sulle route dei pagamenti.
+
+Quando l'API viene eseguita con `CAPTCHA_ENFORCE=true`, le chiamate degli ospiti a `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` e `/giving/paymentmethods/ach-setup-intent-anon` (e alle chiamate `POST /content/registrations/register` a pagamento fatte da ospiti) devono includere quel `captchaPass` nel corpo, altrimenti restituiscono 403 `Captcha verification required`. Il lasciapassare può essere riutilizzato finché non scade, perché il flusso Stripe per gli ospiti effettua due chiamate (aggiunta della carta, poi addebito). Le chiamate di membri della chiesa connessi non sono interessate. `CAPTCHA_ENFORCE` è impostato di default su `false`; i moduli di donazione per gli ospiti di `@churchapps/apphelper` inviano automaticamente il lasciapassare.
+
+Queste route `/giving` restituiscono anche `429` dopo troppi tentativi in un'ora. I chiamanti con Donations.Edit sono esentati, tranne che su `create-order`. `ach-setup-intent-anon` conta sempre come tentativo di ospite.
+
+| Chiamante | Tentativi all'ora | Pagamenti rifiutati all'ora |
+|---|---|---|
+| Ospite | 60 per indirizzo IP, e 600 tentativi di ospiti per l'intera chiesa | 15 per indirizzo IP |
+| Membro connesso | 200 per accesso | 15 per accesso |
 
 ### Esempio: elaborare un addebito di donazione
 

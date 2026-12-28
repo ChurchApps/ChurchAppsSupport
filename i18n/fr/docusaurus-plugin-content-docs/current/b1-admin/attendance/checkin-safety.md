@@ -86,7 +86,7 @@ Ajoutez des photos aux personnes autorisées à récupérer autant que possible 
 
 ## Appel aux Parents et Diffusion d'Urgence {#page-a-parent-and-emergency-broadcast}
 
-Ces deux fonctions envoient des messages texte via le fournisseur de textos connecté de votre église — il n'y a pas de service SMS intégré, donc l'un des fournisseurs pris en charge doit être configuré en premier.
+Ces deux fonctions envoient des messages texte via le fournisseur de textos connecté de votre église — il n'y a pas de service SMS intégré, donc l'un des fournisseurs pris en charge doit être configuré en premier. Si le vôtre est [WhatsApp](../settings/whatsapp.md), prévoyez un second moyen de joindre les parents, car la livraison n'est pas garantie.
 
 - **Appeler un parent** -- Depuis [Pointage en direct](live-check-in.md#paging-a-parent) dans B1 Admin, le personnel clique sur **Appeler un parent** sur la ligne d'un enfant pointé pour envoyer un texto aux adultes du ménage de l'enfant (par exemple, « Veuillez venir à la pouponnière »).
 - **Diffusion d'urgence** -- Depuis [Pointage en direct](live-check-in.md#emergency-broadcast), le personnel peut envoyer un texto aux adultes de tous les ménages pointés pour le service sélectionné en une seule fois. L'envoi nécessite de taper **SEND** pour confirmer.

@@ -88,11 +88,11 @@ description: "在 B1 Admin 中设置儿童签到：关联家庭、创建按年�
 
 至少需要：
 - **一台 iPad、Android 或 Amazon Fire 平板**——参见[推荐平板](../attendance/check-in.md#recommended-hardware)
-- **一台可连接网络的标签打印机** —— 例如 Brother QL 系列（如 QL-1110NWB），或 Zebra 网络标签打印机
-- **标签纸** —— Brother 打印机使用 Brother DK-1201（1.1" x 3.5"），Zebra 打印机使用 1.1" x 3.5" 标签纸
+- **一台可连接网络的标签打印机** —— 例如 Brother QL 系列（如 QL-1110NWB），或 Zebra 网络标签打印机。其他支持 ZPL 或 TSPL 的网络标签打印机也可使用
+- **标签纸** —— Brother 打印机使用 Brother DK-1201（1.1" x 3.5"），其他任何标签打印机使用 1.1" x 3.5" 标签纸
 
 :::warning
-B1 Checkin 应用只会打印到与平板电脑位于同一网络的 Brother QL 和 Zebra 打印机。仅支持 USB 或仅支持蓝牙的打印机无法使用。请参阅[打印机设置](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)。
+B1 Checkin 应用只会打印到与平板电脑位于同一网络的打印机。仅支持 USB 或仅支持蓝牙的打印机无法使用。请参阅[打印机设置](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels)。
 :::
 
 ## 第 6 步：进行测试签到 {#step-6-run-a-test-check-in}

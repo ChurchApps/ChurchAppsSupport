@@ -17,7 +17,7 @@ B1 Admin sjekker planene dine automatisk for problemer før søndag — ubesatte
 - Opprett en [gudstjenesteplan](./plans.md) og tilordne frivillige til posisjoner
 - Legg til [gudstjenestetider](./plans.md) på planen, slik at konfliktdeteksjon kan se etter overlapp
 - Kontroller at de frivillige har [B1-appen installert](../../b1-church/getting-started/installing-pwa.md) for å motta push-varsler
-- For å sende varsler må du kunne redigere planen: enten har rollen din tillatelsen **Plans** > **Edit** (se [Roller og tillatelser](../settings/roles-permissions.md)), eller du er medlem av tjenesteteamet planen tilhører
+- For å sende varsler må du kunne redigere planen: enten har rollen din tillatelsen **Plans** > **Edit** (se [Roller og tillatelser](../settings/roles-permissions.md)), eller du er leder for tjenesteområdet planen tilhører
 
 </div>
 

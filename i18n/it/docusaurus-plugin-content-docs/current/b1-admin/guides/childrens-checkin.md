@@ -88,11 +88,11 @@ Ti serve un tablet per il chiosco e, facoltativamente, una stampante di etichett
 
 Come minimo:
 - **Un tablet iPad, Android o Amazon Fire** -- vedi [tablet consigliati](../attendance/check-in.md#recommended-hardware)
-- **Una stampante di etichette collegata alla rete** — un modello Brother QL come la QL-1110NWB, oppure una stampante di etichette di rete Zebra
-- **Etichette** — Brother DK-1201 (1.1" x 3.5") per una stampante Brother, oppure etichette 1.1" x 3.5" per una Zebra
+- **Una stampante per etichette collegata alla rete** — un modello Brother QL come la QL-1110NWB, oppure una stampante di etichette di rete Zebra. Funzionano anche altre stampanti di etichette di rete che comprendono ZPL o TSPL
+- **Etichette** — Brother DK-1201 (1.1" x 3.5") per una stampante Brother, oppure etichette 1.1" x 3.5" per qualsiasi altra stampante di etichette
 
 :::warning
-L'app B1 Checkin stampa solo su stampanti Brother QL e Zebra sulla stessa rete del tablet. Le stampanti solo USB o solo Bluetooth non funzionano. Vedi [Configurazione della stampante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+L'app B1 Checkin stampa solo su stampanti sulla stessa rete del tablet. Le stampanti solo USB o solo Bluetooth non funzionano. Vedi [Configurazione della stampante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Passo 6: esegui una prova di check-in {#step-6-run-a-test-check-in}

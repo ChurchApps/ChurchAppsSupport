@@ -185,12 +185,15 @@ Next.js 要求任何需要在浏览器中可用的环境变量都带有 `NEXT_PU
 
 | 变量 | 说明 | 示例 |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | 选择应用连接的 API 集：`dev`（本地 API 位于 `http://127.0.0.1:8084`）、`staging`，或 `prod`（未设置时的默认值） | `dev` |
+| `EXPO_PUBLIC_STAGE` | 选择应用连接的 API 集：`dev`（本地 API 位于 `http://127.0.0.1:8084`）、`staging`、`selfhost`，或留空以连接正式环境 | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | 仅 `selfhost`：您的 API 基础地址 | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | 仅 `selfhost`：上传文件的基础地址 | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | 仅 `selfhost`：教会 B1App 网站的地址 | `https://church.example.org` |
 
-B1Checkin 仅使用会员（Membership）和考勤（Attendance）API 模块以及内容分发地址；各环境对应的地址在 `src/helpers/EnvironmentHelper.ts` 中设置。
+B1Checkin 仅使用会员（Membership）和考勤（Attendance）API 模块以及内容分发地址；各环境对应的地址在 `src/helpers/EnvironmentHelper.ts` 中设置。在平板电脑上输入的服务器地址（`src/helpers/ServerHelper.ts`）会覆盖该环境的设置。
 
 :::info
-Expo 只会将以 `EXPO_PUBLIC_` 为前缀的变量注入应用包中。修改 `.env` 后，请使用 `yarn start --reset-cache` 重启开发服务器。
+Expo 只会将以 `EXPO_PUBLIC_` 为前缀的变量注入应用包中。修改 `.env` 后，请使用 `yarn start --clear` 重启开发服务器。
 :::
 
 ---

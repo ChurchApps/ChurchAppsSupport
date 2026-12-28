@@ -37,7 +37,7 @@ Los miembros se agrupan bajo encabezados de letras (A, B, C, y así sucesivament
 
 ## Ver por hogar {#browsing-by-household}
 
-Use el interruptor **People** / **Households** para listar familias en lugar de personas individuales. Un hogar se muestra con los nombres de sus miembros, como "Clark, Donald & Carol", y el cuadro de búsqueda lo encuentra por el nombre de cualquier miembro. Toque uno para ver su dirección y sus miembros, con enlaces para llamarlos o escribirles. Solo se incluyen las personas que su iglesia incluye en el directorio. Su iglesia elige qué lista se abre primero.
+Use el interruptor **People** / **Households** para listar familias en lugar de personas individuales. Un hogar se muestra con los nombres de sus miembros, como "Clark, Donald & Carol", y el cuadro de búsqueda lo encuentra por el nombre de cualquier miembro. Toque uno para ver su dirección y sus miembros, con enlaces para llamarlos o escribirles. Los miembros aparecen primero el jefe de familia y el cónyuge, luego los hijos del mayor al menor, y después cualquier otra persona. Solo se incluyen las personas que su iglesia incluye en el directorio. Su iglesia elige qué lista se abre primero.
 
 ## Ver el perfil de un miembro {#viewing-a-member-profile}
 

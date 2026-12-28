@@ -21,17 +21,21 @@ Basispfad: `/messaging/conversations`
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | Lädt Unterhaltungen anhand kommagetrennter IDs mit erster und letzter Nachricht |
 | GET | `/messages/:contentType/:contentId` | JWT | — | Lädt Unterhaltungen für einen Inhalt mit paginierten Nachrichten (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | Ruft Beitrags-Unterhaltungen für die Gruppen des aktuellen Benutzers ab |
+| GET | `/posts` | JWT | — | Ruft Beitrags-Unterhaltungen für die Gruppen des aktuellen Benutzers ab. Private Nachrichten-Threads werden nie einbezogen |
 | GET | `/posts/group/:groupId` | JWT | — | Ruft Beitrags-Unterhaltungen für eine bestimmte Gruppe ab |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Neueste Notizen aller Datensätze für die Seite Notizen im B1 Admin. `section` ist `people`, `groups`, `events` oder `workflows` (sonst 400); `limit` ist standardmäßig 25 (maximal 100); `before` ist der Cursor der vorherigen Seite. Jede Notiz besteht weiterhin die Regel ihres eigenen Typs (Berechtigung Personen bearbeiten / vertrauliche Notizen, Leiter der Gruppe, Veranstaltungsbetrachter, Betrachter von Workflow-Karten), sodass Aufrufer nur Notizen sehen, die sie öffnen dürften. Der Notiztext wird auf 300 Zeichen gekürzt |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | Nachrichtenanzahl für Diskussionen zu Veranstaltungsanfragen: eine Zeile `{ eventId, postCount }` pro Anfrage mit einem Verlauf. Bis zu 200 kommagetrennte Veranstaltungs-IDs. Kalendermitarbeitende (Content Edit oder Calendars Admin) erhalten jede ID; alle anderen nur die Anfragen, die sie selbst gestellt haben |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Ruft die aktuelle Unterhaltung für einen Inhalt ab oder erstellt sie (entschlüsselt contentId automatisch) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | Lädt Unterhaltungen nach Inhaltstyp und ID |
 | GET | `/:churchId/:id` | Public | — | Lädt eine einzelne Unterhaltung nach ID |
-| POST | `/` | JWT | — | Erstellt oder aktualisiert Unterhaltungen (Stapel) |
-| POST | `/start` | JWT | — | Startet eine neue Unterhaltung mit einer ersten Kommentarnachricht |
+| POST | `/` | JWT | — | Erstellt oder aktualisiert Unterhaltungen (Stapel). Um eine mit einer `groupId` zu starten, muss der Aufrufer dieser Gruppe angehören oder `content.edit` haben |
+| POST | `/start` | JWT | — | Startet eine neue Unterhaltung mit einer ersten Kommentarnachricht. Dieselben Regeln wie bei `POST /` |
 | POST | `/ensure` | JWT | — | Holt oder erstellt den öffentlichen Live-Stream-Chatraum für die Gemeinde des Aufrufers. Body: `{ contentType, contentId }`, wobei `contentType` `streamingLive` sein muss. Gibt die aktuelle Unterhaltung für diese `contentId` zurück und erstellt sie (öffentlich, anonyme Beiträge erlaubt), falls keine existiert. `401` ohne angemeldeten Benutzer, bei einem anderen `contentType` oder wenn `contentId` fehlt |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | Löscht eine Unterhaltung |
+
+### Zugriffskontrolle für private Nachrichten {#private-message-access-control}
+
+Unterhaltungen mit `contentType: "privateMessage"` können nur von den beiden Personen in ihnen gelesen werden, und nur diese beiden können dort posten. Keine Berechtigung gewährt Zugriff, auch nicht `content.edit`: Mitarbeitende können eine private Nachricht oder ihren Thread über keine Route auf dieser Seite lesen, bearbeiten oder löschen. Solche Aufrufe erhalten `401`, und Routen, die Listen zurückgeben, lassen private Threads aus. `GET /current/:churchId/privateMessage/:contentId` gibt immer `401` zurück; öffnen Sie einen Thread stattdessen über seine Unterhaltungs-ID.
 
 ### Zugriffskontrolle für Personennotizen {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Basispfad: `/messaging/messages`
 | GET | `/conversation/:conversationId` | JWT | — | Lädt alle Nachrichten einer Unterhaltung |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | Lädt alle Nachrichten einer Unterhaltung (öffentlicher Nachholmechanismus für Live-Chat) |
 | GET | `/:churchId/:id` | Public | — | Lädt eine einzelne Nachricht nach ID |
-| POST | `/` | JWT | — | Speichert Nachrichten (Stapel). Sendet Echtzeit-Updates und löst Benachrichtigungen aus. Das Aktualisieren einer bestehenden Nachricht erfordert, dass man ihr Autor ist oder `content.edit` besitzt; der gespeicherte Autor kann nie neu zugewiesen werden |
+| POST | `/` | JWT | — | Speichert Nachrichten (Stapel). Sendet Echtzeit-Updates und löst Benachrichtigungen aus. Eine neue Nachricht wird immer als angemeldete Person gespeichert, unabhängig davon, welche `personId` gesendet wird. Das Aktualisieren einer bestehenden Nachricht erfordert, dass man ihr Autor ist oder `content.edit` besitzt (bei einer privaten Nachricht nur der Autor); Autor und Unterhaltung können nicht geändert werden. `404`, wenn die Nachricht nicht gefunden wird |
 | POST | `/send` | Public | — | Sendet Nachrichten (Stapel, öffentlich). Sendet Echtzeit-Updates über WebSocket und löst Benachrichtigungen aus |
 | POST | `/setCallout` | JWT | — | (veraltet) Sendet eine Hinweisnachricht in Echtzeit. Kein aktiver Client; der Live-Stream-Chat zeigt Hinweise nicht mehr an |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | Schaltet eine Emoji-Reaktion des aktuellen Benutzers um. Body: `{ emoji }`. Fügt die Reaktion hinzu oder entfernt sie, wenn der Aufrufer mit diesem Emoji bereits reagiert hat, und sendet ein Ereignis `reaction` an die Unterhaltung. Gibt `{ messageId, emoji, added }` zurück. Erlaubt für Gruppenmitglieder in den Feeds ihrer Gruppe (auch in Feeds, in die sie nicht schreiben können), die beiden Personen einer privaten Nachricht, Gastgeber mit `chat.host` im Gastgeber-Chat, alle, die zu dieser Notiz schreiben oder die Workflow-Karte bzw. Aufgabe öffnen können, jeden angemeldeten Gemeindebenutzer in einem öffentlichen Live-Stream-Raum und Mitarbeiter mit `content.edit` überall; sonst `401`. `400` ohne `emoji`; `404`, wenn die Nachricht oder ihre Unterhaltung nicht gefunden wird |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Schaltet eine Emoji-Reaktion des aktuellen Benutzers um. Body: `{ emoji }`. Fügt die Reaktion hinzu oder entfernt sie, wenn der Aufrufer mit diesem Emoji bereits reagiert hat, und sendet ein Ereignis `reaction` an die Unterhaltung. Gibt `{ messageId, emoji, added }` zurück. Erlaubt für Gruppenmitglieder in den Feeds ihrer Gruppe (auch in Feeds, in die sie nicht schreiben können), die beiden Personen einer privaten Nachricht, Gastgeber mit `chat.host` im Gastgeber-Chat, alle, die zu dieser Notiz schreiben oder die Workflow-Karte bzw. Aufgabe öffnen können, jeden angemeldeten Gemeindebenutzer in einem öffentlichen Live-Stream-Raum und Mitarbeiter mit `content.edit` überall außer in privaten Nachrichten; sonst `401`. `400` ohne `emoji`; `404`, wenn die Nachricht oder ihre Unterhaltung nicht gefunden wird |
 | DELETE | `/:id` | JWT | Author or moderator | Löscht eine Nachricht und sendet die Löschung in Echtzeit. `404`, wenn die Nachricht nicht gefunden wird; `401`, wenn der Aufrufer weder Autor ist noch sie moderieren darf. Siehe [Moderation von Nachrichten](#message-moderation) |
 
 ### Moderation von Nachrichten {#message-moderation}
@@ -97,7 +101,7 @@ Basispfad: `/messaging/messages`
 Das Löschen einer Nachricht ist erlaubt für:
 
 - den Autor der Nachricht;
-- Mitarbeiter mit `content.edit` (überall in der Gemeinde);
+- Mitarbeiter mit `content.edit` (überall in der Gemeinde außer in privaten Nachrichten);
 - **Gruppenleiter** bei Unterhaltungen mit `contentType` `group` oder `groupAnnouncement`, deren `contentId` eine Gruppe ist, die sie leiten (`leaderGroupIds` im JWT).
 
 Diskussionen zu Veranstaltungsanfragen (`contentType` `eventRequest`, `contentId` die Veranstaltungs-ID) werden nur von Kalendermitarbeitenden (Content Edit oder Calendars Admin) und der Person gelesen und geschrieben, die die Veranstaltung angefragt hat. Sie sind von den Veranstaltungsnotizen `eventNote` getrennt. Die anfragende Person kann nur ihre eigenen Nachrichten löschen; Kalendermitarbeitende können jede Nachricht im Verlauf löschen.
@@ -164,7 +168,7 @@ Basispfad: `/messaging/notifications`
 | POST | `/create` | JWT | `messaging.admin` | Erstellt Benachrichtigungen für mehrere Personen. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Markiert alle Benachrichtigungen einer Person als gelesen |
 | POST | `/sendTest` | JWT | — | Sendet eine Test-Push-Benachrichtigung. Body: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | Erstellt eine Benachrichtigung für eine Person in der Gemeinde des Aufrufers. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Eine `churchId` im Body wird nicht gelesen |
+| POST | `/ping` | JWT | `messaging.admin` | Erstellt eine Benachrichtigung für eine Person in der Gemeinde des Aufrufers. Body: `{ personId, contentType, contentId, message }`. Der Aufrufer wird als die Person vermerkt, die sie ausgelöst hat. Eine `churchId` oder `triggeredByPersonId` im Body wird nicht gelesen |
 | DELETE | `/my` | JWT | — | Löscht alle Benachrichtigungen des aktuellen Benutzers. Die verborgenen Einträge, die ungelesene private Nachrichten verfolgen, bleiben erhalten |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Löscht eine Benachrichtigung |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Zählt, wie viele Mitglieder einer Gruppe ein Push erreichen würde |
@@ -311,7 +315,7 @@ Browser-Push-Abonnements (W3C Web Push mit VAPID-Schlüsseln). Ein Abonnement wi
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: der öffentliche VAPID-Schlüssel des Servers (`""`, wenn keiner gesetzt ist) und ob Web Push eingerichtet ist, das heißt, beide VAPID-Schlüssel sind vorhanden |
-| POST | `/subscribe` | JWT | — | Speichert das Browser-Abonnement des aktuellen Benutzers. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` muss eine `https`-URL sein, und `appName` ist standardmäßig `B1AppPwa`. Aktualisiert das Gerät der Gemeinde, das dieses Abonnement oder diesen Endpunkt bereits hält (sonst wird eines angelegt), verknüpft es mit dem Aufrufer und entfernt die übrigen Gerätezeilen der Gemeinde für denselben Endpunkt. Gibt `{ success: true, id }` zurück; ein ungültiger Body ergibt `200` mit `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | Speichert das Browser-Abonnement des aktuellen Benutzers. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` muss eine `https`-URL auf einem öffentlichen Host sein, und `appName` ist standardmäßig `B1AppPwa`. Aktualisiert das Gerät der Gemeinde, das dieses Abonnement oder diesen Endpunkt bereits hält (sonst wird eines angelegt), verknüpft es mit dem Aufrufer und entfernt die übrigen Gerätezeilen der Gemeinde für denselben Endpunkt. Gibt `{ success: true, id }` zurück; ein ungültiger Body ergibt `200` mit `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | Löscht jede Gerätezeile mit einem Abonnement-Endpunkt, in jeder Gemeinde. Body: `{ endpoint }`, eine `https`-URL mit mindestens 40 Zeichen (sonst `{ success: false }`). Keine Anmeldung nötig; die Kenntnis der Endpunkt-URL ist die einzige Prüfung. Gibt `{ success: true }` zurück |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Löscht ein Abonnement anhand seiner Geräte-ID. Gibt `{ success: true }` zurück. `401`, wenn das Gerät nicht dem Aufrufer gehört oder nicht existiert |
 
@@ -319,14 +323,19 @@ Browser-Push-Abonnements (W3C Web Push mit VAPID-Schlüsseln). Ein Abonnement wi
 
 Basispfad: `/messaging/texting`
 
-Verwaltet SMS-Texting-Anbieter, den Versand von Gruppennachrichten per SMS und die Zustellverfolgung.
+Verwaltet SMS- und WhatsApp-Texting-Anbieter, den Versand von Gruppennachrichten und die Zustellverfolgung.
 
 | Methode | Pfad | Auth | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | Lädt die Texting-Anbieter der Gemeinde (Zugangsdaten sind maskiert) |
-| GET | `/status` | JWT | — | `{ enabled }` -- ob die Gemeinde einen aktivierten Texting-Anbieter hat. Jeder angemeldete Benutzer der Gemeinde; dient dazu, **Text**-Optionen nur anzuzeigen, wenn SMS versendet werden können |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- die eingehende Webhook-URL (STOP) der Gemeinde, die beim Anbieter eingetragen wird |
-| POST | `/inbound/:churchId/:token` | Public | — | Webhook für eingehende Nachrichten des Anbieters. `token` ist ein HMAC der Gemeinde-ID (`401`, wenn er nicht übereinstimmt). Eine Antwort, die genau einem Stopp-Wort entspricht (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), markiert jede Person mit dieser Mobilnummer als `smsOptedOut` und schaltet ihr `allowSms` aus; gibt `{ optedOut: <count> }` zurück. Eine Antwort `START` oder `UNSTOP` hebt `smsOptedOut` für diese Personen auf und gibt `{ optedIn: <count> }` zurück; `allowSms` wird dabei nicht wieder eingeschaltet. Jede andere Antwort gibt `{ optedOut: 0 }` zurück |
+| GET | `/status` | JWT | — | `{ enabled, channel }` -- ob die Gemeinde einen aktivierten Texting-Anbieter hat und ob ihre Texte als `sms` oder `whatsapp` versendet werden. Jeder angemeldete Benutzer der Gemeinde; dient dazu, **Text**-Optionen nur anzuzeigen, wenn SMS versendet werden können |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` -- die eingehende Webhook-URL (STOP) der Gemeinde, die beim Anbieter eingetragen wird, und das Verify-Token, das Meta bei WhatsApp verlangt |
+| GET | `/inbound/:churchId/:token` | Public | — | Metas Webhook-Prüfung für WhatsApp. Gibt `hub.challenge` als Klartext zurück, wenn das Pfad-Token und `hub.verify_token` beide zur Gemeinde passen, andernfalls `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | Webhook für eingehende Nachrichten des Anbieters. `token` ist ein HMAC der Gemeinde-ID (`401`, wenn er nicht übereinstimmt). Eine Antwort, die genau einem Stopp-Wort entspricht (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`), markiert jede Person mit dieser Mobilnummer als `smsOptedOut` und schaltet ihr `allowSms` aus; gibt `{ optedOut: <count> }` zurück. Eine Antwort `START` oder `UNSTOP` hebt `smsOptedOut` für diese Personen auf und gibt `{ optedIn: <count> }` zurück; `allowSms` wird dabei nicht wieder eingeschaltet. Jede andere Antwort gibt `{ optedOut: 0 }` zurück. Ein WhatsApp-Webhook (`object: "whatsapp_business_account"`) kann mehrere Antworten und Zustellfehler auf einmal enthalten und gibt `{ optedOut, optedIn, failed }` zurück |
+| GET | `/whatsapp/number` | JWT | `texting.send` | Die WhatsApp-Nummer der Gemeinde, so wie Meta sie meldet: `{ displayNumber, verifiedName, status }`, wobei `status` `CONNECTED` ist, sobald sie registriert ist. `{ error: "number_unavailable" }`, wenn Meta nicht erreicht werden kann. `400`, wenn der Anbieter der Gemeinde nicht WhatsApp ist |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | Registriert die Nummer bei Meta, damit sie senden kann. Body: `{ pin }` (6 Ziffern; wird nicht gespeichert). Gibt `{ success: true }` zurück oder `400` mit der Meldung von Meta. Nicht automatisch wiederholen: Meta erlaubt 10 Versuche in 72 Stunden |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | Die WhatsApp-Vorlagen der Gemeinde: `{ templates, starters, languages }`. `starters` sind die allgemeinen Vorlagen, die B1 einreichen kann. Wenn Meta nicht erreicht werden kann, ist `templates` leer und `error` lautet `templates_unavailable`. `400`, wenn der Anbieter der Gemeinde nicht WhatsApp ist |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | Eine allgemeine Vorlage bei Meta zur Prüfung einreichen und die App für die Webhooks des Kontos anmelden. Body: `{ starter, language }`, wobei `starter` `notice` oder `announcement` ist und `language` `en`, `fr`, `pt_PT` oder `sw`. Gibt `{ status }` zurück, zusätzlich `webhookError`, wenn die Vorlage angenommen, aber die Anmeldung fehlgeschlagen ist. `400` mit der Meldung von Meta, wenn die Vorlage abgelehnt wird |
 | GET | `/credits` | JWT | — | Status des Textnachrichten-Guthabens der Gemeinde. Ohne aktivierten Texting-Anbieter: `{ configured: false, supported: false }`. Ein anderer Anbieter als MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` plus die Guthabenfelder, die dieser Dienst meldet, oder `hasCredits: false, error: "unavailable"`, wenn der Stand nicht abgerufen werden kann. Nur lesend; es werden keine Guthaben verbraucht |
 | GET | `/preview/:groupId` | JWT | `texting.send` | Zeigt Empfänger für eine Gruppen-SMS in der Vorschau (Anzahl berechtigter, abgemeldeter und Personen ohne Telefonnummer) |
 | POST | `/preview` | JWT | `texting.send` | Zeigt Empfänger für eine Nachricht an bestimmte Personen in der Vorschau. Body: `{ personIds }`. Liefert nur Zählungen: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Personen mit derselben Mobilnummer zählen einmal zu `eligibleCount`. Es wird nichts gesendet |

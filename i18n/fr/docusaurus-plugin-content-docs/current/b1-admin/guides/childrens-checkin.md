@@ -88,11 +88,11 @@ Vous avez besoin d'une tablette pour la borne et, facultativement, d'une imprima
 
 Au minimum :
 - **Une tablette iPad, Android ou Amazon Fire** -- voir les [tablettes recommandées](../attendance/check-in.md#recommended-hardware)
-- **Une imprimante d'étiquettes connectée à votre réseau** -- un modèle Brother QL, comme la QL-1110NWB, ou une imprimante d'étiquettes réseau Zebra
-- **Étiquettes** -- Brother DK-1201 (1,1 po x 3,5 po) pour une imprimante Brother, ou étiquettes de 1,1 po x 3,5 po pour une Zebra
+- **Une imprimante d'étiquettes connectée à votre réseau** — un modèle Brother QL, comme la QL-1110NWB, ou une imprimante d'étiquettes réseau Zebra. D'autres imprimantes d'étiquettes réseau qui comprennent ZPL ou TSPL fonctionnent aussi
+- **Étiquettes** — Brother DK-1201 (1,1 po x 3,5 po) pour une imprimante Brother, ou étiquettes de 1,1 po x 3,5 po pour toute autre imprimante d'étiquettes
 
 :::warning
-L'application B1 Checkin n'imprime que sur les imprimantes Brother QL et Zebra situées sur le même réseau que la tablette. Les imprimantes qui ne se connectent que par USB ou par Bluetooth ne fonctionneront pas. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+L'application B1 Checkin n'imprime que sur les imprimantes situées sur le même réseau que la tablette. Les imprimantes qui ne se connectent que par USB ou par Bluetooth ne fonctionneront pas. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Étape 6 : Effectuer un enregistrement test {#step-6-run-a-test-check-in}

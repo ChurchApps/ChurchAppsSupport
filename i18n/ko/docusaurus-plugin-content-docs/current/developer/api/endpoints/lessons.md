@@ -358,8 +358,8 @@ GET https://api.lessons.church/lessons/public/tree
 | GET | `/:id` | JWT | Lessons.Edit | ID로 교회의 변형 하나 가져오기 |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | 콘텐츠 항목 하나의 모든 리소스에 대한 교회의 변형을 `name` 순으로 |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | 리소스의 교회 변형을 `name` 순으로 |
-| GET | `/createWebms` | JWT | Lessons.Edit | 유지 관리. MP4 변형이 있고 아직 `WEBM` 변형이 없는, 모든 교회의 모든 리소스에 대해 WEBM 트랜스코드를 시작. `{}`를 반환 |
-| POST | `/` | JWT | Lessons.Edit | 변형 생성 또는 업데이트(배치). 각 항목: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. `resourceId`가 교회의 것이 아니면 404. 번들을 zip 대상으로 표시하며, 리소스에 MP4가 있고 `WEBM` 변형이 없으면 WEBM 트랜스코드를 시작 |
+| GET | `/createWebms` | JWT | Lessons.Edit | 유지 관리. 현재는 아무 작업도 하지 않습니다. 이 기능이 사용하던 AWS 트랜스코딩 서비스가 2025년 11월 13일에 종료되어, 새 WEBM 사본은 만들어지지 않으며 동영상은 MP4로 재생됩니다. `{}`를 반환 |
+| POST | `/` | JWT | Lessons.Edit | 변형 생성 또는 업데이트(배치). 각 항목: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. `resourceId`가 교회의 것이 아니면 404. 번들을 zip 대상으로 표시함 |
 | DELETE | `/:id` | JWT | Lessons.Edit | 변형과 그 저장된 파일을 삭제하고, 번들을 zip 대상으로 표시. `{}`를 반환 |
 
 ## 자산

@@ -13,7 +13,7 @@ Pinamamahalaan ng Doing module ang pagpaplano ng serbisyo, pag-iskedyul ng bolun
 
 **Batayang path:** `/doing`
 
-Sa column na Permission, nangangahulugan ang **Ministry edit** na may Plans.Edit ang tumatawag o miyembro siya ng ministry (ang grupong kinabibilangan ng plan o plan type), at nangangahulugan ang **Plan edit** na ganoon ding pagsusuri laban sa ministry na nagmamay-ari ng plan. Ang tumatawag na hindi pumasa sa nakalistang pagsusuri ay makakakuha ng 401.
+Sa column na Permission, nangangahulugan ang **Ministry edit** na may Plans.Edit ang tumatawag o siya ay leader ng ministry (ang grupong kinabibilangan ng plan o plan type, may tag na `ministry`), at nangangahulugan ang **Plan edit** na ganoon ding pagsusuri laban sa ministry na nagmamay-ari ng plan. Ang tumatawag na hindi pumasa sa nakalistang pagsusuri ay makakakuha ng 401.
 
 ## Plans
 
@@ -73,7 +73,7 @@ Batayang path: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Kunin ang plan type ayon sa ID |
 | GET | `/ids?ids=` | JWT | — | Kunin ang maraming plan type ayon sa mga ID na pinaghihiwalay ng kuwit |
 | GET | `/ministryId/:ministryId` | JWT | — | Kunin ang mga plan type para sa isang ministry |
-| POST | `/` | JWT | Ministry edit | Gumawa o mag-update ng mga plan type |
+| POST | `/` | JWT | Ministry edit | Gumawa o mag-update ng mga plan type. Ang paglipat ng plan type sa ibang ministry ay nangangailangan ng Ministry edit sa pareho |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | I-save ang lesson trim ng plan type: ang mga bahagi ng isang lesson na pinanatili ng isang na-customize na plan sa order of service nito, muling ina-apply sa mga lesson na naka-iskedyul sa plan type na ito. Body: `{ fromPlanId, applyUpcoming?, preview? }`. Dapat na lesson-linked na plan ng plan type na ito ang `fromPlanId` na may pa ring lesson item sa order of service (400 kung hindi). Kapag `preview: true`, walang sine-save at ang resulta ay `{ keep, upcoming: [{ planId, name, serviceDate }] }`, ang mga paparating na lesson na aaplayan ng trim. Kung hindi, nagbabalik ng `{ keep, applied }`; ang `applyUpcoming: true` ay muling nagta-trim sa mga paparating na lesson na iyon, pinapalitan ang kanilang order of service, at inililista ang mga ito sa `applied` bilang `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Burahin ang naka-save na lesson trim ng plan type |
 | DELETE | `/:id` | JWT | Ministry edit | Burahin ang plan type |
@@ -289,7 +289,7 @@ Ang workflow na may `workflowType` na `assignmentConfirmation` ay isang serving 
 | GET | `/templates` | JWT | Tasks.Admin | Mga starter template para sa mga bagong workflow: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Gumawa o mag-update ng mga workflow (batch). Mga field: `name`, `categoryId`, `active`, `sort`, `workflowType`. Dapat walang laman o `assignmentConfirmation` ang `workflowType`, at hindi ito mababago kapag umiiral na ang workflow (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Gumawa ng workflow mula sa starter template, kasama ang mga hakbang, step action, at route ng template. Body: `{ templateKey, name? }`. 404 para sa hindi kilalang key. Nagpapadala ng text ang template na `assignmentConfirmation`, kaya kailangan din nito ang Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Kopyahin ang workflow, na pinangalanan batay sa orihinal na may dagdag na `(copy)`, kasama ang mga hakbang at step action nito. Ang step route at ang mga kondisyon nito ay kinokopya lamang para sa serving confirmation workflow; hindi kailanman kinokopya ang mga trigger at card. Nagbabalik ng bagong workflow; 404 kung hindi nahanap ang pinagmulan |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Kopyahin ang workflow, na pinangalanan batay sa orihinal na may dagdag na `(copy)`, kasama ang mga hakbang at step action nito. Ang step route at ang mga kondisyon nito ay kinokopya lamang para sa serving confirmation workflow; hindi kailanman kinokopya ang mga trigger at card. Nagbabalik ng bagong workflow; 404 kung hindi nahanap ang pinagmulan, at 401 kapag kulang sa permiso ang tumatawag para sa isa sa mga [step action](#workflow-step-actions) nito |
 | DELETE | `/:id` | JWT | Tasks.Admin | Burahin ang workflow kasama ang mga trigger, hakbang, step action, at step route nito. Ang mga bukas nitong card ay isinasara, hindi binubura |
 
 ## Workflow Categories
@@ -369,7 +369,7 @@ Ang execution ay `{ id, triggerId, workflowId, subjectType, subjectId, subjectLa
 | GET | `/:id/executions` | JWT | Tasks.View | Ang 100 pinakabagong execution ng isang trigger, pinakabago muna |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | Ang 200 pinakabagong execution ng isang workflow, pinakabago muna |
 | GET | `/check` | Internal | — | Patakbuhin ngayon ang bawat aktibong `schedule` trigger, para sa lahat ng simbahan. Isang server-to-server na fallback para sa scheduled timer, binabantayan ng internal API key header (401 kung wala ito). Nagbabalik ng `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Gumawa o mag-update ng mga trigger (batch). Kapag nag-save ng `schedule` trigger, gumagawa rin ito ng root conjunction nito (`groupType` na `and`) kung wala pa |
+| POST | `/` | JWT | Tasks.Admin | Gumawa o mag-update ng mga trigger (batch). Kapag nagdagdag ng trigger para sa `donation.` o `subscription.` na event, o itinuro ang isa sa ibang workflow, kailangan din ng Donations.View (401 kung wala nito). Kapag nag-save ng `schedule` trigger, gumagawa rin ito ng root conjunction nito (`groupType` na `and`) kung wala pa |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Ilapat ang trigger sa lahat ng tumutugma rito ngayon. Pinapatakbo ng `schedule` trigger ang mga kondisyon nito gamit ang karaniwang once-per-period at once-per-person na patakaran. Sinusuportahan ang `event` trigger para sa `person.created` at `person.updated` (lahat ng tumutugma sa mga kondisyon nito) at para sa `group.member.added` at `list.member.added` (kasalukuyang miyembro ng grupo o listahang pinangalanan sa mga kondisyon nito), nilalaktawan ang sinumang nagkaroon na ng card sa workflow kailanman. Nagbabalik ng `{ created, skipped }`; 400 na may `{ error }` para sa anumang iba pang uri ng event o kulang na kondisyon ng grupo o listahan; 404 kung hindi nahanap |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | I-deactivate ang trigger at i-pause ang mga pending nitong execution. Nagbabalik ng trigger; 404 kung hindi nahanap |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | I-reactivate ang trigger at ibalik sa pending ang mga naka-pause nitong execution, agad na dapat tumakbo. Nagbabalik ng trigger; 404 kung hindi nahanap |

@@ -27,7 +27,7 @@ All konfigurasjon av menighetens giving ligger i én seksjon under **Settings**.
 
 ### Leverandør
 
-Hvilket selskap som behandler de nettbaserte gavene dine: **None**, **Stripe**, **Kingdom Funding** eller **Paystack**. **PayPal** vises bare hvis menigheten din allerede var koblet til den; den tilbys ikke for nye oppsett. Når du velger en leverandør, vises leverandørens oppsettsetning med en lenke til dashbordet og feltene nedenfor.
+Hvilket selskap som behandler de nettbaserte gavene dine: **None**, **Stripe**, **Kingdom Funding**, **Paystack** eller **PawaPay** (mobilpenger). **PayPal** vises bare hvis menigheten din allerede var koblet til den; den tilbys ikke for nye oppsett. Når du velger en leverandør, vises leverandørens oppsettsetning med en lenke til dashbordet og feltene nedenfor.
 
 Velg **None** for å slå av nettbasert giving. B1 fjerner den lagrede betalingsløsningen (inkludert nøklene), og giveskjemaet på nettsiden slutter å ta imot gaver. Registrerte gaver påvirkes ikke, og du kan fortsatt velge en **Currency** for gavene du skriver inn for hånd.
 
@@ -40,11 +40,12 @@ Feltene avhenger av leverandøren:
 | Stripe | **Public Key**, **Secret Key** |
 | Kingdom Funding | **Tokenization Key**, **Source Key**, **Webhook Key** |
 | Paystack | **Public Key**, **Secret Key** |
+| PawaPay | **Mode** (**Live** eller **Test (sandbox)**), **API Token** |
 | PayPal (eksisterende menigheter) | **Client ID**, **Client Secret** |
 
 Hemmelige felt vises aldri igjen etter lagring; de vises som `********`. La et hemmelig felt stå tomt for å beholde den lagrede verdien, eller lim inn en ny nøkkel for å erstatte den. Første gang du velger en leverandør, og hver gang du bytter fra én leverandør til en annen, er den hemmelige nøkkelen påkrevd, og B1 nekter å lagre med meldingen «Please enter the secret/private key for this provider before saving.»
 
-For Kingdom Funding og Paystack vises en **webhook-URL** under leverandørsetningen, med en kopieringsknapp; lim den inn i leverandørens dashbord, slik at B1 får vite om fullførte og gjentakende betalinger. Hvis **Webhook Key** for Kingdom Funding mangler, viser en advarsel at betalingsoppdateringer blir avvist: skriv inn nøkkelen og lagre, og bruk deretter **Import Missing Gifts** for å hente inn alt B1 ikke ble informert om. Stripe krever ikke noe manuelt webhook-trinn: B1 registrerer sin egen webhook hos Stripe når du lagrer, og det er også grunnen til at ny lagring oppdaterer hvilke hendelser Stripe sender (se [Mislykkede gaver](failed-gifts.md)).
+For Kingdom Funding, Paystack og PawaPay vises en **webhook-URL** under leverandørsetningen, med en kopieringsknapp; lim den inn i leverandørens dashbord, slik at B1 får vite om fullførte og gjentakende betalinger. Hvis **Webhook Key** for Kingdom Funding mangler, viser en advarsel at betalingsoppdateringer blir avvist: skriv inn nøkkelen og lagre, og bruk deretter **Import Missing Gifts** for å hente inn alt B1 ikke ble informert om. Stripe krever ikke noe manuelt webhook-trinn: B1 registrerer sin egen webhook hos Stripe når du lagrer, og det er også grunnen til at ny lagring oppdaterer hvilke hendelser Stripe sender (se [Mislykkede gaver](failed-gifts.md)).
 
 ### Bryteren for transaksjonsgebyr {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Disse satsene brukes til å beregne gebyret som vises til givere (og til betalte
 | Stripe, kun USD | **Flat Rate [ ACH ]** (prosent), **Hard limit [ ACH ]** (beløp) | 0.8 og 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 og 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 og 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Tom (ingen avgift tilbys før du legger inn satsene dine) |
 | Kingdom Funding, bankgaver | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Tomt (bankgaver bruker kortsatsene til Kingdom Funding) |
 
 Kortgebyret beregnes slik at menigheten din får hele gaven etter at behandleren har tatt sin andel: `(gift + flat rate) / (1 − percent) − gift`. For en kortgave på 100,00 med 0,30 og 2,9 % blir giveren bedt om 3,30. ACH-gebyret for Stripe beregnes på samme måte ut fra ACH-prosenten (uten fast beløp), og begrenses deretter av **Hard limit**: for en bankgave på 100,00 med 0,8 % blir giveren bedt om 0,81. Hvis du har forhandlet frem satser med leverandøren din, legger du dem inn her, slik at beløpet du ber givere om, stemmer med det du faktisk belastes. Hvis du tømmer et felt, settes standardverdien tilbake.

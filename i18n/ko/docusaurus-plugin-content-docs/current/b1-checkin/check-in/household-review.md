@@ -58,7 +58,7 @@ description: "검색 결과에서 사람을 선택한 후 B1 Checkin에서 가�
 [직원 응대 체크인 모드](../getting-started/admin-settings.md#self-service-and-manned-stations)의 스테이션에서는 각 구성원 카드에 **연필 아이콘**이 있습니다([등록된 스테이션](../getting-started/admin-settings.md#registering-a-managed-station)에서는 프로필을 편집할 수 없으므로 연필 아이콘이 없습니다). 자원봉사자는 이를 탭하여 B1 Admin을 열지 않고도 기록을 즉시 바로잡을 수 있습니다.
 
 1. 구성원 카드의 **연필**을 탭합니다. **Edit Profile**(프로필 편집) 창이 그 사람의 현재 정보를 불러옵니다.
-2. **First Name**(이름), **Last Name**(성), **Birth Date**(생년월일, `YYYY-MM-DD` 형식으로 입력), **Mobile Phone**(휴대폰), **Email**(이메일), **Name Tag Notes**(이름표 메모) 중 원하는 것을 바꿉니다.
+2. **First Name**, **Last Name**, **Birth Date**(`YYYY-MM-DD` 형식으로 입력), **Mobile Phone**, **Email**, **Name Tag Notes** 중 원하는 것을 바꿉니다. 실제 날짜가 아니거나 미래인 생년월일은 **Enter a real date as YYYY-MM-DD.**가 표시되며 저장되지 않습니다.
 3. **Save**(저장)를 탭합니다. 이름과 성을 모두 입력하기 전까지 **Save**는 비활성화되어 있습니다. 저장하지 않고 닫으려면 **Cancel**(취소)을 탭하세요.
 
 이 항목들만 바뀌며, 사람 기록의 나머지는 그대로 둡니다. 바로잡은 생년월일은 즉시 [나이 안내](./group-assignment.md#age-and-grade-guidance)와 출력되는 나이에 반영되며, 이름표 메모는 라벨에 출력됩니다. 기록을 불러오거나 저장할 수 없으면 창에 **Couldn't load this person. Please try again.**(이 사람을 불러올 수 없습니다. 다시 시도해 주세요.) 또는 **Couldn't save. Please try again.**(저장할 수 없습니다. 다시 시도해 주세요.)가 표시됩니다.

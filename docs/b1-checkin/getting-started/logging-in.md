@@ -71,9 +71,32 @@ A tablet [registered as a managed station](./admin-settings.md#registering-a-man
 Because the kiosk auto-logs in, you only need to enter credentials once during initial setup. After that, the tablet can be powered on and it will be ready to go.
 :::
 
+## Using Your Own B1 Server {#using-your-own-b1-server}
+
+Skip this section unless your church [runs its own B1 server](../../developer/deployment/docker.md). The app connects to the standard ChurchApps servers unless you change it.
+
+1. On the login screen, tap **Server** under the login card. On a tablet that is already signed in, open [Admin Settings](./admin-settings.md) and tap **Server**.
+2. Type your **Server address**, such as `https://church.example.org/api`. It must be an `https://` address with a certificate the tablet trusts. You can leave off `https://`, and if you type only your site's address, the app also tries it with `/api` on the end.
+3. Tap **Connect**. The app checks that a B1 server answers at that address.
+4. If the tablet was signed in or still has a PIN, a **Change servers?** window warns that *This station will sign out and clear its PIN and waiting lists.* Tap **Change server** to continue.
+5. Sign in with an account on your own server.
+
+The address in use is shown beside **Server** on the login screen. To go back, open the same screen and tap **Use the standard server**.
+
+| Message | What to do |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | The address isn't valid or starts with `http://`. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | Nothing answered. Check the address, the server, and the tablet's Wi-Fi. |
+| **That address answered, but it isn't a B1 server.** | A website answered, but not the B1 API. Include the path to the API, usually `/api`. |
+
+:::info
+- The [guest registration QR code](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) isn't shown on a tablet that uses its own server address, because the app doesn't know the address of your member site. Volunteers can still [add guests](../check-in/adding-guests.md) on the kiosk.
+- If you don't see **Server**, update B1 Church Checkin from the app store.
+:::
+
 ## Admin Settings
 
-Admin Settings are hidden behind the header logo: tap the **church logo seven times** in quick succession and enter the kiosk PIN if one is set. From there you can choose the station mode (Self Check-in, Assisted Check-in, or Checkout), change the service or printer, run station diagnostics, change the PIN, pick the scanner camera, start on the scanner, register the tablet as a managed station, or log out. See [Admin Settings and Kiosk PIN](./admin-settings.md) for every option.
+Admin Settings are hidden behind the header logo: tap the **church logo seven times** in quick succession and enter the kiosk PIN if one is set. From there you can choose the station mode (Self Check-in, Assisted Check-in, or Checkout), change the service or printer, run station diagnostics, change the PIN, pick the scanner camera, start on the scanner, register the tablet as a managed station, change the server, or log out. See [Admin Settings and Kiosk PIN](./admin-settings.md) for every option.
 
 :::warning
 Logging out clears the saved sign-in, church selection, and kiosk PIN. You will need to re-enter your email and password to use the kiosk again. Only log out when you need to switch accounts or reconfigure the kiosk.

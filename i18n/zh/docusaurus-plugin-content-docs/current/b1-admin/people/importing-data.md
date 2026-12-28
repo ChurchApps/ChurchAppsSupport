@@ -37,18 +37,18 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 ## 第 1 步：选择来源
 
-选择您的数据来源。共有八个选项：
+选择您的数据来源，或点击 **Detect format from file**（从文件检测格式），让工具为您推荐一个。
 
-- **B1 Database**：直接从您现有的 B1 教会中提取数据。适用于创建备份或将数据转换为其他格式。使用此选项时必须已登录。
-- **B1 Backup** —— 由 B1 备份导出生成的 `.sqlite` 文件。加载到 **B1 Database** 后，除定期奉献外，会恢复备份中的内容（参见[备份包含的内容](./exporting-data.md#b1-backup-contents)）。若文件已损坏或并非 B1 备份，工具会予以说明，且不会导入任何内容。
+- **B1 Database** ——直接从 B1 教会读取。选择 **Hosted B1** 或 **My own server**（我自己的服务器），登录后点击 **Load this church's data**。参见[在 Hosted B1 与您自己的服务器之间切换](#moving-servers)。
+- **B1 Backup** —— 由 B1 备份导出生成的 `.sqlite` 文件。加载到 **B1 Database** 后，除定期奉献外，会恢复备份中的内容（参见[备份包含的内容](./exporting-data.md#b1-backup-contents)）。若文件已损坏或并非 B1 备份，工具会予以说明，且不会导入任何内容。若想先试用该工具，请使用链接下载示例教会。
+- **Custom CSV / Excel** —— 任何包含人员数据的 CSV 或 Excel 文件。上传后，在导入继续之前，您需要将列映射到 B1 字段。
 - **B1 Import Zip** —— B1 旧格式的 CSV 文件 zip 压缩包。用于恢复在 2026 年 12 月 23 日备份改为单一 `.sqlite` 文件之前制作的导出文件。这些 zip 文件不包含备注、筹款活动、认捐或定期奉献。
-- **Breeze Import Zip**：包含从 Breeze ChMS 导出的文件的 zip 文件。
-- **Planning Center Zip**：从 Planning Center 导出的 zip 或 CSV 文件。
-- **Custom CSV / Excel**：任何包含人员数据的 CSV 或 Excel 文件。上传后，在导入继续之前，您需要将列映射到 B1 字段。
-- **Tithe.ly CSV**：来自 Tithe.ly 的人员或奉献导出文件（接受 CSV 或 Excel 格式）。
-- **CCB / Pushpay CSV**：来自 Church Community Builder 或 Pushpay 的人员或奉献导出 CSV。
+- **Breeze** ——人员、标签（作为小组）、奉献和备注。
+- **Planning Center** ——人员、住户和捐款。
+- **Tithe.ly** ——人员、交易和小组。
+- **CCB / Pushpay**、**Elvanto**、**FellowshipOne**、**Realm**、**Servant Keeper**、**ACS**、**ShelbyNext**、**Subsplash** 和 **TouchPoint** ——人员和奉献。
 
-您可以将文件拖放到上传区域，也可以点击后浏览选择文件。
+您可以将文件拖放到上传区域，也可以点击后浏览选择。对于其他平台，请**同时**选择人员和奉献文件；无需先压缩。如果无法读取某个文件，工具会显示错误，而不是重新开始。
 
 ---
 
@@ -93,7 +93,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 - **Donations**（奉献）：奉献批次、基金、捐赠者和金额。
 - **Forms**（表单）：表单名称和内容类型。
 
-在标签页上方，工具会统计已读取的 **People**、**Households**、**Groups**、**Gifts**、**Attendance** 和 **Forms** 数量，并运行一组检查。绿色框表示没有任何内容阻碍转移；黄色框列出需要注意的检查项（例如，捐赠者不在文件中的奉献），以及可能彼此重复的人员数量。它还会指出包含 B1 不会保存的数据的栏位，因此请保留原始文件。若文件中包含奉献记录，**Giving summary** 会按货币显示总额，方便您与旧系统进行比较。
+在标签页上方，工具会统计已读取的 **People**、**Households**、**Groups**、**Gifts**、**Attendance** 和 **Forms** 数量，并运行一组检查。绿色框表示没有任何内容阻碍转移；黄色框列出需要注意的检查项（例如，捐赠者不在文件中的奉献），以及可能彼此重复的人员数量。有问题的奉献（例如缺少金额，或基金金额之和与奉献总额不符）会按其金额、日期、捐赠者、批次和基金予以列出，方便您查找。若奉献来自 **B1 Database**，请在 B1 Admin 中更正后，从第一步重新开始。它还会指出包含 B1 不会保存的数据的栏位，因此请保留原始文件。若文件中包含奉献记录，**Giving summary** 会按货币显示总额，方便您与旧系统进行比较。
 
 若要在不编辑文件的情况下修复问题，请打开**Review and repair records**。此处的更改仅影响本次转移：
 
@@ -116,7 +116,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 在 **Data to include**（包含的数据）下，取消勾选不希望转移的内容：**People & Households**（人员与住户）、**Groups & Members**（小组与成员）、**Attendance**（考勤）、**Donations**（奉献）或 **Forms & Submissions**（表单与提交内容）。然后在 **Send it to**（发送至）下，选择数据的目标位置：
 
-- **B1 Database** — 直接汇入您教会的 B1 数据库。选择此项后，工具会检查您当前的 B1 记录，并显示提示 **Review changes to**（审查对以下对象的更改）加上您教会的名称（请参阅[与现有人员的匹配审查](#reviewing-matches)），然后显示即将添加的记录的最终数量。点击 **Start Transfer**（开始转移）以确认。
+- **B1 Database** ——直接导入 B1 教会，可用于 Hosted B1 或您自己的服务器。登录后，工具会检查您当前的 B1 记录，并显示 **Review changes to**（审查对以下对象的更改）加上您教会的名称（参见[与现有人员的匹配审查](#reviewing-matches)），然后显示即将添加的记录的最终数量。点击 **Start Transfer**（开始转移）以确认。
 - **B1 Backup** —— 将您的数据（包括照片）下载为一个可日后恢复的 `.sqlite` 文件。该文件未加密，请妥善保管。请参阅[导出数据](./exporting-data.md#full-data-export-from-settings)。
 - **Breeze Export Zip**：将您的数据转换为 Breeze 格式。
 - **Planning Center Zip**：将您的数据转换为 Planning Center 格式。
@@ -136,7 +136,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 **Link all unique name and contact matches** 会关联每位与唯一一位 B1 人员的姓名和联系方式完全匹配的人员。**Reset all** 会将所有人员恢复为 **Keep both**。列表下方的一行文字会汇总将要关联、更新、跳过的人员数量，以及被排除的奉献数量。如果有人员将被合并，请先勾选 **Apply the reviewed profile updates. Back up B1 first.**，然后才能使用 **Start Transfer**。
 
 :::warning
-来源和目标不能是相同的格式。如果二者相同，工具会发出警告，以防止意外重复。
+将教会复制到其自身会使所有内容重复。当数据来自某个 B1 教会时，工具会要求您选择其他服务器或教会作为目标。
 :::
 
 ---
@@ -147,7 +147,7 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 - 校区、礼拜和时间
 - 人员
-- 照片
+- 照片，以及小组、接送和表单的图片
 - 备注
 - 小组和小组成员
 - 奉献、筹款活动与认捐
@@ -174,50 +174,48 @@ B1 Transfer 工具可以轻松地将您现有的数据导入 B1，无论您是�
 
 ---
 
-## 准备 Breeze 导入 Zip
+## 在 Hosted B1 与您自己的服务器之间切换 {#moving-servers}
 
-1. 在 Breeze 中，前往 **Settings**，然后点击左侧边栏中的 **Export**。
-2. 分别导出三个文件：**People**、**Tags** 和 **Contributions**。
-3. 选中这三个文件，右键单击，并将它们压缩为一个 zip 文件。
-   - 在 Mac 上：选中文件，右键单击，然后选择 **Compress**（压缩）。
-   - 在 PC 上：选中文件，右键单击，选择 **Send to**（发送到），然后选择 **Compressed (zipped) folder**（压缩（zip）文件夹）。
-4. 在第 1 步中使用 **Breeze Import Zip** 选项上传该 zip 文件。
+您可以将教会从 Hosted B1 迁移到您自己运行的服务器，也可以反向迁移：
 
-Breeze 导入会自动转移人员、小组（标签）和奉献记录。
+1. 在 **Choose a data source** 下，点击 **B1 Database**，并选择教会目前所在的位置：**Hosted B1** 或 **My own server**。
+2. 若使用您自己的服务器，请输入其 **API address**（通常为您的 B1 网站地址加上 `/api`），然后点击 **Connect**。服务器必须使用 HTTPS。
+3. 使用您在该服务器上的账户登录，然后点击 **Load this church's data**。
+4. 查看预览，然后点击 **Continue to Destination**。
+5. 再次点击 **B1 Database**，选择另一台服务器并在该处登录。该教会必须已存在于该服务器上。
+6. 检查审查内容，然后点击 **Start Transfer**。在完成之前请保持该标签页打开。
 
----
+人员照片以及小组、接送联系人和表单的图片会被复制到新服务器。登录账户、角色、付款设置、已保存的银行卡、网站页面、消息和计划不会被迁移；有定期奉献的捐赠人需要重新设置。
 
-## 准备 Planning Center 导出文件
-
-1. 登录 Planning Center，并打开 **People** 产品。
-2. 在左侧边栏中，点击 **Lists**（列表），并创建一个包含您想要转移的所有人员的列表。（如果您已有包含全体会众的列表，请使用该列表。）
-3. 打开该列表，使用其 **export**（导出）选项，将您的人员下载为 **CSV** 文件。请包含您希望保留的字段：姓名、电子邮件、电话、地址、出生日期、性别和会员状态都会映射到 B1。
-4. 如果 Planning Center 提供了多个文件，请全部选中，右键单击，并将它们压缩为一个 zip 文件。
-   - 在 Mac 上：选中文件，右键单击，然后选择 **Compress**。
-   - 在 PC 上：选中文件，右键单击，选择 **Send to**，然后选择 **Compressed (zipped) folder**。
-5. 在第 1 步中使用 **Planning Center Zip** 选项上传 CSV 或 zip 文件。
-
-上传后，请继续进入预览，并在运行导入之前确认您的人员和家庭信息正确无误。
+如果您从自己的服务器打开该工具，选项将显示为 **This server**、**Hosted B1** 和 **Another server**。
 
 ---
 
-## 准备 Tithe.ly 导出文件
+## 准备其他平台的文件 {#preparing-files-from-other-platforms}
 
-1. 在 Tithe.ly 中，将您的 **People** 数据导出为 CSV 或 Excel 文件。如果您想导入奉献记录，也可以另外导出一个 **Giving** 文件。
-2. 工具会根据列名自动检测该文件包含的是人员数据还是奉献数据。
-3. 在第 1 步中使用 **Tithe.ly CSV** 选项上传该文件。
+将每类数据分别导出为 CSV 或 Excel，然后在第 1 步中一次性选择所有文件。列的顺序可以任意，但须保留标题行和 ID 列。若要导入照片，请添加一个以每位人员的 ID 命名的图片 zip 文件。
 
-:::info
-Tithe.ly 导出文件需要逐个导入。如果您需要分别导入人员和奉献记录，请运行该流程两次。
+| 平台 | 需要导出的内容 |
+|---|---|
+| Breeze | 来自 **Settings** 中导出页面的 **People**、**Tags**、**Contributions** 和 **Notes**。请保留 Breeze 的文件名，因为标签是通过文件名识别的。 |
+| Planning Center | 以 CSV 格式导出人员列表（或全部人员），须包含 **Person ID** 和 **Household** 列。以 CSV 格式导出捐款，须包含捐赠人的 **Person ID**。 |
+| Tithe.ly | 人员，以及包含 name、email、date、amount 和 fund 列的交易记录。 |
+| CCB / Pushpay | 个人以及 **Transaction Detail** 报表，每份均须包含个人和家庭 ID。从 Pushpay Giving 中导出 **Transactions**，并包含付款人姓名和电子邮件。 |
+| Elvanto | 包含 **Member ID** 和家庭列的人员报表，以及 **Reports > Financial** 下的 **Transactions** 报表。捐赠者通过姓名匹配。 |
+| FellowshipOne | 人员使用 **P9400** 报表，奉献使用 **G1050** 报表。 |
+| Realm | 以 **Individual List (.csv)** 形式导出的自定义查询（包含 **Individual Id** 和 **Family Id**），以及 **Detailed Giving** 报表。 |
+| Servant Keeper | 将人员和奉献导出为 Excel，每份均包含 **Individual ID**，人员还须包含 **Family ID**。奉献须保留 **Account Name**、**Pay Type** 和 **Batch Date**。 |
+| ACS | 人员使用 **Advanced Export**（须包含 **Individual ID** 和 **Family ID**），以及 **Gift Detail Listing** 报表。 |
+| ShelbyNext | 使用 **Full** 字段选项的 **Export People to CSV**，以及包含 **User Id** 的奉献导出。 |
+| Subsplash | 来自 **Giving** 的 **Transactions**。捐赠者将从此文件中添加。 |
+| TouchPoint | 人员的标准 Excel 导出（包含 **PeopleId** 和 **FamilyId**），以及捐赠人详情或奉献记录。 |
+| ChurchTrac、Rock RMS、Shelby v5、Church Windows、PowerChurch 及其他 | 人员电子表格，使用 **Custom CSV / Excel**。ChurchTrac 不包含列名，因此请先添加标题行。 |
+
+奉献会按 ID 与人员匹配；若没有 ID，则按姓名和电子邮件匹配。文件中不存在的已命名捐赠人会被添加。失败、作废和已退款的付款会被略过。预览会列出所有被略过的项目。
+
+:::warning
+这些平台允许您选择要导出的列，并且可能随时更改。转移前，请将预览中的人员数量和 **Giving summary** 与旧系统进行比较。
 :::
-
----
-
-## 准备 CCB 或 Pushpay 导出文件
-
-1. 在 Church Community Builder 或 Pushpay 中，将您的 **People** 数据导出为 CSV 文件。您也可以另外导出一个奉献/捐款文件。
-2. 工具会根据列名自动检测该文件包含的是人员数据还是奉献数据。
-3. 在第 1 步中使用 **CCB / Pushpay CSV** 选项上传该文件。
 
 ---
 

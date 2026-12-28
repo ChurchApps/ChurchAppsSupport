@@ -78,6 +78,8 @@ El personal con permiso para enviar mensajes de texto puede activar los **Record
 
 Cada mensaje comienza con el nombre de su iglesia, se mantiene en un solo mensaje de texto y termina con "Responda STOP para darse de baja." Quien responda STOP deja de recibir mensajes de texto de su iglesia. Para que las respuestas STOP lleguen a B1, pegue la **URL del webhook de mensajes entrantes (STOP)** de su [configuración de mensajes de texto](../settings/church-settings.md#texting) en el webhook de mensajes entrantes de su proveedor.
 
+Si su iglesia envía mensajes de texto por [WhatsApp](../settings/whatsapp.md), el canal aparece con la etiqueta **WhatsApp** en la app de B1, y los recordatorios se envían con su plantilla aprobada **Reminder**.
+
 ## Lo que los miembros pueden controlar {#what-members-can-control}
 
 Los recordatorios siempre respetan las [Preferencias de notificación](../../b1-church/getting-started/notification-preferences.md) de cada miembro. Un miembro puede:

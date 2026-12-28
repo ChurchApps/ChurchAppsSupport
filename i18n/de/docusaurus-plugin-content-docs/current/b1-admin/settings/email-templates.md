@@ -72,7 +72,7 @@ Eine Vorlage in der Kategorie **SMS** ist eine reine Textnachricht für SMS stat
 - Sie erscheinen außerdem in der Liste **Aus einer Vorlage starten** der Workflow-Aktion [SMS senden](../serving/workflows.md#sending-a-text).
 - Sie werden aus den Auswahllisten für E-Mail-Vorlagen ausgeschlossen, auch aus der Workflow-Aktion **E-Mail senden**.
 
-Für SMS ist ein verbundener [SMS-Anbieter](./church-settings.md#texting) erforderlich.
+Für SMS ist ein verbundener [SMS-Anbieter](./church-settings.md#texting) erforderlich. Ist Ihr Anbieter WhatsApp, gelten hier nicht die Vorlagen, die Meta genehmigt: Eine Textvorlage wird hier innerhalb Ihrer allgemeinen Ankündigung versendet, in einer Zeile und mit bis zu 900 Zeichen. Siehe [WhatsApp-Nachrichten](./whatsapp.md#sending-messages).
 
 ## Eine Vorschau der Vorlage anzeigen {#previewing-a-template}
 

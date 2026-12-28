@@ -16,7 +16,7 @@ Alles im Bereich Dienst baut auf drei Bausteinen auf. Ein **Dienstbereich** ist 
 
 - Fügen Sie Ihre Ehrenamtlichen dem [Personenverzeichnis](../people/adding-people.md) hinzu
 - Um Dienstbereiche und Teams anzulegen, benötigen Sie die Berechtigung **Gruppen bearbeiten** (siehe [Rollen und Berechtigungen](../settings/roles-permissions.md)); Dienstbereiche und Teams sind im Hintergrund Gruppen
-- Um Planarten anzulegen, benötigen Sie entweder die Berechtigung **Pläne bearbeiten** oder die Mitgliedschaft im Dienstbereich
+- Um Planarten anzulegen, benötigen Sie entweder die Berechtigung **Pläne bearbeiten** oder die Leitung des Dienstbereichs übernehmen
 
 </div>
 
@@ -27,9 +27,9 @@ Alles im Bereich Dienst baut auf drei Bausteinen auf. Ein **Dienstbereich** ist 
 - Ihre Dienstbereiche erscheinen als Reiter oben. Klicken Sie auf einen Reiter, um in diesem Dienstbereich zu arbeiten; sein Name wird zum Seitentitel.
 - Sind Sie Administrator, bestimmt der Umschalter **Meine** / **Alle**, welche Reiter Sie sehen. **Meine** zeigt die Dienstbereiche, denen Sie angehören, sowie jeden Dienstbereich ohne Mitglieder; **Alle** zeigt jeden Dienstbereich. Wählen Sie einen Dienstbereich, dem Sie nicht angehören, und wechseln Sie zurück zu **Meine**, zeigt die Seite: *„Ihre Dienstbereiche sind ausgeblendet, weil Sie kein Mitglied sind. Wählen Sie oben „Alle“, um sie zu sehen.“*
 - Hat Ihre Gemeinde mehr als sechs Dienstbereiche, erscheint ein Feld **Dienstbereich suchen**, mit dem Sie die Reiter nach Namen filtern können.
-- Der gewählte Dienstbereich zeigt drei Karten: **Planarten** und **Dienstteams** nebeneinander sowie **Inhaltsanbieter** darunter.
+- Der gewählte Dienstbereich zeigt drei Karten: **Planarten** und **Dienstteams** nebeneinander sowie **Inhaltsanbieter** darunter. Die Karte **Inhaltsanbieter** wird nur Personen mit der Berechtigung **Pläne bearbeiten** angezeigt.
 
-Mitarbeitende, die keine Administratoren sind, sehen nur die Dienstbereiche, denen sie angehören. Sie können für diese Dienstbereiche auch ohne die Berechtigung **Pläne bearbeiten** Planarten und Pläne anlegen und das Dienstteam verwalten.
+Mitarbeitende, die keine Administratoren sind, sehen nur die Dienstbereiche, denen sie angehören. Leitende eines Dienstbereichs können dafür Planarten und Pläne anlegen und das Dienstteam verwalten, ohne die Berechtigung **Pläne bearbeiten** zu haben. Andere Mitglieder können die Pläne ansehen, aber nicht ändern.
 
 ## Einen Dienstbereich anlegen
 
@@ -43,7 +43,7 @@ Sie werden dem neuen Dienstbereich automatisch als Mitglied hinzugefügt, sodass
 
 Klicken Sie oben auf der Seite Dienst auf **Dienstbereich bearbeiten**, um die Gruppenseite des Dienstbereichs zu öffnen. Ein Dienstbereich ist eine Gruppe mit dem Schlagwort *Dienstbereich*, daher verwalten Sie ihn wie jede andere Gruppe:
 
-- Fügen Sie unter **Mitglieder** die Mitarbeitenden und Ehrenamtlichen hinzu oder entfernen Sie sie (siehe [Gruppenmitglieder](../groups/group-members.md)). Mitglieder eines Dienstbereichs können dessen Pläne in B1 Admin verwalten.
+- Fügen Sie unter **Mitglieder** die Mitarbeitenden und Ehrenamtlichen hinzu oder entfernen Sie sie (siehe [Gruppenmitglieder](../groups/group-members.md)). Mitglieder eines Dienstbereichs können dessen Pläne in B1 Admin ansehen, und seine Leitenden können sie bearbeiten. Personen können sich auf B1.church nicht selbst einem Dienstbereich anschließen, unabhängig von der Einstellung **Enrollment**.
 - Klicken Sie neben einem Mitglied auf den Stern (**Zu Leitung machen**), um es als Leitung zu kennzeichnen. Die Leitenden eines Dienstbereichs werden von B1 benachrichtigt, wenn ein Ehrenamtlicher eine Zuweisung annimmt oder ablehnt, wenn eine geplante Lektion nicht wie erwartet gekürzt werden konnte, und wenn [Warnungen zu fehlender Besetzung](./plans.md#leader-gap-alerts) versendet werden. Ein Schritt [Bestätigung der Dienstzuweisung](./workflows.md#serving-assignment-confirmations) ohne voreingestellte zugewiesene Person greift ebenfalls auf die Leitung des Dienstbereichs zurück.
 - Verwenden Sie die Schaltfläche **Bearbeiten** der Gruppe, um den Dienstbereich umzubenennen oder zu löschen.
 
@@ -110,10 +110,10 @@ Die Karte **Inhaltsanbieter** unten auf der Seite Dienst des Dienstbereichs verb
 | Aufgabe | Benötigt |
 |---|---|
 | Dienstbereich, Team anlegen, eines von beiden umbenennen oder löschen, Mitglieder und Leitende ändern | Berechtigung **Gruppen bearbeiten** |
-| Planart anlegen, bearbeiten oder löschen; Pläne, Positionen, Zuweisungen, Zeiten und die Reihenfolge des Gottesdienstes anlegen und bearbeiten | Berechtigung **Pläne bearbeiten** oder Mitgliedschaft im Dienstbereich des Plans |
+| Planart anlegen, bearbeiten oder löschen; Pläne, Positionen, Zuweisungen, Zeiten und die Reihenfolge des Gottesdienstes anlegen und bearbeiten | Berechtigung **Pläne bearbeiten** oder die Leitung des Dienstbereichs des Plans übernehmen |
 | Sperrtermine einer ehrenamtlich tätigen Person auf der Teamseite erfassen | Berechtigung **Pläne bearbeiten** |
-| Die Bearbeitungswerkzeuge der Übersicht nutzen (aus dem Raster zuweisen, Automatisch planen, Ehrenamtliche per E-Mail oder SMS kontaktieren) | Berechtigung **Pläne bearbeiten** (Mitglieder des Dienstbereichs ohne sie sehen das Raster nur lesend) |
-| Einen Inhaltsanbieter verknüpfen oder die Verknüpfung trennen | Zugriff auf die Seite Dienst des Dienstbereichs |
+| Die Bearbeitungswerkzeuge der Übersicht nutzen (aus dem Raster zuweisen, Automatisch planen, Ehrenamtliche per E-Mail oder SMS kontaktieren) | Berechtigung **Pläne bearbeiten** (Leitende des Dienstbereichs und Mitglieder ohne sie sehen das Raster nur lesend) |
+| Einen Inhaltsanbieter verknüpfen oder die Verknüpfung trennen | Berechtigung **Pläne bearbeiten** |
 
 ## Verwandte Artikel
 

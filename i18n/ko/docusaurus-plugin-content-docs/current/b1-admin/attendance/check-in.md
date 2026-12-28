@@ -17,7 +17,7 @@ B1 Admin은 동반 앱인 **B1 Checkin**을 통해 예배 시 셀프 체크인�
 
 - 캠퍼스, 예배 시간, 그룹은 [출석 설정](setup.md)에서 먼저 구성되어 있어야 합니다.
 - 가족이 함께 체크인할 수 있도록 [세대](../people/adding-people.md#managing-households)가 설정된 [데이터베이스의 사람들](../people/adding-people.md)이 필요합니다.
-- 태블릿이 필요하며, 선택 사항으로 Brother 또는 Zebra 라벨 프린터를 준비할 수 있습니다([권장 하드웨어](#recommended-hardware) 참조).
+- 태블릿이 필요하며, 선택 사항으로 네트워크 라벨 프린터를 준비할 수 있습니다([권장 하드웨어](#recommended-hardware) 참조).
 
 </div>
 
@@ -68,7 +68,7 @@ B1 Checkin 앱은 B1 Admin의 출석 설정과 연결됩니다. 성도가 체크
 - **대화면:** Samsung Galaxy Tab A8 10.5"
 - **저예산:** Amazon Fire HD 10
 
-**프린터** — 체크인은 태블릿과 같은 Wi-Fi 네트워크에 연결된 Brother QL 및 Zebra 라벨 프린터에서 이름표를 출력합니다. 추천하는 Brother 모델은 다음과 같습니다.
+**프린터** — 체크인은 태블릿과 같은 Wi-Fi 네트워크에 연결된 Brother QL 및 Zebra 라벨 프린터에서 이름표를 출력합니다. ZPL 또는 TSPL을 이해하는 다른 네트워크 라벨 프린터와 80mm ESC/POS 영수증 프린터도 [IP 주소를 입력](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address)하면 사용할 수 있습니다. 추천하는 Brother 모델은 다음과 같습니다.
 
 - **최고:** Brother QL-1110NWB (WiFi로 여러 태블릿 지원)
 - **좋음:** Brother QL-810W (WiFi로 여러 태블릿 지원)
@@ -77,7 +77,7 @@ B1 Checkin 앱은 B1 Admin의 출석 설정과 연결됩니다. 성도가 체크
 **라벨:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-B1 Checkin 앱은 Wi-Fi로만 프린터를 찾습니다. Bluetooth와 USB 연결은 사용하지 않으며, Brother QL과 Zebra 이외의 브랜드는 이름표를 출력하지 못합니다. 탐색, 테스트 출력과 진단 로그는 [프린터 설정](../../b1-checkin/getting-started/printer-setup.md)을, 로고, 색상, 대기 화면, 키오스크에 표시되는 언어는 [키오스크 화면](../../b1-checkin/getting-started/kiosk-display.md)을 참고하세요.
+B1 Checkin 앱은 네트워크를 통해서만 출력합니다. Bluetooth와 USB 연결은 사용하지 않습니다. 탐색, 테스트 출력과 진단 로그는 [프린터 설정](../../b1-checkin/getting-started/printer-setup.md)을, 로고, 색상, 대기 화면, 키오스크에 표시되는 언어는 [키오스크 화면](../../b1-checkin/getting-started/kiosk-display.md)을 참고하세요.
 :::
 
 :::info

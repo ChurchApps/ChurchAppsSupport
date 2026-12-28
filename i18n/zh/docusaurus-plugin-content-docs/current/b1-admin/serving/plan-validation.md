@@ -17,7 +17,7 @@ B1 Admin 会在主日到来之前自动检查你的计划是否存在问题，�
 - 创建一份[服事计划](./plans.md)并为岗位分派志愿者
 - 为计划添加[礼拜时间](./plans.md)，以便冲突检测可以检查时间重叠
 - 确保志愿者已[安装 B1 App](../../b1-church/getting-started/installing-pwa.md)，以便接收推送通知
-- 要发送通知，您需要有权编辑该计划：您的角色拥有 **Plans** > **Edit** 权限（参见[角色与权限](../settings/roles-permissions.md)），或您是该计划所属事工的成员
+- 要发送通知，您需要能够编辑该计划：您的角色拥有 **Plans** > **Edit** 权限（参见[角色与权限](../settings/roles-permissions.md)），或您是该计划所属事工的负责人
 
 </div>
 

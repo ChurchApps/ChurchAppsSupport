@@ -1,5 +1,6 @@
 ---
 title: "Configuration de l'imprimante"
+description: "Configurez une imprimante d'étiquettes réseau Brother QL, Zebra ou une autre pour les bornes B1 Checkin : trouvez-la sur votre Wi-Fi ou saisissez son adresse IP, lancez une impression test, lisez le journal de diagnostic et enregistrez la sélection."
 ---
 
 # Configuration de l'imprimante
@@ -20,20 +21,24 @@ B1 Church Checkin peut imprimer des étiquettes nominatives et des bordereaux de
 
 ## Modèles d'imprimantes et étiquettes prises en charge {#supported-printers-and-labels}
 
-Le kiosque imprime sur le réseau local (Wi-Fi) vers deux familles d'imprimantes :
+Le kiosque imprime sur le réseau local (Wi-Fi) vers ces imprimantes :
 
 - Les imprimantes d'étiquettes **Brother QL** avec prise en charge réseau, comme les QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W et QL-580N.
 - Les imprimantes d'étiquettes **Zebra** avec prise en charge réseau.
+- **Autres imprimantes d'étiquettes réseau** qui comprennent le langage ZPL ou TSPL, à 203 ou 300 dpi. La plupart des autres marques utilisent l'un des deux.
+- **Imprimantes de reçus réseau** qui comprennent ESC/POS et utilisent des rouleaux de 80 mm. Chaque étiquette s'imprime en bande sur le rouleau.
+
+L'analyse trouve les imprimantes Brother QL et Zebra. Ajoutez toute autre imprimante en [saisissant son adresse IP](#entering-a-printer-by-ip-address). Le manuel de votre imprimante indique le langage qu'elle comprend et sa résolution (dpi).
 
 Les imprimantes qui ne fonctionnent qu'en USB ou qu'en Bluetooth ne sont pas prises en charge ; l'imprimante doit avoir une adresse IP sur le même réseau que la tablette.
 
 Le modèle d'étiquette par défaut de B1 Checkin est dimensionné pour les étiquettes **1,1" x 3,5"**. Si vous utilisez une imprimante **Brother QL**, vous devez utiliser les étiquettes **Brother DK-1201** (1,1" x 3,5"). Les imprimantes Brother détectent la taille des étiquettes du rouleau physique chargé dans l'imprimante -- si le rouleau ne correspond pas à la taille du modèle, l'imprimante n'imprimera pas. Ne remplacez pas par une taille différente.
 
+Pour une imprimante Zebra ou une autre imprimante d'étiquettes, chargez des étiquettes de 1,1 po x 3,5 po et lancez la calibration des étiquettes propre à l'imprimante avant la première impression, afin qu'elle sache où commence chaque étiquette.
+
 [Étiquettes compatibles Brother DK-1201 -- 12 rouleaux (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
 Les recommandations matérielles figurent dans [Enregistrement : matériel recommandé](../../b1-admin/attendance/check-in.md#recommended-hardware).
-
----
 
 ## Accès aux paramètres de l'imprimante {#accessing-printer-settings}
 
@@ -68,14 +73,24 @@ La tablette et l'imprimante doivent être connectées au même réseau local pou
 
 ## Saisir une imprimante par adresse IP {#entering-a-printer-by-ip-address}
 
-Si l'analyse ne trouve pas votre imprimante (certains réseaux bloquent la découverte des imprimantes), vous pouvez l'ajouter par son adresse IP. Vous trouverez cette adresse sur la feuille de configuration réseau de l'imprimante ou sur son afficheur.
+Si l'analyse ne trouve pas votre imprimante (certains réseaux bloquent la découverte des imprimantes, et l'analyse ne cherche que les modèles Brother QL et Zebra), vous pouvez l'ajouter par son adresse IP. Vous trouverez cette adresse sur la feuille de configuration réseau de l'imprimante ou sur son afficheur.
 
 1. Sous la liste des imprimantes, appuyez sur **Saisir une adresse IP**.
 2. Saisissez l'**adresse IP** de l'imprimante, par exemple `192.168.1.50`.
-3. Sous **Modèle d'imprimante**, appuyez sur votre modèle : Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N, ou Zebra Printer.
+3. Sous **Modèle d'imprimante**, appuyez sur votre modèle :
+   - **Brother** QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W ou QL-580N
+   - **Zebra Printer**
+   - Pour une autre imprimante d'étiquettes, son langage et sa résolution : **ZPL 203 dpi**, **ZPL 300 dpi**, **TSPL 203 dpi** ou **TSPL 300 dpi**
+   - Pour une imprimante de reçus, **ESC/POS 80 mm**
 4. Appuyez sur **Utiliser cette imprimante**. Le bouton reste désactivé tant que l'adresse n'est pas une adresse IP valide.
 
 L'imprimante est ajoutée à la liste et sélectionnée. Lancez une [impression de test](#test-printing), puis appuyez sur **Enregistrer et redémarrer**. Une imprimante saisie de cette façon reste dans la liste à la prochaine ouverture des paramètres de l'imprimante, même si l'analyse ne la trouve pas.
+
+Les imprimantes ajoutées avec un choix ZPL, TSPL ou ESC/POS doivent accepter l'impression réseau brute sur le port 9100, qui est la valeur par défaut habituelle. Si l'étiquette de test sort à la mauvaise taille, essayez l'autre résolution. Si elle imprime des lignes de code ou rien du tout, essayez l'autre langage.
+
+:::info
+Si vous ne voyez pas les choix ZPL, TSPL et ESC/POS, mettez à jour B1 Church Checkin depuis la boutique d'applications.
+:::
 
 :::tip
 Attribuez à l'imprimante une adresse IP réservée (statique) dans votre routeur afin que l'adresse ne change pas et que le kiosque continue d'imprimer.
@@ -96,7 +111,7 @@ Avant d'enregistrer votre sélection, vérifiez que la connexion fonctionne :
 
 Si l'étiquette ne peut pas être envoyée, une fenêtre **Des étiquettes demandent une attention** apparaît. Vérifiez l'imprimante, puis touchez **Réessayer l'impression**, ou touchez **Continuer sans imprimer** pour la fermer.
 
-Si vous appuyez sur **Impression de test** avec **Aucune imprimante** sélectionnée, l'application affiche une alerte **Aucune imprimante sélectionnée**.
+**Impression de test** n'est pas disponible tant que **Aucune imprimante** est sélectionnée.
 
 :::tip
 Exécutez toujours une impression de test après avoir sélectionné une imprimante pour confirmer la connexion avant votre prochain service.
@@ -122,10 +137,10 @@ Une fois un service sélectionné, un petit voyant accompagné d'un bref état s
 | État | Voyant | Signification |
 |---|---|---|
 | **Dernière impression OK** | Vert | La dernière tâche d'étiquettes a été imprimée avec succès. |
-| **Détectée** | Vert | La borne a trouvé l'imprimante sélectionnée sur le réseau. Pendant l'affichage de l'écran de recherche (ou du clavier de codes de sortie sur un poste de sortie), la borne cherche l'imprimante environ une fois par minute. |
+| **Détectée** | Vert | La borne a trouvé l'imprimante sélectionnée sur le réseau. Pendant l'affichage de l'écran de recherche (ou du clavier de codes de sortie sur un poste de sortie), la borne cherche l'imprimante environ une fois par minute. Les imprimantes saisies par adresse IP ne sont pas vérifiées de cette façon. |
 | **Non détectée** | Orange | La dernière vérification réseau n'a pas trouvé l'imprimante à son adresse IP. |
 | **Erreur d'impression** / **Échec de l'analyse** | Rouge | L'imprimante a signalé une erreur, ou la vérification réseau a échoué. |
-| **Configurée** | Orange | Une imprimante est sélectionnée mais n'a pas encore été vérifiée ni utilisée. |
+| **Configurée** | Orange | Une imprimante est sélectionnée mais n'a pas encore été vérifiée ni utilisée. Une imprimante saisie par adresse IP affiche cet état jusqu'à l'impression de sa première étiquette. |
 | **Aucune imprimante** | Orange | **Aucune imprimante** est sélectionnée sur cette tablette. |
 | **Web · pas d'impression** | Orange | La borne fonctionne dans un navigateur web, qui ne peut pas imprimer d'étiquettes. |
 

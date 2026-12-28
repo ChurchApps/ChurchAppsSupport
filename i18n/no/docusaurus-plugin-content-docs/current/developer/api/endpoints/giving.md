@@ -107,7 +107,16 @@ Håndterer den offentlige giveflyten, inkludert belastninger, abonnementer, webh
 | POST | `/captcha-verify` | Public | — | Verifiser reCAPTCHA-token. Body: `{ token, churchId? }`. Et menneskelig svar returnerer `{ response: "human", pass }`, der `pass` er et signert gjestegivepass som gjelder i 10 minutter (og bare for `churchId` når en sendes) |
 | POST | `/register-domain` | Public | — | Registrer et nettstedsdomene hos kirkens Stripe-gateway som betalingsmetodedomene, noe betalinger med lommebok, som Apple Pay, krever på den vertsmaskinen. Body: `{ churchId, domain }`. Domenet må være kirkens eget `b1.church`-underdomene eller et egendefinert domene som tilhører kirken, ellers `400`. Returnerer `{ registered: true, created }`, eller `{ registered: false, reason }` med `reason` `local` (localhost) eller `unsupported`. Et nytt kall for samme kirke og domene innen en time returnerer `{ registered: true, created: false }` uten å kontakte gatewayen. `404` når kirken ikke har en Stripe-gateway; `502` når gateway-kallet mislykkes |
 
-Når API-et kjøres med `CAPTCHA_ENFORCE=true`, må kall fra gjester (ikke innloggede) til `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` og `/giving/paymentmethods/ach-setup-intent-anon` (og gjester med priset `POST /content/registrations/register`-kall) inkludere `captchaPass` i body, ellers returneres 403 `Captcha verification required`. Passet kan gjenbrukes til det utløper, fordi gjestflyten for Stripe gjør to kall (legg til kort, deretter belastning). Kall fra innloggede brukere påvirkes ikke. `CAPTCHA_ENFORCE` er som standard `false`; skjemaene for gjestegivning i `@churchapps/apphelper` sender passet automatisk.
+En innringer som ikke er logget inn, eller hvis innlogging ennå ikke hører til en menighet, er en **gjest** på pengeruter.
+
+Når API-et kjøres med `CAPTCHA_ENFORCE=true`, må kall fra gjester til `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` og `/giving/paymentmethods/ach-setup-intent-anon` (og gjester med priset `POST /content/registrations/register`-kall) inkludere `captchaPass` i body, ellers returneres 403 `Captcha verification required`. Passet kan gjenbrukes til det utløper, fordi gjestflyten for Stripe gjør to kall (legg til kort, deretter belastning). Kall fra innloggede menighetsmedlemmer påvirkes ikke. `CAPTCHA_ENFORCE` er som standard `false`; skjemaene for gjestegivning i `@churchapps/apphelper` sender passet automatisk.
+
+Disse `/giving`-rutene returnerer også `429` etter for mange forsøk i løpet av en time. Innringere med Donations.Edit er unntatt, unntatt på `create-order`. `ach-setup-intent-anon` teller alltid som et gjesteforsøk.
+
+| Innringer | Forsøk per time | Avviste betalinger per time |
+|---|---|---|
+| Gjest | 60 per IP-adresse, og 600 gjesteforsøk for hele menigheten | 15 per IP-adresse |
+| Innlogget medlem | 200 per innlogging | 15 per innlogging |
 
 ### Eksempel: Behandle en gavebelastning
 

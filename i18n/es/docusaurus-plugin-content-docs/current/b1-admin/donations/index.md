@@ -49,7 +49,7 @@ Fuera de la sección Donations, cada registro de persona en **People** tiene una
 
 ## Donaciones en línea
 
-B1 Admin se integra con **Stripe**, **Kingdom Funding** y **Paystack** para aceptar donaciones en línea. Una vez configurado, los miembros pueden dar a través de su sitio B1.church y esas donaciones aparecen automáticamente en sus registros. Consulte [Configuración de donaciones en línea](online-giving-setup.md) para comenzar, y la [Referencia de configuración de donaciones](giving-settings.md) para saber qué hace cada campo en **Settings > Giving**.
+B1 Admin se integra con **Stripe**, **Kingdom Funding**, **Paystack** y **PawaPay** (dinero móvil) para aceptar donaciones en línea. Una vez configurado, los miembros pueden dar a través de su sitio B1.church y esas donaciones aparecen automáticamente en sus registros. Consulte [Configuración de donaciones en línea](online-giving-setup.md) para comenzar, y la [Referencia de configuración de donaciones](giving-settings.md) para saber qué hace cada campo en **Settings > Giving**.
 
 ## Quién puede ver qué {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Si es nuevo en las donaciones de B1 Admin, comience [configurando sus fondos](fu
 - [Administrar fondos](funds.md): configure y administre las categorías de ofrendas
 - [Campañas y promesas](campaigns.md): dé seguimiento a una meta de recaudación y a las promesas de los miembros
 - [Estados de cuenta de donaciones](giving-statements.md): genere los estados fiscales para los donantes
-- [Configuración de donaciones en línea](online-giving-setup.md): conecte Stripe, Kingdom Funding o Paystack
+- [Online Giving Setup](online-giving-setup.md) -- conecte Stripe, Kingdom Funding, Paystack o PawaPay
 - [Referencia de configuración de donaciones](giving-settings.md): cada campo en Settings > Giving
 - [Ofrendas fallidas](failed-gifts.md) -- reintente cargos recurrentes rechazados y dé seguimiento a los donantes
 - [Soporte multimoneda](multi-currency.md): donaciones y totales en más de una moneda

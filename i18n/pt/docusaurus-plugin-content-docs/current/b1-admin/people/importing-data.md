@@ -37,18 +37,18 @@ A ferramenta de transferência guia você por quatro etapas: Origem, Pré-visual
 
 ## Etapa 1 - Escolha a origem
 
-Selecione de onde vêm os seus dados. Há oito opções:
+Selecione de onde vêm os seus dados, ou clique em **Detectar formato do arquivo** e deixe a ferramenta sugerir um.
 
-- **Banco de dados do B1** — Puxa os dados diretamente da sua igreja no B1. Útil para fazer um backup ou converter os seus dados para outro formato. Você precisa estar conectado para usar esta opção.
-- **B1 Backup** -- O arquivo `.sqlite` de uma exportação de backup do B1. Carregá-lo no **Banco de dados do B1** restaura o que o backup contém, exceto ofertas recorrentes (veja [O que o backup contém](./exporting-data.md#b1-backup-contents)). Se o arquivo estiver danificado ou não for um backup do B1, a ferramenta informa isso e nada é importado.
-- **B1 Import Zip** -- Um arquivo zip de CSVs no formato mais antigo do B1. Use-o para restaurar uma exportação feita antes de os backups passarem a ser um único arquivo `.sqlite`, em 23 de dezembro de 2026. Esses zips não têm observações, campanhas, promessas nem ofertas recorrentes.
-- **Arquivo ZIP do Breeze** — Um arquivo zip com arquivos exportados do Breeze ChMS.
-- **Arquivo ZIP do Planning Center** — Um arquivo zip ou CSV exportado do Planning Center.
+- **Banco de dados do B1** — Lê diretamente de uma igreja no B1. Escolha **Hosted B1** ou **Meu próprio servidor**, entre na conta e clique em **Carregar os dados desta igreja**. Veja [Mudando entre o Hosted B1 e o seu próprio servidor](#moving-servers).
+- **B1 Backup** — O arquivo `.sqlite` de uma exportação de backup do B1. Carregá-lo no **Banco de dados do B1** restaura o que o backup contém, exceto ofertas recorrentes (veja [O que o backup contém](./exporting-data.md#b1-backup-contents)). Se o arquivo estiver danificado ou não for um backup do B1, a ferramenta informa isso e nada é importado. Para experimentar a ferramenta antes, use o link para baixar uma igreja de exemplo.
 - **CSV / Excel personalizado** — Qualquer arquivo CSV ou Excel com dados de pessoas. Depois do envio, você mapeará as suas colunas para os campos do B1 antes de a importação prosseguir.
-- **CSV do Tithe.ly** — Um arquivo de exportação de pessoas ou de doações do Tithe.ly (aceita os formatos CSV ou Excel).
-- **CSV do CCB / Pushpay** — Uma exportação CSV de pessoas ou de doações do Church Community Builder ou do Pushpay.
+- **B1 Import Zip** -- Um arquivo zip de CSVs no formato mais antigo do B1. Use-o para restaurar uma exportação feita antes de os backups passarem a ser um único arquivo `.sqlite`, em 23 de dezembro de 2026. Esses zips não têm observações, campanhas, promessas nem ofertas recorrentes.
+- **Breeze** — Pessoas, tags (como grupos), ofertas e anotações.
+- **Planning Center** — Pessoas, núcleos familiares e doações.
+- **Tithe.ly** — Pessoas, transações e grupos.
+- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, **Servant Keeper**, **ACS**, **ShelbyNext**, **Subsplash** e **TouchPoint** — Pessoas e ofertas.
 
-Você pode arrastar e soltar o seu arquivo na área de envio ou clicar para procurá-lo.
+Você pode arrastar e soltar os seus arquivos na área de envio ou clicar para procurá-los. Para as outras plataformas, escolha os arquivos de pessoas e de ofertas **juntos**; não é necessário compactá-los em zip antes. Se um arquivo não puder ser lido, a ferramenta mostra o erro em vez de recomeçar.
 
 ---
 
@@ -93,7 +93,7 @@ Depois do envio, a ferramenta mostra uma pré-visualização de tudo o que será
 - **Doações** — Lotes, fundos, doadores e valores.
 - **Formulários** — Nomes e tipos de conteúdo dos formulários.
 
-Acima das abas, a ferramenta conta as **Pessoas**, **Núcleos familiares**, **Grupos**, **Ofertas**, **Presença** e **Formulários** que leu, e executa um conjunto de verificações. Uma caixa verde significa que nada está bloqueando a transferência; uma caixa amarela lista as verificações que precisam de atenção (por exemplo, ofertas cujo doador não está no arquivo) e quantas pessoas parecem possíveis duplicatas umas das outras. Ela também informa quais colunas contêm dados que o B1 não vai salvar, então guarde o arquivo original. Se o arquivo tiver ofertas, **Resumo de ofertas** mostra os totais por moeda para que você possa compará-los com o seu sistema antigo.
+Acima das abas, a ferramenta conta as **Pessoas**, **Núcleos familiares**, **Grupos**, **Ofertas**, **Presença** e **Formulários** que leu, e executa um conjunto de verificações. Uma caixa verde significa que nada está bloqueando a transferência; uma caixa amarela lista as verificações que precisam de atenção (por exemplo, ofertas cujo doador não está no arquivo) e quantas pessoas parecem possíveis duplicatas umas das outras. Uma oferta com problema, como um valor ausente ou valores de fundo que não somam o total da oferta, é identificada pelo valor, pela data, pelo doador, pelo lote e pelo fundo para que você possa encontrá-la. Se as ofertas vieram do **Banco de dados do B1**, corrija-as no B1 Admin e depois comece novamente desde a primeira etapa. Ela também informa quais colunas contêm dados que o B1 não vai salvar, então guarde o arquivo original. Se o arquivo tiver ofertas, **Resumo de ofertas** mostra os totais por moeda para que você possa compará-los com o seu sistema antigo.
 
 Abra **Revisar e corrigir registros** para corrigir problemas sem editar o seu arquivo. As mudanças aqui afetam somente esta transferência:
 
@@ -116,7 +116,7 @@ Revise com cuidado antes de prosseguir. Se algo parecer errado, clique em **Reco
 
 Em **Dados a incluir**, desmarque o que você não quer transferir: **Pessoas e núcleos familiares**, **Grupos e membros**, **Presença**, **Doações** ou **Formulários e envios**. Depois, em **Enviar para**, selecione para onde você quer enviar os dados:
 
-- **Banco de dados do B1** — Importa diretamente para o banco de dados da sua igreja no B1. Depois de selecionar esta opção, a ferramenta verifica os registros atuais do B1 e mostra **Revisar alterações em** o nome da sua igreja (veja [Revisando correspondências com pessoas existentes](#reviewing-matches)), depois a contagem final de registros a serem adicionados. Clique em **Iniciar transferência** para confirmar.
+- **Banco de dados do B1** — Importa diretamente para uma igreja no B1, no Hosted B1 ou no seu próprio servidor. Depois que você entrar na conta, a ferramenta verifica os seus registros atuais do B1 e mostra **Revisar alterações em** o nome da sua igreja (veja [Revisando correspondências com pessoas existentes](#reviewing-matches)), depois a contagem final de registros a serem adicionados. Clique em **Iniciar transferência** para confirmar.
 - **B1 Backup** — Baixa seus dados, incluindo as fotos, em um único arquivo `.sqlite` que pode ser restaurado depois. O arquivo não é criptografado, então mantenha-o em sigilo. Veja [Exportando dados](./exporting-data.md#full-data-export-from-settings).
 - **Arquivo ZIP de exportação do Breeze** — Converte os seus dados para o formato do Breeze.
 - **Arquivo ZIP de exportação do Planning Center** — Converte os seus dados para o formato do Planning Center.
@@ -136,7 +136,7 @@ Ao importar para o **Banco de dados do B1**, a ferramenta compara cada pessoa re
 **Vincular todas as correspondências únicas de nome e contato** vincula cada pessoa cujo nome e dados de contato correspondem exatamente a uma pessoa do B1. **Redefinir tudo** volta para **Manter ambas** para todas. Uma linha abaixo da lista totaliza o que será vinculado, atualizado e ignorado, e quantas ofertas serão excluídas. Se alguma pessoa for mesclada, marque **Aplicar as atualizações de perfil revisadas. Faça um backup do B1 antes.** antes que **Iniciar transferência** fique disponível.
 
 :::warning
-A origem e o destino não podem ser o mesmo formato. Se forem iguais, a ferramenta avisará para evitar duplicação acidental.
+Copiar uma igreja para ela mesma duplicaria tudo. Quando os dados vierem de uma igreja do B1, a ferramenta pede que você escolha outro servidor ou outra igreja como destino.
 :::
 
 ---
@@ -147,7 +147,7 @@ A ferramenta processa a transferência e mostra o progresso de cada etapa:
 
 - Campi, Cultos e Horários
 - Pessoas
-- Fotos
+- Fotos, e imagens de grupos, contatos de retirada e formulários
 - Observações
 - Grupos e Membros de Grupos
 - Doações, Campanhas e Promessas
@@ -174,50 +174,48 @@ Não feche o navegador enquanto a transferência estiver em andamento. Aguarde a
 
 ---
 
-## Preparando um arquivo ZIP de importação do Breeze
+## Mudando entre o Hosted B1 e o seu próprio servidor {#moving-servers}
 
-1. No Breeze, acesse **Configurações** e clique em **Exportar** no menu lateral esquerdo.
-2. Exporte três arquivos separados: **Pessoas**, **Tags** e **Contribuições**.
-3. Selecione os três arquivos, clique com o botão direito e compacte-os em um único arquivo zip.
-   - No Mac: selecione os arquivos, clique com o botão direito e escolha **Comprimir**.
-   - No PC: selecione os arquivos, clique com o botão direito, escolha **Enviar para** e depois **Pasta compactada (em zip)**.
-4. Envie o arquivo zip usando a opção **Arquivo ZIP do Breeze** na Etapa 1.
+Você pode mover uma igreja do Hosted B1 para um servidor que você mantém, ou o contrário:
 
-A importação do Breeze transfere automaticamente pessoas, grupos (tags) e registros de doações.
+1. Em **Escolha uma fonte de dados**, clique em **Banco de dados do B1** e escolha onde a igreja está agora: **Hosted B1** ou **Meu próprio servidor**.
+2. Para o seu próprio servidor, informe o **Endereço da API**, geralmente o endereço do seu site do B1 seguido de `/api`, e clique em **Conectar**. O servidor precisa usar HTTPS.
+3. Entre com a sua conta nesse servidor e clique em **Carregar os dados desta igreja**.
+4. Revise a pré-visualização e clique em **Continuar para o destino**.
+5. Clique em **Banco de dados do B1** novamente, escolha o outro servidor e entre nele. A igreja já precisa existir nesse servidor.
+6. Confira a revisão e clique em **Iniciar transferência**. Mantenha a aba aberta até que ela termine.
 
----
+As fotos das pessoas e as imagens de grupos, contatos de retirada e formulários são copiadas para o novo servidor. Logins, funções, configurações de pagamento, cartões salvos, páginas do site, mensagens e planos não são movidos, e os doadores com ofertas recorrentes precisam configurá-las novamente.
 
-## Preparando uma exportação do Planning Center
-
-1. Entre no Planning Center e abra o produto **People**.
-2. No menu lateral esquerdo, clique em **Lists** e crie uma lista que inclua todas as pessoas que você quer trazer. (Se você já tiver uma lista de toda a congregação, use essa.)
-3. Abra a lista e use a opção **export** para baixar as pessoas como um arquivo **CSV**. Inclua os campos que você quer manter — nome, e-mail, telefone, endereço, data de nascimento, gênero e situação de membro são todos mapeados para o B1.
-4. Se o Planning Center gerar mais de um arquivo, selecione todos, clique com o botão direito e compacte-os em um único zip.
-   - No Mac: selecione os arquivos, clique com o botão direito e escolha **Comprimir**.
-   - No PC: selecione os arquivos, clique com o botão direito, escolha **Enviar para** e depois **Pasta compactada (em zip)**.
-5. Envie o CSV ou o zip usando a opção **Arquivo ZIP do Planning Center** na Etapa 1.
-
-Depois do envio, continue até a pré-visualização e confirme se as suas pessoas e os seus domicílios estão corretos antes de executar a importação.
+Se você abrir a ferramenta a partir do seu próprio servidor, as opções aparecem como **Este servidor**, **Hosted B1** e **Outro servidor**.
 
 ---
 
-## Preparando uma exportação do Tithe.ly
+## Preparando arquivos de outras plataformas {#preparing-files-from-other-platforms}
 
-1. No Tithe.ly, exporte os seus dados de **People** como um arquivo CSV ou Excel. Você também pode exportar um arquivo separado de **Giving** se quiser trazer registros de doações.
-2. A ferramenta detectará automaticamente se o arquivo contém dados de pessoas ou de doações com base nos nomes das colunas.
-3. Envie o arquivo usando a opção **CSV do Tithe.ly** na Etapa 1.
+Exporte cada tipo de dado para CSV ou Excel e, na Etapa 1, escolha todos os arquivos de uma só vez. As colunas podem estar em qualquer ordem, mas mantenha a linha de cabeçalho e as colunas de ID. Para trazer fotos, adicione um zip de imagens nomeadas com o ID de cada pessoa.
 
-:::info
-As exportações do Tithe.ly podem ser importadas um arquivo por vez. Execute o processo duas vezes se precisar importar pessoas e doações separadamente.
+| Plataforma | O que exportar |
+|---|---|
+| Breeze | **Pessoas**, **Tags**, **Contribuições** e **Anotações**, na página de exportação em **Configurações**. Mantenha os nomes de arquivo do Breeze, porque as tags são reconhecidas pelo nome do arquivo. |
+| Planning Center | Uma lista de People (ou todos) em CSV, com as colunas **Person ID** e **Household**. Doações em CSV, com o **Person ID** do doador. |
+| Tithe.ly | Pessoas, e transações com as colunas de nome, e-mail, data, valor e fundo visíveis. |
+| CCB / Pushpay | Indivíduos e o relatório **Transaction Detail**, cada um com os IDs do indivíduo e da família. No Pushpay Giving, exporte **Transactions** com os nomes e e-mails dos pagadores. |
+| Elvanto | Um relatório de pessoas com **Member ID** e as colunas de família, e o relatório **Transactions** em **Reports > Financial**. Seus doadores são correspondidos pelo nome. |
+| FellowshipOne | Relatório **P9400** para pessoas e **G1050** para doações. |
+| Realm | Uma consulta personalizada como **Individual List (.csv)** com **Individual Id** e **Family Id**, e o relatório **Detailed Giving**. |
+| Servant Keeper | Pessoas e contribuições para Excel, com **Individual ID** em cada uma e **Family ID** para pessoas. Mantenha **Account Name**, **Pay Type** e **Batch Date** para as contribuições. |
+| ACS | **Advanced Export** para pessoas, com **Individual ID** e **Family ID**, e o relatório **Gift Detail Listing**. |
+| ShelbyNext | **Export People to CSV** com a opção de campos **Full**, e as doações com **User Id**. |
+| Subsplash | **Transactions** em **Giving**. Os doadores são adicionados a partir deste arquivo. |
+| TouchPoint | A exportação padrão do Excel para pessoas, com **PeopleId** e **FamilyId**, e os dados dos doadores ou as contribuições. |
+| ChurchTrac, Rock RMS, Shelby v5, Church Windows, PowerChurch e outros | Uma planilha de pessoas, usando **Custom CSV / Excel**. O ChurchTrac não inclui os nomes das colunas, então adicione primeiro uma linha de cabeçalho. |
+
+As ofertas são associadas às pessoas pelo ID ou, quando não há ID, pelo nome e e-mail. Um doador identificado que não está no arquivo de pessoas é adicionado. Pagamentos com falha, anulados e reembolsados são ignorados. A pré-visualização lista tudo o que ficou de fora.
+
+:::warning
+Essas plataformas permitem escolher quais colunas exportar e podem alterá-las a qualquer momento. Compare a contagem de pessoas e o **Resumo de ofertas** na pré-visualização com o seu sistema antigo antes de fazer a transferência.
 :::
-
----
-
-## Preparando uma exportação do CCB ou do Pushpay
-
-1. No Church Community Builder ou no Pushpay, exporte os seus dados de **People** como um arquivo CSV. Você também pode exportar um arquivo separado de doações/contribuições.
-2. A ferramenta detectará automaticamente se o arquivo contém dados de pessoas ou de doações com base nos nomes das colunas.
-3. Envie o arquivo usando a opção **CSV do CCB / Pushpay** na Etapa 1.
 
 ---
 

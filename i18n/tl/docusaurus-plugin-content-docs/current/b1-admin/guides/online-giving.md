@@ -44,7 +44,7 @@ Sundan ang gabay na [Online Giving Setup](../donations/online-giving-setup.md) p
 2. Sa B1 Admin, pumunta sa **Settings**, i-click ang **Edit** sa seksyong **Giving**, at itakda ang **Provider** sa **Stripe**
 3. I-paste ang Publishable Key sa **Public Key** at ang Secret Key sa **Secret Key**, suriin ang **Currency**, at i-click ang **Save**
 
-Sinusuportahan din ng B1 ang **Kingdom Funding** at **Paystack** (para sa mga simbahan sa Africa) bilang giving provider -- tingnan ang [Online Giving Setup](../donations/online-giving-setup.md).
+Sinusuportahan din ng B1 ang **Kingdom Funding**, **Paystack** (para sa mga simbahan sa Africa) at **PawaPay** (mobile money sa Africa) bilang giving provider — tingnan ang [Online Giving Setup](../donations/online-giving-setup.md).
 
 :::warning
 Isang beses lang ipinapakita ng Stripe ang iyong Secret Key. Kopyahin at i-save ito bago umalis sa Stripe dashboard. Kung mawala ito, kailangan mong gumawa ng bago.

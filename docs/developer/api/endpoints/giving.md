@@ -107,7 +107,16 @@ Handles the public-facing donation flow including charges, subscriptions, webhoo
 | POST | `/captcha-verify` | Public | — | Verify reCAPTCHA token. Body: `{ token, churchId? }`. A human answer returns `{ response: "human", pass }`, where `pass` is a signed guest-giving pass good for 10 minutes (and only for `churchId` when one is sent) |
 | POST | `/register-domain` | Public | — | Register a website domain with the church's Stripe gateway as a payment method domain, which wallet payments such as Apple Pay need on that host. Body: `{ churchId, domain }`. The domain must be the church's own `b1.church` subdomain or a custom domain that belongs to the church, otherwise `400`. Returns `{ registered: true, created }`, or `{ registered: false, reason }` with `reason` `local` (localhost) or `unsupported`. A repeat call for the same church and domain within an hour returns `{ registered: true, created: false }` without contacting the gateway. `404` when the church has no Stripe gateway; `502` when the gateway call fails |
 
-When the Api runs with `CAPTCHA_ENFORCE=true`, guest (not signed-in) calls to `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, and `/giving/paymentmethods/ach-setup-intent-anon` (and guest priced `POST /content/registrations/register` calls) must include that `captchaPass` in the body, or they return 403 `Captcha verification required`. The pass can be reused until it expires, because the Stripe guest flow makes two calls (add card, then charge). Signed-in calls are not affected. `CAPTCHA_ENFORCE` defaults to `false`; `@churchapps/apphelper`'s guest giving forms send the pass automatically.
+A caller who is not signed in, or whose login does not belong to a church yet, is a **guest** on the money routes.
+
+When the Api runs with `CAPTCHA_ENFORCE=true`, guest calls to `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, and `/giving/paymentmethods/ach-setup-intent-anon` (and guest priced `POST /content/registrations/register` calls) must include that `captchaPass` in the body, or they return 403 `Captcha verification required`. The pass can be reused until it expires, because the Stripe guest flow makes two calls (add card, then charge). Calls from signed-in church members are not affected. `CAPTCHA_ENFORCE` defaults to `false`; `@churchapps/apphelper`'s guest giving forms send the pass automatically.
+
+Those `/giving` routes also return `429` after too many attempts in an hour. Callers with Donations.Edit are exempt, except on `create-order`. `ach-setup-intent-anon` always counts as a guest attempt.
+
+| Caller | Attempts an hour | Declined payments an hour |
+|---|---|---|
+| Guest | 60 per IP address, and 600 guest attempts for the whole church | 15 per IP address |
+| Signed-in member | 200 per login | 15 per login |
 
 ### Example: Process a Donation Charge
 

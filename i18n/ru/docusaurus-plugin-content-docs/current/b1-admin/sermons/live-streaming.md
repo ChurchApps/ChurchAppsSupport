@@ -14,7 +14,7 @@ description: "Планируйте еженедельные или разовы�
 
 ## Видеоурок {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Настройка прямой трансляции в B1" next="Настройка мобильного приложения для членов церкви в B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Настройка прямой трансляции в B1" next="Настройка мобильного приложения для членов церкви в B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Перед началом работы</h4>

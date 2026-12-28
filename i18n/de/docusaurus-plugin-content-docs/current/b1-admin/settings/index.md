@@ -50,6 +50,7 @@ Informationen dazu, wie Ihre Daten geschützt werden, finden Sie unter [Datensic
 ## Nächste Schritte {#next-steps}
 
 - [Kircheneinstellungen](./church-settings.md) -- Gemeindeinformationen und Erscheinungsbild konfigurieren
+- [WhatsApp-Nachrichten](./whatsapp.md) -- Senden Sie die Textnachrichten Ihrer Gemeinde über WhatsApp
 - [Standorte](./campuses.md) -- Standorte für Gemeinden mit mehreren Orten anlegen
 - [Anpassungen](./customizations.md) -- Fügen Sie Feldern, Karten, Schaltflächen und Spalten in B1-Admin-Bildschirmen mit einem JSON-Paket hinzu
 - [Rollen und Berechtigungen](./roles-permissions.md) -- Benutzerrollen und Zugriffskontrolle einrichten

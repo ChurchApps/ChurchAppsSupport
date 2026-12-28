@@ -137,7 +137,7 @@ Authorization: Bearer <token>
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | 모든 방문 목록 조회. `?personId=`로 필터링 |
-| GET | `/:id` | JWT | Attendance.View | ID로 방문 조회 |
+| GET | `/:id` | JWT | Attendance.View | ID로 방문 조회. 존재하지 않으면 `404` |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 예배에 참석한 사람들의 체크인 데이터 조회. 마지막으로 기록된 날짜의 방문 세션이 포함된 방문 정보를 반환 |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | 쉼표로 구분된 사람 ID 목록에 대해, 체크아웃되지 않은 현재 방문([아래](#current-visits) 참고). 각 방문에는 `visitSessions`와 각 세션의 `session`이 포함됨. `peopleIds`가 비어 있으면 `400` |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | 체크아웃되지 않았고 보안 코드 `code`(대소문자 무관)를 가진 현재 방문([아래](#current-visits) 참고). `visitSessions`와 그 `session`이 포함됨. 체크아웃할 때 한 코드로 체크인한 모든 사람을 찾는 데 사용 |

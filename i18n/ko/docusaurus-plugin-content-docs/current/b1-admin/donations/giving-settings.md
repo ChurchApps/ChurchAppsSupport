@@ -27,7 +27,7 @@ description: "B1 Admin의 Settings > Giving 섹션에 있는 모든 항목 설�
 
 ### 제공업체
 
-온라인 헌금을 처리하는 회사입니다. **None**(없음), **Stripe**, **Kingdom Funding**, **Paystack** 중에서 고를 수 있습니다. **PayPal**은 교회가 이미 연결해 두었을 때만 나타나며, 새로운 설정에는 제공되지 않습니다. 제공업체를 고르면 그 제공업체의 설정 문장, 대시보드 링크, 아래의 주요 항목이 표시됩니다.
+온라인 헌금을 처리하는 회사입니다. **None**(없음), **Stripe**, **Kingdom Funding**, **Paystack**, 또는 **PawaPay**(모바일 머니) 중에서 고를 수 있습니다. **PayPal**은 교회가 이미 연결해 두었을 때만 나타나며, 새로운 설정에는 제공되지 않습니다. 제공업체를 고르면 그 제공업체의 설정 문장, 대시보드 링크, 아래의 주요 항목이 표시됩니다.
 
 온라인 헌금을 끄려면 **None**을 고르세요. B1은 저장된 게이트웨이(키 포함)를 제거하며, 공개 헌금 페이지는 더 이상 헌금을 받지 않습니다. 기록된 헌금은 영향을 받지 않으며, 직접 입력하는 헌금을 위해 **Currency**(통화)는 계속 고를 수 있습니다.
 
@@ -40,11 +40,12 @@ description: "B1 Admin의 Settings > Giving 섹션에 있는 모든 항목 설�
 | Stripe | **Public Key**(공개 키), **Secret Key**(비밀 키) |
 | Kingdom Funding | **Tokenization Key**(토큰화 키), **Source Key**(소스 키), **Webhook Key**(웹훅 키) |
 | Paystack | **Public Key**(공개 키), **Secret Key**(비밀 키) |
+| PawaPay | **Mode** (**Live** 또는 **Test (sandbox)**), **API Token** |
 | PayPal(기존 교회) | **Client ID**(클라이언트 ID), **Client Secret**(클라이언트 비밀 값) |
 
 비밀 항목은 저장한 뒤에는 다시 표시되지 않으며 `********`로 나타납니다. 저장된 값을 유지하려면 비밀 항목을 비워 두고, 바꾸려면 새 키를 붙여 넣으세요. 제공업체를 처음 고를 때와, 한 제공업체에서 다른 제공업체로 바꿀 때는 비밀 키가 필요하며, 비밀 키가 없으면 B1은 "Please enter the secret/private key for this provider before saving."(저장하기 전에 이 제공업체의 비밀/개인 키를 입력하세요.)라고 표시하며 저장을 거부합니다.
 
-Kingdom Funding과 Paystack은 제공업체 문장 아래에 **webhook URL**(웹훅 URL)이 복사 버튼과 함께 표시됩니다. 이를 제공업체의 대시보드에 붙여 넣어야 B1이 완료된 결제와 정기 결제를 알 수 있습니다. Kingdom Funding의 **Webhook Key**가 없으면 결제 업데이트가 거부되고 있다는 경고가 표시됩니다. 키를 입력하고 저장한 다음, **Import Missing Gifts**(누락된 헌금 가져오기)를 사용해 B1이 알지 못했던 헌금을 가져오세요. Stripe는 수동 웹훅 단계가 필요 없습니다. 저장할 때 B1이 Stripe에 자체 웹훅을 등록하며, 그래서 다시 저장하면 Stripe가 보내는 이벤트가 새로 고쳐집니다([실패한 헌금](failed-gifts.md) 참조).
+Kingdom Funding, Paystack, PawaPay의 경우 제공업체 문장 아래에 **webhook URL**(웹훅 URL)이 복사 버튼과 함께 표시됩니다. 이를 제공업체의 대시보드에 붙여 넣어야 B1이 완료된 결제와 정기 결제를 알 수 있습니다. Kingdom Funding의 **Webhook Key**가 없으면 결제 업데이트가 거부되고 있다는 경고가 표시됩니다. 키를 입력하고 저장한 다음, **Import Missing Gifts**(누락된 헌금 가져오기)를 사용해 B1이 알지 못했던 헌금을 가져오세요. Stripe는 수동 웹훅 단계가 필요 없습니다. 저장할 때 B1이 Stripe에 자체 웹훅을 등록하며, 그래서 다시 저장하면 Stripe가 보내는 이벤트가 새로 고쳐집니다([실패한 헌금](failed-gifts.md) 참조).
 
 ### 거래 수수료 스위치 {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Kingdom Funding과 Paystack은 제공업체 문장 아래에 **webhook URL**(웹
 | Stripe, USD 전용 | **Flat Rate [ ACH ]**(정액 요율[ ACH ], 퍼센트), **Hard limit [ ACH ]**(상한[ ACH ], 금액) | 0.8과 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30과 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30과 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | 비어 있음 (요율을 입력할 때까지 수수료가 제공되지 않습니다) |
 | Kingdom Funding, 은행 헌금 | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | 비어 있음(은행 헌금은 Kingdom Funding 카드 요율을 사용) |
 
 카드 수수료는 처리업체가 수수료를 떼고 나서도 교회가 헌금 전액을 받도록 `(gift + flat rate) / (1 − percent) − gift`로 계산됩니다. 요율이 0.30과 2.9%인 100.00 카드 헌금의 경우, 헌금자에게 3.30을 요청합니다. Stripe ACH 수수료도 같은 방식으로 ACH 퍼센트에서 계산되며(정액은 없음), 그다음 **Hard limit**(상한)을 넘지 않도록 제한됩니다. 요율이 0.8%인 100.00 은행 헌금의 경우 0.81을 요청합니다. 제공업체와 요율을 협상했다면 여기에 입력해, 헌금자에게 요청하는 금액이 실제로 교회가 부담하는 금액과 맞도록 하세요. 항목을 비우면 기본값이 다시 적용됩니다.

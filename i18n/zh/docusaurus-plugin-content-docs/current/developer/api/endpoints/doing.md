@@ -13,7 +13,7 @@ Doing 模块负责服事计划、志愿者排班、任务、工作流和标识�
 
 **基础路径：** `/doing`
 
-在权限列中，**Ministry edit** 表示调用者具有 Plans.Edit，或是某个事工（计划或计划类型所属的小组）的成员；**Plan edit** 表示针对计划所属事工进行同样的检查。调用者未通过所列检查时将收到 401。
+在权限列中，**Ministry edit** 表示调用者具有 Plans.Edit，或是某个事工（计划或计划类型所属的小组，标记为 `ministry`）的负责人；**Plan edit** 表示针对计划所属事工进行同样的检查。调用者未通过所列检查时将收到 401。
 
 ## 计划
 
@@ -73,7 +73,7 @@ Authorization: Bearer <token>
 | GET | `/:id` | JWT | — | 根据 ID 获取计划类型 |
 | GET | `/ids?ids=` | JWT | — | 根据逗号分隔的 ID 获取多个计划类型 |
 | GET | `/ministryId/:ministryId` | JWT | — | 获取某事工的计划类型 |
-| POST | `/` | JWT | Ministry edit | 创建或更新计划类型 |
+| POST | `/` | JWT | Ministry edit | 创建或更新计划类型。将计划类型移至其他事工，需要两个事工的 Ministry edit 权限 |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | 保存计划类型的课程裁剪：某个已自定义的计划在其礼拜程序中保留的课程部分，会重新应用于排入该计划类型的课程。请求体：`{ fromPlanId, applyUpcoming?, preview? }`。`fromPlanId` 必须是该计划类型中关联课程、且其礼拜程序中仍包含课程项目的计划（否则返回 400）。设置 `preview: true` 时不保存任何内容，结果为 `{ keep, upcoming: [{ planId, name, serviceDate }] }`，即该裁剪将应用于的即将到来的课程。否则返回 `{ keep, applied }`；`applyUpcoming: true` 会重新裁剪这些即将到来的课程，替换其礼拜程序，并在 `applied` 中以 `{ planId, name, serviceDate, warning }` 的形式列出 |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | 清除计划类型已保存的课程裁剪 |
 | DELETE | `/:id` | JWT | Ministry edit | 删除计划类型 |
@@ -289,7 +289,7 @@ Authorization: Bearer <token>
 | GET | `/templates` | JWT | Tasks.Admin | 新建工作流的入门模板：`[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | 创建或更新工作流（批量）。字段：`name`、`categoryId`、`active`、`sort`、`workflowType`。`workflowType` 必须为空或 `assignmentConfirmation`，且工作流创建后不可更改（否则返回 400） |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | 根据入门模板创建工作流，包含模板的步骤、步骤动作和路由。请求体：`{ templateKey, name? }`。未知的键返回 404。`assignmentConfirmation` 模板会发送短信，因此还需要 Texting.Send（否则返回 401） |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | 复制工作流，名称为原名称加上 `(copy)`，并包含其步骤和步骤动作。仅服事安排确认工作流会复制步骤路由及其条件；触发器和卡片从不复制。返回新工作流；源工作流未找到则返回 404 |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | 复制工作流，名称为原名称加上 `(copy)`，并包含其步骤和步骤动作。仅服事安排确认工作流会复制步骤路由及其条件；触发器和卡片从不复制。返回新工作流；源工作流未找到则返回 404，调用者缺少其某个[步骤动作](#workflow-step-actions)的权限时返回 401 |
 | DELETE | `/:id` | JWT | Tasks.Admin | 删除工作流，连同其触发器、步骤、步骤动作和步骤路由。其未完成的卡片会被关闭，而非删除 |
 
 ## 工作流分类
@@ -329,7 +329,7 @@ Authorization: Bearer <token>
 | POST | `/` | JWT | Tasks.Admin | 创建或更新路由（批量）。保存 `personMatch` 路由时，若其尚无根连接词，则同时创建根连接词（`groupType` 为 `and`），以便添加条件 |
 | DELETE | `/:id` | JWT | Tasks.Admin | 删除路由及其条件和连接词 |
 
-## 工作流步骤动作
+## 工作流步骤动作 {#workflow-step-actions}
 
 基础路径：`/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Authorization: Bearer <token>
 | GET | `/:id/executions` | JWT | Tasks.View | 某触发器最近的 100 次执行，按最新在前排序 |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | 某工作流最近的 200 次执行，按最新在前排序 |
 | GET | `/check` | Internal | — | 立即为所有教会运行每个处于激活状态的 `schedule` 触发器。作为定时器的服务器间后备机制，由内部 API 密钥请求头保护（缺少时返回 401）。返回 `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | 创建或更新触发器（批量）。保存 `schedule` 触发器时，若其尚无根连接词，则同时创建根连接词（`groupType` 为 `and`） |
+| POST | `/` | JWT | Tasks.Admin | 创建或更新触发器（批量）。为 `donation.` 或 `subscription.` 事件添加触发器，或将其指向另一个工作流，也需要 Donations.View（否则返回 401）。保存 `schedule` 触发器时，若其尚无根连接词，则同时创建根连接词（`groupType` 为 `and`） |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | 立即将触发器应用于当前所有符合条件的人员。`schedule` 触发器会按其通常的每周期一次、每人一次规则运行其条件。`event` 触发器支持 `person.created` 和 `person.updated`（所有符合其条件的人员），以及 `group.member.added` 和 `list.member.added`（其条件中所指定小组或名单的当前成员），并跳过曾在该工作流中有过卡片的人员。返回 `{ created, skipped }`；对于任何其他事件类型，或缺少小组或名单条件，返回 400 及 `{ error }`；未找到则返回 404 |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | 停用触发器并暂停其待处理的执行。返回该触发器；未找到则返回 404 |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | 重新激活触发器，并将其已暂停的执行恢复为待处理，立即到期。返回该触发器；未找到则返回 404 |

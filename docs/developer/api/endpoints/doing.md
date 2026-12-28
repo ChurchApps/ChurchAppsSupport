@@ -13,7 +13,7 @@ The Doing module manages service planning, volunteer scheduling, tasks, workflow
 
 **Base path:** `/doing`
 
-In the Permission column, **Ministry edit** means the caller has Plans.Edit or is a member of the ministry (the group a plan or plan type belongs to), and **Plan edit** means the same check against the ministry that owns the plan. A caller who fails a listed check gets a 401.
+In the Permission column, **Ministry edit** means the caller has Plans.Edit or is a leader of the ministry (the group a plan or plan type belongs to, tagged `ministry`), and **Plan edit** means the same check against the ministry that owns the plan. A caller who fails a listed check gets a 401.
 
 ## Plans
 
@@ -73,7 +73,7 @@ Base path: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Get a plan type by ID |
 | GET | `/ids?ids=` | JWT | — | Get multiple plan types by comma-separated IDs |
 | GET | `/ministryId/:ministryId` | JWT | — | Get plan types for a ministry |
-| POST | `/` | JWT | Ministry edit | Create or update plan types |
+| POST | `/` | JWT | Ministry edit | Create or update plan types. Moving a plan type to another ministry needs Ministry edit in both |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Save the plan type's lesson trim: the parts of a lesson that one customized plan kept in its order of service, re-applied to lessons scheduled into this plan type. Body: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` must be a lesson-linked plan of this plan type whose order of service still holds lesson items (400 otherwise). With `preview: true` nothing is saved and the result is `{ keep, upcoming: [{ planId, name, serviceDate }] }`, the upcoming lessons the trim would apply to. Otherwise returns `{ keep, applied }`; `applyUpcoming: true` re-trims those upcoming lessons, replacing their order of service, and lists them in `applied` as `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Clear the plan type's saved lesson trim |
 | DELETE | `/:id` | JWT | Ministry edit | Delete a plan type |
@@ -289,7 +289,7 @@ A workflow whose `workflowType` is `assignmentConfirmation` is a serving confirm
 | GET | `/templates` | JWT | Tasks.Admin | Starter templates for new workflows: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Create or update workflows (batch). Fields: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` must be empty or `assignmentConfirmation`, and cannot be changed once the workflow exists (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Create a workflow from a starter template, with the template's steps, step actions, and routes. Body: `{ templateKey, name? }`. 404 for an unknown key. The `assignmentConfirmation` template sends texts, so it also requires Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copy a workflow, named after the original plus `(copy)`, with its steps and step actions. Step routes and their conditions are copied only for a serving confirmation workflow; triggers and cards are never copied. Returns the new workflow; 404 if the source is not found |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copy a workflow, named after the original plus `(copy)`, with its steps and step actions. Step routes and their conditions are copied only for a serving confirmation workflow; triggers and cards are never copied. Returns the new workflow; 404 if the source is not found, and 401 when the caller lacks the permission for one of its [step actions](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Delete a workflow with its triggers, steps, step actions, and step routes. Its open cards are closed, not deleted |
 
 ## Workflow Categories
@@ -369,7 +369,7 @@ An execution is `{ id, triggerId, workflowId, subjectType, subjectId, subjectLab
 | GET | `/:id/executions` | JWT | Tasks.View | A trigger's 100 most recent executions, newest first |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | A workflow's 200 most recent executions, newest first |
 | GET | `/check` | Internal | — | Run every active `schedule` trigger now, for all churches. A server-to-server fallback for the scheduled timer, guarded by the internal API key header (401 without it). Returns `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Create or update triggers (batch). Saving a `schedule` trigger also creates its root conjunction (`groupType` `and`) when it has none |
+| POST | `/` | JWT | Tasks.Admin | Create or update triggers (batch). Adding a trigger for a `donation.` or `subscription.` event, or pointing one at another workflow, also needs Donations.View (401 without it). Saving a `schedule` trigger also creates its root conjunction (`groupType` `and`) when it has none |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Apply a trigger to everyone who matches it right now. A `schedule` trigger runs its conditions with its usual once-per-period and once-per-person rules. An `event` trigger is supported for `person.created` and `person.updated` (everyone matching its conditions) and for `group.member.added` and `list.member.added` (current members of the group or list named in its conditions), skipping anyone who has ever had a card in the workflow. Returns `{ created, skipped }`; 400 with `{ error }` for any other event type or a missing group or list condition; 404 if not found |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Deactivate a trigger and pause its pending executions. Returns the trigger; 404 if not found |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Reactivate a trigger and return its paused executions to pending, due immediately. Returns the trigger; 404 if not found |

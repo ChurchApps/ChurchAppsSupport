@@ -72,7 +72,7 @@ En mal med kategorien **Tekst** er en ren tekstmelding for tekstmeldinger, ikke 
 - De vises også i listen **Start fra en mal** i handlingen [Send tekstmelding](../serving/workflows.md#sending-a-text) i arbeidsflyter.
 - De utelates fra velgerne for e-postmaler, inkludert handlingen **Send e-post** i arbeidsflyter.
 
-Tekstmeldinger krever en tilkoblet [tekstmeldingsleverandør](./church-settings.md#texting).
+Tekstmeldinger krever en tilkoblet [tekstmeldingsleverandør](./church-settings.md#texting). Hvis leverandøren din er WhatsApp, er dette ikke malene Meta godkjenner: en tekstmal her sendes inne i den generelle kunngjøringen din, på én linje og med opptil 900 tegn. Se [WhatsApp-tekstmeldinger](./whatsapp.md#sending-messages).
 
 ## Forhåndsvise en mal {#previewing-a-template}
 

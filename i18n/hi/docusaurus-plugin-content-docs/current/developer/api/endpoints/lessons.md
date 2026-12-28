@@ -358,8 +358,8 @@ Base path: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | ID से चर्च का एक variant प्राप्त करें |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | एक सामग्री आइटम के हर resource के लिए चर्च के variants, `name` के अनुसार |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | एक resource के लिए चर्च के variants, `name` के अनुसार |
-| GET | `/createWebms` | JWT | Lessons.Edit | रखरखाव। हर उस resource के लिए WEBM ट्रांसकोड शुरू करता है, किसी भी चर्च का, जिसका MP4 variant है और जिसका अभी तक कोई `WEBM` variant नहीं है। `{}` लौटाता है |
-| POST | `/` | JWT | Lessons.Edit | variants बनाएँ या अपडेट करें (बैच)। हर आइटम: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`। `resourceId` चर्च का न हो तो `404`। bundle को zip के लिए चिह्नित करता है, और जब resource के पास MP4 हो और `WEBM` variant न हो, तो WEBM ट्रांसकोड शुरू करता है |
+| GET | `/createWebms` | JWT | Lessons.Edit | रखरखाव। अब कुछ नहीं करता: AWS ने 13 नवंबर 2025 को उसकी उपयोग की जाने वाली ट्रांसकोडिंग सेवा बंद कर दी, इसलिए अब कोई नई WEBM प्रतियाँ नहीं बनतीं और वीडियो उनकी MP4 से चलते हैं। `{}` लौटाता है |
+| POST | `/` | JWT | Lessons.Edit | variants बनाएँ या अपडेट करें (बैच)। हर आइटम: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`। `resourceId` चर्च का न हो तो `404`। bundle को zip के लिए चिह्नित करता है |
 | DELETE | `/:id` | JWT | Lessons.Edit | variant और उसकी संग्रहीत फ़ाइल हटाएँ, और bundle को zip के लिए चिह्नित करें। `{}` लौटाता है |
 
 ## Assets

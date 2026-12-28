@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ VAPID 密钥存储在 `Environment` 中，必须存在才能启用推送：
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | VAPID 私钥。用于对每一条外发推送进行签名 |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | 报告给推送服务的 `mailto:` URI。默认为 `mailto:support@churchapps.org` |
 
-只要缺少任一密钥，`WebPushHelper.isEnabled()` 就会返回 `false` -- 消息模块仍会继续运行，只是推送投递会直接跳过。B1App 移动端站点随后会告知成员推送尚未开启，而不是提供设置入口。
+`WebPushHelper.isEnabled()` 只要缺少任一密钥就会返回 `false` -- 消息模块仍会继续运行，只是推送投递会直接跳过。加密和 VAPID 签名由消息模块中的 `WebPushSender.ts` 完成，而非由 npm 包完成。指向私有或本地主机的订阅端点会被拒绝。B1App 移动端站点随后会告知成员推送尚未开启，而不是提供设置入口。
 
 ### 生成 VAPID 密钥对 {#generating-a-vapid-key-pair}
 

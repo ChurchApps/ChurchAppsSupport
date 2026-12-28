@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ VAPID-nøklene lagres i `Environment` og må finnes for at push skal være aktiv
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | VAPID-privat nøkkel. Brukes til å signere hver utgående push |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | `mailto:`-URI som rapporteres til push-tjenestene. Standard er `mailto:support@churchapps.org` |
 
-`WebPushHelper.isEnabled()` returnerer `false` når en av nøklene mangler. Meldingsmodulen fungerer fortsatt, men push-leveranser gjør ingenting. Nettstedet for B1App forteller da medlemmene at push ikke er slått på, i stedet for å tilby oppsett.
+`WebPushHelper.isEnabled()` returnerer `false` når en av nøklene mangler — meldingsmodulen fortsetter å fungere, push-leveranser gjør bare ingenting. Kryptering og VAPID-signering gjøres av `WebPushSender.ts` i meldingsmodulen, ikke av en npm-pakke. Abonnementsendepunkter som peker på en privat eller lokal vert, avvises. Nettstedet for B1App forteller da medlemmene at push ikke er slått på, i stedet for å tilby oppsett.
 
 ### Generere et VAPID-nøkkelpar {#generating-a-vapid-key-pair}
 

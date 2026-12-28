@@ -82,9 +82,21 @@ Les dons sont traités en toute sécurité par le fournisseur de paiement connec
 - **Stripe** -- carte de crédit ou de débit (y compris Apple Pay et Google Pay pour les dons ponctuels), ou compte bancaire (ACH aux États-Unis, débit pré-autorisé au Canada).
 - **Kingdom Funding** -- carte de crédit ou de débit, ou compte bancaire (ACH), au choix avec le commutateur **Carte** / **Banque (ACH)**. Votre église peut appliquer des frais de traitement différents pour les dons bancaires ; les frais proposés à couvrir sont donc mis à jour lorsque vous passez de **Carte** à **Banque (ACH)**.
 - **Paystack** (églises d'Afrique) -- cartes locales, argent mobile et virement bancaire, dans votre devise locale ; le paiement se termine dans une fenêtre Paystack sécurisée.
+- **PawaPay** (argent mobile en Afrique) -- choisissez votre **réseau d'argent mobile**, saisissez votre **numéro de téléphone d'argent mobile**, et approuvez le don avec votre NIP sur ce téléphone. Voir [Donner avec l'argent mobile](#mobile-money).
 - **PayPal et Venmo** -- les églises qui avaient déjà configuré PayPal affichent ici des boutons **PayPal** et **Venmo** au-dessus des champs de carte pour les dons ponctuels. Les dons récurrents utilisent les champs de carte.
 
 Lorsque vous êtes connecté, vos moyens de paiement peuvent être enregistrés pour une utilisation future, ce qui facilite les dons la prochaine fois.
+
+### Donner avec l'argent mobile {#mobile-money}
+
+Lorsque votre église utilise PawaPay, le formulaire de don demande un **réseau d'argent mobile** et un **numéro de téléphone d'argent mobile** au lieu d'une carte :
+
+1. Choisissez votre réseau et saisissez votre numéro comme vous le dites habituellement, avec ou sans l'indicatif du pays.
+2. Certains réseaux demandent d'abord un code à usage unique. Le formulaire vous indique quoi composer, et vous saisissez le code sous **Code from your network**.
+3. Cliquez sur **Donate**. **Approve the payment** s'affiche, et votre téléphone demande votre NIP d'argent mobile. Avec Wave, cliquez sur **Open Wave** et approuvez-le là-bas.
+4. Gardez la page ouverte jusqu'à ce que « Thank you for your donation. » apparaisse.
+
+Si vous cliquez sur **Stop waiting** et approuvez le paiement ensuite, appuyez de nouveau sur le bouton de don avec les mêmes informations. Le paiement déjà effectué est utilisé, et vous n'êtes pas invité à payer deux fois. Les dons en argent mobile sont uniquement ponctuels.
 
 :::info Donner par compte bancaire sans se connecter
 Si vous donnez en tant qu'invité (sans vous connecter) par compte bancaire, le compte doit être vérifié instantanément en vous connectant à votre banque. Si ce n'est pas possible, vous verrez « Ce compte bancaire n'a pas pu être vérifié instantanément. Veuillez donner par carte, ou connectez-vous et ajoutez le compte bancaire sous votre profil de dons. » Les comptes bancaires qui nécessitent quelques jours de vérification ne peuvent être ajoutés qu'après votre connexion.

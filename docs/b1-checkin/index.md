@@ -33,7 +33,7 @@ Place an iPad or Android tablet in your lobby or welcome area. Members walk up, 
 - **Attendance milestones** -- Confetti celebrates a person's 5th, 10th, 15th... week in a row.
 - **Check-out and child safety** -- Assisted Check-in and Checkout stations verify the security code or find a family by name, show trusted and not-authorized pickup people, confirm each pickup, and reprint labels. Unfinished check-ins clear themselves after two minutes without a touch.
 - **Managed stations** -- Register a tablet so it runs on its own limited device sign-in instead of a staff account, and manage its mode from B1 Admin. See [Registering a Managed Station](./getting-started/admin-settings.md#registering-a-managed-station).
-- **Network printer support** -- Discover Brother QL and Zebra label printers on your Wi-Fi directly from the app, or enter one by IP address, then run a test print.
+- **Network printer support** -- Discover Brother QL and Zebra label printers on your Wi-Fi directly from the app, or enter one by IP address, then run a test print. Other network label printers that understand ZPL or TSPL, and ESC/POS receipt printers, work by IP address too.
 - **Kiosk PIN** -- Protect the hidden Admin Settings with a 4-6 digit PIN.
 - **Auto-login** -- After the first login, the app remembers your sign-in and goes straight to the services screen on future launches.
 - **Multi-church support** -- If your account is linked to more than one church, you can choose which one to check into.

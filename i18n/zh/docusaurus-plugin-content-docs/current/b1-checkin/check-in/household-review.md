@@ -58,7 +58,7 @@ description: "在 B1 Checkin 中选择人员后查看家庭成员，为每个礼
 在[协助签到模式](../getting-started/admin-settings.md#self-service-and-manned-stations)下的站点上，每张成员卡片都有一个**铅笔图标**（但[已注册站点](../getting-started/admin-settings.md#registering-a-managed-station)上不可编辑资料）。志愿者可以点击它，无需打开 B1 Admin 即可当场修正记录：
 
 1. 点击成员卡片上的**铅笔**。**Edit Profile**（编辑个人资料）窗口会加载此人当前的详细信息。
-2. 更改 **First Name**（名字）、**Last Name**（姓氏）、**Birth Date**（出生日期，按 `YYYY-MM-DD` 格式输入）、**Mobile Phone**（手机）、**Email**（电子邮件）或 **Name Tag Notes**（名牌备注）中的任意项。
+2. 更改 **First Name**（名字）、**Last Name**（姓氏）、**Birth Date**（出生日期，按 `YYYY-MM-DD` 格式输入）、**Mobile Phone**（手机）、**Email**（电子邮件）或 **Name Tag Notes**（名牌备注）中的任意项。出生日期若不是真实存在的日期，或为未来日期，会显示 **Enter a real date as YYYY-MM-DD.**（请以 YYYY-MM-DD 格式输入一个真实日期。），且不会被储存。
 3. 点击 **Save**（保存）。在两个姓名都填写完整之前，**Save** 保持禁用。点击 **Cancel**（取消）可关闭而不保存。
 
 只有这些字段会被更改，此人记录中的其他内容保持不变。更正后的出生日期会立即影响[年龄指引](./group-assignment.md#age-and-grade-guidance)和打印的年龄，名牌备注则会打印在标签上。如果无法加载或保存记录，窗口会显示 **Couldn't load this person. Please try again.**（无法加载此人。请重试。）或 **Couldn't save. Please try again.**（无法保存。请重试。）。

@@ -33,32 +33,11 @@ Filen har også én kolonne for hvert av menighetens [egendefinerte felt](../set
 - Tekst og tall vises slik de ble registrert, datoer som en kort dato, ja/nei-felt som *Yes* eller *No*, og flervalgsfelt som etikettene til alternativet.
 - Cellen er tom for alle som ikke har en verdi, og et felt som ingen har fylt ut, får fortsatt sin kolonne.
 - Et egendefinert felt med samme navn som en standardkolonne får teksten (custom) lagt til i overskriften. For eksempel eksporteres et egendefinert felt som heter *Grade*, som *Grade (custom)*.
+- En verdi som starter med `=` eller `@`, eller med `+` eller `-` når den ikke er et tall, får et enkelt anførselstegn (`'`) foran seg, slik at Excel og Google Sheets viser den som tekst i stedet for å kjøre den som en formel. Telefonnumre som *+1 555 0100* endres ikke. De andre **Export**-knappene i B1 Admin gjør det samme.
 - Hvis B1 ikke kan laste verdiene til et felt, utelates kolonnen, og du ser *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
 Eksporten inneholder alle i de nåværende resultatene dine. Kjør et søk, last inn en [lagret liste](./lists.md), eller bruk **Avansert** søk først for å eksportere akkurat de personene du trenger.
-:::
-
-## Eksportere én persons registrering {#exporting-one-persons-record}
-
-Profilen til en person har to eksporthandlinger i raden med lenker under husstanden, ved siden av **Workflow** og **Merge**. De gjør forskjellige jobber:
-
-### Export (detaljer og skjemasvar som CSV)
-
-**Export** lager et regneark med detaljene til én person, pluss svarene vedkommende har gitt på [skjemaene for personer](../forms/creating-forms.md) dine. Den vises for ansatte som kan redigere eller administrere skjemaer.
-
-1. Åpne personens registrering og klikk på **Export** under husstanden.
-2. Dialogen **Export** lister alle skjemaene for personer som personen har sendt inn. Under **Forms** fjerner du haken for skjemaer du vil utelate, eller bruker **All Forms** for å veksle dem alle. Tabellen til høyre viser en forhåndsvisning av hver **Form**, **Question** og **Answer** som tas med; skriv i **Search** for å finne et spørsmål eller svar, og brikkene over tabellen teller *matching responses* og *forms selected*.
-3. Klikk på **Export**. Hvis du fjernet haken for alle skjemaene, står det **Export without forms** på knappen, og filen inneholder bare personopplysningene.
-
-Nedlastingen får navn etter personen (for eksempel `Jane_Smith_details.csv`). Den starter med en seksjon **Person** -- visningsnavn, fornavn, mellomnavn, etternavn og kallenavn, e-post, merknader for navneskilt, giverens nummer, medlemsstatus, kjønn, sivilstand, fødselsdato, jubileum, adresse, hjemme-, jobb- og mobiltelefon (med eventuelle linjenumre), og om personen er skjult fra medlemskatalogen -- etterfulgt av én seksjon per skjema med en rad for hvert spørsmål og svaret på det. Overskrifts- og betalingsspørsmål utelates. Svar med ja/nei står som *Yes* eller *No*, og datoer skrives som korte datoer.
-
-### Export Data (alt B1 har lagret, som JSON)
-
-**Export Data** laster ned én JSON-fil med alle dataene som B1 har lagret om personen: registreringen, husstanden, gruppemedlemskap, oppmøte, gaver, notater, dokumenter og skjemainnsendinger. Den er ment for innsynsforespørsler etter GDPR, og for å gi et medlem en fullstendig kopi av dataene sine. Den vises for ansatte som kan redigere personer, og den samme knappen **Export Data** finnes også i delen **Data Management** i personens redigeringsskjema. Filen får navnet `person-data-<id>.json`. Se [Bruke verktøyene for datahåndtering](../settings/data-security.md#using-the-data-management-tools).
-
-:::tip
-Bruk **Export** når en teamleder trenger en persons påmelding eller innsamlingssvar i et regneark. Bruk **Export Data** når personen selv ber om sine data.
 :::
 
 ## Fullstendig dataeksport fra Innstillinger {#full-data-export-from-settings}
@@ -67,7 +46,7 @@ For en fullstendig eksport av alle B1-dataene dine (ikke bare personer), bruk ek
 
 1. I Hurtigmenyen velger du **Innstillinger > Innstillinger**.
 2. Klikk på lenken **Import/eksport** under kirkens navn øverst i den venstre innstillingsmenyen.
-3. Under **Choose a data source**, klikk på kortet **B1 Database**.
+3. Under **Choose a data source**, klikk på kortet **B1 Database**. Velg **Hosted B1** eller din egen server, logg inn hvis du blir bedt om det, og klikk på **Load this church's data**.
 4. Gå gjennom forhåndsvisningen av dataene og klikk på **Fortsett til mål**.
 5. Under **Data to include**, la alle avkryssingsboksene være avkrysset for en fullstendig sikkerhetskopi.
 6. Under **Send it to**, klikk **B1 Backup**, og klikk deretter **Start Export**.
@@ -84,6 +63,7 @@ Sikkerhetskopifilen er ikke kryptert. Den inneholder kontaktopplysninger, gavere
 - notater om personer
 - kampuser, gudstjenester og gudstjenestetider
 - grupper og gruppemedlemmer
+- bilder for grupper, hentekontakter og skjemaer
 - fond og gaver, inkludert gaver fordelt på flere fond
 - kampanjer og løfter
 - gjentakende gaver, kun som en oversikt
@@ -109,7 +89,29 @@ Eksporter laget før 23. desember 2026 var zip-filer med CSV-filer. Du kan forts
 
 ### Få regneark i stedet {#getting-spreadsheets-instead}
 
-Sikkerhetskopien er en databasefil, så Excel og Google Sheets kan ikke åpne den. For filer du kan åpne i et regneark, velg **Breeze Export Zip** (personer, arrangementer og gaver), **Tithe.ly Export** (personer, grupper og gaver), eller **CCB / Pushpay Export** (personer og gaver) under **Send it to**. Hvis du bare trenger personer, [eksporter fra People-siden](#exporting-from-the-people-page).
+Sikkerhetskopien er en databasefil, så Excel og Google Sheets kan ikke åpne den. For filer du kan åpne i et regneark, velg **Breeze Export Zip** (personer, tagger og gaver), **Tithe.ly Export** (personer, grupper og gaver), eller **CCB / Pushpay Export** (personer og gaver) under **Send it to**. Hvis du bare trenger personer, [eksporter fra People-siden](#exporting-from-the-people-page).
+
+## Eksportere én persons registrering {#exporting-one-persons-record}
+
+Profilen til en person har to eksporthandlinger i raden med lenker under husstanden, ved siden av **Workflow** og **Merge**. De gjør forskjellige jobber:
+
+### Export (detaljer og skjemasvar som CSV)
+
+**Export** lager et regneark med detaljene til én person, pluss svarene vedkommende har gitt på [skjemaene for personer](../forms/creating-forms.md) dine. Den vises for ansatte som kan redigere eller administrere skjemaer.
+
+1. Åpne personens registrering og klikk på **Export** under husstanden.
+2. Dialogen **Export** lister alle skjemaene for personer som personen har sendt inn. Under **Forms** fjerner du haken for skjemaer du vil utelate, eller bruker **All Forms** for å veksle dem alle. Tabellen til høyre viser en forhåndsvisning av hver **Form**, **Question** og **Answer** som tas med; skriv i **Search** for å finne et spørsmål eller svar, og brikkene over tabellen teller *matching responses* og *forms selected*.
+3. Klikk på **Export**. Hvis du fjernet haken for alle skjemaene, står det **Export without forms** på knappen, og filen inneholder bare personopplysningene.
+
+Nedlastingen får navn etter personen (for eksempel `Jane_Smith_details.csv`). Den starter med en seksjon **Person** -- visningsnavn, fornavn, mellomnavn, etternavn og kallenavn, e-post, merknader for navneskilt, giverens nummer, medlemsstatus, kjønn, sivilstand, fødselsdato, jubileum, adresse, hjemme-, jobb- og mobiltelefon (med eventuelle linjenumre), og om personen er skjult fra medlemskatalogen -- etterfulgt av én seksjon per skjema med en rad for hvert spørsmål og svaret på det. Overskrifts- og betalingsspørsmål utelates. Svar med ja/nei står som *Yes* eller *No*, og datoer skrives som korte datoer.
+
+### Export Data (det B1 har lagret, som JSON) {#export-data-what-b1-holds-as-json}
+
+**Export Data** laster ned én JSON-fil med dataene som er lagret om personen på tvers av B1: registreringen, husstanden, gruppemedlemskap, oppmøte, gaver, notater, dokumenter og skjemainnsendinger. Den er ment for innsynsforespørsler etter GDPR, og for å gi et medlem en fullstendig kopi av dataene sine. Private meldinger er ikke med, fordi bare personene i en samtale kan lese dem. Den vises bare for **Domain Admins**, og den samme knappen **Export Data** finnes også i delen **Data Management** i personens redigeringsskjema. Filen får navnet `person-data-<id>.json`. Se [Bruke verktøyene for datahåndtering](../settings/data-security.md#using-the-data-management-tools).
+
+:::tip
+Bruk **Export** når en teamleder trenger en persons påmelding eller innsamlingssvar i et regneark. Bruk **Export Data** når personen selv ber om sine data.
+:::
 
 ## Eksportere gruppedata {#exporting-group-data}
 

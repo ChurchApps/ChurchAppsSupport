@@ -71,9 +71,32 @@ B1 Admin이나 다른 ChurchApps 제품에 사용하는 이메일과 비밀번�
 키오스크는 자동으로 로그인하므로 초기 설정 때 자격 증명을 한 번만 입력하면 됩니다. 이후에는 태블릿을 켜기만 하면 바로 사용할 수 있습니다.
 :::
 
+## 자체 B1 서버 사용하기 {#using-your-own-b1-server}
+
+교회가 [자체 B1 서버를 운영](../../developer/deployment/docker.md)하지 않는다면 이 섹션은 건너뛰세요. 설정을 바꾸지 않으면 앱은 표준 ChurchApps 서버에 연결합니다.
+
+1. 로그인 화면에서 로그인 카드 아래의 **Server**를 누르세요. 이미 로그인된 태블릿이라면 [관리 설정](./admin-settings.md)을 열고 **Server**를 누르세요.
+2. **Server address**(서버 주소)를 입력하세요. 예: `https://church.example.org/api`. `https://`로 시작하는 주소여야 하며, 태블릿이 신뢰하는 인증서가 있어야 합니다. `https://`는 생략해도 되며, 사이트 주소만 입력하면 앱은 그 뒤에 `/api`를 붙인 주소도 시도합니다.
+3. **Connect**를 누르세요. 앱은 그 주소에서 B1 서버가 응답하는지 확인합니다.
+4. 태블릿이 로그인되어 있거나 아직 PIN이 있다면, *This station will sign out and clear its PIN and waiting lists.*(이 스테이션은 로그아웃되고 PIN과 대기 목록이 지워집니다.)라고 경고하는 **Change servers?**(서버를 바꾸시겠습니까?) 창이 나타납니다. 계속하려면 **Change server**를 누르세요.
+5. 자체 서버의 계정으로 로그인하세요.
+
+사용 중인 주소는 로그인 화면의 **Server** 옆에 표시됩니다. 되돌리려면 같은 화면을 열고 **Use the standard server**를 누르세요.
+
+| 메시지 | 조치 방법 |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | 주소가 올바르지 않거나 `http://`로 시작합니다. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | 응답이 없습니다. 주소, 서버, 태블릿의 Wi-Fi를 확인하세요. |
+| **That address answered, but it isn't a B1 server.** | 웹사이트가 응답했지만 B1 API는 아닙니다. API 경로(보통 `/api`)를 포함하세요. |
+
+:::info
+- 자체 서버 주소를 사용하는 태블릿에서는 [손님 등록 QR 코드](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code)가 표시되지 않습니다. 앱이 회원 사이트 주소를 알지 못하기 때문입니다. 자원봉사자는 여전히 키오스크에서 [손님 추가](../check-in/adding-guests.md)를 할 수 있습니다.
+- **Server**가 보이지 않으면 앱 스토어에서 B1 Church Checkin을 업데이트하세요.
+:::
+
 ## 관리자 설정
 
-관리 설정은 헤더의 교회 로고 뒤에 숨겨져 있습니다. **교회 로고**를 빠르게 연속으로 **일곱 번** 누르고, 키오스크 PIN이 설정되어 있으면 PIN을 입력하세요. 거기서 스테이션 모드(셀프 체크인, 직원 응대 체크인, 체크아웃)를 고르고, 서비스나 프린터를 바꾸고, 스테이션 진단을 실행하고, PIN을 바꾸고, 스캐너 카메라를 고르고, 스캐너에서 시작하고, 태블릿을 관리되는 스테이션으로 등록하거나, 로그아웃할 수 있습니다. 모든 옵션은 [관리 설정 및 키오스크 PIN](./admin-settings.md)을 참조하세요.
+관리 설정은 헤더의 교회 로고 뒤에 숨겨져 있습니다. **교회 로고**를 빠르게 연속으로 **일곱 번** 누르고, 키오스크 PIN이 설정되어 있으면 PIN을 입력하세요. 거기서 스테이션 모드(Self Check-in, Assisted Check-in, Checkout)를 고르고, 서비스나 프린터를 바꾸고, 스테이션 진단을 실행하고, PIN을 바꾸고, 스캐너 카메라를 고르고, 스캐너에서 시작하고, 태블릿을 관리되는 스테이션으로 등록하고, 서버를 바꾸거나 로그아웃할 수 있습니다. 모든 옵션은 [관리 설정 및 키오스크 PIN](./admin-settings.md)을 참조하세요.
 
 :::warning
 로그아웃하면 저장된 로그인 정보, 교회 선택, 키오스크 PIN이 지워집니다. 키오스크를 다시 사용하려면 이메일과 비밀번호를 다시 입력해야 합니다. 계정을 바꾸거나 키오스크를 다시 설정해야 할 때만 로그아웃하세요.

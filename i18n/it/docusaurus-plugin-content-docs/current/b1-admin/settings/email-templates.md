@@ -72,7 +72,7 @@ Un modello con la categoria **Testo** è un messaggio di solo testo per gli SMS,
 - Compaiono anche nell'elenco **Inizia da un modello** dell'azione del flusso di lavoro [Invia SMS](../serving/workflows.md#sending-a-text).
 - Sono esclusi dai selettori dei modelli di email, compresa l'azione del flusso di lavoro **Invia Email**.
 
-Per inviare SMS è necessario un [fornitore di SMS](./church-settings.md#texting) collegato.
+Per inviare SMS è necessario un [fornitore di SMS](./church-settings.md#texting) collegato. Se il tuo fornitore è WhatsApp, questi non sono i modelli che Meta approva: un modello di testo qui viene inviato all'interno del tuo annuncio generale, su una riga e con fino a 900 caratteri. Vedi [Messaggi di testo WhatsApp](./whatsapp.md#sending-messages).
 
 ## Visualizzare in anteprima un modello {#previewing-a-template}
 

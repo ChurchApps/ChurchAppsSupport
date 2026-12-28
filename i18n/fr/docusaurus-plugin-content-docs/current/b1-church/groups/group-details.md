@@ -176,7 +176,7 @@ Après l'envoi d'une demande, le bouton est remplacé par un avis **Demande en a
 
 Si vous n'étiez pas connecté et avez cliqué sur **Se connecter pour rejoindre**, vous revenez au groupe après la connexion et l'étape d'adhésion démarre automatiquement : un groupe ouvert vous ajoute immédiatement, et un groupe qui exige une approbation ouvre la boîte de dialogue **Demander à rejoindre**.
 
-Si aucun bouton n'apparaît, le groupe est fermé et les membres doivent être ajoutés manuellement par un responsable ou un administrateur.
+Si aucun bouton n'apparaît, le groupe est fermé et les membres doivent être ajoutés manuellement par un responsable ou un administrateur. Les ministères de service n'affichent jamais de bouton d'inscription, car ce sont leurs responsables qui choisissent qui en fait partie.
 
 :::info
 Vous devez être connecté pour rejoindre un groupe ou demander à le rejoindre. Si un groupe est fermé et que vous souhaitez le rejoindre, contactez le secrétariat de votre église ou un responsable du groupe.

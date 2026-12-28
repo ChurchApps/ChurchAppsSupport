@@ -37,18 +37,18 @@ Transfer-verktøyet leder deg gjennom fire steg: Source, Preview, Destination og
 
 ## Steg 1 - Velg kilden din
 
-Velg hvor dataene dine kommer fra. Det finnes åtte alternativer:
+Velg hvor dataene dine kommer fra, eller klikk på **Detect format from file** og la verktøyet foreslå ett.
 
-- **B1 Database** — Henter data direkte fra din eksisterende B1-menighet. Nyttig for å lage en sikkerhetskopi eller konvertere dataene dine til et annet format. Du må være innlogget for å bruke dette alternativet.
-- **B1 Backup** — `.sqlite`-filen fra en B1 Backup-eksport. Når du laster den inn i **B1 Database**, gjenopprettes det sikkerhetskopien inneholder, unntatt gjentakende gaver (se [Hva sikkerhetskopien inneholder](./exporting-data.md#b1-backup-contents)). Hvis filen er skadet eller ikke er en B1-sikkerhetskopi, sier verktøyet fra om det, og ingenting importeres.
-- **B1 Import Zip** — En zip-fil med CSV-filer i B1s eldre format. Bruk den til å gjenopprette en eksport laget før sikkerhetskopier ble én `.sqlite`-fil 23. desember 2026. Disse zip-filene har ingen notater, kampanjer, løfter eller gjentakende gaver.
-- **Breeze Import Zip** — En zip-fil med eksporterte filer fra Breeze ChMS.
-- **Planning Center Zip** — En zip- eller CSV-fil eksportert fra Planning Center.
+- **B1 Database** — Leser direkte fra en B1-menighet. Velg **Hosted B1** eller **My own server**, logg inn, og klikk deretter på **Load this church's data**. Se [Flytte mellom Hosted B1 og din egen server](#moving-servers).
+- **B1 Backup** — `.sqlite`-filen fra en B1 Backup-eksport. Når du laster den inn i **B1 Database**, gjenopprettes det sikkerhetskopien inneholder, unntatt gjentakende gaver (se [Hva sikkerhetskopien inneholder](./exporting-data.md#b1-backup-contents)). Hvis filen er skadet eller ikke er en B1-sikkerhetskopi, sier verktøyet fra om det, og ingenting importeres. Hvis du vil prøve verktøyet først, bruk lenken for å laste ned en eksempelmenighet.
 - **Custom CSV / Excel** — Enhver CSV- eller Excel-fil med personopplysninger. Etter opplasting må du koble kolonnene dine til B1-felt før importen fortsetter.
-- **Tithe.ly CSV** — En eksportfil med personer eller gaver fra Tithe.ly (CSV- eller Excel-format godtas).
-- **CCB / Pushpay CSV** — En CSV-eksport med personer eller gaver fra Church Community Builder eller Pushpay.
+- **B1 Import Zip** — En zip-fil med CSV-filer i B1s eldre format. Bruk den til å gjenopprette en eksport laget før sikkerhetskopier ble én `.sqlite`-fil 23. desember 2026. Disse zip-filene har ingen notater, kampanjer, løfter eller gjentakende gaver.
+- **Breeze** — Personer, tagger (som grupper), bidrag og notater.
+- **Planning Center** — Personer, husstander og gaver.
+- **Tithe.ly** — Personer, transaksjoner og grupper.
+- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, **Servant Keeper**, **ACS**, **ShelbyNext**, **Subsplash** og **TouchPoint** — Personer og gaver.
 
-Du kan dra og slippe filen din over opplastingsområdet, eller klikke for å bla etter den.
+Du kan dra og slippe filene dine over opplastingsområdet, eller klikke for å bla etter dem. For de andre plattformene velger du person- og gavefilene **samtidig**; de trenger ikke pakkes i zip først. Hvis en fil ikke kan leses, viser verktøyet feilmeldingen i stedet for å starte på nytt.
 
 ---
 
@@ -93,7 +93,7 @@ Etter opplasting viser verktøyet en forhåndsvisning av alt som skal importeres
 - **Donations** — Batcher, fond, givere og beløp.
 - **Forms** — Skjemanavn og innholdstyper.
 
-Over fanene teller verktøyet **People**, **Households**, **Groups**, **Gifts**, **Attendance** og **Forms** det har lest, og kjører en rekke kontroller. En grønn boks betyr at ingenting hindrer overføringen; en gul boks viser kontrollene som må sjekkes (for eksempel gaver der giveren ikke står i filen) og hvor mange personer som ser ut til å være mulige duplikater av hverandre. Den nevner også kolonner som inneholder data B1 ikke vil lagre, så behold den opprinnelige filen. Hvis filen har gaver, viser **Giving summary** totalene etter valuta, slik at du kan sammenligne dem med det gamle systemet.
+Over fanene teller verktøyet **People**, **Households**, **Groups**, **Gifts**, **Attendance** og **Forms** det har lest, og kjører en rekke kontroller. En grønn boks betyr at ingenting hindrer overføringen; en gul boks viser kontrollene som må sjekkes (for eksempel gaver der giveren ikke står i filen) og hvor mange personer som ser ut til å være mulige duplikater av hverandre. En gave med et problem, for eksempel et manglende beløp eller fondbeløp som ikke summerer seg til gavens totalbeløp, identifiseres med beløp, dato, giver, batch og fond, slik at du kan finne den. Hvis gavene kom fra **B1 Database**, retter du dem i B1 Admin og starter deretter på nytt fra første steg. Den nevner også kolonner som inneholder data B1 ikke vil lagre, så behold den opprinnelige filen. Hvis filen har gaver, viser **Giving summary** totalene etter valuta, slik at du kan sammenligne dem med det gamle systemet.
 
 Åpne **Review and repair records** for å rette opp problemer uten å redigere filen. Endringer her gjelder bare for denne overføringen:
 
@@ -116,7 +116,7 @@ Gå gjennom dette nøye før du fortsetter. Hvis noe ser feil ut, klikk på **St
 
 Under **Data to include** fjerner du avkryssingen for alt du ikke vil overføre: **People & Households**, **Groups & Members**, **Attendance**, **Donations**, eller **Forms & Submissions**. Velg deretter under **Send it to** hvor du vil at dataene skal havne:
 
-- **B1 Database** — Importerer direkte inn i menighetens B1-database. Etter at du har valgt dette, sjekker verktøyet de nåværende B1-postene og viser **Review changes to** med menighetens navn (se [Gjennomgå treff med eksisterende personer](#reviewing-matches)), deretter et endelig antall poster som skal legges til. Klikk på **Start Transfer** for å bekrefte.
+- **B1 Database** — Importerer direkte inn i en B1-menighet, på Hosted B1 eller din egen server. Etter at du har logget inn, sjekker verktøyet de nåværende B1-postene og viser **Review changes to** med menighetens navn (se [Gjennomgå treff med eksisterende personer](#reviewing-matches)), deretter et endelig antall poster som skal legges til. Klikk på **Start Transfer** for å bekrefte.
 - **B1 Backup** — Laster ned dataene dine, med bilder, som én `.sqlite`-fil som senere kan gjenopprettes. Filen er ikke kryptert, så hold den privat. Se [Eksportere data](./exporting-data.md#full-data-export-from-settings).
 - **Breeze Export Zip** — Konverterer dataene dine til Breeze-format.
 - **Planning Center Zip** — Konverterer dataene dine til Planning Center-format.
@@ -136,7 +136,7 @@ Når du importerer til **B1 Database**, sammenligner verktøyet hver innkommende
 **Link all unique name and contact matches** kobler alle personer hvis navn og kontaktopplysninger stemmer nøyaktig med én B1-person. **Reset all** går tilbake til **Keep both** for alle. En linje under listen summerer hva som vil bli koblet, oppdatert, hoppet over, og hvor mange gaver som utelates. Hvis noen personer skal slås sammen, må du krysse av for **Apply the reviewed profile updates. Back up B1 first.** før **Start Transfer** blir tilgjengelig.
 
 :::warning
-Kilden og målet kan ikke være samme format. Hvis de er like, advarer verktøyet deg for å forhindre utilsiktet duplisering.
+Å kopiere en menighet over seg selv ville duplisere alt. Når dataene kommer fra en B1-menighet, ber verktøyet deg velge en annen server eller menighet som mål.
 :::
 
 ---
@@ -147,7 +147,7 @@ Verktøyet behandler overføringen og viser fremdrift for hvert steg:
 
 - Campuses, Services og Times
 - People
-- Photos
+- Bilder, og bilder for grupper, hentesteder og skjemaer
 - Notater
 - Groups og Group Members
 - Donations, kampanjer og løfter
@@ -174,50 +174,48 @@ Lukk ikke nettleseren mens overføringen pågår. Vent til alle steg viser som f
 
 ---
 
-## Forberede en Breeze Import Zip
+## Flytte mellom Hosted B1 og din egen server {#moving-servers}
 
-1. I Breeze går du til **Settings** og klikker på **Export** i venstre sidemeny.
-2. Eksporter tre separate filer: **People**, **Tags** og **Contributions**.
-3. Velg alle tre filene, høyreklikk, og pakk dem sammen i én zip-fil.
-   - På en Mac: velg filene, høyreklikk, og velg **Compress**.
-   - På en PC: velg filene, høyreklikk, velg **Send to**, og deretter **Compressed (zipped) folder**.
-4. Last opp zip-filen med alternativet **Breeze Import Zip** i steg 1.
+Du kan flytte en menighet fra Hosted B1 til en server du driver selv, eller omvendt:
 
-Breeze-importen overfører personer, grupper (tags) og gaveregistreringer automatisk.
+1. Under **Choose a data source** klikker du på **B1 Database** og velger hvor menigheten er nå: **Hosted B1** eller **My own server**.
+2. For din egen server skriver du inn **API address**, vanligvis adressen til B1-nettstedet ditt etterfulgt av `/api`, og klikker på **Connect**. Serveren må bruke HTTPS.
+3. Logg inn med kontoen din på den serveren, og klikk deretter på **Load this church's data**.
+4. Gjennomgå forhåndsvisningen og klikk på **Continue to Destination**.
+5. Klikk på **B1 Database** igjen, velg den andre serveren, og logg inn der. Menigheten må allerede finnes på den serveren.
+6. Gå gjennom gjennomgangen, og klikk på **Start Transfer**. Hold fanen åpen til overføringen er ferdig.
 
----
+Personbilder og bildene for grupper, hentekontakter og skjemaer kopieres til den nye serveren. Innlogginger, roller, betalingsinnstillinger, lagrede kort, nettsidesider, meldinger og planer flyttes ikke, og givere med gjentakende gaver må sette dem opp på nytt.
 
-## Forberede en Planning Center-eksport
-
-1. Logg inn på Planning Center og åpne produktet **People**.
-2. Klikk på **Lists** i venstre sidemeny og lag en liste som inkluderer alle du vil ta med. (Hvis du allerede har en liste over hele menigheten, bruk den.)
-3. Åpne listen og bruk alternativet **export** for å laste ned personene dine som en **CSV**-fil. Ta med feltene du vil beholde — navn, e-post, telefon, adresse, fødselsdato, kjønn og medlemsstatus blir alle koblet til B1.
-4. Hvis Planning Center gir deg mer enn én fil, velg dem alle, høyreklikk, og pakk dem sammen i én zip-fil.
-   - På en Mac: velg filene, høyreklikk, og velg **Compress**.
-   - På en PC: velg filene, høyreklikk, velg **Send to**, og deretter **Compressed (zipped) folder**.
-5. Last opp CSV-filen eller zip-filen med alternativet **Planning Center Zip** i steg 1.
-
-Etter opplasting går du videre til forhåndsvisningen og bekrefter at personene og husstandene dine ser riktige ut før du kjører importen.
+Hvis du åpner verktøyet fra din egen server, heter valgene **This server**, **Hosted B1** og **Another server**.
 
 ---
 
-## Forberede en Tithe.ly-eksport
+## Forberede filer fra andre plattformer {#preparing-files-from-other-platforms}
 
-1. I Tithe.ly eksporterer du **People**-dataene dine som en CSV- eller Excel-fil. Du kan også eksportere en egen **Giving**-fil hvis du vil ta med gaveregistreringer.
-2. Verktøyet registrerer automatisk om filen inneholder person- eller givingsdata, basert på kolonnenavnene.
-3. Last opp filen med alternativet **Tithe.ly CSV** i steg 1.
+Eksporter hver type data til CSV eller Excel, og velg deretter alle filene samtidig i steg 1. Kolonnene kan stå i hvilken som helst rekkefølge, men behold overskriftsraden og ID-kolonnene. For å ta med bilder legger du til en zip-fil med bilder som er navngitt etter hver persons ID.
 
-:::info
-Tithe.ly-eksporter kan importeres én fil om gangen. Kjør prosessen to ganger hvis du må importere både personer og gaver hver for seg.
+| Plattform | Hva du skal eksportere |
+|---|---|
+| Breeze | **People**, **Tags**, **Contributions** og **Notes**, fra eksportsiden under **Settings**. Behold Breezes filnavn, fordi tagger gjenkjennes på dem. |
+| Planning Center | En People-liste (eller alle) som CSV, med kolonnene **Person ID** og **Household**. Gaver som CSV, med giverens **Person ID**. |
+| Tithe.ly | Personer, og transaksjoner der kolonnene for navn, e-post, dato, beløp og fond vises. |
+| CCB / Pushpay | Individer og rapporten **Transaction Detail**, hver med individ- og familie-ID-ene. Fra Pushpay Giving eksporterer du **Transactions** med betalernes navn og e-postadresser. |
+| Elvanto | En personrapport med **Member ID** og familiekolonnene, og rapporten **Transactions** under **Reports > Financial**. Givere kobles til etter navn. |
+| FellowshipOne | Rapport **P9400** for personer og **G1050** for gaver. |
+| Realm | Et egendefinert søk som **Individual List (.csv)** med **Individual Id** og **Family Id**, og rapporten **Detailed Giving**. |
+| Servant Keeper | Personer og bidrag til Excel, med **Individual ID** i hver og **Family ID** for personer. Behold **Account Name**, **Pay Type** og **Batch Date** for bidrag. |
+| ACS | **Advanced Export** for personer, med **Individual ID** og **Family ID**, og rapporten **Gift Detail Listing**. |
+| ShelbyNext | **Export People to CSV** med alternativet **Full** for felt, og gaver med **User Id**. |
+| Subsplash | **Transactions** fra **Giving**. Givere legges til fra denne filen. |
+| TouchPoint | Standard Excel-eksport for personer, med **PeopleId** og **FamilyId**, og givernes detaljer eller bidrag. |
+| ChurchTrac, Rock RMS, Shelby v5, Church Windows, PowerChurch og andre | En personregnearkfil, ved hjelp av **Custom CSV / Excel**. ChurchTrac utelater kolonnenavnene, så legg til en overskriftsrad først. |
+
+Gaver kobles til personer etter ID, eller etter navn og e-post når det ikke finnes noen ID. En navngitt giver som ikke står i personfilen, legges til. Mislykkede, annullerte og refunderte betalinger hoppes over. Forhåndsvisningen viser alt som ble utelatt.
+
+:::warning
+Disse plattformene lar deg velge hvilke kolonner som eksporteres, og de kan endre dem når som helst. Sammenlign antall personer og **Giving summary** i forhåndsvisningen med det gamle systemet før du overfører.
 :::
-
----
-
-## Forberede en CCB- eller Pushpay-eksport
-
-1. I Church Community Builder eller Pushpay eksporterer du **People**-dataene dine som en CSV-fil. Du kan også eksportere en egen fil for giving/bidrag.
-2. Verktøyet registrerer automatisk om filen inneholder person- eller givingsdata, basert på kolonnenavnene.
-3. Last opp filen med alternativet **CCB / Pushpay CSV** i steg 1.
 
 ---
 

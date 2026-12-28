@@ -96,7 +96,7 @@ Trykk på **Administrer** i seksjonen **Betalingsmetoder** for å åpne boksen *
 - **Add Bank Account** (Stripe) -- **Connect Bank Account** logger deg inn i banken din gjennom Stripe Financial Connections («Your bank credentials are never shared with us.»). De fleste banker bekrefter umiddelbart; hvis din ikke kan det, legges kontoen til med et notat om å sjekke kontoutskriften for to små innskudd. Når de kommer, klikker du **Verify Account** ved siden av bankkontoen, skriver inn beløpene for **First Deposit** og **Second Deposit**, og lagrer («Bank account verified.»). Inntil da kan kontoen ikke brukes til en gave. Blyanten ved en bankkonto lar deg rette **Account Holder Name** og om kontoinnehaveren er en **Individual** eller **Company**.
 - **Delete** -- søppelkasseikonet spør «Are you sure you wish to delete this payment method?» og fjerner den.
 
-Menigheter på Paystack lagrer et kort når du krysser av for **Save this card** ved giving. Menigheter på PayPal har ingen lagrede betalingsmetoder å administrere.
+Menigheter på Paystack lagrer et kort når du krysser av for **Save this card** ved giving; menigheter på PayPal eller PawaPay (mobilpenger) har ingen lagrede betalingsmetoder å administrere.
 
 :::info
 Du kan ikke slette et kort eller en bankkonto som en av de gjentagende gavene dine belastes til. Du ser da «This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one.» Endre den gjentagende gaven til å bruke en annen betalingsmetode (eller avslutt den), og slett deretter den gamle.

@@ -96,7 +96,7 @@ description: "在 B1.church 成员门户的奉献页面中查看您过往的奉�
 - **添加银行账户**（Stripe）-- **Connect Bank Account**（连接银行账户）会通过 Stripe Financial Connections 让您登录银行（"Your bank credentials are never shared with us."（您的银行凭据绝不会与我们共享。））。大多数银行可即时验证；如果您的银行无法即时验证，该账户会被添加，并附带提示：请查看对账单，留意两笔小额微存款。收到后，点击银行账户旁的**Verify Account**（验证账户），输入**First Deposit**（第一笔存款）和**Second Deposit**（第二笔存款）的金额，然后保存（显示"Bank account verified."（银行账户已验证。））。在此之前，该账户无法用于奉献。银行账户上的铅笔可用于更正**Account Holder Name**（账户持有人姓名），以及持有人是**Individual**（个人）还是**Company**（公司）。
 - **删除** -- 垃圾桶图标会询问"Are you sure you wish to delete this payment method?"（确定要删除此付款方式吗？），并将其移除。
 
-使用 Paystack 的教会会在您奉献时勾选**保存此卡**后保存卡片；使用 PayPal 的教会没有可管理的已保存付款方式。
+使用 Paystack 的教会会在您奉献时勾选**保存此卡**后保存卡片；使用 PayPal 或 PawaPay（移动货币）的教会没有可管理的已保存付款方式。
 
 :::info
 如果某张卡或银行账户正被您的某笔定期奉献用于扣款，则无法删除它。您会看到"This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one."（此付款方式正被一笔定期奉献使用。请先将该奉献改为其他付款方式，再删除此付款方式。）。请编辑定期奉献以改用其他付款方式（或取消该奉献），然后再删除旧的付款方式。

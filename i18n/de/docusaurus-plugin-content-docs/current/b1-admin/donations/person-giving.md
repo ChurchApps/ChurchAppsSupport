@@ -84,7 +84,7 @@ Das Ändern, Pausieren oder Beenden einer wiederkehrenden Gabe einer anderen Per
 
 ## Zahlungsmethoden eines Spenders verwalten {#managing-a-donors-payment-methods}
 
-Klicken Sie auf **Zahlungsmethoden**, um **Zahlungsmethoden** zu öffnen, eine Liste der gespeicherten Karten und Bankkonten des Spenders mit den letzten vier Ziffern („Keine gespeicherten Zahlungsmethoden.“, wenn keine vorhanden sind). Die Liste erscheint nur, wenn Ihr Anbieter Zahlungsmethoden speichern kann (Stripe, Kingdom Funding oder Paystack); bei PayPal bleibt die Ansicht leer.
+Klicken Sie auf **Zahlungsmethoden**, um **Zahlungsmethoden** zu öffnen, eine Liste der gespeicherten Karten und Bankkonten des Spenders mit den letzten vier Ziffern („Keine gespeicherten Zahlungsmethoden.“, wenn keine vorhanden sind). Die Liste erscheint nur, wenn Ihr Anbieter Zahlungsmethoden speichern kann (Stripe, Kingdom Funding oder Paystack); bei PayPal und PawaPay bleibt die Ansicht leer.
 
 - Klicken Sie auf die Schaltfläche **+** und wählen Sie **Karte hinzufügen** oder **Bankkonto hinzufügen** (Bankkonten werden für Stripe und Kingdom Funding angeboten). Geben Sie die Angaben im geöffneten Formular ein und speichern Sie.
 - Ein Bankkonto, das ohne sofortige Verifizierung hinzugefügt wurde, zeigt einen Link **Konto verifizieren**, bis die Kleinbeträge des Spenders eingegeben wurden.

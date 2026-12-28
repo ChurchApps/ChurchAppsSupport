@@ -33,6 +33,7 @@ Mayroon ding isang column ang file para sa bawat [custom field](../settings/cust
 - Ipinapakita ang text at numero gaya ng pagkakalagay ng mga ito, ang petsa bilang maikling petsa, ang Yes/No na field bilang *Yes* o *No*, at ang Multiple Choice na field bilang label ng opsyon.
 - Blangko ang cell para sa sinumang walang halaga, at nakakakuha pa rin ng column ang field na walang sumagot.
 - Dinadagdagan ng " (custom)" ang heading ng custom field na may kaparehong pangalan ng isang standard column. Halimbawa, ang custom field na pinangalanang *Grade* ay ie-export bilang *Grade (custom)*.
+- Ang value na nagsisimula sa `=` o `@`, o sa `+` o `-` kapag hindi ito numero, ay lalagyan ng single quote (`'`) sa unahan, para ipakita ng Excel at Google Sheets ito bilang teksto sa halip na patakbuhin bilang formula. Hindi binabago ang mga numero ng telepono gaya ng *+1 555 0100*. Ganito rin ang ginagawa ng iba pang **Export** button sa B1 Admin.
 - Kapag hindi ma-load ng B1 ang mga halaga ng isang field, aalisin ang column na iyon at makikita mo ang *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
@@ -45,7 +46,7 @@ Para sa kumpletong export ng lahat ng datos mo sa B1 (hindi lang ng mga tao), ga
 
 1. Sa Jump menu, piliin ang **Settings > Settings**.
 2. I-click ang link na **Import/Export** sa ilalim ng pangalan ng iyong simbahan sa itaas ng kaliwang settings menu.
-3. Sa ilalim ng **Choose a data source**, i-click ang card na **B1 Database**.
+3. Sa ilalim ng **Choose a data source**, i-click ang card na **B1 Database**. Piliin ang **Hosted B1** o ang sarili mong server, mag-sign in kung hinihingi, at i-click ang **Load this church's data**.
 4. Suriin ang preview ng datos at i-click ang **Continue to Destination**.
 5. Sa ilalim ng **Data to include**, iwanang naka-check ang bawat kahon para sa buong backup.
 6. Sa ilalim ng **Send it to**, i-click ang **B1 Backup**, pagkatapos i-click ang **Start Export**.
@@ -62,6 +63,7 @@ Ang backup file ay hindi naka-encrypt. Naglalaman ito ng contact details, mga ta
 - mga note tungkol sa mga tao
 - mga campus, service, at oras ng service
 - mga grupo at miyembro ng grupo
+- mga larawan para sa mga grupo, pickup contact, at form
 - mga pondo at donasyon, kasama ang mga regalong hinati sa ilang pondo
 - mga campaign at pledge
 - mga recurring na handog, bilang talaan lamang
@@ -72,7 +74,7 @@ Ang backup file ay hindi naka-encrypt. Naglalaman ito ng contact details, mga ta
 
 Hindi nito dala ang mga login, role, naka-save na payment method, mga setting ng simbahan at pagbabayad, mga mensahe, plano at iskedyul ng serving, task, calendar, pahina ng website, mga na-upload na file, mga naka-archive na grupo at form, o mga pribadong listahang gawa ng ibang tao.
 
-**Ang backup ay naglalaman lamang ng kung ano ang pinapayagan mong makita.** Kung hindi sakop ng iyong role ang isang bagay, ililista ito ng B1 Transfer sa ilalim ng **Left out** bago mag-export, at muli kapag binuksan ang file. Para sa buong backup, ipagawa ito sa taong may buong access. Ang larawang hindi ma-download ay nilalaktawan at nakasaad sa file.
+**Ang backup ay naglalaman lamang ng kung ano ang pinapayagan mong makita.** Kung hindi sakop ng iyong role ang isang bagay, ililista ito ng B1 Transfer sa ilalim ng **Left out** bago mag-export, at muli kapag binuksan ang file. Para sa buong backup, ipagawa ito sa taong may buong access. Ang larawan na hindi ma-download ay nilalaktawan at nakasaad sa file.
 
 ### Pagbabalik ng Backup {#restoring-a-backup}
 
@@ -87,7 +89,7 @@ Ang mga export na ginawa bago ang Disyembre 23, 2026 ay mga zip file ng CSV. Mai
 
 ### Pagkuha ng Spreadsheet sa Halip {#getting-spreadsheets-instead}
 
-Ang backup ay isang database file, kaya hindi ito mabubuksan ng Excel at Google Sheets. Para sa mga file na mabubuksan sa spreadsheet, piliin ang **Breeze Export Zip** (people, events, at giving), **Tithe.ly Export** (people, groups, at giving), o **CCB / Pushpay Export** (people at giving) sa ilalim ng **Send it to**. Kung people lang ang kailangan mo, [mag-export mula sa People page](#exporting-from-the-people-page).
+Ang backup ay isang database file, kaya hindi ito mabubuksan ng Excel at Google Sheets. Para sa mga file na mabubuksan sa spreadsheet, piliin ang **Breeze Export Zip** (people, tags, at giving), **Tithe.ly Export** (people, groups, at giving), o **CCB / Pushpay Export** (people at giving) sa ilalim ng **Send it to**. Kung people lang ang kailangan mo, [mag-export mula sa People page](#exporting-from-the-people-page).
 
 ## Pag-export ng Record ng Isang Tao {#exporting-one-persons-record}
 
@@ -103,9 +105,9 @@ Ang **Export** ay gumagawa ng spreadsheet ng mga detalye ng isang tao kasama ang
 
 Ang pangalan ng download ay batay sa tao (halimbawa, `Jane_Smith_details.csv`). Nagsisimula ito sa seksyong **Person** -- display, first, middle, at last name, nick name, email, name tag notes, donor number, membership status, gender, marital status, birth date, anniversary, address, home, work, at mobile phone (kasama ang extension), at kung nakatago ba ang tao sa member directory -- na sinusundan ng isang seksyon bawat form na may row para sa bawat tanong at sagot nito. Inaalis ang heading at payment question. Ang sagot na Yes/No ay nababasang *Yes* o *No*, at ang petsa ay nakasulat bilang maikling petsa.
 
-### Export Data (lahat ng hawak ng B1, bilang JSON)
+### Export Data (kung ano ang hawak ng B1, bilang JSON) {#export-data-what-b1-holds-as-json}
 
-Ang **Export Data** ay nagda-download ng iisang JSON file ng lahat ng datos ng tao na nakaimbak sa B1: ang kanyang record, household, membership sa grupo, attendance, giving, notes, dokumento, at mga form submission. Para ito sa mga data-subject access request sa ilalim ng GDPR at para mabigyan ang isang miyembro ng kumpletong kopya ng kanyang datos. Lumalabas ito para sa staff na maaaring mag-edit ng people, at nasa seksyong **Data Management** ng edit form ng tao rin ang parehong button na **Export Data**. Ang pangalan ng file ay `person-data-<id>.json`. Tingnan ang [Using the Data Management Tools](../settings/data-security.md#using-the-data-management-tools).
+Nagda-download ang **Export Data** ng iisang JSON file ng datos na nakaimbak para sa tao sa buong B1: ang kanyang record, household, membership sa grupo, attendance, giving, notes, dokumento, at mga form submission. Para ito sa mga data-subject access request sa ilalim ng GDPR at para mabigyan ang isang miyembro ng kumpletong kopya ng kanyang datos. Hindi kasama ang mga pribadong mensahe, dahil ang mga taong nasa usapan lamang ang makakabasa nito. Makikita lamang ito ng **Domain Admins**, at nasa seksyong **Data Management** ng edit form ng tao rin ang parehong button na **Export Data**. Ang pangalan ng file ay `person-data-<id>.json`. Tingnan ang [Using the Data Management Tools](../settings/data-security.md#using-the-data-management-tools).
 
 :::tip
 Gamitin ang **Export** kapag kailangan ng lider ng ministry ang sagot sa registration o intake ng isang tao sa spreadsheet. Gamitin ang **Export Data** kapag ang mismong tao ang humiling ng kanyang datos.

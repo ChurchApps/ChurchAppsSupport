@@ -16,7 +16,7 @@ Ang seksyong Serving ang sentro mo para i-coordinate ang mga volunteer at planuh
 
 Kapag binuksan mo ang pahinang **Serving**, makikita mo ang iyong mga ministry bilang mga tab sa itaas. May sariling plan type at mga team ang bawat ministry, kaya maaari mong pamahalaan nang hiwalay ang maraming ministry. Halimbawa, maaaring may magkakahiwalay kang tab para sa Worship, Kids Ministry, at Hospitality.
 
-Maaari ring i-access ng mga non-admin na staff na miyembro ng isang ministry ang Serving page. Ang makikita lamang nila ay ang mga ministry na kinabibilangan nila, at maaari silang gumawa at mag-edit ng mga plan, assignment, plan type, at service order para sa kanilang ministry nang hindi kailangan ang buong admin permission.
+Maaari ring i-access ng mga non-admin na staff na miyembro ng isang ministry ang Serving page. Ang makikita lamang nila ay ang mga ministry na kinabibilangan nila. Maaaring gumawa at mag-edit ng mga plan, assignment, plan type, at service order ng ministry ang mga leader nito nang hindi kailangan ang buong admin permission; maaari lamang tingnan ng ibang miyembro ang mga plan pero hindi ito mabago.
 
 :::tip
 Kung admin ka, ang mga tab ay nagpapakita ng mga ministry na kinabibilangan mo, kasama ang anumang ministry na wala pang miyembro (**Mine**). Piliin ang **All** para makita ang bawat ministry. Nakakatulong ito kapag kailangan mong suriin ang mga assignment sa maraming team. Kung maraming ministry ang simbahan mo, may lalabas na kahong **Find a ministry** para i-filter ang mga tab ayon sa pangalan.

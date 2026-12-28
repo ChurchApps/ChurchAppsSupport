@@ -17,7 +17,7 @@ La mise en place de B1 Church Checkin ne prend que quelques minutes. Cette secti
 - **Une tablette iPad ou Android** -- Une tablette de 10 pouces est idéale pour l'expérience kiosque. L'application fonctionne en orientation portrait.
 - **Un compte ChurchApps avec accès à l'enregistrement** -- L'adresse courriel et le mot de passe que vous utilisez pour B1 Admin ou d'autres produits ChurchApps, avec l'autorisation **Enregistrement** dans votre église (voir [Comptes de kiosque d'enregistrement](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **Wi-Fi** -- Le kiosque a besoin d'une connexion Internet pour chaque enregistrement ; voir [Dépannage et fonctionnement hors ligne](./troubleshooting.md).
-- **Une imprimante d'étiquettes réseau** (facultatif) -- Une imprimante d'étiquettes Brother QL ou Zebra sur le même réseau Wi-Fi, pour imprimer les étiquettes nominatives et les coupons de récupération parentale. L'application peut analyser votre réseau local pour la trouver.
+- **Une imprimante d'étiquettes réseau** (facultatif) -- Une imprimante Brother QL, Zebra ou une autre [imprimante d'étiquettes prise en charge](./printer-setup.md#supported-printers-and-labels) sur le même réseau Wi-Fi, pour imprimer les étiquettes nominatives et les coupons de récupération parentale. L'application peut analyser votre réseau local pour trouver les modèles Brother QL et Zebra.
 
 ## Installation
 

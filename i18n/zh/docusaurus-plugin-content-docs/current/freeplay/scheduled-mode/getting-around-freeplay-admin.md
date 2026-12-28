@@ -62,6 +62,10 @@ description: "使用您的 ChurchApps 登录信息登录 admin.freeplay.church�
 
 点击右上角的名称或头像即可打开用户菜单。除了切换教会和退出登录外，它还提供 **Theme**（主题）切换，可选 **Light**（浅色）和 **Dark**（深色）。FreePlay Admin 会以您设备偏好的模式启动，并在该浏览器中记住您的选择。
 
+## 语言 {#language}
+
+FreePlay Admin 会以您浏览器的首选语言显示，日期和时间也会相应调整格式。它提供[与电视应用相同的语言](../getting-started/index.md#language)，另外还有罗马尼亚语，其他语言则显示为英文。若要更改语言，请在浏览器设置中更改首选语言，然后重新加载页面。屏幕、播放列表和日历的名称会保留您输入时的原样。
+
 ## 入门清单
 
 在每个步骤完成之前，**Screens** 页面会显示一份 **Get started**（入门）清单，包含四个步骤，每个步骤都有一个链接：**Connect a provider**（连接提供商）、**Build a playlist**（创建播放列表）、**Put it on the calendar**（放入日历）和 **Pair a screen**（配对屏幕）。已完成的步骤会显示勾选标记。点击 **Hide**（隐藏）即可在此浏览器中永久关闭该清单。有关每个步骤的具体内容，请参阅[定时模式](./index.md#getting-started)。

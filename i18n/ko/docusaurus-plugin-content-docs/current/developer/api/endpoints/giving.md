@@ -107,7 +107,16 @@ Authorization: Bearer <token>
 | POST | `/captcha-verify` | Public | — | reCAPTCHA 토큰 확인. 본문: `{ token, churchId? }`. 사람으로 확인되면 `{ response: "human", pass }`를 반환하며, `pass`는 10분 동안 유효한 서명된 손님 헌금 통과 값임(`churchId`를 보내면 그 교회에만 유효) |
 | POST | `/register-domain` | Public | — | 웹사이트 도메인을 교회의 Stripe 게이트웨이에 결제 수단 도메인으로 등록. Apple Pay 같은 월렛 결제에 해당 호스트에서 필요함. 본문: `{ churchId, domain }`. 도메인은 교회 자신의 `b1.church` 하위 도메인이거나 교회에 속한 사용자 지정 도메인이어야 하며, 그렇지 않으면 `400`. `{ registered: true, created }`를 반환하거나, `reason`이 `local`(localhost) 또는 `unsupported`인 `{ registered: false, reason }`을 반환. 같은 교회와 도메인에 대해 한 시간 안에 다시 호출하면 게이트웨이에 연락하지 않고 `{ registered: true, created: false }`를 반환. 교회에 Stripe 게이트웨이가 없으면 `404`; 게이트웨이 호출이 실패하면 `502` |
 
-Api가 `CAPTCHA_ENFORCE=true`로 실행되면, 로그인하지 않은 손님의 `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, `/giving/paymentmethods/ach-setup-intent-anon` 호출(그리고 금액이 있는 손님의 `POST /content/registrations/register` 호출)은 본문에 해당 `captchaPass`를 포함해야 합니다. 그렇지 않으면 403 `Captcha verification required`를 반환합니다. Stripe 손님 흐름은 두 번(카드 추가, 그다음 청구) 호출하므로, 통과 값은 만료되기 전까지 다시 사용할 수 있습니다. 로그인한 사용자의 호출은 영향을 받지 않습니다. `CAPTCHA_ENFORCE`의 기본값은 `false`이며, `@churchapps/apphelper`의 손님 헌금 양식은 통과 값을 자동으로 보냅니다.
+로그인하지 않았거나 아직 교회에 속하지 않은 로그인 계정으로 호출하는 사용자는 헌금 경로에서 **guest**(손님)입니다.
+
+Api가 `CAPTCHA_ENFORCE=true`로 실행되면, 손님의 `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, `/giving/paymentmethods/ach-setup-intent-anon` 호출(그리고 금액이 있는 손님의 `POST /content/registrations/register` 호출)은 본문에 해당 `captchaPass`를 포함해야 합니다. 그렇지 않으면 403 `Captcha verification required`를 반환합니다. Stripe 손님 흐름은 두 번(카드 추가, 그다음 청구) 호출하므로, 통과 값은 만료되기 전까지 다시 사용할 수 있습니다. 로그인한 교회 구성원의 호출은 영향을 받지 않습니다. `CAPTCHA_ENFORCE`의 기본값은 `false`이며, `@churchapps/apphelper`의 손님 헌금 양식은 통과 값을 자동으로 보냅니다.
+
+이 `/giving` 경로들은 한 시간에 너무 많은 시도가 있으면 `429`도 반환합니다. Donations.Edit가 있는 호출자는 `create-order`를 제외하고 면제됩니다. `ach-setup-intent-anon`은 항상 손님의 시도로 집계됩니다.
+
+| 호출자 | 시간당 시도 | 시간당 거절된 결제 |
+|---|---|---|
+| 손님 | IP 주소당 60회, 교회 전체의 손님 시도 600회 | IP 주소당 15회 |
+| 로그인한 구성원 | 로그인별 200회 | 로그인별 15회 |
 
 ### 예시: 헌금 청구 처리하기
 

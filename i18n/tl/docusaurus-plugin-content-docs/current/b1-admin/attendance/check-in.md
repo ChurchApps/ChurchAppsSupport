@@ -17,7 +17,7 @@ Sinusuportahan ng B1 Admin ang self check-in sa mga serbisyo sa pamamagitan ng k
 
 - Dapat na naka-configure ang iyong mga campus, oras ng serbisyo, at grupo sa [Attendance Setup](setup.md).
 - Kailangan mo ng [mga tao sa iyong database](../people/adding-people.md) na may mga [household](../people/adding-people.md#managing-households) na naka-set up para sabay-sabay na makapag-check in ang mga pamilya.
-- Kakailanganin mo ng tablet at, opsyonal, isang Brother o Zebra label printer (tingnan ang [mga rekomendasyon sa hardware](#recommended-hardware) sa ibaba).
+- Kakailanganin mo ng tablet at, opsyonal, isang network label printer (tingnan ang [mga rekomendasyon sa hardware](#recommended-hardware) sa ibaba).
 
 </div>
 
@@ -68,7 +68,7 @@ Habang may serbisyo, binabantayan ng staff ang mga kuwarto, tinatawagan ang mga 
 - **Malaking screen:** Samsung Galaxy Tab A8 10.5"
 - **Budget:** Amazon Fire HD 10
 
-**Mga printer** — nagpi-print ang check-in ng name tag sa mga Brother QL at Zebra label printer na nakakonekta sa parehong Wi-Fi network ng tablet. Inirerekomendang Brother models:
+**Mga printer** — nagpi-print ang check-in ng name tag sa mga Brother QL at Zebra label printer na nakakonekta sa parehong Wi-Fi network ng tablet. Gumagana rin ang ibang network label printer na nakauunawa sa ZPL o TSPL, at ang 80 mm ESC/POS receipt printer, kapag [inilagay mo ang IP address nila](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Inirerekomendang Brother models:
 
 - **Pinakamahusay:** Brother QL-1110NWB (sumusuporta sa maraming tablet sa pamamagitan ng WiFi)
 - **Maganda:** Brother QL-810W (sumusuporta sa maraming tablet sa pamamagitan ng WiFi)
@@ -77,7 +77,7 @@ Habang may serbisyo, binabantayan ng staff ang mga kuwarto, tinatawagan ang mga 
 **Mga label:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Gumagamit lamang ang B1 Checkin app ng Wi-Fi para hanapin ang mga printer; hindi ginagamit ang Bluetooth at USB na koneksyon, at hindi magpi-print ng name tag ang mga brand maliban sa Brother QL at Zebra. Tingnan ang [Printer Setup](../../b1-checkin/getting-started/printer-setup.md) para sa paghahanap ng printer, test print at diagnostics log, at ang [Kiosk Display](../../b1-checkin/getting-started/kiosk-display.md) para sa logo, kulay, idle screen at wika ng kiosk.
+Network lamang ang ginagamit ng B1 Checkin app sa pag-print; hindi ginagamit ang Bluetooth at USB na koneksyon. Tingnan ang [Printer Setup](../../b1-checkin/getting-started/printer-setup.md) para sa paghahanap ng printer, test print at diagnostics log, at ang [Kiosk Display](../../b1-checkin/getting-started/kiosk-display.md) para sa logo, kulay, idle screen at wika ng kiosk.
 :::
 
 :::info

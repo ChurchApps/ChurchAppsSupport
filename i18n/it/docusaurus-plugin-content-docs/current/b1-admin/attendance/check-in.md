@@ -17,7 +17,7 @@ B1 Admin supporta il check-in self-service ai culti tramite l'app complementare 
 
 - I tuoi campus, gli orari dei culti e i gruppi devono essere configurati in [Configurazione Presenze](setup.md).
 - Ti servono [persone nel tuo database](../people/adding-people.md) con [famiglie](../people/adding-people.md#managing-households) configurate, così le famiglie possono registrarsi insieme.
-- Ti servirà un tablet e, facoltativamente, una stampante per etichette Brother o Zebra (vedi [consigli sull'hardware](#recommended-hardware) più sotto).
+- Ti servirà un tablet e, facoltativamente, una stampante di etichette di rete (vedi [consigli sull'hardware](#recommended-hardware) più sotto).
 
 </div>
 
@@ -68,7 +68,7 @@ Durante un servizio, lo staff supervisiona le sale, avvisa i genitori e invia il
 - **Schermo grande:** Samsung Galaxy Tab A8 10.5"
 - **Economico:** Amazon Fire HD 10
 
-**Stampanti** — il check-in stampa i cartellini con il nome su stampanti per etichette Brother QL e Zebra collegate alla stessa rete Wi-Fi del tablet. Modelli Brother consigliati:
+**Stampanti** — il check-in stampa i cartellini con il nome su stampanti per etichette Brother QL e Zebra collegate alla stessa rete Wi-Fi del tablet. Altre stampanti di etichette di rete che comprendono ZPL o TSPL, e le stampanti di ricevute ESC/POS da 80 mm, funzionano quando [inserisci il loro indirizzo IP](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Modelli Brother consigliati:
 
 - **Migliore:** Brother QL-1110NWB (supporta più tablet via WiFi)
 - **Buona:** Brother QL-810W (supporta più tablet via WiFi)
@@ -77,7 +77,7 @@ Durante un servizio, lo staff supervisiona le sale, avvisa i genitori e invia il
 **Etichette:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-L'app B1 Checkin trova le stampanti solo tramite Wi-Fi; le connessioni Bluetooth e USB non vengono utilizzate, e marche diverse da Brother QL e Zebra non stampano i cartellini con il nome. Consulta [Configurazione della stampante](../../b1-checkin/getting-started/printer-setup.md) per il rilevamento, le stampe di prova e il registro diagnostico, e [Schermo del kiosk](../../b1-checkin/getting-started/kiosk-display.md) per il logo, i colori, la schermata di inattività e la lingua mostrati dal kiosk.
+L'app B1 Checkin stampa solo tramite rete; le connessioni Bluetooth e USB non vengono utilizzate. Consulta [Configurazione della stampante](../../b1-checkin/getting-started/printer-setup.md) per il rilevamento, le stampe di prova e il registro diagnostico, e [Schermo del kiosk](../../b1-checkin/getting-started/kiosk-display.md) per il logo, i colori, la schermata di inattività e la lingua mostrati dal kiosk.
 :::
 
 :::info

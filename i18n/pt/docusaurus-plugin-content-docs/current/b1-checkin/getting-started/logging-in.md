@@ -71,9 +71,32 @@ Um tablet [registrado como estação gerenciada](./admin-settings.md#registering
 Como o quiosque entra automaticamente, você só precisa digitar as credenciais uma vez durante a configuração inicial. Depois disso, o tablet pode ser ligado e já estará pronto para uso.
 :::
 
+## Usando o seu próprio servidor B1 {#using-your-own-b1-server}
+
+Pule esta seção, a menos que a sua igreja [mantenha o próprio servidor B1](../../developer/deployment/docker.md). O aplicativo se conecta aos servidores padrão da ChurchApps, a menos que você altere isso.
+
+1. Na tela de login, toque em **Servidor** abaixo do cartão de login. Em um tablet que já esteja conectado, abra as [Configurações de administrador](./admin-settings.md) e toque em **Servidor**.
+2. Digite o seu **Endereço do servidor**, como `https://church.example.org/api`. Ele precisa ser um endereço `https://` com um certificado em que o tablet confie. Você pode omitir `https://`; e, se digitar apenas o endereço do seu site, o aplicativo também tenta com `/api` no final.
+3. Toque em **Conectar**. O aplicativo verifica se um servidor B1 responde nesse endereço.
+4. Se o tablet estava conectado ou ainda tinha um PIN, uma janela **Trocar servidores?** avisa que *Esta estação vai desconectar e apagar o PIN e as listas de espera.* Toque em **Trocar servidor** para continuar.
+5. Entre com uma conta do seu próprio servidor.
+
+O endereço em uso aparece ao lado de **Servidor** na tela de login. Para voltar, abra a mesma tela e toque em **Usar o servidor padrão**.
+
+| Mensagem | O que fazer |
+|---|---|
+| **Informe um endereço seguro, como https://church.example.org/api** | O endereço não é válido ou começa com `http://`. |
+| **Não foi possível acessar esse endereço. Verifique a grafia e se o servidor está em execução.** | Nada respondeu. Verifique o endereço, o servidor e o Wi-Fi do tablet. |
+| **Esse endereço respondeu, mas não é um servidor B1.** | Um site respondeu, mas não a API do B1. Inclua o caminho da API, geralmente `/api`. |
+
+:::info
+- O [QR code de registro de visitantes](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) não é exibido em um tablet que usa o próprio endereço de servidor, porque o aplicativo não conhece o endereço do seu site de membros. Os voluntários ainda podem [adicionar visitantes](../check-in/adding-guests.md) no quiosque.
+- Se você não vir **Servidor**, atualize o B1 Church Checkin na loja de aplicativos.
+:::
+
 ## Configurações de Administrador
 
-As Configurações de administrador ficam ocultas atrás do logotipo do cabeçalho: toque no **logotipo da igreja sete vezes** em sequência rápida e digite o PIN do quiosque, se houver um. A partir dali você pode escolher o modo da estação (Autoatendimento, Check-in assistido ou Check-out), alterar o culto ou a impressora, executar o diagnóstico da estação, trocar o PIN, escolher a câmera do escâner, iniciar pelo leitor, registrar o tablet como estação gerenciada ou sair. Veja [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) para todas as opções.
+As Configurações de administrador ficam ocultas atrás do logotipo do cabeçalho: toque no **logotipo da igreja sete vezes** em sequência rápida e digite o PIN do quiosque, se houver um. A partir dali você pode escolher o modo da estação (Autoatendimento, Check-in assistido ou Check-out), alterar o culto ou a impressora, executar o diagnóstico da estação, trocar o PIN, escolher a câmera do escâner, iniciar pelo leitor, registrar o tablet como estação gerenciada, alterar o servidor ou sair. Veja [Configurações de Administrador e PIN do Quiosque](./admin-settings.md) para todas as opções.
 
 :::warning
 Sair apaga o acesso salvo, a igreja selecionada e o PIN do quiosque. Você precisará digitar novamente o seu e-mail e senha para usar o quiosque. Saia somente quando precisar trocar de conta ou reconfigurar o quiosque.

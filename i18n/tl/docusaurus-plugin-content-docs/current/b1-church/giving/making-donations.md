@@ -82,9 +82,21 @@ Ligtas na pinoproseso ang mga donasyon ng payment provider na ikinonekta ng iyon
 - **Stripe** -- credit o debit card (kasama ang Apple Pay at Google Pay para sa isahang regalo), o bank account (ACH sa US, pre-authorized debit sa Canada).
 - **Kingdom Funding** -- credit o debit card, o bank account (ACH), pinipili gamit ang toggle na **Card** / **Bank (ACH)**. Maaaring magtakda ang iyong simbahan ng ibang processing fee para sa bank gift, kaya nag-iiba ang fee na iniaalok na saklawin sa tuwing lumilipat ka sa pagitan ng **Card** at **Bank (ACH)**.
 - **Paystack** (mga simbahan sa Africa) -- lokal na card, mobile money, at bank transfer, sa lokal mong currency; natatapos ang bayad sa isang ligtas na window ng Paystack.
+- **PawaPay** (mobile money sa Africa) -- piliin ang iyong **Mobile money network**, ilagay ang iyong **Mobile money phone number**, at aprubahan ang regalo gamit ang iyong PIN sa telepono na iyon. Tingnan ang [Giving with Mobile Money](#mobile-money).
 - **PayPal at Venmo** -- ipinapakita ng mga simbahang dati nang may PayPal setup ang mga button na **PayPal** at **Venmo** sa itaas ng mga field ng card para sa isahang regalo. Gumagamit ng mga field ng card ang paulit-ulit na regalo.
 
 Kapag naka-log in ka, maaaring i-save ang iyong mga paraan ng pagbabayad para sa susunod na paggamit, para mas mabilis magbigay sa susunod.
+
+### Pagbibigay gamit ang Mobile Money {#mobile-money}
+
+Kapag gumagamit ng PawaPay ang iyong simbahan, humihingi ang giving form ng **Mobile money network** at **Mobile money phone number** sa halip na card:
+
+1. Piliin ang iyong network at ilagay ang iyong numero sa paraang karaniwan mong sinasabi, may o walang country code.
+2. Kailangan ng ilang network ng isang beses na code muna. Sinasabi ng form kung ano ang idi-dial, at ilalagay mo ang code sa ilalim ng **Code from your network**.
+3. I-click ang **Donate**. Lalabas ang **Approve the payment**, at hihingi ang iyong telepono ng iyong mobile money PIN. Sa Wave, i-click ang **Open Wave** at aprubahan doon.
+4. Panatilihing bukas ang pahina hanggang lumabas ang "Thank you for your donation."
+
+Kung i-click mo ang **Stop waiting** at pagkatapos ay aaprubahan ang bayad, pindutin muli ang donate button gamit ang parehong detalye. Gagamitin ang bayad na nagawa mo na, at hindi ka na sisingilin nang dalawang beses. Isang beses lamang ang mga regalong mobile money.
 
 :::info Pagbibigay sa pamamagitan ng bank account nang hindi nag-sign in
 Kung magbibigay ka bilang bisita (nang walang login) sa pamamagitan ng bank account, kailangang ma-verify agad ang account sa pamamagitan ng pag-sign in sa iyong bangko. Kung hindi ito maaaring i-verify, makikita mo ang "This bank account couldn't be verified instantly. Please give by card, or sign in and add the bank account under your giving profile." Ang mga bank account na nangangailangan ng ilang araw para ma-verify ay maaari lamang idagdag pagkatapos mong mag-sign in.

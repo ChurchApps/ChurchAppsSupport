@@ -75,6 +75,7 @@ The splash screen reports what it is doing: **Initializing...**, **Checking for 
    - Confirm the printer is powered on and on the **same Wi-Fi network** as the tablet. The kiosk prints over the network, not over USB or Bluetooth.
    - Tap **Rescan**. If the printer is not found, [enter it by IP address](./printer-setup.md#entering-a-printer-by-ip-address). Printers that get a new address from the router each time they power on will stop printing until re-selected, so give the printer a reserved address.
    - Brother QL printers only print when the loaded roll matches the label size, **DK-1201 (1.1" x 3.5")**. A wrong roll fails silently.
+   - If a ZPL, TSPL, or ESC/POS printer prints lines of code, nothing, or a label of the wrong size, choose a different language or resolution. See [Entering a Printer by IP Address](./printer-setup.md#entering-a-printer-by-ip-address).
    - After changing the selection, tap **Save & Restart**.
 4. Expand **Diagnostics** at the bottom of printer settings to see the printer log. It records each print job, how many labels were produced, and any error the printer driver returned. Tap **Share** to send the log to your support contact, or **Clear** to start fresh.
 

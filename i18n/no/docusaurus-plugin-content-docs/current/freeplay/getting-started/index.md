@@ -50,6 +50,16 @@ Når du åpner FreePlay for første gang, ser du en animert startskjerm med Free
 
 Hvis TV-en er koblet til en kalender i [Scheduled Mode](../scheduled-mode/index.md), hopper FreePlay over alt dette og åpner rett på den planlagte avspilleren.
 
+### Språk {#language}
+
+FreePlay følger TV-ens språkinnstilling. Det finnes ingen språkinnstilling i appen; endre den i TV-ens systeminnstillinger og åpne FreePlay på nytt. Språk som ikke står her, vises på engelsk.
+
+Arabisk, kinesisk, tsjekkisk, dansk, nederlandsk, engelsk, filippinsk (tagalog), finsk, fransk, tysk, hindi, ungarsk, indonesisk, italiensk, japansk, koreansk, litauisk, norsk, polsk, portugisisk, russisk, serbisk, slovakisk, slovensk, spansk, svensk, tyrkisk, ukrainsk og vietnamesisk.
+
+På arabisk speiles skjermbildet: sidepanelet er til høyre, og venstre- og høyreknappene bytter roller for å passe til det.
+
+Leksjonstitler, spillelistenavn og annet innhold vises på språket de ble skrevet på.
+
 ## Navigere med TV-fjernkontrollen
 
 FreePlay er laget for TV-fjernkontroller. Her er kontrollene du vil bruke i hele appen:

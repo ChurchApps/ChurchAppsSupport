@@ -14,7 +14,7 @@ description: "B1 Admin에서 매주 또는 일회성 실시간 스트림 예배�
 
 ## 교육 동영상 {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="B1에서 실시간 스트리밍 설정하기" next="B1에서 교회 멤버 앱 맞춤 설정하기" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="B1에서 실시간 스트리밍 설정하기" next="B1에서 교회 멤버 앱 맞춤 설정하기" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>시작하기 전에</h4>

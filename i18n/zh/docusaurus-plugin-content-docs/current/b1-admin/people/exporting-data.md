@@ -33,6 +33,7 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 - 文字和数字按录入的内容显示，日期显示为短日期格式，是／否栏位显示为 *Yes* 或 *No*，多选栏位则显示选项的标签。
 - 没有任何值的人员，该单元格留空；即使没有人填写过某个栏位，它仍会保留一个栏位。
 - 若某个自定义栏位与标准栏位同名，其标题会加上 " (custom)"。例如，名为 *Grade* 的自定义栏位会汇出为 *Grade (custom)*。
+- 以 `=` 或 `@` 开头的值，或在非数字时以 `+` 或 `-` 开头的值，前面会加上单引号（`'`），因此 Excel 和 Google Sheets 会将其显示为文本，而不会作为公式运行。诸如 *+1 555 0100* 之类的电话号码不会被更改。B1 Admin 中的其他 **Export** 按钮也是如此。
 - 若 B1 无法读取某个栏位的值，则会省略该栏位，并显示 *Some custom fields could not be loaded and were left out of the export.*（部分自定义栏位无法加载，已从汇出内容中省略。）
 
 :::tip
@@ -45,7 +46,7 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 
 1. 在快速菜单中，选择 **Settings > Settings**。
 2. 点击左侧设置菜单顶端、教会名称下方的 **Import/Export** 链接。
-3. 在**Choose a data source**下，点击 **B1 Database** 卡片。
+3. 在 **Choose a data source** 下，点击 **B1 Database** 卡片。选择 **Hosted B1** 或您自己的服务器，如有要求请登录，然后点击 **Load this church's data**。
 4. 检视资料预览，然后点击 **Continue to Destination**。
 5. 在 **Data to include**（包含的数据）下，若要进行完整备份，请保持所有选项均已勾选。
 6. 在 **Send it to**（发送至）下，点击 **B1 Backup**，然后点击 **Start Export**（开始导出）。
@@ -62,6 +63,7 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 - 关于人员的备注
 - 校区、礼拜与礼拜时间
 - 小组与小组成员
+- 小组、接送联系人和表单的图片
 - 基金与奉献，包括分配到多个基金的奉献
 - 筹款活动与认捐
 - 定期奉献（仅作为记录）
@@ -72,7 +74,7 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 
 备份不包含登录信息、角色、已保存的付款方式、教会与付款设置、消息、计划和服事排班、任务、日历、网站页面、已上传的文件、已归档的小组和表单，以及其他人创建的私人名单。
 
-**备份仅包含您有权查看的内容。** 如果您的角色不涵盖某些内容，B1 Transfer 会在导出前将其列在 **Left out**（未包含）下，并在打开文件时再次列出。若要进行完整备份，请由拥有完整权限的人员进行。无法下载的照片会被略过，并在文件中注明。
+**备份仅包含您有权查看的内容。** 如果您的角色不涵盖某些内容，B1 Transfer 会在导出前将其列在 **Left out**（未包含）下，并在打开文件时再次列出。若要进行完整备份，请由拥有完整权限的人员进行。无法下载的照片或图片会被略过，并在文件中注明。
 
 ### 恢复备份 {#restoring-a-backup}
 
@@ -87,7 +89,7 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 
 ### 改为获取电子表格 {#getting-spreadsheets-instead}
 
-备份是数据库文件，Excel 和 Google Sheets 无法打开。若需要可在电子表格中打开的文件，请在 **Send it to**（发送至）下选择 **Breeze Export Zip**（人员、活动和奉献）、**Tithe.ly Export**（人员、小组和奉献），或 **CCB / Pushpay Export**（人员和奉献）。若您只需要人员资料，请[从人员页面导出](#exporting-from-the-people-page)。
+备份是数据库文件，Excel 和 Google Sheets 无法打开。若需要可在电子表格中打开的文件，请在 **Send it to**（发送至）下选择 **Breeze Export Zip**（人员、标签和奉献）、**Tithe.ly Export**（人员、小组和奉献），或 **CCB / Pushpay Export**（人员和奉献）。若您只需要人员资料，请[从人员页面导出](#exporting-from-the-people-page)。
 
 ## 汇出单一人员的记录 {#exporting-one-persons-record}
 
@@ -103,9 +105,9 @@ B1 Admin 让你可以汇出教会资料，以便在试算表中使用、与团�
 
 下载的文件会以该人员命名（例如 `Jane_Smith_details.csv`）。文件开头为 **Person** 部分——包括显示名称、名字、中间名、姓氏及昵称、电子邮件、姓名牌备注、捐赠人编号、会员状态、性别、婚姻状况、出生日期、纪念日、地址、住宅、工作及手机电话（含分机），以及该人员是否在会员名录中隐藏——之后是每份表单一个部分，每个问题及其回答各占一行。标题类和付款类问题不会列入。是／否的回答会显示为 *Yes* 或 *No*，日期则以短日期格式写出。
 
-### Export Data（以 JSON 汇出 B1 持有的全部资料）
+### Export Data（B1 持有的内容，以 JSON 汇出） {#export-data-what-b1-holds-as-json}
 
-**Export Data** 会下载一个 JSON 文件，包含 B1 中为该人员存储的所有资料：其记录、住户、小组成员身份、出席、奉献、备注、文件以及表单提交。它的用途是满足 GDPR 下的资料主体查阅请求，或向会员提供其资料的完整副本。拥有编辑人员权限的工作人员可以看到此按钮；同一个 **Export Data** 按钮也位于该人员编辑表单的 **Data Management**（资料管理）部分。该文件命名为 `person-data-<id>.json`。参见[使用资料管理工具](../settings/data-security.md#using-the-data-management-tools)。
+**Export Data** 会下载一个 JSON 文件，包含 B1 中为该人员存储的资料：其记录、住户、小组成员身份、出席、奉献、备注、文件以及表单提交。它的用途是满足 GDPR 下的资料主体查阅请求，或向会员提供其资料的完整副本。私人消息不会包含在内，因为只有对话中的人员才能阅读。此按钮仅对 **Domain Admins** 显示，同一个 **Export Data** 按钮也位于该人员编辑表单的 **Data Management**（资料管理）部分。该文件命名为 `person-data-<id>.json`。参见[使用资料管理工具](../settings/data-security.md#using-the-data-management-tools)。
 
 :::tip
 当事工负责人需要某位人员的报名或登记回答，并以电子表格形式查看时，请使用 **Export**。当人员本人要求取得其资料时，请使用 **Export Data**。

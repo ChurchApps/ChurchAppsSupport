@@ -13,7 +13,7 @@ O módulo Doing gerencia o planejamento de cultos, a escala de voluntários, as 
 
 **Caminho base:** `/doing`
 
-Na coluna Permission, **Edição do ministério** significa que quem chama tem Plans.Edit ou é membro do ministério (o grupo ao qual um plano ou tipo de plano pertence), e **Edição do plano** significa a mesma verificação contra o ministério que possui o plano. Quem não atende a uma verificação listada recebe um 401.
+Na coluna Permission, **Edição do ministério** significa que quem chama tem Plans.Edit ou é líder do ministério (o grupo ao qual um plano ou tipo de plano pertence, marcado como `ministry`), e **Edição do plano** significa a mesma verificação contra o ministério que possui o plano. Quem não atende a uma verificação listada recebe um 401.
 
 ## Planos
 
@@ -73,7 +73,7 @@ Caminho base: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Obtém um tipo de plano pelo ID |
 | GET | `/ids?ids=` | JWT | — | Obtém vários tipos de plano por IDs separados por vírgula |
 | GET | `/ministryId/:ministryId` | JWT | — | Obtém os tipos de plano de um ministério |
-| POST | `/` | JWT | Ministry edit | Cria ou atualiza tipos de plano |
+| POST | `/` | JWT | Ministry edit | Cria ou atualiza tipos de plano. Mover um tipo de plano para outro ministério exige Ministry edit em ambos |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Salva o recorte de lição do tipo de plano: as partes de uma lição que um plano personalizado manteve na sua ordem do culto, reaplicadas às lições agendadas neste tipo de plano. Corpo: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` precisa ser um plano vinculado a uma lição deste tipo de plano cuja ordem do culto ainda tenha itens de lição (400 caso contrário). Com `preview: true`, nada é salvo e o resultado é `{ keep, upcoming: [{ planId, name, serviceDate }] }`, as lições futuras às quais o recorte seria aplicado. Caso contrário, retorna `{ keep, applied }`; `applyUpcoming: true` recorta de novo essas lições futuras, substituindo a ordem do culto delas, e as lista em `applied` como `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Limpa o recorte de lição salvo do tipo de plano |
 | DELETE | `/:id` | JWT | Ministry edit | Exclui um tipo de plano |
@@ -289,7 +289,7 @@ Um fluxo cujo `workflowType` é `assignmentConfirmation` é um fluxo de confirma
 | GET | `/templates` | JWT | Tasks.Admin | Modelos iniciais para novos fluxos de trabalho: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Cria ou atualiza fluxos de trabalho (em lote). Campos: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` precisa estar vazio ou ser `assignmentConfirmation`, e não pode ser alterado depois que o fluxo existe (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Cria um fluxo de trabalho a partir de um modelo inicial, com as etapas, as ações de etapa e as rotas do modelo. Corpo: `{ templateKey, name? }`. 404 para uma chave desconhecida. O modelo `assignmentConfirmation` envia textos, então também exige Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia um fluxo de trabalho, com o nome do original mais `(copy)`, junto com as etapas e as ações de etapa. As rotas de etapa e as condições delas são copiadas somente para um fluxo de confirmação de atendimento; gatilhos e cards nunca são copiados. Retorna o novo fluxo; 404 se o original não for encontrado |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia um fluxo de trabalho, com o nome do original mais `(copy)`, junto com as etapas e as ações de etapa. As rotas de etapa e as condições delas são copiadas somente para um fluxo de confirmação de atendimento; gatilhos e cards nunca são copiados. Retorna o novo fluxo; 404 se o original não for encontrado, e 401 quando quem chama não tem a permissão para uma de suas [ações de etapa](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Exclui um fluxo de trabalho com seus gatilhos, etapas, ações de etapa e rotas de etapa. Os cards abertos dele são fechados, não excluídos |
 
 ## Categorias de fluxo de trabalho
@@ -329,7 +329,7 @@ Uma rota pertence a uma etapa (`stepId`, com seu `workflowId`) e tem um `trigger
 | POST | `/` | JWT | Tasks.Admin | Cria ou atualiza rotas (em lote). Salvar uma rota `personMatch` também cria sua conjunção raiz (`groupType` `and`), quando ela não existe, pronta para as condições |
 | DELETE | `/:id` | JWT | Tasks.Admin | Exclui uma rota com suas condições e conjunções |
 
-## Ações das etapas do fluxo de trabalho
+## Ações das etapas do fluxo de trabalho {#workflow-step-actions}
 
 Caminho base: `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Uma execução é `{ id, triggerId, workflowId, subjectType, subjectId, subjectL
 | GET | `/:id/executions` | JWT | Tasks.View | As 100 execuções mais recentes de um gatilho, da mais recente para a mais antiga |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | As 200 execuções mais recentes de um fluxo, da mais recente para a mais antiga |
 | GET | `/check` | Internal | — | Executa agora todo gatilho `schedule` ativo, para todas as igrejas. É um recurso de reserva servidor a servidor para o temporizador agendado, protegido pelo header da chave de API interna (401 sem ele). Retorna `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Cria ou atualiza gatilhos (em lote). Salvar um gatilho `schedule` também cria sua conjunção raiz (`groupType` `and`), quando ela não existe |
+| POST | `/` | JWT | Tasks.Admin | Cria ou atualiza gatilhos (em lote). Adicionar um gatilho para um evento `donation.` ou `subscription.`, ou apontar um deles para outro fluxo de trabalho, também exige Donations.View (401 sem ela). Salvar um gatilho `schedule` também cria sua conjunção raiz (`groupType` `and`), quando ela não existe |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Aplica um gatilho a todos que se enquadram nele agora. Um gatilho `schedule` executa suas condições com as regras habituais de uma vez por período e uma vez por pessoa. Um gatilho `event` é suportado para `person.created` e `person.updated` (todos que atendem às suas condições) e para `group.member.added` e `list.member.added` (os membros atuais do grupo ou da lista nomeados nas condições), pulando quem já teve um card no fluxo. Retorna `{ created, skipped }`; 400 com `{ error }` para qualquer outro tipo de evento ou quando falta a condição de grupo ou de lista; 404 se não for encontrado |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Desativa um gatilho e pausa as execuções pendentes dele. Retorna o gatilho; 404 se não for encontrado |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Reativa um gatilho e devolve as execuções pausadas dele para pendentes, com vencimento imediato. Retorna o gatilho; 404 se não for encontrado |

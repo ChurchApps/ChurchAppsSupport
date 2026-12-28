@@ -127,6 +127,8 @@ Opprett DNS-poster for hvert underdomene du aktiverer, som peker til den samme s
 
 B1Transfer kan også bygges og hostes alene mot ethvert ChurchApps API. Se [Host B1Transfer selv](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md).
 
+B1 Church Checkin-appen fra appbutikkene kan også bruke din server, uten egen bygging. Skriv inn API-adressen din, for eksempel `https://church.example.org/api`, på nettbrettet. Se [Bruke din egen B1-server](../../b1-checkin/getting-started/logging-in.md#using-your-own-b1-server). Krasjrapporter fra appen går fortsatt til ChurchApps, og oppdateringer kommer fortsatt fra appbutikkene og ChurchApps, så bruk `--checkin`-siden eller din egen bygging hvis en stasjon bare skal kontakte ditt nettverk.
+
 ## Lessons.church API {#lessons-api}
 
 Installasjonsprogrammet inkluderer ikke Lessons.church. For å kjøre din egen LessonsApi, bygg Docker-imaget fra [LessonsApi-repositoryet](https://github.com/ChurchApps/LessonsApi) og gi det de samme `jwt`- og `encryption`-nøkkelfilene som din ChurchApps API bruker, slik at innlogginger fungerer på tvers av begge. Den lagrer sin SQLite-database og opplastede filer på ett vedvarende `/data`-volum, oppretter en tom database ved første oppstart og oppgraderer den ved senere oppstarter. Kjør én container per database, stopp den før du kopierer volumet for en sikkerhetskopi, og sett `CONTENT_ROOT` til den offentlige HTTPS-adressen til `/content`-stien når den står bak en revers proxy. Imaget har ingen læreplan- eller Bibeldata; last opp ferdige videofiler. Se repositoryets README for kommandoene.

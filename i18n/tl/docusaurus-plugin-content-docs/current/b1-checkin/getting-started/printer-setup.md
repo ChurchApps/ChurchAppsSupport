@@ -1,6 +1,6 @@
 ---
 title: "Pag-setup ng Printer"
-description: "I-set up ang Brother QL o Zebra network label printer para sa B1 Checkin kiosk: hanapin sa Wi-Fi o ilagay ang IP address nito, mag-test print, basahin ang diagnostics log, at i-save ang pagpili."
+description: "I-set up ang Brother QL, Zebra, o ibang network label printer para sa B1 Checkin kiosk: hanapin sa Wi-Fi o ilagay ang IP address nito, mag-test print, basahin ang diagnostics log, at i-save ang pagpili."
 ---
 
 # Pag-setup ng Printer
@@ -21,14 +21,20 @@ Ang B1 Church Checkin ay maaaring mag-print ng mga name label at parent pickup s
 
 ## Mga Sinusuportahang Printer at Label {#supported-printers-and-labels}
 
-Nagpi-print ang kiosk sa lokal na network (Wi-Fi) sa dalawang pamilya ng printer:
+Nagpi-print ang kiosk sa lokal na network (Wi-Fi) sa mga printer na ito:
 
 - **Brother QL** na label printer na may suporta sa network, gaya ng QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, at QL-580N.
 - **Zebra** na label printer na may suporta sa network.
+- **Iba pang network label printer** na nakauunawa sa wikang ZPL o TSPL, sa 203 o 300 dpi. Karamihan sa ibang brand ay gumagamit ng isa sa dalawa.
+- **Mga network receipt printer** na nakauunawa sa ESC/POS at gumagamit ng 80 mm na roll. Bawat label ay iniimprenta bilang guhit sa kabuuan ng roll.
+
+Nakikita ng scan ang mga Brother QL at Zebra printer. Idagdag ang anumang ibang printer sa pamamagitan ng [paglalagay ng IP address nito](#entering-a-printer-by-ip-address). Sinasabi ng manual ng iyong printer kung anong wika ang naiintindihan nito at ang resolution nito (dpi).
 
 Hindi sinusuportahan ang mga printer na USB lamang o Bluetooth lamang; kailangang may IP address ang printer sa parehong network ng tablet.
 
 Ang default na label template ng B1 Checkin ay para sa mga label na **1.1" x 3.5"**. Kung gumagamit ka ng **Brother QL printer**, kailangan mong gumamit ng **Brother DK-1201** na label (1.1" x 3.5"). Nade-detect ng mga Brother printer ang laki ng label mula sa aktuwal na roll na nakalagay sa printer -- kapag hindi tumugma ang roll sa laki ng template, hindi magpi-print ang printer. Huwag gumamit ng ibang laki.
+
+Para sa Zebra o ibang label printer, maglagay ng 1.1" x 3.5" na labels at patakbuhin ang sariling label calibration ng printer bago ang unang pag-print, para malaman nito kung saan nagsisimula ang bawat label.
 
 [Brother DK-1201 Compatible Labels -- 12 Rolls (Amazon)](https://www.amazon.com/dp/B0716XB6JG?tag=signpresenter-20)
 
@@ -67,14 +73,24 @@ Dapat na nakakonekta ang tablet at printer sa parehong local network para matukl
 
 ## Paglalagay ng Printer gamit ang IP Address {#entering-a-printer-by-ip-address}
 
-Kung hindi mahanap ng scan ang iyong printer (may ilang network na humaharang sa pagtuklas ng printer), maaari mo itong idagdag gamit ang IP address nito. Makikita mo ang address sa printout ng network settings ng printer o sa display nito.
+Kung hindi mahanap ng scan ang iyong printer (may ilang network na humaharang sa pagtuklas ng printer, at tanging mga modelong Brother QL at Zebra lamang ang hinahanap ng scan), maaari mo itong idagdag gamit ang IP address nito. Makikita mo ang address sa printout ng network settings ng printer o sa display nito.
 
 1. Sa ilalim ng listahan ng printer, i-tap ang **Enter IP address**.
 2. I-type ang **IP address** ng printer, halimbawa `192.168.1.50`.
-3. Sa ilalim ng **Printer model**, i-tap ang iyong modelo: Brother QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, QL-580N, o Zebra Printer.
+3. Sa ilalim ng **Printer model**, i-tap ang iyong modelo:
+   - **Brother** QL-1110NWB, QL-1115NWB, QL-820NWB, QL-810W, QL-720NW, QL-710W, o QL-580N
+   - **Zebra Printer**
+   - Para sa ibang label printer, ang wika at resolution nito: **ZPL 203 dpi**, **ZPL 300 dpi**, **TSPL 203 dpi**, o **TSPL 300 dpi**
+   - Para sa receipt printer, **ESC/POS 80 mm**
 4. I-tap ang **Use This Printer**. Mananatiling naka-disable ang button hangga't hindi wasto ang address.
 
 Idadagdag ang printer sa listahan at pipiliin ito. Mag-run ng [test print](#test-printing), pagkatapos i-tap ang **Save & Restart**. Mananatili sa listahan ang printer na inilagay sa ganitong paraan sa susunod mong pagbukas ng printer settings, kahit hindi ito mahanap ng scan.
+
+Ang mga printer na idinagdag na may pagpipiliang ZPL, TSPL, o ESC/POS ay dapat tumanggap ng raw network printing sa port 9100, na karaniwang default. Kung mali ang laki ng test label, subukan ang kabilang resolution. Kung nagpi-print ito ng mga linya ng code o wala talagang lumalabas, subukan ang kabilang wika.
+
+:::info
+Kung hindi mo makita ang mga pagpipiliang ZPL, TSPL, at ESC/POS, i-update ang B1 Church Checkin mula sa app store.
+:::
 
 :::tip
 Bigyan ang printer ng reserved (static) na IP address sa iyong router para hindi magbago ang address at tuloy-tuloy ang pag-print ng kiosk.
@@ -95,7 +111,7 @@ Bago i-save ang iyong pagpili, i-verify na gumagana ang koneksyon:
 
 Kung hindi maipadala ang label, lalabas ang window na **Labels need attention**. Suriin ang printer, pagkatapos i-tap ang **Retry printing**, o i-tap ang **Continue without printing** para isara ito.
 
-Kung ita-tap mo ang **Test Print** habang **No Printer** ang napili, magpapakita ang app ng alert na **No printer selected**.
+Hindi available ang **Test Print** habang nakapili ang **No Printer**.
 
 :::tip
 Laging mag-run ng test print pagkatapos pumili ng printer para kumpirmahin ang koneksyon bago ang susunod na serbisyo.
@@ -121,10 +137,10 @@ Kapag napili na ang serbisyo, may maliit na dot na may maikling status sa kanang
 | Status | Dot | Kahulugan |
 |---|---|---|
 | **Last print OK** | Berde | Matagumpay na na-print ang huling label job. |
-| **Detected** | Berde | Nakita ng kiosk ang napiling printer sa network. Habang ipinapakita ang lookup screen (o ang check-out keypad sa isang Checkout station), hinahanap ng kiosk ang printer humigit-kumulang bawat minuto. |
+| **Detected** | Berde | Nakita ng kiosk ang napiling printer sa network. Habang ipinapakita ang lookup screen (o ang check-out keypad sa isang Checkout station), hinahanap ng kiosk ang printer humigit-kumulang bawat minuto. Hindi sinusuri sa ganitong paraan ang mga printer na inilagay sa pamamagitan ng IP address. |
 | **Not detected** | Amber | Hindi nakita ng huling network check ang printer sa IP address nito. |
 | **Print error** / **Scan failed** | Pula | Nag-ulat ang printer ng error, o pumalya ang network check. |
-| **Configured** | Amber | May napiling printer pero hindi pa ito nasusuri o nagamit. |
+| **Configured** | Amber | May napiling printer pero hindi pa ito nasusuri o nagamit. Ipinapakita ito ng printer na inilagay sa pamamagitan ng IP address hanggang sa mai-print ang unang label nito. |
 | **No printer** | Amber | Ang **No Printer** ang napili sa tablet na ito. |
 | **Web · no print** | Amber | Tumatakbo ang kiosk sa web browser, na hindi makapag-print ng label. |
 

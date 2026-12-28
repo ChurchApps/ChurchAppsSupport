@@ -1,13 +1,13 @@
 ---
 title: "Einrichtung der Online-Spenden"
-description: "Verbinden Sie Stripe, Kingdom Funding oder Paystack mit B1 Admin, damit Mitglieder über Ihre B1.church-Website online spenden können und die Gaben mit Ihren Datensätzen synchronisiert werden."
+description: "Verbinden Sie Stripe, Kingdom Funding, Paystack oder PawaPay mit B1 Admin, damit Mitglieder über Ihre B1.church-Website online spenden können und die Gaben mit Ihren Datensätzen synchronisiert werden."
 ---
 
 # Einrichtung der Online-Spenden
 
 <div class="article-intro">
 
-B1 Admin lässt sich mit **Stripe**, **Kingdom Funding** und **Paystack** (für Gemeinden in Afrika) verbinden, damit Ihre Mitglieder über Ihre B1.church-Website online spenden können. Nach der Einrichtung erscheinen Online-Spenden automatisch in Ihren Spendenaufzeichnungen, zusammen mit manuell erfassten Gaben. So bleibt alles in einem System.
+B1 Admin lässt sich mit **Stripe**, **Kingdom Funding**, **Paystack** (für Gemeinden in Afrika) und **PawaPay** (Mobile Money in Afrika) verbinden, damit Ihre Mitglieder über Ihre B1.church-Website online spenden können. Nach der Einrichtung erscheinen Online-Spenden automatisch in Ihren Spendenaufzeichnungen, zusammen mit manuell erfassten Gaben. So bleibt alles in einem System.
 
 </div>
 
@@ -193,6 +193,27 @@ Spender schließen ihre Zahlung in einem gesicherten Paystack-Fenster ab und kö
 - **Wiederkehrende Gaben** benötigen eine Karte; Mobile Money kann nicht automatisch erneut belastet werden, daher erlaubt Paystack nur einmalige Mobile-Money-Gaben.
 - Wiederkehrende Paystack-Gaben können in B1 abgebrochen, aber nicht pausiert oder bearbeitet werden — brechen Sie sie ab und legen Sie eine neue an, um den Betrag zu ändern.
 - Die Standardwerte für die **Processing Fee** entsprechen den lokalen Kartensätzen von Paystack für Ihre Währung; bearbeiten Sie sie, wenn Ihre verhandelten Sätze abweichen.
+
+## PawaPay einrichten (Mobile Money) {#pawapay}
+
+[PawaPay](https://pawapay.io) akzeptiert **Mobile Money** in rund 20 afrikanischen Ländern über ein einziges Konto, darunter M-Pesa, MTN MoMo, Airtel Money, Orange Money und Wave. Spendende geben ihre Telefonnummer auf Ihrer Spendenseite ein und bestätigen die Gabe mit ihrer PIN für Mobile Money. Es wird keine Karte und kein Bankkonto benötigt. Welche Netzwerke Sie nutzen können, hängt davon ab, was PawaPay für Ihr Konto freigeschaltet hat.
+
+1. Erstellen Sie ein Konto bei [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup). Sie beginnen im Testdashboard (Sandbox); das Live-Dashboard wird geöffnet, nachdem PawaPay Ihre Kirche genehmigt hat.
+2. Gehen Sie in B1 Admin zu **Settings**, öffnen Sie den Bereich **Giving** und klicken Sie auf **Bearbeiten**. Stellen Sie den **Provider** auf **PawaPay** ein und kopieren Sie die darunter angezeigte **Webhook-URL**.
+3. Öffnen Sie im PawaPay-Dashboard **System Configuration → Callback URLs** und fügen Sie diese Adresse sowohl für **deposits** als auch für **refunds** ein. PawaPay verlangt dies, bevor Sie einen Token erstellen können.
+4. Öffnen Sie weiterhin **System Configuration**, dann **API Tokens**, erzeugen Sie einen Token und kopieren Sie ihn. PawaPay zeigt ihn nur einmal an.
+5. Fügen Sie ihn zurück in B1 Admin unter **API Token** ein, stellen Sie **Mode** passend zu dem Dashboard ein, aus dem er stammt (**Test (sandbox)** oder **Live**), und wählen Sie Ihre **Currency**.
+6. Geben Sie Ihre PawaPay-Sätze unter **Fees & Statements** ein, wenn Spendende die Gebühr übernehmen können sollen.
+7. Speichern Sie. B1 prüft den Token bei PawaPay und teilt Ihnen mit, wenn er nicht akzeptiert wird oder Ihr Konto die gewählte Währung nicht empfangen kann.
+
+Hinweise:
+
+- **Der Livebetrieb** erfordert einen neuen Token aus dem Live-Dashboard; die Callback-URLs müssen dort ebenfalls eingerichtet sein. Setzen Sie **Mode** auf **Live** und fügen Sie den neuen Token ein.
+- **Wiederkehrende Gaben** sind nicht verfügbar, weil jede Zahlung über Mobile Money auf dem Telefon der spendenden Person bestätigt werden muss.
+- **Jeweils nur eine Währung.** Spendende sehen die Netzwerke, die die von Ihnen gewählte Währung annehmen.
+- Manche Netzwerke akzeptieren nur ganze Beträge, und jedes hat eigene kleinste und größte Zahlungsbeträge. Das Spendenformular informiert die spendende Person darüber.
+- Lassen Sie **only accept signed requests** in PawaPay ausgeschaltet. B1 signiert seine Anfragen nicht und speichert nicht, wenn diese Option aktiv ist.
+- **Erstattungen**, die in B1 gestartet werden, können eine Weile dauern. Sendet PawaPay das Geld noch zurück, wechselt die Gabe auf **Refunded**, sobald PawaPay dies bestätigt.
 
 ## Nächste Schritte
 

@@ -65,8 +65,8 @@ Ang shared code ay nai-publish sa npm sa ilalim ng scope na `@churchapps` at gin
 
 | Package | Layunin | Ginagamit ng |
 |---------|---------|--------------|
-| `@churchapps/helpers` | Mga pangunahing utility at shared na TypeScript interface (DateHelper, ApiHelper, CurrencyHelper, atbp.) | Lahat ng proyekto |
-| `@churchapps/apihelper` | Mga utility ng Express server (auth, base controller, database access, AWS integration) | Lahat ng API |
+| `@churchapps/helpers` | Mga pangunahing utility at shared na TypeScript interface (DateHelper, ApiHelper, CurrencyHelper, atbp.) | Lahat ng proyekto maliban sa LessonsApi |
+| `@churchapps/apihelper` | Mga utility ng Express server (auth, base controller, database access, AWS integration) | Api, AskApi |
 | `@churchapps/apphelper` | React component library na may subpath module para sa login, donasyon, form, markdown, at pagbuo ng website | Lahat ng web app |
 | `@churchapps/content-providers` | Abstraksyon ng third-party content provider (Lessons.church, Planning Center, Dropbox, at iba pa) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Toolkit ng integration ng B1.church: webhook, REST client, OAuth | Mga external integration developer |
@@ -81,12 +81,12 @@ Frontend Apps              Shared Libraries           Backend APIs
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-Lahat ng frontend app ay nakadepende sa `@churchapps/helpers`. Karagdagang nakadepende ang mga web app sa mga package ng `@churchapps/apphelper`. Lahat ng backend API ay nakadepende sa `@churchapps/helpers` at `@churchapps/apihelper`.
+Lahat ng frontend app ay nakadepende sa `@churchapps/helpers`. Karagdagang nakadepende ang mga web app sa mga package ng `@churchapps/apphelper`. Nakadepende ang Api at AskApi sa parehong `@churchapps/helpers` at `@churchapps/apihelper`. Walang ginagamit na shared package ang LessonsApi.
 
 ## Mga Susunod na Hakbang
 

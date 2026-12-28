@@ -136,7 +136,9 @@ RegistrationController ─▶ RepoManager.getRepos("giving").gateway
 - **게이트웨이 없음.** 교회에 헌금 게이트웨이가 없는 경우입니다(`hasGateway`가 `gateway.loadAll`을 확인). B1App 결제 단계는 카드 양식 대신 **Register and Pay Later**를 표시합니다.
 - **나중에 결제.** 요청 본문에 `payLater: true`가 있고 행사의 `allowPayLater`가 켜져 있는 경우입니다. 게이트웨이가 있는데 `allowPayLater`가 꺼져 있으면 `payLater`는 400으로 거부됩니다. B1App은 `allowPayLater`가 켜져 있을 때에만 카드 양식 옆에 **Register and Pay Later** 버튼을 표시합니다.
 
-손님(`au.id` 없음)의 유료 등록은 `POST /giving/donate/captcha-verify`에서 받은 `captchaPass`를 포함해야 합니다. `CaptchaPass.verify`(현재 `shared/helpers`에 있음)는 결제 직전에 실행되므로, 대기자 명단 등록과 무료 등록에는 영향이 없습니다. `CAPTCHA_ENFORCE=true`이고 통과 값이 없거나 유효하지 않으면, 새 등록은 `deleteCascade()`로 되돌려지고 호출은 403을 반환합니다. B1App의 `RegistrationPaymentForm`은 손님에게 reCAPTCHA 체크박스를 보여 주고, 카드 저장과 등록 요청 모두에 통과 값을 함께 보냅니다.
+실패한 청구는 `AnonymousRateLimiter`에 집계됩니다(시간당 15건, 교회 구성원은 로그인별, 손님은 IP 주소별). 한도를 넘으면 `register`는 새 등록을 되돌리고 429를 반환하며, `/:id/pay`는 `registrations.edit`가 없는 누구에게든 429를 반환합니다. 다른 교회에 로그인한 호출자는 손님으로 집계되며, 호출자가 소유했거나 방금 입력한 결제 수단만 청구할 수 있습니다.
+
+손님(`au.id`가 없거나 다른 교회에 로그인한 경우)의 유료 등록은 `POST /giving/donate/captcha-verify`에서 받은 `captchaPass`를 포함해야 합니다. `CaptchaPass.verify`(현재 `shared/helpers`에 있음)는 결제 직전에 실행되므로, 대기자 명단 등록과 무료 등록에는 영향이 없습니다. `CAPTCHA_ENFORCE=true`이고 통과 값이 없거나 유효하지 않으면, 새 등록은 `deleteCascade()`로 되돌려지고 호출은 403을 반환합니다. B1App의 `RegistrationPaymentForm`은 손님에게 reCAPTCHA 체크박스를 보여 주고, 카드 저장과 등록 요청 모두에 통과 값을 함께 보냅니다.
 
 ## 오프라인 결제와 환불 {#offline-payments-and-refunds}
 

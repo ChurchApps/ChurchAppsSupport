@@ -24,7 +24,7 @@ Du kan også trykke på klokkeikonet, trykke på **Se alle** for å åpne innbok
 - **Levering**
   - **Push-varsler** -- Slår push-varsler på eller av for kontoen din («Allow push alerts on this account»). For å sette opp push på enheten du bruker, slår du den på fra innboksen din -- se [Push-varsler på denne enheten](#push-notifications-on-this-device).
   - **Push-varsler per dag** -- Begrenser hvor mange push-varsler kontoen din får på en dag: **No limit**, **3**, **5**, **10** eller **20**.
-  - **Tekstmeldinger** -- Vises bare hvis menigheten din har satt opp tekstmeldinger. Slå dette på for å få tjeneste- og arrangementspåminnelser som tekstmelding til mobilnummeret på profilen din. Det er av inntil du slår det på. Ansatte i menigheten kan også slå den på eller av for deg fra posten din i B1 Admin.
+  - **Tekstmeldinger** -- Vises bare hvis menigheten din har satt opp tekstmeldinger. Slå dette på for å få tjeneste- og arrangementspåminnelser som tekstmelding til mobilnummeret på profilen din. Det er av inntil du slår det på. Ansatte i menigheten kan også slå den på eller av for deg fra posten din i B1 Admin. Hvis menigheten din bruker WhatsApp i stedet for SMS, kalles dette **WhatsApp-meldinger**, og alternativet **Text** nedenfor kalles **WhatsApp**.
   - **Demp alle varsler** -- Demper alle kanaler midlertidig til du slår det av igjen.
 - **E-post** -- Velg en **E-postfrekvens**:
   - **Per varsel** -- Send en e-post etter hvert som ting skjer.

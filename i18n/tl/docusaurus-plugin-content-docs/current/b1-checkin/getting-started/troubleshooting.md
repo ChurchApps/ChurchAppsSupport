@@ -75,6 +75,7 @@ Iniuulat ng splash screen ang ginagawa nito: **Initializing...**, **Checking for
    - Siguraduhing nakabukas ang printer at nasa **parehong Wi-Fi network** ng tablet. Nagpi-print ang kiosk sa pamamagitan ng network, hindi sa USB o Bluetooth.
    - I-tap ang **Rescan**. Kung hindi mahanap ang printer, [ilagay ito sa pamamagitan ng IP address](./printer-setup.md#entering-a-printer-by-ip-address). Titigil sa pag-print ang mga printer na binibigyan ng bagong address ng router sa tuwing bubuksan ang mga ito hanggang mapili muli, kaya bigyan ang printer ng nakalaang address.
    - Ang mga Brother QL printer ay nagpi-print lamang kapag tumutugma ang nakalagay na roll sa laki ng label, **DK-1201 (1.1" x 3.5")**. Tahimik na pumapalya ang maling roll.
+   - Kung ang isang ZPL, TSPL, o ESC/POS na printer ay nagpi-print ng mga linya ng code, wala talagang lumalabas, o label na mali ang laki, pumili ng ibang wika o resolution. Tingnan ang [Entering a Printer by IP Address](./printer-setup.md#entering-a-printer-by-ip-address).
    - Pagkatapos baguhin ang pagpili, i-tap ang **Save & Restart**.
 4. Palawakin ang **Diagnostics** sa ibaba ng printer settings para makita ang log ng printer. Itinatala nito ang bawat print job, kung ilang label ang nagawa, at anumang error na ibinalik ng printer driver. I-tap ang **Share** para ipadala ang log sa iyong support contact, o ang **Clear** para magsimulang muli.
 

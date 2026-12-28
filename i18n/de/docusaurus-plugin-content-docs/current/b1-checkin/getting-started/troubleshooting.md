@@ -75,6 +75,7 @@ Der Startbildschirm zeigt an, was er gerade tut: **Initialisierung ...**, **Such
    - Vergewissern Sie sich, dass der Drucker eingeschaltet ist und im **selben WLAN** wie das Tablet hängt. Das Terminal druckt über das Netzwerk, nicht über USB oder Bluetooth.
    - Tippen Sie auf **Erneut suchen**. Wird der Drucker nicht gefunden, [geben Sie ihn über seine IP-Adresse ein](./printer-setup.md#entering-a-printer-by-ip-address). Drucker, die bei jedem Einschalten vom Router eine neue Adresse erhalten, drucken erst wieder, wenn sie erneut ausgewählt werden. Geben Sie dem Drucker daher eine feste Adresse.
    - Brother-QL-Drucker drucken nur, wenn die eingelegte Rolle zur Etikettengröße passt, **DK-1201 (1,1" x 3,5")**. Eine falsche Rolle schlägt stillschweigend fehl.
+   - Druckt ein ZPL-, TSPL- oder ESC/POS-Drucker Programmzeilen, nichts oder ein Etikett in falscher Größe, wählen Sie eine andere Sprache oder Auflösung. Siehe [Drucker über IP-Adresse eingeben](./printer-setup.md#entering-a-printer-by-ip-address).
    - Tippen Sie nach einer Änderung der Auswahl auf **Speichern und neu starten**.
 4. Öffnen Sie unten in den Druckereinstellungen **Diagnose**, um das Druckprotokoll zu sehen. Es erfasst jeden Druckauftrag, wie viele Etiketten erzeugt wurden und jeden Fehler, den der Treiber des Druckers gemeldet hat. Tippen Sie auf **Teilen**, um das Protokoll an Ihren Support-Kontakt zu senden, oder auf **Leeren**, um neu zu beginnen.
 

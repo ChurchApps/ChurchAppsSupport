@@ -72,7 +72,7 @@ Una plantilla con la categoría **Texto** es un mensaje de texto sin formato, pa
 - También aparecen en la lista **Empezar desde una plantilla** de la acción [Enviar mensaje de texto](../serving/workflows.md#sending-a-text) de los flujos de trabajo.
 - No aparecen en los selectores de plantillas de correo, incluida la acción **Enviar correo** de los flujos de trabajo.
 
-Para enviar mensajes de texto se requiere un [proveedor de mensajes de texto](./church-settings.md#texting) conectado.
+Para enviar mensajes de texto se requiere un [proveedor de mensajes de texto](./church-settings.md#texting) conectado. Si su proveedor es WhatsApp, estas no son las plantillas que Meta aprueba: una plantilla de texto aquí se envía dentro de su anuncio general, en una línea y con hasta 900 caracteres. Consulte [Mensajes de texto por WhatsApp](./whatsapp.md#sending-messages).
 
 ## Vista previa de una plantilla {#previewing-a-template}
 

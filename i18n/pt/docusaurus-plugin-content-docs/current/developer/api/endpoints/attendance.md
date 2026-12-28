@@ -137,7 +137,7 @@ Um tablet B1Checkin registrado como estação gerenciada se autentica com uma ch
 | Método | Caminho | Autenticação | Permissão | Descrição |
 |--------|---------|--------------|-----------|-----------|
 | GET | `/` | JWT | Attendance.View | Listar todas as visitas. Filtre por `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Obter uma visita pelo ID |
+| GET | `/:id` | JWT | Attendance.View | Obter uma visita pelo ID. `404` quando ela não existe |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Carregar os dados de check-in de pessoas em um serviço. Retorna as visitas com as sessões de visita da última data registrada |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Visitas atuais (veja [abaixo](#current-visits)) que ainda não foram feitas checkout, para uma lista de IDs de pessoas separados por vírgula. Cada visita inclui suas `visitSessions`, cada uma com a sua `session`. Retorna `400` quando `peopleIds` está vazio |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Visitas atuais (veja [abaixo](#current-visits)) que ainda não foram feitas checkout e que têm o código de segurança `code` (sem diferenciar maiúsculas de minúsculas), com `visitSessions` e a respectiva `session`. Usado no checkout para encontrar todas as pessoas com check-in feito sob um mesmo código |

@@ -44,7 +44,7 @@ Folgen Sie der Anleitung [Online-Spenden einrichten](../donations/online-giving-
 2. Gehen Sie in B1 Admin zu **Einstellungen**, klicken Sie im Bereich **Spenden** auf **Bearbeiten** und stellen Sie **Anbieter** auf **Stripe**.
 3. Fügen Sie den veröffentlichbaren Schlüssel in **Öffentlicher Schlüssel** und den geheimen Schlüssel in **Geheimer Schlüssel** ein, prüfen Sie die **Währung** und klicken Sie auf **Speichern**.
 
-B1 unterstützt außerdem **Kingdom Funding** und **Paystack** (für Gemeinden in Afrika) als Spendenanbieter. Siehe [Online-Spenden einrichten](../donations/online-giving-setup.md).
+B1 unterstützt außerdem **Kingdom Funding**, **Paystack** (für Gemeinden in Afrika) und **PawaPay** (Mobile Money in Afrika) als Spendenanbieter. Siehe [Online-Spenden einrichten](../donations/online-giving-setup.md).
 
 :::warning
 Stripe zeigt Ihren geheimen Schlüssel nur einmal an. Kopieren und speichern Sie ihn, bevor Sie das Stripe-Dashboard verlassen. Wenn Sie ihn verlieren, müssen Sie einen neuen erzeugen.

@@ -37,7 +37,7 @@ Members are grouped under letter headings (A, B, C, and so on) by the first lett
 
 ## Browsing by Household
 
-Use the **People** / **Households** switch to list families instead of individuals. A household is shown with its members' names, such as "Clark, Donald & Carol", and the search box finds it by any member's name. Tap one to see its address and its members, with links to call or email them. Only people your church lists in the directory are included. Your church chooses which list opens first.
+Use the **People** / **Households** switch to list families instead of individuals. A household is shown with its members' names, such as "Clark, Donald & Carol", and the search box finds it by any member's name. Tap one to see its address and its members, with links to call or email them. Members are listed head of household and spouse first, then children from oldest to youngest, then anyone else. Only people your church lists in the directory are included. Your church chooses which list opens first.
 
 ## Viewing a Member Profile {#viewing-a-member-profile}
 

@@ -14,7 +14,7 @@ Auf der Seite Livestream-Zeiten konfigurieren Sie den Streaming-Zeitplan Ihrer G
 
 ## Schulungsvideo {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Einrichten von Livestreaming in B1" next="Anpassen der Mitglieder-App in B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Einrichten von Livestreaming in B1" next="Anpassen der Mitglieder-App in B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Bevor Sie beginnen</h4>

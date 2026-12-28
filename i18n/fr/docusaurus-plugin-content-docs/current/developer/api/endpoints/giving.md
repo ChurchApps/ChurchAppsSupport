@@ -107,7 +107,16 @@ Gère le flux de don public, y compris les paiements, les abonnements, les webho
 | POST | `/captcha-verify` | Public | — | Vérifier un jeton reCAPTCHA. Corps : `{ token, churchId? }`. Une réponse humaine renvoie `{ response: "human", pass }`, où `pass` est un laissez-passer signé de don pour visiteur valable 10 minutes (et seulement pour `churchId` lorsqu'il est envoyé) |
 | POST | `/register-domain` | Public | — | Enregistrer un domaine de site web auprès de la passerelle Stripe de l'église comme domaine de moyen de paiement, ce qui est requis pour les paiements par portefeuille, comme Apple Pay, sur cet hôte. Corps : `{ churchId, domain }`. Le domaine doit être le sous-domaine `b1.church` de l'église ou un domaine personnalisé qui lui appartient, sinon `400`. Renvoie `{ registered: true, created }`, ou `{ registered: false, reason }` avec `reason` valant `local` (localhost) ou `unsupported`. Un nouvel appel pour la même église et le même domaine dans l'heure renvoie `{ registered: true, created: false }` sans contacter la passerelle. `404` lorsque l'église n'a pas de passerelle Stripe ; `502` lorsque l'appel à la passerelle échoue |
 
-Lorsque l'Api fonctionne avec `CAPTCHA_ENFORCE=true`, les appels de visiteurs (non connectés) à `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` et `/giving/paymentmethods/ach-setup-intent-anon` (ainsi que les appels `POST /content/registrations/register` avec tarification pour visiteurs) doivent inclure ce `captchaPass` dans le corps, sinon ils renvoient 403 `Captcha verification required`. Le laissez-passer peut être réutilisé jusqu'à son expiration, car le parcours de don Stripe pour visiteurs effectue deux appels (ajout de la carte, puis paiement). Les appels d'utilisateurs connectés ne sont pas touchés. `CAPTCHA_ENFORCE` est réglé par défaut sur `false` ; les formulaires de don pour visiteurs de `@churchapps/apphelper` envoient le laissez-passer automatiquement.
+Un appelant qui n'est pas connecté, ou dont la connexion n'appartient pas encore à une église, est un **invité** sur les routes de paiement.
+
+Lorsque l'Api fonctionne avec `CAPTCHA_ENFORCE=true`, les appels d'invités à `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` et `/giving/paymentmethods/ach-setup-intent-anon` (ainsi que les appels `POST /content/registrations/register` avec tarification pour invités) doivent inclure ce `captchaPass` dans le corps, sinon ils renvoient 403 `Captcha verification required`. Le laissez-passer peut être réutilisé jusqu'à son expiration, car le parcours de don Stripe pour invités effectue deux appels (ajout de la carte, puis paiement). Les appels de membres d'église connectés ne sont pas touchés. `CAPTCHA_ENFORCE` est réglé par défaut sur `false` ; les formulaires de don pour invités de `@churchapps/apphelper` envoient le laissez-passer automatiquement.
+
+Ces routes `/giving` renvoient aussi `429` après trop de tentatives en une heure. Les appelants disposant de Donations.Edit en sont exemptés, sauf sur `create-order`. `ach-setup-intent-anon` compte toujours comme une tentative d'invité.
+
+| Appelant | Tentatives par heure | Paiements refusés par heure |
+|---|---|---|
+| Invité | 60 par adresse IP, et 600 tentatives d'invités pour toute l'église | 15 par adresse IP |
+| Membre connecté | 200 par identifiant de connexion | 15 par identifiant de connexion |
 
 ### Exemple : traiter un paiement de don
 

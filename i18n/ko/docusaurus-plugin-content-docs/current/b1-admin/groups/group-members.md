@@ -131,6 +131,8 @@ B1의 모든 교회는 같은 주소에서 이메일을 보내며(교회 이름�
 4. 메시지를 입력하거나 수정합니다. 개인화하려면 메시지 상자 아래의 자리 표시자 칩 **First Name**, **Last Name**, **Display Name**, **Church Name**, **Group Name** 중 하나를 클릭하면 커서 위치에 들어갑니다. 각 자리 표시자는 문자를 보낼 때 받는 사람의 정보로 채워지며, **Group Name**은 그룹의 이름이 됩니다.
 5. **Send**를 클릭합니다.
 
+교회가 WhatsApp으로 문자를 보내는 경우, 승인된 **WhatsApp template**을 고르고 그 빈칸을 채울 수도 있습니다. [WhatsApp 문자 보내기](../settings/whatsapp.md#sending-messages)를 참고하세요.
+
 자세한 내용은 [병합 필드로 문자 개인화하기](../settings/church-settings.md#personalizing-texts-with-merge-fields)를 참조하세요.
 
 ## 그룹 데이터 내보내기 {#exporting-group-data}

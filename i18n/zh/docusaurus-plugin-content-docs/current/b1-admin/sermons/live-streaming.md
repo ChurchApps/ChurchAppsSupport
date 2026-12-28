@@ -14,7 +14,7 @@ description: "在 B1 Admin 中安排每周或一次性直播礼拜，设置聊�
 
 ## 培训视频 {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="在 B1 中设置在线直播" next="在 B1 中自定义教会的会员应用" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="在 B1 中设置在线直播" next="在 B1 中自定义教会的会员应用" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>开始之前</h4>

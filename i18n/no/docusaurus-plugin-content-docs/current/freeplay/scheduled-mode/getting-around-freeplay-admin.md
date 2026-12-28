@@ -62,6 +62,10 @@ Trykk **Esc** for å lukke paletten. Hvis ingenting samsvarer med det du skrev, 
 
 Klikk på navnet eller avataren din øverst til høyre for å åpne brukermenyen. Foruten å bytte menighet og logge ut, har den en bryter **Theme** med **Light** og **Dark**. FreePlay Admin starter i den modusen enheten din foretrekker, og husker valget ditt i den nettleseren.
 
+## Språk {#language}
+
+FreePlay Admin vises på nettleserens foretrukne språk, med datoer og klokkeslett skrevet tilsvarende. Det tilbyr [samme språk som TV-appen](../getting-started/index.md#language), pluss rumensk, og viser engelsk for alle andre. For å endre det, endre foretrukket språk i nettleserens innstillinger og last siden på nytt. Navn på skjermer, spillelister og kalendere beholdes slik du skrev dem.
+
 ## Sjekklisten Get Started
 
 Helt til hvert steg er gjort, viser siden **Screens** en sjekkliste **Get started** med fire steg og en lenke til hvert: **Connect a provider**, **Build a playlist**, **Put it on the calendar** og **Pair a screen**. Fullførte steg viser en hake. Klikk på **Hide** for å skjule sjekklisten permanent i denne nettleseren. Se [Scheduled Mode](./index.md#getting-started) for hva hvert steg innebærer.

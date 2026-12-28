@@ -1,13 +1,13 @@
 ---
 title: "在线奉献设置"
-description: "将 Stripe、Kingdom Funding 或 Paystack 连接到 B1 Admin，使会员可以通过您的 B1.church 网站在线奉献，并将奉献记录同步到您的账目中。"
+description: "将 Stripe、Kingdom Funding、Paystack 或 PawaPay 连接到 B1 Admin，使会员可以通过您的 B1.church 网站在线奉献，并将奉献记录同步到您的账目中。"
 ---
 
 # 在线奉献设置
 
 <div class="article-intro">
 
-B1 Admin 与 **Stripe**、**Kingdom Funding** 和 **Paystack**（适用于非洲的教会）集成，让您的会员可以通过 B1.church 网站在线奉献。配置完成后，在线捐赠会自动出现在您的奉献记录中，与手动录入的奉献并列，让所有数据都保存在同一个系统中。
+B1 Admin 与 **Stripe**、**Kingdom Funding**、**Paystack**（适用于非洲的教会）和 **PawaPay**（非洲的移动货币）集成，让您的会员可以通过 B1.church 网站在线奉献。配置完成后，在线捐赠会自动出现在您的奉献记录中，与手动录入的奉献并列，让所有数据都保存在同一个系统中。
 
 </div>
 
@@ -193,6 +193,27 @@ Stripe 不为加纳、尼日利亚、肯尼亚、南非和科特迪瓦的教会�
 - **定期奉献**需要使用银行卡；移动钱包无法自动再次扣款，因此 Paystack 仅允许一次性移动钱包奉献。
 - Paystack 的定期奉献可以在 B1 中取消，但无法暂停或编辑 — 如需更改金额，请取消后重新创建。
 - **Processing Fee**（手续费）的默认值反映了 Paystack 对您所用货币的本地银行卡费率；如果您的协商费率有所不同，请进行修改。
+
+## 设置 PawaPay（移动货币）{#pawapay}
+
+[PawaPay](https://pawapay.io) 通过一个账户，在约 20 个非洲国家接受**移动货币**付款，包括 M-Pesa、MTN MoMo、Airtel Money、Orange Money 和 Wave。捐赠人在您的奉献页面输入手机号码，并使用移动货币 PIN 确认奉献。无需银行卡或银行账户。您可以使用哪些网络取决于 PawaPay 为您的账户开通了哪些服务。
+
+1. 在 [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup) 创建账户。您将从其测试后台（沙盒）开始；PawaPay 批准您的教会后，才会开放正式后台。
+2. 在 B1 Admin 中，进入 **Settings**，打开 **Giving** 部分并点击编辑。将 **Provider** 设为 **PawaPay**，并复制其下方显示的 **webhook URL**。
+3. 在 PawaPay 后台中，打开 **System Configuration → Callback URLs**，将该地址同时粘贴到 **deposits** 和 **refunds**。PawaPay 在允许您创建令牌之前会要求填写此项。
+4. 仍在 **System Configuration** 中，打开 **API Tokens**，生成令牌并复制。PawaPay 只会显示一次。
+5. 回到 B1 Admin，将其粘贴到 **API Token**，将 **Mode** 设为与令牌来源后台一致（**Test (sandbox)** 或 **Live**），并选择您的 **Currency**。
+6. 如果希望捐赠人能够承担手续费，请在 **Fees & Statements** 下输入您的 PawaPay 费率。
+7. 储存。B1 会向 PawaPay 验证令牌；如果令牌不被接受，或您的账户无法接收您所选的货币，B1 会告知您。
+
+注意事项：
+
+- **正式上线**需要从正式后台获取新的令牌，并同时在该后台设置回调网址。将 **Mode** 改为 **Live**，然后粘贴新令牌。
+- **定期奉献不可用**，因为每笔移动货币付款都必须在捐赠人的手机上确认。
+- **一次只能使用一种货币。** 捐赠人只会看到支持您所选货币的网络。
+- 某些网络只接受整数金额，并且每个网络都有各自的最小和最大付款金额。奉献表单会告知捐赠人。
+- 请在 PawaPay 中保持 **only accept signed requests** 处于关闭状态。B1 不会对其请求进行签名，如果开启，B1 将拒绝储存。
+- 在 B1 中发起的**退款**可能需要一段时间。如果 PawaPay 仍在退回款项，待 PawaPay 确认后，奉献将变为 **Refunded**。
 
 ## 后续步骤
 

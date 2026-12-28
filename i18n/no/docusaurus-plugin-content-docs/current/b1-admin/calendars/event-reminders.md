@@ -78,6 +78,8 @@ Personer med tillatelse til å sende tekstmeldinger kan slå på **Text reminder
 
 Hver tekstmelding starter med menighetens navn, holdes innenfor én tekstmelding og avsluttes med «Reply STOP to opt out.» Den som svarer STOP, slutter å få tekstmeldinger fra menigheten din. For at STOP-svar skal nå B1, limer du inn **Inbound (STOP) webhook URL** fra [innstillingene for tekstmeldinger](../settings/church-settings.md#texting) i leverandørens webhook for innkommende meldinger.
 
+Hvis menigheten din sender tekst via [WhatsApp](../settings/whatsapp.md), vises kanalen som **WhatsApp** i B1-appen, og påminnelser sendes ut med din godkjente **Reminder**-mal.
+
 ## Hva medlemmene kan styre {#what-members-can-control}
 
 Påminnelser følger alltid hvert medlems [varslingsinnstillinger](../../b1-church/getting-started/notification-preferences.md). Et medlem kan:

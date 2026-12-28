@@ -1,13 +1,13 @@
 ---
 title: "奉献架构"
-description: "ChurchApps 奉献开发指南：B1 Admin 和 B1.church 如何通过 Stripe、PayPal、Kingdom Funding 或 Paystack 网关处理捐款。"
+description: "ChurchApps 奉献开发指南：B1 Admin 和 B1.church 如何通过 Stripe、PayPal、Kingdom Funding、Paystack 或 PawaPay 网关处理捐款。"
 ---
 
 # 奉献架构
 
 <div class="article-intro">
 
-ChurchApps 的奉献功能采用网关通道（gateway-rail）模型：教会使用自己的 Stripe（或 PayPal、Kingdom Funding、Paystack）账户，B1 从不作为平台处理方介入资金通道。卡片数据在浏览器中被令牌化，永远不会到达 ChurchApps 服务器。本页梳理了整个技术栈——`@churchapps/apphelper` 中的客户端 provider 注册表、GivingApi 的网关抽象、奉献数据模型，以及网关 webhook 如何与数据库对账。
+ChurchApps 的奉献功能采用网关通道（gateway-rail）模型：教会使用自己的 Stripe（或 PayPal、Kingdom Funding、Paystack 或 PawaPay）账户，B1 从不作为平台处理方介入资金通道。卡片数据在浏览器中被令牌化，永远不会到达 ChurchApps 服务器。本页梳理了整个技术栈——`@churchapps/apphelper` 中的客户端 provider 注册表、GivingApi 的网关抽象、奉献数据模型，以及网关 webhook 如何与数据库对账。
 
 </div>
 
@@ -47,12 +47,12 @@ ChurchApps 的奉献功能采用网关通道（gateway-rail）模型：教会使
 
 ## 客户端：支付 provider 注册表（`@churchapps/apphelper`）
 
-注册表位于 `Packages/apphelper/src/donations/providers/`，每个服务商的组件和辅助函数都位于其独立的子目录中（`providers/stripe/`、`providers/paypal/`、`providers/kingdomfunding/`、`providers/paystack/`）——`providers/` 之外的任何代码都不会根据服务商名称进行分支判断。`PaymentProvider`（参见 `providers/types.ts`）将宿主应用对某个网关所需的一切打包在一起：`descriptor`（管理员标签、支持的币种、手续费字段、默认手续费率、控制台/注册网址）、`capabilities` 标志集（已保存的银行卡、ACH、定期、内嵌新卡录入、令牌化时自动保存）、会员录入的 React 组件（`MemberWrapper`/`MemberEntry`）、访客奉献（`GuestForm`）、已保存方式的编辑（`MethodEditForm`），以及表单问题付款（`FormPayment`），此外还有 `buildChargeRequest(ctx, token)`——这是各服务商扣款请求体结构不同的唯一位置。每个服务商的 `MemberWrapper` 都会根据网关记录中的公钥加载自己的 SDK，因此宿主应用从不直接导入网关 SDK（B1App 和 B1Admin 均没有 `@stripe/*` 依赖）。`pickDefaultGateway(gateways, capability?)` 集中决定某个界面应使用教会的哪一个网关。
+注册表位于 `Packages/apphelper/src/donations/providers/`，每个服务商的组件和辅助函数都位于其独立的子目录中（`providers/stripe/`、`providers/paypal/`、`providers/kingdomfunding/`、`providers/paystack/`、`providers/pawapay/`）——`providers/` 之外的任何代码都不会根据服务商名称进行分支判断。`PaymentProvider`（参见 `providers/types.ts`）将宿主应用对某个网关所需的一切打包在一起：`descriptor`（管理员标签、支持的币种、手续费字段、默认手续费率、控制台/注册网址）、`capabilities` 标志集（已保存的银行卡、ACH、定期、内嵌新卡录入、令牌化时自动保存）、会员录入的 React 组件（`MemberWrapper`/`MemberEntry`）、访客奉献（`GuestForm`）、已保存方式的编辑（`MethodEditForm`），以及表单问题付款（`FormPayment`），此外还有 `buildChargeRequest(ctx, token)`——这是各服务商扣款请求体结构不同的唯一位置。每个服务商的 `MemberWrapper` 都会根据网关记录中的公钥加载自己的 SDK，因此宿主应用从不直接导入网关 SDK（B1App 和 B1Admin 均没有 `@stripe/*` 依赖）。`pickDefaultGateway(gateways, capability?)` 集中决定某个界面应使用教会的哪一个网关。
 
 `providers/registry.ts` 包含内置的 provider。它们是**通过值引用**的，而非通过模块副作用注册，因此打包工具的摇树优化（tree-shaking）永远不会丢弃注册：
 
 ```typescript
-for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider]) builtins.set(p.key, p);
+for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider, PawaPayProvider]) builtins.set(p.key, p);
 ```
 
 | 函数 | 用途 |
@@ -62,7 +62,7 @@ for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, Paystac
 | `listPaymentProviders()` | 列出内置及自定义的 provider——用于构建管理员的网关下拉菜单 |
 | `hasPaymentProvider(name)` | 成员资格检查 |
 
-**内置的客户端 provider：Stripe、PayPal、Kingdom Funding、Paystack。** B1App 和 B1Admin 仅*读取*注册表（`getPaymentProvider`、`listPaymentProviders`）；两者都不调用 `registerPaymentProvider`——注册工作保留在 apphelper 内部。
+**内置的客户端 provider：Stripe、PayPal、Kingdom Funding、Paystack、PawaPay。** B1App 和 B1Admin 仅*读取*注册表（`getPaymentProvider`、`listPaymentProviders`）；两者都不调用 `registerPaymentProvider`——注册工作保留在 apphelper 内部。
 
 每个服务商的令牌化方式各不相同，但都确保卡片不经过 B1：
 
@@ -72,6 +72,7 @@ for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, Paystac
 | Kingdom Funding | 由网关公钥标识的托管式令牌化表单 | 一次性 nonce |
 | PayPal | PayPal Hosted Fields（银行卡、定期），以及带 Venmo 资金来源的 PayPal Smart Buttons（一次性）；二者共享一次 SDK 加载，并通过 `/donate/client-token` + `/donate/create-order` 构建服务端订单 | 已捕获的订单 ID |
 | Paystack | Paystack Inline 弹窗（`js.paystack.co/v2/inline.js`）——由弹窗本身完成付款（银行卡、移动货币、银行转账、USSD） | 已付款的交易参考号；已保存的方式为 Paystack `AUTH_…` 授权码 |
+| PawaPay | `MobileMoneyEntry`（网络 + 手机号码）；`tokenize()` 启动付款，轮询直至捐赠人在手机上确认，然后才会完成 | PawaPay deposit id，已付款（`type: "mobile"`） |
 
 Stripe 的 `finalizeResult` 在奉献被视为完成之前，会在浏览器中运行 3-D Secure / SCA（`providers/stripe/stripe3DS.ts` → `stripe.confirmCardPayment`）；共享表单只需调用 `provider.finalizeResult(result)`，无需了解其具体行为。
 
@@ -96,10 +97,20 @@ DonateController ─▶ GatewayService ─▶ GatewayFactory.getProvider(name) �
 | PayPal | 始终开启 |
 | Kingdom Funding | 始终开启 |
 | Paystack | 始终开启（适用于尼日利亚、加纳、南非、肯尼亚、科特迪瓦的商户；币种为 NGN/GHS/ZAR/KES/XOF/USD） |
+| PawaPay | 始终启用（移动货币；币种为 ZMW/UGX/TZS/RWF/KES/GHS/NGN/MWK/MZN/XOF/XAF/CDF/ETB/LSL/SLE/USD，仅限教会 PawaPay 账户已开通的币种） |
 | Square | 通过 `ENABLE_SQUARE` 环境变量选择开启 |
 | ePayMints | 通过 `ENABLE_EPAYMINTS` 环境变量选择开启 |
 
 Paystack 与其他服务商的不同之处在于，资金在 GivingApi 介入之前就已经流动：弹窗向捐献者扣款，`processCharge` 是一个 `GET /transaction/verify/:reference`，其已付金额和币种必须与待记录的奉献一致（已存档的参考号永远不会被重复记录）；定期计划的首笔奉献则由 `finalizeSubscription` 记录（verify → `POST /plan` → `POST /subscription`，`start_date` 为一个周期之后）。Webhook 使用密钥本身签名（`x-paystack-signature`，对原始请求体进行 HMAC-SHA512），且 Paystack 没有 webhook 管理 API，因此管理员页面会显示网址，供教会粘贴到其控制台中。续费的 `charge.success` 事件不携带基金拆分信息；服务商会从捐献者本地的 `subscriptions`/`subscriptionFunds` 记录中恢复该拆分。只有银行卡授权是 `reusable`（可重复使用）的——移动货币奉献仅限一次性，因此 `createSubscription` 会拒绝它们。演示数据中额外植入了第二个教会（Accra Community Church，`CHU00000002`），使用 Paystack 测试模式的 GHS 网关，以便 Paystack 的 Playwright 测试套件与 Grace 的 Stripe 测试套件并行运行。
+
+与卡片不同，PawaPay 同样在扣款前收取款项，但不会弹出窗口：
+
+1. `GET /giving/donate/mobile-money/networks/:churchId` 列出教会账户中该币种已开通的网络，包括限额、小数位数和确认方式（PIN 提示、一次性验证码或重定向）。
+2. `POST /giving/donate/mobile-money/start` 会在请求 PawaPay 收取款项**之前**，将奉献（资金、人员、备注、用途）以 `mobile:<depositId>` 的形式存入 `eventLogs`，因此即使捐赠人已关闭页面，回调也能按资金拆分记录该奉献。由浏览器选择 deposit id，因此重试不会发起第二笔付款。
+3. `GET /giving/donate/mobile-money/status/:churchId/:id` 返回 `pending`、`complete` 或 `failed`。付款完成时会返回新的验证通行证，因为确认过程可能比第一个通行证的有效期更长。
+4. 使用 deposit id 调用 `POST /giving/donate/charge`，会在 PawaPay 查询该付款，核对金额、币种和用途，并记录该奉献（除非回调已记录）。
+
+PawaPay 回调的正文仅作参考：`verifyWebhookSignature` 会使用教会自己的令牌查询付款，且除非其元数据指明该教会，否则会忽略回调正文。保存网关时会检查令牌（`validateCredentials`），`gateways.environment`（`sandbox` 表示沙盒，其他任何值均表示正式环境）决定使用哪个 PawaPay 主机。本地测试时，`PAWAPAY_API_URL` 可将 API 指向替身服务器。不支持定期奉献。
 
 当设置了 `ENABLE_CUSTOM_GATEWAY_PROVIDERS` 时，可以在运行时注册自定义 provider；`AbstractExperimentalGatewayProvider` 是这些自定义 provider 的基类。服务商名称的匹配不区分大小写。
 
@@ -139,7 +150,7 @@ giving 架构（`Api/src/modules/giving/db/DatabaseTypes.ts`，模型位于 `mod
 
 ### 访客 / 匿名奉献
 
-公开的奉献页面（`B1App/src/app/[sdSlug]/(public)/[pageSlug]/components/DonatePage.tsx`）以及"立即奉献"面板会渲染来自 `@churchapps/apphelper/website` 的 `NonAuthDonationWrapper`，它会在服务商的 `GuestForm` 外层注入 reCAPTCHA 以及网关的 Elements 上下文。访客无需登录，没有已保存的支付方式，也没有奉献历史。该流程会获取 `GET /giving/funds/churchId/:id` 和 `GET /giving/donate/gateways/:churchId`（仅公钥），通过 `POST /giving/donate/captcha-verify` 验证访客身份，在浏览器中完成令牌化，然后提交到 `/giving/donate/charge`（或 `/subscribe`）。验证调用会返回一个有效期 10 分钟、经 HMAC 签名的 `captchaPass`（`Api/src/modules/giving/helpers/CaptchaPass.ts`），表单在每次访客资金相关调用中都会携带它；当 `CAPTCHA_ENFORCE=true` 时，若没有该教会的有效通行证，API 会拒绝访客的 `create-order`、`charge`、`subscribe`、`addcard` 和 `ach-setup-intent-anon` 调用。访客的付费活动报名（`POST /content/registrations/register`）会在扣款前检查同一通行证；参见[活动报名](./registrations.md#payment-flow)。访客 ACH 使用匿名的 `POST /giving/paymentmethods/ach-setup-intent-anon`，该接口仅允许即时（Financial Connections）验证：小额测试打款的核实需要数天才能完成，而那时访客已离开奉献页面，因此无法完成奉献。表单会拒绝向未经验证的 SetupIntent 扣款，并引导捐献者使用银行卡或已登录后的银行账户绑定。
+公开的奉献页面（`B1App/src/app/[sdSlug]/(public)/[pageSlug]/components/DonatePage.tsx`）以及"立即奉献"面板会渲染来自 `@churchapps/apphelper/website` 的 `NonAuthDonationWrapper`，它会在服务商的 `GuestForm` 外层注入 reCAPTCHA 以及网关的 Elements 上下文。访客无需登录，没有已保存的支付方式，也没有奉献历史。在服务器端，`DonationRequestGuard.isGuest` 也会将不属于任何教会的登录账户视为访客。该流程会获取 `GET /giving/funds/churchId/:id` 和 `GET /giving/donate/gateways/:churchId`（仅公钥），通过 `POST /giving/donate/captcha-verify` 验证访客身份，在浏览器中完成令牌化，然后提交到 `/giving/donate/charge`（或 `/subscribe`）。验证调用会返回一个有效期 10 分钟、经 HMAC 签名的 `captchaPass`（`Api/src/modules/giving/helpers/CaptchaPass.ts`），表单在每次访客资金相关调用中都会携带它；当 `CAPTCHA_ENFORCE=true` 时，若没有该教会的有效通行证，API 会拒绝访客的 `create-order`、`charge`、`subscribe`、`addcard` 和 `ach-setup-intent-anon` 调用。访客的付费活动报名（`POST /content/registrations/register`）会在扣款前检查同一通行证；参见[活动报名](./registrations.md#payment-flow)。访客 ACH 使用匿名的 `POST /giving/paymentmethods/ach-setup-intent-anon`，该接口仅允许即时（Financial Connections）验证：小额测试打款的核实需要数天才能完成，而那时访客已离开奉献页面，因此无法完成奉献。表单会拒绝向未经验证的 SetupIntent 扣款，并引导捐献者使用银行卡或已登录后的银行账户绑定。
 
 访客表单有几个选项会用于同一个扣款调用。奉献 URL 上的 `?fundId=` 和 `?amount=` 会预先选定基金拆分（各服务商的访客表单在挂载时读取它们，并通过常规的基金变更处理器进行处理，以便合计金额和手续费能够同步更新）。`?recurring=1`（由 `DonationHelper.isRecurringLink` / `isRecurringLinkValue` 解析）会使 Stripe、PayPal、Paystack 和 Kingdom Funding 的访客表单，以及会员的 `MultiGatewayDonationForm`，默认选中定期奉献；它仅在提供单次/定期选择的地方生效，且捐献者仍可切换。B1Admin 的 `GivingLinkDialog`（`buildGivingLink`）会为某个基金（**Giving Link**）或仅为页面本身（**Giving Page Link**）构建这些网址。`anonymous: true` 会使 `DonateController.charge` 丢弃客户端发送的任何人员，并以 `personId = null` 记录奉献；访客表单会跳过 `/people/loadOrCreate` 以及客户/保险库步骤，三个立即记录的服务商也会停止根据网关客户解析人员。Apple Pay 需要在 Stripe 中注册页面的域名，因此 Stripe 访客表单会在每个会话中向公开的、有速率限制的 `POST /giving/donate/register-domain` 发送一次请求，该接口仅接受属于该教会的域名（`<subDomain>.b1.church`、内容模块域名表中的记录，或本地主机），然后才调用 Stripe 的 payment-method-domains API。
 
@@ -189,6 +200,7 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 | Stripe | `charge.refunded`，以及争议败诉时的 `charge.dispute.closed` |
 | PayPal | `PAYMENT.CAPTURE.REFUNDED`、`PAYMENT.CAPTURE.REVERSED`（在添加这些事件之前保存的网关，必须重新保存才能订阅） |
 | Paystack | `refund.processed` |
+| PawaPay | 退款回调（`refund.completed`）。`refundCharge` 等待约 12 秒；此后 `/donate/refund/:id` 会返回 `{ success: true, pending: true, refundId }`，且在回调到达之前，奉献状态保持为 `complete` |
 | Kingdom Funding | 仅限结算前的作废（`transaction.void.success`，须在商户后台开启）。结算后的退款不会送达，需手动输入 |
 
 报名费用会被标记为报名费用，并计入对应报名（参见[报名](./registrations.md)）；webhook 永远不会将其记录为礼物。
@@ -201,7 +213,7 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 
 `failed` 状态的奉献是追回工作的基本单位。`GET /giving/donations/failed` 会列出它们，并附带来自 `eventLogs` 的最新网关失败信息，以及来自网关能力声明的 `canRetry` 标志；`POST /giving/donate/retry/:donationId` 会调用服务商的 `retryFailedPayment`（Stripe 会支付未结清的发票），由此产生的 webhook 会通过常规的去重路径将该记录升级为 `complete`。催款邮件由 webhook 处理器在第 0 天发送给捐献者，然后由午夜定时器中的 `DunningHelper.run`（同时接入 `lambda/timer-handler.ts` 和 `RailwayCron.ts`）在第 3 天和第 7 天发送；每次发送都会以 `provider: "dunning"`、`providerId: "<donationId>:<day>"` 的形式记录在 `eventLogs` 中，因此重新运行不会重复发送邮件。当 Stripe 放弃并取消订阅（`customer.subscription.deleted`，且 `cancellation_details.reason: "payment_failed"`）时，`DunningHelper.notifyCanceled` 会向捐献者发送一次邮件（`providerId: "<subscriptionId>:canceled"`）；由捐献者或管理员发起的取消则保持静默。Stripe 从不会向已有的端点添加事件：修改 `StripeHelper.webhookEvents` 之后，要么重新保存网关，要么针对生产环境运行 `tools/manual/stripe-webhook-events.ts`（默认为试运行，使用 `--apply` 才会写入）。
 
-设有 `logsDonationsImmediately` 的服务商（PayPal、Kingdom Funding、Paystack）会根据 `/charge` 的响应记录扣款（在正常流程中无需 webhook 往返），而 Stripe 则依赖 `payment_intent.succeeded` / `invoice.paid`，以及 ACH 的 `payment_intent.processing`。手续费处理（`POST /giving/donate/fee`、网关的 `payFees` 标志，以及各服务商的 `calculateFees`）在捐献者一侧计算"覆盖手续费"的总额加成——B1 不收取平台分成，因此从不会增加任何应用手续费。手续费请求中的 `type` 决定使用哪一套费率：`type: "ach"` 会让 `DonateController.calculateFee` 将 `paymentType: "bank"` 传给 `GatewayService.calculateFees`，其他任何值则传入 `"card"`。Stripe 的银行路径使用 `flatRateACH`（一个百分比），并以 `hardLimitACH` 为上限；Kingdom Funding 的银行路径使用 `flatRateKFACH` / `transFeeKFACH`，若其未设置或为空，则分别回退到 `flatRateKF` / `transFeeKF`（`0` 是有效值）。Stripe、Kingdom Funding 以及会员端（`MultiGatewayDonationForm`）表单在银行奉献时会发送 `type: "ach"`；Kingdom Funding 访客表单在捐献者切换"卡"/"银行"时会重新请求手续费。
+设有 `logsDonationsImmediately` 的服务商（PayPal、Kingdom Funding、Paystack、PawaPay）会根据 `/charge` 的响应记录扣款（在正常流程中无需 webhook 往返），而 Stripe 则依赖 `payment_intent.succeeded` / `invoice.paid`，以及 ACH 的 `payment_intent.processing`。手续费处理（`POST /giving/donate/fee`、网关的 `payFees` 标志，以及各服务商的 `calculateFees`）在捐献者一侧计算"覆盖手续费"的总额加成——B1 不收取平台分成，因此从不会增加任何应用手续费。手续费请求中的 `type` 决定使用哪一套费率：`type: "ach"` 会让 `DonateController.calculateFee` 将 `paymentType: "bank"` 传给 `GatewayService.calculateFees`，其他任何值则传入 `"card"`。Stripe 的银行路径使用 `flatRateACH`（一个百分比），并以 `hardLimitACH` 为上限；Kingdom Funding 的银行路径使用 `flatRateKFACH` / `transFeeKFACH`，若其未设置或为空，则分别回退到 `flatRateKF` / `transFeeKF`（`0` 是有效值）。Stripe、Kingdom Funding 以及会员端（`MultiGatewayDonationForm`）表单在银行奉献时会发送 `type: "ach"`；Kingdom Funding 访客表单在捐献者切换"卡"/"银行"时会重新请求手续费。
 
 :::info
 扣款路径和 webhook 路径写入的是同一批 `donations` / `fundDonations` 记录。`transactionId` 是关联键，它确保乐观的扣款日志与其后续的 webhook 不会为同一笔奉献生成两条奉献记录。

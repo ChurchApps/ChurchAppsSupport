@@ -1,13 +1,13 @@
 ---
 title: "Pag-setup ng Online Giving"
-description: "Ikonekta ang Stripe, Kingdom Funding, o Paystack sa B1 Admin para makapag-donate online ang mga miyembro sa iyong B1.church site at mag-sync ang mga handog sa iyong mga talaan."
+description: "Ikonekta ang Stripe, Kingdom Funding, Paystack, o PawaPay sa B1 Admin para makapag-donate online ang mga miyembro sa iyong B1.church site at mag-sync ang mga handog sa iyong mga talaan."
 ---
 
 # Pag-setup ng Online Giving
 
 <div class="article-intro">
 
-Nakikipag-integrate ang B1 Admin sa **Stripe**, **Kingdom Funding**, at **Paystack** (para sa mga simbahan sa Africa) para makapag-donate online ang iyong mga miyembro sa pamamagitan ng iyong B1.church site. Kapag na-configure na, awtomatikong lumalabas sa iyong donation records ang mga online donasyon kasama ng mga manwal na itinalang handog, kaya nananatili ang lahat sa iisang sistema.
+Nakikipag-integrate ang B1 Admin sa **Stripe**, **Kingdom Funding**, **Paystack** (para sa mga simbahan sa Africa), at **PawaPay** (mobile money sa Africa) para makapag-donate online ang iyong mga miyembro sa pamamagitan ng iyong B1.church site. Kapag na-configure na, awtomatikong lumalabas sa iyong donation records ang mga online donasyon kasama ng mga manwal na itinalang handog, kaya nananatili ang lahat sa iisang sistema.
 
 </div>
 
@@ -193,6 +193,27 @@ Nagbabayad ang mga donor sa ligtas na Paystack window at maaaring pumili doon ng
 - **Kailangan ng card ang mga recurring na handog**; hindi awtomatikong masisingil muli ang mobile money, kaya pinapayagan lamang ng Paystack ang one-time na mobile money na handog.
 - Maaaring kanselahin mula sa B1 ang mga recurring na handog sa Paystack pero hindi mapapausad o mababago -- kanselahin at gumawa ng bago para baguhin ang halaga.
 - Ang mga default ng **Processing Fee** ay sumasalamin sa lokal na card rate ng Paystack para sa iyong currency; i-edit ang mga ito kung iba ang napagkasunduan mong rate.
+
+## Pag-set Up ng PawaPay (Mobile Money) {#pawapay}
+
+Tumatanggap ang [PawaPay](https://pawapay.io) ng **mobile money** sa humigit-kumulang 20 bansa sa Africa sa pamamagitan ng iisang account, kabilang ang M-Pesa, MTN MoMo, Airtel Money, Orange Money at Wave. Ilalagay ng mga donor ang kanilang numero ng telepono sa iyong giving page at aaprubahan ang handog gamit ang kanilang mobile money PIN. Hindi kailangan ng card o bank account. Ang mga network na maaari mong gamitin ay nakadepende sa kung ano ang na-enable ng PawaPay para sa iyong account.
+
+1. Gumawa ng account sa [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup). Sa test dashboard nila (ang sandbox) ka magsisimula; bubukas ang live dashboard pagkatapos maaprubahan ng PawaPay ang iyong simbahan.
+2. Sa B1 Admin, pumunta sa **Settings**, buksan ang seksyong **Giving** at i-click ang edit. Itakda ang **Provider** sa **PawaPay** at kopyahin ang **webhook URL** na nakalagay sa ilalim nito.
+3. Sa PawaPay Dashboard, buksan ang **System Configuration → Callback URLs** at i-paste ang address na iyon para sa parehong **deposits** at **refunds**. Hinihingi ito ng PawaPay bago ka nito payagang gumawa ng token.
+4. Nasa **System Configuration** pa rin, buksan ang **API Tokens**, gumawa ng token at kopyahin ito. Ipinapakita ito ng PawaPay nang isang beses lamang.
+5. Bumalik sa B1 Admin, i-paste ito sa **API Token**, itakda ang **Mode** para tumugma sa dashboard na pinanggalingan nito (**Test (sandbox)** o **Live**), at piliin ang iyong **Currency**.
+6. Ilagay ang iyong mga rate ng PawaPay sa ilalim ng **Fees & Statements** kung gusto mong masakop ng mga donor ang bayad.
+7. I-save. Sinusuri ng B1 ang token sa PawaPay at sinasabi sa iyo kung hindi ito tinanggap, o kung hindi makatanggap ng napiling currency ang iyong account.
+
+Mga tala:
+
+- **Kapag mag-live na** kailangan ng bagong token mula sa live dashboard, na may callback URL na nakatakda rin doon. Palitan ang **Mode** sa **Live** at i-paste ang bagong token.
+- **Hindi available ang recurring na regalo**, dahil kailangang aprubahan ng telepono ng donor ang bawat mobile money na bayad.
+- **Isang currency sa bawat pagkakataon.** Makikita ng mga donor ang mga network na tumatanggap ng currency na pinili mo.
+- Ang ilang network ay tumatanggap lamang ng buong halaga, at may kani-kaniyang pinakamaliit at pinakamalaking bayad. Sinasabi ito sa donor ng giving form.
+- Iwanang naka-off ang **only accept signed requests** sa PawaPay. Hindi pumipirma ng kanilang mga request ang B1, at tatanggi itong mag-save kapag naka-on ito.
+- Maaaring tumagal ang **mga refund** na sinimulan sa B1. Kung ibinabalik pa rin ng PawaPay ang pera, magiging **Refunded** ang handog kapag nakumpirma na ito ng PawaPay.
 
 ## Mga Susunod na Hakbang
 

@@ -16,7 +16,7 @@ Tudo em Servindo depende de três blocos. Um **ministério** é um departamento,
 
 - Adicione os seus voluntários no [cadastro de pessoas](../people/adding-people.md)
 - Para criar ministérios e equipes, você precisa da permissão **Editar grupos** (veja [Funções e permissões](../settings/roles-permissions.md)); ministérios e equipes são grupos nos bastidores
-- Para criar tipos de plano, você precisa da permissão **Editar Planos** ou ser membro do ministério
+- Para criar tipos de plano, você precisa da permissão **Editar Planos** ou ser líder do ministério
 
 </div>
 
@@ -27,9 +27,9 @@ Abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu) (a barr
 - Os seus ministérios aparecem como abas no topo. Clique em uma aba para trabalhar naquele ministério; o nome dela vira o título da página.
 - Se você for administrador, a chave **Meus** / **Todos** decide quais abas você vê. **Meus** mostra os ministérios dos quais você faz parte, além de qualquer ministério sem membros ainda; **Todos** mostra todos os ministérios. Se você escolher um ministério do qual não é membro e voltar para **Meus**, a página informa: *"Seus ministérios estão ocultos porque você não é membro. Escolha "Todos" acima para vê-los."*
 - Quando a sua igreja tem mais de seis ministérios, aparece uma caixa **Buscar um ministério** para filtrar as abas pelo nome.
-- O ministério selecionado mostra três cartões: **Tipos de plano** e **Equipes de serviço** lado a lado, e **Provedores de conteúdo** abaixo.
+- O ministério selecionado mostra três cartões: **Tipos de plano** e **Equipes de serviço** lado a lado, e **Provedores de conteúdo** abaixo. O cartão **Provedores de conteúdo** só é exibido para pessoas com a permissão **Editar Planos**.
 
-Membros da equipe que não são administradores veem apenas os ministérios dos quais fazem parte. Eles ainda podem criar tipos de plano e planos e gerenciar a equipe de serviço desses ministérios sem a permissão Editar Planos.
+Membros da equipe que não são administradores veem apenas os ministérios dos quais fazem parte. Líderes de um ministério podem criar tipos de plano e planos e gerenciar a equipe de serviço dele sem a permissão Editar Planos. Os demais membros podem ver os planos, mas não alterá-los.
 
 ## Criando um Ministério
 
@@ -43,7 +43,7 @@ Você é adicionado como membro do novo ministério automaticamente, então ele 
 
 Clique em **Editar ministério** no topo da página Servindo para abrir a página de grupo do ministério. Um ministério é um grupo com a etiqueta *ministério*, então você o gerencia como qualquer outro grupo:
 
-- Adicione ou remova a equipe e os voluntários que fazem parte dele em **Membros** (veja [Membros do grupo](../groups/group-members.md)). Os membros de um ministério podem gerenciar os planos dele no B1 Admin.
+- Adicione ou remova a equipe e os voluntários que fazem parte dele em **Membros** (veja [Membros do grupo](../groups/group-members.md)). Os membros de um ministério podem ver os planos dele no B1 Admin, e os líderes podem editá-los. As pessoas não podem entrar em um ministério por conta própria no B1.church, independentemente do que a configuração **Enrollment** diga.
 - Clique na estrela (**Tornar líder**) ao lado de um membro para marcá-lo como líder. Os líderes do ministério são quem o B1 notifica quando um voluntário aceita ou recusa uma escala, quando uma lição agendada não pôde ser reduzida como esperado, e quando saem os [alertas de falta de líderes](./plans.md#leader-gap-alerts). Uma etapa de [Confirmação de escala de serviço](./workflows.md#serving-assignment-confirmations) sem responsável padrão também recorre ao líder do ministério.
 - Use o botão **Editar** do grupo para renomear o ministério ou excluí-lo.
 
@@ -110,10 +110,10 @@ O cartão **Provedores de conteúdo** na parte inferior da página Servindo do m
 | Tarefa | Precisa de |
 |---|---|
 | Adicionar um ministério, adicionar uma equipe, renomear ou excluir qualquer um deles, alterar membros e líderes | Permissão **Editar grupos** |
-| Adicionar, editar ou excluir um tipo de plano; criar e editar planos, posições, escalas, horários e a ordem do culto | Permissão **Editar Planos**, ou ser membro do ministério do plano |
+| Adicionar, editar ou excluir um tipo de plano; criar e editar planos, posições, escalas, horários e a ordem do culto | Permissão **Editar Planos**, ou ser líder do ministério do plano |
 | Registrar datas de indisponibilidade de um voluntário na página da equipe | Permissão **Editar Planos** |
-| Usar as ferramentas de edição da Visão geral dos planos (atribuir pela grade, Agendamento automático, Enviar e-mail ou SMS aos voluntários) | Permissão **Editar Planos** (membros do ministério sem ela veem a grade somente para leitura) |
-| Vincular ou desvincular um provedor de conteúdo | Acesso à página Servindo do ministério |
+| Usar as ferramentas de edição da Visão geral dos planos (atribuir pela grade, Agendamento automático, Enviar e-mail ou SMS aos voluntários) | Permissão **Editar Planos** (líderes do ministério e membros sem ela veem a grade somente para leitura) |
+| Vincular ou desvincular um provedor de conteúdo | Permissão **Editar Planos** |
 
 ## Artigos Relacionados
 

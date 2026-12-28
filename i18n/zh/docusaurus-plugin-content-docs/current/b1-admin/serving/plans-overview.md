@@ -29,7 +29,7 @@ description: "在 B1 Admin 中以鸟瞰视角查看多个服事日期的志愿�
 概览显示的是你从中打开它的计划类型。点击概览顶部的计划类型名称，即可返回其计划列表。
 
 :::info
-任何能打开该计划类型的人都可以查看网格，但概览的编辑工具——点击单元格进行分派、**Auto-schedule**（自动排程）、**Email Volunteers**（给志愿者发电子邮件）和 **Text Volunteers**（给志愿者发短信）——需要 **Plans Edit**（编辑计划）权限（参见[角色与权限](../settings/roles-permissions.md)）。没有该权限、但负责管理计划的事工成员只能以只读方式查看概览，并改由该计划自己的服事团队页面进行分派。**Export CSV**（导出 CSV）对所有能看到网格的人员都可用。
+任何能打开该计划类型的人都可以查看网格，但概览的编辑工具——点击单元格进行分派、**Auto-schedule**（自动排程）、**Email Volunteers**（给志愿者发电子邮件）和 **Text Volunteers**（给志愿者发短信）——需要 **Plans Edit**（编辑计划）权限（参见[角色与权限](../settings/roles-permissions.md)）。没有该权限、但负责管理计划的事工负责人只能以只读方式查看概览，并改由该计划自己的服事团队页面进行分派。**Export CSV**（导出 CSV）对所有能看到网格的人员都可用。
 :::
 
 ## 阅读概览网格 {#reading-the-overview-grid}

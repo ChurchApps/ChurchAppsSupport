@@ -16,7 +16,7 @@ La section Service est votre centre de coordination des bénévoles et de planif
 
 Lorsque vous ouvrez la page **Service**, vos ministères s'affichent sous forme d'onglets en haut de la page. Chaque ministère a ses propres types de plans et ses équipes, ce qui vous permet de gérer plusieurs ministères de façon indépendante. Par exemple, vous pourriez avoir des onglets distincts pour la louange, le ministère des enfants et l'accueil.
 
-Les membres du personnel non administrateurs qui font partie d'un ministère peuvent aussi accéder à la page Service. Ils ne voient que les ministères auxquels ils appartiennent et peuvent créer et modifier les plans, les affectations, les types de plans et l'ordre de service de leur ministère, sans avoir besoin des autorisations complètes d'administrateur.
+Les membres du personnel non administrateurs qui font partie d'un ministère peuvent aussi accéder à la page Service. Ils ne voient que les ministères auxquels ils appartiennent. Les responsables d'un ministère peuvent créer et modifier ses plans, ses affectations, ses types de plans et son ordre de service, sans avoir besoin des autorisations complètes d'administrateur ; les autres membres peuvent consulter les plans, mais pas les modifier.
 
 :::tip
 Si vous êtes administrateur, les onglets affichent les ministères auxquels vous appartenez, ainsi que tout ministère qui n'a encore aucun membre (**Mes ministères**). Choisissez **Tous** pour voir chaque ministère. C'est utile lorsque vous devez vérifier les affectations de plusieurs équipes. Si votre église compte de nombreux ministères, une case **Rechercher un ministère** apparaît afin de filtrer les onglets par nom.

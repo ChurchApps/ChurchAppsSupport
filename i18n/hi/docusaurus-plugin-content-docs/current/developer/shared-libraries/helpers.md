@@ -21,7 +21,7 @@ description: "@churchapps/helpers पैकेज के डेवलपर्�
 
 ## इसका उपयोग कौन करता है
 
-हर ChurchApps API (मुख्य Api, AskApi और LessonsApi) और हर वेब फ़्रंटएंड (B1Admin, B1App, B1Transfer, LessonsApp) सीधे इस पैकेज पर निर्भर करता है। फ़्रंटएंड को इसके कई एक्सपोर्ट्स [`@churchapps/apphelper`](./app-helper.md) के माध्यम से भी मिलते हैं, जिनमें `ApiHelper`, `DateHelper`, `UserHelper` और अन्य इंटरफ़ेस शामिल हैं। अन्य साझा पैकेज इसे peer dependency के रूप में घोषित करते हैं, ताकि हर ऐप में इसकी केवल एक प्रति का उपयोग हो।
+मुख्य Api, AskApi, और हर वेब फ़्रंटएंड (B1Admin, B1App, B1Transfer, LessonsApp) सीधे इस पैकेज पर निर्भर करते हैं। LessonsApi नहीं करता। फ़्रंटएंड को इसके कई एक्सपोर्ट्स [`@churchapps/apphelper`](./app-helper.md) के माध्यम से भी मिलते हैं, जिनमें `ApiHelper`, `DateHelper`, `UserHelper` और अन्य इंटरफ़ेस शामिल हैं। अन्य साझा पैकेज इसे peer dependency के रूप में घोषित करते हैं, ताकि हर ऐप में इसकी केवल एक प्रति का उपयोग हो।
 
 ## स्थानीय विकास के लिए सेटअप
 
@@ -59,7 +59,7 @@ description: "@churchapps/helpers पैकेज के डेवलपर्�
 नए साझा इंटरफ़ेस `helpers/src/interfaces/` में जाते हैं और पैकेज barrel के माध्यम से री-एक्सपोर्ट होते हैं। वेबसाइट बिल्डर का element-type कैटलॉग (`ElementTypes.ts` — 35 प्रकार, उनके answers schemas सहित) भी यहीं रहता है; यह वह अनुबंध है जिसे apphelper renderers, B1Admin एडिटर फ़ॉर्म और AI जनरेशन prompts साझा करते हैं (देखें [Website Builder Architecture](../architecture/website-builder.md))।
 
 :::warning
-चूँकि यह पैकेज हर ChurchApps प्रोजेक्ट में उपयोग होता है, यहाँ के बदलावों का व्यापक प्रभाव पड़ता है। `helpers` की रिलीज़ अपने आप `apihelper` और `apphelper` के वर्शन बढ़ा देती है, ताकि उनकी dependency ranges अद्यतन रहें। प्रकाशित करने से पहले कम से कम एक उपभोक्ता API और एक उपभोक्ता वेब ऐप में Yarn portal के साथ परीक्षण करें।
+चूँकि यह पैकेज लगभग हर ChurchApps प्रोजेक्ट में उपयोग होता है, यहाँ के बदलावों का व्यापक प्रभाव पड़ता है। `helpers` की रिलीज़ अपने आप `apihelper` और `apphelper` के वर्शन बढ़ा देती है, ताकि उनकी dependency ranges अद्यतन रहें। प्रकाशित करने से पहले कम से कम एक उपभोक्ता API और एक उपभोक्ता वेब ऐप में Yarn portal के साथ परीक्षण करें।
 :::
 
 ## संबंधित लेख

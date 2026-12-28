@@ -131,6 +131,8 @@ Sobald Ihre Kirche einen [Anbieter für Textnachrichten](../settings/church-sett
 4. Geben Sie Ihre Nachricht ein oder bearbeiten Sie sie. Zum Personalisieren klicken Sie auf einen Platzhalter-Chip unter dem Nachrichtenfeld – **Vorname**, **Nachname**, **Anzeigename**, **Name der Kirche** oder **Gruppenname** –, um ihn an der Cursorposition einzufügen. Jeder Platzhalter wird beim Versand mit den Angaben des jeweiligen Empfängers ausgefüllt; **Gruppenname** wird zum Namen der Gruppe.
 5. Klicken Sie auf **Senden**.
 
+Wenn Ihre Kirche per WhatsApp textet, können Sie außerdem eine genehmigte **WhatsApp-Vorlage** auswählen und deren Platzhalter ausfüllen. Siehe [WhatsApp-Nachrichten](../settings/whatsapp.md#sending-messages).
+
 Weitere Details finden Sie unter [Texte mit Platzhaltern personalisieren](../settings/church-settings.md#personalizing-texts-with-merge-fields).
 
 ## Gruppendaten exportieren {#exporting-group-data}

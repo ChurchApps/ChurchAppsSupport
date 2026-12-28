@@ -65,8 +65,8 @@ ChurchApps состоит примерно из 20 независимых реп
 
 | Пакет | Назначение | Используется |
 |---------|---------|---------|
-| `@churchapps/helpers` | Базовые утилиты и общие интерфейсы TypeScript (DateHelper, ApiHelper, CurrencyHelper и др.) | Все проекты |
-| `@churchapps/apihelper` | Утилиты сервера Express (аутентификация, базовые контроллеры, доступ к базе данных, интеграции с AWS) | Все API |
+| `@churchapps/helpers` | Базовые утилиты и общие интерфейсы TypeScript (DateHelper, ApiHelper, CurrencyHelper и др.) | Все проекты, кроме LessonsApi |
+| `@churchapps/apihelper` | Утилиты сервера Express (аутентификация, базовые контроллеры, доступ к базе данных, интеграции с AWS) | Api, AskApi |
 | `@churchapps/apphelper` | Библиотека React-компонентов с подмодулями для входа, пожертвований, форм, markdown и конструктора сайтов | Все веб-приложения |
 | `@churchapps/content-providers` | Абстракция для сторонних провайдеров контента (Lessons.church, Planning Center, Dropbox и другие) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Инструментарий интеграции B1.church: webhook, REST-клиент, OAuth | Внешние разработчики интеграций |
@@ -81,12 +81,12 @@ ChurchApps состоит примерно из 20 независимых реп
 -------------------        ----------------           ----------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-Все фронтенд-приложения зависят от `@churchapps/helpers`. Веб-приложения дополнительно зависят от пакетов `@churchapps/apphelper`. Все бэкенд API зависят как от `@churchapps/helpers`, так и от `@churchapps/apihelper`.
+Все фронтенд-приложения зависят от `@churchapps/helpers`. Веб-приложения дополнительно зависят от пакетов `@churchapps/apphelper`. Api и AskApi зависят как от `@churchapps/helpers`, так и от `@churchapps/apihelper`. LessonsApi не использует общих пакетов.
 
 ## Следующие шаги
 

@@ -48,6 +48,7 @@ Ang screen ay may dalawang bahagi: **Station mode** sa itaas at **Device setting
 | **Scanner camera** | Nagpapakita ng **Front** o **Rear**. I-tap para palitan kung aling camera ang bubuksan ng mga code scanner. Ang front camera ang default, para sa tablet na nakaharap sa pamilya. |
 | **Start on scanner** | Switch. Binubuksan ang camera scanner sa halip na keypad, at bumabalik dito pagkatapos ng bawat check-in. Hindi ipinapakita sa Checkout mode. Tingnan ang [Starting on the Scanner](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Register station** | Ginagawang managed station ang tablet na ito na may sarili nitong device sign-in. Ipinapakita lamang hanggang marehistro ang tablet. Tingnan ang [Pagrehistro ng Managed Station](#registering-a-managed-station). |
+| **Server** | Nagpapakita ng **Standard server**, o ng address ng sarili ng simbahan mong B1 server. Baguhin lamang ito kung may sariling server ang simbahan mo; mag-si-sign out ang tablet kapag binago ito. Tingnan ang [Using Your Own B1 Server](./logging-in.md#using-your-own-b1-server). |
 | **Logout** | Nag-sa-sign out sa tablet. Tingnan ang [Logging Out](#logging-out). |
 
 Nakalagay sa ibaba ng screen ang numero ng bersyon ng app. Itago ito kung makikipag-ugnayan ka sa support.
@@ -152,7 +153,7 @@ I-on ang **Start on scanner** sa station kung saan karamihan ng pamilya ay [nagc
 1. Buksan ang Admin Settings at i-tap ang **Logout**.
 2. Lilitaw ang isang window na nagtatanong ng **Are you sure you want to logout?** at nagbababala: *Signing out clears your waiting lists on this station for all services. Complete any pending check-ins first.* I-tap ang **Logout** para kumpirmahin o ang **Cancel** para manatiling naka-sign in.
 
-Binubura ng pag-log out ang naka-save na sign-in (o ang pagrehistro ng station), ang pagpili ng simbahan, ang kiosk PIN, at anumang waiting list, ibinabalik ang station mode sa **Self Check-in**, at bumabalik sa [login screen](./logging-in.md). Nananatili sa tablet ang mga setting ng printer, **Scanner camera**, at **Start on scanner**, kaya pagkatapos mag-log in muli, hindi mo na kailangang i-set up muli ang printer.
+Binubura ng pag-log out ang naka-save na sign-in (o ang pagrehistro ng station), ang pagpili ng simbahan, ang kiosk PIN, at anumang waiting list, ibinabalik ang station mode sa **Self Check-in**, at bumabalik sa [login screen](./logging-in.md). Nananatili sa tablet ang mga setting ng printer, **Scanner camera**, **Start on scanner**, at **Server**, kaya pagkatapos mag-log in muli, hindi mo na kailangang i-set up muli ang printer.
 
 :::warning
 Mag-log out lamang kapag kailangan mong magpalit ng account o simbahan. Ang kiosk na naka-log out ay nangangailangan ng email ng account, password, at anumang two-factor code bago makapag-check in ng sinuman.
@@ -169,6 +170,7 @@ Mag-log out lamang kapag kailangan mong magpalit ng account o simbahan. Ang kios
 | Waiting list (huling apat na digit ng telepono lamang, hanggang dalawang oras) | Arrival list sa Assisted Check-in station | Pag-alis ng bawat entry, pag-expire, o Logout |
 | Napiling printer | [Printer settings](./printer-setup.md) | Pagpili ng **No Printer** |
 | Scanner camera, Start on scanner | Admin Settings | Pagbabago ng setting |
+| Server address, kung may sariling server ang simbahan | Login screen o Admin Settings | **Use the standard server** |
 | Naka-cache na label template at kiosk theme | Awtomatikong dina-download | Nire-refresh sa bawat load |
 
 ## Mga Kaugnay na Artikulo

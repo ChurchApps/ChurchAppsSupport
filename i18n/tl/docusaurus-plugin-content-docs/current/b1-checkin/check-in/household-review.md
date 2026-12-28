@@ -58,7 +58,7 @@ I-tap muli ang card ng miyembro para itiklop ito.
 Sa isang station sa [Assisted Check-in mode](../getting-started/admin-settings.md#self-service-and-manned-stations), may **pencil icon** ang bawat member card (maliban sa [nakarehistrong station](../getting-started/admin-settings.md#registering-a-managed-station), na hindi makapag-e-edit ng profile). Maaaring i-tap ito ng boluntaryo para maayos agad ang isang record nang hindi binubuksan ang B1 Admin:
 
 1. I-tap ang **pencil** sa card ng miyembro. Ilo-load ng window na **Edit Profile** ang kasalukuyang detalye ng tao.
-2. Baguhin ang alinman sa **First Name**, **Last Name**, **Birth Date** (inilalagay bilang `YYYY-MM-DD`), **Mobile Phone**, **Email**, o **Name Tag Notes**.
+2. Baguhin ang alinman sa **First Name**, **Last Name**, **Birth Date** (inilalagay bilang `YYYY-MM-DD`), **Mobile Phone**, **Email**, o **Name Tag Notes**. Ang birth date na hindi tunay na araw, o nasa hinaharap, ay magpapakita ng **Enter a real date as YYYY-MM-DD.** at hindi ito maisasave.
 3. I-tap ang **Save**. Mananatiling naka-disable ang **Save** hangga't hindi napupunan ang parehong pangalan. I-tap ang **Cancel** para isara nang hindi nagse-save.
 
 Tanging ang mga field na iyon ang nababago; ang iba pang nasa record ng tao ay hindi ginagalaw. Ang naitamang birth date ay agad na nakakaapekto sa [age guidance](./group-assignment.md#age-and-grade-guidance) at sa nakaprint na edad, at ang name tag notes ay iniimprenta sa mga label. Kung hindi ma-load o ma-save ang record, ipinapakita ng window ang **Couldn't load this person. Please try again.** o **Couldn't save. Please try again.**

@@ -135,7 +135,9 @@ Tokenization ठीक दानों की तरह ब्राउज़र
 - **कोई gateway नहीं।** चर्च के पास कोई giving gateway नहीं है (`hasGateway` `gateway.loadAll` जाँचता है)। B1App भुगतान चरण कार्ड फ़ॉर्म की जगह **Register and Pay Later** दिखाता है।
 - **बाद में भुगतान।** बॉडी में `payLater: true` आता है और इवेंट का `allowPayLater` चालू है। gateway के साथ और `allowPayLater` बंद होने पर `payLater` 400 से अस्वीकार होता है। B1App कार्ड फ़ॉर्म के साथ **Register and Pay Later** बटन केवल तभी दिखाता है जब `allowPayLater` चालू हो।
 
-अतिथि (कोई `au.id` नहीं) मूल्य वाले पंजीकरणों में `POST /giving/donate/captcha-verify` से एक `captchaPass` होना चाहिए। `CaptchaPass.verify` (अब `shared/helpers` में) charge से ठीक पहले चलता है, इसलिए प्रतीक्षा सूची और मुफ़्त साइनअप प्रभावित नहीं होते। जब `CAPTCHA_ENFORCE=true` हो और pass गायब या अमान्य हो, तो नया पंजीकरण `deleteCascade()` से वापस लिया जाता है और कॉल 403 लौटाता है। B1App का `RegistrationPaymentForm` अतिथियों को reCAPTCHA चेकबॉक्स दिखाता है और कार्ड save और पंजीकरण दोनों के साथ pass भेजता है।
+विफल शुल्क `AnonymousRateLimiter` में गिने जाते हैं (प्रति घंटे 15, चर्च के सदस्यों के लिए प्रति लॉगिन और अतिथियों के लिए प्रति IP पता)। सीमा पार होने पर `register` नया पंजीकरण वापस लेता है और 429 लौटाता है, और `/:id/pay` `registrations.edit` के बिना किसी के लिए भी 429 लौटाता है। किसी दूसरे चर्च में साइन इन कॉलर अतिथि माना जाता है, और केवल वही भुगतान विधि शुल्क की जा सकती है जो कॉलर की अपनी हो या उसने अभी दर्ज की हो।
+
+अतिथि (कोई `au.id` नहीं, या किसी दूसरे चर्च में साइन इन) मूल्य वाले पंजीकरणों में `POST /giving/donate/captcha-verify` से एक `captchaPass` होना चाहिए। `CaptchaPass.verify` (अब `shared/helpers` में) charge से ठीक पहले चलता है, इसलिए प्रतीक्षा सूची और मुफ़्त साइनअप प्रभावित नहीं होते। जब `CAPTCHA_ENFORCE=true` हो और pass गायब या अमान्य हो, तो नया पंजीकरण `deleteCascade()` से वापस लिया जाता है और कॉल 403 लौटाता है। B1App का `RegistrationPaymentForm` अतिथियों को reCAPTCHA चेकबॉक्स दिखाता है और कार्ड save और पंजीकरण दोनों के साथ pass भेजता है।
 
 ## ऑफ़लाइन भुगतान और रिफ़ंड
 

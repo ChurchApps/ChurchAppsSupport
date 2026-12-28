@@ -37,7 +37,7 @@ Medlemmene er gruppert under bokstavoverskrifter (A, B, C og så videre) etter d
 
 ## Bla etter husstand {#browsing-by-household}
 
-Bruk bryteren **People** / **Households** for å liste familier i stedet for enkeltpersoner. En husstand vises med navnene til medlemmene, for eksempel «Clark, Donald & Carol», og søkefeltet finner den med navnet til et hvilket som helst medlem. Trykk på en for å se adressen og medlemmene, med lenker for å ringe eller sende e-post til dem. Bare personer menigheten din har med i katalogen, er med. Menigheten din velger hvilken liste som åpnes først.
+Bruk bryteren **People** / **Households** for å liste familier i stedet for enkeltpersoner. En husstand vises med navnene til medlemmene, for eksempel «Clark, Donald & Carol», og søkefeltet finner den med navnet til et hvilket som helst medlem. Trykk på en for å se adressen og medlemmene, med lenker for å ringe eller sende e-post til dem. Medlemmene listes med husstandens hovedperson og ektefelle først, deretter barn fra eldst til yngst, og deretter alle andre. Bare personer menigheten din har med i katalogen, er med. Menigheten din velger hvilken liste som åpnes først.
 
 ## Vise en medlemsprofil {#viewing-a-member-profile}
 

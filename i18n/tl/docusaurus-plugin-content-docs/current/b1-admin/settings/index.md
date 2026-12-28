@@ -50,6 +50,7 @@ Para sa impormasyon kung paano pinoprotektahan ang iyong datos, tingnan ang [Dat
 ## Mga Susunod na Hakbang {#next-steps}
 
 - [Church Settings](./church-settings.md) -- I-configure ang impormasyon at branding ng simbahan
+- [WhatsApp Texting](./whatsapp.md) -- Ipadala ang mga text ng iyong simbahan sa WhatsApp
 - [Campuses](./campuses.md) -- Magdagdag ng mga lokasyon para sa mga simbahang may maraming site
 - [Customizations](./customizations.md) -- Magdagdag ng mga field, card, button at column sa mga screen ng B1 Admin gamit ang JSON pack
 - [Roles & Permissions](./roles-permissions.md) -- I-set up ang mga user role at access control

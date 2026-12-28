@@ -185,12 +185,15 @@ Eksempelfil: `dotenv.sample.txt`
 
 | Variabel | Beskrivelse | Eksempel |
 |----------|-------------|----------|
-| `EXPO_PUBLIC_STAGE` | Velger API-settet appen kobler til: `dev` (lokal API på `http://127.0.0.1:8084`), `staging` eller `prod` (standard når den ikke er satt) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Velger API-settet appen kobler til: `dev` (lokal API på `http://127.0.0.1:8084`), `staging`, `selfhost`, eller tom for produksjon | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | Bare `selfhost`: basisadresse til API-et ditt | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | Bare `selfhost`: basisadresse til opplastede filer | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | Bare `selfhost`: adressen til menighetens B1App-nettsted | `https://church.example.org` |
 
-B1Checkin bruker kun API-modulene Membership og Attendance samt URL-en for innholdslevering. Adressene for hvert miljø er satt i `src/helpers/EnvironmentHelper.ts`.
+B1Checkin bruker kun API-modulene Membership og Attendance samt URL-en for innholdslevering. Adressene for hvert miljø er satt i `src/helpers/EnvironmentHelper.ts`. En serveradresse som er skrevet inn på nettbrettet (`src/helpers/ServerHelper.ts`), overstyrer miljøet.
 
 :::info
-Expo inkluderer kun variabler med prefikset `EXPO_PUBLIC_` i app-pakken. Start utviklingsserveren på nytt med `yarn start --reset-cache` etter endringer i `.env`.
+Expo inkluderer kun variabler med prefikset `EXPO_PUBLIC_` i app-pakken. Start utviklingsserveren på nytt med `yarn start --clear` etter endringer i `.env`.
 :::
 
 ---

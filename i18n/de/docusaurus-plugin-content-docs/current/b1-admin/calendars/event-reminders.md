@@ -78,6 +78,8 @@ Mitarbeitende mit der Berechtigung, Textnachrichten zu versenden, können **Text
 
 Jede Nachricht beginnt mit dem Namen Ihrer Kirche, besteht aus einer einzigen Textnachricht und endet mit „Mit STOP antworten, um sich abzumelden.“ Wer mit STOP antwortet, erhält keine Textnachrichten mehr von Ihrer Kirche. Damit STOP-Antworten B1 erreichen, fügen Sie die **URL des Webhooks für eingehende STOP-Nachrichten** aus Ihren [Einstellungen für Textnachrichten](../settings/church-settings.md#texting) in den Webhook für eingehende Nachrichten Ihres Anbieters ein.
 
+Wenn Ihre Kirche per [WhatsApp](../settings/whatsapp.md) textet, wird der Kanal in der B1-App als **WhatsApp** bezeichnet, und Erinnerungen werden mit Ihrer genehmigten **Reminder**-Vorlage versendet.
+
 ## Was Mitglieder steuern können {#what-members-can-control}
 
 Erinnerungen berücksichtigen immer die [Benachrichtigungseinstellungen](../../b1-church/getting-started/notification-preferences.md) jedes Mitglieds. Ein Mitglied kann:

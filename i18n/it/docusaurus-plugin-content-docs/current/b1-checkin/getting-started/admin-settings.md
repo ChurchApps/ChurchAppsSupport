@@ -48,6 +48,7 @@ La schermata ha due parti: **Modalità postazione** in alto e **Impostazioni dis
 | **Fotocamera scanner** | Mostra **Anteriore** o **Posteriore**. Tocca per cambiare quale fotocamera aprono gli scanner di codici. La fotocamera anteriore è quella predefinita, per un tablet rivolto verso la famiglia. |
 | **Avvia con lo scanner** | Interruttore. Apre lo scanner con la fotocamera invece del tastierino, e vi torna dopo ogni check-in. Non mostrato in modalità Check-out. Vedi [Avviare con lo scanner](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Registra postazione** | Trasforma questo tablet in una postazione gestita con un proprio accesso al dispositivo. Mostrato solo finché il tablet non è registrato. Vedi [Registrare una postazione gestita](#registering-a-managed-station). |
+| **Server** | Mostra **Standard server**, oppure l'indirizzo del server B1 della tua chiesa. Cambialo solo se la tua chiesa gestisce un proprio server; il cambio disconnette il tablet. Vedi [Usare il proprio server B1](./logging-in.md#using-your-own-b1-server). |
 | **Esci** | Disconnette il tablet. Vedi [Uscire](#logging-out). |
 
 Il numero di versione dell'app è mostrato in fondo alla schermata. Tienilo a portata di mano se contatti il supporto.
@@ -152,7 +153,7 @@ Attiva **Avvia con lo scanner** su una postazione dove la maggior parte delle fa
 1. Apri le Impostazioni amministratore e tocca **Esci**.
 2. Una finestra chiede **Sei sicuro di voler uscire?** e avvisa: *Uscendo cancelli le liste d'attesa di questa postazione per tutti i culti. Completa prima eventuali check-in in sospeso.* Tocca **Esci** per confermare oppure **Annulla** per restare connesso.
 
-Uscire rimuove l'accesso salvato (o la registrazione della postazione), la selezione della chiesa, il PIN del chiosco e qualsiasi lista d'attesa, reimposta la modalità della postazione su **Self Check-in** e riporta alla [schermata di accesso](./logging-in.md). Le impostazioni della stampante, **Fotocamera scanner** e **Avvia con lo scanner** restano sul tablet, quindi dopo il nuovo accesso non devi configurare di nuovo la stampante.
+Uscire rimuove l'accesso salvato (o la registrazione della postazione), la selezione della chiesa, il PIN del chiosco e qualsiasi lista d'attesa, reimposta la modalità della postazione su **Self Check-in** e riporta alla [schermata di accesso](./logging-in.md). Le impostazioni della stampante, **Fotocamera scanner**, **Avvia con lo scanner** e **Server** restano sul tablet, quindi dopo il nuovo accesso non devi configurare di nuovo la stampante.
 
 :::warning
 Esci solo quando devi cambiare account o chiesa. Un chiosco disconnesso richiede l'email dell'account, la password e l'eventuale codice a due fattori prima di poter registrare qualcuno.
@@ -169,6 +170,7 @@ Esci solo quando devi cambiare account o chiesa. Un chiosco disconnesso richiede
 | Lista d'attesa (solo le ultime quattro cifre del telefono, per un massimo di due ore) | Elenco arrivi su una postazione di check-in assistito | Rimozione di ogni voce, scadenza o Uscire |
 | Stampante selezionata | [Impostazioni della stampante](./printer-setup.md) | Scegliere **Nessuna stampante** |
 | Fotocamera scanner, Avvia con lo scanner | Impostazioni amministratore | Cambiare l'impostazione |
+| Indirizzo del server, se la tua chiesa ne gestisce uno proprio | Schermata di accesso o Impostazioni amministratore | **Usa il server standard** |
 | Modelli di etichetta in cache e tema del chiosco | Scaricati automaticamente | Aggiornati a ogni caricamento |
 
 ## Articoli correlati {#related-articles}

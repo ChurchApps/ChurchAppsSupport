@@ -50,6 +50,16 @@ Quando apri FreePlay per la prima volta, vedrai una schermata di avvio animata c
 
 Se la TV è abbinata a un calendario in [Modalità programmata](../scheduled-mode/index.md), FreePlay salta tutto questo e si apre direttamente sul lettore programmato.
 
+### Lingua {#language}
+
+FreePlay segue l'impostazione della lingua della TV. Non c'è un'impostazione della lingua nell'app; cambiala nelle impostazioni di sistema della TV e riapri FreePlay. Qualsiasi lingua non elencata qui mostra l'inglese.
+
+Arabo, cinese, ceco, danese, olandese, inglese, filippino (tagalog), finlandese, francese, tedesco, hindi, ungherese, indonesiano, italiano, giapponese, coreano, lituano, norvegese, polacco, portoghese, russo, serbo, slovacco, sloveno, spagnolo, svedese, turco, ucraino e vietnamita.
+
+In arabo lo schermo è specchiato: la barra laterale è a destra, e i pulsanti sinistro e destro scambiano i ruoli per adeguarsi.
+
+I titoli delle lezioni, i nomi delle playlist e gli altri contenuti compaiono nella lingua in cui sono stati scritti.
+
 ## Navigare con il telecomando della TV
 
 FreePlay è progettato per i telecomandi delle TV. Ecco i comandi che userai in tutta l'app:

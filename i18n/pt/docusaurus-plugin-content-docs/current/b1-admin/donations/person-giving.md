@@ -84,7 +84,7 @@ Alterar, pausar ou cancelar a doação recorrente de outra pessoa exige **Editar
 
 ## Gerenciando as formas de pagamento de um doador {#managing-a-donors-payment-methods}
 
-Clique em **Formas de pagamento** para abrir **Formas de pagamento**, uma lista dos cartões e contas bancárias salvos do doador com os quatro últimos dígitos ("Nenhuma forma de pagamento salva." quando não houver nenhuma). A lista só aparece quando o seu provedor consegue armazenar formas de pagamento (Stripe, Kingdom Funding ou Paystack); com o PayPal, a visão fica vazia.
+Clique em **Formas de pagamento** para abrir **Formas de pagamento**, uma lista dos cartões e contas bancárias salvos do doador com os quatro últimos dígitos ("Nenhuma forma de pagamento salva." quando não houver nenhuma). A lista só aparece quando o seu provedor consegue armazenar formas de pagamento (Stripe, Kingdom Funding ou Paystack); com o PayPal e o PawaPay, a visão fica vazia.
 
 - Clique no botão **+** e escolha **Adicionar cartão** ou **Adicionar conta bancária** (contas bancárias são oferecidas para o Stripe e a Kingdom Funding). Informe os dados no formulário que abrir e salve.
 - Uma conta bancária adicionada sem verificação instantânea mostra um link **Verificar conta** até que os valores dos microdepósitos do doador sejam informados.

@@ -72,7 +72,7 @@ Ang template na may kategoryang **Text** ay isang plain-text na mensahe para sa 
 - Lumalabas din sila sa listahang **Start from a template** ng aksyong workflow na [Send Text](../serving/workflows.md#sending-a-text).
 - Hindi kasama ang mga ito sa mga email template picker, kasama na ang aksyong workflow na **Send Email**.
 
-Kailangan ng texting ng nakakabit na [texting provider](./church-settings.md#texting).
+Kailangan ng nakakabit na [texting provider](./church-settings.md#texting) para sa texting. Kapag WhatsApp ang iyong provider, hindi ito ang mga template na inaaprubahan ng Meta: ang text template dito ay isasama sa iyong pangkalahatang anunsyo, sa isang linya at hanggang 900 karakter. Tingnan ang [WhatsApp Texting](./whatsapp.md#sending-messages).
 
 ## Pag-preview ng Template {#previewing-a-template}
 
