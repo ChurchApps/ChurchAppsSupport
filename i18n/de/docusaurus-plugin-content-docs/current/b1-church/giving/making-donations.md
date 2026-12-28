@@ -83,9 +83,21 @@ Spenden werden sicher über den Zahlungsanbieter abgewickelt, den deine Gemeinde
 - **Stripe** -- Kredit- oder Debitkarte (einschließlich Apple Pay und Google Pay für einmalige Gaben) oder Bankkonto (ACH in den USA, vorab genehmigte Lastschrift in Kanada).
 - **Kingdom Funding** -- Kredit- oder Debitkarte oder Bankkonto (ACH), gewählt über den Schalter **Karte** / **Bank (ACH)**. Deine Gemeinde legt möglicherweise eine andere Bearbeitungsgebühr für Banküberweisungen fest, daher wird die Gebühr, die dir angeboten wird, um sie zu decken, beim Wechsel zwischen **Karte** und **Bank (ACH)** aktualisiert.
 - **Paystack** (Gemeinden in Afrika) -- lokale Karten, Mobile Money und Banküberweisung in deiner Landeswährung; die Zahlung wird in einem sicheren Paystack-Fenster abgeschlossen.
+- **PawaPay** (Mobile Money in Afrika) -- wähle dein **Mobile money network**, gib deine **Mobile money phone number** ein und bestätige die Gabe mit deiner PIN auf diesem Telefon. Siehe [Geben mit Mobile Money](#mobile-money).
 - **PayPal und Venmo** -- Gemeinden, die PayPal bereits eingerichtet haben, zeigen für einmalige Gaben Schaltflächen **PayPal** und **Venmo** über den Kartenfeldern. Wiederkehrende Gaben nutzen die Kartenfelder.
 
 Wenn du angemeldet bist, können deine Zahlungsmethoden für künftige Nutzung gespeichert werden, was das nächste Geben beschleunigt.
+
+### Geben mit Mobile Money {#mobile-money}
+
+Wenn deine Gemeinde PawaPay verwendet, fragt das Formular statt nach einer Karte nach einem **Mobile money network** und einer **Mobile money phone number**:
+
+1. Wähle dein Netzwerk und gib deine Nummer so ein, wie du sie normalerweise sagst, mit oder ohne Ländervorwahl.
+2. Einige Netzwerke benötigen zuerst einen einmaligen Code. Das Formular zeigt dir, was du wählen musst, und du gibst den Code unter **Code from your network** ein.
+3. Klicke auf **Donate**. **Approve the payment** erscheint, und dein Telefon fragt nach deiner Mobile-Money-PIN. Bei Wave klickst du auf **Open Wave** und bestätigst dort.
+4. Lass die Seite geöffnet, bis „Thank you for your donation.“ erscheint.
+
+Wenn du auf **Stop waiting** klickst und die Zahlung danach bestätigst, drücke erneut auf **Donate** mit denselben Angaben. Die bereits geleistete Zahlung wird verwendet, und du wirst nicht erneut zur Zahlung aufgefordert. Gaben mit Mobile Money sind nur einmalig möglich.
 
 :::info Mit Bankkonto geben, ohne angemeldet zu sein
 Wenn du als Gast (ohne Anmeldung) mit einem Bankkonto gibst, muss das Konto sofort über die Anmeldung bei deiner Bank verifiziert werden. Gelingt das nicht, siehst du: "Dieses Bankkonto konnte nicht sofort verifiziert werden. Bitte gib mit einer Karte oder melde dich an und füge das Bankkonto unter deinem Spendenprofil hinzu." Bankkonten, die einige Tage zur Verifizierung brauchen, können erst nach der Anmeldung hinzugefügt werden.

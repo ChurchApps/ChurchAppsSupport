@@ -29,7 +29,7 @@ Binibigyan ka ng Plans Overview ng buong tanaw sa lahat ng assignment ng iyong v
 Ang overview ay sumasaklaw sa plan type kung saan mo ito binuksan. I-click ang pangalan ng plan type sa itaas ng overview para bumalik sa listahan ng mga plan nito.
 
 :::info
-Sinumang makapagbubukas ng plan type ay makakabasa ng grid, pero ang mga tool sa pag-edit ng overview -- pag-click sa cell para mag-assign, **Auto-schedule**, **Email Volunteers**, at **Text Volunteers** -- ay nangangailangan ng permiso na **Plans Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)). Ang mga miyembro ng ministry na namamahala ng mga plan nang walang permisong iyon ay makakakita ng overview bilang read-only at mag-a-assign mula sa sariling serving team page ng plan. Gumagana ang **Export CSV** para sa lahat ng makakakita ng grid.
+Sinumang makapagbubukas ng plan type ay makakabasa ng grid, pero ang mga tool sa pag-edit ng overview -- pag-click sa cell para mag-assign, **Auto-schedule**, **Email Volunteers**, at **Text Volunteers** -- ay nangangailangan ng permiso na **Plans Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)). Ang mga leader ng ministry na namamahala ng mga plan nang walang permisong iyon ay makakakita ng overview bilang read-only at mag-a-assign mula sa sariling serving team page ng plan. Gumagana ang **Export CSV** para sa lahat ng makakakita ng grid.
 :::
 
 ## Pagbasa sa Overview Grid {#reading-the-overview-grid}

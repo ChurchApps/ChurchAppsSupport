@@ -33,7 +33,7 @@ POST /attendance/visits/checkin ──▶ { securityCode, streaks }
   └▶ LabelHelper (라벨 템플릿, 또는 기본 제공 HTML 대체본)
        └▶ LabelRenderer → HTML 문서 + 인라인 SVG 바코드
             └▶ PrintUI: WebView 렌더링 → ViewShot JPG 캡처
-                 └▶ printer-helper 네이티브 모듈 → Brother QL / Zebra
+                 └▶ printer-helper native module → Brother QL / Zebra / ZPL, TSPL, ESC/POS
 ```
 
 | 화면 | 저장소 | 스택 | 역할 |
@@ -170,6 +170,8 @@ B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailC
 
 화면은 `B1Checkin/app/` 아래의 expo-router 파일이며, 화면 간 상태는 React state가 아니라 정적 `CachedData` 클래스(`src/helpers/CachedData.ts`)에 있습니다. 네이티브 태블릿 빌드 외에도 키오스크를 자체 호스팅 API용 정적 웹 키오스크로 내보낼 수 있습니다(`B1Checkin/SELFHOST.md`, `scripts/selfhost.sh` + `scripts/serve-selfhost.mjs`, 엔드포인트는 `EXPO_PUBLIC_API_ROOT` 등에서 빌드 시 포함됨). 웹 빌드는 라벨 프린터를 제어할 수 없고, 손님 등록을 내장 페이지 대신 QR 코드로 보여 주며, 등록된 스테이션의 키를 메모리에만 보관합니다.
 
+스토어 빌드는 실행 중에도 자체 호스팅 API를 가리킬 수 있습니다. 로그인 화면의 `ServerLink`나 관리 설정에서 열리는 `app/server.tsx`는 입력한 주소를 `ServerHelper.find()`에 전달합니다. 이 함수는 HTTPS를 요구하며(평문 HTTP는 localhost에서만 허용), `membership`과 `attendance` 모듈을 나열하는 응답이 올 때까지 `GET {base}/health`, 그다음 `{base}/api/health`를 확인합니다. 주소는 AsyncStorage `@ServerAddress`에 저장되며, `EnvironmentHelper.connect()`가 이를 바탕으로 API 설정을 다시 만들고, 파일은 `{api}/content`에서 읽습니다. 서버를 바꾸면 먼저 `SessionHelper.signOut()`을 호출하므로, 로그인 정보가 다른 서버로 전송되는 일은 없습니다. 주소가 설정되어 있는 동안 `GuestRegisterHelper.isAvailable`은 false가 되며(B1App 주소를 알 수 없으므로 손님 QR이 없음), Firebase 분석은 꺼집니다.
+
 ```
 index (부팅/자동 로그인) → selectChurch → services ──▶ lookup ──▶ household ──▶ checkinComplete
                                           │             │  ▲         │ │            │
@@ -187,7 +189,7 @@ index (부팅/자동 로그인) → selectChurch → services ──▶ lookup �
 
 스테이션 성격은 `CachedData.stationMode`로 정해집니다. 값은 `"self"`(**Self Check-in**(셀프 체크인)), `"manned"`(**Assisted Check-in**(직원 응대 체크인)), 또는 `"checkout"`(**Checkout**(체크아웃))이며, `app/adminSettings.tsx`의 라디오 행으로 고르고 AsyncStorage `@StationMode`에 저장합니다(등록된 스테이션에서는 `GET /membership/apiKeys/station`에서 가져옵니다. [관리되는 체크인 스테이션](#managed-check-in-stations) 참고). 체크아웃 모드에서 `CachedData.home`은 `/checkout`이고, 그 밖에는 `/lookup`입니다. `app/services.tsx`, 체크아웃 후, **Back to Kiosk**(키오스크로 돌아가기), 그리고 개인정보 타이머는 모두 탐색을 그곳으로 재설정합니다. 체크아웃 모드는 예배 화면의 모든 예배 시간이 닫힌 차단 화면을 건너뛰며, 스캐너를 자동으로 열지 않습니다. 직원 응대 모드에서는 조회 화면에 체크아웃 진입점이, 가구 화면에 프로필 편집(`POST /membership/people`, 등록된 스테이션에서는 숨김)이, 그리고 오프라인 **Arrival list**(도착 목록, 아래 참고)가 추가됩니다. 공유 `Screen` 컴포넌트가 마운트하는 `src/hooks/usePrivacyTimer.ts`는 현재 모드에 속하지 않는 경로를 `home`으로 되돌리고, 가족 화면(`/lookup`, `/household`, `/checkout`, `/selectGroup`, `/addGuest`, `/guestRegister`, `/scan`, `/checkinComplete`)에서는 터치 없이 120초가 지나면 `CachedData.clearFamily()`를 호출하고 `home`으로 재설정합니다. 마지막 15초 동안에는 "Still here?" 카운트다운을 표시합니다. `clearFamily()`는 `CachedData.familyVersion`도 올리며, 조회와 체크아웃은 각 await 후에 이를 비교하므로 늦게 온 응답이 지워진 가족을 다시 채우지 못합니다. 두 번째 기기별 플래그 `@StartOnScanner`(`CachedData.startOnScanner`)는 조회 화면이 마운트될 때 `/scan`으로 이동하게 하며, `scan.tsx`는 인쇄 후 조회 화면으로 돌아가지 않고 카메라에 머뭅니다. `@Camera`(`CachedData.camera`, 기본값 `front`)는 모든 `CodeScanner`의 초기 방향을 정합니다. 키오스크 보안은 내장되어 있습니다. 저장된 PIN이 없으면 예배 화면 전에 PIN(`app/setPin.tsx`, `src/components/PinEntryModal.tsx`)을 요구하며(교회 선택과 부팅 모두 `/setPin`으로 보냅니다), 관리자 화면과 프린터 화면을 보호합니다. 관리자 화면은 교회를 선택한 뒤에만 헤더 로고를 빠르게 7번 눌러 열립니다. 유휴 대기 화면(`src/hooks/useInactivityTimer.ts`)은 가족과 가족 사이에 조회 화면을 넘겨받습니다. `app/diagnostics.tsx`(**Station diagnostics**(스테이션 진단))는 `GET /membership/settings/public/:churchId`와 `GET /attendance/services`를 확인하고, 카메라를 미리 보며, 테스트 라벨을 인쇄합니다.
 
-**서버 확인과 인쇄 복구.** `app/checkinComplete.tsx`는 `POST /attendance/visits/checkin`이 비어 있지 않은 `securityCode`를 반환할 때까지 "Confirming check-in…"(체크인 확인 중…)을 표시합니다. 그때에야 성공을 표시하고 인쇄합니다. 게이트 실패가 아닌 실패는 "Check-in unconfirmed"(체크인 확인되지 않음)를 표시하고 인쇄 없이 조회 화면으로 돌아가며, 재진입 참조가 중복 제출을 막습니다. 라벨 묶음이 실패하면(`PrintUI`가 오류와 15초 렌더링 시간 초과를 보고) `PrintRecovery`("Labels need attention"(라벨 확인 필요))를 열어 **Retry printing**(다시 인쇄, 묶음 전체를 다시 보냄) 또는 **Continue without printing**(인쇄 없이 계속)을 제공합니다. 웹 빌드는 인쇄할 수 없으므로 바로 그 시트로 이동합니다. 헤더에는 상태 필(`src/components/Header.tsx`)이 표시됩니다. 마지막 인쇄 결과, 또는 홈 화면에서는 `PrinterHelper.scan()`이 60초마다 저장된 IP를 아직 찾을 수 있는지 확인한 결과를 보여 줍니다.
+**서버 확인과 인쇄 복구.** `app/checkinComplete.tsx`는 `POST /attendance/visits/checkin`이 비어 있지 않은 `securityCode`를 반환할 때까지 "Confirming check-in…"(체크인 확인 중…)을 표시합니다. 그때에야 성공을 표시하고 인쇄합니다. 게이트 실패가 아닌 실패는 "Check-in unconfirmed"(체크인 확인되지 않음)를 표시하고 인쇄 없이 조회 화면으로 돌아가며, 재진입 참조가 중복 제출을 막습니다. 라벨 묶음이 실패하면(`PrintUI`가 오류와 15초 렌더링 시간 초과를 보고) `PrintRecovery`("Labels need attention"(라벨 확인 필요))를 열어 **Retry printing**(다시 인쇄, 묶음 전체를 다시 보냄) 또는 **Continue without printing**(인쇄 없이 계속)을 제공합니다. 웹 빌드는 인쇄할 수 없으므로 바로 그 시트로 이동합니다. 헤더에는 상태 필(`src/components/Header.tsx`)이 표시됩니다. 마지막 인쇄 결과, 또는 홈 화면에서는 `PrinterHelper.scan()`이 60초마다 저장된 IP를 아직 찾을 수 있는지 확인한 결과를 보여 줍니다. 수동으로 입력한 프린터(`manual`)는 응답하지 않을 수 있으므로 이 스캔을 건너뜁니다.
 
 **오프라인 도착.** 직원 응대 모드에서 조회 화면은 `src/components/WaitingList.tsx`(**Arrival list**(도착 목록))를 표시하며, 이는 `GET /membership/settings/public/:churchId`를 30초마다 조회하여 Offline/Connected를 보여 줍니다. 직원은 도착하는 가족의 전화번호 끝 4자리를 저장합니다. `src/helpers/Arrivals.ts`는 `[api url, staff/station id, church, service]`로 범위가 정해진 항목을 최대 50개, 2시간 동안 보관합니다(`SessionHelper.arrivalScope`, 스테이션이 직원 응대 모드이고 만료되지 않은 JWT가 있을 때만 값이 있음). 항목은 웹에서 promise 체인과 `navigator.locks`로 직렬화되며, 네이티브에서는 `ArrivalStore`가 SecureStore에, 브라우저(`ArrivalStore.web.ts`)에서는 내보낼 수 없는 키로 AES 암호화하여 IndexedDB에 저장합니다. **Look up**(조회)은 일반 전화번호 검색을 다시 실행하며, 어떤 것도 서버에 재생되지 않습니다. `app/services.tsx`는 `arrivalCounts`로 예배마다 "Resume waiting list (n)"(대기 목록 이어서 (n))을 표시하고, `SessionHelper.clear()`는 로그아웃 시 그 계정의 `forgetArrivals`를 호출합니다.
 
@@ -224,8 +226,9 @@ index (부팅/자동 로그인) → selectChurch → services ──▶ lookup �
 |-------|---------|-----|-------|
 | Brother | `BrotherProvider.kt`(Brother 인쇄 SDK) | `BrotherProvider.swift`(`BRLMPrinterKit.xcframework`) | QL 시리즈 네트워크 프린터(QL-800/810W/820NWB/1100/1110NWB…), 다이컷 29×90 라벨, 권장 기본값 |
 | Zebra | `ZebraProvider.kt`(Link-OS SDK) | `ZebraProvider.swift` + `ZebraBridge` | 네트워크 검색 + TCP/ZPL 이미지 인쇄 |
+| 기타 | `OtherProvider.kt` + `LabelEncoder.kt` | `OtherProvider.swift` + `LabelEncoder.swift` | ZPL 또는 TSPL(203/300 dpi) 또는 ESC/POS(80 mm)를 원시 포트 9100으로 받는 모든 프린터. 검색은 없으며, 언어와 해상도는 `ZPL 203 dpi`처럼 모델 이름에서 읽습니다 |
 
-프린터 선택은 `app/printers.tsx`에서 합니다(네트워크 스캔은 `brand~model~ip` 항목을 반환합니다. **Enter IP address**(IP 주소 입력) 시트는 고정된 `MANUAL_MODELS` 목록에서 IPv4 검증과 함께 하나를 수동으로 추가하며, 저장된 수동 프린터는 스캔 후에도 목록에 다시 추가됩니다. 선택은 AsyncStorage에 저장됩니다). `src/helpers/PrinterLog.ts`는 기기 내 진단 로그를 유지하며 프린터 설정에서 보여 주고, 키오스크 헤더에는 별도의 프린터 상태 필이 표시됩니다(위 참고).
+프린터 선택은 `app/printers.tsx`에서 합니다(네트워크 스캔은 `brand~model~ip` 항목을 반환합니다. **Enter IP address**(IP 주소 입력) 시트는 `src/helpers/PrinterList.ts`에 있는 고정된 `MANUAL_MODELS` 목록에서 IPv4 검증과 함께 하나를 수동으로 추가하며, 저장된 수동 프린터는 스캔 후에도 목록에 다시 추가됩니다. 선택은 AsyncStorage에 저장됩니다). `src/helpers/PrinterLog.ts`는 기기 내 진단 로그를 유지하며 프린터 설정에서 보여 주고, 키오스크 헤더에는 별도의 프린터 상태 필이 표시됩니다(위 참고).
 
 ## 손님 등록
 

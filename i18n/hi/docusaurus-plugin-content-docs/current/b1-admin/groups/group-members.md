@@ -131,6 +131,8 @@ B1 पर सभी चर्च एक ही पते से ईमेल भ
 4. अपना संदेश टाइप करें या संपादित करें। उसे निजीकृत करने के लिए, संदेश बॉक्स के नीचे एक प्लेसहोल्डर चिप पर क्लिक करें -- **First Name**, **Last Name**, **Display Name**, **Church Name**, या **Group Name** -- जो आपके कर्सर पर डाला जाएगा। हर प्लेसहोल्डर भेजे जाने पर प्राप्तकर्ता के अपने विवरण से भरा जाता है; **Group Name** समूह का नाम बन जाता है।
 5. **Send** पर क्लिक करें।
 
+यदि आपका चर्च WhatsApp पर टेक्स्ट भेजता है, तो आप एक स्वीकृत **WhatsApp template** भी चुन सकते हैं और उसके blanks भर सकते हैं। देखें [WhatsApp Texting](../settings/whatsapp.md#sending-messages)।
+
 अधिक विवरण के लिए [Personalizing Texts with Merge Fields](../settings/church-settings.md#personalizing-texts-with-merge-fields) देखें।
 
 ## समूह डेटा निर्यात करना {#exporting-group-data}

@@ -21,7 +21,7 @@ O pacote `@churchapps/helpers` fornece utilitários básicos usados por todos os
 
 ## Quem Consome Este Pacote
 
-Todas as APIs da ChurchApps (a Api principal, a AskApi e a LessonsApi) e todos os frontends web (B1Admin, B1App, B1Transfer e LessonsApp) dependem diretamente deste pacote. Os frontends também recebem muitas de suas exportações (`ApiHelper`, `DateHelper`, `UserHelper` e outras interfaces) reexportadas por meio do [`@churchapps/apphelper`](./app-helper.md). Os demais pacotes compartilhados declaram este pacote como dependência de peer, para que cada aplicativo use exatamente uma cópia.
+A Api principal, a AskApi e todos os frontends web (B1Admin, B1App, B1Transfer, LessonsApp) dependem deste pacote diretamente. A LessonsApi não. Os frontends também recebem muitas de suas exportações (`ApiHelper`, `DateHelper`, `UserHelper` e outras interfaces) reexportadas por meio do [`@churchapps/apphelper`](./app-helper.md). Os demais pacotes compartilhados declaram este pacote como dependência de peer, para que cada aplicativo use exatamente uma cópia.
 
 ## Configuração para Desenvolvimento Local
 
@@ -59,7 +59,7 @@ As versões são publicadas com changesets, e não com incrementos manuais de ve
 Novas interfaces compartilhadas devem ir em `helpers/src/interfaces/` e ser reexportadas pelo barrel do pacote. O catálogo de tipos de elementos do criador de sites (`ElementTypes.ts` -- 35 tipos com seus esquemas de respostas) também fica aqui. Ele é o contrato compartilhado pelos renderizadores do apphelper, pelos formulários de edição do B1Admin e pelos prompts de geração com IA (veja [Arquitetura do Criador de Sites](../architecture/website-builder.md)).
 
 :::warning
-Como este pacote é usado por todos os projetos da ChurchApps, alterações aqui têm grande impacto. Uma publicação do `helpers` incrementa automaticamente o `apihelper` e o `apphelper` para que suas faixas de dependência permaneçam atualizadas. Teste com um portal do Yarn em pelo menos uma API consumidora e um aplicativo web consumidor antes de publicar.
+Como este pacote é usado por quase todos os projetos da ChurchApps, alterações aqui têm grande impacto. Uma publicação do `helpers` incrementa automaticamente o `apihelper` e o `apphelper` para que suas faixas de dependência permaneçam atualizadas. Teste com um portal do Yarn em pelo menos uma API consumidora e um aplicativo web consumidor antes de publicar.
 :::
 
 ## Artigos Relacionados

@@ -49,7 +49,7 @@ Sa labas ng seksyong Donations, bawat person record sa **People** ay may **Donat
 
 ## Online Giving
 
-Nakakonekta ang B1 Admin sa **Stripe**, **Kingdom Funding** at **Paystack** para tumanggap ng online na donasyon. Kapag na-configure na, maaaring magbigay ang mga miyembro sa pamamagitan ng B1.church site mo, at awtomatikong lumalabas sa mga rekord mo ang mga donasyong iyon. Tingnan ang [Online Giving Setup](online-giving-setup.md) para makapagsimula, at ang [Giving Settings Reference](giving-settings.md) para sa kung ano ang ginagawa ng bawat field sa ilalim ng **Settings > Giving**.
+Nakikipag-integrate ang B1 Admin sa **Stripe**, **Kingdom Funding**, **Paystack** at **PawaPay** (mobile money) para tumanggap ng online na donasyon. Kapag na-configure na, maaaring magbigay ang mga miyembro sa pamamagitan ng B1.church site mo, at awtomatikong lumalabas sa mga rekord mo ang mga donasyong iyon. Tingnan ang [Online Giving Setup](online-giving-setup.md) para makapagsimula, at ang [Giving Settings Reference](giving-settings.md) para sa kung ano ang ginagawa ng bawat field sa ilalim ng **Settings > Giving**.
 
 ## Sino ang Makakakita ng Ano {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Kung bago ka sa donasyon sa B1 Admin, magsimula sa [pag-set up ng iyong mga fund
 - [Managing Funds](funds.md) -- mag-set up at mamahala ng mga kategorya ng pagbibigay
 - [Campaigns & Pledges](campaigns.md) -- subaybayan ang layunin ng kampanya at mga pangako ng miyembro
 - [Giving Statements](giving-statements.md) -- gumawa ng tax statement para sa mga donor
-- [Online Giving Setup](online-giving-setup.md) -- ikonekta ang Stripe, Kingdom Funding o Paystack
+- [Online Giving Setup](online-giving-setup.md) -- ikonekta ang Stripe, Kingdom Funding, Paystack o PawaPay
 - [Giving Settings Reference](giving-settings.md) -- bawat field sa ilalim ng Settings > Giving
 - [Failed Gifts](failed-gifts.md) -- subukang muli ang mga na-decline na paulit-ulit na singil at mag-follow up sa mga donor
 - [Multi-Currency Support](multi-currency.md) -- mga regalo at kabuuan sa higit sa isang currency

@@ -17,7 +17,7 @@ B1 Admin permite el autoservicio de registro de entrada en los servicios mediant
 
 - Sus campus, horarios de servicio y grupos deben estar configurados en [Configuración de asistencia](setup.md).
 - Necesita [personas en su base de datos](../people/adding-people.md) con [hogares](../people/adding-people.md#managing-households) configurados para que las familias puedan registrarse juntas.
-- Necesitará una tableta y, opcionalmente, una impresora de etiquetas Brother o Zebra (consulte las [recomendaciones de hardware](#recommended-hardware) más abajo).
+- Necesitará una tableta y, opcionalmente, una impresora de etiquetas de red (consulte las [recomendaciones de hardware](#recommended-hardware) más abajo).
 
 </div>
 
@@ -68,7 +68,7 @@ Durante un servicio, el personal supervisa las salas, avisa a los padres y enví
 - **Pantalla grande:** Samsung Galaxy Tab A8 10.5"
 - **Económica:** Amazon Fire HD 10
 
-**Impresoras** — el registro de entrada imprime credenciales en impresoras de etiquetas Brother QL y Zebra conectadas a la misma red Wi-Fi que la tableta. Modelos Brother recomendados:
+**Impresoras** — el registro de entrada imprime credenciales en impresoras de etiquetas Brother QL y Zebra conectadas a la misma red Wi-Fi que la tableta. Otras impresoras de etiquetas de red que entienden ZPL o TSPL, y las impresoras de recibos ESC/POS de 80 mm, funcionan cuando [introduce su dirección IP](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Modelos Brother recomendados:
 
 - **Mejor opción:** Brother QL-1110NWB (admite varias tabletas por WiFi)
 - **Buena opción:** Brother QL-810W (admite varias tabletas por WiFi)
@@ -77,7 +77,7 @@ Durante un servicio, el personal supervisa las salas, avisa a los padres y enví
 **Etiquetas:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-La app B1 Checkin encuentra las impresoras solo por Wi-Fi; no se usan las conexiones Bluetooth ni USB, y las marcas distintas de Brother QL y Zebra no imprimirán credenciales. Consulte [Configuración de Impresora](../../b1-checkin/getting-started/printer-setup.md) para la detección, las impresiones de prueba y el registro de diagnóstico, y [Pantalla del quiosco](../../b1-checkin/getting-started/kiosk-display.md) para el logotipo, los colores, la pantalla de inactividad y el idioma que muestra el quiosco.
+La app B1 Checkin imprime solo por red; no se usan las conexiones Bluetooth ni USB. Consulte [Configuración de Impresora](../../b1-checkin/getting-started/printer-setup.md) para la detección, las impresiones de prueba y el registro de diagnóstico, y [Pantalla del quiosco](../../b1-checkin/getting-started/kiosk-display.md) para el logotipo, los colores, la pantalla de inactividad y el idioma que muestra el quiosco.
 :::
 
 :::info

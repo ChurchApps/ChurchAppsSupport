@@ -49,7 +49,7 @@ Außerhalb des Bereichs Spenden hat jeder Personendatensatz unter **People** ein
 
 ## Online-Spenden
 
-B1 Admin ist mit **Stripe**, **Kingdom Funding** und **Paystack** verbunden, um Online-Spenden anzunehmen. Nach der Einrichtung können Mitglieder über Ihre B1.church-Website geben, und diese Spenden erscheinen automatisch in Ihren Aufzeichnungen. Den Einstieg finden Sie unter [Online-Spenden einrichten](online-giving-setup.md), und was jedes Feld unter **Settings > Giving** bewirkt, steht in der [Referenz der Spendeneinstellungen](giving-settings.md).
+B1 Admin ist mit **Stripe**, **Kingdom Funding**, **Paystack** und **PawaPay** (Mobile Money) verbunden, um Online-Spenden anzunehmen. Nach der Einrichtung können Mitglieder über Ihre B1.church-Website geben, und diese Spenden erscheinen automatisch in Ihren Aufzeichnungen. Den Einstieg finden Sie unter [Online-Spenden einrichten](online-giving-setup.md), und was jedes Feld unter **Settings > Giving** bewirkt, steht in der [Referenz der Spendeneinstellungen](giving-settings.md).
 
 ## Wer was sehen kann {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Wenn Sie neu bei den Spenden in B1 Admin sind, beginnen Sie damit, [Ihre Fonds e
 - [Fonds verwalten](funds.md) – Spendenkategorien einrichten und verwalten
 - [Kampagnen & Zusagen](campaigns.md) – Ein Spendenziel und Zusagen der Mitglieder verfolgen
 - [Giving Statements](giving-statements.md) – Steuerbescheinigungen für Spender erstellen
-- [Online-Spenden einrichten](online-giving-setup.md) – Stripe, Kingdom Funding oder Paystack verbinden
+- [Online-Spenden einrichten](online-giving-setup.md) – Stripe, Kingdom Funding, Paystack oder PawaPay verbinden
 - [Referenz der Spendeneinstellungen](giving-settings.md) – jedes Feld unter Settings > Giving
 - [Fehlgeschlagene Gaben](failed-gifts.md) – abgelehnte wiederkehrende Abbuchungen erneut versuchen und Spender nachfassen
 - [Unterstützung mehrerer Währungen](multi-currency.md) – Gaben und Summen in mehr als einer Währung

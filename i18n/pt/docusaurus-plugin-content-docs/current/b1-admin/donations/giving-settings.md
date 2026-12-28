@@ -27,7 +27,7 @@ Abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu), clique
 
 ### Provedor
 
-Qual empresa processa as suas doações online: **Nenhum**, **Stripe**, **Kingdom Funding** ou **Paystack**. **PayPal** só aparece se a sua igreja já estava conectada a ele; não é oferecido para novas configurações. Ao escolher um provedor, aparece a frase de configuração desse provedor, com um link para o painel dele e os campos de chave abaixo.
+Qual empresa processa as suas doações online: **Nenhum**, **Stripe**, **Kingdom Funding**, **Paystack** ou **PawaPay** (dinheiro móvel). **PayPal** só aparece se a sua igreja já estava conectada a ele; não é oferecido para novas configurações. Ao escolher um provedor, aparece a frase de configuração desse provedor, com um link para o painel dele e os campos de chave abaixo.
 
 Escolha **Nenhum** para desativar as doações online. O B1 remove o gateway armazenado (inclusive as chaves), e a página pública de doações deixa de aceitar contribuições. As doações já registradas não são afetadas, e você ainda pode escolher uma **Moeda** para as doações que digitar manualmente.
 
@@ -40,11 +40,12 @@ Os campos dependem do provedor:
 | Stripe | **Chave pública**, **Chave secreta** |
 | Kingdom Funding | **Chave de tokenização**, **Chave de origem**, **Chave de webhook** |
 | Paystack | **Chave pública**, **Chave secreta** |
+| PawaPay | **Modo** (**Ao vivo** ou **Teste (sandbox)**), **API Token** |
 | PayPal (igrejas existentes) | **Client ID**, **Client Secret** |
 
 Os campos secretos nunca são mostrados novamente depois de salvos; aparecem como `********`. Deixe um campo secreto em branco para manter o valor salvo, ou cole uma nova chave para substituí-lo. Na primeira vez que você escolhe um provedor, e sempre que troca de um provedor para outro, a chave secreta é obrigatória, e o B1 não salva com a mensagem "Informe a chave secreta/privada deste provedor antes de salvar."
 
-Para Kingdom Funding e Paystack, uma **URL de webhook** aparece abaixo da frase do provedor, com um botão de copiar; cole-a no painel do seu provedor para que o B1 seja informado sobre doações concluídas e recorrentes. Se a **Chave de Webhook** do Kingdom Funding estiver faltando, um aviso informa que as atualizações de pagamento estão sendo rejeitadas: informe a chave e salve, depois use **Importar ofertas faltantes** para trazer tudo o que o B1 não foi informado. O Stripe não exige etapa manual de webhook: o B1 registra o próprio webhook no Stripe quando você salva, e é por isso que salvar de novo atualiza os eventos que o Stripe envia (veja [Ofertas Não Pagas](failed-gifts.md)).
+Para Kingdom Funding, Paystack e PawaPay, uma **URL de webhook** aparece abaixo da frase do provedor, com um botão de copiar; cole-a no painel do seu provedor para que o B1 seja informado sobre doações concluídas e recorrentes. Se a **Chave de Webhook** do Kingdom Funding estiver faltando, um aviso informa que as atualizações de pagamento estão sendo rejeitadas: informe a chave e salve, depois use **Importar ofertas faltantes** para trazer tudo o que o B1 não foi informado. O Stripe não exige etapa manual de webhook: o B1 registra o próprio webhook no Stripe quando você salva, e é por isso que salvar de novo atualiza os eventos que o Stripe envia (veja [Ofertas Não Pagas](failed-gifts.md)).
 
 ### Chave de taxa de transação {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Essas alíquotas são usadas para calcular a taxa mostrada aos doadores (e às i
 | Stripe, somente USD | **Taxa fixa [ ACH ]** (percentual), **Limite máximo [ ACH ]** (valor) | 0,8 e 5 |
 | PayPal | **Taxa fixa [ PayPal ]**, **Taxa de transação [ PayPal ]** | 0,30 e 2,9 |
 | Kingdom Funding | **Taxa fixa [ Kingdom Funding ]**, **Taxa de transação [ Kingdom Funding ]** | 0,30 e 2,9 |
+| PawaPay | **Taxa fixa [ Mobile Money ]**, **Taxa de transação [ Mobile Money ]** | Vazio (nenhuma taxa é oferecida até você informar as suas tarifas) |
 | Kingdom Funding, ofertas bancárias | **Taxa Fixa [ Kingdom Funding ACH ]**, **Taxa de Transação [ Kingdom Funding ACH ]** | Vazio (ofertas bancárias usam as taxas de cartão do Kingdom Funding) |
 
 O cálculo da taxa do cartão é feito para que a sua igreja receba a oferta inteira depois que o processador retira a parte dele: `(gift + flat rate) / (1 − percent) − gift`. Para uma oferta de cartão de 100,00 com 0,30 e 2,9%, o doador é cobrado 3,30. A taxa de ACH do Stripe é calculada da mesma forma a partir do percentual de ACH (sem valor fixo) e depois limitada ao **Limite máximo**: uma oferta bancária de 100,00 com 0,8% é cobrada 0,81. Se você negociou alíquotas com o seu provedor, informe-as aqui para que o valor pedido aos doadores corresponda ao que você paga. Deixar um campo em branco restaura o padrão.

@@ -37,7 +37,7 @@ Nakapangkat ang mga miyembro sa ilalim ng mga heading ng letra (A, B, C, at iba 
 
 ## Pag-browse Ayon sa Household {#browsing-by-household}
 
-Gamitin ang switch na **People** / **Households** para ilista ang mga pamilya sa halip na mga indibidwal. Ipinapakita ang isang household kasama ang mga pangalan ng mga miyembro nito, gaya ng "Clark, Donald & Carol", at mahahanap ito ng search box sa pamamagitan ng pangalan ng kahit sinong miyembro. I-tap ang isa para makita ang address at mga miyembro nito, kasama ang mga link para tumawag o mag-email sa kanila. Tanging ang mga taong inilista ng iyong simbahan sa directory ang kasama. Pinipili ng iyong simbahan kung aling listahan ang unang bubukas.
+Gamitin ang switch na **People** / **Households** para ilista ang mga pamilya sa halip na mga indibidwal. Ipinapakita ang isang household kasama ang mga pangalan ng mga miyembro nito, gaya ng "Clark, Donald & Carol", at mahahanap ito ng search box sa pamamagitan ng pangalan ng kahit sinong miyembro. I-tap ang isa para makita ang address nito at mga miyembro, kasama ang mga link para tumawag o mag-email sa kanila. Inililista ang mga miyembro nang nauuna ang pinuno ng sambahayan at asawa, pagkatapos ang mga anak mula sa pinakamatanda hanggang sa pinakabata, at saka ang iba pa. Tanging ang mga taong inilista ng iyong simbahan sa directory ang kasama. Pinipili ng iyong simbahan kung aling listahan ang unang bubukas.
 
 ## Pagtingin sa Profile ng Miyembro {#viewing-a-member-profile}
 

@@ -96,7 +96,7 @@ Paystack, Kingdom Funding 또는 PayPal을 통한 정기 헌금은 여기에서 
 - **Add Bank Account**(은행 계좌 추가)(Stripe) -- **Connect Bank Account**(은행 계좌 연결)를 누르면 Stripe Financial Connections를 통해 은행에 로그인합니다("Your bank credentials are never shared with us."(은행 인증 정보는 저희와 공유되지 않습니다.)). 대부분의 은행은 즉시 확인되며, 그렇지 않은 경우 계좌가 추가되고 명세서에서 소액 입금 두 건을 확인하라는 안내가 표시됩니다. 입금되면 은행 계좌 옆의 **Verify Account**(계좌 확인)를 클릭하고 **First Deposit**(첫 입금)과 **Second Deposit**(둘째 입금) 금액을 입력한 다음 저장하세요("Bank account verified."). 그 전에는 이 계좌로 헌금할 수 없습니다. 은행 계좌의 연필을 누르면 **Account Holder Name**(계좌 소유자 이름)과 소유자가 **Individual**(개인)인지 **Company**(법인)인지 수정할 수 있습니다.
 - **삭제** -- 휴지통 아이콘은 "Are you sure you wish to delete this payment method?"(이 결제 방법을 삭제하시겠습니까?)라고 묻고 제거합니다.
 
-Paystack을 사용하는 교회에서는 헌금할 때 **Save this card**(이 카드 저장)를 체크하면 카드가 저장됩니다. PayPal을 사용하는 교회에는 관리할 저장된 결제 방법이 없습니다.
+Paystack을 사용하는 교회에서는 헌금할 때 **Save this card**(이 카드 저장)를 체크하면 카드가 저장됩니다. PayPal 또는 PawaPay(모바일 머니)를 사용하는 교회에는 관리할 저장된 결제 방법이 없습니다.
 
 :::info
 정기 헌금이 청구되고 있는 카드나 은행 계좌는 삭제할 수 없습니다. "This payment method is used by a recurring gift. Move the gift to another payment method, then delete this one."(이 결제 방법은 정기 헌금에서 사용 중입니다. 헌금을 다른 결제 방법으로 옮긴 다음 이것을 삭제하세요.)라는 메시지가 나타납니다. 정기 헌금을 다른 결제 방법을 사용하도록 편집하거나(또는 취소한 뒤), 이전 결제 방법을 삭제하세요.

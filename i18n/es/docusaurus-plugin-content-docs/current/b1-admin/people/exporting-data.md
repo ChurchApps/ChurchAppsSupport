@@ -33,6 +33,7 @@ El archivo también tiene una columna por cada [campo personalizado](../settings
 - Los textos y números aparecen tal como se introdujeron, las fechas como fecha corta, los campos Sí/No como *Yes* o *No*, y los campos de opción múltiple como la etiqueta de la opción.
 - La celda queda en blanco para quien no tenga valor, y un campo que nadie ha llenado también tiene su columna.
 - Un campo personalizado con el mismo nombre que una columna estándar recibe " (custom)" al final de su encabezado. Por ejemplo, un campo personalizado llamado *Grade* se exporta como *Grade (custom)*.
+- Un valor que empieza con `=` o `@`, o con `+` o `-` cuando no es un número, recibe una comilla simple (`'`) delante, de modo que Excel y Google Sheets lo muestran como texto en lugar de ejecutarlo como fórmula. Los números de teléfono como *+1 555 0100* no se cambian. Los demás botones **Export** de B1 Admin hacen lo mismo.
 - Si B1 no puede cargar los valores de un campo, esa columna se omite y verá *Some custom fields could not be loaded and were left out of the export.*
 
 :::tip
@@ -45,7 +46,7 @@ Para una exportación completa de todos sus datos de B1 (no solo de personas), u
 
 1. En el menú Jump, elija **Settings > Settings**.
 2. Haga clic en el enlace **Import/Export** bajo el nombre de su iglesia, en la parte superior del menú de configuración de la izquierda.
-3. En **Choose a data source**, haga clic en la tarjeta **B1 Database**.
+3. En **Choose a data source**, haga clic en la tarjeta **B1 Database**. Elija **Hosted B1** o su propio servidor, inicie sesión si se le pide y haga clic en **Load this church's data**.
 4. Revise la vista previa de los datos y haga clic en **Continue to Destination**.
 5. En **Data to include**, deje todas las casillas marcadas para una copia de seguridad completa.
 6. En **Send it to**, haga clic en **B1 Backup** y luego en **Start Export**.
@@ -62,6 +63,7 @@ El archivo de copia de seguridad no está cifrado. Contiene datos de contacto, r
 - notas sobre personas
 - campus, servicios y horarios de servicio
 - grupos y miembros de grupos
+- fotos de grupos, contactos de recogida y formularios
 - fondos y donaciones, incluidos los donativos divididos entre varios fondos
 - campañas y compromisos
 - ofrendas recurrentes, solo como registro
@@ -72,7 +74,7 @@ El archivo de copia de seguridad no está cifrado. Contiene datos de contacto, r
 
 No contiene inicios de sesión, roles, métodos de pago guardados, configuración de la iglesia y de pagos, mensajes, planes y horarios de servicio, tareas, calendarios, páginas del sitio web, archivos subidos, grupos y formularios archivados, ni listas privadas creadas por otras personas.
 
-**La copia de seguridad solo contiene lo que usted tiene permiso para ver.** Si su rol no cubre algo, B1 Transfer lo enumera en **Left out** antes de exportar, y de nuevo cuando se abre el archivo. Para una copia de seguridad completa, pida a alguien con acceso total que la haga. Una foto que no se puede descargar se omite y se anota en el archivo.
+**La copia de seguridad solo contiene lo que usted tiene permiso para ver.** Si su rol no cubre algo, B1 Transfer lo enumera en **Left out** antes de exportar, y de nuevo cuando se abre el archivo. Para una copia de seguridad completa, pida a alguien con acceso total que la haga. Una foto o imagen que no se puede descargar se omite y se anota en el archivo.
 
 ### Restaurar una copia de seguridad {#restoring-a-backup}
 
@@ -87,7 +89,7 @@ Las exportaciones hechas antes del 23 de diciembre de 2026 eran archivos zip de 
 
 ### Obtener hojas de cálculo en su lugar {#getting-spreadsheets-instead}
 
-La copia de seguridad es un archivo de base de datos, así que Excel y Google Sheets no pueden abrirlo. Para archivos que puede abrir en una hoja de cálculo, elija **Breeze Export Zip** (personas, eventos y ofrendas), **Tithe.ly Export** (personas, grupos y ofrendas) o **CCB / Pushpay Export** (personas y ofrendas) en **Send it to**. Si solo necesita personas, [exporte desde la página de Personas](#exporting-from-the-people-page).
+La copia de seguridad es un archivo de base de datos, así que Excel y Google Sheets no pueden abrirlo. Para archivos que puede abrir en una hoja de cálculo, elija **Breeze Export Zip** (personas, etiquetas y ofrendas), **Tithe.ly Export** (personas, grupos y ofrendas) o **CCB / Pushpay Export** (personas y ofrendas) en **Send it to**. Si solo necesita personas, [exporte desde la página de Personas](#exporting-from-the-people-page).
 
 ## Exportar el registro de una persona {#exporting-one-persons-record}
 
@@ -103,9 +105,9 @@ El perfil de una persona tiene dos acciones de exportación en la fila de enlace
 
 El archivo se descarga con el nombre de la persona (por ejemplo, `Jane_Smith_details.csv`). Empieza con una sección **Person** (nombre para mostrar, nombre, segundo nombre, apellido y apodo, correo electrónico, notas para la etiqueta de nombre, número de donante, estado de membresía, género, estado civil, fecha de nacimiento, aniversario, dirección, teléfono de casa, del trabajo y móvil (con extensiones), y si la persona está oculta del directorio de miembros), seguida de una sección por cada formulario con una fila por cada pregunta y su respuesta. Las preguntas de encabezado y de pago se omiten. Las respuestas Sí/No aparecen como *Yes* o *No*, y las fechas se escriben como fechas cortas.
 
-### Exportar datos (todo lo que B1 guarda, en JSON)
+### Exportar datos (lo que B1 guarda, en JSON) {#export-data-what-b1-holds-as-json}
 
-**Export Data** descarga un único archivo JSON con todos los datos que B1 guarda sobre la persona: su registro, hogar, membresías de grupos, asistencia, donativos, notas, documentos y envíos de formularios. Está pensado para solicitudes de acceso a datos personales conforme al RGPD y para entregar a un miembro una copia completa de sus datos. Aparece para el personal que puede editar personas, y el mismo botón **Export Data** también está en la sección **Data Management** del formulario de edición de la persona. El archivo se llama `person-data-<id>.json`. Consulte [Uso de las herramientas de gestión de datos](../settings/data-security.md#using-the-data-management-tools).
+**Export Data** descarga un único archivo JSON con los datos guardados sobre la persona en B1: su registro, hogar, membresías de grupos, asistencia, donativos, notas, documentos y envíos de formularios. Está pensado para solicitudes de acceso a datos personales conforme al RGPD y para entregar a un miembro una copia completa de sus datos. Los mensajes privados se excluyen, porque solo las personas de una conversación pueden leerlos. Solo aparece para los **Domain Admins**, y el mismo botón **Export Data** también está en la sección **Data Management** del formulario de edición de la persona. El archivo se llama `person-data-<id>.json`. Consulte [Uso de las herramientas de gestión de datos](../settings/data-security.md#using-the-data-management-tools).
 
 :::tip
 Use **Export** cuando un líder de ministerio necesite las respuestas de registro o de admisión de una persona en una hoja de cálculo. Use **Export Data** cuando la propia persona pida sus datos.

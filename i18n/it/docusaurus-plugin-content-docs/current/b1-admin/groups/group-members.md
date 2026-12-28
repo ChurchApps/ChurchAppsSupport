@@ -131,6 +131,8 @@ Una volta che la tua chiesa ha collegato un [fornitore di SMS](../settings/churc
 4. Scrivi o modifica il tuo messaggio. Per personalizzarlo, fai clic su un chip segnaposto sotto la casella del messaggio -- **Nome**, **Cognome**, **Nome visualizzato**, **Nome della chiesa** o **Nome del gruppo** -- per inserirlo nel punto del cursore. Ogni segnaposto viene riempito con i dati del singolo destinatario quando l'SMS viene inviato; **Nome del gruppo** diventa il nome del gruppo.
 5. Fai clic su **Invia**.
 
+Se la tua chiesa invia messaggi tramite WhatsApp, puoi anche scegliere un **modello WhatsApp** approvato e compilarne gli spazi vuoti. Vedi [Invio di messaggi WhatsApp](../settings/whatsapp.md#sending-messages).
+
 Vedi [Personalizzare gli SMS con i campi di unione](../settings/church-settings.md#personalizing-texts-with-merge-fields) per maggiori dettagli.
 
 ## Esportare i dati del gruppo {#exporting-group-data}

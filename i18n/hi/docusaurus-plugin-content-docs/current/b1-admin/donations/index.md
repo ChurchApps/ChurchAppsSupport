@@ -49,7 +49,7 @@ Donations अनुभाग के बाहर, **People** में हर �
 
 ## ऑनलाइन giving
 
-B1 Admin ऑनलाइन दान स्वीकार करने के लिए **Stripe**, **Kingdom Funding** और **Paystack** के साथ एकीकृत होता है। एक बार कॉन्फ़िगर होने पर, सदस्य आपकी B1.church साइट के माध्यम से दे सकते हैं, और वे दान अपने आप आपके रिकॉर्ड में दिखते हैं। शुरू करने के लिए देखें [Online Giving Setup](online-giving-setup.md), और **Settings > Giving** के हर फ़ील्ड के लिए [Giving Settings Reference](giving-settings.md)।
+B1 Admin ऑनलाइन दान स्वीकार करने के लिए **Stripe**, **Kingdom Funding**, **Paystack** और **PawaPay** (मोबाइल मनी) के साथ एकीकृत होता है। एक बार कॉन्फ़िगर होने पर, सदस्य आपकी B1.church साइट के माध्यम से दे सकते हैं, और वे दान अपने आप आपके रिकॉर्ड में दिखते हैं। शुरू करने के लिए देखें [Online Giving Setup](online-giving-setup.md), और **Settings > Giving** के हर फ़ील्ड के लिए [Giving Settings Reference](giving-settings.md)।
 
 ## कौन क्या देख सकता है {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Donations अनुभाग तक पहुंच [Roles & Permissions](../set
 - [Managing Funds](funds.md) -- giving श्रेणियां सेट और प्रबंधित करें
 - [Campaigns & Pledges](campaigns.md) -- एक धन-संग्रह लक्ष्य और सदस्य वादों को ट्रैक करें
 - [Giving Statements](giving-statements.md) -- दाताओं के लिए कर विवरण बनाएं
-- [Online Giving Setup](online-giving-setup.md) -- Stripe, Kingdom Funding या Paystack जोड़ें
+- [Online Giving Setup](online-giving-setup.md) -- Stripe, Kingdom Funding, Paystack या PawaPay जोड़ें
 - [Giving Settings Reference](giving-settings.md) -- Settings > Giving के अंतर्गत हर फ़ील्ड
 - [Failed Gifts](failed-gifts.md) -- अस्वीकृत आवर्ती शुल्क फिर से आज़माएं और दाताओं से फ़ॉलो-अप करें
 - [Multi-Currency Support](multi-currency.md) -- एक से अधिक मुद्राओं में उपहार और कुल

@@ -15,12 +15,12 @@ description: "Документация npm-пакетов @churchapps, общи�
 
 | Пакет | Описание | Используется в |
 |---------|-------------|---------|
-| [`@churchapps/helpers`](./helpers.md) | Базовый уровень: вспомогательные функции без привязки к фреймворку и общие интерфейсы TypeScript, которые формируют межприложенческий контракт данных | Все проекты |
-| [`@churchapps/apihelper`](./api-helper.md) | Серверные утилиты для Express: аутентификация, базовые контроллеры, доступ к базе данных, интеграции с AWS и email | Все API |
+| [`@churchapps/helpers`](./helpers.md) | Базовый уровень: вспомогательные функции без привязки к фреймворку и общие интерфейсы TypeScript, которые формируют межприложенческий контракт данных | Все проекты, кроме LessonsApi |
+| [`@churchapps/apihelper`](./api-helper.md) | Серверные утилиты для Express: аутентификация, базовые контроллеры, доступ к базе данных, интеграции с AWS и email | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | Общие React-компоненты и модули функций (вход, пожертвования, формы, markdown, сайт) | Все веб-приложения |
 | `@churchapps/content-providers` | Абстракция над сторонними поставщиками контента (Lessons.church, Planning Center, Dropbox и другие) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Инструментарий для создания интеграций B1.church: проверка webhook, типизированный REST-клиент, помощники OAuth | Внешние разработчики интеграций |
-| `@churchapps/texting` | Абстракция над провайдерами SMS (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | Абстракция над провайдерами текстовых сообщений (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 Направление зависимостей строго нисходящее: приложения зависят от `apihelper` и `apphelper`, которые объявляют `@churchapps/helpers` как **peer dependency**, чтобы каждое приложение использовало ровно одну копию пакета.
 

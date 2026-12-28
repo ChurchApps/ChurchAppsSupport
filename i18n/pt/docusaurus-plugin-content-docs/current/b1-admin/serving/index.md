@@ -16,7 +16,7 @@ A seção Servindo é o seu centro para coordenar voluntários e planejar os cul
 
 Ao abrir a página **Servindo**, você verá seus ministérios exibidos como abas no topo. Cada ministério tem seus próprios tipos de plano e equipes, para que você possa gerenciar vários ministérios de forma independente. Por exemplo, você pode ter abas separadas para Louvor, Ministério infantil e Recepção.
 
-Membros da equipe que não são administradores, mas fazem parte de um ministério, também podem acessar a página Servindo. Eles verão apenas os ministérios aos quais pertencem e podem criar e editar planos, escalas, tipos de plano e a ordem do culto do seu ministério sem precisar de permissões completas de administrador.
+Membros da equipe que não são administradores, mas fazem parte de um ministério, também podem acessar a página Servindo. Eles veem apenas os ministérios aos quais pertencem. Líderes de um ministério podem criar e editar os seus planos, escalas, tipos de plano e a ordem do culto sem precisar de permissões completas de administrador; os demais membros podem ver os planos, mas não alterá-los.
 
 :::tip
 Se você é administrador, as abas mostram os ministérios aos quais você pertence, além de qualquer ministério que ainda não tenha membros (**Meus**). Escolha **Todos** para ver todos os ministérios. Isso é útil quando você precisa verificar escalas em várias equipes. Se a sua igreja tiver muitos ministérios, uma caixa **Buscar um ministério** aparece para que você filtre as abas pelo nome.

@@ -17,7 +17,7 @@ Awtomatikong sinusuri ng B1 Admin ang iyong mga plan para sa mga problema bago a
 - Gumawa ng [service plan](./plans.md) at mag-assign ng mga volunteer sa mga posisyon
 - Magdagdag ng [service times](./plans.md) sa plan para makapag-check ang conflict detection ng mga magkapatong na oras
 - Tiyaking may [naka-install na B1 App](../../b1-church/getting-started/installing-pwa.md) ang mga volunteer para makatanggap ng push notification
-- Para makapagpadala ng notification, kailangan mong maka-edit ng plano: alinman sa may permiso ang iyong role na **Plans** > **Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)), o miyembro ka ng ministry na pag-aari ng plano
+- Para makapagpadala ng notification, kailangan mong maka-edit ng plano: alinman sa may permiso ang iyong role na **Plans** > **Edit** (tingnan ang [Roles & Permissions](../settings/roles-permissions.md)), o leader ka ng ministry na pag-aari ng plano
 
 </div>
 

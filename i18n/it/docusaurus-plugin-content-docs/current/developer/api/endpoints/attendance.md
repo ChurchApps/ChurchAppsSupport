@@ -137,7 +137,7 @@ Un tablet B1Checkin registrato come postazione gestita si autentica con una chia
 | Metodo | Percorso | Autenticazione | Permesso | Descrizione |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | Elenca tutte le visite. Filtra con `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Ottiene una visita tramite ID |
+| GET | `/:id` | JWT | Attendance.View | Ottiene una visita tramite ID. `404` quando non esiste |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Carica i dati di check-in delle persone per un servizio. Restituisce le visite con le sessioni di visita dell'ultima data registrata |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Visite correnti (vedi [sotto](#current-visits)) non ancora registrate in uscita, per un elenco di ID persona separati da virgole. Ogni visita include le sue `visitSessions`, ciascuna con la propria `session`. `400` quando `peopleIds` è vuoto |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Visite correnti (vedi [sotto](#current-visits)) non ancora registrate in uscita con il codice di sicurezza `code` (non distingue maiuscole e minuscole), con `visitSessions` e la relativa `session`. Usato al check-out per trovare tutti i registrati con un unico codice |

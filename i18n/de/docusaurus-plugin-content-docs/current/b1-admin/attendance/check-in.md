@@ -17,7 +17,7 @@ B1 Admin unterstützt den Selbst-Check-in bei Gottesdiensten über die begleiten
 
 - Ihre Standorte, Gottesdienstzeiten und Gruppen müssen in der [Anwesenheitseinrichtung](setup.md) konfiguriert sein.
 - Sie benötigen [Personen in Ihrer Datenbank](../people/adding-people.md) mit [Haushalten](../people/adding-people.md#managing-households), damit Familien gemeinsam einchecken können.
-- Sie benötigen ein Tablet und optional einen Brother- oder Zebra-Etikettendrucker (siehe [Hardware-Empfehlungen](#recommended-hardware) unten).
+- Sie benötigen ein Tablet und optional einen Netzwerk-Etikettendrucker (siehe [Hardware-Empfehlungen](#recommended-hardware) unten).
 
 </div>
 
@@ -68,7 +68,7 @@ Während eines Gottesdienstes beaufsichtigen Mitarbeiter die Räume, können Elt
 - **Großer Bildschirm:** Samsung Galaxy Tab A8 10.5"
 - **Preisgünstig:** Amazon Fire HD 10
 
-**Drucker** – Check-ins drucken Namensschilder auf Brother-QL- und Zebra-Etikettendruckern, die mit demselben WLAN-Netzwerk wie das Tablet verbunden sind. Empfohlene Brother-Modelle:
+**Drucker** – Check-ins drucken Namensschilder auf Brother-QL- und Zebra-Etikettendruckern, die mit demselben WLAN-Netzwerk wie das Tablet verbunden sind. Andere Netzwerk-Etikettendrucker, die ZPL oder TSPL verstehen, sowie 80-mm-ESC/POS-Bondrucker funktionieren, wenn Sie [deren IP-Adresse eingeben](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Empfohlene Brother-Modelle:
 
 - **Beste Wahl:** Brother QL-1110NWB (unterstützt mehrere Tablets über WLAN)
 - **Gut:** Brother QL-810W (unterstützt mehrere Tablets über WLAN)
@@ -77,7 +77,7 @@ Während eines Gottesdienstes beaufsichtigen Mitarbeiter die Räume, können Elt
 **Etiketten:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-Die App B1 Checkin findet Drucker nur über WLAN; Bluetooth- und USB-Verbindungen werden nicht genutzt. Drucker anderer Marken als Brother QL und Zebra können keine Namensschilder drucken. Informationen zur Erkennung, zu Testdrucken und zum Diagnoseprotokoll finden Sie unter [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md), und zum Logo, zu den Farben, dem Ruhebildschirm und der Sprache des Kiosks unter [Kiosk-Anzeige](../../b1-checkin/getting-started/kiosk-display.md).
+Die App B1 Checkin druckt nur über das Netzwerk; Bluetooth- und USB-Verbindungen werden nicht genutzt. Informationen zur Erkennung, zu Testdrucken und zum Diagnoseprotokoll finden Sie unter [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md), und zum Logo, zu den Farben, dem Ruhebildschirm und der Sprache des Kiosks unter [Kiosk-Anzeige](../../b1-checkin/getting-started/kiosk-display.md).
 :::
 
 :::info

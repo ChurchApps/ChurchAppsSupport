@@ -17,7 +17,7 @@ Die Einrichtung von B1 Church Checkin dauert nur wenige Minuten. Dieser Abschnit
 - **Ein iPad oder Android-Tablet** -- Ein 10-Zoll-Tablet eignet sich am besten für den Kiosk-Betrieb. Die App läuft im Hochformat.
 - **Ein ChurchApps-Konto mit Check-in-Zugang** -- Die E-Mail-Adresse und das Passwort, die du für B1 Admin oder andere ChurchApps-Produkte verwendest, mit der Berechtigung **Checkin** in deiner Kirche (siehe [Check-in-Kiosk-Konten](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **WLAN** -- Der Kiosk braucht für jeden Check-in eine Internetverbindung; siehe [Fehlerbehebung und Offline-Verhalten](./troubleshooting.md).
-- **Ein Netzwerk-Etikettendrucker** (optional) -- Ein Brother-QL- oder Zebra-Etikettendrucker im selben WLAN, zum Drucken von Namensschildern und Abholscheinen für Eltern. Die App kann dein lokales Netzwerk durchsuchen, um ihn zu finden.
+- **Ein Netzwerk-Etikettendrucker** (optional) -- Ein Brother-QL-, Zebra- oder anderer [unterstützter Etikettendrucker](./printer-setup.md#supported-printers-and-labels) im selben WLAN, zum Drucken von Namensschildern und Abholscheinen für Eltern. Die App kann dein lokales Netzwerk durchsuchen, um Brother-QL- und Zebra-Modelle zu finden.
 
 ## Installation
 

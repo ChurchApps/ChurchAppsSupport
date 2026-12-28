@@ -37,18 +37,18 @@ L'outil de transfert vous guide en quatre étapes : Source, Aperçu, Destination
 
 ## Étape 1 - Choisir la source
 
-Sélectionnez l'origine de vos données. Huit options sont disponibles :
+Sélectionnez l'origine de vos données, ou cliquez sur **Detect format from file** pour que l'outil en suggère une.
 
-- **Base de données B1** : récupère les données directement depuis votre église B1 existante. Utile pour effectuer une sauvegarde ou convertir vos données dans un autre format. Vous devez être connecté pour utiliser cette option.
-- **Sauvegarde B1** : le fichier `.sqlite` issu d'une exportation de sauvegarde B1. Son chargement dans la **Base de données B1** restaure le contenu de la sauvegarde, à l'exception des dons récurrents (voir [Contenu de la sauvegarde](./exporting-data.md#b1-backup-contents)). Si le fichier est endommagé ou n'est pas une sauvegarde B1, l'outil l'indique et rien n'est importé.
+- **Base de données B1** — Lit directement depuis une église B1. Choisissez **Hosted B1** ou **My own server**, connectez-vous, puis cliquez sur **Load this church's data**. Voir [Passer de Hosted B1 à votre propre serveur](#moving-servers).
+- **Sauvegarde B1** — Le fichier `.sqlite` issu d'une exportation de sauvegarde B1. Son chargement dans la **Base de données B1** restaure le contenu de la sauvegarde, à l'exception des dons récurrents (voir [Contenu de la sauvegarde](./exporting-data.md#b1-backup-contents)). Si le fichier est endommagé ou n'est pas une sauvegarde B1, l'outil l'indique et rien n'est importé. Pour essayer l'outil d'abord, utilisez le lien pour télécharger une église d'exemple.
+- **CSV / Excel personnalisé** — Tout fichier CSV ou Excel contenant des données de personnes. Après le téléversement, vous devrez faire correspondre vos colonnes aux champs B1 avant que l'importation ne se poursuive.
 - **Archive ZIP B1** : un fichier zip de CSV au format plus ancien de B1. Utilisez-le pour restaurer une exportation réalisée avant que les sauvegardes deviennent un fichier `.sqlite` unique, le 23 décembre 2026. Ces archives ne contiennent ni notes, ni campagnes, ni engagements, ni dons récurrents.
-- **Archive ZIP Breeze** : un fichier zip contenant les fichiers exportés depuis Breeze ChMS.
-- **Archive ZIP Planning Center** : un fichier zip ou CSV exporté depuis Planning Center.
-- **CSV / Excel personnalisé** : tout fichier CSV ou Excel contenant des données de personnes. Après le téléversement, vous devrez faire correspondre vos colonnes aux champs B1 avant que l'importation ne se poursuive.
-- **CSV Tithe.ly** : un fichier d'export de personnes ou de dons depuis Tithe.ly (formats CSV ou Excel acceptés).
-- **CSV CCB / Pushpay** : un export CSV de personnes ou de dons depuis Church Community Builder ou Pushpay.
+- **Breeze** — Personnes, étiquettes (sous forme de groupes), contributions et notes.
+- **Planning Center** — Personnes, foyers et dons.
+- **Tithe.ly** — Personnes, transactions et groupes.
+- **CCB / Pushpay**, **Elvanto**, **FellowshipOne**, **Realm**, **Servant Keeper**, **ACS**, **ShelbyNext**, **Subsplash** et **TouchPoint** — Personnes et dons.
 
-Vous pouvez glisser-déposer votre fichier dans la zone de téléversement, ou cliquer pour le rechercher sur votre ordinateur.
+Vous pouvez glisser-déposer vos fichiers dans la zone de téléversement, ou cliquer pour les rechercher. Pour les autres plateformes, choisissez les fichiers de personnes et de dons **ensemble** ; il n'est pas nécessaire de les compresser au préalable. Si un fichier ne peut pas être lu, l'outil affiche l'erreur au lieu de recommencer.
 
 ---
 
@@ -93,7 +93,7 @@ Après le téléversement, l'outil affiche un aperçu de tout ce qui sera import
 - **Dons** : lots, fonds, donateurs et montants.
 - **Formulaires** : noms des formulaires et types de contenu.
 
-Au-dessus des onglets, l'outil compte les **Personnes**, **Ménages**, **Groupes**, **Dons**, **Présences** et **Formulaires** qu'il a lus, et exécute une série de vérifications. Une case verte signifie que rien n'empêche le transfert ; une case jaune liste les vérifications qui demandent votre attention (par exemple, des dons dont le donateur n'est pas dans le fichier) et le nombre de personnes qui ressemblent à des doublons possibles. Elle signale aussi les colonnes qui contiennent des données que B1 n'enregistrera pas, gardez donc votre fichier d'origine. Si le fichier contient des dons, **Sommaire des dons** affiche les totaux par devise afin que vous puissiez les comparer avec votre ancien système.
+Au-dessus des onglets, l'outil compte les **Personnes**, **Ménages**, **Groupes**, **Dons**, **Présences** et **Formulaires** qu'il a lus, et exécute une série de vérifications. Une case verte signifie que rien n'empêche le transfert ; une case jaune liste les vérifications qui demandent votre attention (par exemple, des dons dont le donateur n'est pas dans le fichier) et le nombre de personnes qui ressemblent à des doublons possibles. Un don posant problème, comme un montant manquant ou des montants de fonds qui ne correspondent pas au total du don, est désigné par son montant, sa date, son donateur, son lot et son fonds afin que vous puissiez le retrouver. Si les dons proviennent de la **Base de données B1**, corrigez-les dans B1 Admin, puis recommencez depuis la première étape. Elle signale aussi les colonnes qui contiennent des données que B1 n'enregistrera pas, gardez donc votre fichier d'origine. Si le fichier contient des dons, **Sommaire des dons** affiche les totaux par devise afin que vous puissiez les comparer avec votre ancien système.
 
 Ouvrez **Vérifier et corriger les fiches** pour corriger les problèmes sans modifier votre fichier. Les modifications ici ne concernent que ce transfert :
 
@@ -116,7 +116,7 @@ Vérifiez attentivement avant de poursuivre. Si quelque chose semble incorrect, 
 
 Sous **Données à inclure**, décochez ce que vous ne voulez pas transférer : **Personnes et ménages**, **Groupes et membres**, **Présences**, **Dons** ou **Formulaires et soumissions**. Puis, sous **Envoyer vers**, sélectionnez la destination des données :
 
-- **Base de données B1** — Importe directement dans la base de données B1 de votre église. Après avoir sélectionné cette option, l'outil vérifie vos dossiers B1 actuels et affiche **Vérifier les modifications apportées à** le nom de votre église (voir [Vérifier les correspondances avec les personnes existantes](#reviewing-matches)), puis le nombre final d'enregistrements à ajouter. Cliquez sur **Démarrer le transfert** pour confirmer.
+- **Base de données B1** — Importe directement dans une église B1, sur Hosted B1 ou sur votre propre serveur. Une fois connecté, l'outil vérifie vos dossiers B1 actuels et affiche **Vérifier les modifications apportées à** le nom de votre église (voir [Vérifier les correspondances avec les personnes existantes](#reviewing-matches)), puis le nombre final d'enregistrements à ajouter. Cliquez sur **Démarrer le transfert** pour confirmer.
 - **Sauvegarde B1** : télécharge vos données, photos comprises, dans un seul fichier `.sqlite` qui pourra être restauré plus tard. Le fichier n'est pas chiffré ; gardez-le donc privé. Voir [Exporter les données](./exporting-data.md#full-data-export-from-settings).
 - **Archive ZIP d'exportation Breeze** : convertit vos données au format Breeze.
 - **Archive ZIP Planning Center** : convertit vos données au format Planning Center.
@@ -136,7 +136,7 @@ Lorsque vous importez dans la **Base de données B1**, l'outil compare chaque pe
 **Lier toutes les correspondances uniques de nom et de coordonnées** lie chaque personne dont le nom et les coordonnées correspondent exactement à une seule personne de B1. **Tout réinitialiser** revient à **Garder les deux** pour tout le monde. Une ligne sous la liste totalise ce qui sera lié, mis à jour et ignoré, ainsi que le nombre de dons exclus. Si des personnes doivent être fusionnées, cochez **Appliquer les mises à jour de profil vérifiées. Sauvegardez B1 d'abord.** avant que **Démarrer le transfert** ne devienne disponible.
 
 :::warning
-La source et la destination ne peuvent pas être du même format. S'ils sont identiques, l'outil vous en avertit pour éviter une duplication accidentelle.
+Copier une église sur elle-même dupliquerait tout. Lorsque les données proviennent d'une église B1, l'outil vous demande de choisir un autre serveur ou une autre église comme destination.
 :::
 
 ---
@@ -147,7 +147,7 @@ L'outil traite le transfert et affiche la progression de chaque étape :
 
 - Campus, services et horaires
 - Personnes
-- Photos
+- Photos, ainsi que les images des groupes, des contacts de retrait et des formulaires
 - Notes
 - Groupes et membres de groupes
 - Dons, campagnes et engagements
@@ -174,50 +174,48 @@ Ne fermez pas votre navigateur pendant le transfert. Attendez que toutes les ét
 
 ---
 
-## Préparer une archive ZIP Breeze
+## Passer de Hosted B1 à votre propre serveur {#moving-servers}
 
-1. Dans Breeze, accédez à **Paramètres** et cliquez sur **Exporter** dans le menu de gauche.
-2. Exportez trois fichiers distincts : **Personnes**, **Étiquettes** et **Contributions**.
-3. Sélectionnez les trois fichiers, faites un clic droit et compressez-les dans un seul fichier zip.
-   - Sur Mac : sélectionnez les fichiers, faites un clic droit et choisissez **Compresser**.
-   - Sur PC : sélectionnez les fichiers, faites un clic droit, choisissez **Envoyer vers**, puis **Dossier compressé (zippé)**.
-4. Téléversez le fichier zip à l'aide de l'option **Archive ZIP Breeze** à l'étape 1.
+Vous pouvez déplacer une église de Hosted B1 vers un serveur que vous gérez, ou inversement :
 
-L'importation Breeze transfère automatiquement les personnes, les groupes (étiquettes) et les enregistrements de dons.
+1. Sous **Choisir une source de données**, cliquez sur **Base de données B1** et indiquez où se trouve l'église actuellement : **Hosted B1** ou **My own server**.
+2. Pour votre propre serveur, saisissez son **API address**, généralement l'adresse de votre site B1 suivie de `/api`, puis cliquez sur **Connect**. Le serveur doit utiliser HTTPS.
+3. Connectez-vous avec votre compte sur ce serveur, puis cliquez sur **Load this church's data**.
+4. Vérifiez l'aperçu et cliquez sur **Continue to Destination**.
+5. Cliquez de nouveau sur **Base de données B1**, choisissez l'autre serveur et connectez-vous-y. L'église doit déjà exister sur ce serveur.
+6. Vérifiez la revue, puis cliquez sur **Start Transfer**. Laissez l'onglet ouvert jusqu'à la fin du transfert.
 
----
+Les photos des personnes ainsi que les images des groupes, des contacts de retrait et des formulaires sont copiées sur le nouveau serveur. Les identifiants de connexion, les rôles, les paramètres de paiement, les cartes enregistrées, les pages du site, les messages et les plans ne sont pas transférés, et les donateurs ayant des dons récurrents doivent les configurer à nouveau.
 
-## Préparer une exportation Planning Center
-
-1. Connectez-vous à Planning Center et ouvrez le produit **People**.
-2. Dans le menu de gauche, cliquez sur **Lists** et créez une liste incluant toutes les personnes que vous souhaitez transférer. (Si vous disposez déjà d'une liste de l'ensemble de votre assemblée, utilisez-la.)
-3. Ouvrez la liste et utilisez son option **export** pour télécharger vos personnes au format **CSV**. Incluez les champs que vous souhaitez conserver : le nom, l'e-mail, le téléphone, l'adresse, la date de naissance, le genre et le statut d'adhésion sont tous transférés vers B1.
-4. Si Planning Center vous fournit plusieurs fichiers, sélectionnez-les tous, faites un clic droit et compressez-les dans un seul fichier zip.
-   - Sur Mac : sélectionnez les fichiers, faites un clic droit et choisissez **Compresser**.
-   - Sur PC : sélectionnez les fichiers, faites un clic droit, choisissez **Envoyer vers**, puis **Dossier compressé (zippé)**.
-5. Téléversez le CSV ou le zip à l'aide de l'option **Archive ZIP Planning Center** à l'étape 1.
-
-Après le téléversement, passez à l'aperçu et vérifiez que vos personnes et vos foyers sont corrects avant de lancer l'importation.
+Si vous ouvrez l'outil depuis votre propre serveur, les choix s'intitulent **This server**, **Hosted B1** et **Another server**.
 
 ---
 
-## Préparer une exportation Tithe.ly
+## Préparer les fichiers des autres plateformes {#preparing-files-from-other-platforms}
 
-1. Dans Tithe.ly, exportez vos données **Personnes** au format CSV ou Excel. Vous pouvez aussi exporter un fichier **Dons** distinct si vous souhaitez importer les enregistrements de dons.
-2. L'outil détecte automatiquement si le fichier contient des données de personnes ou de dons, en fonction des noms de colonnes.
-3. Téléversez le fichier à l'aide de l'option **CSV Tithe.ly** à l'étape 1.
+Exportez chaque type de données en CSV ou Excel, puis choisissez tous les fichiers en une seule fois à l'étape 1. Les colonnes peuvent être dans n'importe quel ordre, mais conservez la ligne d'en-tête et les colonnes d'identifiants. Pour importer des photos, ajoutez une archive zip d'images nommées d'après l'identifiant de chaque personne.
 
-:::info
-Les exports Tithe.ly peuvent être importés un fichier à la fois. Relancez le processus deux fois si vous devez importer séparément les personnes et les dons.
+| Plateforme | Quoi exporter |
+|---|---|
+| Breeze | **Personnes**, **Étiquettes**, **Contributions** et **Notes**, depuis la page d'exportation dans **Settings**. Conservez les noms de fichiers de Breeze, car les étiquettes sont reconnues grâce à eux. |
+| Planning Center | Une liste de personnes (ou toutes les personnes) en CSV, avec les colonnes **Person ID** et **Household**. Les dons en CSV, avec le **Person ID** du donateur. |
+| Tithe.ly | Les personnes, et les transactions avec les colonnes nom, e-mail, date, montant et fonds affichées. |
+| CCB / Pushpay | Les individus et le rapport **Transaction Detail**, chacun avec les identifiants de l'individu et de la famille. Depuis Pushpay Giving, exportez les **Transactions** avec les noms et e-mails des payeurs. |
+| Elvanto | Un rapport de personnes avec **Member ID** et les colonnes de famille, et le rapport **Transactions** sous **Reports > Financial**. Ses donateurs sont associés par leur nom. |
+| FellowshipOne | Rapport **P9400** pour les personnes et **G1050** pour les dons. |
+| Realm | Une requête personnalisée en **Individual List (.csv)** avec **Individual Id** et **Family Id**, et le rapport **Detailed Giving**. |
+| Servant Keeper | Les personnes et les contributions en Excel, avec **Individual ID** dans chacun et **Family ID** pour les personnes. Conservez **Account Name**, **Pay Type** et **Batch Date** pour les contributions. |
+| ACS | **Advanced Export** pour les personnes, avec **Individual ID** et **Family ID**, et le rapport **Gift Detail Listing**. |
+| ShelbyNext | **Export People to CSV** avec l'option de champs **Full**, et les dons avec **User Id**. |
+| Subsplash | **Transactions** depuis **Giving**. Les donateurs sont ajoutés à partir de ce fichier. |
+| TouchPoint | L'export Excel standard pour les personnes, avec **PeopleId** et **FamilyId**, et les détails des donateurs ou des contributions. |
+| ChurchTrac, Rock RMS, Shelby v5, Church Windows, PowerChurch et autres | Un tableur de personnes, en utilisant **CSV / Excel personnalisé**. ChurchTrac omet les noms de colonnes, ajoutez donc d'abord une ligne d'en-tête. |
+
+Les dons sont associés aux personnes par identifiant, ou par nom et e-mail lorsqu'il n'y a pas d'identifiant. Un donateur nommé qui ne figure pas dans le fichier des personnes est ajouté. Les paiements échoués, annulés et remboursés sont ignorés. L'aperçu répertorie tout ce qui a été laissé de côté.
+
+:::warning
+Ces plateformes vous permettent de choisir les colonnes à exporter et peuvent les modifier à tout moment. Comparez le nombre de personnes et le **Sommaire des dons** de l'aperçu avec votre ancien système avant de transférer.
 :::
-
----
-
-## Préparer une exportation CCB ou Pushpay
-
-1. Dans Church Community Builder ou Pushpay, exportez vos données **Personnes** au format CSV. Vous pouvez aussi exporter un fichier distinct de dons ou de contributions.
-2. L'outil détecte automatiquement si le fichier contient des données de personnes ou de dons, en fonction des noms de colonnes.
-3. Téléversez le fichier à l'aide de l'option **CSV CCB / Pushpay** à l'étape 1.
 
 ---
 

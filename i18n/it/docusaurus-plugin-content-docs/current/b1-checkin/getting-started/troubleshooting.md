@@ -75,6 +75,7 @@ La schermata di avvio indica cosa sta facendo: **Inizializzazione...**, **Contro
    - Verifica che la stampante sia accesa e sulla **stessa rete Wi-Fi** del tablet. Il chiosco stampa attraverso la rete, non tramite USB o Bluetooth.
    - Tocca **Cerca di nuovo**. Se la stampante non viene trovata, [inseriscila tramite indirizzo IP](./printer-setup.md#entering-a-printer-by-ip-address). Le stampanti che ricevono un nuovo indirizzo dal router ogni volta che si accendono smetteranno di stampare finché non vengono riselezionate, quindi assegna alla stampante un indirizzo riservato.
    - Le stampanti Brother QL stampano solo se il rotolo caricato corrisponde alla dimensione dell'etichetta, **DK-1201 (1,1" x 3,5")**. Un rotolo sbagliato fallisce senza avvisi.
+   - Se una stampante ZPL, TSPL o ESC/POS stampa righe di codice, nulla o un'etichetta di dimensione sbagliata, scegli un altro linguaggio o un'altra risoluzione. Vedi [Inserire una stampante tramite indirizzo IP](./printer-setup.md#entering-a-printer-by-ip-address).
    - Dopo aver cambiato la selezione, tocca **Salva e riavvia**.
 4. Espandi **Diagnostica** in fondo alle impostazioni della stampante per vedere il registro della stampante. Registra ogni lavoro di stampa, quante etichette sono state prodotte e ogni errore restituito dal driver della stampante. Tocca **Condividi** per inviare il registro al tuo contatto di supporto, oppure **Cancella** per ricominciare.
 

@@ -44,7 +44,7 @@ Følg veiledningen [Oppsett av online gaver](../donations/online-giving-setup.md
 2. I B1 Admin går du til **Innstillinger**, klikker **Rediger** i delen **Giving**, og setter **Leverandør** til **Stripe**
 3. Lim den publiserbare nøkkelen inn i **Offentlig nøkkel** og den hemmelige nøkkelen i **Hemmelig nøkkel**, kontroller **Valuta**, og klikk **Lagre**
 
-B1 støtter også **Kingdom Funding** og **Paystack** (for menigheter i Afrika) som gaveleverandører -- se [Oppsett av online gaver](../donations/online-giving-setup.md).
+B1 støtter også **Kingdom Funding**, **Paystack** (for menigheter i Afrika) og **PawaPay** (mobilpenger i Afrika) som gaveleverandører — se [Oppsett av online gaver](../donations/online-giving-setup.md).
 
 :::warning
 Stripe viser den hemmelige nøkkelen din bare én gang. Kopier og lagre den før du forlater Stripe-dashbordet. Hvis du mister den, må du lage en ny.

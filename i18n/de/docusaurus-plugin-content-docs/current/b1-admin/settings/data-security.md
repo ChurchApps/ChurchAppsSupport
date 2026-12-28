@@ -62,19 +62,19 @@ ChurchApps unterstützt die DSGVO-Konformität für Gemeinden mit Mitgliedern im
 
 ChurchApps stellt Werkzeuge bereit, mit denen Gemeinden auf Anfragen betroffener Personen reagieren können:
 
-- **Auskunftsrecht (Artikel 15)** — Mitglieder können eine Kopie ihrer personenbezogenen Daten anfordern, indem sie sich an ihre Gemeinde wenden. Administratoren können die Daten jeder Person über **Daten exportieren** im Datensatz der Person oder im Bereich **Datenverwaltung** des Bearbeitungsformulars der Person in B1.church Admin exportieren.
-- **Recht auf Löschung (Artikel 17)** — Mitglieder können die Löschung ihres Kontos selbst über ihre Profilseite beantragen (siehe [Anfragen zur Kontolöschung prüfen](../profile/account-deletion.md)) oder sich direkt an ihre Gemeinde wenden. Administratoren können die Daten einer Person außerdem im Bereich **Datenverwaltung** auf der Detailseite der Person über alle Module hinweg anonymisieren. Bei der Anonymisierung werden persönliche Angaben durch allgemeine Werte ersetzt, während zusammengefasste Datensätze (Spendensummen, Anwesenheitszahlen) erhalten bleiben, die für die Finanzberichterstattung der Gemeinde nötig sind.
+- **Recht auf Auskunft (Artikel 15)** — Mitglieder können eine Kopie ihrer personenbezogenen Daten anfordern, indem sie sich an ihre Gemeinde wenden. Domain Admins können die Daten jeder Person über **Daten exportieren** im Datensatz der Person oder im Bereich **Datenverwaltung** des Bearbeitungsformulars der Person in B1.church Admin exportieren.
+- **Recht auf Löschung (Artikel 17)** — Mitglieder können die Löschung ihres Kontos selbst über ihre Profilseite beantragen (siehe [Anfragen zur Kontolöschung prüfen](../profile/account-deletion.md)) oder sich direkt an ihre Gemeinde wenden. Domain Admins können die Daten einer Person außerdem im Bereich **Datenverwaltung** auf der Detailseite der Person über alle Module hinweg anonymisieren. Bei der Anonymisierung werden persönliche Angaben durch allgemeine Werte ersetzt, während zusammengefasste Datensätze (Spendensummen, Anwesenheitszahlen) erhalten bleiben, die für die Finanzberichterstattung der Gemeinde nötig sind.
 - **Recht auf Einschränkung der Verarbeitung (Artikel 18)** — Mitglieder können die Einschränkung der Verarbeitung beantragen, indem sie sich an ihre Gemeinde wenden, auch um sich von Mitteilungen abzumelden.
-- **Recht auf Datenübertragbarkeit (Artikel 20)** — Administratoren können personenbezogene Daten im Namen von Mitgliedern, die dies verlangen, in einem strukturierten, maschinenlesbaren JSON-Format exportieren.
+- **Recht auf Datenübertragbarkeit (Artikel 20)** — Domain Admins können personenbezogene Daten im Namen von Mitgliedern, die dies verlangen, in einem strukturierten, maschinenlesbaren JSON-Format exportieren.
 
 ### Verwendung der Werkzeuge zur Datenverwaltung {#using-the-data-management-tools}
 
-So greifen Sie für eine einzelne Person auf die DSGVO-Werkzeuge zu:
+Nur **Domain Admins** können diese Werkzeuge nutzen. So greifen Sie für eine einzelne Person auf die DSGVO-Werkzeuge zu:
 
 1. Gehen Sie in B1 Admin zu **Personen** und öffnen Sie den Datensatz der Person.
 2. Klicken Sie auf **Bearbeiten**, um in den Bearbeitungsmodus zu wechseln.
 3. Scrollen Sie zum Abschnitt **Datenverwaltung** (standardmäßig eingeklappt) und klappen Sie ihn auf.
-4. Verwenden Sie **Daten exportieren**, um eine JSON-Datei mit allen für diese Person gespeicherten Daten herunterzuladen. (Derselbe Link **Daten exportieren** steht auch unter den Aktionen neben dem Namen der Person, ohne dass Sie das Bearbeitungsformular öffnen müssen.)
+4. Verwenden Sie **Daten exportieren**, um eine JSON-Datei mit den für diese Person gespeicherten Daten herunterzuladen. Private Nachrichten sind nicht enthalten. (Derselbe Link **Daten exportieren** steht auch unter den Aktionen neben dem Namen der Person, ohne dass Sie das Bearbeitungsformular öffnen müssen.)
 5. Verwenden Sie **Anonymisieren**, um persönliche Angaben durch allgemeine Werte zu ersetzen. Sie werden aufgefordert, zur Bestätigung `ANONYMIZE` einzugeben – diese Aktion kann nicht rückgängig gemacht werden.
 
 :::warning

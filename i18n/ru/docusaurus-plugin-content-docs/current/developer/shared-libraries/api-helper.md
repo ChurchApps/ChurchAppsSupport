@@ -7,7 +7,7 @@ description: "Справочник по @churchapps/apihelper для Express API
 
 <div class="article-intro">
 
-Пакет `@churchapps/apihelper` предоставляет серверные утилиты для всех Express.js API ChurchApps. В него входят базовый класс контроллера, аутентификация JWT, утилиты для баз данных и интеграции с AWS, которые нужны каждому проекту API.
+Пакет `@churchapps/apihelper` предоставляет серверные утилиты для Express.js API ChurchApps. В него входят базовый класс контроллера, аутентификация JWT, утилиты для баз данных и интеграции с AWS.
 
 </div>
 
@@ -24,11 +24,12 @@ description: "Справочник по @churchapps/apihelper для Express API
 
 - **CustomBaseController** — базовый класс для контроллеров API, построенный на `inversify-express-utils`
 - **Auth** — аутентификация JWT через `CustomAuthProvider`, `AuthenticatedUser` и `Principal`
-- **Утилиты для баз данных** — `DB.query` / `DB.queryOne` и класс `Pool` для управления подключениями MySQL, а также `MySqlHelper` и `DBCreator` для настройки схемы. Api и LessonsApi хранят данные в SQLite и больше их не используют
+- **Утилиты для баз данных** — `DB.query` / `DB.queryOne` и класс `Pool` для управления подключениями MySQL, а также `MySqlHelper` и `DBCreator` для настройки схемы. Api хранит данные в SQLite и не использует их. Начиная с 2.0.0, `mysql2` является необязательной peer-зависимостью: приложение, которое использует `Pool`, `DB` или `DBCreator`, должно добавить `mysql2` в свои зависимости, иначе `Pool.initPool()` выдаёт ошибку, которая об этом сообщает
 - **Интеграции с AWS** — `AwsHelper` для хранения файлов в S3 и чтения из SSM Parameter Store
 - **Email** — `EmailHelper`, поддерживающий транспорты SES и SMTP
 - **Загрузка конфигурации** — `EnvironmentBase` читает строки подключения и секреты из переменных окружения или Parameter Store
-- **Прочее** — `EncryptionHelper`, `FileStorageHelper`, `LoggingHelper`, `BasePermissions`, `SlugHelper`
+- **Логирование** — `LoggingHelper` пишет одну строку JSON на сообщение в stdout. В Lambda строки попадают в собственную группу логов CloudWatch функции; до 2.0.0 они шли в отдельную группу `<appName>_<appEnv>`
+- **Прочее** — `EncryptionHelper`, `FileStorageHelper`, `BasePermissions`, `SlugHelper`
 
 ## Настройка для локальной разработки
 
@@ -61,7 +62,7 @@ description: "Справочник по @churchapps/apihelper для Express API
 Выпуски проходят через changesets: при каждом изменении выполняйте `yarn changeset` в корне рабочей области, а когда всё готово к выпуску, — `yarn publish-all`. Полный процесс описан в [обзоре общих библиотек](./index.md#releasing-with-changesets).
 
 :::info
-Этот пакет является зависимостью каждого API ChurchApps — основного Api, AskApi и LessonsApi. Перед публикацией проверяйте изменения на API локально.
+Основной Api и AskApi зависят от этого пакета (AskApi всё ещё использует более старую версию 0.x). LessonsApi больше его не использует и хранит собственные небольшие вспомогательные функции в `src/shared/` и `src/http/`. Перед публикацией проверяйте изменения на основном Api локально.
 :::
 
 ## Связанные статьи

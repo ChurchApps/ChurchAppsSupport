@@ -15,12 +15,12 @@ Ang shared code ng ChurchApps ay nilalathala sa npm sa ilalim ng scope na `@chur
 
 | Package | Paglalarawan | Ginagamit Ng | 
 |---------|-------------|--------------|
-| [`@churchapps/helpers`](./helpers.md) | Pundasyong layer: mga helper function na walang framework at ang mga shared TypeScript interface na bumubuo ng cross-app data contract | Lahat ng project |
-| [`@churchapps/apihelper`](./api-helper.md) | Mga utility ng server-side Express: auth, base controller, database access, mga integrasyon ng AWS at email | Lahat ng API |
+| [`@churchapps/helpers`](./helpers.md) | Pundasyong layer: mga helper function na walang framework at ang mga shared TypeScript interface na bumubuo ng cross-app data contract | Lahat ng proyekto maliban sa LessonsApi |
+| [`@churchapps/apihelper`](./api-helper.md) | Mga utility ng server-side Express: auth, base controller, database access, mga integrasyon ng AWS at email | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | Mga shared React component at feature module (login, donasyon, form, markdown, website) | Lahat ng web app |
 | `@churchapps/content-providers` | Abstraksyon sa mga third-party content provider (Lessons.church, Planning Center, Dropbox, at iba pa) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | Toolkit para sa paggawa ng integrasyon ng B1.church: webhook verification, typed REST client, OAuth helper | Mga external na developer ng integrasyon |
-| `@churchapps/texting` | Abstraksyon ng SMS provider (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | Abstraksyon ng texting provider (Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 Mahigpit na pababa ang direksyon ng dependency: ang mga app ay nakadepende sa `apihelper` at `apphelper`, na nagdedeklara ng `@churchapps/helpers` bilang **peer dependency** para iisang kopya lamang nito ang nare-resolve ng bawat app.
 

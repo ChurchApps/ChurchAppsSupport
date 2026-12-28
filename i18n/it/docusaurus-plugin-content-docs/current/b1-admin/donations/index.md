@@ -49,7 +49,7 @@ Al di fuori della sezione Donazioni, ogni scheda persona in **Persone** ha una s
 
 ## Donazioni online
 
-B1 Admin si integra con **Stripe**, **Kingdom Funding** e **Paystack** per accettare donazioni online. Una volta configurato, i membri possono donare tramite il tuo sito B1.church e le donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare, e il [Riferimento delle impostazioni di donazione](giving-settings.md) per sapere cosa contiene ogni campo sotto **Impostazioni > Donazioni**.
+B1 Admin si integra con **Stripe**, **Kingdom Funding**, **Paystack** e **PawaPay** (denaro mobile) per accettare donazioni online. Una volta configurato, i membri possono donare tramite il tuo sito B1.church e quelle donazioni compaiono automaticamente nei tuoi registri. Vedi [Configurazione delle donazioni online](online-giving-setup.md) per iniziare, e il [Riferimento delle impostazioni di donazione](giving-settings.md) per sapere cosa contiene ogni campo sotto **Impostazioni > Donazioni**.
 
 ## Chi può vedere cosa {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Se non conosci ancora le donazioni in B1 Admin, inizia [configurando i fondi](fu
 - [Gestire i fondi](funds.md) -- imposta e gestisci le categorie di donazione
 - [Campagne e promesse](campaigns.md) -- tieni traccia di un obiettivo di raccolta fondi e delle promesse dei membri
 - [Dichiarazioni di donazione](giving-statements.md) -- genera le dichiarazioni fiscali per i donatori
-- [Configurazione delle donazioni online](online-giving-setup.md) -- collega Stripe, Kingdom Funding o Paystack
+- [Configurazione delle donazioni online](online-giving-setup.md) -- collega Stripe, Kingdom Funding, Paystack o PawaPay
 - [Riferimento delle impostazioni di donazione](giving-settings.md) -- ogni campo sotto Impostazioni > Donazioni
 - [Donazioni non riuscite](failed-gifts.md) -- riprova gli addebiti ricorrenti rifiutati e fai follow-up con i donatori
 - [Supporto multi-valuta](multi-currency.md) -- donazioni e totali in più di una valuta

@@ -62,19 +62,19 @@ Sinusuportahan ng ChurchApps ang GDPR compliance para sa mga simbahang may miyem
 
 Nagbibigay ang ChurchApps ng mga tool para matulungan ang mga simbahang tumugon sa mga data subject request:
 
-- **Karapatan sa Access (Article 15)** -- Maaaring humiling ng kopya ng kanilang personal na datos ang mga miyembro sa pamamagitan ng pakikipag-ugnayan sa kanilang simbahan. Maaaring i-export ng mga administrator ang datos ng sinumang tao gamit ang **Export Data** sa talaan ng tao, o mula sa seksyong **Data Management** ng edit form ng tao, sa B1.church Admin.
-- **Karapatang Burahin (Article 17)** -- Maaaring humiling ang mga miyembro ng pagbura ng account mismo mula sa kanilang Profile page (tingnan ang [Reviewing Account Deletion Requests](../profile/account-deletion.md)), o sa direktang pakikipag-ugnayan sa kanilang simbahan. Maaari ring i-anonymize ng mga administrator ang datos ng isang tao sa lahat ng module mula sa seksyong **Data Management** sa detail page ng tao. Pinapalitan ng anonymization ang personal na impormasyon ng generic na halaga habang pinananatili ang mga pinagsamang talaan (kabuuan ng donasyon, bilang ng attendance) na kailangan para sa financial reporting ng simbahan.
+- **Karapatan sa Access (Article 15)** — Maaaring humiling ng kopya ng kanilang personal na datos ang mga miyembro sa pamamagitan ng pakikipag-ugnayan sa kanilang simbahan. Maaaring i-export ng mga Domain Admins ang datos ng sinumang tao gamit ang **Export Data** sa talaan ng tao, o mula sa seksyong **Data Management** ng edit form ng tao, sa B1.church Admin.
+- **Karapatang Burahin (Article 17)** — Maaaring humiling ang mga miyembro ng pagbura ng account mismo mula sa kanilang Profile page (tingnan ang [Reviewing Account Deletion Requests](../profile/account-deletion.md)), o sa direktang pakikipag-ugnayan sa kanilang simbahan. Maaari ring i-anonymize ng mga Domain Admins ang datos ng isang tao sa lahat ng module mula sa seksyong **Data Management** sa detail page ng tao. Pinapalitan ng anonymization ang personal na impormasyon ng generic na halaga habang pinananatili ang mga pinagsamang talaan (kabuuan ng donasyon, bilang ng attendance) na kailangan para sa financial reporting ng simbahan.
 - **Karapatan sa Restriction (Article 18)** -- Maaaring humiling ang mga miyembro ng paghihigpit sa processing sa pamamagitan ng pakikipag-ugnayan sa kanilang simbahan, kabilang ang pag-opt out sa mga komunikasyon.
-- **Karapatan sa Data Portability (Article 20)** -- Maaaring i-export ng mga administrator ang personal na datos sa structured at machine-readable na JSON format para sa mga miyembrong humihiling nito.
+- **Karapatan sa Data Portability (Article 20)** — Maaaring i-export ng mga Domain Admins ang personal na datos sa structured at machine-readable na JSON format para sa mga miyembrong humihiling nito.
 
 ### Paggamit ng mga Data Management Tool {#using-the-data-management-tools}
 
-Para ma-access ang mga GDPR data tool para sa isang indibidwal:
+Tanging ang mga **Domain Admins** lamang ang makakagamit ng mga tool na ito. Para ma-access ang mga ito para sa isang indibidwal:
 
 1. Pumunta sa **People** sa B1 Admin at buksan ang talaan ng tao.
 2. I-click ang **Edit** para pumasok sa edit mode.
 3. Mag-scroll pababa sa seksyong **Data Management** (nakatiklop bilang default) at i-click para palawakin ito.
-4. Gamitin ang **Export Data** para i-download ang JSON file ng lahat ng datos na nakaimbak para sa taong iyon. (Ang parehong link na **Export Data** ay nasa mga aksyon sa ilalim ng pangalan ng tao, nang hindi binubuksan ang edit form.)
+4. Gamitin ang **Export Data** para i-download ang JSON file ng datos na nakaimbak para sa taong iyon. Hindi kasama ang mga pribadong mensahe. (Ang parehong link na **Export Data** ay nasa mga aksyon sa ilalim ng pangalan ng tao, nang hindi binubuksan ang edit form.)
 5. Gamitin ang **Anonymize** para palitan ang personal na impormasyon ng generic na halaga. Hihilingin sa iyong i-type ang `ANONYMIZE` para kumpirmahin -- hindi na maibabalik ang aksyong ito.
 
 :::warning

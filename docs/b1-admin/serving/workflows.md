@@ -316,6 +316,8 @@ A **Donation · Created** trigger starts for a gift that has a donor and a compl
 
 Under **Only if**, add conditions so only matching records start a card. Each condition row is a **Field**, an **Operator**, and a **Value**: text fields offer *is*, *is not*, *contains*, *is one of*, and *is not one of*; numbers offer *is*, *is not*, *greater than*, *less than*, *at least*, and *at most*; and choice fields such as Fund, Group, or Membership Status offer *is*, *is not*, *is one of*, and *is not one of* with a dropdown of your church's values. Choose **Match ALL conditions** or **Match ANY condition** to decide how several rows combine. With no rows the trigger *"Runs for every matching event."*
 
+Adding a **Donation** or **Recurring gift** trigger, or pointing one at another workflow, also needs permission to view donations, because each card shows who gave.
+
 ### Schedule triggers {#schedule-triggers}
 
 Run on a recurring basis -- choose **Daily**, **Weekly**, **Monthly**, or **Yearly** under **Repeats** -- against a set of conditions. Use these for time-based outreach such as *everyone whose birthday is today* (Birth Date · Day of Month = **Today**, with the month matched to **Current Month**) or a *monthly* check-in. Even without **Only once per person**, a schedule trigger won't add the same person again within one repeat period (a day, week, month, or year, matching how often it runs).

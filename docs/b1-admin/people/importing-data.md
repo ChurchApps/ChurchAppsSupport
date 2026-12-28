@@ -93,7 +93,7 @@ After uploading, the tool displays a preview of everything that will be imported
 - **Donations** — Batches, funds, donors, and amounts.
 - **Forms** — Form names and content types.
 
-Above the tabs, the tool counts the **People**, **Households**, **Groups**, **Gifts**, **Attendance**, and **Forms** it read, and runs a set of checks. A green box means nothing is blocking the transfer; a yellow box lists the checks that need attention (for example, gifts whose donor isn't in the file) and how many people look like possible duplicates of each other. It also names any columns that hold data B1 will not save, so keep your original file. If the file has gifts, **Giving summary** shows the totals by currency so you can compare them with your old system.
+Above the tabs, the tool counts the **People**, **Households**, **Groups**, **Gifts**, **Attendance**, and **Forms** it read, and runs a set of checks. A green box means nothing is blocking the transfer; a yellow box lists the checks that need attention (for example, gifts whose donor isn't in the file) and how many people look like possible duplicates of each other. A gift with a problem, such as a missing amount or fund amounts that don't add up to the gift total, is named by its amount, date, donor, batch, and fund so you can find it. If the gifts came from the **B1 Database**, correct them in B1 Admin and then start again from the first step. It also names any columns that hold data B1 will not save, so keep your original file. If the file has gifts, **Giving summary** shows the totals by currency so you can compare them with your old system.
 
 Open **Review and repair records** to fix problems without editing your file. Changes here affect this transfer only:
 

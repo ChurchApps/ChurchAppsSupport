@@ -32,7 +32,7 @@ Ang pagtatala ng donasyon sa B1 Admin ay ginagawa sa pamamagitan ng sistema ng B
 ## Pagpasok ng Indibidwal na Donasyon {#entering-individual-donations}
 
 1. Sa batch detail page, lalabas ang donation entry panel sa tabi ng listahan ng donasyon. Sa ilalim ng **Select Person or Anonymous**, i-type ang pangalan ng donor sa search field para mahanap sila, o i-click ang **Anonymous**. (Ang pag-click sa **Add Donation** sa itaas ng pahina ay dadalhin ka sa panel na ito.)
-2. Pagkatapos pumili ng tao, ipinapakita ng entry form ang mga field para sa **Date** (nagsisimula sa petsa ng batch), **Method** (Check, Cash, Card, o In-Kind), **Fund** (lumalabas kapag higit sa isang fund ang iyong simbahan), **Memo (prints on statement)**, **Notes (internal)**, **Amount**, at **Check #** (o **Last 4 digits** para sa card na handog, o **Item** para ilarawan ang in-kind na handog; walang detail field ang cash na handog). I-click ang **Change** sa tabi ng pangalan ng donor para pumili ng iba.
+2. Pagkatapos pumili ng tao, ipinapakita ng entry form ang mga field para sa **Date** (nagsisimula sa petsa ng batch), **Method** (Check, Cash, Card, Mobile Money, o In-Kind), **Fund** (lumalabas kapag higit sa isang fund ang iyong simbahan), **Memo (prints on statement)**, **Notes (internal)**, **Amount**, at **Check #** (o **Last 4 digits** para sa card na handog, o **Item** para ilarawan ang in-kind na handog; walang detail field ang cash na handog). I-click ang **Change** sa tabi ng pangalan ng donor para pumili ng iba.
 3. Punan ang mga detalye at i-click ang **Add Donation** (o pindutin ang Enter). Kung walang laman o zero ang halaga, hihilingin ng form na maglagay ng halagang mas malaki sa zero bago mag-save. Ang tanging eksepsiyon ay ang [in-kind gift](#in-kind-gifts), na maaaring i-save nang walang halaga.
 4. Idinadagdag ang donasyon sa listahan ng donasyon, at nire-reset ang form para makapaglagay ka ng susunod. Nananatili ang petsa, method, fund, memo, at notes gaya ng itinakda mo, kaya ang sunud-sunod na magkakatulad na tseke ay kailangan lamang ng donor, halaga, at numero ng tseke.
 
@@ -78,7 +78,7 @@ Kung nasa spreadsheet na ang iyong mga donasyon -- halimbawa, export mula sa iba
    - **Amount** (kinakailangan; gumagana rin ang `Total`) -- Hindi pinapansin ang mga simbolo ng currency at kuwit, kaya ayos lang ang `$1,250.00`. Dapat mas malaki sa zero ang halaga, kasama ang mga in-kind na handog.
    - **Date** -- Gumamit ng format gaya ng `2026-10-25` o `10/25/2026`. Kung blangko, gagamitin ang petsa ng batch.
    - **Fund** -- Ang pangalan ng fund, itinutugma nang hindi isinasaalang-alang ang malaki o maliit na letra. Kung blangko, gagamitin ang una mong fund.
-   - **Method** -- **Check**, **Cash**, **Card**, o **In-Kind**. Kung blangko, gagamitin ang **Check**.
+   - **Method** -- **Check**, **Cash**, **Card**, **Mobile Money**, o **In-Kind**. Kung blangko, gagamitin ang **Check**.
    - **Check Number** -- Ang numero ng tseke (o ibang detalye ng bayad).
    - **Notes**
    - **Email**, **Name**, o **First Name** at **Last Name** -- Ginagamit para itugma ang donor sa isang tao sa iyong database. Ang pangalang nakasulat na "Smith, John" ay binabasang "John Smith".
@@ -97,7 +97,7 @@ Pagkatapos mag-import, gamitin ang **Edit** sa sinumang anonymous na donasyon pa
 Para magtala ng iisang handog nang hindi binubuksan ang batch, buksan ang record ng donor sa **People** at i-click ang **Log a gift** (sa giving summary, o sa giving view ng tao).
 
 1. Itakda ang **Date** at **Amount**. (Maaaring i-save nang walang halaga ang [in-kind gift](#in-kind-gifts).)
-2. Piliin ang **Fund** at **Method** (Check, Cash, Card, o In-Kind), at ilagay ang **Check #**, **Last 4 digits**, o **Item** (para sa in-kind na handog) kung kailangan.
+2. Piliin ang **Fund** at **Method** (Check, Cash, Card, Mobile Money, o In-Kind), at ilagay ang **Check #**, **Last 4 digits**, o **Item** (para sa in-kind na handog) kung kailangan.
 3. Opsyonal na magdagdag ng **Notes**, pagkatapos i-click ang **Save**.
 
 Naka-save ang handog sa batch para sa petsang iyon. Kung wala pang batch para sa petsang iyon, awtomatiko itong gagawin para sa iyo, at papangalanan ayon sa petsa.
@@ -116,7 +116,7 @@ Karaniwan ang paghahati ng donasyon sa maraming fund kapag isang tseke ang isinu
 
 ## Pag-edit o Pag-alis ng Donasyon {#editing-or-removing-donations}
 
-Para i-edit ang donasyon, i-click ang button na **Edit** sa row nito sa batch. Maaari mong palitan ang petsa, halaga, fund, paraan ng bayad (Check, Cash, Card, o In-Kind), o ibang detalye, kabilang ang **Memo** at **Notes**. Para sa in-kind na handog, lalagyan ng label ng editor ang detail field ng **Item** para mailarawan mo kung ano ang ibinigay. I-click ang **Save** kapag tapos ka na.
+Para i-edit ang donasyon, i-click ang button na **Edit** sa row nito sa batch. Maaari mong palitan ang petsa, halaga, fund, paraan ng bayad (Check, Cash, Card, Mobile Money, o In-Kind), o ibang detalye, kabilang ang **Memo** at **Notes**. Para sa in-kind na handog, lalagyan ng label ng editor ang detail field ng **Item** para mailarawan mo kung ano ang ibinigay. I-click ang **Save** kapag tapos ka na.
 
 :::tip
 Awtomatikong nag-a-update ang linya sa ilalim ng pangalan ng batch sa itaas ng pahina para ipakita ang petsa ng batch, bilang ng handog, at pinagsamang halaga habang nagdadagdag o nag-e-edit ka ng entry. Gamitin ito para mag-reconcile sa iyong deposit slip.
@@ -157,6 +157,8 @@ Ibinabalik ng button na **Refund** ang lahat ng natitira sa handog -- walang par
 Lumalabas lamang ang **Refund** button sa mga may **Edit Donations**, at para lamang sa mga donasyong binayaran online (may gateway transaction) at nasa **Complete** status pa rin. Ang mga manu-manong inilagay na donasyon (cash, check) ay walang gateway transaction na ire-refund -- i-edit o burahin na lamang ang mga iyon.
 :::
 
+Maaaring mas matagal ang refund ng mobile money sa pamamagitan ng **PawaPay** kaysa sa card refund. Kung nasa daan pa ang pera, sasabihin ito ng B1 at magiging **Refunded** ang handog kapag nakumpirma ito ng PawaPay.
+
 ### Mga Refund na Ginawa sa Dashboard ng Iyong Provider {#refunds-in-provider-dashboard}
 
 Kapag nag-refund ka ng handog sa dashboard ng **Stripe**, **PayPal**, o **Paystack**, ina-update ng B1 ang handog para sa iyo:
@@ -168,6 +170,8 @@ Kapag nag-refund ka ng handog sa dashboard ng **Stripe**, **PayPal**, o **Paysta
 **PayPal:** kung ikinonekta ng iyong simbahan ang PayPal bago ang Disyembre 2026, buksan ang iyong [giving settings](online-giving-setup.md) at i-click ang **Save** nang isang beses para magsimulang ipaalam ng PayPal sa B1 ang tungkol sa mga refund.
 
 **Kingdom Funding:** naipapaalam lamang sa B1 kapag na-void ang bayad bago ito ma-settle, at kapag naka-on ang `transaction.void.success` event sa iyong merchant portal. Ilagay nang manwal ang refund na ginawa pagkatapos ng settlement, sa pag-edit ng handog.
+
+**PawaPay:** Ang mga refund lamang na sinimulan mo sa B1 Admin ang alam ng B1. Kung nire-refund mo ang isang handog sa PawaPay dashboard, i-edit nang manwal ang handog sa B1.
 :::
 
 ## Pag-print ng Resibo para sa Isang Handog {#printing-a-receipt-for-one-gift}

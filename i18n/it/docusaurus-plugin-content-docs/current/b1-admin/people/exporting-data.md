@@ -33,6 +33,7 @@ Il file ha anche una colonna per ciascun [campo personalizzato](../settings/cust
 - I testi e i numeri compaiono come sono stati inseriti, le date in formato breve, i campi Sì/No come *Sì* o *No*, e i campi a scelta multipla con l'etichetta dell'opzione.
 - La cella è vuota per chi non ha un valore, e un campo che nessuno ha compilato ottiene comunque la sua colonna.
 - Un campo personalizzato con lo stesso nome di una colonna standard riceve " (personalizzato)" nell'intestazione. Ad esempio, un campo personalizzato chiamato *Classe* viene esportato come *Classe (personalizzato)*.
+- Un valore che inizia con `=` o `@`, oppure con `+` o `-` quando non è un numero, riceve un apice singolo (`'`) davanti, così Excel e Google Sheets lo mostrano come testo invece di eseguirlo come formula. I numeri di telefono come *+1 555 0100* non vengono modificati. Gli altri pulsanti **Esporta** di B1 Admin fanno lo stesso.
 - Se B1 non riesce a caricare i valori di un campo, quella colonna viene omessa e compare il messaggio *Alcuni campi personalizzati non sono stati caricati e sono stati omessi dall'esportazione.*
 
 :::tip
@@ -45,7 +46,7 @@ Per un'esportazione completa di tutti i dati di B1 (non solo delle persone), usa
 
 1. Nel menu Jump, scegli **Impostazioni > Impostazioni**.
 2. Clicca sul link **Importa/Esporta** sotto il nome della tua chiesa, in cima al menu delle impostazioni a sinistra.
-3. Nel campo **Scegli un'origine dati**, fai clic sulla scheda **Database B1**.
+3. Nella sezione **Scegli un'origine dati**, fai clic sulla scheda **Database B1**. Scegli **Hosted B1** o il tuo server, accedi se richiesto, e fai clic su **Carica i dati di questa chiesa**.
 4. Controlla l'anteprima dei dati e clicca su **Continua verso la destinazione**.
 5. In **Dati da includere**, lascia spuntate tutte le caselle per un backup completo.
 6. In **Invia a**, fai clic su **Backup B1**, poi fai clic su **Avvia esportazione**.
@@ -62,6 +63,7 @@ Il file di backup non è cifrato. Contiene recapiti, registrazioni delle donazio
 - note sulle persone
 - sedi, culti e orari dei culti
 - gruppi e membri dei gruppi
+- immagini per gruppi, contatti di ritiro e moduli
 - fondi e donazioni, incluse le offerte ripartite su più fondi
 - campagne e impegni di donazione
 - donazioni ricorrenti, solo come registro
@@ -72,7 +74,7 @@ Il file di backup non è cifrato. Contiene recapiti, registrazioni delle donazio
 
 Non contiene accessi, ruoli, metodi di pagamento salvati, impostazioni della chiesa e dei pagamenti, messaggi, piani e turni di servizio, compiti, calendari, pagine del sito web, file caricati, gruppi e moduli archiviati, né liste private create da altre persone.
 
-**Il backup contiene solo ciò che hai il permesso di vedere.** Se il tuo ruolo non copre qualcosa, B1 Transfer lo elenca sotto **Escluso** prima dell'esportazione, e di nuovo quando il file viene aperto. Per un backup completo, fallo fare a qualcuno con pieno accesso. Una foto che non può essere scaricata viene saltata e annotata nel file.
+**Il backup contiene solo ciò che hai il permesso di vedere.** Se il tuo ruolo non copre qualcosa, B1 Transfer lo elenca sotto **Escluso** prima dell'esportazione, e di nuovo quando il file viene aperto. Per un backup completo, fallo fare a qualcuno con pieno accesso. Una foto o un'immagine che non può essere scaricata viene saltata e annotata nel file.
 
 ### Ripristinare un backup {#restoring-a-backup}
 
@@ -87,7 +89,7 @@ Le esportazioni fatte prima del 23 dicembre 2026 erano file zip di CSV. Puoi anc
 
 ### Ottenere fogli di calcolo invece {#getting-spreadsheets-instead}
 
-Il backup è un file di database, quindi Excel e Google Sheets non possono aprirlo. Per file che puoi aprire in un foglio di calcolo, scegli **Zip di esportazione Breeze** (persone, eventi e donazioni), **Esportazione Tithe.ly** (persone, gruppi e donazioni) oppure **Esportazione CCB / Pushpay** (persone e donazioni) in **Invia a**. Se ti servono solo le persone, [esporta dalla pagina Persone](#exporting-from-the-people-page).
+Il backup è un file di database, quindi Excel e Google Sheets non possono aprirlo. Per file che puoi aprire in un foglio di calcolo, scegli **Zip di esportazione Breeze** (persone, tag e donazioni), **Esportazione Tithe.ly** (persone, gruppi e donazioni), oppure **Esportazione CCB / Pushpay** (persone e donazioni) in **Invia a**. Se ti servono solo le persone, [esporta dalla pagina Persone](#exporting-from-the-people-page).
 
 ## Esportare il record di una persona {#exporting-one-persons-record}
 
@@ -103,9 +105,9 @@ Il profilo di una persona ha due azioni di esportazione nella riga di link sotto
 
 Il download prende il nome dalla persona (ad esempio `Jane_Smith_details.csv`). Inizia con una sezione **Persona** -- nome visualizzato, nome, secondo nome, cognome e soprannome, email, note per il cartellino, numero donatore, stato di appartenenza, genere, stato civile, data di nascita, anniversario, indirizzo, telefono di casa, lavoro e cellulare (con interni), e se la persona è nascosta nella rubrica dei membri -- seguita da una sezione per ogni modulo, con una riga per ogni domanda e la sua risposta. Le domande di intestazione e di pagamento sono omesse. Le risposte Sì/No riportano *Sì* o *No*, e le date sono scritte in formato breve.
 
-### Esporta dati (tutto ciò che B1 conserva, in JSON)
+### Esporta dati (ciò che B1 conserva, in JSON) {#export-data-what-b1-holds-as-json}
 
-**Esporta dati** scarica un unico file JSON con tutti i dati conservati in B1 per la persona: il suo record, il nucleo familiare, le appartenenze ai gruppi, le presenze, le donazioni, le note, i documenti e gli invii dei moduli. È pensato per le richieste di accesso ai dati degli interessati secondo il GDPR e per consegnare a un membro una copia completa dei suoi dati. Compare per lo staff che può modificare le persone, e lo stesso pulsante **Esporta dati** è anche nella sezione **Gestione dati** del modulo di modifica della persona. Il file si chiama `person-data-<id>.json`. Vedi [Usare gli strumenti di gestione dei dati](../settings/data-security.md#using-the-data-management-tools).
+**Esporta dati** scarica un unico file JSON con i dati conservati in B1 per la persona: il suo record, il nucleo familiare, le appartenenze ai gruppi, le presenze, le offerte, le note, i documenti e gli invii dei moduli. È pensato per le richieste di accesso ai dati degli interessati secondo il GDPR e per consegnare a un membro una copia completa dei suoi dati. I messaggi privati vengono esclusi, perché solo le persone in una conversazione possono leggerli. Compare solo per i **Domain Admins**, e lo stesso pulsante **Esporta dati** è anche nella sezione **Gestione dati** del modulo di modifica della persona. Il file si chiama `person-data-<id>.json`. Vedi [Usare gli strumenti di gestione dei dati](../settings/data-security.md#using-the-data-management-tools).
 
 :::tip
 Usa **Esporta** quando un responsabile di ministero ha bisogno delle risposte di iscrizione o di accoglienza di una persona in un foglio di calcolo. Usa **Esporta dati** quando è la persona stessa a chiedere i suoi dati.

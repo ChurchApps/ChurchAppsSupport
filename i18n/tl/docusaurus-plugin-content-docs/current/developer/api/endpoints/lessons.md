@@ -358,8 +358,8 @@ Base path: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Kunin ang isa sa mga variant ng simbahan ayon sa ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Ang mga variant ng simbahan para sa bawat resource sa isang content item, nakaayos ayon sa `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Ang mga variant ng simbahan para sa isang resource, nakaayos ayon sa `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Nagsisimula ng WEBM transcode para sa bawat resource, sa anumang simbahan, na may MP4 na variant at wala pang `WEBM` na variant. Nagbabalik ng `{}` |
-| POST | `/` | JWT | Lessons.Edit | Gumawa o mag-update ng mga variant (batch). Bawat item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 kung ang `resourceId` ay hindi sa simbahan. Minamarkahan ang bundle para i-zip at nagsisimula ng WEBM transcode kapag may MP4 ang resource at walang `WEBM` na variant |
+| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Walang ginagawa ngayon: winakasan ng AWS ang transcoding service na ginamit nito noong Nobyembre 13, 2025, kaya walang bagong kopyang WEBM na nalilikha at ang mga video ay pina-play mula sa MP4 nila. Nagbabalik ng `{}` |
+| POST | `/` | JWT | Lessons.Edit | Gumawa o mag-update ng mga variant (batch). Bawat item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 kung ang `resourceId` ay hindi sa simbahan. Minamarkahan ang bundle para i-zip |
 | DELETE | `/:id` | JWT | Lessons.Edit | Burahin ang variant at ang naimbak nitong file, at markahan ang bundle para i-zip. Nagbabalik ng `{}` |
 
 ## Assets

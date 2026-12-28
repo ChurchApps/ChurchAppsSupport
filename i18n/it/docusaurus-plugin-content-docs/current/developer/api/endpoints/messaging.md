@@ -21,17 +21,21 @@ Percorso base: `/messaging/conversations`
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | Carica le conversazioni per ID separati da virgola, con primo e ultimo messaggio |
 | GET | `/messages/:contentType/:contentId` | JWT | — | Carica le conversazioni di un contenuto con messaggi paginati (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | Ottiene le conversazioni di tipo post dei gruppi dell'utente corrente |
+| GET | `/posts` | JWT | — | Ottiene le conversazioni di tipo post dei gruppi dell'utente corrente. Le discussioni di messaggi privati non sono mai incluse |
 | GET | `/posts/group/:groupId` | JWT | — | Ottiene le conversazioni di tipo post di un gruppo specifico |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Le note più recenti di tutti i record per la pagina Note di B1 Admin. `section` è `people`, `groups`, `events` o `workflows` (altrimenti 400); `limit` vale 25 di default (massimo 100); `before` è il cursore della pagina precedente. Ogni nota passa comunque la regola del proprio tipo (permesso People Edit / note riservate, leader del gruppo, visualizzatori dell'evento, visualizzatori della scheda del flusso di lavoro), quindi i chiamanti vedono solo le note che potrebbero aprire. Il testo della nota è troncato a 300 caratteri |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | Numero di messaggi nelle discussioni sulle richieste di evento: una riga `{ eventId, postCount }` per ogni richiesta che ha una conversazione. Fino a 200 ID di evento separati da virgola. Lo staff del calendario (Content Edit o Calendars Admin) riceve ogni ID; chiunque altro solo le richieste che ha fatto |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Ottiene o crea la conversazione corrente per il contenuto (decifra automaticamente contentId) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | Carica le conversazioni per tipo di contenuto e ID |
 | GET | `/:churchId/:id` | Public | — | Carica una singola conversazione tramite ID |
-| POST | `/` | JWT | — | Crea o aggiorna conversazioni (batch) |
-| POST | `/start` | JWT | — | Avvia una nuova conversazione con un messaggio di commento iniziale |
+| POST | `/` | JWT | — | Crea o aggiorna conversazioni (batch). Per avviarne una con un `groupId`, il chiamante deve appartenere a quel gruppo o avere `content.edit` |
+| POST | `/start` | JWT | — | Avvia una nuova conversazione con un messaggio di commento iniziale. Stesse regole di `POST /` |
 | POST | `/ensure` | JWT | — | Ottiene o crea la chat pubblica della diretta streaming per la chiesa del chiamante. Corpo: `{ contentType, contentId }`, dove `contentType` deve essere `streamingLive`. Restituisce la conversazione corrente per quel `contentId`, creandola (pubblica, con post anonimi consentiti) se non esiste. `401` senza un utente collegato, per qualsiasi altro `contentType`, o quando manca `contentId` |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | Elimina una conversazione |
+
+### Controllo di accesso ai messaggi privati {#private-message-access-control}
+
+Le conversazioni con `contentType: "privateMessage"` possono essere lette e ricevere messaggi solo dalle due persone che ne fanno parte. Nessun permesso concede l'accesso, incluso `content.edit`: lo staff non può leggere, modificare o eliminare un messaggio privato o la sua discussione tramite alcuna route di questa pagina. Tali chiamate ricevono `401`, e le route che restituiscono elenchi escludono le discussioni private. `GET /current/:churchId/privateMessage/:contentId` restituisce sempre `401`; apri una discussione tramite il suo ID di conversazione.
 
 ### Controllo degli accessi alle note delle persone {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Percorso base: `/messaging/messages`
 | GET | `/conversation/:conversationId` | JWT | — | Carica tutti i messaggi di una conversazione |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | Carica tutti i messaggi di una conversazione (recupero pubblico per la chat in diretta) |
 | GET | `/:churchId/:id` | Public | — | Carica un singolo messaggio tramite ID |
-| POST | `/` | JWT | — | Salva messaggi (batch). Invia aggiornamenti in tempo reale e attiva le notifiche. Modificare un messaggio esistente richiede di esserne l'autore oppure avere `content.edit`; l'autore salvato non può mai essere riassegnato |
+| POST | `/` | JWT | — | Salva messaggi (batch). Invia aggiornamenti in tempo reale e attiva le notifiche. Un nuovo messaggio viene sempre salvato come la persona connessa, qualunque `personId` sia inviato. Modificare un messaggio esistente richiede di esserne l'autore oppure avere `content.edit` (solo l'autore per un messaggio privato); il suo autore e la sua conversazione non possono essere cambiati. `404` quando il messaggio non viene trovato |
 | POST | `/send` | Public | — | Invia messaggi (batch, pubblico). Invia aggiornamenti in tempo reale tramite WebSocket e attiva le notifiche |
 | POST | `/setCallout` | JWT | — | (legacy) Trasmette in tempo reale un messaggio di evidenza. Nessun client attivo; la chat delle dirette non mostra più gli evidenziati |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | Attiva o disattiva una reazione emoji per l'utente corrente. Corpo: `{ emoji }`. Aggiunge la reazione, oppure la rimuove se il chiamante ha già reagito con quell'emoji, e trasmette un evento `reaction` alla conversazione. Restituisce `{ messageId, emoji, added }`. Consentito ai membri del gruppo nei feed del loro gruppo (inclusi i feed su cui non possono pubblicare), alle due persone di un messaggio privato, agli host con `chat.host` nella chat degli host, a chiunque possa pubblicare in quella nota o aprire quella scheda del flusso di lavoro o quel compito, a qualsiasi utente collegato della chiesa in una stanza di diretta pubblica, e allo staff con `content.edit` ovunque; altrimenti `401`. `400` senza `emoji`; `404` quando il messaggio o la sua conversazione non vengono trovati |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Attiva o disattiva una reazione emoji per l'utente corrente. Corpo: `{ emoji }`. Aggiunge la reazione, oppure la rimuove se il chiamante ha già reagito con quell'emoji, e trasmette un evento `reaction` alla conversazione. Restituisce `{ messageId, emoji, added }`. Consentito ai membri del gruppo nei feed del loro gruppo (inclusi i feed su cui non possono pubblicare), alle due persone di un messaggio privato, agli host con `chat.host` nella chat degli host, a chiunque possa pubblicare in quella nota o aprire quella scheda del flusso di lavoro o quel compito, a qualsiasi utente collegato della chiesa in una stanza di diretta pubblica, e allo staff con `content.edit` ovunque tranne che nei messaggi privati; altrimenti `401`. `400` senza `emoji`; `404` quando il messaggio o la sua conversazione non vengono trovati |
 | DELETE | `/:id` | JWT | Author or moderator | Elimina un messaggio e trasmette in tempo reale l'eliminazione. `404` quando il messaggio non viene trovato; `401` quando il chiamante non è né l'autore né autorizzato a moderarlo. Vedi [Moderazione dei messaggi](#message-moderation) |
 
 ### Moderazione dei messaggi {#message-moderation}
@@ -97,7 +101,7 @@ Percorso base: `/messaging/messages`
 L'eliminazione di un messaggio è consentita a:
 
 - l'autore del messaggio;
-- lo staff con `content.edit` (in tutta la chiesa);
+- lo staff con `content.edit` (in tutta la chiesa, tranne i messaggi privati);
 - i **leader di gruppo**, per le conversazioni con `contentType` `group` o `groupAnnouncement` il cui `contentId` è un gruppo che guidano (`leaderGroupIds` nel JWT).
 
 Le discussioni sulle richieste di evento (`contentType` `eventRequest`, `contentId` l'ID dell'evento) sono lette e scritte solo dallo staff del calendario (Content Edit o Calendars Admin) e dalla persona che ha richiesto l'evento. Sono separate dalle note dello staff dell'evento (`eventNote`). Chi ha fatto la richiesta può eliminare solo i propri messaggi; lo staff del calendario può eliminare qualsiasi messaggio della conversazione.
@@ -164,7 +168,7 @@ Percorso base: `/messaging/notifications`
 | POST | `/create` | JWT | `messaging.admin` | Crea notifiche per più persone. Corpo: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Segna come lette tutte le notifiche di una persona |
 | POST | `/sendTest` | JWT | — | Invia una notifica push di prova. Corpo: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | Crea una notifica per una persona nella chiesa del chiamante. Corpo: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. Un `churchId` nel corpo non viene letto |
+| POST | `/ping` | JWT | `messaging.admin` | Crea una notifica per una persona nella chiesa del chiamante. Corpo: `{ personId, contentType, contentId, message }`. Il chiamante viene registrato come la persona che ha attivato la notifica. Un `churchId` o un `triggeredByPersonId` nel corpo non vengono letti |
 | DELETE | `/my` | JWT | — | Elimina tutte le notifiche dell'utente corrente. Le voci nascoste che tengono traccia dei messaggi privati non letti vengono conservate |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Elimina una notifica |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Conta quanti membri di un gruppo raggiungerebbe una push |
@@ -311,7 +315,7 @@ Iscrizioni push del browser (Web Push W3C con chiavi VAPID). Un'iscrizione viene
 | Metodo | Percorso | Autenticazione | Permesso | Descrizione |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: la chiave pubblica VAPID del server (`""` quando non è impostata) e se il web push è configurato, cioè se sono presenti entrambe le chiavi VAPID |
-| POST | `/subscribe` | JWT | — | Salva l'iscrizione del browser dell'utente corrente. Corpo: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` deve essere un URL `https` e `appName` vale `B1AppPwa` per impostazione predefinita. Aggiorna il dispositivo della chiesa che possiede già quell'iscrizione o endpoint (altrimenti ne crea uno), lo collega al chiamante e rimuove le altre righe di dispositivo della chiesa per lo stesso endpoint. Restituisce `{ success: true, id }`; un corpo non valido restituisce `200` con `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | Salva l'iscrizione del browser dell'utente corrente. Corpo: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` deve essere un URL `https` su un host pubblico e `appName` vale `B1AppPwa` per impostazione predefinita. Aggiorna il dispositivo della chiesa che possiede già quell'iscrizione o endpoint (altrimenti ne crea uno), lo collega al chiamante e rimuove le altre righe di dispositivo della chiesa per lo stesso endpoint. Restituisce `{ success: true, id }`; un corpo non valido restituisce `200` con `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | Elimina ogni riga di dispositivo che contiene un endpoint di iscrizione, in qualsiasi chiesa. Corpo: `{ endpoint }`, un URL `https` di almeno 40 caratteri (altrimenti `{ success: false }`). Non serve l'accesso; conoscere l'URL dell'endpoint è l'unico controllo. Restituisce `{ success: true }` |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Elimina un'iscrizione tramite il suo ID di dispositivo. Restituisce `{ success: true }`. `401` quando il dispositivo non è del chiamante o non esiste |
 
@@ -319,14 +323,19 @@ Iscrizioni push del browser (Web Push W3C con chiavi VAPID). Un'iscrizione viene
 
 Percorso base: `/messaging/texting`
 
-Gestisce i provider di SMS, l'invio di messaggi di testo ai gruppi e il monitoraggio delle consegne.
+Gestisce i provider di SMS e WhatsApp, l'invio di messaggi di testo ai gruppi e il monitoraggio delle consegne.
 
 | Metodo | Percorso | Autenticazione | Permesso | Descrizione |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | Carica i provider di SMS della chiesa (le credenziali sono mascherate) |
-| GET | `/status` | JWT | — | `{ enabled }` -- indica se la chiesa ha un provider di SMS attivo. Qualsiasi utente autenticato della chiesa; serve a mostrare le opzioni **Testo** solo quando è possibile inviare SMS |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- l'URL webhook di risposta (STOP) della chiesa da incollare nel provider |
-| POST | `/inbound/:churchId/:token` | Public | — | Webhook dei messaggi in entrata del provider. `token` è un HMAC dell'ID della chiesa (`401` quando non corrisponde). Una risposta che è esattamente una parola di interruzione (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) imposta `smsOptedOut` per ogni persona con quel numero di cellulare e disattiva il suo `allowSms`, restituendo `{ optedOut: <count> }`. Una risposta `START` o `UNSTOP` cancella `smsOptedOut` per quelle persone e restituisce `{ optedIn: <count> }`; non riattiva `allowSms`. Ogni altra risposta restituisce `{ optedOut: 0 }` |
+| GET | `/status` | JWT | — | `{ enabled, channel }` -- indica se la chiesa ha un provider di SMS attivo, e se i suoi messaggi vengono inviati come `sms` o `whatsapp`. Qualsiasi utente autenticato della chiesa; serve a mostrare le opzioni **Testo** solo quando è possibile inviare messaggi |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` -- l'URL webhook di risposta (STOP) della chiesa da incollare nel provider, e il verify token che Meta richiede con WhatsApp |
+| GET | `/inbound/:churchId/:token` | Public | — | Verifica del webhook di Meta per WhatsApp. Restituisce `hub.challenge` come testo semplice quando il token del percorso e `hub.verify_token` corrispondono alla chiesa, altrimenti `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | Webhook dei messaggi in entrata del provider. `token` è un HMAC dell'ID della chiesa (`401` quando non corrisponde). Una risposta che è esattamente una parola di interruzione (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) imposta `smsOptedOut` per ogni persona con quel numero di cellulare e disattiva il suo `allowSms`, restituendo `{ optedOut: <count> }`. Una risposta `START` o `UNSTOP` cancella `smsOptedOut` per quelle persone e restituisce `{ optedIn: <count> }`; non riattiva `allowSms`. Ogni altra risposta restituisce `{ optedOut: 0 }`. Un webhook WhatsApp (`object: "whatsapp_business_account"`) può contenere più risposte e mancate consegne insieme, e restituisce `{ optedOut, optedIn, failed }` |
+| GET | `/whatsapp/number` | JWT | `texting.send` | Il numero WhatsApp della chiesa come lo riporta Meta: `{ displayNumber, verifiedName, status }`, dove `status` è `CONNECTED` una volta registrato. `{ error: "number_unavailable" }` quando Meta non è raggiungibile. `400` quando il provider della chiesa non è WhatsApp |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | Registra il numero presso Meta così può inviare messaggi. Corpo: `{ pin }` (6 cifre; non viene memorizzato). Restituisce `{ success: true }`, oppure `400` con il messaggio di Meta. Non riprovare automaticamente: Meta consente 10 tentativi in 72 ore |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | I modelli WhatsApp della chiesa: `{ templates, starters, languages }`. `starters` sono i modelli generali che B1 può inviare. Quando Meta non è raggiungibile, `templates` è vuoto e `error` è `templates_unavailable`. `400` quando il provider della chiesa non è WhatsApp |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | Invia un modello generale a Meta per la revisione e iscrive l'app ai webhook dell'account. Corpo: `{ starter, language }`, dove `starter` è `notice` o `announcement` e `language` è `en`, `fr`, `pt_PT` o `sw`. Restituisce `{ status }`, più `webhookError` quando il modello è stato accettato ma l'iscrizione non è riuscita. `400` con il messaggio di Meta quando il modello viene rifiutato |
 | GET | `/credits` | JWT | — | Stato dei crediti SMS della chiesa. Nessun provider di SMS attivo: `{ configured: false, supported: false }`. Un provider diverso da MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` più i campi dei crediti che quel servizio riporta, oppure `hasCredits: false, error: "unavailable"` quando il saldo non può essere letto. Sola lettura; non vengono usati crediti |
 | GET | `/preview/:groupId` | JWT | `texting.send` | Anteprima dei destinatari di un SMS per un gruppo (conteggi di idonei, disiscritti, senza telefono) |
 | POST | `/preview` | JWT | `texting.send` | Anteprima dei destinatari di un SMS a persone specifiche. Corpo: `{ personIds }`. Restituisce solo conteggi: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Le persone che condividono un numero di cellulare vengono contate una sola volta in `eligibleCount`. Non viene inviato nulla |

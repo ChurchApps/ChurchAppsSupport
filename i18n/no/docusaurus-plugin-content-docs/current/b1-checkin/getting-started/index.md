@@ -17,7 +17,7 @@ Det tar bare noen minutter å sette opp B1 Church Checkin. Denne seksjonen veile
 - **Et iPad- eller Android-nettbrett** -- Et 10-tommers nettbrett fungerer best for kioskopplevelsen. Appen kjører i stående format.
 - **En ChurchApps-konto med tilgang til innsjekking** -- E-posten og passordet du bruker for B1 Admin eller andre ChurchApps-produkter, med tillatelsen **Checkin** i menigheten din (se [Kontoer for innsjekkingskiosk](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)).
 - **Wi-Fi** -- Kiosken trenger en internettforbindelse for hver innsjekking; se [Feilsøking og oppførsel uten nett](./troubleshooting.md).
-- **En nettverksetikettskriver** (valgfritt) -- En Brother QL- eller Zebra-etikettskriver på samme Wi-Fi-nettverk, for utskrift av navnelapper og hentesedler for foreldre. Appen kan skanne nettverket for å finne den.
+- **En nettverksetikettskriver** (valgfritt) -- En Brother QL-, Zebra- eller annen [støttet etikettskriver](./printer-setup.md#supported-printers-and-labels) på samme Wi-Fi-nettverk, for utskrift av navnelapper og hentesedler for foreldre. Appen kan skanne nettverket for å finne Brother QL- og Zebra-modeller.
 
 ## Installasjon
 

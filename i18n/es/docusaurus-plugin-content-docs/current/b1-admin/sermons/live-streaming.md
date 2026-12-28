@@ -14,7 +14,7 @@ La página de Horarios de transmisión en vivo le permite configurar el calendar
 
 ## Video de capacitación {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Configurar la transmisión en vivo en B1" next="Personalizar la aplicación para miembros de su iglesia en B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Configurar la transmisión en vivo en B1" next="Personalizar la aplicación para miembros de su iglesia en B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Antes de empezar</h4>

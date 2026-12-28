@@ -16,7 +16,7 @@ La sezione Servizio è il tuo centro di coordinamento per i volontari e la piani
 
 Quando apri la pagina **Servizio**, vedi i tuoi ministeri visualizzati come schede in cima alla pagina. Ogni ministero ha i propri tipi di piano e i propri team, così puoi gestire più ministeri in modo indipendente. Ad esempio, potresti avere schede separate per Lode, Ministero dei bambini e Accoglienza.
 
-Anche il personale non amministratore che fa parte di un ministero può accedere alla pagina Servizio. Vedrà solo i ministeri a cui appartiene e potrà creare e modificare piani, assegnazioni, tipi di piano e ordine del servizio per il proprio ministero, senza bisogno di autorizzazioni amministrative complete.
+Anche il personale non amministratore che fa parte di un ministero può accedere alla pagina Servizio. Vede solo i ministeri a cui appartiene. I responsabili di un ministero possono creare e modificare i suoi piani, incarichi, tipi di piano e ordine del servizio senza bisogno di autorizzazioni amministrative complete; gli altri membri possono visualizzare i piani ma non modificarli.
 
 :::tip
 Se sei un amministratore, le schede mostrano i ministeri a cui appartieni, più qualsiasi ministero che non ha ancora membri (**Miei**). Scegli **Tutti** per vedere ogni ministero. È utile quando devi controllare le assegnazioni su più team. Se la tua chiesa ha molti ministeri, compare una casella **Trova un ministero** per filtrare le schede per nome.

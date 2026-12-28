@@ -84,7 +84,7 @@ Ang pagpalit, pag-pause, o pagkansela ng paulit-ulit na regalo ng ibang tao ay n
 
 ## Pamamahala ng mga Paraan ng Pagbabayad ng Donor {#managing-a-donors-payment-methods}
 
-I-click ang **Payment methods** para buksan ang **Payment Methods**, isang listahan ng mga naka-save na card at bank account ng donor na may huling apat na digit ("No saved payment methods." kapag wala). Lumalabas lamang ang listahan kapag kayang mag-imbak ng paraan ng pagbabayad ng iyong provider (Stripe, Kingdom Funding, o Paystack); sa PayPal, walang laman ang view.
+I-click ang **Payment methods** para buksan ang **Payment Methods**, isang listahan ng mga naka-save na card at bank account ng donor na may huling apat na digit ("No saved payment methods." kapag wala). Lumalabas lamang ang listahan kapag kayang mag-imbak ng paraan ng pagbabayad ng iyong provider (Stripe, Kingdom Funding, o Paystack); sa PayPal at PawaPay, walang laman ang view.
 
 - I-click ang **+** na button at piliin ang **Add Card** o **Add Bank Account** (iniaalok ang bank account para sa Stripe at Kingdom Funding). Ilagay ang detalye sa form na bumubukas at i-save.
 - Ang bank account na naidagdag nang walang instant verification ay nagpapakita ng link na **Verify Account** hanggang mailagay ang micro-deposit amount ng donor.

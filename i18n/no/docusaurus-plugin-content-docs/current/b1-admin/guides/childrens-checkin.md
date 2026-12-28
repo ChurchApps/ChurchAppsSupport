@@ -88,11 +88,11 @@ Du trenger et nettbrett til kiosken, og eventuelt en nettverkstilkoblet etiketts
 
 Som et minimum:
 - **Ett iPad-, Android- eller Amazon Fire-nettbrett** – se [anbefalte nettbrett](../attendance/check-in.md#recommended-hardware)
-- **Én etikettskriver som kobles til nettverket ditt** — en Brother QL-modell, for eksempel QL-1110NWB, eller en Zebra-nettverksetikettskriver
-- **Etiketter** — Brother DK-1201 (1.1" x 3.5") for en Brother-skriver, eller 1.1" x 3.5"-etiketter for en Zebra
+- **Én etikettskriver som kobles til nettverket ditt** — en Brother QL-modell, for eksempel QL-1110NWB, eller en Zebra-nettverksetikettskriver. Andre nettverksbaserte etikettskrivere som forstår ZPL eller TSPL, fungerer også
+- **Etiketter** — Brother DK-1201 (1.1" x 3.5") for en Brother-skriver, eller 1.1" x 3.5"-etiketter for en annen etikettskriver
 
 :::warning
-Appen B1 Checkin skriver bare ut til Brother QL- og Zebra-skrivere på samme nettverk som nettbrettet. Skrivere som bare har USB eller bare Bluetooth, fungerer ikke. Se [Skriveroppsett](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+Appen B1 Checkin skriver bare ut til skrivere på samme nettverk som nettbrettet. Skrivere som bare har USB eller bare Bluetooth, fungerer ikke. Se [Skriveroppsett](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Steg 6: Kjør en testinnsjekking {#step-6-run-a-test-check-in}

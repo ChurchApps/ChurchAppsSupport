@@ -113,7 +113,7 @@ Quando il giorno del culto non è domenica, la voce Regione nell'elenco a sinist
 
 ## Messaggi di testo {#texting}
 
-Collega un fornitore di SMS per inviare messaggi a una persona o a un intero gruppo da B1 Admin. I messaggi vengono inviati tramite il tuo account presso il fornitore, quindi si applicano le sue tariffe e i suoi limiti.
+Collega un fornitore di SMS per inviare messaggi SMS o WhatsApp a una persona o a un intero gruppo da B1 Admin. I messaggi vengono inviati tramite il tuo account presso il fornitore, quindi si applicano le sue tariffe e i suoi limiti.
 
 1. Nella pagina Impostazioni, fai clic su **Messaggi di testo** nell'elenco a sinistra, poi su **Modifica** nella sezione **Messaggi di testo**.
 2. Scegli un **Fornitore**:
@@ -121,6 +121,7 @@ Collega un fornitore di SMS per inviare messaggi a una persona o a un intero gru
    - **Text In Church** -- inserisci una **Chiave API**. Chiedi prima al supporto di Text In Church l'accesso API per sviluppatori, poi crea una chiave in Impostazioni account > sezione API per sviluppatori.
    - **Nalo Solutions** (Ghana) -- inserisci la chiave di autenticazione del tuo account Nalo Solutions come **Chiave API**, e un **ID mittente** (fino a 11 caratteri) approvato da Nalo per te.
    - **Twilio** -- usa l'account Twilio della tua chiesa; Twilio ti addebita direttamente i costi. Copia l'**Account SID** e l'**Auth Token** dalla [Console Twilio](https://console.twilio.com), e inserisci un **Numero mittente** -- un numero di telefono Twilio registrato per A2P 10DLC, in un formato come `+15551234567` (anche un SID di un Servizio di messaggistica Twilio funziona qui). Dopo il salvataggio, incolla l'URL del webhook in arrivo (vedi sotto) nel webhook **Arriva un messaggio** del numero in Twilio, così anche le risposte STOP vengono registrate in B1.
+   - **WhatsApp** -- usa il numero WhatsApp della tua chiesa; Meta ti addebita direttamente. Inserisci un **Access Token**, il **WhatsApp Business Account ID** e il **Phone Number ID**. I messaggi richiedono modelli approvati da Meta, quindi segui [Messaggi di testo WhatsApp](./whatsapp.md) fin dall'inizio.
 3. Fai clic su **Salva**.
 
 Per interrompere gli SMS, imposta **Fornitore** su **Nessuno** e salva. Questo rimuove il fornitore salvato.
@@ -135,7 +136,7 @@ Da quel momento, quando qualcuno risponde **STOP** (oppure STOPALL, UNSUBSCRIBE,
 Questo usa la stessa impostazione di disiscrizione di **Nascondimi dall'elenco membri**, quindi chi risponde STOP compare anche come **Nascosto dall'elenco** nel proprio profilo. Il campo compare solo quando il fornitore salvato è selezionato -- se cambi il menu a discesa su un altro fornitore, salva prima per rivedere di nuovo l'URL.
 :::
 
-Quando un fornitore è collegato, il personale autorizzato a inviare SMS vede un pulsante **Messaggio** nella pagina di un gruppo (**Invia SMS a questo gruppo**) e di una persona con un cellulare (**Invia messaggio di testo**). Scrivi il messaggio e fai clic su **Invia**. La finestra conta i caratteri e i segmenti SMS. Per un gruppo, mostra quanti membri riceveranno il messaggio prima dell'invio:
+Quando un fornitore è collegato, il personale autorizzato a inviare SMS vede un pulsante **Messaggio** nella pagina di un gruppo (**Invia SMS a questo gruppo**) e di una persona con un cellulare (**Invia messaggio di testo**). Scrivi il messaggio e fai clic su **Invia**. La finestra conta i caratteri e i segmenti SMS. (Con WhatsApp puoi anche [scegliere un modello approvato](./whatsapp.md#sending-messages).) Per un gruppo, mostra quanti membri riceveranno il messaggio prima dell'invio:
 
 - I membri senza un cellulare registrato vengono saltati.
 - I membri che hanno scelto **Nascondimi dall'elenco membri** sono considerati disiscritti e vengono saltati.
@@ -148,7 +149,7 @@ Sotto la casella del messaggio, la finestra SMS mostra delle etichette segnapost
 Per riutilizzare un messaggio, salvalo come [modello di testo](./email-templates.md#text-templates) (un modello di email con la categoria **Testo**) e selezionalo da **Carica modello (facoltativo)** in cima alla finestra SMS.
 
 :::info
-Il limite di 1.600 caratteri si applica al messaggio così come lo digiti. Dopo che i segnaposto sono stati compilati, qualsiasi testo oltre i 1.600 caratteri viene troncato a quella lunghezza.
+Il limite di 1.600 caratteri (900 per WhatsApp) si applica al messaggio così come lo digiti. Dopo che i segnaposto sono stati compilati, qualsiasi testo oltre i 1.600 caratteri viene troncato a quella lunghezza.
 :::
 
 I messaggi possono essere inviati anche automaticamente da un passaggio di un [flusso di lavoro](../serving/workflows.md#sending-a-text) con l'azione **Invia SMS**, che usa lo stesso fornitore e gli stessi segnaposto.

@@ -107,7 +107,16 @@ Verarbeitet den öffentlichen Spendenablauf einschließlich Belastungen, Dauerau
 | POST | `/captcha-verify` | Public | — | reCAPTCHA-Token prüfen. Body: `{ token, churchId? }`. Eine menschliche Antwort liefert `{ response: "human", pass }`, wobei `pass` ein signierter Gast-Spendenpass ist, der 10 Minuten gültig ist (und nur für `churchId` gilt, falls eine übermittelt wurde) |
 | POST | `/register-domain` | Public | — | Eine Website-Domain beim Stripe-Gateway der Gemeinde als Zahlungsmethoden-Domain registrieren, was Wallet-Zahlungen wie Apple Pay für diesen Host benötigen. Body: `{ churchId, domain }`. Die Domain muss die eigene `b1.church`-Subdomain der Gemeinde oder eine zur Gemeinde gehörende Custom-Domain sein, andernfalls `400`. Gibt `{ registered: true, created }` oder `{ registered: false, reason }` zurück, wobei `reason` `local` (localhost) oder `unsupported` ist. Ein wiederholter Aufruf für dieselbe Gemeinde und Domain innerhalb einer Stunde gibt `{ registered: true, created: false }` zurück, ohne das Gateway zu kontaktieren. `404`, wenn die Gemeinde kein Stripe-Gateway hat; `502`, wenn der Gateway-Aufruf fehlschlägt |
 
-Wenn die API mit `CAPTCHA_ENFORCE=true` läuft, müssen Gastaufrufe (ohne Anmeldung) an `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` und `/giving/paymentmethods/ach-setup-intent-anon` (sowie an Gast-Aufrufe der bepreisten `POST /content/registrations/register`) das `captchaPass` im Body enthalten. Andernfalls antworten sie mit 403 `Captcha verification required`. Der Pass kann bis zu seinem Ablauf wiederverwendet werden, da der Stripe-Gastablauf zwei Aufrufe ausführt (Karte hinterlegen, dann belasten). Aufrufe von angemeldeten Benutzern sind nicht betroffen. `CAPTCHA_ENFORCE` ist standardmäßig `false`; die Gastspendenformulare von `@churchapps/apphelper` senden den Pass automatisch.
+Ein Aufrufer, der nicht angemeldet ist oder dessen Anmeldung noch keiner Gemeinde zugeordnet ist, ist bei den Geldrouten ein **Gast**.
+
+Wenn die API mit `CAPTCHA_ENFORCE=true` läuft, müssen Gastaufrufe (ohne Anmeldung) an `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard` und `/giving/paymentmethods/ach-setup-intent-anon` (sowie an bepreiste Gast-Aufrufe von `POST /content/registrations/register`) das `captchaPass` im Body enthalten. Andernfalls antworten sie mit 403 `Captcha verification required`. Der Pass kann bis zu seinem Ablauf wiederverwendet werden, da der Stripe-Gastablauf zwei Aufrufe ausführt (Karte hinterlegen, dann belasten). Aufrufe von angemeldeten Gemeindemitgliedern sind nicht betroffen. `CAPTCHA_ENFORCE` ist standardmäßig `false`; die Gastspendenformulare von `@churchapps/apphelper` senden den Pass automatisch.
+
+Diese `/giving`-Routen geben außerdem `429` zurück, wenn in einer Stunde zu viele Versuche erfolgen. Aufrufer mit Donations.Edit sind ausgenommen, außer bei `create-order`. `ach-setup-intent-anon` zählt immer als Gastversuch.
+
+| Aufrufer | Versuche pro Stunde | Abgelehnte Zahlungen pro Stunde |
+|---|---|---|
+| Gast | 60 pro IP-Adresse und 600 Gastversuche für die gesamte Gemeinde | 15 pro IP-Adresse |
+| Angemeldetes Mitglied | 200 pro Anmeldung | 15 pro Anmeldung |
 
 ### Beispiel: Spendenbelastung verarbeiten
 

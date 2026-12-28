@@ -44,7 +44,7 @@ Segui la guida [Configurazione delle donazioni online](../donations/online-givin
 2. In B1 Admin, vai su **Impostazioni**, fai clic su **Modifica** nella sezione **Donazioni**, e imposta **Fornitore** su **Stripe**
 3. Incolla la Chiave pubblicabile in **Chiave pubblica** e la Chiave segreta in **Chiave segreta**, verifica la **Valuta**, e fai clic su **Salva**
 
-B1 supporta anche **Kingdom Funding** e **Paystack** (per le chiese in Africa) come fornitori di donazioni -- vedi [Configurazione delle donazioni online](../donations/online-giving-setup.md).
+B1 supporta anche **Kingdom Funding**, **Paystack** (per le chiese in Africa) e **PawaPay** (denaro mobile in Africa) come fornitori di donazioni — vedi [Configurazione delle donazioni online](../donations/online-giving-setup.md).
 
 :::warning
 Stripe mostra la tua Chiave segreta una sola volta. Copiala e salvala prima di lasciare la dashboard di Stripe. Se la perdi, dovrai generarne una nuova.

@@ -75,6 +75,7 @@ La pantalla de inicio informa lo que está haciendo: **Inicializando...**, **Bus
    - Confirme que la impresora esté encendida y en la **misma red Wi-Fi** que la tableta. El kiosco imprime por red, no por USB ni Bluetooth.
    - Toque **Buscar de nuevo**. Si no se encuentra la impresora, [ingrésela por dirección IP](./printer-setup.md#entering-a-printer-by-ip-address). Las impresoras que reciben una dirección nueva del router cada vez que se encienden dejarán de imprimir hasta que se vuelvan a seleccionar, así que asígnele a la impresora una dirección reservada.
    - Las impresoras Brother QL solo imprimen cuando el rollo cargado coincide con el tamaño de la etiqueta, **DK-1201 (1.1" x 3.5")**. Un rollo incorrecto falla sin aviso.
+   - Si una impresora ZPL, TSPL o ESC/POS imprime líneas de código, nada, o una etiqueta de tamaño incorrecto, elija otro lenguaje o resolución. Consulte [Introducir una impresora por dirección IP](./printer-setup.md#entering-a-printer-by-ip-address).
    - Después de cambiar la selección, toque **Guardar y reiniciar**.
 4. Expanda **Diagnóstico** en la parte inferior de la configuración de la impresora para ver el registro de la impresora. Registra cada trabajo de impresión, cuántas etiquetas se produjeron y cualquier error que devolvió el controlador de la impresora. Toque **Compartir** para enviar el registro a su contacto de soporte, o **Borrar** para empezar de nuevo.
 

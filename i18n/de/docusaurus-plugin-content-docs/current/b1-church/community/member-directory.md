@@ -37,7 +37,7 @@ Mitglieder sind nach dem ersten Buchstaben ihres Nachnamens unter Buchstabenübe
 
 ## Nach Haushalt durchsuchen {#browsing-by-household}
 
-Verwenden Sie den Umschalter **People** / **Households**, um Familien statt einzelne Personen aufzulisten. Ein Haushalt wird mit den Namen seiner Mitglieder angezeigt, etwa „Clark, Donald & Carol“, und das Suchfeld findet ihn über den Namen jedes Mitglieds. Tippe darauf, um seine Adresse und seine Mitglieder zu sehen, mit Links zum Anrufen oder E-Mailen. Es sind nur Personen enthalten, die Ihre Gemeinde im Verzeichnis aufführt. Ihre Gemeinde legt fest, welche Liste zuerst geöffnet wird.
+Verwenden Sie den Umschalter **People** / **Households**, um Familien statt einzelne Personen aufzulisten. Ein Haushalt wird mit den Namen seiner Mitglieder angezeigt, etwa „Clark, Donald & Carol“, und das Suchfeld findet ihn über den Namen jedes Mitglieds. Tippe darauf, um seine Adresse und seine Mitglieder zu sehen, mit Links zum Anrufen oder E-Mailen. Die Mitglieder werden zuerst mit dem Haushaltsvorstand und dem Ehepartner aufgelistet, dann die Kinder vom ältesten zum jüngsten und danach alle übrigen. Es sind nur Personen enthalten, die Ihre Gemeinde im Verzeichnis aufführt. Ihre Gemeinde legt fest, welche Liste zuerst geöffnet wird.
 
 ## Ein Mitgliederprofil ansehen {#viewing-a-member-profile}
 

@@ -185,12 +185,15 @@ Next.js требует префикс `NEXT_PUBLIC_` для любой пере�
 
 | Переменная | Описание | Пример |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | Выбирает набор API, к которому подключается приложение: `dev` (локальный API по адресу `http://127.0.0.1:8084`), `staging` или `prod` (по умолчанию, если не задано) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Выбирает набор API, к которому подключается приложение: `dev` (локальный API по адресу `http://127.0.0.1:8084`), `staging`, `selfhost` или пусто для продакшена | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | Только для `selfhost`: базовый адрес вашего API | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | Только для `selfhost`: базовый адрес загруженных файлов | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | Только для `selfhost`: адрес сайта B1App церкви | `https://church.example.org` |
 
-B1Checkin использует только модули API Membership и Attendance, а также URL доставки контента; их адреса для каждой стадии задаются в `src/helpers/EnvironmentHelper.ts`.
+B1Checkin использует только модули API Membership и Attendance, а также URL доставки контента; их адреса для каждой стадии задаются в `src/helpers/EnvironmentHelper.ts`. Адрес сервера, введённый на планшете (`src/helpers/ServerHelper.ts`), переопределяет стадию.
 
 :::info
-Expo встраивает в бандл приложения только переменные с префиксом `EXPO_PUBLIC_`. После изменения `.env` перезапустите сервер разработки командой `yarn start --reset-cache`.
+Expo встраивает в бандл приложения только переменные с префиксом `EXPO_PUBLIC_`. После изменения `.env` перезапустите сервер разработки командой `yarn start --clear`.
 :::
 
 ---

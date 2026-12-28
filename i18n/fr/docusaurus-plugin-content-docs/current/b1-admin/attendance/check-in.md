@@ -17,7 +17,7 @@ B1 Admin prend en charge l'enregistrement en libre-service lors des services gr�
 
 - Vos campus, horaires de services et groupes doivent être configurés dans [Configuration des présences](setup.md).
 - Vous devez avoir [des personnes dans votre base de données](../people/adding-people.md) avec des [foyers](../people/adding-people.md#managing-households) configurés afin que les familles puissent s'enregistrer ensemble.
-- Il vous faut une tablette et, en option, une imprimante d'étiquettes Brother ou Zebra (voir les [recommandations matérielles](#recommended-hardware) ci-dessous).
+- Il vous faut une tablette et, en option, une imprimante d'étiquettes réseau (voir les [recommandations matérielles](#recommended-hardware) ci-dessous).
 
 </div>
 
@@ -68,7 +68,7 @@ Pendant un service, le personnel supervise les salles, appelle les parents et en
 - **Grand écran :** Samsung Galaxy Tab A8 10,5"
 - **Économique :** Amazon Fire HD 10
 
-**Imprimantes** — l'enregistrement imprime les badges sur les imprimantes d'étiquettes Brother QL et Zebra connectées au même réseau Wi-Fi que la tablette. Modèles Brother recommandés :
+**Imprimantes** — l'enregistrement imprime les badges sur les imprimantes d'étiquettes Brother QL et Zebra connectées au même réseau Wi-Fi que la tablette. D'autres imprimantes d'étiquettes réseau qui comprennent ZPL ou TSPL, ainsi que les imprimantes de reçus ESC/POS de 80 mm, fonctionnent lorsque vous [saisissez leur adresse IP](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address). Modèles Brother recommandés :
 
 - **Meilleure :** Brother QL-1110NWB (prend en charge plusieurs tablettes via Wi-Fi)
 - **Bonne :** Brother QL-810W (prend en charge plusieurs tablettes via Wi-Fi)
@@ -77,7 +77,7 @@ Pendant un service, le personnel supervise les salles, appelle les parents et en
 **Étiquettes :** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-L'application B1 Checkin trouve les imprimantes uniquement par Wi-Fi ; les connexions Bluetooth et USB ne sont pas utilisées, et les marques autres que Brother QL et Zebra n'impriment pas les badges. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md) pour la détection, les impressions de test et le journal de diagnostic, et [Affichage de la borne](../../b1-checkin/getting-started/kiosk-display.md) pour le logo, les couleurs, l'écran de veille et la langue affichés sur la borne.
+L'application B1 Checkin n'imprime que par le réseau ; les connexions Bluetooth et USB ne sont pas utilisées. Voir [Configuration de l'imprimante](../../b1-checkin/getting-started/printer-setup.md) pour la détection, les impressions de test et le journal de diagnostic, et [Affichage de la borne](../../b1-checkin/getting-started/kiosk-display.md) pour le logo, les couleurs, l'écran de veille et la langue affichés sur la borne.
 :::
 
 :::info

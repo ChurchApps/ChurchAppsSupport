@@ -50,6 +50,16 @@ When you open FreePlay for the first time, you will see an animated splash scree
 
 If the TV is paired to a calendar in [Scheduled Mode](../scheduled-mode/index.md), FreePlay skips all of this and opens straight to the scheduled player.
 
+### Language
+
+FreePlay follows the TV's language setting. There is no language setting inside the app; change it in the TV's system settings and reopen FreePlay. Any language not listed here shows English.
+
+Arabic, Chinese, Czech, Danish, Dutch, English, Filipino (Tagalog), Finnish, French, German, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Lithuanian, Norwegian, Polish, Portuguese, Russian, Serbian, Slovak, Slovenian, Spanish, Swedish, Turkish, Ukrainian, and Vietnamese.
+
+In Arabic the screen is mirrored: the sidebar is on the right, and the left and right buttons swap roles to match.
+
+Lesson titles, playlist names, and other content appear in the language they were written in.
+
 ## Navigating with Your TV Remote
 
 FreePlay is built for TV remotes. Here are the controls you will use throughout the app:

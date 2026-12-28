@@ -13,7 +13,7 @@ Das Doing-Modul verwaltet Gottesdienstplanung, Ehrenamtsplanung, Aufgaben, Workf
 
 **Basispfad:** `/doing`
 
-In der Spalte Permission bedeutet **Ministry edit** (Dienstbereich bearbeiten), dass der Aufrufer Plans.Edit hat oder Mitglied des Dienstbereichs ist (der Gruppe, zu der ein Plan oder Plantyp gehört). **Plan edit** (Plan bearbeiten) bedeutet dieselbe Prüfung gegenüber dem Dienstbereich, dem der Plan gehört. Ein Aufrufer, der eine aufgeführte Prüfung nicht besteht, erhält eine 401.
+In der Spalte Permission bedeutet **Ministry edit** (Dienstbereich bearbeiten), dass der Aufrufer Plans.Edit hat oder Leiter des Dienstbereichs ist (der Gruppe, zu der ein Plan oder Plantyp gehört und die mit `ministry` markiert ist), und **Plan edit** (Plan bearbeiten) bedeutet dieselbe Prüfung gegenüber dem Dienstbereich, dem der Plan gehört. Ein Aufrufer, der eine aufgeführte Prüfung nicht besteht, erhält eine 401.
 
 ## Pläne
 
@@ -73,7 +73,7 @@ Basispfad: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Einen Plantyp anhand der ID abrufen |
 | GET | `/ids?ids=` | JWT | — | Mehrere Plantypen anhand kommagetrennter IDs abrufen |
 | GET | `/ministryId/:ministryId` | JWT | — | Plantypen eines Dienstbereichs abrufen |
-| POST | `/` | JWT | Ministry edit | Plantypen erstellen oder aktualisieren |
+| POST | `/` | JWT | Ministry edit | Plantypen erstellen oder aktualisieren. Das Verschieben eines Plantyps in einen anderen Dienstbereich erfordert Ministry edit in beiden |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Den gespeicherten Lektionszuschnitt des Plantyps speichern: die Teile einer Lektion, die ein angepasster Plan in seinem Gottesdienstablauf behalten hat, werden auf Lektionen angewendet, die in diesen Plantyp eingeplant werden. Body: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` muss ein mit einer Lektion verknüpfter Plan dieses Plantyps sein, dessen Gottesdienstablauf noch Lektionselemente enthält (sonst 400). Mit `preview: true` wird nichts gespeichert, und das Ergebnis ist `{ keep, upcoming: [{ planId, name, serviceDate }] }`, also die bevorstehenden Lektionen, auf die der Zuschnitt angewendet würde. Andernfalls wird `{ keep, applied }` zurückgegeben; `applyUpcoming: true` schneidet diese bevorstehenden Lektionen erneut zu und ersetzt dabei ihren Gottesdienstablauf, und sie werden in `applied` als `{ planId, name, serviceDate, warning }` aufgeführt |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Den gespeicherten Lektionszuschnitt des Plantyps löschen |
 | DELETE | `/:id` | JWT | Ministry edit | Einen Plantyp löschen |
@@ -289,7 +289,7 @@ Ein Workflow, dessen `workflowType` `assignmentConfirmation` ist, ist ein Bestä
 | GET | `/templates` | JWT | Tasks.Admin | Vorlagen für neue Workflows: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Workflows erstellen oder aktualisieren (als Stapel). Felder: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` muss leer oder `assignmentConfirmation` sein und kann nicht mehr geändert werden, sobald der Workflow existiert (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Einen Workflow aus einer Vorlage erstellen, mit den Schritten, Schritt-Aktionen und Routen der Vorlage. Body: `{ templateKey, name? }`. 404 bei einem unbekannten Schlüssel. Die Vorlage `assignmentConfirmation` versendet Textnachrichten und erfordert daher zusätzlich Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Einen Workflow kopieren, benannt nach dem Original mit dem Zusatz `(copy)`, mit seinen Schritten und Schritt-Aktionen. Schrittrouten und ihre Bedingungen werden nur bei einem Bestätigungs-Workflow für Dienste kopiert; Auslöser und Karten werden nie kopiert. Gibt den neuen Workflow zurück; 404, wenn der Ursprung nicht gefunden wird |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Einen Workflow kopieren, benannt nach dem Original mit dem Zusatz `(copy)`, mit seinen Schritten und Schritt-Aktionen. Schrittrouten und ihre Bedingungen werden nur bei einem Bestätigungs-Workflow für Dienste kopiert; Auslöser und Karten werden nie kopiert. Gibt den neuen Workflow zurück; 404, wenn der Ursprung nicht gefunden wird, und 401, wenn der Aufrufer die Berechtigung für eine seiner [Schritt-Aktionen](#workflow-step-actions) nicht hat |
 | DELETE | `/:id` | JWT | Tasks.Admin | Einen Workflow mit seinen Auslösern, Schritten, Schritt-Aktionen und Schrittrouten löschen. Seine offenen Karten werden geschlossen, nicht gelöscht |
 
 ## Workflow-Kategorien
@@ -329,7 +329,7 @@ Eine Route gehört zu einem Schritt (`stepId`, mit ihrer `workflowId`) und hat e
 | POST | `/` | JWT | Tasks.Admin | Routen erstellen oder aktualisieren (als Stapel). Beim Speichern einer Route `personMatch` wird außerdem ihre Wurzel-Verknüpfung (`groupType` `and`) angelegt, sofern noch keine vorhanden ist, bereit für Bedingungen |
 | DELETE | `/:id` | JWT | Tasks.Admin | Eine Route mit ihren Bedingungen und Verknüpfungen löschen |
 
-## Workflow-Schritt-Aktionen
+## Workflow-Schritt-Aktionen {#workflow-step-actions}
 
 Basispfad: `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Eine Ausführung ist `{ id, triggerId, workflowId, subjectType, subjectId, subje
 | GET | `/:id/executions` | JWT | Tasks.View | Die 100 neuesten Ausführungen eines Auslösers, neueste zuerst |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | Die 200 neuesten Ausführungen eines Workflows, neueste zuerst |
 | GET | `/check` | Internal | — | Jeden aktiven Auslöser `schedule` jetzt ausführen, für alle Gemeinden. Ein Server-zu-Server-Ersatz für den geplanten Timer, geschützt durch den Header mit dem internen API-Schlüssel (ohne ihn 401). Gibt `{ success: true }` zurück |
-| POST | `/` | JWT | Tasks.Admin | Auslöser erstellen oder aktualisieren (als Stapel). Beim Speichern eines Auslösers `schedule` wird außerdem seine Wurzel-Verknüpfung (`groupType` `and`) angelegt, sofern noch keine vorhanden ist |
+| POST | `/` | JWT | Tasks.Admin | Auslöser erstellen oder aktualisieren (als Stapel). Das Hinzufügen eines Auslösers für ein Ereignis `donation.` oder `subscription.` oder das Verweisen eines Auslösers auf einen anderen Workflow erfordert außerdem Donations.View (sonst 401). Beim Speichern eines Auslösers `schedule` wird außerdem seine Wurzel-Verknüpfung (`groupType` `and`) angelegt, sofern noch keine vorhanden ist |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Einen Auslöser sofort auf alle anwenden, auf die er zutrifft. Ein Auslöser `schedule` führt seine Bedingungen mit seinen üblichen Regeln je Zeitraum und je Person aus. Ein Auslöser `event` wird für `person.created` und `person.updated` (alle, die seinen Bedingungen entsprechen) und für `group.member.added` und `list.member.added` (aktuelle Mitglieder der Gruppe oder Liste, die in seinen Bedingungen genannt ist) unterstützt; wer jemals eine Karte im Workflow hatte, wird übersprungen. Gibt `{ created, skipped }` zurück; 400 mit `{ error }` für andere Ereignistypen oder eine fehlende Gruppen- oder Listenbedingung; 404, wenn nicht gefunden |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Einen Auslöser deaktivieren und seine wartenden Ausführungen pausieren. Gibt den Auslöser zurück; 404, wenn nicht gefunden |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Einen Auslöser reaktivieren und seine pausierten Ausführungen sofort wieder auf wartend setzen. Gibt den Auslöser zurück; 404, wenn nicht gefunden |

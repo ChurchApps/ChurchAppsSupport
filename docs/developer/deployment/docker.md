@@ -127,6 +127,8 @@ Create DNS records for each subdomain you enable, pointing to the same server. T
 
 B1Transfer can also be built and hosted on its own against any ChurchApps API. See [Host B1Transfer yourself](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md).
 
+The B1 Church Checkin app from the app stores can also use your server, with no separate build. Enter your API address, such as `https://church.example.org/api`, on the tablet. See [Using Your Own B1 Server](../../b1-checkin/getting-started/logging-in.md#using-your-own-b1-server). Crash reports from the app still go to ChurchApps, and updates still come from the app stores and ChurchApps, so use the `--checkin` site or your own build if a station must contact only your network.
+
 ## Lessons.church API {#lessons-api}
 
 The installer doesn't include Lessons.church. To run your own LessonsApi, build its Docker image from the [LessonsApi repository](https://github.com/ChurchApps/LessonsApi) and give it the same `jwt` and `encryption` key files your ChurchApps API uses, so sign-ins work across both. It stores its SQLite database and uploaded files on one persistent `/data` volume, creating an empty database on first start and upgrading it on later starts. Run one container per database, stop it before copying the volume for a backup, and set `CONTENT_ROOT` to the public HTTPS address of its `/content` path when it sits behind a reverse proxy. The image has no curriculum or Scripture data; upload ready-to-play video files. See the repository's README for the commands.

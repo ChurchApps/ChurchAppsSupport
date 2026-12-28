@@ -72,7 +72,7 @@ Un modèle de la catégorie **Texte** est un message en texte brut destiné aux 
 - Ils apparaissent aussi dans la liste **Démarrer à partir d'un modèle** de l'action [Envoyer un texto](../serving/workflows.md#sending-a-text) des flux de travail.
 - Ils sont exclus des sélecteurs de modèles de courriel, y compris de l'action **Envoyer un courriel** des flux de travail.
 
-L'envoi de messages texte exige un [fournisseur de messages texte](./church-settings.md#texting) connecté.
+L'envoi de messages texte exige un [fournisseur de messages texte](./church-settings.md#texting) connecté. Si votre fournisseur est WhatsApp, ce ne sont pas les modèles approuvés par Meta : un modèle de texte ici part dans votre annonce générale, sur une seule ligne et avec jusqu'à 900 caractères. Voir [Textos WhatsApp](./whatsapp.md#sending-messages).
 
 ## Aperçu d'un modèle {#previewing-a-template}
 

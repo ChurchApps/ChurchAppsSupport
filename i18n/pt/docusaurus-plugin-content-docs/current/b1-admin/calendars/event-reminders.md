@@ -78,6 +78,8 @@ A equipe com permissão para enviar mensagens de texto pode ativar **Lembretes p
 
 Cada mensagem começa com o nome da sua igreja, é mantida em uma única mensagem de texto e termina com "Responda STOP para cancelar." Quem responder STOP deixa de receber mensagens de texto da sua igreja. Para que as respostas STOP cheguem ao B1, cole a **URL do webhook de STOP (entrada)** das suas [configurações de mensagens de texto](../settings/church-settings.md#texting) no webhook de mensagens recebidas do seu provedor.
 
+Se a sua igreja envia textos pelo [WhatsApp](../settings/whatsapp.md), o canal aparece com o nome **WhatsApp** no aplicativo B1, e os lembretes são enviados pelo seu modelo aprovado **Reminder**.
+
 ## O Que os Membros Podem Controlar {#what-members-can-control}
 
 Os lembretes sempre respeitam as [Preferências de Notificação](../../b1-church/getting-started/notification-preferences.md) de cada membro. Um membro pode:

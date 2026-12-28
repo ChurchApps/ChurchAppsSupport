@@ -1,13 +1,13 @@
 ---
 title: "온라인 헌금 설정"
-description: "Stripe, Kingdom Funding 또는 Paystack을 B1 Admin에 연결하면 회원이 B1.church 사이트에서 온라인으로 헌금할 수 있고, 헌금 기록이 자동으로 동기화됩니다."
+description: "Stripe, Kingdom Funding, Paystack, 또는 PawaPay를 B1 Admin에 연결하면 회원이 B1.church 사이트에서 온라인으로 헌금할 수 있고, 헌금 기록이 자동으로 동기화됩니다."
 ---
 
 # 온라인 헌금 설정
 
 <div class="article-intro">
 
-B1 Admin은 **Stripe**, **Kingdom Funding**, 그리고 **Paystack**(아프리카의 교회용)과 연동되어, 회원이 B1.church 사이트를 통해 온라인으로 헌금할 수 있게 합니다. 설정이 끝나면 온라인 헌금이 수기로 입력한 헌금과 함께 헌금 기록에 자동으로 나타나므로, 모든 내용을 한 시스템에서 관리할 수 있습니다.
+B1 Admin은 **Stripe**, **Kingdom Funding**, **Paystack**(아프리카의 교회용), 그리고 **PawaPay**(아프리카의 모바일 머니)와 연동되어, 회원이 B1.church 사이트를 통해 온라인으로 헌금할 수 있게 합니다. 설정이 끝나면 온라인 헌금이 수기로 입력한 헌금과 함께 헌금 기록에 자동으로 나타나므로, 모든 내용을 한 시스템에서 관리할 수 있습니다.
 
 </div>
 
@@ -193,6 +193,27 @@ Stripe는 가나, 나이지리아, 케냐, 남아프리카공화국, 코트디�
 - **정기 헌금**은 카드가 필요합니다. 모바일 머니는 자동으로 다시 청구할 수 없으므로, Paystack은 모바일 머니 헌금을 일회성으로만 허용합니다.
 - Paystack 정기 헌금은 B1에서 취소할 수 있지만 일시 정지하거나 편집할 수는 없습니다. 금액을 바꾸려면 취소한 뒤 새로 만드세요.
 - **Processing Fee** 기본값은 해당 통화의 Paystack 현지 카드 요율을 반영합니다. 협상된 요율이 다르면 수정하세요.
+
+## PawaPay(모바일 머니) 설정하기 {#pawapay}
+
+[PawaPay](https://pawapay.io)는 하나의 계정으로 아프리카 약 20개국에서 **모바일 머니**를 받습니다. 여기에는 M-Pesa, MTN MoMo, Airtel Money, Orange Money, Wave가 포함됩니다. 헌금자는 헌금 페이지에 휴대폰 번호를 입력하고, 모바일 머니 PIN으로 헌금을 승인합니다. 카드나 은행 계좌는 필요하지 않습니다. 사용할 수 있는 네트워크는 PawaPay가 계정에 대해 켜 둔 항목에 따라 달라집니다.
+
+1. [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup)에서 계정을 만드세요. 처음에는 테스트 대시보드(샌드박스)에서 시작하며, PawaPay가 교회를 승인한 뒤에 라이브 대시보드가 열립니다.
+2. B1 Admin에서 **Settings**(설정)로 가서 **Giving**(헌금) 섹션을 열고 편집을 클릭하세요. **Provider**(제공업체)를 **PawaPay**로 설정하고, 그 아래에 표시된 **webhook URL**을 복사하세요.
+3. PawaPay 대시보드에서 **System Configuration → Callback URLs**를 열고, 그 주소를 **deposits**와 **refunds** 모두에 붙여 넣으세요. PawaPay는 토큰을 만들기 전에 이 설정을 요구합니다.
+4. 여전히 **System Configuration**에서 **API Tokens**를 열고, 토큰을 생성한 뒤 복사하세요. PawaPay는 이 토큰을 한 번만 보여 줍니다.
+5. B1 Admin으로 돌아와 **API Token**에 붙여 넣고, **Mode**를 토큰을 가져온 대시보드와 맞추세요(**Test (sandbox)** 또는 **Live**). 그리고 **Currency**(통화)를 고르세요.
+6. 헌금자가 수수료를 부담할 수 있게 하려면 **Fees & Statements**(수수료 및 명세서)에서 PawaPay 요율을 입력하세요.
+7. 저장하세요. B1은 PawaPay에 토큰을 확인하고, 토큰이 승인되지 않았거나 계정이 선택한 통화를 받을 수 없으면 알려 줍니다.
+
+참고:
+
+- **라이브 전환**에는 라이브 대시보드에서 새 토큰이 필요하며, 콜백 URL도 그곳에 설정해야 합니다. **Mode**를 **Live**로 바꾸고 새 토큰을 붙여 넣으세요.
+- 모든 모바일 머니 결제는 헌금자의 휴대폰에서 승인되어야 하므로 **정기 헌금**은 사용할 수 없습니다.
+- **한 번에 한 통화.** 헌금자에게는 선택한 통화를 받는 네트워크만 표시됩니다.
+- 일부 네트워크는 정수 금액만 받으며, 네트워크마다 최소 및 최대 결제 금액이 다릅니다. 헌금 양식이 헌금자에게 이를 알려 줍니다.
+- PawaPay에서 **only accept signed requests** 옵션은 끈 상태로 두세요. B1은 요청에 서명하지 않으며, 이 옵션이 켜져 있으면 저장을 거부합니다.
+- B1에서 시작한 **환불**은 시간이 걸릴 수 있습니다. PawaPay가 아직 돈을 돌려주는 중이면, PawaPay가 확인한 뒤 헌금이 **Refunded**(환불됨)로 바뀝니다.
 
 ## 다음 단계
 

@@ -44,7 +44,7 @@ Stripe जोड़ने के लिए [Online Giving Setup](../donations/on
 2. B1 Admin में, **Settings** पर जाएँ, **Giving** खंड में **Edit** पर क्लिक करें, और **Provider** को **Stripe** पर सेट करें
 3. Publishable Key को **Public Key** में और Secret Key को **Secret Key** में चिपकाएँ, **Currency** जाँचें, और **Save** पर क्लिक करें
 
-B1 **Kingdom Funding** और **Paystack** (अफ़्रीका के चर्चों के लिए) को भी दान प्रदाताओं के रूप में समर्थन देता है -- देखें [Online Giving Setup](../donations/online-giving-setup.md)।
+B1 **Kingdom Funding**, **Paystack** (अफ़्रीका के चर्चों के लिए) और **PawaPay** (अफ़्रीका में मोबाइल मनी) को भी giving प्रदाताओं के रूप में समर्थन देता है -- देखें [Online Giving Setup](../donations/online-giving-setup.md)।
 
 :::warning
 Stripe आपकी Secret Key केवल एक बार दिखाता है। Stripe डैशबोर्ड छोड़ने से पहले उसे कॉपी करके सहेज लें। यदि आप उसे खो देते हैं, तो आपको नई बनानी होगी।

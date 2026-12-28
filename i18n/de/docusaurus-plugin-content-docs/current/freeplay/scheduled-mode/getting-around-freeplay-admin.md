@@ -62,6 +62,10 @@ Drücken Sie **Esc**, um die Palette zu schließen. Passt nichts zu Ihrer Eingab
 
 Klicken Sie oben rechts auf Ihren Namen oder Ihr Profilbild, um das Benutzermenü zu öffnen. Neben dem Wechseln der Gemeinde und dem Abmelden enthält es einen Schalter **Theme** mit **Light** und **Dark**. Das FreePlay Admin startet im Modus, den Ihr Gerät bevorzugt, und merkt sich Ihre Wahl in diesem Browser.
 
+## Sprache {#language}
+
+FreePlay Admin wird in der bevorzugten Sprache Ihres Browsers angezeigt, und Datums- und Zeitangaben werden entsprechend geschrieben. Es bietet [dieselben Sprachen wie die TV-App](../getting-started/index.md#language), zusätzlich Rumänisch, und zeigt für alle anderen Englisch an. Zum Ändern stellen Sie die bevorzugte Sprache in den Browsereinstellungen um und laden Sie die Seite neu. Namen von Bildschirmen, Playlists und Kalendern bleiben so, wie Sie sie eingegeben haben.
+
 ## Die Checkliste „Get started“
 
 Solange ein Schritt nicht erledigt ist, zeigt die Seite **Screens** eine Checkliste **Get started** mit vier Schritten und einem Link zu jedem: **Connect a provider**, **Build a playlist**, **Put it on the calendar** und **Pair a screen**. Erledigte Schritte zeigen ein Häkchen. Klicken Sie auf **Hide**, um die Checkliste in diesem Browser dauerhaft auszublenden. Was jeder Schritt beinhaltet, erfahren Sie unter [Scheduled Mode](./index.md#getting-started).

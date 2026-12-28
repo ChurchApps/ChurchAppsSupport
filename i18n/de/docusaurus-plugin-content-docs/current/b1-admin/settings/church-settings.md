@@ -113,7 +113,7 @@ Wenn der Gottesdiensttag nicht Sonntag ist, zeigt auch der Eintrag Region in der
 
 ## SMS-Versand {#texting}
 
-Verbinden Sie einen SMS-Anbieter, um aus B1 Admin SMS an eine Person oder eine ganze Gruppe zu senden. Die Nachrichten werden über Ihr eigenes Konto beim Anbieter verschickt, daher gelten dessen Preise und Limits.
+Verbinden Sie einen Anbieter für Textnachrichten, um aus B1 Admin SMS oder WhatsApp-Nachrichten an eine Person oder eine ganze Gruppe zu senden. Die Nachrichten werden über Ihr eigenes Konto beim Anbieter verschickt, daher gelten dessen Preise und Limits.
 
 1. Klicken Sie auf der Seite Einstellungen in der linken Liste auf **SMS-Versand** und dann im Abschnitt **SMS-Versand** auf **Bearbeiten**.
 2. Wählen Sie einen **Anbieter**:
@@ -121,6 +121,7 @@ Verbinden Sie einen SMS-Anbieter, um aus B1 Admin SMS an eine Person oder eine g
    - **Text In Church** -- geben Sie einen **API-Schlüssel** ein. Bitten Sie zuerst den Support von Text In Church um den Entwicklerzugang zur API und erstellen Sie dann einen Schlüssel im Bereich Kontoeinstellungen > Entwickler-API.
    - **Nalo Solutions** (Ghana) -- geben Sie den Authentifizierungsschlüssel aus Ihrem Nalo-Solutions-Konto als **API-Schlüssel** ein sowie eine **Absender-ID** (bis zu 11 Zeichen), die Nalo für Sie freigegeben hat.
    - **Twilio** -- verwenden Sie das eigene Twilio-Konto Ihrer Gemeinde; Twilio rechnet direkt mit Ihnen ab. Kopieren Sie **Account SID** und **Auth Token** aus der [Twilio Console](https://console.twilio.com) und tragen Sie eine **Absendernummer** ein – eine Twilio-Telefonnummer, die für A2P 10DLC registriert ist, im Format wie `+15551234567` (auch eine Messaging-Service-SID von Twilio funktioniert hier). Fügen Sie nach dem Speichern die eingehende Webhook-URL (siehe unten) in das Feld „A message comes in“ der Nummer in Twilio ein, damit STOP-Antworten auch in B1 erfasst werden.
+   - **WhatsApp** -- Verwenden Sie die eigene WhatsApp-Nummer Ihrer Gemeinde; Meta rechnet direkt mit Ihnen ab. Geben Sie einen **Access Token**, die **WhatsApp Business Account ID** und die **Phone Number ID** ein. Nachrichten benötigen Vorlagen, die Meta genehmigt hat; folgen Sie deshalb von Anfang an [WhatsApp-Nachrichten](./whatsapp.md).
 3. Klicken Sie auf **Speichern**.
 
 Um den SMS-Versand zu beenden, setzen Sie **Anbieter** auf **Keine** und speichern Sie. Dadurch wird der gespeicherte Anbieter entfernt.
@@ -135,7 +136,7 @@ Antwortet danach jemand auf eine Ihrer Nachrichten mit **STOP** (oder STOPALL, U
 Dies nutzt dieselbe Abmeldeeinstellung wie **Mich aus dem Mitgliederverzeichnis ausblenden**. Personen, die mit STOP antworten, werden daher auch in ihrem Profil als **Im Verzeichnis ausgeblendet** angezeigt. Das Feld erscheint nur, wenn der gespeicherte Anbieter ausgewählt ist – wechseln Sie das Auswahlfeld zu einem anderen Anbieter, speichern Sie zuerst, um die URL wieder zu sehen.
 :::
 
-Sobald ein Anbieter verbunden ist, sehen Mitarbeitende mit der Berechtigung zum Senden von SMS auf der Seite einer Gruppe die Schaltfläche **Text** (**Dieser Gruppe eine SMS senden**) und auf der Seite einer Person mit Mobilnummer die Schaltfläche **SMS senden**. Geben Sie Ihre Nachricht ein und klicken Sie auf **Senden**. Das Dialogfeld zählt die Zeichen und SMS-Segmente. Bei einer Gruppe zeigt es vor dem Senden an, wie viele Mitglieder die SMS erhalten werden:
+Sobald ein Anbieter verbunden ist, sehen Mitarbeitende mit der Berechtigung zum Senden von SMS auf der Seite einer Gruppe die Schaltfläche **Text** (**Dieser Gruppe eine SMS senden**) und auf der Seite einer Person mit Mobilnummer die Schaltfläche **SMS senden**. Geben Sie Ihre Nachricht ein und klicken Sie auf **Senden**. Das Dialogfeld zählt die Zeichen und SMS-Segmente. (Bei WhatsApp können Sie außerdem [eine genehmigte Vorlage auswählen](./whatsapp.md#sending-messages).) Bei einer Gruppe zeigt es vor dem Senden an, wie viele Mitglieder die SMS erhalten werden:
 
 - Mitglieder ohne hinterlegte Mobilnummer werden übersprungen.
 - Mitglieder, die **Mich aus dem Mitgliederverzeichnis ausblenden** gewählt haben, gelten als abgemeldet und werden übersprungen.
@@ -148,7 +149,7 @@ Unter dem Nachrichtenfeld zeigt das Dialogfeld SMS Platzhalter-Chips: **Vorname*
 Um eine Nachricht wiederzuverwenden, speichern Sie sie als [SMS-Vorlage](./email-templates.md#text-templates) (eine E-Mail-Vorlage in der Kategorie **SMS**) und wählen Sie sie unter **Vorlage laden (optional)** oben im SMS-Fenster aus.
 
 :::info
-Das Limit von 1.600 Zeichen gilt für die Nachricht, wie Sie sie eingeben. Nachdem die Platzhalter gefüllt sind, wird jeder Text, der länger als 1.600 Zeichen ist, an dieser Länge abgeschnitten.
+Das Limit von 1.600 Zeichen (900 bei WhatsApp) gilt für die Nachricht, wie Sie sie eingeben. Nachdem die Platzhalter gefüllt sind, wird jeder Text, der länger als 1.600 Zeichen ist, an dieser Länge abgeschnitten.
 :::
 
 SMS können auch automatisch aus einem Schritt eines [Workflows](../serving/workflows.md#sending-a-text) mit der Aktion **SMS senden** versandt werden. Diese nutzt denselben Anbieter und dieselben Platzhalter.

@@ -49,7 +49,7 @@ En dehors de la section Dons, chaque fiche de personne de **People** comporte un
 
 ## Dons en ligne
 
-B1 Admin s'intègre à **Stripe**, **Kingdom Funding** et **Paystack** pour accepter les dons en ligne. Une fois configurés, les membres peuvent donner via votre site B1.church, et ces dons apparaissent automatiquement dans vos registres. Consultez [Configuration des dons en ligne](online-giving-setup.md) pour commencer, et la [Référence des paramètres de dons](giving-settings.md) pour savoir à quoi correspond chaque champ sous **Settings > Giving**.
+B1 Admin s'intègre à **Stripe**, **Kingdom Funding**, **Paystack** et **PawaPay** (argent mobile) pour accepter les dons en ligne. Une fois configurés, les membres peuvent donner via votre site B1.church, et ces dons apparaissent automatiquement dans vos registres. Consultez [Configuration des dons en ligne](online-giving-setup.md) pour commencer, et la [Référence des paramètres de dons](giving-settings.md) pour savoir à quoi correspond chaque champ sous **Settings > Giving**.
 
 ## Qui peut voir quoi {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Si vous découvrez les dons dans B1 Admin, commencez par [configurer vos fonds](
 - [Gérer les fonds](funds.md) -- configurer et gérer les catégories de dons
 - [Campagnes et promesses](campaigns.md) -- suivre un objectif de collecte et les promesses des membres
 - [Relevés de dons](giving-statements.md) -- générer les relevés fiscaux des donateurs
-- [Configuration des dons en ligne](online-giving-setup.md) -- connecter Stripe, Kingdom Funding ou Paystack
+- [Configuration des dons en ligne](online-giving-setup.md) -- connecter Stripe, Kingdom Funding, Paystack ou PawaPay
 - [Référence des paramètres de dons](giving-settings.md) -- chaque champ sous Settings > Giving
 - [Dons échoués](failed-gifts.md) -- relancer les prélèvements refusés et faire le suivi auprès des donateurs
 - [Prise en charge multi-devises](multi-currency.md) -- dons et totaux dans plusieurs devises

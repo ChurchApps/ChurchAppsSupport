@@ -84,7 +84,7 @@ Modificare, mettere in pausa o annullare la donazione ricorrente di un'altra per
 
 ## Gestire i metodi di pagamento di un donatore {#managing-a-donors-payment-methods}
 
-Clicca su **Metodi di pagamento** per aprire **Metodi di pagamento**, un elenco delle carte e dei conti bancari salvati del donatore con le ultime quattro cifre ("Nessun metodo di pagamento salvato." quando non ce ne sono). L'elenco compare solo quando il tuo fornitore può memorizzare i metodi di pagamento (Stripe, Kingdom Funding o Paystack); con PayPal la vista è vuota.
+Clicca su **Metodi di pagamento** per aprire **Metodi di pagamento**, un elenco delle carte e dei conti bancari salvati del donatore con le ultime quattro cifre ("No saved payment methods." quando non ce ne sono). L'elenco compare solo quando il tuo fornitore può memorizzare i metodi di pagamento (Stripe, Kingdom Funding o Paystack); con PayPal e PawaPay la vista è vuota.
 
 - Clicca sul pulsante **+** e scegli **Aggiungi carta** o **Aggiungi conto bancario** (i conti bancari sono offerti per Stripe e Kingdom Funding). Inserisci i dati nel modulo che si apre e salva.
 - Un conto bancario aggiunto senza verifica immediata mostra un link **Verifica conto** finché non vengono inseriti gli importi dei micro-depositi del donatore.

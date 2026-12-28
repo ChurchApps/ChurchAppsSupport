@@ -50,6 +50,7 @@ For informasjon om hvordan dataene dine er beskyttet, se [Datasikkerhet](./data-
 ## Neste steg {#next-steps}
 
 - [Kirkeinnstillinger](./church-settings.md) -- Konfigurer informasjon om menigheten og merkevare
+- [WhatsApp-tekstmeldinger](./whatsapp.md) -- Send menighetens tekstmeldinger via WhatsApp
 - [Menighetsenheter](./campuses.md) -- Legg til lokasjoner for menigheter med flere steder
 - [Tilpasninger](./customizations.md) -- Legg til felt, kort, knapper og kolonner i B1 Admin-skjermer med en JSON-pakke
 - [Roller og tillatelser](./roles-permissions.md) -- Sett opp brukerroller og tilgangskontroll

@@ -78,6 +78,8 @@ Les personnes du personnel autorisées à envoyer des textos peuvent activer les
 
 Chaque texto commence par le nom de votre église, tient en un seul message texte, et se termine par « Répondez STOP pour vous désabonner. » Toute personne qui répond STOP cesse de recevoir des textos de votre église. Pour que les réponses STOP parviennent à B1, collez l'**URL du webhook des messages entrants (STOP)** de vos [paramètres de messagerie texte](../settings/church-settings.md#texting) dans le webhook de messages entrants de votre fournisseur.
 
+Si votre église envoie des textos via [WhatsApp](../settings/whatsapp.md), le canal est intitulé **WhatsApp** dans l'application B1, et les rappels partent avec votre modèle **Reminder** approuvé.
+
 ## Ce que les membres peuvent contrôler {#what-members-can-control}
 
 Les rappels respectent toujours les [Préférences de notification](../../b1-church/getting-started/notification-preferences.md) de chaque membre. Un membre peut :

@@ -15,12 +15,12 @@ ChurchApps의 공유 코드는 `@churchapps/*` 범위로 npm에 게시됩니다.
 
 | 패키지 | 설명 | 사용처 |
 |---------|-------------|---------|
-| [`@churchapps/helpers`](./helpers.md) | 기반 계층입니다. 프레임워크에 의존하지 않는 헬퍼 함수와, 앱 간 데이터 계약을 이루는 공유 TypeScript 인터페이스를 제공합니다 | 모든 프로젝트 |
-| [`@churchapps/apihelper`](./api-helper.md) | 서버 측 Express 유틸리티입니다. 인증, 기본 컨트롤러, 데이터베이스 접근, AWS 및 이메일 연동을 제공합니다 | 모든 API |
+| [`@churchapps/helpers`](./helpers.md) | 기반 계층입니다. 프레임워크에 의존하지 않는 헬퍼 함수와, 앱 간 데이터 계약을 이루는 공유 TypeScript 인터페이스를 제공합니다 | LessonsApi를 제외한 모든 프로젝트 |
+| [`@churchapps/apihelper`](./api-helper.md) | 서버 측 Express 유틸리티입니다. 인증, 기본 컨트롤러, 데이터베이스 접근, AWS 및 이메일 연동을 제공합니다 | Api, AskApi |
 | [`@churchapps/apphelper`](./app-helper.md) | 공유 React 컴포넌트와 기능 모듈입니다(로그인, 기부, 양식, 마크다운, 웹사이트) | 모든 웹 앱 |
 | `@churchapps/content-providers` | 서드파티 콘텐츠 제공자(Lessons.church, Planning Center, Dropbox 등)를 추상화합니다 | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | B1.church 연동을 만들기 위한 도구 모음입니다. 웹훅 검증, 타입이 지정된 REST 클라이언트, OAuth 헬퍼를 제공합니다 | 외부 연동 개발자 |
-| `@churchapps/texting` | SMS 제공자 추상화입니다(Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio) | Api |
+| `@churchapps/texting` | SMS 제공자 추상화입니다(Text In Church, Clearstream, Mutual Ministry, MinistryStuff, Nalo Solutions, Twilio, WhatsApp) | Api |
 
 의존 방향은 엄격하게 아래를 향합니다. 앱은 `apihelper`와 `apphelper`에 의존하고, 이 두 패키지는 `@churchapps/helpers`를 **피어 의존성**으로 선언하여 각 앱이 정확히 한 벌의 복사본만 사용하도록 합니다.
 

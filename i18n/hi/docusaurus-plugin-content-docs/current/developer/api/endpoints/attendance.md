@@ -137,7 +137,7 @@ Base path: `/attendance/visits`
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | सभी विज़िट सूचीबद्ध करें। `?personId=` से फ़िल्टर करें |
-| GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट प्राप्त करें |
+| GET | `/:id` | JWT | Attendance.View | ID के आधार पर विज़िट प्राप्त करें। वह मौजूद न हो तो `404` |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | किसी सेवा में लोगों के लिए चेक-इन डेटा लोड करें। अंतिम दर्ज की गई तारीख के विज़िट सत्रों सहित विज़िट लौटाता है |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | वर्तमान विज़िट (देखें [नीचे](#current-visits)) जो चेक-आउट नहीं हुईं, कॉमा से अलग किए गए व्यक्ति ID की सूची के लिए। हर विज़िट में उसके `visitSessions` शामिल होते हैं, और हर एक के साथ उसका `session`। `peopleIds` खाली होने पर `400` |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | वर्तमान विज़िट (देखें [नीचे](#current-visits)) जो चेक-आउट नहीं हुईं और सुरक्षा कोड `code` रखती हैं (केस-इनसेंसिटिव), `visitSessions` और उनके `session` के साथ। चेक-आउट पर एक ही कोड के तहत चेक-इन किए सभी लोगों को खोजने के लिए उपयोग होता है |

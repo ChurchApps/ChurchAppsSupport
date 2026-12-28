@@ -176,7 +176,7 @@ Dopo aver inviato una richiesta, il pulsante viene sostituito dall'avviso **Rich
 
 Se non eri connesso e hai fatto clic su **Accedi per partecipare**, dopo l'accesso torni al gruppo e il passaggio di adesione parte automaticamente: un gruppo aperto ti aggiunge subito, mentre un gruppo che richiede approvazione apre la finestra **Richiedi di partecipare**.
 
-Se non compare nessuno dei due pulsanti, il gruppo è chiuso e i membri devono essere aggiunti manualmente da un leader o da un amministratore.
+Se non compare nessuno dei due pulsanti, il gruppo è chiuso e i membri devono essere aggiunti manualmente da un leader o da un amministratore. I ministeri di servizio non mostrano mai un pulsante di adesione, perché sono i loro responsabili a scegliere chi ne fa parte.
 
 :::info
 Devi aver effettuato l'accesso per unirti o richiedere di partecipare a un gruppo. Se un gruppo è chiuso e vuoi unirti, contatta l'ufficio della chiesa o uno dei leader del gruppo.

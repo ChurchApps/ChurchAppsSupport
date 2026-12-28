@@ -1,13 +1,13 @@
 ---
 title: "ApiHelper"
-description: "Reference for the @churchapps/apihelper package used by all ChurchApps Express APIs in the Packages workspace, covering local build, testing with a Yarn portal, and changeset publishing."
+description: "Reference for the @churchapps/apihelper package used by the ChurchApps Express APIs in the Packages workspace, covering local build, testing with a Yarn portal, and changeset publishing."
 ---
 
 # ApiHelper
 
 <div class="article-intro">
 
-The `@churchapps/apihelper` package provides server-side utilities for all ChurchApps Express.js APIs. It includes the base controller class, JWT authentication, database utilities, and AWS integrations that every API project depends on.
+The `@churchapps/apihelper` package provides server-side utilities for ChurchApps Express.js APIs. It includes the base controller class, JWT authentication, database utilities, and AWS integrations.
 
 </div>
 
@@ -24,11 +24,12 @@ The `@churchapps/apihelper` package provides server-side utilities for all Churc
 
 - **CustomBaseController** -- base class for API controllers, built on `inversify-express-utils`
 - **Auth** -- JWT authentication via `CustomAuthProvider`, `AuthenticatedUser`, and `Principal`
-- **Database utilities** -- `DB.query` / `DB.queryOne` and the `Pool` class for MySQL connection management, plus `MySqlHelper` and `DBCreator` for schema setup. Api and LessonsApi store their data in SQLite and no longer use these
+- **Database utilities** -- `DB.query` / `DB.queryOne` and the `Pool` class for MySQL connection management, plus `MySqlHelper` and `DBCreator` for schema setup. Api stores its data in SQLite and does not use these. Since 2.0.0, `mysql2` is an optional peer dependency: an app that uses `Pool`, `DB`, or `DBCreator` must add `mysql2` to its own dependencies, or `Pool.initPool()` throws an error that says so
 - **AWS integrations** -- `AwsHelper` for S3 file storage and SSM Parameter Store reads
 - **Email** -- `EmailHelper` supporting SES and SMTP transports
 - **Config loading** -- `EnvironmentBase` reads connection strings and secrets from environment variables or Parameter Store
-- **Misc** -- `EncryptionHelper`, `FileStorageHelper`, `LoggingHelper`, `BasePermissions`, `SlugHelper`
+- **Logging** -- `LoggingHelper` writes one JSON line per message to stdout. On Lambda the lines go to the function's own CloudWatch log group; before 2.0.0 they went to a separate `<appName>_<appEnv>` group
+- **Misc** -- `EncryptionHelper`, `FileStorageHelper`, `BasePermissions`, `SlugHelper`
 
 ## Setup for Local Development
 
@@ -61,7 +62,7 @@ To test changes inside a consuming API, use a temporary Yarn portal -- see [Loca
 Releases go through changesets: run `yarn changeset` at the workspace root with every change, then `yarn publish-all` when ready to release. See the [Shared Libraries Overview](./index.md#releasing-with-changesets) for the full flow.
 
 :::info
-This package is a dependency of every ChurchApps API -- the core Api, AskApi, and LessonsApi. When making changes, test against an API locally before publishing.
+The core Api and AskApi depend on this package (AskApi is still on an older 0.x version). LessonsApi no longer uses it and keeps its own small helpers in `src/shared/` and `src/http/`. When making changes, test against the core Api locally before publishing.
 :::
 
 ## Related Articles

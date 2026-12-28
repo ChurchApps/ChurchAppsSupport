@@ -49,7 +49,7 @@ Fora da seção Doações, cada registro de pessoa em **Pessoas** tem um cartão
 
 ## Doações online
 
-O B1 Admin se integra ao **Stripe**, ao **Kingdom Funding** e ao **Paystack** para receber doações online. Depois de configurado, os membros podem contribuir pelo seu site B1.church, e essas doações aparecem automaticamente nos seus registros. Consulte [Configuração de doações online](online-giving-setup.md) para começar e a [Referência de configurações de contribuição](giving-settings.md) para o que cada campo em **Configurações > Contribuições** faz.
+O B1 Admin se integra ao **Stripe**, ao **Kingdom Funding**, ao **Paystack** e ao **PawaPay** (dinheiro móvel) para receber doações online. Depois de configurado, os membros podem contribuir pelo seu site B1.church, e essas doações aparecem automaticamente nos seus registros. Consulte [Configuração de doações online](online-giving-setup.md) para começar e a [Referência de configurações de contribuição](giving-settings.md) para o que cada campo em **Configurações > Contribuições** faz.
 
 ## Quem pode ver o quê {#who-can-see-what}
 
@@ -83,7 +83,7 @@ Se você é novo em doações no B1 Admin, comece [configurando seus fundos](fun
 - [Gerenciar fundos](funds.md) -- configure e gerencie as categorias de contribuição
 - [Campanhas e promessas](campaigns.md) -- acompanhe uma meta de arrecadação e as promessas dos membros
 - [Declarações de contribuição](giving-statements.md) -- gere declarações fiscais para os doadores
-- [Configuração de doações online](online-giving-setup.md) -- conecte o Stripe, o Kingdom Funding ou o Paystack
+- [Configuração de doações online](online-giving-setup.md) -- conecte o Stripe, o Kingdom Funding, o Paystack ou o PawaPay
 - [Referência de configurações de contribuição](giving-settings.md) -- cada campo em Configurações > Contribuições
 - [Ofertas Não Pagas](failed-gifts.md) -- tente novamente cobranças recorrentes recusadas e faça o acompanhamento com os doadores
 - [Suporte a várias moedas](multi-currency.md) -- contribuições e totais em mais de uma moeda

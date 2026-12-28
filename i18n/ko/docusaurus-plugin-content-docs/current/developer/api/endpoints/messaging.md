@@ -21,17 +21,21 @@ description: "ChurchApps 메시징 API 엔드포인트 참조: 대화, 메모 �
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | 쉼표로 구분한 ID로 대화를 조회하며, 첫 메시지와 마지막 메시지를 포함합니다. |
 | GET | `/messages/:contentType/:contentId` | JWT | — | 콘텐츠의 대화를 페이지 단위 메시지와 함께 조회합니다(`?page=&limit=`). |
-| GET | `/posts` | JWT | — | 현재 사용자의 그룹에 있는 게시물 유형 대화를 조회합니다. |
+| GET | `/posts` | JWT | — | 현재 사용자의 그룹에 있는 게시물 유형 대화를 조회합니다. 비공개 메시지 스레드는 절대 포함되지 않습니다 |
 | GET | `/posts/group/:groupId` | JWT | — | 특정 그룹의 게시물 유형 대화를 조회합니다. |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | B1 Admin 메모 페이지를 위해 모든 레코드의 최신 메모를 조회합니다. `section`은 `people`, `groups`, `events`, `workflows` 중 하나이며(그 외에는 400), `limit` 기본값은 25(최대 100), `before`는 이전 페이지의 커서입니다. 각 메모는 자체 유형의 규칙(사람 편집 / 기밀 메모 권한, 그룹 리더, 행사 조회자, 워크플로 카드 조회자)을 여전히 통과해야 하므로, 호출자는 열 수 있는 메모만 봅니다. 메모 텍스트는 300자로 잘립니다. |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | 행사 요청 토론의 메시지 수: 스레드가 있는 요청마다 `{ eventId, postCount }` 행 하나. 쉼표로 구분된 행사 ID는 최대 200개. 달력 직원(Content Edit 또는 Calendars Admin)은 모든 ID를 받고, 그 밖의 사람은 자신이 요청한 것만 받음 |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | 콘텐츠의 현재 대화를 가져오거나 만듭니다(contentId를 자동 복호화). |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | 콘텐츠 유형과 ID로 대화를 조회합니다. |
 | GET | `/:churchId/:id` | Public | — | ID로 단일 대화를 조회합니다. |
-| POST | `/` | JWT | — | 대화를 생성하거나 업데이트합니다(일괄). |
-| POST | `/start` | JWT | — | 초기 댓글 메시지와 함께 새 대화를 시작합니다. |
+| POST | `/` | JWT | — | 대화를 생성하거나 업데이트합니다(일괄). `groupId`로 시작하려면 호출자가 그 그룹에 속하거나 `content.edit` 권한이 있어야 합니다 |
+| POST | `/start` | JWT | — | 초기 댓글 메시지와 함께 새 대화를 시작합니다. `POST /`와 같은 규칙이 적용됩니다 |
 | POST | `/ensure` | JWT | — | 호출자의 교회를 위한 공개 실시간 스트림 채팅방을 가져오거나 만듭니다. 본문: `{ contentType, contentId }`이며, `contentType`은 반드시 `streamingLive`여야 합니다. 해당 `contentId`의 현재 대화를 반환하고, 없으면 만듭니다(공개, 익명 게시 허용). 로그인한 사용자가 없거나, 다른 `contentType`이거나, `contentId`가 빠지면 `401` |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | 대화를 삭제합니다. |
+
+### 비공개 메시지 접근 제어 {#private-message-access-control}
+
+`contentType: "privateMessage"`인 대화는 그 안의 두 사람만 읽고 게시할 수 있습니다. `content.edit`를 포함해 어떤 권한도 접근을 허용하지 않습니다. 직원은 이 페이지의 어떤 경로로도 비공개 메시지나 그 스레드를 읽거나, 편집하거나, 삭제할 수 없습니다. 그런 호출은 `401`을 받으며, 목록을 반환하는 경로는 비공개 스레드를 제외합니다. `GET /current/:churchId/privateMessage/:contentId`는 항상 `401`을 반환하므로, 대신 대화 ID로 스레드를 여세요.
 
 ### 사람 메모 접근 제어 {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Authorization: Bearer <token>
 | GET | `/conversation/:conversationId` | JWT | — | 대화의 모든 메시지를 조회합니다. |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | 대화의 모든 메시지를 조회합니다(라이브 채팅용 공개 catchup). |
 | GET | `/:churchId/:id` | Public | — | ID로 단일 메시지를 조회합니다. |
-| POST | `/` | JWT | — | 메시지를 저장합니다(일괄). 실시간 업데이트를 보내고 알림을 트리거합니다. 기존 메시지를 업데이트하려면 작성자이거나 `content.edit` 권한이 있어야 하며, 저장된 작성자는 다시 지정할 수 없습니다. |
+| POST | `/` | JWT | — | 메시지를 저장합니다(일괄). 실시간 업데이트를 보내고 알림을 트리거합니다. 보낸 `personId`와 관계없이 새 메시지는 항상 로그인한 사람으로 저장됩니다. 기존 메시지를 업데이트하려면 작성자이거나 `content.edit` 권한이 있어야 하며(비공개 메시지에서는 작성자만), 작성자와 대화는 바꿀 수 없습니다. 메시지를 찾을 수 없으면 `404` |
 | POST | `/send` | Public | — | 메시지를 보냅니다(일괄, 공개). WebSocket으로 실시간 업데이트를 보내고 알림을 트리거합니다. |
 | POST | `/setCallout` | JWT | — | (레거시) 실시간으로 강조 메시지를 방송합니다. 활성 클라이언트가 없으며, 라이브 스트림 채팅은 더 이상 강조 메시지를 표시하지 않습니다. |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | 호출자의 이모지 반응을 토글합니다. 본문: `{ emoji }`. 반응을 추가하거나, 호출자가 같은 이모지로 이미 반응했다면 제거하고, 대화에 `reaction` 이벤트를 방송합니다. `{ messageId, emoji, added }`를 반환합니다. 그룹 구성원은 자신이 속한 그룹 피드(게시할 수 없는 피드 포함), 개인 메시지의 두 당사자, 호스트 채팅에서 `chat.host` 권한이 있는 호스트, 그 메모에 게시할 수 있는 사람이나 해당 워크플로 카드 또는 할 일을 열 수 있는 사람, 공개 라이브 스트림 방에서 로그인한 모든 교회 사용자, 그리고 어디에서든 `content.edit` 직원이 허용됩니다. 그 밖에는 `401`. `emoji`가 없으면 `400`; 메시지나 그 대화를 찾을 수 없으면 `404` |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | 현재 사용자의 이모지 반응을 토글합니다. 본문: `{ emoji }`. 반응을 추가하거나, 호출자가 같은 이모지로 이미 반응했다면 제거하고, 대화에 `reaction` 이벤트를 방송합니다. `{ messageId, emoji, added }`를 반환합니다. 그룹 구성원은 자신이 속한 그룹 피드(게시할 수 없는 피드 포함), 비공개 메시지의 두 당사자, 호스트 채팅에서 `chat.host` 권한이 있는 호스트, 그 메모에 게시할 수 있는 사람이나 해당 워크플로 카드 또는 할 일을 열 수 있는 사람, 공개 라이브 스트림 방에서 로그인한 모든 교회 사용자, 그리고 비공개 메시지를 제외하고 어디에서든 `content.edit` 직원이 허용됩니다. 그 밖에는 `401`. `emoji`가 없으면 `400`; 메시지나 그 대화를 찾을 수 없으면 `404` |
 | DELETE | `/:id` | JWT | Author or moderator | 메시지를 삭제하고 삭제를 실시간으로 방송합니다. 메시지를 찾을 수 없으면 `404`; 호출자가 작성자도 아니고 관리할 권한도 없으면 `401`. [메시지 관리](#message-moderation)를 참고하세요 |
 
 ### 메시지 관리 {#message-moderation}
@@ -97,7 +101,7 @@ Authorization: Bearer <token>
 메시지 삭제가 허용되는 대상은 다음과 같습니다.
 
 - 메시지의 작성자
-- `content.edit` 권한이 있는 직원(교회 내 어디서든)
+- `content.edit` 권한이 있는 직원(교회 내 어디서든, 비공개 메시지는 제외);
 - **그룹 리더**: `contentType`이 `group` 또는 `groupAnnouncement`이고 `contentId`가 리더가 이끄는 그룹인 대화에 한정됩니다(JWT의 `leaderGroupIds`).
 
 행사 요청 토론(`contentType`이 `eventRequest`, `contentId`는 행사 ID)은 달력 직원(Content Edit 또는 Calendars Admin)과 행사를 요청한 사람만 읽고 쓸 수 있습니다. 행사의 `eventNote` 직원 메모와는 분리되어 있습니다. 요청자는 자신의 메시지만 삭제할 수 있고, 달력 직원은 스레드의 어떤 메시지든 삭제할 수 있습니다.
@@ -164,7 +168,7 @@ POST /messaging/messages/send
 | POST | `/create` | JWT | `messaging.admin` | 여러 사람에게 알림을 생성합니다. 본문: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | 특정 사람의 모든 알림을 읽음으로 표시합니다. |
 | POST | `/sendTest` | JWT | — | 테스트 푸시 알림을 보냅니다. 본문: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | 호출자의 교회에 있는 한 사람에게 외부 트리거에서 알림을 생성합니다. 본문: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. 본문의 `churchId`는 읽지 않습니다 |
+| POST | `/ping` | JWT | `messaging.admin` | 호출자의 교회에 있는 한 사람에게 알림을 생성합니다. 본문: `{ personId, contentType, contentId, message }`. 호출자가 트리거한 사람으로 기록됩니다. 본문의 `churchId` 또는 `triggeredByPersonId`는 읽지 않습니다 |
 | DELETE | `/my` | JWT | — | 현재 사용자의 모든 알림을 삭제합니다. 읽지 않은 개인 메시지를 추적하는 숨겨진 항목은 유지됩니다 |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | 알림을 삭제합니다. |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | 푸시가 그룹 구성원 중 몇 명에게 도달할지 셉니다. |
@@ -311,7 +315,7 @@ Authorization: Bearer <token>
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: 서버의 VAPID 공개 키(설정되지 않았으면 `""`)와 웹 푸시가 구성되었는지 여부. 두 VAPID 키가 모두 있을 때 구성된 것으로 봅니다 |
-| POST | `/subscribe` | JWT | — | 현재 사용자의 브라우저 구독을 저장합니다. 본문: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`. `endpoint`는 `https` URL이어야 하며 `appName`의 기본값은 `B1AppPwa`입니다. 교회의 기기 중 그 구독 또는 엔드포인트를 이미 가진 것을 업데이트하고(없으면 새로 만듦), 호출자에게 연결하며, 같은 엔드포인트를 가진 교회의 다른 기기 행은 제거합니다. `{ success: true, id }`를 반환하며, 잘못된 본문은 `200`과 `{ success: false, error: "invalid subscription" }`를 반환 |
+| POST | `/subscribe` | JWT | — | 현재 사용자의 브라우저 구독을 저장합니다. 본문: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`. `endpoint`는 공개 호스트의 `https` URL이어야 하며, `appName`의 기본값은 `B1AppPwa`입니다. 교회의 기기 중 그 구독 또는 엔드포인트를 이미 가진 것을 업데이트하고(없으면 새로 만듦), 호출자에게 연결하며, 같은 엔드포인트를 가진 교회의 다른 기기 행은 제거합니다. `{ success: true, id }`를 반환하며, 잘못된 본문은 `200`과 `{ success: false, error: "invalid subscription" }`를 반환 |
 | POST | `/unsubscribe` | Public | — | 어느 교회에 있든 구독 엔드포인트를 가진 기기 행을 모두 삭제합니다. 본문: `{ endpoint }`, 40자 이상의 `https` URL이어야 함(아니면 `{ success: false }`). 로그인이 필요 없으며, 엔드포인트 URL을 알고 있다는 것이 유일한 확인입니다. `{ success: true }`를 반환 |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | 기기 ID로 구독을 삭제합니다. `{ success: true }`를 반환합니다. 기기가 호출자의 것이 아니거나 없으면 `401` |
 
@@ -319,14 +323,19 @@ Authorization: Bearer <token>
 
 기본 경로: `/messaging/texting`
 
-SMS 문자 제공업체, 그룹 문자 메시지, 전달 추적을 관리합니다.
+SMS 및 WhatsApp 문자 제공업체, 그룹 문자 메시지, 전달 추적을 관리합니다.
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | 교회의 문자 제공업체를 조회합니다(자격 증명은 가려집니다). |
-| GET | `/status` | JWT | — | `{ enabled }` — 교회에 활성화된 문자 제공업체가 있는지 여부입니다. 로그인한 교회 사용자라면 누구나 호출할 수 있으며, 문자를 보낼 수 있을 때만 **문자** 옵션을 표시하는 데 사용합니다. |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` — 제공업체에 붙여넣을 교회의 수신(STOP) 웹훅 URL입니다. |
-| POST | `/inbound/:churchId/:token` | Public | — | 제공업체의 수신 메시지 웹훅입니다. `token`은 교회 ID의 HMAC입니다(일치하지 않으면 `401`). 정확히 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`)인 답장은 그 휴대폰 번호를 가진 모든 사람을 `smsOptedOut`으로 표시하고 `allowSms`를 끄며, `{ optedOut: <count> }`를 반환합니다. `START` 또는 `UNSTOP` 답장은 그 사람들의 `smsOptedOut`을 해제하고 `{ optedIn: <count> }`를 반환하며, `allowSms`를 다시 켜지는 않습니다. 그 밖의 답장은 `{ optedOut: 0 }`을 반환 |
+| GET | `/status` | JWT | — | `{ enabled, channel }` — 교회에 활성화된 문자 제공업체가 있는지, 그리고 그 문자가 `sms`로 나가는지 `whatsapp`으로 나가는지 여부입니다. 로그인한 교회 사용자라면 누구나 호출할 수 있으며, 문자를 보낼 수 있을 때만 **문자** 옵션을 표시하는 데 사용합니다. |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` — 제공업체에 붙여넣을 교회의 수신(STOP) 웹훅 URL과, WhatsApp에서 Meta가 요구하는 검증 토큰입니다. |
+| GET | `/inbound/:churchId/:token` | Public | — | WhatsApp용 Meta 웹훅 확인입니다. 경로의 토큰과 `hub.verify_token`이 모두 교회와 일치하면 `hub.challenge`를 일반 텍스트로 반환하며, 그렇지 않으면 `403`을 반환합니다. |
+| POST | `/inbound/:churchId/:token` | Public | — | 제공업체의 수신 메시지 웹훅입니다. `token`은 교회 ID의 HMAC입니다(일치하지 않으면 `401`). 정확히 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`)인 답장은 그 휴대폰 번호를 가진 모든 사람을 `smsOptedOut`으로 표시하고 `allowSms`를 끄며, `{ optedOut: <count> }`를 반환합니다. `START` 또는 `UNSTOP` 답장은 그 사람들의 `smsOptedOut`을 해제하고 `{ optedIn: <count> }`를 반환하며, `allowSms`를 다시 켜지는 않습니다. 그 밖의 답장은 `{ optedOut: 0 }`을 반환합니다. WhatsApp 웹훅(`object: "whatsapp_business_account"`)은 여러 답장과 전달 실패를 한 번에 담을 수 있으며 `{ optedOut, optedIn, failed }`를 반환합니다. |
+| GET | `/whatsapp/number` | JWT | `texting.send` | Meta가 보고하는 교회의 WhatsApp 번호: `{ displayNumber, verifiedName, status }`. 등록되면 `status`는 `CONNECTED`입니다. Meta에 연결할 수 없으면 `{ error: "number_unavailable" }`. 교회의 제공업체가 WhatsApp이 아니면 `400` |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | 문자를 보낼 수 있도록 번호를 Meta에 등록합니다. 본문: `{ pin }`(6자리, 저장되지 않음). `{ success: true }`를 반환하거나, Meta의 메시지와 함께 `400`을 반환합니다. 자동으로 다시 시도하지 마세요. Meta는 72시간 동안 10회까지만 시도를 허용합니다 |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | 교회의 WhatsApp 템플릿: `{ templates, starters, languages }`. `starters`는 B1이 제출할 수 있는 일반 템플릿입니다. Meta에 연결할 수 없으면 `templates`는 비어 있고 `error`는 `templates_unavailable`입니다. 교회의 제공업체가 WhatsApp이 아니면 `400` |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | 일반 템플릿을 검토를 위해 Meta에 제출하고, 앱을 계정의 웹훅에 구독시킵니다. 본문: `{ starter, language }`이며, `starter`는 `notice` 또는 `announcement`, `language`는 `en`, `fr`, `pt_PT`, `sw` 중 하나입니다. `{ status }`를 반환하며, 템플릿은 수락되었지만 구독이 실패한 경우에는 `webhookError`도 포함합니다. 템플릿이 거부되면 Meta의 메시지와 함께 `400`을 반환합니다 |
 | GET | `/credits` | JWT | — | 교회의 문자 크레딧 상태. 활성화된 문자 제공업체가 없으면 `{ configured: false, supported: false }`. MinistryStuff 이외의 제공업체이면 `{ configured: true, supported: false }`. MinistryStuff이면 `{ configured: true, supported: true }`와 그 서비스가 보고하는 크레딧 필드, 잔액을 가져올 수 없으면 `hasCredits: false, error: "unavailable"`. 읽기 전용이며 크레딧을 사용하지 않음 |
 | GET | `/preview/:groupId` | JWT | `texting.send` | 그룹 문자의 수신자를 미리 봅니다(대상, 수신 거부, 전화번호 없음 수). |
 | POST | `/preview` | JWT | `texting.send` | 특정 사람들에게 보낼 문자의 수신자를 미리 봅니다. 본문: `{ personIds }`. 개수만 반환합니다: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. 휴대폰 번호를 공유하는 사람은 `eligibleCount`에 한 번만 셉니다. 아무것도 보내지 않습니다 |

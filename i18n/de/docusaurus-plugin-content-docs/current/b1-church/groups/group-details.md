@@ -176,7 +176,7 @@ Nachdem Sie eine Anfrage gesendet haben, wird die Schaltfläche durch den Hinwei
 
 Wenn Sie nicht angemeldet waren und auf **Anmelden, um beizutreten** geklickt haben, kehren Sie nach der Anmeldung zur Gruppe zurück, und der Beitrittsschritt startet automatisch: Eine offene Gruppe nimmt Sie sofort auf, und eine Gruppe, die eine Genehmigung verlangt, öffnet das Dialogfeld **Beitritt anfragen**.
 
-Wenn keine der Schaltflächen erscheint, ist die Gruppe geschlossen, und Mitglieder müssen von einer Leitung oder einem Administrator manuell hinzugefügt werden.
+Wenn keine der Schaltflächen erscheint, ist die Gruppe geschlossen, und Mitglieder müssen von einer Leitung oder einem Administrator manuell hinzugefügt werden. Dienstbereiche zeigen nie eine Beitreten-Schaltfläche, weil ihre Leiter entscheiden, wer dazugehört.
 
 :::info
 Sie müssen angemeldet sein, um einer Gruppe beizutreten oder eine Beitrittsanfrage zu stellen. Wenn eine Gruppe geschlossen ist und Sie beitreten möchten, wenden Sie sich an das Gemeindebüro oder an eine der Leitenden der Gruppe.

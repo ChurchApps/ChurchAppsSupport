@@ -65,8 +65,8 @@ ChurchApps लगभग 20 स्वतंत्र रिपॉज़िटर�
 
 | पैकेज | उद्देश्य | उपयोग करने वाले |
 |---------|---------|----------|
-| `@churchapps/helpers` | मूल उपयोगिताएँ और साझा TypeScript interfaces (DateHelper, ApiHelper, CurrencyHelper, आदि) | सभी प्रोजेक्ट |
-| `@churchapps/apihelper` | Express सर्वर उपयोगिताएँ (auth, base controllers, डेटाबेस एक्सेस, AWS एकीकरण) | सभी APIs |
+| `@churchapps/helpers` | मूल उपयोगिताएँ और साझा TypeScript interfaces (DateHelper, ApiHelper, CurrencyHelper, आदि) | LessonsApi को छोड़कर सभी प्रोजेक्ट |
+| `@churchapps/apihelper` | Express सर्वर उपयोगिताएँ (auth, base controllers, डेटाबेस एक्सेस, AWS एकीकरण) | Api, AskApi |
 | `@churchapps/apphelper` | React component लाइब्रेरी, जिसमें login, donations, forms, markdown, और website building के लिए subpath modules हैं | सभी web apps |
 | `@churchapps/content-providers` | तृतीय-पक्ष कंटेंट प्रदाता का abstraction (Lessons.church, Planning Center, Dropbox, और अन्य) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | B1.church इंटीग्रेशन टूलकिट: webhooks, REST client, OAuth | बाहरी इंटीग्रेशन developers |
@@ -81,12 +81,12 @@ Frontend Apps              Shared Libraries           Backend APIs
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-सभी frontend apps `@churchapps/helpers` पर निर्भर हैं। Web apps अतिरिक्त रूप से `@churchapps/apphelper` पैकेज पर निर्भर हैं। सभी backend APIs `@churchapps/helpers` और `@churchapps/apihelper`, दोनों पर निर्भर हैं।
+सभी frontend apps `@churchapps/helpers` पर निर्भर हैं। Web apps अतिरिक्त रूप से `@churchapps/apphelper` पैकेज पर निर्भर हैं। Api और AskApi `@churchapps/helpers` और `@churchapps/apihelper`, दोनों पर निर्भर हैं। LessonsApi कोई साझा पैकेज उपयोग नहीं करता।
 
 ## अगले चरण
 

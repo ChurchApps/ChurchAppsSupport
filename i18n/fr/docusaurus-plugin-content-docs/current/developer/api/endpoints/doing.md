@@ -13,7 +13,7 @@ Le module Doing gère la planification des services, la planification des béné
 
 **Chemin de base :** `/doing`
 
-Dans la colonne Autorisation, **Modification du ministère** signifie que l'appelant a Plans.Edit ou fait partie du ministère (le groupe auquel appartient un plan ou un type de plan), et **Modification du plan** signifie la même vérification à l'égard du ministère propriétaire du plan. Un appelant qui échoue à une vérification indiquée reçoit un 401.
+Dans la colonne Autorisation, **Modification du ministère** signifie que l'appelant a Plans.Edit ou est responsable du ministère (le groupe auquel appartient un plan ou un type de plan, marqué `ministry`), et **Modification du plan** signifie la même vérification à l'égard du ministère propriétaire du plan. Un appelant qui échoue à une vérification indiquée reçoit un 401.
 
 ## Plans
 
@@ -73,7 +73,7 @@ Chemin de base : `/doing/planTypes`
 | GET | `/:id` | JWT | — | Obtenir un type de plan par ID |
 | GET | `/ids?ids=` | JWT | — | Obtenir plusieurs types de plans par ID séparés par des virgules |
 | GET | `/ministryId/:ministryId` | JWT | — | Obtenir les types de plans d'un ministère |
-| POST | `/` | JWT | Ministry edit | Créer ou mettre à jour des types de plans |
+| POST | `/` | JWT | Ministry edit | Créer ou mettre à jour des types de plans. Déplacer un type de plan vers un autre ministère exige Ministry edit dans les deux |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Enregistrer la coupe de leçon du type de plan : les parties d'une leçon qu'un plan personnalisé a conservées dans son ordre de service, réappliquées aux leçons planifiées dans ce type de plan. Corps : `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` doit être un plan lié à une leçon de ce type de plan dont l'ordre de service contient encore des éléments de leçon (400 sinon). Avec `preview: true`, rien n'est enregistré et le résultat est `{ keep, upcoming: [{ planId, name, serviceDate }] }`, soit les leçons à venir auxquelles la coupe s'appliquerait. Sinon, renvoie `{ keep, applied }` ; `applyUpcoming: true` recoupe ces leçons à venir, en remplaçant leur ordre de service, et les liste dans `applied` sous la forme `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Effacer la coupe de leçon enregistrée du type de plan |
 | DELETE | `/:id` | JWT | Ministry edit | Supprimer un type de plan |
@@ -289,7 +289,7 @@ Un flux de travail dont `workflowType` vaut `assignmentConfirmation` est un flux
 | GET | `/templates` | JWT | Tasks.Admin | Modèles de démarrage pour les nouveaux flux de travail : `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Créer ou mettre à jour des flux de travail (lot). Champs : `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` doit être vide ou valoir `assignmentConfirmation`, et ne peut pas être modifié une fois le flux de travail créé (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Créer un flux de travail à partir d'un modèle de démarrage, avec les étapes, les actions d'étape et les routes du modèle. Corps : `{ templateKey, name? }`. 404 pour une clé inconnue. Le modèle `assignmentConfirmation` envoie des textos, il exige donc aussi Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copier un flux de travail, nommé d'après l'original auquel on ajoute `(copy)`, avec ses étapes et ses actions d'étape. Les routes d'étape et leurs conditions ne sont copiées que pour un flux de travail de confirmation de service ; les déclencheurs et les cartes ne sont jamais copiés. Renvoie le nouveau flux de travail ; 404 si la source est introuvable |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copier un flux de travail, nommé d'après l'original auquel on ajoute `(copy)`, avec ses étapes et ses actions d'étape. Les routes d'étape et leurs conditions ne sont copiées que pour un flux de travail de confirmation de service ; les déclencheurs et les cartes ne sont jamais copiés. Renvoie le nouveau flux de travail ; 404 si la source est introuvable, et 401 lorsque l'appelant n'a pas l'autorisation pour l'une de ses [actions d'étape](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Supprimer un flux de travail avec ses déclencheurs, ses étapes, ses actions d'étape et ses routes d'étape. Ses cartes ouvertes sont fermées, et non supprimées |
 
 ## Catégories de flux de travail
@@ -329,7 +329,7 @@ Une route appartient à une étape (`stepId`, avec son `workflowId`) et a un `tr
 | POST | `/` | JWT | Tasks.Admin | Créer ou mettre à jour des routes (lot). L'enregistrement d'une route `personMatch` crée aussi sa conjonction racine (`groupType` `and`) lorsqu'elle n'en a pas, prête à recevoir des conditions |
 | DELETE | `/:id` | JWT | Tasks.Admin | Supprimer une route avec ses conditions et ses conjonctions |
 
-## Actions d'étape de flux de travail
+## Actions d'étape de flux de travail {#workflow-step-actions}
 
 Chemin de base : `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Une exécution est `{ id, triggerId, workflowId, subjectType, subjectId, subject
 | GET | `/:id/executions` | JWT | Tasks.View | Les 100 exécutions les plus récentes d'un déclencheur, les plus récentes en premier |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | Les 200 exécutions les plus récentes d'un flux de travail, les plus récentes en premier |
 | GET | `/check` | Internal | — | Exécuter maintenant chaque déclencheur `schedule` actif, pour toutes les églises. Un mécanisme de secours serveur à serveur pour la minuterie planifiée, protégé par l'en-tête de clé d'API interne (401 sans lui). Renvoie `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Créer ou mettre à jour des déclencheurs (lot). L'enregistrement d'un déclencheur `schedule` crée aussi sa conjonction racine (`groupType` `and`) lorsqu'il n'en a pas |
+| POST | `/` | JWT | Tasks.Admin | Créer ou mettre à jour des déclencheurs (lot). Ajouter un déclencheur pour un événement `donation.` ou `subscription.`, ou en faire pointer un vers un autre flux de travail, exige aussi Donations.View (401 sans cette autorisation). L'enregistrement d'un déclencheur `schedule` crée aussi sa conjonction racine (`groupType` `and`) lorsqu'il n'en a pas |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Appliquer un déclencheur à toutes les personnes qui y correspondent dès maintenant. Un déclencheur `schedule` exécute ses conditions avec ses règles habituelles d'une fois par période et d'une fois par personne. Un déclencheur `event` est pris en charge pour `person.created` et `person.updated` (toutes les personnes qui correspondent à ses conditions) et pour `group.member.added` et `list.member.added` (membres actuels du groupe ou de la liste nommés dans ses conditions), en ignorant toute personne qui a déjà eu une carte dans le flux de travail. Renvoie `{ created, skipped }` ; 400 avec `{ error }` pour tout autre type d'événement ou une condition de groupe ou de liste manquante ; 404 si introuvable |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Désactiver un déclencheur et suspendre ses exécutions en attente. Renvoie le déclencheur ; 404 si introuvable |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Réactiver un déclencheur et remettre ses exécutions suspendues en attente, à exécuter immédiatement. Renvoie le déclencheur ; 404 si introuvable |

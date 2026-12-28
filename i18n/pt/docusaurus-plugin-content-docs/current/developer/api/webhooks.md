@@ -9,8 +9,6 @@ description: "Configure webhooks em tempo real no B1 Admin: registre endpoints, 
 
 Os webhooks permitem que uma igreja envie notificações em tempo real para ferramentas de terceiros — plataformas de automação (Zapier, n8n), CRMs, sistemas contábeis ou qualquer serviço que aceite um HTTP POST. Quando uma pessoa, um grupo ou uma família é alterado no B1, o B1 envia um payload JSON assinado para cada URL inscrita nesse evento.
 
-A ação **Chamar webhook** de uma etapa de fluxo de trabalho é um mecanismo separado e mais simples: um único POST sem assinatura, sem novas tentativas e sem registro de entregas. Veja [Chamando um webhook](../../b1-admin/serving/workflows.md#calling-a-webhook).
-
 </div>
 
 <div class="prereqs">
@@ -27,6 +25,8 @@ A ação **Chamar webhook** de uma etapa de fluxo de trabalho é um mecanismo se
 Os webhooks são somente de **saída**: o B1 chama o seu endpoint, e você não chama o B1. Cada webhook é uma assinatura por igreja, composta por uma URL de destino, um segredo de assinatura e uma lista de eventos inscritos.
 
 A entrega usa uma **fila de saída durável**: quando um evento inscrito ocorre, o B1 registra uma linha de entrega e um worker em segundo plano envia o POST em até cerca de um minuto. Entregas com falha são repetidas com backoff exponencial. Nada é perdido se uma entrega estiver lenta ou se o seu endpoint estiver temporariamente indisponível.
+
+A ação **Chamar webhook** de uma etapa de fluxo de trabalho é um mecanismo separado e mais simples: um único POST sem assinatura, sem novas tentativas e sem registro de entregas. Veja [Chamando um webhook](../../b1-admin/serving/workflows.md#calling-a-webhook).
 
 ## Registrando um webhook
 
@@ -96,7 +96,7 @@ Os nomes dos eventos seguem o padrão `{entity}.{action}`. Obtenha a lista atual
 | `donation.created` | Uma doação é registrada, por lançamento manual ou online. Uma doação que começa pendente dispara uma vez, quando é registrada pela primeira vez com `status` `pending`; `donation.completed` vem depois, se ela for quitada |
 | `donation.updated` | Um registro de doação é editado e salvo. Uma mudança de situação informada pelo gateway de pagamento não dispara este evento |
 | `donation.completed` | Uma doação pendente é quitada, ou uma doação com falha é paga em uma nova tentativa. Dispara uma vez por doação. Uma doação que já está concluída quando é registrada dispara apenas `donation.created` |
-| `donation.refunded` | Toda ou parte de uma doação é estornada, na B1 ou em um gateway que informe isso (Stripe, PayPal, Paystack; a Kingdom Funding informa apenas cancelamentos). Dispara uma vez por estorno. `refundAmount` é o valor que este estorno devolveu. Após um estorno parcial, `status` continua `complete` e `amount` é o que restou; após um estorno total, `status` é `refunded` e `amount` é o valor que foi dado |
+| `donation.refunded` | Toda ou parte de uma doação é estornada, na B1 ou em um gateway que informe isso (Stripe, PayPal, Paystack; a Kingdom Funding informa apenas cancelamentos, e a PawaPay apenas estornos iniciados na B1). Dispara uma vez por estorno. `refundAmount` é o valor que este estorno devolveu. Após um estorno parcial, `status` continua `complete` e `amount` é o que restou; após um estorno total, `status` é `refunded` e `amount` é o valor que foi dado |
 | `subscription.created` | Um doador inicia uma oferta recorrente (o payload traz `amount`, `interval` e `subscriptionFunds`) |
 | `subscription.cancelled` | Uma oferta recorrente é interrompida: cancelada pelo doador ou pela equipe na B1, ou encerrada em um gateway que informe isso (Stripe, PayPal, Paystack). O payload traz `subscriptionFunds`. Pausar não dispara este evento |
 | `attendance.checkout` | Uma pessoa com check-in é retirada em um quiosque (o payload traz `checkoutTime` e `checkedOutBy`) |

@@ -185,12 +185,15 @@ Next.js에서 브라우저에 노출해야 하는 환경 변수에는 반드시 
 
 | 변수 | 설명 | 예시 |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | 앱이 연결할 API 세트를 선택합니다. `dev`(로컬 API `http://127.0.0.1:8084`), `staging`, `prod`(설정하지 않으면 기본값) 중 하나입니다 | `dev` |
+| `EXPO_PUBLIC_STAGE` | 앱이 연결할 API 세트를 선택합니다. `dev`(로컬 API `http://127.0.0.1:8084`), `staging`, `selfhost`, 또는 운영 환경은 비워 둡니다 | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | `selfhost`에서만 사용: API의 기본 주소 | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | `selfhost`에서만 사용: 업로드된 파일의 기본 주소 | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | `selfhost`에서만 사용: 교회의 B1App 사이트 주소 | `https://church.example.org` |
 
-B1Checkin은 Membership 및 Attendance API 모듈과 콘텐츠 전송 URL만 사용합니다. 각 단계별 주소는 `src/helpers/EnvironmentHelper.ts`에서 설정합니다.
+B1Checkin은 Membership 및 Attendance API 모듈과 콘텐츠 전송 URL만 사용합니다. 각 단계별 주소는 `src/helpers/EnvironmentHelper.ts`에서 설정합니다. 태블릿에 입력한 서버 주소(`src/helpers/ServerHelper.ts`)는 단계 설정보다 우선합니다.
 
 :::info
-Expo는 `EXPO_PUBLIC_` 접두사가 붙은 변수만 앱 번들에 포함합니다. `.env`를 변경한 후에는 `yarn start --reset-cache`로 개발 서버를 다시 시작하세요.
+Expo는 `EXPO_PUBLIC_` 접두사가 붙은 변수만 앱 번들에 포함합니다. `.env`를 변경한 후에는 `yarn start --clear`로 개발 서버를 다시 시작하세요.
 :::
 
 ---

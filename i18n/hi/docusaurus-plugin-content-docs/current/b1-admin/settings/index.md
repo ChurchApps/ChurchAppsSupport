@@ -50,6 +50,7 @@ Settings क्षेत्र को इन उप-अनुभागों म
 ## अगले कदम {#next-steps}
 
 - [Church Settings](./church-settings.md) -- अपने चर्च की जानकारी और ब्रांडिंग कॉन्फ़िगर करें
+- [WhatsApp Texting](./whatsapp.md) -- अपने चर्च के टेक्स्ट WhatsApp पर भेजें
 - [Campuses](./campuses.md) -- कई-स्थान वाले चर्चों के लिए स्थान जोड़ें
 - [Customizations](./customizations.md) -- JSON पैक के साथ B1 Admin स्क्रीन में फ़ील्ड, कार्ड, बटन और कॉलम जोड़ें
 - [Roles & Permissions](./roles-permissions.md) -- उपयोगकर्ता भूमिकाएँ और पहुँच नियंत्रण सेट करें

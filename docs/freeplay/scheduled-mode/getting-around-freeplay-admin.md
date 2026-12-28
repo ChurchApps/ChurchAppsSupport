@@ -62,6 +62,10 @@ Press **Esc** to close the palette. If nothing matches what you typed, it says *
 
 Click your name or avatar at the top right to open the user menu. Besides switching churches and signing out, it has a **Theme** toggle with **Light** and **Dark**. FreePlay Admin starts in whichever mode your device prefers and remembers your choice in that browser.
 
+## Language
+
+FreePlay Admin appears in your browser's preferred language, with dates and times written to match. It offers the [same languages as the TV app](../getting-started/index.md#language), plus Romanian, and shows English for any other. To change it, change the preferred language in your browser's settings and reload the page. Screen, playlist, and calendar names stay as you typed them.
+
 ## The Get Started Checklist
 
 Until each step is done, the **Screens** page shows a **Get started** checklist with four steps and a link for each: **Connect a provider**, **Build a playlist**, **Put it on the calendar**, and **Pair a screen**. Completed steps show a check mark. Click **Hide** to dismiss the checklist for good in this browser. See [Scheduled Mode](./index.md#getting-started) for what each step involves.

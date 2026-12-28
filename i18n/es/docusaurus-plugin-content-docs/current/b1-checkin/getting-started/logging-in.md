@@ -71,9 +71,32 @@ Una tableta [registrada como estación administrada](./admin-settings.md#registe
 Como el quiosco inicia sesión automáticamente, solo necesita introducir las credenciales una vez durante la configuración inicial. Después, basta con encender la tableta y estará lista para usarse.
 :::
 
+## Uso de su propio servidor B1 {#using-your-own-b1-server}
+
+Omita esta sección a menos que su iglesia [administre su propio servidor B1](../../developer/deployment/docker.md). La app se conecta a los servidores estándar de ChurchApps a menos que lo cambie.
+
+1. En la pantalla de inicio de sesión, toque **Server** debajo de la tarjeta de inicio de sesión. En una tableta que ya tiene sesión iniciada, abra [Admin Settings](./admin-settings.md) y toque **Server**.
+2. Escriba su **Server address**, por ejemplo `https://church.example.org/api`. Debe ser una dirección `https://` con un certificado en el que confíe la tableta. Puede omitir `https://`; si escribe solo la dirección de su sitio, la app también la prueba con `/api` al final.
+3. Toque **Connect**. La app comprueba que un servidor de B1 responda en esa dirección.
+4. Si la tableta tenía sesión iniciada o todavía tiene un PIN, una ventana **Change servers?** advierte *This station will sign out and clear its PIN and waiting lists.* Toque **Change server** para continuar.
+5. Inicie sesión con una cuenta de su propio servidor.
+
+La dirección en uso se muestra junto a **Server** en la pantalla de inicio de sesión. Para volver atrás, abra la misma pantalla y toque **Use the standard server**.
+
+| Mensaje | Qué hacer |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | La dirección no es válida o empieza con `http://`. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | Nada respondió. Revise la dirección, el servidor y la conexión Wi-Fi de la tableta. |
+| **That address answered, but it isn't a B1 server.** | Respondió un sitio web, pero no la API de B1. Incluya la ruta de la API, normalmente `/api`. |
+
+:::info
+- La [sección de registro de invitados con código QR](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) no se muestra en una tableta que usa su propia dirección de servidor, porque la app no conoce la dirección de su sitio de miembros. Los voluntarios aún pueden [agregar invitados](../check-in/adding-guests.md) en el quiosco.
+- Si no ve **Server**, actualice B1 Church Checkin desde la tienda de aplicaciones.
+:::
+
 ## Configuración de administrador {#admin-settings}
 
-La Configuración de administrador está oculta detrás del logotipo del encabezado: toque el **logotipo de la iglesia siete veces** seguidas e introduzca el PIN del kiosco si hay uno configurado. Desde ahí puede elegir el modo de estación (Autoregistro, Registro asistido o Solo salida), cambiar el servicio o la impresora, ejecutar el diagnóstico de la estación, cambiar el PIN, elegir la cámara del escáner, iniciar en el escáner, registrar la tableta como estación administrada o cerrar sesión. Consulte [Configuración de administrador y PIN del kiosco](./admin-settings.md) para ver todas las opciones.
+La Configuración de administrador está oculta detrás del logotipo del encabezado: toque el **logotipo de la iglesia siete veces** seguidas e introduzca el PIN del kiosco si hay uno configurado. Desde ahí puede elegir el modo de estación (Autoregistro, Registro asistido o Solo salida), cambiar el servicio o la impresora, ejecutar el diagnóstico de la estación, cambiar el PIN, elegir la cámara del escáner, iniciar en el escáner, registrar la tableta como estación administrada, cambiar el servidor o cerrar sesión. Consulte [Configuración de administrador y PIN del kiosco](./admin-settings.md) para ver todas las opciones.
 
 :::warning
 Cerrar sesión borra el inicio de sesión guardado, la selección de iglesia y el PIN del quiosco. Tendrá que volver a introducir su correo electrónico y su contraseña para usar el quiosco de nuevo. Cierre sesión solo cuando necesite cambiar de cuenta o reconfigurar el quiosco.

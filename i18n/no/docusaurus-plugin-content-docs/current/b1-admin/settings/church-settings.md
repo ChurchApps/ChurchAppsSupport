@@ -113,7 +113,7 @@ Når gudstjenestedagen ikke er søndag, viser også Region-oppføringen i listen
 
 ## Tekstmeldinger {#texting}
 
-Koble til en tekstmeldingsleverandør for å sende SMS til en person eller en hel gruppe fra B1 Admin. Tekstmeldinger sendes gjennom din egen konto hos leverandøren, så deres priser og grenser gjelder.
+Koble til en tekstmeldingsleverandør for å sende SMS eller WhatsApp-meldinger til en person eller en hel gruppe fra B1 Admin. Tekstmeldinger sendes gjennom din egen konto hos leverandøren, så deres priser og grenser gjelder.
 
 1. På siden Innstillinger klikker du på **Tekstmeldinger** i listen til venstre, og deretter på **Rediger** i delen **Tekstmeldinger**.
 2. Velg en **leverandør**:
@@ -121,6 +121,7 @@ Koble til en tekstmeldingsleverandør for å sende SMS til en person eller en he
    - **Text In Church** -- skriv inn en **API-nøkkel**. Be først Text In Church Support om tilgang til utvikler-API, og opprett deretter en nøkkel under Kontoinnstillinger > Utvikler-API.
    - **Nalo Solutions** (Ghana) -- skriv inn autorisasjonsnøkkelen fra Nalo Solutions-kontoen din som **API-nøkkel**, og en **avsender-ID** (opptil 11 tegn) som Nalo har godkjent for deg.
    - **Twilio** -- bruk menighetens egen Twilio-konto; Twilio fakturerer deg direkte. Kopier **Account SID** og **Auth Token** fra [Twilio Console](https://console.twilio.com), og skriv inn et **avsendernummer** -- et Twilio-telefonnummer registrert for A2P 10DLC, i et format som `+15551234567` (en Twilio Messaging Service SID fungerer også her). Etter lagring limer du inn webhook-adressen for innkommende meldinger (se nedenfor) i nummerets webhook **En melding kommer inn** i Twilio, slik at STOP-svar også registreres i B1.
+   - **WhatsApp** -- bruk menighetens eget WhatsApp-nummer; Meta fakturerer deg direkte. Skriv inn en **Access Token**, **WhatsApp Business Account ID** og **Phone Number ID**. Meldinger krever maler som Meta har godkjent, så følg [WhatsApp-tekstmeldinger](./whatsapp.md) fra starten.
 3. Klikk på **Lagre**.
 
 For å slutte med tekstmeldinger setter du **Leverandør** til **Ingen** og lagrer. Dette fjerner den lagrede leverandøren.
@@ -135,7 +136,7 @@ Etter dette, når noen svarer **STOP** (eller STOPALL, UNSUBSCRIBE, CANCEL, END,
 Dette bruker samme avmeldingsinnstilling som **Skjul meg fra medlemskatalogen**, så personer som svarer STOP vises også som **Skjult fra katalogen** på profilen sin. Feltet vises bare når den lagrede leverandøren er valgt -- hvis du bytter til en annen leverandør i nedtrekkslisten, må du lagre først for å se adressen igjen.
 :::
 
-Når en leverandør er koblet til, ser medarbeidere med tillatelse til å sende tekstmeldinger en knapp **Tekst** på siden for en gruppe (**Send tekst til denne gruppen**) og for en person med mobiltelefon (**Send tekstmelding**). Skriv inn meldingen og klikk på **Send**. Dialogen teller tegn og SMS-segmenter. For en gruppe viser den hvor mange medlemmer som får teksten før du sender:
+Når en leverandør er koblet til, ser medarbeidere med tillatelse til å sende tekstmeldinger en knapp **Tekst** på siden for en gruppe (**Send tekst til denne gruppen**) og for en person med mobiltelefon (**Send tekstmelding**). Skriv inn meldingen og klikk på **Send**. Dialogen teller tegn og SMS-segmenter. (Med WhatsApp kan du også [velge en godkjent mal](./whatsapp.md#sending-messages).) For en gruppe viser den hvor mange medlemmer som får teksten før du sender:
 
 - Medlemmer uten mobiltelefon registrert hoppes over.
 - Medlemmer som har valgt **Skjul meg fra medlemskatalogen** telles som avmeldt og hoppes over.
@@ -148,7 +149,7 @@ Under meldingsboksen viser tekstdialogen plassholderbrikker: **Fornavn**, **Ette
 For å gjenbruke en melding kan du lagre den som en [tekstmal](./email-templates.md#text-templates) (en e-postmal med kategorien **Tekst**) og velge den fra **Last inn mal (valgfritt)** øverst i tekstvinduet.
 
 :::info
-Grensen på 1 600 tegn gjelder meldingen slik du skriver den. Etter at plassholderne er fylt inn, kuttes all tekst som er lengre enn 1 600 tegn av ved den lengden.
+Grensen på 1 600 tegn (900 for WhatsApp) gjelder meldingen slik du skriver den. Etter at plassholderne er fylt inn, kuttes all tekst som er lengre enn 1 600 tegn av ved den lengden.
 :::
 
 Tekstmeldinger kan også sendes automatisk fra et steg i en [arbeidsflyt](../serving/workflows.md#sending-a-text) med handlingen **Send tekstmelding**, som bruker samme leverandør og plassholdere.

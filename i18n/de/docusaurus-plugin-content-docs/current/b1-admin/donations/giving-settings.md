@@ -27,7 +27,7 @@ Die gesamte Spendenkonfiguration Ihrer Kirche befindet sich in einem Bereich der
 
 ### Anbieter
 
-Welches Unternehmen Ihre Online-Gaben verarbeitet: **Keiner**, **Stripe**, **Kingdom Funding** oder **Paystack**. **PayPal** erscheint nur, wenn Ihre Kirche bereits damit verbunden war; für neue Einrichtungen wird es nicht angeboten. Die Auswahl eines Anbieters zeigt dessen Einrichtungssatz mit einem Link zu seinem Dashboard und den unten genannten Schlüsselfeldern.
+Welches Unternehmen Ihre Online-Gaben verarbeitet: **Keiner**, **Stripe**, **Kingdom Funding**, **Paystack** oder **PawaPay** (Mobile Money). **PayPal** erscheint nur, wenn Ihre Kirche bereits damit verbunden war; für neue Einrichtungen wird es nicht angeboten. Die Auswahl eines Anbieters zeigt dessen Einrichtungssatz mit einem Link zu seinem Dashboard und den unten genannten Schlüsselfeldern.
 
 Wählen Sie **Keiner**, um Online-Spenden abzuschalten. B1 entfernt das gespeicherte Gateway (einschließlich der Schlüssel), und die öffentliche Spendenseite nimmt keine Gaben mehr an. Ihre erfassten Spenden bleiben unberührt, und Sie können weiterhin eine **Währung** für die Gaben wählen, die Sie von Hand eintragen.
 
@@ -40,11 +40,12 @@ Die Felder hängen vom Anbieter ab:
 | Stripe | **Öffentlicher Schlüssel**, **Geheimer Schlüssel** |
 | Kingdom Funding | **Tokenisierungsschlüssel**, **Quellschlüssel**, **Webhook-Schlüssel** |
 | Paystack | **Öffentlicher Schlüssel**, **Geheimer Schlüssel** |
+| PawaPay | **Mode** (**Live** oder **Test (sandbox)**), **API Token** |
 | PayPal (bestehende Kirchen) | **Client-ID**, **Client-Geheimnis** |
 
 Geheime Felder werden nach dem Speichern nie wieder angezeigt; sie erscheinen als `********`. Lassen Sie ein geheimes Feld leer, um den gespeicherten Wert zu behalten, oder fügen Sie einen neuen Schlüssel ein, um ihn zu ersetzen. Beim ersten Auswählen eines Anbieters und jedes Mal, wenn Sie von einem Anbieter zu einem anderen wechseln, ist der geheime Schlüssel erforderlich; B1 speichert nicht und meldet „Bitte geben Sie den geheimen/privaten Schlüssel für diesen Anbieter ein, bevor Sie speichern.“
 
-Bei Kingdom Funding und Paystack wird unter dem Anbietersatz eine **Webhook-URL** mit einer Kopierschaltfläche angezeigt; fügen Sie sie im Dashboard Ihres Anbieters ein, damit B1 von abgeschlossenen und wiederkehrenden Zahlungen erfährt. Fehlt der **Webhook Key** von Kingdom Funding, warnt eine Meldung, dass Zahlungsaktualisierungen abgelehnt werden: Geben Sie den Schlüssel ein und speichern Sie, und verwenden Sie danach **Import Missing Gifts**, um nachträglich alles zu importieren, worüber B1 nicht informiert wurde. Stripe braucht keinen manuellen Webhook-Schritt: B1 registriert beim Speichern seinen eigenen Webhook bei Stripe. Deshalb aktualisiert ein erneutes Speichern auch die Ereignisse, die Stripe sendet (siehe [Fehlgeschlagene Gaben](failed-gifts.md)).
+Bei Kingdom Funding, Paystack und PawaPay wird unter dem Anbietersatz eine **Webhook-URL** mit einer Kopierschaltfläche angezeigt; fügen Sie sie im Dashboard Ihres Anbieters ein, damit B1 von abgeschlossenen und wiederkehrenden Zahlungen erfährt. Fehlt der **Webhook Key** von Kingdom Funding, warnt eine Meldung, dass Zahlungsaktualisierungen abgelehnt werden: Geben Sie den Schlüssel ein und speichern Sie, und verwenden Sie danach **Import Missing Gifts**, um nachträglich alles zu importieren, worüber B1 nicht informiert wurde. Stripe braucht keinen manuellen Webhook-Schritt: B1 registriert beim Speichern seinen eigenen Webhook bei Stripe. Deshalb aktualisiert ein erneutes Speichern auch die Ereignisse, die Stripe sendet (siehe [Fehlgeschlagene Gaben](failed-gifts.md)).
 
 ### Schalter für Transaktionsgebühren {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Diese Sätze dienen zur Berechnung der Gebühr, die Spendern angezeigt wird (und
 | Stripe, nur USD | **Fixbetrag [ ACH ]** (Prozent), **Obergrenze [ ACH ]** (Betrag) | 0,8 und 5 |
 | PayPal | **Fixbetrag [ PayPal ]**, **Transaktionsgebühr [ PayPal ]** | 0,30 und 2,9 |
 | Kingdom Funding | **Fixbetrag [ Kingdom Funding ]**, **Transaktionsgebühr [ Kingdom Funding ]** | 0,30 und 2,9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Leer (keine Gebühr wird angeboten, bis Sie Ihre Sätze eingeben) |
 | Kingdom Funding, Bankgaben | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Leer (Bankgaben verwenden die Kartensätze von Kingdom Funding) |
 
 Die Kartengebühr wird so berechnet, dass Ihre Kirche die volle Gabe erhält, nachdem der Zahlungsdienst seinen Anteil abgezogen hat: `(gift + flat rate) / (1 − percent) − gift`. Bei einer Kartenspende von 100,00 mit 0,30 und 2,9 % wird der Spender um 3,30 gebeten. Die Stripe-ACH-Gebühr wird auf die gleiche Weise aus dem ACH-Prozentsatz berechnet (ohne Fixbetrag) und dann auf die **Obergrenze** begrenzt: Bei einer Banküberweisung von 100,00 mit 0,8 % wird ein Betrag von 0,81 verlangt. Haben Sie mit Ihrem Anbieter andere Sätze ausgehandelt, tragen Sie diese hier ein, damit der Betrag, den Sie von Spendern verlangen, dem entspricht, was Ihnen berechnet wird. Ein geleertes Feld stellt den Standardwert wieder her.

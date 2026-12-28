@@ -24,7 +24,7 @@ Oben auf dem Bildschirm findest du Einstellungen, die für alles gelten:
 - **Zustellung**
   - **Push-Benachrichtigungen** -- Schaltet Push-Benachrichtigungen für dein Konto ein oder aus („Push-Warnungen für dieses Konto erlauben“). Um Push auf dem Gerät einzurichten, das du gerade verwendest, schalte es in deinem Posteingang ein -- siehe [Push-Benachrichtigungen auf diesem Gerät](#push-notifications-on-this-device).
   - **Push-Benachrichtigungen pro Tag** -- Begrenzt, wie viele Push-Benachrichtigungen dein Konto an einem Tag erhält: **Kein Limit**, **3**, **5**, **10** oder **20**.
-  - **Textnachrichten** -- Wird nur angezeigt, wenn deine Gemeinde den Textversand eingerichtet hat. Schalte dies ein, um Dienst- und Veranstaltungserinnerungen per SMS an die Mobilnummer in deinem Profil zu erhalten. Es ist ausgeschaltet, bis du es einschaltest. Mitarbeitende deiner Gemeinde können es auch in deinem Datensatz im B1 Admin für dich ein- oder ausschalten.
+  - **Textnachrichten** -- Wird nur angezeigt, wenn deine Gemeinde den Textversand eingerichtet hat. Schalte dies ein, um Dienst- und Veranstaltungserinnerungen per SMS an die Mobilnummer in deinem Profil zu erhalten. Es ist ausgeschaltet, bis du es einschaltest. Mitarbeitende deiner Gemeinde können es auch in deinem Datensatz im B1 Admin für dich ein- oder ausschalten. Wenn deine Gemeinde statt SMS WhatsApp verwendet, heißt dies **WhatsApp-Nachrichten**, und die Option **Text** unten heißt **WhatsApp**.
   - **Alle Benachrichtigungen stummschalten** -- Schaltet jeden Kanal vorübergehend stumm, bis du es wieder ausschaltest.
 - **E-Mail** -- Wähle eine **E-Mail-Häufigkeit**:
   - **Pro Benachrichtigung** -- Sende eine E-Mail, sobald etwas passiert.

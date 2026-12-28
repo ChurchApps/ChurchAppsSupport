@@ -88,7 +88,19 @@ I steg-redigeringen åpner du **Automatiske handlinger**, klikker på **Legg til
 | **Opprett oppgave** | Oppretter en [oppgave](./tasks.md) med **Oppgavetittel** og valgfri beskrivelse du angir, tilordnet den du velger. Fyll inn **Oppgaven forfaller om dager** for å gi oppgaven en forfallsdato. |
 | **Varsle person** | Sender en ansatt eller frivillig du velger en e-post og et B1-varsel om kortet (se nedenfor). |
 
-Tabellen følger rekkefølgen i listen over handlingstyper. En ny handling starter som **Vent** til du velger en annen type. Arbeidsflyter for [bekreftelse av tjenesteoppdrag](#serving-assignment-confirmations) tilbyr en litt annen liste, med **Send forespørsel om tjeneste** i stedet for **Send e-post**, **Send tekstmelding** og **Legg til i arbeidsflyt**.
+Noen handlinger krever også tillatelsen for å gjøre det samme manuelt. Handlingstypelisten utelater dem du ikke kan legge til:
+
+| Handling | Krever også |
+|---|---|
+| **Send Email**, **Add to Group**, **Remove from Group** | **Edit Group Members** |
+| **Send Text** | **Send tekstmelding** |
+| **Record Attendance** | **Rediger oppmøte** eller **Innsjekking** |
+| **Call Webhook** | **Rediger menighetsinnstillinger** |
+| **Set Field** | Feltets egen redigeringstillatelse, hvis det har en |
+
+Du kan fortsatt lagre et steg som allerede har en av disse handlingene, så lenge du ikke endrer den handlingen. For å duplisere en arbeidsflyt trenger du tillatelsen for hver handling i den.
+
+Tabellen over handlinger følger rekkefølgen i listen over handlingstyper. En ny handling starter som **Vent** til du velger en annen type. [Arbeidsflyter for bekreftelse av tjenesteoppdrag](#serving-assignment-confirmations) tilbyr en litt annen liste, med **Send forespørsel om tjeneste** i stedet for **Send e-post**, **Send tekstmelding** og **Legg til i arbeidsflyt**.
 
 Etter at alle handlingene i et steg er ferdige, **blir kortet liggende på det steget** slik at en person kan jobbe med det -- med mindre steget har en automatisk ruting som flytter det videre (se [Helautomatiserte steg](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Velg **Send tekstmelding** og skriv inn **Tekstmelding** (opptil 1 600 tegn). Hv
 - Når teksten sendes, registrerer kortets historikk **Tekst sendt**. Hvis sendingen mislykkes -- for eksempel fordi ingen tekstmeldingsleverandør er koblet til, eller kirken din er tom for tekstmeldingskreditt -- loggføres feilen i kortets historikk, og de gjenværende handlingene på steget kjøres likevel.
 
 :::warning
-Tekstmeldinger sendes via kirkens egen [tekstmeldingsleverandør](../settings/church-settings.md#texting). Hvis ingen leverandør er koblet til, advarer handlingsredigeringen *"Ingen tekstmeldingsleverandør er satt opp"*, og tekstmeldinger vil ikke bli sendt.
+Tekstmeldinger sendes via kirkens egen [tekstmeldingsleverandør](../settings/church-settings.md#texting). Hvis ingen leverandør er koblet til, advarer handlingsredigeringen *"Ingen tekstmeldingsleverandør er satt opp"*, og tekstmeldinger vil ikke bli sendt. Med WhatsApp er teksten begrenset til omtrent 900 tegn og sendes i en mal som Meta har godkjent. Se [WhatsApp-tekstmeldinger](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Sende til familieoverhodet {#head-of-household-fallback}
@@ -303,6 +315,8 @@ En **Donation · Created**-utløser starter for en gave som har en giver og en f
 - For en gave fordelt på flere fond treffer **Fund** *is* (eller *is one of*) når et fond på gaven stemmer, **Fund** *is not* (eller *is not one of*) treffer bare når ingen av fondene gjør det, og **Amount** sammenligner gavens totalbeløp, ikke ett fonds andel.
 
 Under **Bare hvis** legger du til betingelser slik at bare samsvarende poster starter et kort. Hver betingelsesrad består av et **Felt**, en **Operator** og en **Verdi**: tekstfelt tilbyr *er*, *er ikke*, *inneholder*, *er en av*, og *er ikke en av*; tall tilbyr *er*, *er ikke*, *større enn*, *mindre enn*, *minst*, og *høyst*; og valgfelt som Fond, Gruppe eller Medlemsstatus tilbyr *er*, *er ikke*, *er en av* og *er ikke en av* med en rullegardin over kirkens verdier. Velg **Samsvar med ALLE betingelser** eller **Samsvar med NOEN betingelse** for å avgjøre hvordan flere rader kombineres. Uten rader viser utløseren *"Kjøres for hver samsvarende hendelse."*
+
+Å legge til en **Donation**- eller **Recurring gift**-utløser, eller peke en av dem mot en annen arbeidsflyt, krever også tillatelse til å se gaver, fordi hvert kort viser hvem som ga.
 
 ### Tidsplanutløsere {#schedule-triggers}
 

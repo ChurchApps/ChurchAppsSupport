@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | Закрытый ключ VAPID. Используется для подписи каждого исходящего push |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | URI `mailto:`, который передаётся службам push. По умолчанию `mailto:support@churchapps.org` |
 
-`WebPushHelper.isEnabled()` возвращает `false`, если отсутствует любой из ключей -- модуль messaging продолжает работать, но push-доставка просто ничего не делает. Мобильный сайт B1App тогда сообщает участникам, что push не включён, вместо того чтобы предлагать настройку.
+`WebPushHelper.isEnabled()` возвращает `false`, если отсутствует любой из ключей -- модуль messaging продолжает работать, но push-доставка просто ничего не делает. Шифрование и подпись VAPID выполняет `WebPushSender.ts` в модуле messaging, а не npm-пакет. Конечные точки подписки, указывающие на приватный или локальный хост, отклоняются. Мобильный сайт B1App тогда сообщает участникам, что push не включён, вместо того чтобы предлагать настройку.
 
 ### Генерация пары ключей VAPID {#generating-a-vapid-key-pair}
 

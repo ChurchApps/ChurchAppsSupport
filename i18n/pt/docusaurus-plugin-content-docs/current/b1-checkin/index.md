@@ -33,7 +33,7 @@ Coloque um iPad ou tablet Android no saguão ou na área de recepção. Os membr
 - **Marcos de presença** -- Confetes comemoram a 5ª, 10ª, 15ª... semana seguida de uma pessoa.
 - **Check-out e segurança infantil** -- As estações de check-in assistido e de check-out verificam o código de segurança ou localizam uma família pelo nome, mostram as pessoas autorizadas e não autorizadas para retirada, confirmam cada retirada e reimprimem etiquetas. Check-ins não concluídos se limpam sozinhos após dois minutos sem toque.
 - **Estações gerenciadas** -- Registre um tablet para que ele use um login de dispositivo próprio e limitado, em vez de uma conta da equipe, e gerencie o modo dele pelo B1 Admin. Veja [Registrando uma estação gerenciada](./getting-started/admin-settings.md#registering-a-managed-station).
-- **Suporte a impressoras de rede** -- Encontre impressoras de etiquetas Brother QL e Zebra na sua rede Wi-Fi diretamente pelo aplicativo, ou informe um endereço IP, e depois faça uma impressão de teste.
+- **Suporte a impressoras de rede** -- Encontre impressoras de etiquetas Brother QL e Zebra na sua rede Wi-Fi diretamente pelo aplicativo, ou informe um endereço IP, e depois faça uma impressão de teste. Outras impressoras de etiquetas de rede que entendem ZPL ou TSPL, e impressoras de recibo ESC/POS, também funcionam por endereço IP.
 - **PIN do quiosque** -- Proteja as Configurações de administrador ocultas com um PIN de 4 a 6 dígitos.
 - **Login automático** -- Depois do primeiro login, o aplicativo lembra o seu acesso e vai direto para a tela de cultos nas próximas aberturas.
 - **Suporte a várias igrejas** -- Se a sua conta estiver vinculada a mais de uma igreja, você pode escolher em qual fazer o check-in.

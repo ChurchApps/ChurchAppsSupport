@@ -13,7 +13,7 @@ El módulo Doing gestiona la planificación de servicios, la programación de vo
 
 **Ruta base:** `/doing`
 
-En la columna Permiso, **Edición del ministerio** significa que quien llama tiene Plans.Edit o es miembro del ministerio (el grupo al que pertenece un plan o un tipo de plan), y **Edición del plan** significa la misma comprobación contra el ministerio que es dueño del plan. Quien no cumple una comprobación indicada recibe un 401.
+En la columna Permiso, **Ministry edit** significa que quien llama tiene Plans.Edit o es líder del ministerio (el grupo al que pertenece un plan o un tipo de plan, marcado como `ministry`), y **Plan edit** significa la misma comprobación contra el ministerio que es dueño del plan. Quien no cumple una comprobación indicada recibe un 401.
 
 ## Planes
 
@@ -73,7 +73,7 @@ Ruta base: `/doing/planTypes`
 | GET | `/:id` | JWT | — | Obtiene un tipo de plan por ID |
 | GET | `/ids?ids=` | JWT | — | Obtiene varios tipos de plan por IDs separados por comas |
 | GET | `/ministryId/:ministryId` | JWT | — | Obtiene los tipos de plan de un ministerio |
-| POST | `/` | JWT | Ministry edit | Crea o actualiza tipos de plan |
+| POST | `/` | JWT | Ministry edit | Crea o actualiza tipos de plan. Mover un tipo de plan a otro ministerio requiere Ministry edit en ambos |
 | POST | `/:id/lessonTrim` | JWT | Ministry edit | Guarda el recorte de lección del tipo de plan: las partes de una lección que un plan personalizado conservó en su orden del servicio, aplicadas de nuevo a las lecciones programadas en este tipo de plan. Cuerpo: `{ fromPlanId, applyUpcoming?, preview? }`. `fromPlanId` debe ser un plan vinculado a una lección de este tipo de plan cuyo orden del servicio aún tenga elementos de lección (400 en caso contrario). Con `preview: true` no se guarda nada y el resultado es `{ keep, upcoming: [{ planId, name, serviceDate }] }`, las lecciones próximas a las que aplicaría el recorte. De lo contrario devuelve `{ keep, applied }`; `applyUpcoming: true` vuelve a recortar esas lecciones próximas, reemplazando su orden del servicio, y las enumera en `applied` como `{ planId, name, serviceDate, warning }` |
 | DELETE | `/:id/lessonTrim` | JWT | Ministry edit | Borra el recorte de lección guardado del tipo de plan |
 | DELETE | `/:id` | JWT | Ministry edit | Elimina un tipo de plan |
@@ -289,7 +289,7 @@ Un flujo de trabajo cuyo `workflowType` es `assignmentConfirmation` es un flujo 
 | GET | `/templates` | JWT | Tasks.Admin | Plantillas iniciales para nuevos flujos de trabajo: `[{ key, name, description, workflowType?, steps }]` |
 | POST | `/` | JWT | Tasks.Admin | Crea o actualiza flujos de trabajo (por lote). Campos: `name`, `categoryId`, `active`, `sort`, `workflowType`. `workflowType` debe estar vacío o ser `assignmentConfirmation`, y no puede cambiarse una vez que el flujo existe (400) |
 | POST | `/fromTemplate` | JWT | Tasks.Admin | Crea un flujo de trabajo a partir de una plantilla inicial, con los pasos, las acciones de paso y las rutas de la plantilla. Cuerpo: `{ templateKey, name? }`. 404 para una clave desconocida. La plantilla `assignmentConfirmation` envía mensajes de texto, así que también requiere Texting.Send (401) |
-| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia un flujo de trabajo, con el nombre del original más `(copy)`, con sus pasos y acciones de paso. Las rutas de paso y sus condiciones solo se copian para un flujo de confirmación de servicio; los disparadores y las tarjetas nunca se copian. Devuelve el nuevo flujo; 404 si no se encuentra el origen |
+| POST | `/:id/duplicate` | JWT | Tasks.Admin | Copia un flujo de trabajo, con el nombre del original más `(copy)`, con sus pasos y acciones de paso. Las rutas de paso y sus condiciones solo se copian para un flujo de confirmación de servicio; los disparadores y las tarjetas nunca se copian. Devuelve el nuevo flujo; 404 si no se encuentra el origen, y 401 cuando quien llama no tiene el permiso para una de sus [acciones de paso](#workflow-step-actions) |
 | DELETE | `/:id` | JWT | Tasks.Admin | Elimina un flujo de trabajo con sus disparadores, pasos, acciones de paso y rutas de paso. Sus tarjetas abiertas se cierran, no se eliminan |
 
 ## Categorías de flujo de trabajo
@@ -329,7 +329,7 @@ Una ruta pertenece a un paso (`stepId`, con su `workflowId`) y tiene un `trigger
 | POST | `/` | JWT | Tasks.Admin | Crea o actualiza rutas (por lote). Al guardar una ruta `personMatch` también se crea su conjunción raíz (`groupType` `and`) cuando no tiene una, lista para las condiciones |
 | DELETE | `/:id` | JWT | Tasks.Admin | Elimina una ruta con sus condiciones y conjunciones |
 
-## Acciones de pasos de flujo de trabajo
+## Acciones de pasos de flujo de trabajo {#workflow-step-actions}
 
 Ruta base: `/doing/workflowStepActions`
 
@@ -369,7 +369,7 @@ Una ejecución es `{ id, triggerId, workflowId, subjectType, subjectId, subjectL
 | GET | `/:id/executions` | JWT | Tasks.View | Las 100 ejecuciones más recientes de un disparador, de la más reciente a la más antigua |
 | GET | `/executions/workflow/:workflowId` | JWT | Tasks.View | Las 200 ejecuciones más recientes de un flujo de trabajo, de la más reciente a la más antigua |
 | GET | `/check` | Internal | — | Ejecuta ahora cada disparador `schedule` activo, para todas las iglesias. Es una alternativa servidor a servidor para el temporizador programado, protegida por el encabezado de clave de API interna (401 sin él). Devuelve `{ success: true }` |
-| POST | `/` | JWT | Tasks.Admin | Crea o actualiza disparadores (por lote). Al guardar un disparador `schedule` también se crea su conjunción raíz (`groupType` `and`) cuando no tiene una |
+| POST | `/` | JWT | Tasks.Admin | Crea o actualiza disparadores (por lote). Agregar un disparador para un evento `donation.` o `subscription.`, o dirigir uno a otro flujo de trabajo, también requiere Donations.View (401 sin él). Al guardar un disparador `schedule` también se crea su conjunción raíz (`groupType` `and`) cuando no tiene una |
 | POST | `/:id/runNow` | JWT | Tasks.Admin | Aplica un disparador a todas las personas que lo cumplen en este momento. Un disparador `schedule` ejecuta sus condiciones con sus reglas habituales de una vez por periodo y una vez por persona. Un disparador `event` se admite para `person.created` y `person.updated` (todas las personas que cumplen sus condiciones) y para `group.member.added` y `list.member.added` (los miembros actuales del grupo o la lista nombrados en sus condiciones), omitiendo a quien alguna vez tuvo una tarjeta en el flujo. Devuelve `{ created, skipped }`; 400 con `{ error }` para cualquier otro tipo de evento o si falta una condición de grupo o de lista; 404 si no se encuentra |
 | POST | `/:id/pauseAll` | JWT | Tasks.Admin | Desactiva un disparador y pausa sus ejecuciones pendientes. Devuelve el disparador; 404 si no se encuentra |
 | POST | `/:id/resumeAll` | JWT | Tasks.Admin | Reactiva un disparador y devuelve sus ejecuciones pausadas a pendientes, vencidas de inmediato. Devuelve el disparador; 404 si no se encuentra |

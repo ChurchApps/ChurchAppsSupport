@@ -131,6 +131,8 @@ B1 上的所有教会都从同一个地址发送电子邮件（教会名称显�
 4. 输入或编辑你的消息。若要个性化内容，请点击消息框下方的占位符标签——**First Name**、**Last Name**、**Display Name**、**Church Name** 或 **Group Name**——将其插入光标位置。每个占位符在发送时都会被替换为收件人自己的信息；**Group Name** 会变为小组名称。
 5. 点击 **Send**。
 
+如果您的教会通过 WhatsApp 发送短信，您还可以选择已获批准的 **WhatsApp template** 并填写其中的空白处。请参阅 [WhatsApp 短信](../settings/whatsapp.md#sending-messages)。
+
 更多详情请参见[使用合并字段个性化短信](../settings/church-settings.md#personalizing-texts-with-merge-fields)。
 
 ## 导出小组数据 {#exporting-group-data}

@@ -37,7 +37,7 @@ I membri sono raggruppati sotto intestazioni alfabetiche (A, B, C e così via) i
 
 ## Sfogliare per nucleo familiare {#browsing-by-household}
 
-Usa l'interruttore **Persone** / **Nuclei familiari** per elencare le famiglie invece dei singoli. Un nucleo familiare viene mostrato con i nomi dei suoi membri, ad esempio "Clark, Donald & Carol", e la casella di ricerca lo trova con il nome di qualsiasi membro. Tocca un nucleo per vedere il suo indirizzo e i suoi membri, con link per chiamarli o scrivere loro un'email. Sono inclusi solo le persone che la tua chiesa inserisce nella directory. La tua chiesa sceglie quale elenco si apre per primo.
+Usa l'interruttore **Persone** / **Nuclei familiari** per elencare le famiglie invece dei singoli. Un nucleo familiare viene mostrato con i nomi dei suoi membri, ad esempio "Clark, Donald & Carol", e la casella di ricerca lo trova con il nome di qualsiasi membro. Tocca un nucleo per vedere il suo indirizzo e i suoi membri, con link per chiamarli o scrivere loro un'email. I membri sono elencati prima il capofamiglia e il coniuge, poi i figli dal più grande al più piccolo, poi tutti gli altri. Sono inclusi solo le persone che la tua chiesa inserisce nella directory. La tua chiesa sceglie quale elenco si apre per primo.
 
 ## Visualizzare il profilo di un membro {#viewing-a-member-profile}
 

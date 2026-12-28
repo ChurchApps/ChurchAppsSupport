@@ -44,7 +44,7 @@ Stripe를 연결하려면 [온라인 헌금 설정](../donations/online-giving-s
 2. B1 Admin에서 **Settings**로 이동하고, **Giving** 섹션의 **Edit**를 클릭한 다음 **Provider**를 **Stripe**로 설정하세요.
 3. Publishable Key를 **Public Key**에, Secret Key를 **Secret Key**에 붙여넣고, **Currency**를 확인한 다음 **Save**를 클릭하세요.
 
-B1은 헌금 제공업체로 **Kingdom Funding**과 **Paystack**(아프리카의 교회용)도 지원합니다. 자세한 내용은 [온라인 헌금 설정](../donations/online-giving-setup.md)을 참고하세요.
+B1은 헌금 제공업체로 **Kingdom Funding**, **Paystack**(아프리카의 교회용), 그리고 **PawaPay**(아프리카의 모바일 머니)도 지원합니다. 자세한 내용은 [온라인 헌금 설정](../donations/online-giving-setup.md)을 참고하세요.
 
 :::warning
 Stripe는 Secret Key를 한 번만 보여 줍니다. Stripe 대시보드를 떠나기 전에 복사해서 안전한 곳에 저장하세요. 잃어버리면 새 키를 생성해야 합니다.

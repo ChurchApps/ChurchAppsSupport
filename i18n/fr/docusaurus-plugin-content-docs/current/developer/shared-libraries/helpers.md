@@ -21,7 +21,7 @@ Le paquet `@churchapps/helpers` fournit les utilitaires de base utilisés par to
 
 ## Qui consomme ceci
 
-Chaque API ChurchApps (l'Api core, AskApi et LessonsApi) et chaque frontend web (B1Admin, B1App, B1Transfer, LessonsApp) dépend directement de ce paquet. Les frontends obtiennent également beaucoup de ses exportations (`ApiHelper`, `DateHelper`, `UserHelper` et d'autres interfaces) réexportées via [`@churchapps/apphelper`](./app-helper.md). Les autres paquets partagés le déclarent comme une dépendance peer afin que chaque application résolve exactement une copie.
+L'Api core, AskApi et chaque frontend web (B1Admin, B1App, B1Transfer, LessonsApp) dépendent directement de ce paquet. LessonsApi non. Les frontends obtiennent également beaucoup de ses exportations (`ApiHelper`, `DateHelper`, `UserHelper` et d'autres interfaces) réexportées via [`@churchapps/apphelper`](./app-helper.md). Les autres paquets partagés le déclarent comme une dépendance peer afin que chaque application résolve exactement une copie.
 
 ## Configuration pour le développement local
 
@@ -59,7 +59,7 @@ Les versions passent par changesets plutôt que par des bumps de version manuell
 Les nouvelles interfaces partagées vont dans `helpers/src/interfaces/` et sont réexportées via le barrel du paquet. Le catalogue de types d'éléments du créateur de sites web (`ElementTypes.ts` -- 35 types avec leurs schémas de réponses) vit aussi ici ; c'est le contrat partagé par les rendus apphelper, les formulaires d'éditeur B1Admin et les prompts de génération IA (voir [Architecture du créateur de sites web](../architecture/website-builder.md)).
 
 :::warning
-Puisque ce paquet est utilisé par chaque projet ChurchApps, les changements ici ont un impact large. Une publication de `helpers` bump automatiquement `apihelper` et `apphelper` afin que leurs plages de dépendances restent à jour. Testez avec un portail Yarn dans au moins une API consommatrice et une application web consommatrice avant de publier.
+Puisque ce paquet est utilisé par presque tous les projets ChurchApps, les changements ici ont un impact large. Une publication de `helpers` bump automatiquement `apihelper` et `apphelper` afin que leurs plages de dépendances restent à jour. Testez avec un portail Yarn dans au moins une API consommatrice et une application web consommatrice avant de publier.
 :::
 
 ## Articles connexes

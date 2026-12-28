@@ -27,7 +27,7 @@ Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-
 
 ### Provider
 
-Aling kumpanya ang nagpoproseso ng iyong mga online na regalo: **None**, **Stripe**, **Kingdom Funding**, o **Paystack**. Lumalabas lamang ang **PayPal** kung dati nang nakakonekta rito ang iyong simbahan; hindi ito inaalok para sa mga bagong setup. Kapag pumili ka ng provider, lalabas ang pangungusap ng setup ng provider na iyon kasama ang link sa dashboard nito at ang mga key field sa ibaba.
+Kumpanyang nagpoproseso ng iyong mga online na regalo: **None**, **Stripe**, **Kingdom Funding**, **Paystack**, o **PawaPay** (mobile money). Lumalabas lamang ang **PayPal** kung dati nang nakakonekta rito ang iyong simbahan; hindi ito inaalok para sa mga bagong setup. Kapag pumili ka ng provider, lalabas ang pangungusap ng setup ng provider na iyon kasama ang link sa dashboard nito at ang mga key field sa ibaba.
 
 Piliin ang **None** para i-off ang online giving. Tinatanggal ng B1 ang nakaimbak na gateway (kasama ang mga key), at hihinto sa pagtanggap ng regalo ang public giving page. Hindi naaapektuhan ang mga naitala mong donasyon, at maaari ka pa ring pumili ng **Currency** para sa mga regalong manual mong itatala.
 
@@ -40,11 +40,12 @@ Nakadepende sa provider ang mga field:
 | Stripe | **Public Key**, **Secret Key** |
 | Kingdom Funding | **Tokenization Key**, **Source Key**, **Webhook Key** |
 | Paystack | **Public Key**, **Secret Key** |
+| PawaPay | **Mode** (**Live** o **Test (sandbox)**), **API Token** |
 | PayPal (mga umiiral na simbahan) | **Client ID**, **Client Secret** |
 
 Hindi na ipinapakita ang mga secret field pagkatapos i-save; lumalabas ang mga ito bilang `********`. Iwanang blangko ang isang secret field para mapanatili ang naka-save na halaga, o mag-paste ng bagong key para palitan ito. Sa unang pagpili mo ng provider, at tuwing lumilipat ka mula sa isang provider patungo sa iba, kailangan ang secret key, at tatanggihan ng B1 ang pag-save na may mensaheng "Please enter the secret/private key for this provider before saving."
 
-Para sa Kingdom Funding at Paystack, may ipinapakitang **webhook URL** sa ilalim ng pangungusap ng provider, na may copy button; i-paste ito sa dashboard ng iyong provider para malaman ng B1 ang tungkol sa mga nakumpletong bayad at recurring na bayad. Kung nawawala ang Kingdom Funding **Webhook Key**, may babalang nagsasabing tinatanggihan ang mga update ng bayad: ilagay ang key at i-save, pagkatapos gamitin ang **Import Missing Gifts** para kunin ang anumang hindi naipaalam sa B1. Hindi nangangailangan ng manual na hakbang sa webhook ang Stripe: nagrerehistro ang B1 ng sarili nitong webhook sa Stripe kapag nag-save ka, at dahil dito rin nire-refresh ng muling pag-save ang mga event na ipinapadala ng Stripe (tingnan ang [Failed Gifts](failed-gifts.md)).
+Para sa Kingdom Funding, Paystack at PawaPay, may ipinapakitang **webhook URL** sa ilalim ng pangungusap ng provider, na may copy button; i-paste ito sa dashboard ng iyong provider para malaman ng B1 ang tungkol sa mga nakumpletong bayad at recurring na bayad. Kung nawawala ang Kingdom Funding **Webhook Key**, may babalang nagsasabing tinatanggihan ang mga update ng bayad: ilagay ang key at i-save, pagkatapos gamitin ang **Import Missing Gifts** para kunin ang anumang hindi naipaalam sa B1. Hindi nangangailangan ng manual na hakbang sa webhook ang Stripe: nagrerehistro ang B1 ng sarili nitong webhook sa Stripe kapag nag-save ka, at dahil dito rin nire-refresh ng muling pag-save ang mga event na ipinapadala ng Stripe (tingnan ang [Failed Gifts](failed-gifts.md)).
 
 ### Transaction Fee Switch {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Ginagamit ang mga rate na ito para kalkulahin ang fee na ipinapakita sa mga dono
 | Stripe, USD lamang | **Flat Rate [ ACH ]** (porsyento), **Hard limit [ ACH ]** (halaga) | 0.8 at 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 at 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 at 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | Walang laman (walang bayad hangga't hindi mo inilalagay ang iyong mga rate) |
 | Kingdom Funding, bank gifts | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | Walang laman (ginagamit ng bank gift ang mga card rate ng Kingdom Funding) |
 
 Kinukuwenta ang card fee para matanggap ng iyong simbahan ang buong regalo pagkatapos kunin ng processor ang bahagi nito: `(gift + flat rate) / (1 − percent) − gift`. Para sa 100.00 na card gift sa 0.30 at 2.9%, hihingi ng 3.30 sa donor. Kinukuwenta ang Stripe ACH fee sa parehong paraan mula sa ACH percentage (walang flat amount), at pagkatapos ay nilalimitahan sa **Hard limit**: ang 100.00 na bank gift sa 0.8% ay hihingian ng 0.81. Kung nakipag-negosasyon ka ng mga rate sa iyong provider, ilagay ang mga ito dito para tumugma ang halagang hinihingi mo sa mga donor sa sinisingil sa iyo. Ang pagbura ng laman ng field ay ibinabalik ang default.

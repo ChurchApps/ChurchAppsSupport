@@ -50,6 +50,7 @@ Para saber como os seus dados são protegidos, veja [Segurança de dados](./data
 ## Próximos passos {#next-steps}
 
 - [Configurações da igreja](./church-settings.md) -- Configure as informações e a identidade visual da sua igreja
+- [Envio de textos pelo WhatsApp](./whatsapp.md) -- Envie os textos da sua igreja pelo WhatsApp
 - [Campus](./campuses.md) -- Adicione unidades para igrejas com várias unidades
 - [Personalizações](./customizations.md) -- Adicione campos, cards, botões e colunas às telas do B1 Admin com um pacote em JSON
 - [Funções e permissões](./roles-permissions.md) -- Configure as funções dos usuários e o controle de acesso

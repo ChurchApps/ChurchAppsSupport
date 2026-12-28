@@ -29,7 +29,7 @@ A Visão geral dos planos oferece uma visão panorâmica de todas as suas escala
 A visão geral abrange o tipo de plano a partir do qual você a abriu. Clique no nome do tipo de plano no topo da visão geral para voltar à lista de planos dele.
 
 :::info
-Qualquer pessoa que possa abrir o tipo de plano pode ler a grade, mas as ferramentas de edição da visão geral -- clicar em uma célula para atribuir, **Agendamento automático**, **Enviar e-mail aos voluntários** e **Enviar SMS aos voluntários** -- exigem a permissão **Editar Planos** (veja [Funções e permissões](../settings/roles-permissions.md)). Membros de ministério que gerenciam planos sem essa permissão veem a visão geral somente para leitura e fazem as atribuições pela página de equipe de serviço do próprio plano. **Exportar CSV** funciona para todos que podem ver a grade.
+Qualquer pessoa que possa abrir o tipo de plano pode ler a grade, mas as ferramentas de edição da visão geral -- clicar em uma célula para atribuir, **Agendamento automático**, **Enviar e-mail aos voluntários** e **Enviar SMS aos voluntários** -- exigem a permissão **Editar Planos** (veja [Funções e permissões](../settings/roles-permissions.md)). Líderes de ministério que gerenciam planos sem essa permissão veem a visão geral somente para leitura e fazem as atribuições pela página de equipe de serviço do próprio plano. **Exportar CSV** funciona para todos que podem ver a grade.
 :::
 
 ## Lendo a grade da visão geral {#reading-the-overview-grid}

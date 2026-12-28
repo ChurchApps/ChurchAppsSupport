@@ -88,7 +88,19 @@ No editor da etapa, abra **Ações automáticas**, clique em **Adicionar ação*
 | **Criar tarefa** | Cria uma [tarefa](./tasks.md) com o **Título da tarefa** e a descrição opcional que você informar, atribuída a quem você escolher. Preencha **Vence em (dias)** da tarefa para dar a ela uma data de vencimento. |
 | **Notificar pessoa** | Envia a um membro da equipe ou voluntário escolhido por você um e-mail e uma notificação do B1 sobre o cartão (veja abaixo). |
 
-A tabela segue a ordem da lista de tipos de ação. Uma nova ação começa como **Aguardar** até que você escolha outro tipo. Fluxos de trabalho de [confirmação de designação de serviço](#serving-assignment-confirmations) oferecem uma lista um pouco diferente, com **Enviar solicitação de serviço** no lugar de **Enviar e-mail**, **Enviar mensagem de texto** e **Adicionar ao fluxo de trabalho**.
+Algumas ações também exigem a permissão para fazer a mesma coisa manualmente. A lista de tipos de ação deixa de fora as que você não pode adicionar:
+
+| Ação | Também exige |
+|---|---|
+| **Enviar e-mail**, **Adicionar ao grupo**, **Remover do grupo** | **Editar membros do grupo** |
+| **Enviar mensagem de texto** | **Enviar mensagens de texto** |
+| **Registrar presença** | **Editar presença** ou **Check-in** |
+| **Chamar webhook** | **Editar configurações da igreja** |
+| **Definir campo** | A permissão de edição do próprio campo, se ele tiver uma |
+
+Você ainda pode salvar uma etapa que já tenha uma dessas ações, desde que não altere essa ação. Para duplicar um fluxo de trabalho, você precisa da permissão para cada ação nele.
+
+A tabela de ações segue a ordem da lista de tipos de ação. Uma nova ação começa como **Aguardar** até que você escolha outro tipo. Fluxos de trabalho de [confirmação de designação de serviço](#serving-assignment-confirmations) oferecem uma lista um pouco diferente, com **Enviar solicitação de serviço** no lugar de **Enviar e-mail**, **Enviar mensagem de texto** e **Adicionar ao fluxo de trabalho**.
 
 Depois que todas as ações de uma etapa terminam, o cartão **permanece naquela etapa** para que uma pessoa possa trabalhá-lo -- a menos que a etapa tenha uma rota automática que o encaminhe adiante (veja [Etapas totalmente automatizadas](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Escolha **Enviar mensagem de texto** e digite a **Mensagem de texto** (até 1.60
 - Quando a mensagem é enviada, o histórico do cartão registra **Texto enviado**. Se o envio falhar -- por exemplo, porque nenhum provedor de mensagens está conectado ou porque a sua igreja ficou sem créditos de mensagens -- a falha é registrada no histórico do cartão e as ações restantes da etapa continuam sendo executadas.
 
 :::warning
-As mensagens são enviadas pelo [provedor de mensagens de texto](../settings/church-settings.md#texting) próprio da sua igreja. Se nenhum provedor estiver conectado, o editor de ações avisa *"Nenhum provedor de mensagens de texto está configurado"* e as mensagens não serão enviadas.
+As mensagens são enviadas pelo [provedor de mensagens de texto](../settings/church-settings.md#texting) próprio da sua igreja. Se nenhum provedor estiver conectado, o editor de ações avisa *"Nenhum provedor de mensagens de texto está configurado"* e as mensagens não serão enviadas. Com o WhatsApp, o texto é limitado a cerca de 900 caracteres e é enviado em um modelo que a Meta aprovou. Veja [Envio de textos pelo WhatsApp](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Enviando para o chefe da família {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Um gatilho **Doação · Criada** é iniciado para uma oferta que tem um doador 
 - Para uma oferta dividida entre vários fundos, **Fundo** *é* (ou *é um dos*) corresponde quando qualquer fundo da oferta corresponde; **Fundo** *não é* (ou *não é um dos*) corresponde somente quando nenhum dos seus fundos corresponde; e **Valor** compara o total da oferta, não a parte de um fundo.
 
 Em **Somente se**, adicione condições para que apenas os registros correspondentes iniciem um cartão. Cada linha de condição é um **Campo**, um **Operador** e um **Valor**: campos de texto oferecem *é*, *não é*, *contém*, *é um de*, e *não é um de*; números oferecem *é*, *não é*, *maior que*, *menor que*, *pelo menos* e *no máximo*; e campos de escolha, como Fundo, Grupo ou Status de membresia, oferecem *é*, *não é*, *é um de* e *não é um de*, com uma lista suspensa dos valores da sua igreja. Escolha **Atender TODAS as condições** ou **Atender QUALQUER condição** para decidir como várias linhas se combinam. Sem linhas, o gatilho *"Executa para cada evento correspondente."*
+
+Adicionar um gatilho de **Doação** ou de **Oferta recorrente**, ou apontar um deles para outro fluxo de trabalho, também exige permissão para ver doações, porque cada cartão mostra quem ofertou.
 
 ### Gatilhos de agendamento {#schedule-triggers}
 

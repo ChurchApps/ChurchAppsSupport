@@ -21,17 +21,21 @@ description: "ChurchApps मैसेजिंग API एंडपॉइंट �
 |--------|------|------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | कॉमा से अलग किए गए ID द्वारा बातचीत लोड करें, पहले और आखिरी संदेशों के साथ |
 | GET | `/messages/:contentType/:contentId` | JWT | — | कंटेंट के लिए बातचीत पेजिनेटेड संदेशों के साथ लोड करें (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | वर्तमान उपयोगकर्ता के समूहों की post-प्रकार की बातचीत प्राप्त करें |
+| GET | `/posts` | JWT | — | वर्तमान उपयोगकर्ता के समूहों की post-प्रकार की बातचीत प्राप्त करें। निजी संदेश के थ्रेड कभी शामिल नहीं होते |
 | GET | `/posts/group/:groupId` | JWT | — | किसी विशिष्ट समूह की post-प्रकार की बातचीत प्राप्त करें |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | B1 Admin के Notes पेज के लिए हर रिकॉर्ड के सबसे नए नोट। `section` `people`, `groups`, `events` या `workflows` होना चाहिए (अन्यथा 400); `limit` का डिफ़ॉल्ट 25 है (अधिकतम 100); `before` पिछले पेज का कर्सर है। हर नोट अपने प्रकार के नियम से गुज़रता है (People Edit / गोपनीय नोट अनुमति, समूह के लीडर, इवेंट देखने वाले, वर्कफ़्लो कार्ड देखने वाले), इसलिए कॉलर केवल वही नोट देखते हैं जिन्हें वे खोल सकते हैं। नोट का टेक्स्ट 300 अक्षरों पर काटा जाता है |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | इवेंट अनुरोध चर्चाओं के संदेश गिनती: हर उस अनुरोध के लिए एक `{ eventId, postCount }` पंक्ति जिसकी थ्रेड है। 200 तक कॉमा-अलग किए गए event id। कैलेंडर स्टाफ़ (Content Edit या Calendars Admin) को हर id मिलती है; बाकी केवल वे अनुरोध जो उन्होंने बनाए |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | कंटेंट के लिए वर्तमान बातचीत प्राप्त करें या बनाएँ (contentId को स्वतः डिक्रिप्ट करता है) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | कंटेंट प्रकार और ID के आधार पर बातचीत लोड करें |
 | GET | `/:churchId/:id` | Public | — | ID से एक बातचीत लोड करें |
-| POST | `/` | JWT | — | बातचीत बनाएँ या अपडेट करें (बैच) |
-| POST | `/start` | JWT | — | प्रारंभिक टिप्पणी संदेश के साथ नई बातचीत शुरू करें |
+| POST | `/` | JWT | — | बातचीत बनाएँ या अपडेट करें (बैच)। `groupId` के साथ एक शुरू करने के लिए, कॉलर को उस समूह का सदस्य होना चाहिए या `content.edit` रखना चाहिए |
+| POST | `/start` | JWT | — | प्रारंभिक टिप्पणी संदेश के साथ नई बातचीत शुरू करें। वही नियम जो `POST /` के हैं |
 | POST | `/ensure` | JWT | — | चर्च के लिए सार्वजनिक लाइव स्ट्रीम चैट रूम प्राप्त करें या बनाएँ। बॉडी: `{ contentType, contentId }`, जहाँ `contentType` `streamingLive` होना चाहिए। उस `contentId` की वर्तमान बातचीत लौटाता है, और यदि कोई नहीं है तो उसे बनाता है (सार्वजनिक, गुमनाम पोस्ट की अनुमति के साथ)। बिना साइन-इन उपयोगकर्ता के, किसी अन्य `contentType` के लिए, या `contentId` न होने पर `401` |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | बातचीत हटाएँ |
+
+### निजी संदेश पहुँच नियंत्रण {#private-message-access-control}
+
+`contentType: "privateMessage"` वाली बातचीत केवल उसमें शामिल दो लोग पढ़ सकते हैं और उनमें पोस्ट कर सकते हैं। कोई भी अनुमति पहुँच नहीं देती, `content.edit` सहित: स्टाफ़ इस पेज के किसी भी रूट से निजी संदेश या उसके थ्रेड को पढ़, संपादित या हटा नहीं सकता। ऐसी कॉल पर `401` मिलता है, और सूचियाँ लौटाने वाले रूट निजी थ्रेड छोड़ देते हैं। `GET /current/:churchId/privateMessage/:contentId` हमेशा `401` लौटाता है; इसके बजाय बातचीत के ID से थ्रेड खोलें।
 
 ### व्यक्ति नोट का एक्सेस नियंत्रण {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Authorization: Bearer <token>
 | GET | `/conversation/:conversationId` | JWT | — | किसी बातचीत के सभी संदेश लोड करें |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | किसी बातचीत के सभी संदेश लोड करें (लाइव चैट के लिए सार्वजनिक catchup) |
 | GET | `/:churchId/:id` | Public | — | ID से एक संदेश लोड करें |
-| POST | `/` | JWT | — | संदेश सहेजें (बैच)। रीयल-टाइम अपडेट भेजता है और सूचनाएँ ट्रिगर करता है। मौजूदा संदेश अपडेट करने के लिए लेखक होना या `content.edit` रखना ज़रूरी है; सहेजा गया लेखक कभी बदला नहीं जा सकता |
+| POST | `/` | JWT | — | संदेश सहेजें (बैच)। रीयल-टाइम अपडेट भेजता है और सूचनाएँ ट्रिगर करता है। नया संदेश हमेशा साइन-इन व्यक्ति के रूप में सहेजा जाता है, चाहे कोई भी `personId` भेजा गया हो। मौजूदा संदेश अपडेट करने के लिए लेखक होना या `content.edit` रखना ज़रूरी है (निजी संदेश में केवल लेखक); उसका लेखक और बातचीत बदले नहीं जा सकते। संदेश न मिलने पर `404` |
 | POST | `/send` | Public | — | संदेश भेजें (बैच, सार्वजनिक)। WebSocket के ज़रिए रीयल-टाइम अपडेट भेजता है और सूचनाएँ ट्रिगर करता है |
 | POST | `/setCallout` | JWT | — | (पुराना) संदेश को रीयल-टाइम में callout के रूप में प्रसारित करें। कोई सक्रिय क्लाइंट नहीं; लाइव स्ट्रीम चैट अब callouts नहीं दिखाता |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | वर्तमान उपयोगकर्ता के लिए एक emoji reaction टॉगल करें। बॉडी: `{ emoji }`। reaction जोड़ता है, या यदि कॉलर ने उसी emoji से पहले ही react किया है तो उसे हटाता है, और बातचीत पर `reaction` इवेंट प्रसारित करता है। `{ messageId, emoji, added }` लौटाता है। समूह के सदस्यों को उनके समूह के फ़ीड में अनुमति है (उन फ़ीड सहित जिनमें वे पोस्ट नहीं कर सकते), निजी संदेश के दोनों लोगों को, होस्ट चैट में `chat.host` वाले होस्ट को, जो भी उस नोट पर पोस्ट कर सकता है या वह वर्कफ़्लो कार्ड या टास्क खोल सकता है उसे, सार्वजनिक लाइव स्ट्रीम रूम में किसी भी साइन-इन चर्च उपयोगकर्ता को, और कहीं भी `content.edit` स्टाफ़ को; अन्यथा `401`। `emoji` के बिना `400`; संदेश या उसकी बातचीत न मिलने पर `404` |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | वर्तमान उपयोगकर्ता के लिए एक emoji reaction टॉगल करें। बॉडी: `{ emoji }`। reaction जोड़ता है, या यदि कॉलर ने उसी emoji से पहले ही react किया है तो उसे हटाता है, और बातचीत पर `reaction` इवेंट प्रसारित करता है। `{ messageId, emoji, added }` लौटाता है। समूह के सदस्यों को उनके समूह के फ़ीड में अनुमति है (उन फ़ीड सहित जिनमें वे पोस्ट नहीं कर सकते), निजी संदेश के दोनों लोगों को, होस्ट चैट में `chat.host` वाले होस्ट को, जो भी उस नोट पर पोस्ट कर सकता है या वह वर्कफ़्लो कार्ड या टास्क खोल सकता है उसे, सार्वजनिक लाइव स्ट्रीम रूम में किसी भी साइन-इन चर्च उपयोगकर्ता को, और निजी संदेशों के अलावा कहीं भी `content.edit` स्टाफ़ को; अन्यथा `401`। `emoji` के बिना `400`; संदेश या उसकी बातचीत न मिलने पर `404` |
 | DELETE | `/:id` | JWT | Author or moderator | संदेश हटाएँ और हटाने को रीयल-टाइम में प्रसारित करें। संदेश न मिलने पर `404`; कॉलर न लेखक हो न मॉडरेट कर सकता हो तो `401`। देखें [संदेश मॉडरेशन](#message-moderation) |
 
 ### संदेश मॉडरेशन {#message-moderation}
@@ -97,7 +101,7 @@ Authorization: Bearer <token>
 संदेश हटाने की अनुमति इन्हें है:
 
 - संदेश का लेखक;
-- `content.edit` वाला स्टाफ़ (चर्च में कहीं भी);
+- `content.edit` वाला स्टाफ़ (चर्च में कहीं भी, निजी संदेशों को छोड़कर);
 - **समूह लीडर**, उन बातचीत के लिए जिनका `contentType` `group` या `groupAnnouncement` है और जिनका `contentId` ऐसा समूह है जिसका वे नेतृत्व करते हैं (JWT पर `leaderGroupIds`)।
 
 इवेंट अनुरोध चर्चाएँ (`contentType` `eventRequest`, `contentId` इवेंट id) केवल कैलेंडर स्टाफ़ (Content Edit या Calendars Admin) और उस व्यक्ति द्वारा पढ़ी और लिखी जाती हैं जिसने इवेंट का अनुरोध किया था। वे इवेंट के `eventNote` स्टाफ़ नोट्स से अलग रखी जाती हैं। अनुरोधकर्ता केवल अपने संदेश हटा सकता है; कैलेंडर स्टाफ़ थ्रेड में कोई भी संदेश हटा सकता है।
@@ -165,7 +169,7 @@ POST /messaging/messages/send
 | POST | `/create` | JWT | `messaging.admin` | कई लोगों के लिए सूचनाएँ बनाएँ। बॉडी: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | किसी व्यक्ति की सभी सूचनाओं को पढ़ा हुआ चिह्नित करें |
 | POST | `/sendTest` | JWT | — | परीक्षण पुश सूचना भेजें। बॉडी: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | कॉलर के चर्च में एक व्यक्ति के लिए सूचना बनाएँ। बॉडी: `{ personId, contentType, contentId, message, triggeredByPersonId? }`। बॉडी में `churchId` नहीं पढ़ा जाता |
+| POST | `/ping` | JWT | `messaging.admin` | कॉलर के चर्च में एक व्यक्ति के लिए सूचना बनाएँ। बॉडी: `{ personId, contentType, contentId, message }`। कॉलर को उस व्यक्ति के रूप में दर्ज किया जाता है जिसने इसे ट्रिगर किया। बॉडी में `churchId` या `triggeredByPersonId` नहीं पढ़े जाते |
 | DELETE | `/my` | JWT | — | वर्तमान उपयोगकर्ता की सभी सूचनाएँ हटाएँ। बिना पढ़ी निजी संदेशों को ट्रैक करने वाली छिपी प्रविष्टियाँ रखी जाती हैं |
 | DELETE | `/:churchId/:id` | JWT | अपनी सूचना या `messaging.admin` | सूचना हटाएँ |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | गिनें कि किसी समूह के कितने सदस्यों तक पुश पहुँचेगा |
@@ -313,7 +317,7 @@ Authorization: Bearer <token>
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: सर्वर की VAPID सार्वजनिक कुंजी (कोई सेट न हो तो `""`) और क्या web push कॉन्फ़िगर है, यानी दोनों VAPID कुंजियाँ मौजूद हैं |
-| POST | `/subscribe` | JWT | — | वर्तमान उपयोगकर्ता की ब्राउज़र सदस्यता सहेजें। बॉडी: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` एक `https` URL होना चाहिए और `appName` डिफ़ॉल्ट रूप से `B1AppPwa` है। चर्च के उस डिवाइस को अपडेट करता है जिसके पास वह सदस्यता या endpoint पहले से है (अन्यथा एक बनाता है), उसे कॉलर से जोड़ता है, और उसी endpoint के लिए चर्च की अन्य डिवाइस पंक्तियाँ हटाता है। `{ success: true, id }` लौटाता है; अमान्य बॉडी पर `200` के साथ `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | वर्तमान उपयोगकर्ता की ब्राउज़र सदस्यता सहेजें। बॉडी: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` सार्वजनिक होस्ट पर एक `https` URL होना चाहिए और `appName` डिफ़ॉल्ट रूप से `B1AppPwa` है। चर्च के उस डिवाइस को अपडेट करता है जिसके पास वह सदस्यता या endpoint पहले से है (अन्यथा एक बनाता है), उसे कॉलर से जोड़ता है, और उसी endpoint के लिए चर्च की अन्य डिवाइस पंक्तियाँ हटाता है। `{ success: true, id }` लौटाता है; अमान्य बॉडी पर `200` के साथ `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | किसी भी चर्च में हर वह डिवाइस पंक्ति हटाएँ जिसमें सदस्यता endpoint है। बॉडी: `{ endpoint }`, कम से कम 40 अक्षरों का `https` URL (अन्यथा `{ success: false }`)। साइन-इन की ज़रूरत नहीं; endpoint URL जानना ही एकमात्र जाँच है। `{ success: true }` लौटाता है |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | डिवाइस ID से सदस्यता हटाएँ। `{ success: true }` लौटाता है। डिवाइस कॉलर का न हो या मौजूद न हो तो `401` |
 
@@ -321,14 +325,19 @@ Authorization: Bearer <token>
 
 मूल पथ: `/messaging/texting`
 
-SMS टेक्स्टिंग प्रदाताओं, समूह टेक्स्ट संदेश और डिलीवरी ट्रैकिंग का प्रबंधन करता है।
+SMS और WhatsApp टेक्स्टिंग प्रदाताओं, समूह टेक्स्ट संदेश और डिलीवरी ट्रैकिंग का प्रबंधन करता है।
 
 | विधि | पथ | प्रमाणीकरण | अनुमति | विवरण |
 |--------|------|------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | चर्च के लिए टेक्स्टिंग प्रदाता लोड करें (क्रेडेंशियल मास्क किए जाते हैं) |
-| GET | `/status` | JWT | — | `{ enabled }` -- क्या चर्च के पास सक्षम टेक्स्टिंग प्रदाता है। कोई भी साइन-इन चर्च उपयोगकर्ता; केवल तब **Text** विकल्प दिखाने के लिए जब टेक्स्ट भेजे जा सकें |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- चर्च का इनबाउंड (STOP) webhook URL, जिसे प्रदाता में चिपकाना होता है |
-| POST | `/inbound/:churchId/:token` | Public | — | प्रदाता इनबाउंड-संदेश webhook। `token` चर्च ID का HMAC है (मेल न खाने पर `401`)। ऐसा उत्तर जो बिल्कुल स्टॉप शब्द हो (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) तो उस मोबाइल नंबर वाले हर व्यक्ति को `smsOptedOut` चिह्नित करता है और उनका `allowSms` बंद करता है, `{ optedOut: <count> }` लौटाता है। `START` या `UNSTOP` का उत्तर उन लोगों का `smsOptedOut` साफ़ करता है और `{ optedIn: <count> }` लौटाता है; यह `allowSms` को वापस चालू नहीं करता। अन्य कोई भी उत्तर `{ optedOut: 0 }` लौटाता है |
+| GET | `/status` | JWT | — | `{ enabled, channel }` -- क्या चर्च के पास सक्षम टेक्स्टिंग प्रदाता है, और उसके टेक्स्ट `sms` या `whatsapp` के रूप में जाते हैं या नहीं। कोई भी साइन-इन चर्च उपयोगकर्ता; केवल तब **Text** विकल्प दिखाने के लिए जब टेक्स्ट भेजे जा सकें |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` -- चर्च का इनबाउंड (STOP) webhook URL, जिसे प्रदाता में चिपकाना होता है, और WhatsApp के साथ Meta द्वारा माँगा गया verify token |
+| GET | `/inbound/:churchId/:token` | Public | — | WhatsApp के लिए Meta की webhook जाँच। जब पथ का token और `hub.verify_token` दोनों चर्च से मेल खाएँ तो `hub.challenge` सादे टेक्स्ट के रूप में लौटाता है, अन्यथा `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | प्रदाता इनबाउंड-संदेश webhook। `token` चर्च ID का HMAC है (मेल न खाने पर `401`)। ऐसा उत्तर जो बिल्कुल स्टॉप शब्द हो (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) तो उस मोबाइल नंबर वाले हर व्यक्ति को `smsOptedOut` चिह्नित करता है और उनका `allowSms` बंद करता है, `{ optedOut: <count> }` लौटाता है। `START` या `UNSTOP` का उत्तर उन लोगों का `smsOptedOut` साफ़ करता है और `{ optedIn: <count> }` लौटाता है; यह `allowSms` को वापस चालू नहीं करता। अन्य कोई भी उत्तर `{ optedOut: 0 }` लौटाता है। WhatsApp webhook (`object: "whatsapp_business_account"`) एक साथ कई उत्तर और डिलीवरी विफलताएँ ला सकता है, और `{ optedOut, optedIn, failed }` लौटाता है |
+| GET | `/whatsapp/number` | JWT | `texting.send` | चर्च का WhatsApp नंबर, जैसा Meta रिपोर्ट करता है: `{ displayNumber, verifiedName, status }`, जहाँ `status` पंजीकृत होने पर `CONNECTED` होता है। Meta तक पहुँच न होने पर `{ error: "number_unavailable" }`। चर्च का प्रदाता WhatsApp न होने पर `400` |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | नंबर को भेजने योग्य बनाने के लिए Meta के साथ पंजीकृत करें। बॉडी: `{ pin }` (6 अंक; सहेजा नहीं जाता)। `{ success: true }` लौटाता है, या Meta के संदेश के साथ `400`। स्वतः दोबारा प्रयास न करें: Meta 72 घंटों में 10 प्रयासों की अनुमति देता है |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | चर्च के WhatsApp टेम्पलेट: `{ templates, starters, languages }`। `starters` वे सामान्य टेम्पलेट हैं जिन्हें B1 जमा कर सकता है। Meta तक पहुँच न होने पर `templates` खाली होता है और `error` `templates_unavailable` होता है। चर्च का प्रदाता WhatsApp न होने पर `400` |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | एक सामान्य टेम्पलेट समीक्षा के लिए Meta को भेजें और ऐप को खाते के webhooks की सदस्यता दें। बॉडी: `{ starter, language }`, जहाँ `starter` `notice` या `announcement` है और `language` `en`, `fr`, `pt_PT`, या `sw` है। `{ status }` लौटाता है, और टेम्पलेट स्वीकार हो गया पर सदस्यता विफल हुई हो तो `webhookError`। टेम्पलेट अस्वीकार होने पर Meta के संदेश के साथ `400` |
 | GET | `/credits` | JWT | — | चर्च के लिए टेक्स्टिंग क्रेडिट की स्थिति। कोई सक्षम टेक्स्टिंग प्रदाता न होने पर: `{ configured: false, supported: false }`। MinistryStuff के अलावा कोई प्रदाता: `{ configured: true, supported: false }`। MinistryStuff: `{ configured: true, supported: true }` और उस सेवा द्वारा दी गई क्रेडिट फ़ील्ड, या बैलेंस न मिलने पर `hasCredits: false, error: "unavailable"`। केवल-पढ़ने योग्य; कोई क्रेडिट खर्च नहीं होता |
 | GET | `/preview/:groupId` | JWT | `texting.send` | समूह टेक्स्ट के प्राप्तकर्ताओं का पूर्वावलोकन करें (योग्य, opt-out, बिना फ़ोन की गिनती) |
 | POST | `/preview` | JWT | `texting.send` | विशिष्ट लोगों के लिए टेक्स्ट का पूर्वावलोकन करें। बॉडी: `{ personIds }`। केवल गिनतियाँ लौटाता है: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`। जो लोग एक ही मोबाइल नंबर साझा करते हैं, वे `eligibleCount` में एक बार गिने जाते हैं। कुछ भी भेजा नहीं जाता |

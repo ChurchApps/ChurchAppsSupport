@@ -107,6 +107,8 @@ reminderDefinitions ──expand──▶ reminderOccurrences ──scan (30 min
 
 **STOP 수신 거부.** `POST /messaging/texting/inbound/:churchId/:token`은 교회가 제공업체에 붙여넣는 익명 웹훅입니다(B1Admin은 문자 설정에서 `GET /messaging/texting/inboundUrl`의 URL을 보여 줍니다). 토큰은 교회 ID의 HMAC입니다(`SmsOptOutHelper.token`). `SmsOptOutHelper.parse`는 Twilio 스타일의 폼 필드와 Clearstream/TextInChurch 스타일의 JSON을 모두 받습니다. 답장이 정확히 통신사 중지 단어(`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) 중 하나라면, 휴대폰 번호가 일치하는 교회 내 삭제되지 않은 모든 사람의 `people.smsOptedOut = true`, `allowSms = false`가 됩니다. (`people.optedOut`은 다른 플래그입니다. 교인 디렉터리에서 사람을 숨깁니다.) 다른 답장은 확인만 하고 무시합니다.
 
+**WhatsApp.** `whatsapp` 제공자는 교회 자체 자격 증명으로 Meta의 Cloud API를 호출합니다. `apiKey`는 액세스 토큰, `apiSecret`은 WhatsApp Business Account ID, `fromNumber`는 전화번호 ID입니다. 모든 메시지는 승인된 템플릿으로 나갑니다. `WhatsAppProvider`는 먼저 완성된 텍스트와 문구가 일치하는 템플릿을 찾고, 없으면 텍스트를 일반 템플릿의 빈칸에 넣습니다. 호출자가 `purpose: "notice"`(알림, 봉사 요청, 체크인)를 전달하면 `b1_church_notice`, 그 밖에는 `b1_church_announcement`를 사용합니다. 같은 수신 URL이 Meta의 웹훅을 받습니다. `WhatsAppHelper`는 여기에서 STOP 및 START 답장을 읽고, Meta가 전달할 수 없었다고 보고하면 수락된 메시지를 실패로 표시합니다. 행을 찾으려면, 메시지가 전송된 것으로 집계되는 동안 `deliveryLogs.errorMessage`에 Meta의 메시지 ID(`wamid.…`)가 들어 있습니다.
+
 내부 이벤트 버스는 야간 확장을 기다리지 않고 엔티티 변경에 반응합니다. 콘텐츠 이벤트(웹훅 디스패처를 통해)와 계획/할 일 업데이트 이벤트는 영향을 받은 엔티티에 대해 즉시 재확장이나 취소를 트리거합니다. 계획 업데이트는 그 계획 유형에 연결된 범위 정의도 다시 확장합니다.
 
 ### 어댑터 {#adapters}

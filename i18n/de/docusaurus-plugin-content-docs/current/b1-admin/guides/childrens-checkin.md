@@ -88,11 +88,11 @@ Sie benötigen ein Tablet für den Kiosk und optional einen netzwerkfähigen Eti
 
 Mindestens:
 - **Ein iPad, Android- oder Amazon-Fire-Tablet** – siehe [empfohlene Tablets](../attendance/check-in.md#recommended-hardware)
-- **Ein Etikettendrucker, der sich mit Ihrem Netzwerk verbindet** – ein Brother-QL-Modell wie der QL-1110NWB oder ein Zebra-Netzwerk-Etikettendrucker
-- **Etiketten** – Brother DK-1201 (1.1" x 3.5") für einen Brother-Drucker oder 1.1" x 3.5"-Etiketten für einen Zebra
+- **Ein Etikettendrucker, der sich mit Ihrem Netzwerk verbindet** – ein Brother-QL-Modell wie der QL-1110NWB oder ein Zebra-Netzwerk-Etikettendrucker. Andere Netzwerk-Etikettendrucker, die ZPL oder TSPL verstehen, funktionieren ebenfalls
+- **Etiketten** – Brother DK-1201 (1.1" x 3.5") für einen Brother-Drucker oder 1.1" x 3.5"-Etiketten für jeden anderen Etikettendrucker
 
 :::warning
-Die App B1 Checkin druckt nur auf Brother-QL- und Zebra-Drucker im selben Netzwerk wie das Tablet. Drucker, die nur per USB oder nur per Bluetooth angeschlossen sind, funktionieren nicht. Siehe [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+Die App B1 Checkin druckt nur auf Drucker im selben Netzwerk wie das Tablet. Drucker, die nur per USB oder nur per Bluetooth angeschlossen sind, funktionieren nicht. Siehe [Druckereinrichtung](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Schritt 6: Einen Testdurchlauf des Check-ins machen {#step-6-run-a-test-check-in}

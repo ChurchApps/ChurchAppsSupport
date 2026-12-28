@@ -58,7 +58,7 @@ Tippen Sie erneut auf die Karte des Mitglieds, um sie einzuklappen.
 An einer Station im [Modus Assisted Check-in](../getting-started/admin-settings.md#self-service-and-manned-stations) hat jede Mitgliedskarte ein **Stiftsymbol** (außer an einer [registrierten Station](../getting-started/admin-settings.md#registering-a-managed-station), die keine Profile bearbeiten kann). Ehrenamtliche können darauf tippen, um einen Datensatz direkt zu korrigieren, ohne B1 Admin zu öffnen:
 
 1. Tippen Sie auf den **Stift** an der Karte des Mitglieds. Das Fenster **Profil bearbeiten** lädt die aktuellen Angaben der Person.
-2. Ändern Sie einen der Werte **Vorname**, **Nachname**, **Geburtsdatum** (im Format `JJJJ-MM-TT`), **Mobiltelefon**, **E-Mail** oder **Notizen für Namensschild**.
+2. Ändern Sie einen der Werte **Vorname**, **Nachname**, **Geburtsdatum** (im Format `YYYY-MM-DD`), **Mobiltelefon**, **E-Mail** oder **Notizen für Namensschild**. Ein Geburtsdatum, das kein gültiger Tag ist oder in der Zukunft liegt, zeigt **Enter a real date as YYYY-MM-DD.** an und wird nicht gespeichert.
 3. Tippen Sie auf **Speichern**. **Speichern** bleibt deaktiviert, bis beide Namen ausgefüllt sind. Tippen Sie auf **Abbrechen**, um ohne Speichern zu schließen.
 
 Nur diese Felder werden geändert; alles andere im Datensatz der Person bleibt unberührt. Ein korrigiertes Geburtsdatum wirkt sich sofort auf die [Altershinweise](./group-assignment.md#age-and-grade-guidance) und das gedruckte Alter aus, und Notizen für Namensschild werden auf den Etiketten gedruckt. Kann der Datensatz nicht geladen oder gespeichert werden, zeigt das Fenster **Person konnte nicht geladen werden. Bitte versuchen Sie es erneut.** bzw. **Speichern nicht möglich. Bitte versuchen Sie es erneut.**

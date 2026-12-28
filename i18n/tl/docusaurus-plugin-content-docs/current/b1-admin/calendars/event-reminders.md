@@ -78,6 +78,8 @@ Maaaring i-on ng staff na may permission magpadala ng text ang **Text reminders*
 
 Nagsisimula ang bawat text sa pangalan ng iyong simbahan, pinananatiling iisang text message, at nagtatapos sa "Reply STOP to opt out." Ang sinumang sumagot ng STOP ay titigil sa pagtanggap ng text mula sa iyong simbahan. Para maabot ng mga sagot na STOP ang B1, i-paste ang **Inbound (STOP) webhook URL** mula sa iyong [texting settings](../settings/church-settings.md#texting) sa inbound message webhook ng iyong provider.
 
+Kung nagte-text ang inyong simbahan sa pamamagitan ng [WhatsApp](../settings/whatsapp.md), ang channel ay lalagyan ng label na **WhatsApp** sa B1 app, at ipinapadala ang mga paalala gamit ang naaprubahan mong **Reminder** template.
+
 ## Ano ang Maaaring Kontrolin ng mga Miyembro {#what-members-can-control}
 
 Palaging iginagalang ng mga paalala ang [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) ng bawat miyembro. Maaaring:

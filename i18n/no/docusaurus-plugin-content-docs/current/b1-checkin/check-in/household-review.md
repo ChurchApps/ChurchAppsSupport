@@ -58,7 +58,7 @@ Trykk på medlemmets kort igjen for å skjule det.
 På en stasjon i [Assisted Check-in-modus](../getting-started/admin-settings.md#self-service-and-manned-stations) har hvert medlemskort et **blyantikon** (unntatt på en [registrert stasjon](../getting-started/admin-settings.md#registering-a-managed-station), som ikke kan redigere profiler). En frivillig kan trykke på det for å rette en post med en gang uten å åpne B1 Admin:
 
 1. Trykk på **blyanten** på medlemmets kort. Vinduet **Edit Profile** laster personens gjeldende opplysninger.
-2. Endre et av feltene **First Name**, **Last Name**, **Birth Date** (angitt som `YYYY-MM-DD`), **Mobile Phone**, **Email** eller **Name Tag Notes**.
+2. Endre et av feltene **First Name**, **Last Name**, **Birth Date** (angitt som `YYYY-MM-DD`), **Mobile Phone**, **Email** eller **Name Tag Notes**. En fødselsdato som ikke er en gyldig dag, eller som ligger i fremtiden, viser **Skriv inn en gyldig dato i formatet YYYY-MM-DD.** og lagres ikke.
 3. Trykk på **Save**. **Save** er deaktivert til begge navnene er fylt ut. Trykk på **Cancel** for å lukke uten å lagre.
 
 Bare disse feltene endres; alt annet på personens post blir stående. En korrigert fødselsdato påvirker umiddelbart [aldersveiledningen](./group-assignment.md#age-and-grade-guidance) og den utskrevne alderen, og merknader for navnelapp skrives ut på etikettene. Hvis posten ikke kan lastes eller lagres, viser vinduet **Couldn't load this person. Please try again.** eller **Couldn't save. Please try again.**

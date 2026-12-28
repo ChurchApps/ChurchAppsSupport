@@ -86,7 +86,7 @@ Fügen Sie nach Möglichkeit Fotos zu vertrauenswürdigen Abholpersonen hinzu �
 
 ## Page-a-Parent und Notfall-Broadcast {#page-a-parent-and-emergency-broadcast}
 
-Beide Funktionen senden Textnachrichten über den verbundenen SMS-Anbieter Ihrer Kirche – es gibt keinen integrierten SMS-Service, daher muss zunächst einer der unterstützten Anbieter konfiguriert werden.
+Beide Funktionen senden Textnachrichten über den verbundenen SMS-Anbieter Ihrer Kirche – es gibt keinen integrierten SMS-Service, daher muss zunächst einer der unterstützten Anbieter konfiguriert werden. Wenn Ihr Anbieter [WhatsApp](../settings/whatsapp.md) ist, sollten Sie einen zweiten Weg haben, um Eltern zu erreichen, da die Zustellung nicht garantiert ist.
 
 - **Page a parent** – Über [Live Check-in](live-check-in.md#paging-a-parent) in B1 Admin klicken Mitarbeiter in der Zeile eines eingecheckten Kindes auf **Page parent**, um eine Textnachricht an die Erwachsenen aus dessen Haushalt zu senden (zum Beispiel „Bitte kommen Sie zur Krabbelstube“).
 - **Notfall-Broadcast** – Über [Live Check-in](live-check-in.md#emergency-broadcast) können Mitarbeiter alle Erwachsenen aller eingecheckten Haushalte für den ausgewählten Gottesdienst auf einmal per Textnachricht erreichen. Zum Senden muss **SEND** eingetippt werden, um zu bestätigen.

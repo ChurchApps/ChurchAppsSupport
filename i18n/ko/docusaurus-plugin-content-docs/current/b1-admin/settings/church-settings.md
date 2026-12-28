@@ -113,7 +113,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
 
 ## 문자 서비스(Texting) {#texting}
 
-문자 서비스 제공자를 연결하면 B1 Admin에서 한 사람이나 그룹 전체에 SMS 메시지를 보낼 수 있습니다. 문자는 제공자와 맺은 교회의 자체 계정을 통해 발송되므로, 제공자의 요금과 한도가 적용됩니다.
+문자 서비스 제공자를 연결하면 B1 Admin에서 한 사람이나 그룹 전체에 SMS 또는 WhatsApp 메시지를 보낼 수 있습니다. 문자는 제공자와 맺은 교회의 자체 계정을 통해 발송되므로, 제공자의 요금과 한도가 적용됩니다.
 
 1. 설정 페이지에서 왼쪽 목록의 **Texting**(문자 서비스)을 클릭한 다음 **Texting** 섹션에서 **Edit**를 클릭하세요.
 2. **Provider**(제공자)를 선택하세요.
@@ -121,6 +121,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
    - **Text In Church** -- **API Key**를 입력하세요. 먼저 Text In Church 지원팀에 개발자 API 접근을 요청한 다음, 계정 설정의 Developer API 섹션에서 키를 만드세요.
    - **Nalo Solutions**(가나) -- Nalo Solutions 계정의 인증 키를 **API Key**로, Nalo가 승인한 **Sender ID**(발신자 ID)(최대 11자)를 입력하세요.
    - **Twilio** -- 교회 자체 Twilio 계정을 사용하세요. Twilio가 직접 요금을 청구합니다. [Twilio Console](https://console.twilio.com)에서 **Account SID**와 **Auth Token**을 복사하고, **From Number**(발신 번호)를 입력하세요. 이는 A2P 10DLC에 등록된 Twilio 전화번호이며 `+15551234567`과 같은 형식입니다(Twilio Messaging Service SID도 여기에 사용할 수 있습니다). 저장한 후에는 아래의 수신 웹훅 URL을 Twilio 번호의 **A message comes in**(메시지 수신 시) 웹훅에 붙여 넣으면, STOP 답장도 B1에 기록됩니다.
+   - **WhatsApp** -- 교회 자체의 WhatsApp 번호를 사용하세요. 요금은 Meta가 직접 청구합니다. **Access Token**, **WhatsApp Business Account ID**, **Phone Number ID**를 입력하세요. 메시지에는 Meta가 승인한 템플릿이 필요하므로, 처음부터 [WhatsApp 문자 보내기](./whatsapp.md)를 따르세요.
 3. **Save**를 클릭하세요.
 
 문자 발송을 중단하려면 **Provider**를 **None**(없음)으로 설정하고 저장하세요. 저장된 제공자가 삭제됩니다.
@@ -135,7 +136,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
 이 기능은 **Hide me from the member directory**(회원 디렉터리에서 나 숨기기)와 같은 수신 거부 설정을 사용하므로, STOP으로 답장한 사람은 프로필에 **Hidden from directory**(디렉터리에서 숨겨짐)로도 표시됩니다. 이 필드는 저장된 제공자가 선택되어 있을 때만 나타납니다. 드롭다운을 다른 제공자로 바꾼다면, URL을 다시 보려면 먼저 저장하세요.
 :::
 
-제공자가 연결되면, 문자 발송 권한이 있는 직원은 그룹 페이지(**Text this group**(이 그룹에 문자 보내기))와 휴대폰 번호가 있는 사람 페이지(**Send text message**(문자 메시지 보내기))에서 **Text** 버튼을 볼 수 있습니다. 메시지를 입력하고 **Send**를 클릭하세요. 대화 상자는 글자 수와 SMS 세그먼트를 셉니다. 그룹의 경우 보내기 전에 문자를 받을 구성원 수를 보여줍니다.
+제공자가 연결되면, 문자 발송 권한이 있는 직원은 그룹 페이지(**Text this group**(이 그룹에 문자 보내기))와 휴대폰 번호가 있는 사람 페이지(**Send text message**(문자 메시지 보내기))에서 **Text** 버튼을 볼 수 있습니다. 메시지를 입력하고 **Send**를 클릭하세요. 대화 상자는 글자 수와 SMS 세그먼트를 셉니다. (WhatsApp을 사용하면 [승인된 템플릿을 고를](./whatsapp.md#sending-messages) 수도 있습니다.) 그룹의 경우 보내기 전에 문자를 받을 구성원 수를 보여 줍니다:
 
 - 휴대폰 번호가 등록되어 있지 않은 구성원은 건너뜁니다.
 - **Hide me from the member directory**를 선택한 구성원은 수신 거부로 집계되어 건너뜁니다.
@@ -148,7 +149,7 @@ B1은 행사 알림이나 [FreePlay](../../freeplay/scheduled-mode/scheduling-th
 메시지를 재사용하려면 [문자 템플릿](./email-templates.md#text-templates)(**Text** 분류의 이메일 템플릿)으로 저장한 다음, 문자 창 상단의 **Load Template (optional)**(템플릿 불러오기(선택 사항))에서 고르세요.
 
 :::info
-1,600자 제한은 입력하는 메시지에 적용됩니다. 자리 표시자가 채워진 후 1,600자를 넘는 문자는 그 길이에서 잘립니다.
+1,600자 제한(WhatsApp은 900자)은 입력하는 메시지에 적용됩니다. 자리 표시자가 채워진 후 1,600자를 넘는 문자는 그 길이에서 잘립니다.
 :::
 
 문자는 [워크플로](../serving/workflows.md#sending-a-text) 단계의 **Send Text** 작업으로도 자동 발송할 수 있습니다. 같은 제공자와 자리 표시자를 사용합니다.

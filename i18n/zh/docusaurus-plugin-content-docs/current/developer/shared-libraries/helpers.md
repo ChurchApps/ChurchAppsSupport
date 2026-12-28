@@ -21,7 +21,7 @@ description: "面向开发者介绍 @churchapps/helpers 包：它提供的功能
 
 ## 谁消费这个
 
-每个 ChurchApps API（核心 Api、AskApi 和 LessonsApi）和每个 Web 前端（B1Admin、B1App、B1Transfer、LessonsApp）都直接依赖此包。前端还通过 [`@churchapps/apphelper`](./app-helper.md) 重新导出其许多导出（`ApiHelper`、`DateHelper`、`UserHelper` 和其他接口）。其他共享包将其声明为对等依赖，以便每个应用恰好解析一个副本。
+核心 Api、AskApi 以及每个 Web 前端（B1Admin、B1App、B1Transfer、LessonsApp）都直接依赖此包。LessonsApi 不依赖。前端还通过 [`@churchapps/apphelper`](./app-helper.md) 重新导出其许多导出（`ApiHelper`、`DateHelper`、`UserHelper` 和其他接口）。其他共享包将其声明为对等依赖，以便每个应用恰好解析一个副本。
 
 ## 本地开发设置
 
@@ -59,7 +59,7 @@ description: "面向开发者介绍 @churchapps/helpers 包：它提供的功能
 新的共享接口位于 `helpers/src/interfaces/` 中，并通过包 barrel 重新导出。网站构建器的元素类型目录（`ElementTypes.ts` ——35 种类型及其答案模式）也位于此处；它是由 apphelper 渲染器、B1Admin 编辑器表单和 AI 生成提示共享的契约（参阅 [网站构建器架构](../architecture/website-builder.md)）。
 
 :::warning
-由于此包被每个 ChurchApps 项目使用，这里的更改影响范围很广。`helpers` 的发布会自动碰撞 `apihelper` 和 `apphelper`，以便它们的依赖范围保持最新。在发布前，在至少一个消费 API 和一个消费 Web 应用中使用 Yarn 链接进行测试。
+由于此包几乎被所有 ChurchApps 项目使用，这里的更改影响范围很广。`helpers` 的发布会自动更新 `apihelper` 和 `apphelper`，以便它们的依赖范围保持最新。在发布前，在至少一个消费 API 和一个消费 Web 应用中使用 Yarn portal 进行测试。
 :::
 
 ## 相关文章

@@ -137,7 +137,7 @@ Authorization: Bearer <token>
 | Метод | Путь | Авторизация | Разрешение | Описание |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | Получить все визиты. Фильтр по `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Получить визит по ID |
+| GET | `/:id` | JWT | Attendance.View | Получить визит по ID. `404`, если его не существует |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Загрузить данные регистрации людей на богослужении. Возвращает визиты с сессиями визитов из последней записанной даты |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Текущие визиты (см. [ниже](#current-visits)), по которым не была выполнена отметка выхода, для списка ID людей через запятую. Каждый визит содержит свои `visitSessions`, а в каждой из них — `session`. `400`, если `peopleIds` пуст |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Текущие визиты (см. [ниже](#current-visits)) без отметки выхода с кодом безопасности `code` (без учёта регистра), с `visitSessions` и их `session`. Используется при отметке выхода, чтобы найти всех, зарегистрированных по одному коду |

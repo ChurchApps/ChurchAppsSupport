@@ -16,7 +16,7 @@ Tjenesteseksjonen er navet for å koordinere frivillige og planlegge kirkens gud
 
 Når du åpner siden **Tjeneste**, ser du tjenestene dine vist som faner øverst. Hver tjeneste har sine egne plantyper og team, slik at du kan administrere flere tjenester uavhengig av hverandre. For eksempel kan du ha egne faner for lovsang, barnearbeid og gjestfrihet.
 
-Ikke-administrerende ansatte som er medlemmer av en tjeneste, kan også åpne tjenestesiden. De ser bare tjenestene de tilhører, og kan opprette og redigere planer, oppdrag, plantyper og gudstjenesterekkefølgen for sin tjeneste, uten å trenge fulle administratortillatelser.
+Ikke-administrerende ansatte som er medlemmer av en tjeneste, kan også åpne tjenestesiden. De ser bare tjenestene de tilhører. Ledere for en tjeneste kan opprette og redigere planer, oppdrag, plantyper og gudstjenesterekkefølgen for den uten å trenge fulle administratortillatelser; andre medlemmer kan se planene, men ikke endre dem.
 
 :::tip
 Hvis du er administrator, viser fanene tjenestene du tilhører, pluss alle tjenester som ikke har medlemmer ennå (**Mine**). Velg **Alle** for å se alle tjenestene. Dette er nyttig når du må sjekke oppdrag på tvers av flere team. Hvis menigheten din har mange tjenester, vises en boks for **Finn en tjeneste**, slik at du kan filtrere fanene etter navn.

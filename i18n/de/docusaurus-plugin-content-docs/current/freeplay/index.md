@@ -28,6 +28,7 @@ Unser **<a href="/guides/freeplay-b1admin" target="_blank">vollständiger Einric
 - **Inhaltsanbieter** – Durchsuchen und laden Sie Inhalte aus externen Quellen wie [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox und OneDrive
 - **Ankündigungen** – Spielen Sie einen Ordner mit Folien eines verbundenen Anbieters in einer Schleife ab – siehe [Ankündigungen](./content-providers/announcements.md)
 - **Freundlich für die TV-Fernbedienung** – Navigieren Sie durch die gesamte App mit einer üblichen TV-Fernbedienung über die Richtungstasten und die Auswahltaste
+- **29 Sprachen** - FreePlay folgt der Spracheinstellung des Fernsehers -- siehe [Sprache](./getting-started/index.md#language)
 - **Einklappbare Seitenleiste** – Eine schlanke Seitenleiste hält die Navigation erreichbar, ohne den Bildschirm zu überladen
 
 ## So funktioniert es

@@ -86,7 +86,7 @@ Agregue fotos a las personas de recogida confiables siempre que sea posible — 
 
 ## Página a Padre y Transmisión de Emergencia {#page-a-parent-and-emergency-broadcast}
 
-Ambas funciones envían mensajes de texto a través del proveedor de mensajes de texto conectado de su iglesia — no hay servicio SMS incorporado, por lo que debe configurarse primero uno de los proveedores compatibles.
+Ambas funciones envían mensajes de texto a través del proveedor de mensajes de texto conectado de su iglesia — no hay servicio SMS incorporado, por lo que debe configurarse primero uno de los proveedores compatibles. Si el suyo es [WhatsApp](../settings/whatsapp.md), tenga una segunda forma de contactar a los padres, porque la entrega no está garantizada.
 
 - **Página a padre** -- Desde [Live Check-in](live-check-in.md#paging-a-parent) en B1 Admin, el personal hace clic en **Page parent** en la fila de un niño registrado para enviar un mensaje de texto a los adultos del hogar del niño (por ejemplo, "Por favor, venga a la guardería").
 - **Transmisión de emergencia** -- Desde [Live Check-in](live-check-in.md#emergency-broadcast), el personal puede enviar un mensaje de texto a los adultos de cada hogar registrado para el servicio seleccionado a la vez. Para enviarlo hay que escribir **SEND** para confirmar.

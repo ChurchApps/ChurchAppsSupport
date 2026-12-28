@@ -62,19 +62,19 @@ ChurchApps respalda el cumplimiento del Reglamento General de Protección de Dat
 
 ChurchApps ofrece herramientas para que las iglesias respondan a las solicitudes de los interesados:
 
-- **Derecho de acceso (artículo 15)** — Los miembros pueden solicitar una copia de sus datos personales comunicándose con su iglesia. Los administradores pueden exportar los datos de cualquier persona con **Exportar datos** en el registro de la persona, o desde la sección **Gestión de datos** del formulario de edición de la persona, en B1.church Admin.
-- **Derecho de supresión (artículo 17)** — Los miembros pueden solicitar la eliminación de su cuenta directamente desde la página de su Perfil (consulte [Revisar solicitudes de eliminación de cuenta](../profile/account-deletion.md)), o comunicándose directamente con su iglesia. Los administradores también pueden anonimizar los datos de una persona en todos los módulos desde la sección **Gestión de datos** de la página de detalle de la persona. La anonimización reemplaza la información personal por valores genéricos, pero conserva los registros agregados (totales de donaciones, recuentos de asistencia) necesarios para los informes financieros de la iglesia.
+- **Derecho de acceso (artículo 15)** — Los miembros pueden solicitar una copia de sus datos personales comunicándose con su iglesia. Los Domain Admins pueden exportar los datos de cualquier persona con **Exportar datos** en el registro de la persona, o desde la sección **Gestión de datos** del formulario de edición de la persona, en B1.church Admin.
+- **Derecho de supresión (artículo 17)** — Los miembros pueden solicitar la eliminación de su cuenta directamente desde la página de su Perfil (consulte [Revisar solicitudes de eliminación de cuenta](../profile/account-deletion.md)), o comunicándose directamente con su iglesia. Los Domain Admins también pueden anonimizar los datos de una persona en todos los módulos desde la sección **Gestión de datos** de la página de detalle de la persona. La anonimización reemplaza la información personal por valores genéricos, pero conserva los registros agregados (totales de donaciones, recuentos de asistencia) necesarios para los informes financieros de la iglesia.
 - **Derecho a la limitación (artículo 18)** — Los miembros pueden solicitar la limitación del tratamiento comunicándose con su iglesia, incluido el rechazo a las comunicaciones.
-- **Derecho a la portabilidad de los datos (artículo 20)** — Los administradores pueden exportar los datos personales en un formato JSON estructurado y legible por máquina, en nombre de los miembros que lo soliciten.
+- **Derecho a la portabilidad de los datos (artículo 20)** — Los Domain Admins pueden exportar los datos personales en un formato JSON estructurado y legible por máquina, en nombre de los miembros que lo soliciten.
 
 ### Uso de las herramientas de gestión de datos {#using-the-data-management-tools}
 
-Para acceder a las herramientas de datos del RGPD de una persona:
+Solo los **Domain Admins** pueden usar estas herramientas. Para acceder a las herramientas de datos del RGPD de una persona:
 
 1. Vaya a **Personas** en B1 Admin y abra el registro de la persona.
 2. Haga clic en **Editar** para entrar en el modo de edición.
 3. Desplácese hasta la sección **Gestión de datos** (plegada de forma predeterminada) y haga clic para expandirla.
-4. Use **Exportar datos** para descargar un archivo JSON con todos los datos almacenados de esa persona. (El mismo enlace **Exportar datos** también aparece entre las acciones debajo del nombre de la persona, sin necesidad de abrir el formulario de edición).
+4. Use **Exportar datos** para descargar un archivo JSON con los datos almacenados de esa persona. No se incluyen los mensajes privados. (El mismo enlace **Exportar datos** también aparece entre las acciones debajo del nombre de la persona, sin necesidad de abrir el formulario de edición).
 5. Use **Anonimizar** para reemplazar la información personal por valores genéricos. Se le pedirá que escriba `ANONYMIZE` para confirmar; esta acción no se puede deshacer.
 
 :::warning

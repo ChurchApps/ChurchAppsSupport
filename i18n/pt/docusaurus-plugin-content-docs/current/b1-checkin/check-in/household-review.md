@@ -58,7 +58,7 @@ Toque novamente no cartão do membro para recolhê-lo.
 Em uma estação no [modo de check-in assistido](../getting-started/admin-settings.md#self-service-and-manned-stations), cada cartão de membro tem um **ícone de lápis** (exceto em uma [estação registrada](../getting-started/admin-settings.md#registering-a-managed-station), que não pode editar perfis). Um voluntário pode tocar nele para corrigir um registro na hora, sem abrir o B1 Admin:
 
 1. Toque no **lápis** no cartão do membro. A janela **Editar perfil** carrega os dados atuais da pessoa.
-2. Altere qualquer um dos campos **Nome**, **Sobrenome**, **Data de nascimento** (informada como `AAAA-MM-DD`), **Celular**, **E-mail** ou **Observações do crachá**.
+2. Altere qualquer um dos campos **Nome**, **Sobrenome**, **Data de nascimento** (informada como `YYYY-MM-DD`), **Celular**, **E-mail** ou **Observações do crachá**. Uma data de nascimento que não seja um dia real, ou que esteja no futuro, mostra **Informe uma data real no formato AAAA-MM-DD.** e não é salva.
 3. Toque em **Salvar**. O botão **Salvar** permanece desativado até que nome e sobrenome estejam preenchidos. Toque em **Cancelar** para fechar sem salvar.
 
 Somente esses campos são alterados; todo o restante do registro da pessoa permanece como está. Uma data de nascimento corrigida afeta imediatamente a [orientação de idade](./group-assignment.md#age-and-grade-guidance) e a idade impressa, e as observações do crachá são impressas nas etiquetas. Se o registro não puder ser carregado ou salvo, a janela mostra **Não foi possível carregar esta pessoa. Tente novamente.** ou **Não foi possível salvar. Tente novamente.**

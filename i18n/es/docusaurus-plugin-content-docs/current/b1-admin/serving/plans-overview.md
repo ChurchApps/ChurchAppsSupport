@@ -29,7 +29,7 @@ El Resumen de planes le ofrece una vista panorámica de todas sus asignaciones d
 El resumen abarca el tipo de plan desde el que lo abrió. Haga clic en el nombre del tipo de plan en la parte superior del resumen para volver a su lista de planes.
 
 :::info
-Cualquiera que pueda abrir el tipo de plan puede leer la cuadrícula, pero las herramientas de edición del resumen (hacer clic en una celda para asignar, **Auto-schedule**, **Enviar correo a voluntarios** y **Enviar mensaje de texto a voluntarios**) requieren el permiso **Editar planes** (consulte [Roles y permisos](../settings/roles-permissions.md)). Los miembros de un ministerio que administran planes sin ese permiso ven el resumen solo de lectura y asignan desde la página de equipo de servicio del propio plan. **Exportar CSV** funciona para todos los que pueden ver la cuadrícula.
+Cualquiera que pueda abrir el tipo de plan puede leer la cuadrícula, pero las herramientas de edición del resumen -- hacer clic en una celda para asignar, **Auto-schedule**, **Email Volunteers** y **Text Volunteers** -- requieren el permiso **Editar planes** (consulte [Roles y permisos](../settings/roles-permissions.md)). Los líderes de un ministerio que administran planes sin ese permiso ven el resumen solo de lectura y asignan desde la página de equipo de servicio del propio plan. **Exportar CSV** funciona para todos los que pueden ver la cuadrícula.
 :::
 
 ## Leer la cuadrícula del resumen {#reading-the-overview-grid}

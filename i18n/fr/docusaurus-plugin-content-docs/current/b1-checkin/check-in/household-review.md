@@ -58,7 +58,7 @@ Touchez de nouveau la carte du membre pour la réduire.
 Sur un poste en [mode enregistrement assisté](../getting-started/admin-settings.md#self-service-and-manned-stations), chaque carte de membre comporte une **icône crayon** (sauf sur un [poste enregistré](../getting-started/admin-settings.md#registering-a-managed-station), qui ne peut pas modifier les fiches). Un bénévole peut la toucher pour corriger une fiche sur-le-champ, sans ouvrir B1 Admin :
 
 1. Touchez le **crayon** sur la carte du membre. La fenêtre **Modifier la fiche** charge les informations actuelles de la personne.
-2. Modifiez l'un des champs **Prénom**, **Nom**, **Date de naissance** (saisie au format `AAAA-MM-JJ`), **Téléphone mobile**, **Courriel** ou **Notes de badge**.
+2. Modifiez l'un des champs **Prénom**, **Nom**, **Date de naissance** (saisie au format `YYYY-MM-DD`), **Téléphone mobile**, **Courriel** ou **Notes de badge**. Une date de naissance qui n'est pas un jour réel, ou qui est dans le futur, affiche **Enter a real date as YYYY-MM-DD.** et n'est pas enregistrée.
 3. Touchez **Enregistrer**. **Enregistrer** reste désactivé tant que les deux noms ne sont pas renseignés. Touchez **Annuler** pour fermer sans enregistrer.
 
 Seuls ces champs sont modifiés ; tout le reste de la fiche de la personne est laissé tel quel. Une date de naissance corrigée affecte immédiatement les [indications d'âge](./group-assignment.md#age-and-grade-guidance) et l'âge imprimé, et les notes de badge s'impriment sur les étiquettes. Si la fiche ne peut pas être chargée ou enregistrée, la fenêtre affiche **Impossible de charger cette personne. Veuillez réessayer.** ou **Impossible d'enregistrer. Veuillez réessayer.**

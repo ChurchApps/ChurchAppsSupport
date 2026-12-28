@@ -358,8 +358,8 @@ GET https://api.lessons.church/lessons/public/tree
 | GET | `/:id` | JWT | Lessons.Edit | Получить один из вариантов церкви по ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Варианты церкви для каждого ресурса одного элемента содержимого, по порядку `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Варианты церкви для ресурса, по порядку `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Служебный маршрут. Запускает транскодирование в WEBM для каждого ресурса, в любой церкви, у которого есть вариант MP4 и ещё нет варианта `WEBM`. Возвращает `{}` |
-| POST | `/` | JWT | Lessons.Edit | Создать или обновить варианты (пакетно). Каждый элемент: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404, если `resourceId` не принадлежит церкви. Помечает комплект для zip и запускает транскодирование в WEBM, если у ресурса есть MP4 и нет варианта `WEBM` |
+| GET | `/createWebms` | JWT | Lessons.Edit | Служебный маршрут. Ничего не делает: AWS прекратил работу используемой им службы транскодирования 13 ноября 2025 года, поэтому новые копии WEBM не создаются, а видео воспроизводятся из MP4. Возвращает `{}` |
+| POST | `/` | JWT | Lessons.Edit | Создать или обновить варианты (пакетно). Каждый элемент: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404, если `resourceId` не принадлежит церкви. Помечает комплект для zip |
 | DELETE | `/:id` | JWT | Lessons.Edit | Удалить вариант и его сохранённый файл, а также пометить комплект для zip. Возвращает `{}` |
 
 ## Ассеты

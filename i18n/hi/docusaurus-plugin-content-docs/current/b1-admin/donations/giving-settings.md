@@ -27,7 +27,7 @@ description: "B1 Admin के Settings > Giving अनुभाग का हर
 
 ### Provider
 
-कौन सी कंपनी आपके ऑनलाइन उपहारों को संसाधित करती है: **None**, **Stripe**, **Kingdom Funding**, या **Paystack**। **PayPal** केवल तभी दिखता है जब आपका चर्च पहले से उससे जुड़ा हो; नए सेटअप के लिए यह नहीं दिया जाता। किसी प्रदाता को चुनने पर उसका सेटअप वाक्य दिखता है, उसके डैशबोर्ड का लिंक, और नीचे की मुख्य फ़ील्ड।
+जो कंपनी आपके ऑनलाइन उपहार संसाधित करती है: **None**, **Stripe**, **Kingdom Funding**, **Paystack**, या **PawaPay** (मोबाइल मनी)। **PayPal** केवल तभी दिखता है जब आपका चर्च पहले से उससे जुड़ा हो; नए सेटअप के लिए यह नहीं दिया जाता। किसी प्रदाता को चुनने पर उसका सेटअप वाक्य दिखता है, उसके डैशबोर्ड का लिंक, और नीचे की मुख्य फ़ील्ड।
 
 ऑनलाइन giving बंद करने के लिए **None** चुनें। B1 सहेजा गया गेटवे (keys समेत) हटा देता है, और सार्वजनिक giving पेज उपहार स्वीकार करना बंद कर देता है। आपके दर्ज किए गए donations प्रभावित नहीं होते, और आप अब भी हाथ से दर्ज किए गए उपहारों के लिए **Currency** चुन सकते हैं।
 
@@ -40,11 +40,12 @@ description: "B1 Admin के Settings > Giving अनुभाग का हर
 | Stripe | **Public Key**, **Secret Key** |
 | Kingdom Funding | **Tokenization Key**, **Source Key**, **Webhook Key** |
 | Paystack | **Public Key**, **Secret Key** |
+| PawaPay | **Mode** (**Live** या **Test (sandbox)**), **API Token** |
 | PayPal (मौजूदा चर्च) | **Client ID**, **Client Secret** |
 
 Secret फ़ील्ड सहेजने के बाद फिर कभी नहीं दिखते; वे `********` के रूप में दिखते हैं। सहेजा गया मान रखने के लिए कोई secret फ़ील्ड खाली छोड़ें, या उसे बदलने के लिए नई key चिपकाएँ। पहली बार प्रदाता चुनने पर, और जब भी एक प्रदाता से दूसरे पर बदलें, secret key आवश्यक है, और उसके बिना B1 "Please enter the secret/private key for this provider before saving." कहकर सहेजने से मना कर देता है।
 
-Kingdom Funding और Paystack के लिए प्रदाता वाक्य के नीचे एक **webhook URL** दिखता है, कॉपी बटन के साथ; उसे अपने प्रदाता के डैशबोर्ड में चिपकाएँ ताकि B1 को पूरे हुए और आवर्ती भुगतानों की जानकारी मिले। यदि Kingdom Funding की **Webhook Key** गायब है, तो एक चेतावनी बताती है कि भुगतान अपडेट अस्वीकार हो रहे हैं: कुंजी दर्ज करें और सहेजें, फिर **Import Missing Gifts** का उपयोग करके वह सब लाएँ जिसकी जानकारी B1 को नहीं मिली थी। Stripe के लिए मैनुअल webhook चरण की ज़रूरत नहीं: सहेजने पर B1 स्वयं Stripe में अपना webhook रजिस्टर करता है, और इसी कारण दोबारा सहेजने से Stripe द्वारा भेजी जाने वाली events ताज़ा होती हैं (देखें [Failed Gifts](failed-gifts.md))।
+Kingdom Funding, Paystack और PawaPay के लिए प्रदाता वाक्य के नीचे एक **webhook URL** दिखता है, कॉपी बटन के साथ; उसे अपने प्रदाता के डैशबोर्ड में चिपकाएँ ताकि B1 को पूरे हुए और आवर्ती भुगतानों की जानकारी मिले। यदि Kingdom Funding की **Webhook Key** गायब है, तो एक चेतावनी बताती है कि भुगतान अपडेट अस्वीकार हो रहे हैं: कुंजी दर्ज करें और सहेजें, फिर **Import Missing Gifts** का उपयोग करके वह सब लाएँ जिसकी जानकारी B1 को नहीं मिली थी। Stripe के लिए मैनुअल webhook चरण की ज़रूरत नहीं: सहेजने पर B1 स्वयं Stripe में अपना webhook रजिस्टर करता है, और इसी कारण दोबारा सहेजने से Stripe द्वारा भेजी जाने वाली events ताज़ा होती हैं (देखें [Failed Gifts](failed-gifts.md))।
 
 ### Transaction Fee स्विच {#transaction-fee-switch}
 
@@ -71,6 +72,7 @@ Kingdom Funding और Paystack के लिए प्रदाता वाक
 | Stripe, केवल USD | **Flat Rate [ ACH ]** (प्रतिशत), **Hard limit [ ACH ]** (राशि) | 0.8 और 5 |
 | PayPal | **Flat Rate [ PayPal ]**, **Transaction Fee [ PayPal ]** | 0.30 और 2.9 |
 | Kingdom Funding | **Flat Rate [ Kingdom Funding ]**, **Transaction Fee [ Kingdom Funding ]** | 0.30 और 2.9 |
+| PawaPay | **Flat Rate [ Mobile Money ]**, **Transaction Fee [ Mobile Money ]** | खाली (आपकी दरें दर्ज करने तक कोई शुल्क नहीं दिया जाता) |
 | Kingdom Funding, बैंक उपहार | **Flat Rate [ Kingdom Funding ACH ]**, **Transaction Fee [ Kingdom Funding ACH ]** | खाली (बैंक उपहार Kingdom Funding कार्ड दरें उपयोग करते हैं) |
 
 कार्ड शुल्क इस तरह निकाला जाता है कि प्रोसेसर अपना हिस्सा लेने के बाद आपके चर्च को पूरा उपहार मिले: `(gift + flat rate) / (1 − percent) − gift`। 0.30 और 2.9% पर 100.00 के कार्ड उपहार के लिए दाता से 3.30 माँगे जाते हैं। Stripe ACH शुल्क उसी तरह ACH प्रतिशत से निकाला जाता है (बिना किसी फ़्लैट राशि के), फिर **Hard limit** तक सीमित रहता है: 0.8% पर 100.00 के बैंक उपहार के लिए 0.81 माँगे जाते हैं। यदि आपने अपने प्रदाता के साथ विशेष दरें तय की हैं, तो उन्हें यहाँ दर्ज करें ताकि दाताओं से माँगी गई राशि उस शुल्क से मेल खाए जो आपसे लिया जाता है। कोई फ़ील्ड खाली करने से डिफ़ॉल्ट वापस आ जाता है।

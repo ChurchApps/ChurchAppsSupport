@@ -58,7 +58,7 @@ Tap the member's card again to collapse it.
 On a station in [Assisted Check-in mode](../getting-started/admin-settings.md#self-service-and-manned-stations), each member card has a **pencil icon** (except on a [registered station](../getting-started/admin-settings.md#registering-a-managed-station), which can't edit profiles). A volunteer can tap it to fix a record on the spot without opening B1 Admin:
 
 1. Tap the **pencil** on the member's card. The **Edit Profile** window loads the person's current details.
-2. Change any of **First Name**, **Last Name**, **Birth Date** (entered as `YYYY-MM-DD`), **Mobile Phone**, **Email**, or **Name Tag Notes**.
+2. Change any of **First Name**, **Last Name**, **Birth Date** (entered as `YYYY-MM-DD`), **Mobile Phone**, **Email**, or **Name Tag Notes**. A birth date that isn't a real day, or is in the future, shows **Enter a real date as YYYY-MM-DD.** and isn't saved.
 3. Tap **Save**. **Save** stays disabled until both names are filled in. Tap **Cancel** to close without saving.
 
 Only those fields are changed; everything else on the person's record is left alone. A corrected birth date immediately affects the [age guidance](./group-assignment.md#age-and-grade-guidance) and printed age, and name tag notes print on the labels. If the record cannot be loaded or saved, the window shows **Couldn't load this person. Please try again.** or **Couldn't save. Please try again.**

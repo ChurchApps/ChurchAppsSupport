@@ -127,6 +127,8 @@ curl -fsSL https://admin.b1.church/install | sudo bash -s -- --domain church.exa
 
 B1Transfer 也可以独立构建，并部署在任何 ChurchApps API 上。请参阅[自行托管 B1Transfer](https://github.com/ChurchApps/B1Transfer/blob/main/deploy/self-host.md)。
 
+应用商店中的 B1 Church Checkin 应用也可以使用您的服务器，无需单独构建。请在平板电脑上输入您的 API 地址，例如 `https://church.example.org/api`。请参阅[使用您自己的 B1 服务器](../../b1-checkin/getting-started/logging-in.md#using-your-own-b1-server)。应用的崩溃报告仍会发送至 ChurchApps，更新也仍来自应用商店和 ChurchApps，因此若某个站点必须只与您的网络通信，请使用 `--checkin` 站点或您自己的构建。
+
 ## Lessons.church API {#lessons-api}
 
 安装程序不包含 Lessons.church。若要运行您自己的 LessonsApi，请从 [LessonsApi 仓库](https://github.com/ChurchApps/LessonsApi)构建其 Docker 映像，并为其提供与 ChurchApps API 使用的相同的 `jwt` 和 `encryption` 密钥文件，以便两者之间的登录可以互通。它将 SQLite 数据库和上传的文件存储在一个持久化的 `/data` 卷中：首次启动时会创建空数据库，之后启动时会进行升级。每个数据库运行一个容器，在复制卷进行备份之前先停止该容器；当它位于反向代理之后时，请将 `CONTENT_ROOT` 设置为其 `/content` 路径的公共 HTTPS 地址。该映像不包含课程或圣经数据；请上传已可播放的视频文件。命令说明请参阅该仓库的 README。

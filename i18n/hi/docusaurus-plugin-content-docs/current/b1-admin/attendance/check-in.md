@@ -17,7 +17,7 @@ B1 Admin सेवाओं में सेल्फ़ चेक-इन को
 
 - आपके परिसर (campuses), सेवा के समय और समूह [Attendance Setup](setup.md) में कॉन्फ़िगर होने चाहिए।
 - आपके पास [डेटाबेस में लोग](../people/adding-people.md) होने चाहिए, जिनके [परिवार (households)](../people/adding-people.md#managing-households) सेट हों ताकि परिवार एक साथ चेक-इन कर सकें।
-- आपको एक टैबलेट और वैकल्पिक रूप से एक Brother या Zebra लेबल प्रिंटर चाहिए (नीचे [हार्डवेयर सुझाव](#recommended-hardware) देखें)।
+- आपको एक टैबलेट और वैकल्पिक रूप से एक नेटवर्क लेबल प्रिंटर चाहिए (नीचे [हार्डवेयर सुझाव](#recommended-hardware) देखें)।
 
 </div>
 
@@ -68,7 +68,7 @@ B1 Checkin ऐप आपके B1 Admin की attendance सेटअप से
 - **बड़ी स्क्रीन:** Samsung Galaxy Tab A8 10.5"
 - **बजट:** Amazon Fire HD 10
 
-**प्रिंटर** — चेक-इन नाम टैग उन Brother QL और Zebra लेबल प्रिंटरों पर प्रिंट करते हैं जो टैबलेट के समान WiFi नेटवर्क से जुड़े हों। अनुशंसित Brother मॉडल:
+**प्रिंटर** — चेक-इन नाम टैग उन Brother QL और Zebra लेबल प्रिंटरों पर प्रिंट करते हैं जो टैबलेट के समान WiFi नेटवर्क से जुड़े हों। ZPL या TSPL समझने वाले अन्य नेटवर्क लेबल प्रिंटर, और 80 mm ESC/POS रसीद प्रिंटर, तब काम करते हैं जब आप [उनका IP पता दर्ज करें](../../b1-checkin/getting-started/printer-setup.md#entering-a-printer-by-ip-address)। अनुशंसित Brother मॉडल:
 
 - **सर्वश्रेष्ठ:** Brother QL-1110NWB (WiFi के माध्यम से कई टैबलेट का समर्थन करता है)
 - **अच्छा:** Brother QL-810W (WiFi के माध्यम से कई टैबलेट का समर्थन करता है)
@@ -77,7 +77,7 @@ B1 Checkin ऐप आपके B1 Admin की attendance सेटअप से
 **लेबल:** Brother DK-1201 (1-1/7" x 3-1/2")
 
 :::warning
-B1 Checkin ऐप प्रिंटर केवल WiFi के माध्यम से खोजता है; Bluetooth और USB कनेक्शन का उपयोग नहीं होता, और Brother QL और Zebra के अलावा अन्य ब्रांड नाम टैग प्रिंट नहीं करेंगे। खोज, टेस्ट प्रिंट और डायग्नोस्टिक्स लॉग के लिए [Printer Setup](../../b1-checkin/getting-started/printer-setup.md) देखें, और कियोस्क पर दिखने वाले लोगो, रंगों, निष्क्रिय स्क्रीन और भाषा के लिए [Kiosk Display](../../b1-checkin/getting-started/kiosk-display.md) देखें।
+B1 Checkin ऐप केवल नेटवर्क पर प्रिंट करता है; Bluetooth और USB कनेक्शन का उपयोग नहीं होता। खोज, परीक्षण प्रिंट और डायग्नोस्टिक्स लॉग के लिए [प्रिंटर सेटअप](../../b1-checkin/getting-started/printer-setup.md) देखें, और कियोस्क पर दिखने वाले लोगो, रंगों, निष्क्रिय स्क्रीन और भाषा के लिए [कियोस्क डिस्प्ले](../../b1-checkin/getting-started/kiosk-display.md) देखें।
 :::
 
 :::info

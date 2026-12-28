@@ -96,7 +96,7 @@ Toque em **Gerenciar** na seção **Formas de pagamento** para abrir a caixa **F
 - **Adicionar conta bancária** (Stripe) -- **Conectar conta bancária** faz você entrar no seu banco pelo Stripe Financial Connections ("Suas credenciais bancárias nunca são compartilhadas conosco."). A maioria dos bancos verifica na hora; se o seu não conseguir, a conta é adicionada com uma nota para conferir o extrato em busca de dois pequenos microdepósitos. Quando eles chegarem, clique em **Verificar conta** ao lado da conta bancária, informe os valores do **Primeiro depósito** e do **Segundo depósito** e salve ("Conta bancária verificada."). Até lá, a conta não pode ser usada para uma doação. O lápis de uma conta bancária permite corrigir o **Nome do titular da conta** e se o titular é **Pessoa física** ou **Pessoa jurídica**.
 - **Excluir** -- o ícone de lixeira pergunta "Tem certeza de que deseja excluir esta forma de pagamento?" e a remove.
 
-Igrejas que usam Paystack salvam um cartão quando você marca **Salvar este cartão** ao doar; igrejas que usam PayPal não têm formas de pagamento salvas para gerenciar.
+As igrejas que usam Paystack salvam um cartão quando você marca **Salvar este cartão** ao doar; igrejas que usam PayPal ou PawaPay (dinheiro móvel) não têm formas de pagamento salvas para gerenciar.
 
 :::info
 Você não pode excluir um cartão ou conta bancária que seja usado por uma de suas doações recorrentes. Você verá "Esta forma de pagamento é usada por uma doação recorrente. Mude a doação para outra forma de pagamento e depois exclua esta." Edite a doação recorrente para usar outra forma de pagamento (ou cancele-a) e então exclua a antiga.

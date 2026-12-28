@@ -88,7 +88,19 @@ Sa step editor, buksan ang **Automated actions**, i-click ang **Add Action**, pi
 | **Create Task** | Gumagawa ng [task](./tasks.md) gamit ang **Task title** at opsyonal na description na ilalagay mo, at itinatalaga sa taong pipiliin mo. Punan ang **Task due in days** para magkaroon ng due date ang task. |
 | **Notify Person** | Nagpapadala sa staff member o volunteer na pipiliin mo ng email at B1 notification tungkol sa card (tingnan sa ibaba). |
 
-Sumusunod ang talahanayan sa pagkakasunod-sunod ng listahan ng uri ng aksyon. Nagsisimula ang bagong aksyon bilang **Wait** hanggang pumili ka ng ibang uri. Ang mga workflow ng [serving assignment confirmation](#serving-assignment-confirmations) ay may bahagyang ibang listahan, na may **Send serving request** sa halip na **Send Email**, **Send Text**, at **Add to Workflow**.
+Kailangan din ng ilang aksyon ng permiso para gawin nang manwal ang parehong bagay. Hindi kasama sa listahan ng uri ng aksyon ang mga aksyong hindi mo maidadagdag:
+
+| Aksyon | Kailangan din ng |
+|---|---|
+| **Send Email**, **Add to Group**, **Remove from Group** | **Edit Group Members** |
+| **Send Text** | **Send Text Messages** |
+| **Record Attendance** | **Edit Attendance** o **Checkin** |
+| **Call Webhook** | **Edit Church Settings** |
+| **Set Field** | Sarili nitong permiso sa pag-edit ng field, kung mayroon ito |
+
+Maaari mo pa ring i-save ang hakbang na mayroon nang isa sa mga aksyong ito, basta't hindi mo babaguhin ang aksyong iyon. Para mag-duplicate ng workflow, kailangan mo ang permiso para sa bawat aksyon dito.
+
+Sumusunod ang talahanayan ng mga aksyon sa pagkakasunod-sunod ng listahan ng uri ng aksyon. Nagsisimula ang bagong aksyon bilang **Wait** hanggang pumili ka ng ibang uri. Ang mga workflow ng [serving assignment confirmation](#serving-assignment-confirmations) ay may bahagyang ibang listahan, na may **Send serving request** sa halip na **Send Email**, **Send Text**, at **Add to Workflow**.
 
 Matapos matapos ang lahat ng aksyon ng isang hakbang, **nananatili ang card sa hakbang na iyon** para mahawakan ng isang tao -- maliban na lang kung may awtomatikong route na naglilipat dito pasulong (tingnan ang [Fully automated steps](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Piliin ang **Send Text** at i-type ang **Text message** (hanggang 1,600 characte
 - Kapag naipadala na ang text, itinatala ng kasaysayan ng card ang **Text sent**. Kung pumalya ang pagpapadala -- halimbawa, dahil walang nakakonektang texting provider o naubusan ng texting credits ang simbahan mo -- itinatala ang pagkabigo sa kasaysayan ng card at tumatakbo pa rin ang natitirang aksyon ng hakbang.
 
 :::warning
-Ipinapadala ang mga text sa pamamagitan ng sarili mong [texting provider](../settings/church-settings.md#texting) ng simbahan. Kapag walang nakakonektang provider, nagbababala ang action editor ng *"No texting provider is set up"* at hindi ipapadala ang mga text.
+Ipinapadala ang mga text sa pamamagitan ng sarili mong [texting provider](../settings/church-settings.md#texting) ng simbahan. Kapag walang nakakonektang provider, nagbababala ang action editor ng *"No texting provider is set up"* at hindi ipapadala ang mga text. Kapag WhatsApp ang gamit, hanggang humigit-kumulang 900 karakter lamang ang text at ipinapadala ito sa isang template na inaprubahan ng Meta. Tingnan ang [WhatsApp Texting](../settings/whatsapp.md#sending-messages).
 :::
 
 ### Pagpapadala sa head of household {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Nagsisimula ang trigger na **Donation · Created** para sa handog na may donor a
 - Para sa handog na hinati sa ilang fund, ang **Fund** *is* (o *is one of*) ay tumutugma kapag may anumang fund sa handog na tumugma, ang **Fund** *is not* (o *is not one of*) ay tumutugma lamang kapag wala sa mga fund nito ang tumugma, at ang **Amount** ay inihahambing ang kabuuang halaga ng handog, hindi ang bahagi ng isang fund.
 
 Sa ilalim ng **Only if**, magdagdag ng mga kondisyon para ang mga tumutugmang record lamang ang magsimula ng card. Ang bawat hilera ng kondisyon ay may **Field**, **Operator**, at **Value**: nag-aalok ang mga text field ng *is*, *is not*, *contains*, *is one of*, at *is not one of*; ang mga numero ay may *is*, *is not*, *greater than*, *less than*, *at least*, at *at most*; at ang mga choice field tulad ng Fund, Group, o Membership Status ay may *is*, *is not*, *is one of*, at *is not one of*, na may dropdown ng mga halaga ng simbahan mo. Piliin ang **Match ALL conditions** o **Match ANY condition** para pagpasyahan kung paano pinagsasama ang ilang hilera. Kapag walang hilera, sinasabi ng trigger na *"Runs for every matching event."*
+
+Kapag nagdagdag ng trigger na **Donation** o **Recurring gift**, o itinuro ang isa rito sa ibang workflow, kailangan ding may permiso na tingnan ang mga donasyon, dahil ipinapakita ng bawat card kung sino ang nagbigay.
 
 ### Mga schedule trigger {#schedule-triggers}
 

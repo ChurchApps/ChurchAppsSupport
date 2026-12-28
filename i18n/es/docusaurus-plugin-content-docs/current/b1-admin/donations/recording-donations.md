@@ -32,7 +32,7 @@ Registrar donaciones en B1 Admin se hace a través del sistema de lotes. Usted c
 ## Ingresar donaciones individuales {#entering-individual-donations}
 
 1. En la página de detalle del lote, el panel de ingreso de donaciones aparece junto a la lista de donaciones. En **Seleccionar persona o anónimo**, escriba el nombre del donante en el campo de búsqueda para encontrarlo, o haga clic en **Anónimo**. (Al hacer clic en **Añadir donación** en la parte superior de la página, se va directamente a este panel).
-2. Después de seleccionar una persona, el formulario de ingreso muestra los campos **Fecha** (que comienza con la fecha del lote), **Método** (Cheque, Efectivo, Tarjeta o En especie), **Fondo** (se muestra cuando su iglesia tiene más de un fondo), **Memo (se imprime en el estado)**, **Notas (internas)**, **Monto** y **N.º de cheque** (o **Últimos 4 dígitos** para donativos con tarjeta, o **Artículo** para describir un donativo en especie; los donativos en efectivo no tienen campo de detalle). Haga clic en **Cambiar** junto al nombre del donante para elegir a otra persona.
+2. Después de seleccionar una persona, el formulario de ingreso muestra los campos **Fecha** (que comienza con la fecha del lote), **Método** (Cheque, Efectivo, Tarjeta, Dinero móvil o En especie), **Fondo** (se muestra cuando su iglesia tiene más de un fondo), **Memo (se imprime en el estado)**, **Notas (internas)**, **Monto** y **N.º de cheque** (o **Últimos 4 dígitos** para donativos con tarjeta, o **Artículo** para describir un donativo en especie; los donativos en efectivo no tienen campo de detalle). Haga clic en **Cambiar** junto al nombre del donante para elegir a otra persona.
 3. Complete los datos y haga clic en **Añadir donación** (o presione Enter). Si el monto está vacío o es cero, el formulario le pedirá ingresar un monto mayor que cero en lugar de guardar. La única excepción es una [ofrenda en especie](#in-kind-gifts), que puede guardarse sin monto.
 4. La donación se añade a la lista de donaciones, y el formulario se reinicia para que pueda ingresar la siguiente. La fecha, el método, el fondo, el memo y las notas se mantienen como los configuró, así que una pila de cheques similares solo necesita el donante, el monto y el número de cheque.
 
@@ -77,7 +77,7 @@ Si sus donaciones ya están en una hoja de cálculo, por ejemplo, una exportaci�
    - **Amount** (required; `Total` also works) -- Los símbolos de moneda y las comas se ignoran, así que `$1,250.00` está bien. El monto debe ser mayor que cero, incluso en las ofrendas en especie.
    - **Fecha**: use un formato como `2026-10-25` o `10/25/2026`. Si está en blanco, se usa la fecha del lote.
    - **Fondo**: el nombre del fondo, sin distinguir mayúsculas y minúsculas. Si está en blanco, se usa su primer fondo.
-   - **Método**: **Cheque**, **Efectivo**, **Tarjeta** o **En especie**. Si está en blanco, se usa **Cheque**.
+   - **Método**: **Cheque**, **Efectivo**, **Tarjeta**, **Dinero móvil** o **En especie**. Si está en blanco, se usa **Cheque**.
    - **Número de cheque**: el número de cheque (u otro detalle del pago).
    - **Notas**
    - **Correo electrónico**, **Nombre**, o **Nombre** y **Apellido**: se usan para relacionar al donante con alguien de su base de datos. Un nombre escrito como "Pérez, Juan" se lee como "Juan Pérez".
@@ -96,7 +96,7 @@ Después de importar, use **Edit** en cualquier donación anónima para elegir a
 Para registrar un solo donativo sin abrir un lote, abra el registro del donante en **Personas** y haga clic en **Registrar un donativo** (en el resumen de donaciones, o en la vista de donaciones de la persona).
 
 1. Establezca la **Fecha** y el **Monto**. (Una [ofrenda en especie](#in-kind-gifts) puede guardarse sin monto.)
-2. Elija el **Fondo** y el **Método** (Cheque, Efectivo, Tarjeta o En especie), e introduzca el **N.º de cheque**, los **Últimos 4 dígitos** o el **Artículo** (para donativos en especie) si es necesario.
+2. Elija el **Fondo** y el **Método** (Cheque, Efectivo, Tarjeta, Dinero móvil o En especie), e introduzca el **N.º de cheque**, los **Últimos 4 dígitos** o el **Artículo** (para donativos en especie) si es necesario.
 3. Opcionalmente, añada **Notas** y luego haga clic en **Guardar**.
 
 El donativo se guarda en el lote de esa fecha. Si todavía no existe un lote para esa fecha, se crea uno automáticamente, con la fecha como nombre.
@@ -115,7 +115,7 @@ Dividir donaciones entre fondos es común cuando un donante escribe un solo cheq
 
 ## Editar o quitar donaciones {#editing-or-removing-donations}
 
-Para editar una donación, haga clic en el botón **Editar** de su fila en el lote. Puede cambiar la fecha, el monto, el fondo, el método de pago (Cheque, Efectivo, Tarjeta o En especie) o cualquier otro detalle, incluidos el **Memo** y las **Notas**. En un donativo en especie, el editor etiqueta el campo de detalle como **Artículo** para que pueda describir lo que se entregó. Haga clic en **Guardar** cuando termine.
+Para editar una donación, haga clic en el botón **Editar** de su fila en el lote. Puede cambiar la fecha, el monto, el fondo, el método de pago (Cheque, Efectivo, Tarjeta, Dinero móvil o En especie) o cualquier otro detalle, incluidos el **Memo** y las **Notas**. En un donativo en especie, el editor etiqueta el campo de detalle como **Artículo** para que pueda describir lo que se entregó. Haga clic en **Guardar** cuando termine.
 
 :::tip
 La línea debajo del nombre del lote en la parte superior de la página se actualiza automáticamente para mostrar la fecha del lote, el número de donativos y el monto combinado en dólares a medida que añade o edita registros. Úselo para conciliar con su boleta de depósito.
@@ -156,6 +156,8 @@ El botón **Refund** siempre devuelve todo lo que queda de la ofrenda; no hay fo
 El botón **Reembolsar** solo aparece a las personas con **Editar donaciones**, y únicamente para las donaciones pagadas en línea (que tienen una transacción en la pasarela) y que todavía están en estado **Completada**. Las donaciones ingresadas manualmente (efectivo, cheque) no tienen una transacción en la pasarela que reembolsar; edítelas o elimínelas en su lugar.
 :::
 
+Los reembolsos de dinero móvil a través de **PawaPay** pueden tardar más que un reembolso con tarjeta. Si el dinero todavía está en camino, B1 lo indica y la ofrenda cambia a **Refunded** cuando PawaPay lo confirma.
+
 ### Reembolsos hechos en el panel de su proveedor {#refunds-in-provider-dashboard}
 
 Cuando reembolsa una ofrenda en el panel de **Stripe**, **PayPal** o **Paystack**, B1 actualiza la ofrenda por usted:
@@ -167,6 +169,8 @@ Cuando reembolsa una ofrenda en el panel de **Stripe**, **PayPal** o **Paystack*
 **PayPal:** si su iglesia conectó PayPal antes de diciembre de 2026, abra su [configuración de ofrendas en línea](online-giving-setup.md) y haga clic en **Save** una vez para que PayPal empiece a informar a B1 sobre los reembolsos.
 
 **Kingdom Funding:** B1 solo se entera cuando un pago se anula antes de liquidarse, y solo si el evento `transaction.void.success` está activado en su portal de comerciante. Registre a mano un reembolso hecho después de la liquidación, editando la ofrenda.
+
+**PawaPay:** B1 solo conoce los reembolsos que usted inicia en B1 Admin. Si reembolsa una ofrenda en el panel de PawaPay, edite la ofrenda en B1 manualmente.
 :::
 
 ## Imprimir un recibo de un solo donativo {#printing-a-receipt-for-one-gift}

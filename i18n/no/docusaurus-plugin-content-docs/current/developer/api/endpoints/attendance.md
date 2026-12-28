@@ -137,7 +137,7 @@ En B1Checkin-nettbrett registrert som administrert stasjon autentiserer med en `
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | List alle besøk. Filtrer med `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Hent et besøk etter ID |
+| GET | `/:id` | JWT | Attendance.View | Hent et besøk etter ID. `404` når det ikke finnes |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Last inn innsjekkingsdata for personer på en tjeneste. Returnerer besøk med besøksøkter fra siste loggførte dato |
 | GET | `/active?peopleIds=` | JWT | Attendance.View eller Attendance.Checkin | Gjeldende besøk (se [nedenfor](#current-visits)) som ikke er sjekket ut, for en kommaseparert liste med person-ID-er. Hvert besøk inkluderer `visitSessions`, hver med sin `session`. `400` når `peopleIds` er tom |
 | GET | `/code/:code` | JWT | Attendance.View eller Attendance.Checkin | Gjeldende besøk (se [nedenfor](#current-visits)) som ikke er sjekket ut og har sikkerhetskoden `code` (uavhengig av store og små bokstaver), med `visitSessions` og deres `session`. Brukes ved utsjekking for å finne alle som er sjekket inn under én kode |

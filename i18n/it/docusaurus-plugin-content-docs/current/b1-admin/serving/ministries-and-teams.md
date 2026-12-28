@@ -16,7 +16,7 @@ Tutto ciò che riguarda Serving si basa su tre elementi. Un **ministero** è un 
 
 - Aggiungi i tuoi volontari alla [rubrica persone](../people/adding-people.md)
 - Per creare ministeri e team ti serve l'autorizzazione **Modifica gruppi** (vedi [Ruoli e autorizzazioni](../settings/roles-permissions.md)); ministeri e team sono gruppi dietro le quinte
-- Per creare tipi di piano ti serve l'autorizzazione **Modifica piani** oppure l'appartenenza al ministero
+- Per creare tipi di piano ti serve l'autorizzazione **Modifica piani** oppure essere responsabile del ministero
 
 </div>
 
@@ -27,9 +27,9 @@ Apri il [menu di salto](../introduction.md#getting-around-with-the-jump-menu) (l
 - I tuoi ministeri compaiono come schede in alto. Fai clic su una scheda per lavorare in quel ministero; il suo nome diventa il titolo della pagina.
 - Se sei un amministratore, l'interruttore **Miei** / **Tutti** decide quali schede vedi. **Miei** mostra i ministeri a cui appartieni più qualsiasi ministero senza ancora membri; **Tutti** mostra ogni ministero. Se scegli un ministero di cui non fai parte e torni a **Miei**, la pagina ti avvisa: *"I tuoi ministeri sono nascosti perché non ne fai parte. Scegli "Tutti" sopra per vederli."*
 - Quando la tua chiesa ha più di sei ministeri, compare una casella **Trova un ministero** per filtrare le schede per nome.
-- Il ministero selezionato mostra tre riquadri: **Tipi di piano** e **Team di servizio** affiancati, e **Fornitori di contenuti** sotto.
+- Il ministero selezionato mostra tre riquadri: **Tipi di piano** e **Team di servizio** affiancati, e **Fornitori di contenuti** sotto. Il riquadro **Fornitori di contenuti** è mostrato solo alle persone con l'autorizzazione **Modifica piani**.
 
-Lo staff che non è amministratore vede solo i ministeri a cui appartiene. Può comunque creare tipi di piano e piani e gestire il team di servizio di quei ministeri senza l'autorizzazione Modifica piani.
+Lo staff che non è amministratore vede solo i ministeri a cui appartiene. I responsabili di un ministero possono creare tipi di piano e piani e gestire il team di servizio per esso senza l'autorizzazione Modifica piani. Gli altri membri possono visualizzarne i piani ma non modificarli.
 
 ## Creare un ministero
 
@@ -43,7 +43,7 @@ Vieni aggiunto automaticamente come membro del nuovo ministero, quindi compare s
 
 Fai clic su **Modifica ministero** in cima alla pagina Serving per aprire la pagina del gruppo del ministero. Un ministero è un gruppo con l'etichetta *ministero*, quindi lo gestisci come qualsiasi altro gruppo:
 
-- Aggiungi o rimuovi sotto **Membri** lo staff e i volontari che ne fanno parte (vedi [Membri del gruppo](../groups/group-members.md)). I membri di un ministero possono gestirne i piani in B1 Admin.
+- Aggiungi o rimuovi sotto **Membri** lo staff e i volontari che ne fanno parte (vedi [Membri del gruppo](../groups/group-members.md)). I membri di un ministero possono visualizzarne i piani in B1 Admin, e i suoi responsabili possono modificarli. Le persone non possono unirsi a un ministero da sole su B1.church, qualunque sia l'impostazione **Enrollment**.
 - Fai clic sulla stella (**Rendi responsabile**) accanto a un membro per contrassegnarlo come responsabile. I responsabili del ministero sono coloro a cui B1 invia una notifica quando un volontario accetta o rifiuta un incarico, quando una lezione programmata non può essere ridotta come previsto e quando vengono inviati gli [avvisi di copertura dei responsabili](./plans.md#leader-gap-alerts). Un passaggio di chiamata [Conferma incarico di servizio](./workflows.md#serving-assignment-confirmations) senza un assegnatario predefinito ricade anch'esso sul responsabile del ministero.
 - Usa il pulsante **Modifica** del gruppo per rinominare il ministero o eliminarlo.
 
@@ -110,10 +110,10 @@ La scheda **Fornitori di contenuti** in fondo alla pagina Serving del ministero 
 | Operazione | Richiede |
 |---|---|
 | Aggiungere un ministero, aggiungere un team, rinominare o eliminare l'uno o l'altro, cambiare membri e responsabili | Autorizzazione **Modifica gruppi** |
-| Aggiungere, modificare o eliminare un tipo di piano; creare e modificare piani, posizioni, incarichi, orari e ordine del culto | Autorizzazione **Modifica piani**, oppure appartenenza al ministero del piano |
+| Aggiungere, modificare o eliminare un tipo di piano; creare e modificare piani, posizioni, incarichi, orari e ordine del culto | Autorizzazione **Modifica piani**, oppure essere responsabile del ministero del piano |
 | Registrare date di indisponibilità per un volontario nella pagina del team | Autorizzazione **Modifica piani** |
-| Usare gli strumenti di modifica della Panoramica dei piani (assegnare dalla griglia, Pianificazione automatica, inviare email o SMS ai volontari) | Autorizzazione **Modifica piani** (i membri del ministero senza di essa vedono la griglia in sola lettura) |
-| Collegare o scollegare un fornitore di contenuti | Accesso alla pagina Serving del ministero |
+| Usare gli strumenti di modifica della Panoramica dei piani (assegnare dalla griglia, Pianificazione automatica, inviare email o SMS ai volontari) | Autorizzazione **Modifica piani** (i responsabili del ministero e i membri senza di essa vedono la griglia in sola lettura) |
+| Collegare o scollegare un fornitore di contenuti | Autorizzazione **Modifica piani** |
 
 ## Articoli correlati
 

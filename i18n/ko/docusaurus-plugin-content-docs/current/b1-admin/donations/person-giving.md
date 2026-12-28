@@ -84,7 +84,7 @@ B1 Admin의 모든 사람 기록에는 헌금 섹션이 있습니다. 그 사람
 
 ## 헌금자의 결제 방법 관리하기 {#managing-a-donors-payment-methods}
 
-**Payment methods**(결제 방법)를 클릭하면 **Payment Methods**(결제 방법)가 열립니다. 이 목록에는 헌금자의 저장된 카드와 은행 계좌가 끝 네 자리와 함께 나타나며, 없다면 "No saved payment methods."(저장된 결제 방법이 없습니다.)가 표시됩니다. 목록은 제공업체가 결제 방법을 저장할 수 있을 때(Stripe, Kingdom Funding, 또는 Paystack)만 나타나며, PayPal을 쓰면 화면이 비어 있습니다.
+**Payment methods**(결제 방법)를 클릭하면 **Payment Methods**(결제 방법)가 열립니다. 이 목록에는 헌금자의 저장된 카드와 은행 계좌가 끝 네 자리와 함께 나타나며, 없다면 "No saved payment methods."(저장된 결제 방법이 없습니다.)가 표시됩니다. 목록은 제공업체가 결제 방법을 저장할 수 있을 때(Stripe, Kingdom Funding, 또는 Paystack)만 나타나며, PayPal과 PawaPay를 쓰면 화면이 비어 있습니다.
 
 - **+** 버튼을 클릭하고 **Add Card**(카드 추가) 또는 **Add Bank Account**(은행 계좌 추가)를 고르세요(은행 계좌는 Stripe와 Kingdom Funding에서 제공됩니다). 열리는 양식에 세부 정보를 입력하고 저장하세요.
 - 즉시 인증 없이 추가된 은행 계좌는 헌금자의 소액 입금 금액을 입력할 때까지 **Verify Account**(계정 인증) 링크가 표시됩니다.

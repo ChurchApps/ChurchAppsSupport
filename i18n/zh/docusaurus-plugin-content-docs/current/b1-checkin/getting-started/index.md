@@ -17,7 +17,7 @@ description: "在 iPad 或 Android 平板上设置 B1 Checkin 登记机应用：
 - **一台 iPad 或 Android 平板电脑** -- 10 英寸平板电脑最适合终端体验。应用以竖屏方式运行。
 - **一个具有签到权限的 ChurchApps 帐户** -- 您用于 B1 Admin 或其他 ChurchApps 产品的电子邮件和密码，并且在贵教会拥有 **Checkin** 权限（参见[签到终端账户](../../b1-admin/settings/roles-permissions.md#check-in-kiosk-accounts)）。
 - **Wi-Fi** -- 终端每次签到都需要网络连接；参见[故障排除与离线行为](./troubleshooting.md)。
-- **一台网络标签打印机**（可选）-- 与终端位于同一 Wi-Fi 网络的 Brother QL 或 Zebra 标签打印机，用于打印姓名标签和家长接送凭条。应用可以扫描您的本地网络以找到它。
+- **网络标签打印机**（可选）-- 与终端位于同一 Wi-Fi 网络的 Brother QL、Zebra 或其他[受支持的标签打印机](./printer-setup.md#supported-printers-and-labels)，用于打印姓名标签和家长接送凭条。应用可以扫描您的本地网络以找到 Brother QL 和 Zebra 型号。
 
 ## 安装
 

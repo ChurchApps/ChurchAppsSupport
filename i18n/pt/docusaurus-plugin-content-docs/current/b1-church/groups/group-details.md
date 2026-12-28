@@ -176,7 +176,7 @@ Depois que você envia uma solicitação, o botão é substituído por um aviso 
 
 Se você não estava conectado e tocou em **Entrar para participar**, volta ao grupo depois de entrar e a etapa de participação começa automaticamente: um grupo aberto adiciona você na hora, e um grupo que exige aprovação abre a janela **Solicitar participação**.
 
-Se nenhum dos botões aparecer, o grupo está fechado e os membros precisam ser adicionados manualmente por um líder ou administrador.
+Se nenhum dos botões aparecer, o grupo está fechado e os membros precisam ser adicionados manualmente por um líder ou administrador. Ministérios de serviço nunca exibem um botão de participar, porque os líderes escolhem quem faz parte.
 
 :::info
 Você precisa estar conectado para participar ou solicitar participação em um grupo. Se um grupo estiver fechado e você quiser participar, entre em contato com o escritório da sua igreja ou com um dos líderes do grupo.

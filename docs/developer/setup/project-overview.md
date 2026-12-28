@@ -65,8 +65,8 @@ Shared code is published to npm under the `@churchapps` scope and consumed as re
 
 | Package | Purpose | Used By |
 |---------|---------|---------|
-| `@churchapps/helpers` | Base utilities and shared TypeScript interfaces (DateHelper, ApiHelper, CurrencyHelper, etc.) | All projects |
-| `@churchapps/apihelper` | Express server utilities (auth, base controllers, database access, AWS integrations) | All APIs |
+| `@churchapps/helpers` | Base utilities and shared TypeScript interfaces (DateHelper, ApiHelper, CurrencyHelper, etc.) | All projects except LessonsApi |
+| `@churchapps/apihelper` | Express server utilities (auth, base controllers, database access, AWS integrations) | Api, AskApi |
 | `@churchapps/apphelper` | React component library with subpath modules for login, donations, forms, markdown, and website building | All web apps |
 | `@churchapps/content-providers` | Third-party content provider abstraction (Lessons.church, Planning Center, Dropbox, and others) | Api, B1Admin, B1App, FreePlay |
 | `@churchapps/integration-sdk` | B1.church integration toolkit: webhooks, REST client, OAuth | External integration developers |
@@ -81,12 +81,12 @@ Frontend Apps              Shared Libraries           Backend APIs
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-All frontend apps depend on `@churchapps/helpers`. Web apps additionally depend on `@churchapps/apphelper` packages. All backend APIs depend on both `@churchapps/helpers` and `@churchapps/apihelper`.
+All frontend apps depend on `@churchapps/helpers`. Web apps additionally depend on `@churchapps/apphelper` packages. Api and AskApi depend on both `@churchapps/helpers` and `@churchapps/apihelper`. LessonsApi uses no shared packages.
 
 ## Next Steps
 

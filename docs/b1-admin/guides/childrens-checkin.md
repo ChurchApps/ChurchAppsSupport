@@ -88,11 +88,11 @@ You need a tablet for the kiosk and optionally a network label printer for name 
 
 At minimum:
 - **One iPad, Android, or Amazon Fire tablet** — see [recommended tablets](../attendance/check-in.md#recommended-hardware)
-- **One label printer that connects to your network** — a Brother QL model such as the QL-1110NWB, or a Zebra network label printer
-- **Labels** — Brother DK-1201 (1.1" x 3.5") for a Brother printer, or 1.1" x 3.5" labels for a Zebra
+- **One label printer that connects to your network** — a Brother QL model such as the QL-1110NWB, or a Zebra network label printer. Other network label printers that understand ZPL or TSPL also work
+- **Labels** — Brother DK-1201 (1.1" x 3.5") for a Brother printer, or 1.1" x 3.5" labels for any other label printer
 
 :::warning
-The B1 Checkin app prints only to Brother QL and Zebra printers on the same network as the tablet. USB-only and Bluetooth-only printers will not work. See [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+The B1 Checkin app prints only to printers on the same network as the tablet. USB-only and Bluetooth-only printers will not work. See [Printer Setup](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Step 6: Run a Test Check-In

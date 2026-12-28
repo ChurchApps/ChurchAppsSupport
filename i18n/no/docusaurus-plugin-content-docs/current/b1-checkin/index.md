@@ -33,7 +33,7 @@ Plasser et iPad- eller Android-nettbrett i lobbyen eller velkomstområdet. Medle
 - **Oppmøtemilepæler** -- Konfetti feirer en persons 5., 10., 15. ... uke på rad.
 - **Utsjekking og barnesikkerhet** -- Assisted Check-in- og Checkout-stasjoner verifiserer sikkerhetskoden eller finner en familie etter navn, viser betrodde og ikke-autoriserte hentepersoner, bekrefter hver henting og skriver ut etiketter på nytt. Ufullførte innsjekkinger tømmes av seg selv etter to minutter uten berøring.
 - **Administrerte stasjoner** -- Registrer et nettbrett slik at det kjører med sin egen begrensede enhetsinnlogging i stedet for en ansattkonto, og administrer modusen fra B1 Admin. Se [Registrere en administrert stasjon](./getting-started/admin-settings.md#registering-a-managed-station).
-- **Støtte for nettverksskrivere** -- Finn Brother QL- og Zebra-etikettskrivere på Wi-Fi-et ditt direkte fra appen, eller legg inn en IP-adresse, og kjør deretter en testutskrift.
+- **Støtte for nettverksskrivere** -- Finn Brother QL- og Zebra-etikettskrivere på Wi-Fi-et ditt direkte fra appen, eller legg inn en IP-adresse, og kjør deretter en testutskrift. Andre nettverksetikettskrivere som forstår ZPL eller TSPL, og ESC/POS-kvitteringsskrivere, fungerer også med IP-adresse.
 - **Kiosk-PIN** -- Beskytt de skjulte Admin-innstillingene med en PIN på 4-6 siffer.
 - **Automatisk innlogging** -- Etter første innlogging husker appen påloggingen din og går rett til gudstjenesteskjermen ved senere oppstarter.
 - **Støtte for flere kirker** -- Hvis kontoen din er koblet til mer enn én kirke, kan du velge hvilken du vil sjekke inn til.

@@ -32,7 +32,7 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
 ## 逐笔录入奉献 {#entering-individual-donations}
 
 1. 在批次详情页面，奉献录入面板会出现在奉献列表旁边。在 **Select Person or Anonymous**（选择人员或匿名）下，在搜索框中输入捐赠人的姓名以查找他们，或点击 **Anonymous**（匿名）。（点击页面顶部的 **Add Donation**（添加奉献）会直接跳转到此面板。）
-2. 选择人员后，录入表单会显示以下字段：**Date**（日期，默认为批次日期）、**Method**（方式：Check（支票）、Cash（现金）、Card（银行卡）或 In-Kind（实物））、**Fund**（基金，教会设有多个基金时显示）、**Memo (prints on statement)**（打印在收据上的备注）、**Notes (internal)**（仅供内部使用的备注）、**Amount**（金额），以及 **Check #**（支票号码；银行卡奉献则为 **Last 4 digits**（卡号后四位）；实物奉献则为 **Item**（物品，用于描述实物奉献）；现金奉献没有详情字段）。点击捐赠人姓名旁边的 **Change**（更改）即可选择其他人员。
+2. 选择人员后，录入表单会显示以下字段：**Date**（日期，默认为批次日期）、**Method**（方式：Check（支票）、Cash（现金）、Card（银行卡）、Mobile Money（移动货币）或 In-Kind（实物））、**Fund**（基金，教会设有多个基金时显示）、**Memo (prints on statement)**（打印在收据上的备注）、**Notes (internal)**（仅供内部使用的备注）、**Amount**（金额），以及 **Check #**（支票号码；银行卡奉献则为 **Last 4 digits**（卡号后四位）；实物奉献则为 **Item**（物品，用于描述实物奉献）；现金奉献没有详情字段）。点击捐赠人姓名旁边的 **Change**（更改）即可选择其他人员。
 3. 填写详细信息，然后点击 **Add Donation**（或按 Enter 键）。如果金额为空或为零，表单会提示你输入大于零的金额，而不会保存。唯一例外是[实物奉献](#in-kind-gifts)，可以不填金额即保存。
 4. 奉献会被添加到奉献列表中，表单随即重置，方便你录入下一笔。日期、方式、基金、Memo 和备注会保持你所设置的内容，因此录入一叠相似的支票时，只需输入捐赠人、金额和支票号码即可。
 
@@ -77,7 +77,7 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
    - **Amount**（必填；`Total` 也可以）-- 货币符号和逗号会被忽略，因此 `$1,250.00` 也没有问题。金额必须大于零，实物奉献同样如此。
    - **Date**（日期）——使用如 `2026-10-25` 或 `10/25/2026` 的格式。若留空，则使用批次日期。
    - **Fund**（基金）——基金名称，匹配时不区分大小写。若留空，则使用你的第一个基金。
-   - **Method**（方式）——**Check**、**Cash**、**Card** 或 **In-Kind**。若留空，则使用 **Check**。
+   - **Method**（方式）——**Check**、**Cash**、**Card**、**Mobile Money** 或 **In-Kind**。若留空，则使用 **Check**。
    - **Check Number**（支票号码）——支票号码（或其他付款详情）。
    - **Notes**（备注）
    - **Email**（电子邮件）、**Name**（姓名），或 **First Name**（名字）和 **Last Name**（姓氏）——用于将捐赠人与数据库中的人员相匹配。如果姓名写为"Smith, John"，将被识别为"John Smith"。
@@ -96,7 +96,7 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
 若要在不打开批次的情况下记录单笔奉献，请在**人员**中打开捐赠人的记录，然后点击 **Log a gift**（记录奉献）（位于奉献摘要中，或人员的奉献视图中）。
 
 1. 设置 **Date**（日期）和 **Amount**（金额）。（[实物奉献](#in-kind-gifts)可以不填金额即保存。）
-2. 选择 **Fund**（基金）和 **Method**（方式）（Check、Cash、Card 或 In-Kind），如有需要，输入 **Check #**（支票号码）、**Last 4 digits**（卡号后四位）或 **Item**（物品，适用于实物奉献）。
+2. 选择 **Fund**（基金）和 **Method**（方式）（Check、Cash、Card、Mobile Money 或 In-Kind），如有需要，输入 **Check #**（支票号码）、**Last 4 digits**（卡号后四位）或 **Item**（物品，适用于实物奉献）。
 3. 可选择添加 **Notes**（备注），然后点击 **Save**。
 
 该奉献会被保存到该日期的批次中。如果该日期尚无批次，系统会为你创建一个，并以该日期命名。
@@ -115,7 +115,7 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
 
 ## 编辑或删除奉献 {#editing-or-removing-donations}
 
-若要编辑奉献，请点击批次中该行上的 **Edit** 按钮。你可以更改日期、金额、基金、付款方式（Check、Cash、Card 或 In-Kind）或任何其他详细信息，包括 **Memo** 和 **Notes**。对于实物奉献，编辑器会将详情字段标注为 **Item**，以便你描述所奉献的物品。完成后点击 **Save**。
+若要编辑奉献，请点击批次中该行上的 **Edit** 按钮。你可以更改日期、金额、基金、付款方式（Check、Cash、Card、Mobile Money 或 In-Kind）或任何其他详细信息，包括 **Memo** 和 **Notes**。对于实物奉献，编辑器会将详情字段标注为 **Item**，以便你描述所奉献的物品。完成后点击 **Save**。
 
 :::tip
 页面顶部批次名称下方的那一行会随着你添加或编辑条目而自动更新，显示批次日期、奉献笔数和合计金额。你可以用它与存款单进行对账。
@@ -156,6 +156,8 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
 **Refund** 按钮仅对拥有 **Edit Donations**（编辑奉献）权限的人员显示，且仅对通过线上付款（具有网关交易记录）且仍处于 **Complete**（已完成）状态的奉献显示。手动录入的奉献（现金、支票）没有可退款的网关交易——请改为编辑或删除这些奉献。
 :::
 
+通过 **PawaPay** 的移动货币退款可能比银行卡退款耗时更长。如果款项仍在途中，B1 会予以说明，并在 PawaPay 确认后将奉献变为 **Refunded**。
+
 ### 在提供商后台进行的退款 {#refunds-in-provider-dashboard}
 
 当您在 **Stripe**、**PayPal** 或 **Paystack** 后台对奉献进行退款时，B1 会为您更新该奉献：
@@ -167,6 +169,8 @@ description: "在 B1 Admin 中登记教会奉献：创建批次、逐笔录入�
 **PayPal：**如果您的教会在 2026 年 12 月之前已连接 PayPal，请打开您的[奉献设置](online-giving-setup.md)并点击一次 **Save**，以便 PayPal 开始向 B1 通报退款。
 
 **Kingdom Funding：**只有在付款结算前被作废时，B1 才会收到通知，且前提是您的商户后台已开启 `transaction.void.success` 事件。结算后发生的退款，请通过编辑奉献手动录入。
+
+**PawaPay：** B1 只会知道您在 B1 Admin 中发起的退款。如果您在 PawaPay 后台退还了某笔奉献，请在 B1 中手动编辑该奉献。
 :::
 
 ## 为单笔奉献打印收据 {#printing-a-receipt-for-one-gift}

@@ -65,8 +65,8 @@ ChurchApps 由大约 20 个独立的代码库组成，每个代码库都发布�
 
 | 包 | 用途 | 使用者 |
 |---------|---------|--------------|
-| `@churchapps/helpers` | 基础工具与共享的 TypeScript 接口（DateHelper、ApiHelper、CurrencyHelper 等） | 所有项目 |
-| `@churchapps/apihelper` | Express 服务器工具（认证、基础控制器、数据库存取、AWS 整合） | 所有 API |
+| `@churchapps/helpers` | 基础工具与共享的 TypeScript 接口（DateHelper、ApiHelper、CurrencyHelper 等） | 除 LessonsApi 外的所有项目 |
+| `@churchapps/apihelper` | Express 服务器工具（认证、基础控制器、数据库存取、AWS 整合） | Api、AskApi |
 | `@churchapps/apphelper` | React 组件库，包含用于登录、奉献、表单、Markdown 与网站建立的子路径模块 | 所有 Web 应用程序 |
 | `@churchapps/content-providers` | 第三方内容提供方的抽象层（Lessons.church、Planning Center、Dropbox 等） | Api、B1Admin、B1App、FreePlay |
 | `@churchapps/integration-sdk` | B1.church 整合工具包：Webhook、REST 客户端、OAuth | 外部整合开发者 |
@@ -81,12 +81,12 @@ Frontend Apps              Shared Libraries           Backend APIs
 --------------             ----------------           ------------
 B1Admin      ──────┐
 B1App        ──────┤       @churchapps/helpers ◄───── Api
-LessonsApp   ──────┼──►    @churchapps/apphelper      LessonsApi
-FreeShow     ──────┘                                   AskApi
+LessonsApp   ──────┼──►    @churchapps/apphelper      AskApi
+FreeShow     ──────┘
                            @churchapps/apihelper ◄────┘
 ```
 
-所有前端应用程序都依赖 `@churchapps/helpers`。Web 应用程序另外依赖 `@churchapps/apphelper` 包。所有后端 API 都同时依赖 `@churchapps/helpers` 和 `@churchapps/apihelper`。
+所有前端应用程序都依赖 `@churchapps/helpers`。Web 应用程序另外依赖 `@churchapps/apphelper` 包。Api 和 AskApi 同时依赖 `@churchapps/helpers` 和 `@churchapps/apihelper`。LessonsApi 不使用任何共享包。
 
 ## 后续步骤
 

@@ -113,7 +113,7 @@ Lorsque le jour du culte n'est pas le dimanche, l'entrée Région de la liste de
 
 ## Messagerie texte {#texting}
 
-Connectez un fournisseur de messages texte pour envoyer des SMS à une personne ou à un groupe entier depuis B1 Admin. Les messages sont envoyés par votre propre compte auprès du fournisseur ; sa tarification et ses limites s'appliquent donc.
+Connectez un fournisseur de messages texte pour envoyer des SMS ou des messages WhatsApp à une personne ou à un groupe entier depuis B1 Admin. Les messages sont envoyés par votre propre compte auprès du fournisseur ; sa tarification et ses limites s'appliquent donc.
 
 1. Sur la page Paramètres, cliquez sur **Messagerie texte** dans la liste de gauche, puis cliquez sur **Modifier** dans la section **Messagerie texte**.
 2. Choisissez un **fournisseur** :
@@ -121,6 +121,7 @@ Connectez un fournisseur de messages texte pour envoyer des SMS à une personne 
    - **Text In Church** -- saisissez une **clé d'API**. Demandez d'abord l'accès développeur à l'API auprès du support de Text In Church, puis créez une clé dans la section Paramètres du compte > API développeur.
    - **Nalo Solutions** (Ghana) -- saisissez la clé d'authentification de votre compte Nalo Solutions comme **clé d'API**, ainsi qu'un **identifiant d'expéditeur** (jusqu'à 11 caractères) que Nalo a approuvé pour vous.
    - **Twilio** -- utilisez le propre compte Twilio de votre église ; Twilio vous facture directement. Copiez le **SID du compte** et le **jeton d'authentification** depuis la [console Twilio](https://console.twilio.com), puis saisissez un **numéro d'expédition** -- un numéro de téléphone Twilio enregistré pour A2P 10DLC, au format `+15551234567` (un identifiant de service de messagerie Twilio fonctionne aussi ici). Après l'enregistrement, collez l'URL du webhook entrant (voir ci-dessous) dans le webhook **Un message arrive** du numéro dans Twilio afin que les réponses STOP soient aussi consignées dans B1.
+   - **WhatsApp** -- utilisez le numéro WhatsApp propre à votre église ; Meta vous facture directement. Saisissez un **Access Token**, un **WhatsApp Business Account ID** et un **Phone Number ID**. Les messages nécessitent des modèles approuvés par Meta ; suivez donc [Textos WhatsApp](./whatsapp.md) depuis le début.
 3. Cliquez sur **Enregistrer**.
 
 Pour cesser d'envoyer des messages texte, réglez **Fournisseur** sur **Aucun** et enregistrez. Cela supprime le fournisseur enregistré.
@@ -135,7 +136,7 @@ Ensuite, lorsqu'une personne répond **STOP** (ou STOPALL, UNSUBSCRIBE, CANCEL, 
 Ceci utilise le même paramètre de désabonnement que **Me masquer du répertoire des membres** ; les personnes qui répondent STOP apparaissent donc aussi comme **Masqué du répertoire** sur leur profil. Le champ n'apparaît que lorsque le fournisseur enregistré est sélectionné -- si vous changez la liste déroulante pour un autre fournisseur, enregistrez d'abord pour revoir l'URL.
 :::
 
-Une fois un fournisseur connecté, le personnel autorisé à envoyer des textos voit un bouton **Texto** sur la page d'un groupe (**Envoyer un texto à ce groupe**) et sur celle d'une personne ayant un téléphone mobile (**Envoyer un message texte**). Saisissez votre message et cliquez sur **Envoyer**. La boîte de dialogue compte les caractères et les segments SMS. Pour un groupe, elle indique combien de membres recevront le texto avant l'envoi :
+Une fois un fournisseur connecté, le personnel autorisé à envoyer des textos voit un bouton **Texto** sur la page d'un groupe (**Envoyer un texto à ce groupe**) et sur celle d'une personne ayant un téléphone mobile (**Envoyer un message texte**). Saisissez votre message et cliquez sur **Envoyer**. La boîte de dialogue compte les caractères et les segments SMS. (Avec WhatsApp, vous pouvez aussi [choisir un modèle approuvé](./whatsapp.md#sending-messages).) Pour un groupe, elle indique combien de membres recevront le texto avant l'envoi :
 
 - Les membres sans téléphone mobile au dossier sont ignorés.
 - Les membres qui ont choisi **Me masquer du répertoire des membres** sont comptés comme désabonnés et ignorés.
@@ -148,7 +149,7 @@ Sous la zone de message, la boîte de dialogue d'envoi de texto affiche des puce
 Pour réutiliser un message, enregistrez-le comme [modèle de texte](./email-templates.md#text-templates) (un modèle de courriel de la catégorie **Texte**) et choisissez-le dans **Charger un modèle (facultatif)** en haut de la fenêtre d'envoi de texto.
 
 :::info
-La limite de 1 600 caractères s'applique au message tel que vous le saisissez. Une fois les espaces réservés remplis, tout texte dépassant 1 600 caractères est tronqué à cette longueur.
+La limite de 1 600 caractères (900 pour WhatsApp) s'applique au message tel que vous le saisissez. Une fois les espaces réservés remplis, tout texte dépassant 1 600 caractères est tronqué à cette longueur.
 :::
 
 Des textos peuvent aussi être envoyés automatiquement par une étape de [flux de travail](../serving/workflows.md#sending-a-text) avec l'action **Envoyer un texto**, qui utilise le même fournisseur et les mêmes espaces réservés.

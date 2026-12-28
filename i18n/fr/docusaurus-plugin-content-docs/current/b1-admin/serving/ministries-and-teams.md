@@ -16,7 +16,7 @@ Tout ce qui concerne le Service repose sur trois éléments. Un **ministère** e
 
 - Ajoutez vos bénévoles dans le [répertoire des personnes](../people/adding-people.md)
 - Pour créer des ministères et des équipes, vous devez disposer de l'autorisation **Modifier les groupes** (voir [Rôles et autorisations](../settings/roles-permissions.md)) ; les ministères et les équipes sont des groupes en coulisse
-- Pour créer des types de plans, vous devez disposer de l'autorisation **Modifier les plans** ou être membre du ministère
+- Pour créer des types de plans, vous devez disposer de l'autorisation **Modifier les plans** ou être responsable du ministère
 
 </div>
 
@@ -27,9 +27,9 @@ Ouvrez le [menu de navigation rapide](../introduction.md#getting-around-with-the
 - Vos ministères apparaissent sous forme d'onglets en haut de la page. Cliquez sur un onglet pour travailler dans ce ministère ; son nom devient le titre de la page.
 - Si vous êtes administrateur, le sélecteur **Les miens** / **Tous** détermine les onglets que vous voyez. **Les miens** affiche les ministères auxquels vous appartenez ainsi que tout ministère sans aucun membre ; **Tous** affiche chaque ministère. Si vous choisissez un ministère dont vous ne faites pas partie, puis revenez à **Les miens**, la page vous indique : *« Vos ministères sont masqués car vous n'en êtes pas membre. Choisissez « Tous » ci-dessus pour les voir. »*
 - Lorsque votre église compte plus de six ministères, une case **Rechercher un ministère** apparaît pour filtrer les onglets par nom.
-- Le ministère sélectionné affiche trois cartes : **Types de plans** et **Équipes de service** côte à côte, et **Fournisseurs de contenu** en dessous.
+- Le ministère sélectionné affiche trois cartes : **Types de plans** et **Équipes de service** côte à côte, et **Fournisseurs de contenu** en dessous. La carte **Fournisseurs de contenu** n'est affichée qu'aux personnes disposant de l'autorisation **Modifier les plans**.
 
-Le personnel qui n'est pas administrateur ne voit que les ministères auxquels il appartient. Il peut tout de même créer des types de plans et des plans, et gérer l'équipe de service de ces ministères, sans l'autorisation Modifier les plans.
+Le personnel qui n'est pas administrateur ne voit que les ministères auxquels il appartient. Les responsables d'un ministère peuvent créer des types de plans et des plans et gérer l'équipe de service de ce ministère sans l'autorisation Modifier les plans. Les autres membres peuvent consulter les plans, mais pas les modifier.
 
 ## Créer un ministère {#creating-a-ministry}
 
@@ -43,7 +43,7 @@ Vous êtes automatiquement ajouté comme membre du nouveau ministère, de sorte 
 
 Cliquez sur **Modifier le ministère** en haut de la page Service pour ouvrir la page de groupe du ministère. Un ministère est un groupe portant l'étiquette *ministère* ; vous le gérez donc comme tout autre groupe :
 
-- Ajoutez ou retirez le personnel et les bénévoles qui en font partie sous **Membres** (voir [Membres du groupe](../groups/group-members.md)). Les membres d'un ministère peuvent gérer ses plans dans B1 Admin.
+- Ajoutez ou retirez le personnel et les bénévoles qui en font partie sous **Membres** (voir [Membres du groupe](../groups/group-members.md)). Les membres d'un ministère peuvent consulter ses plans dans B1 Admin, et ses responsables peuvent les modifier. Les personnes ne peuvent pas rejoindre un ministère elles-mêmes sur B1.church, quel que soit le réglage **Enrollment**.
 - Cliquez sur l'étoile (**Nommer responsable**) à côté d'un membre pour le désigner comme responsable. Les responsables de ministère sont ceux que B1 prévient lorsqu'un bénévole accepte ou refuse une affectation, lorsqu'une leçon planifiée n'a pas pu être raccourcie comme prévu, et lorsque des [alertes de postes non pourvus](./plans.md#leader-gap-alerts) sont envoyées. Une étape d'appel [Confirmation d'affectation de service](./workflows.md#serving-assignment-confirmations) sans destinataire par défaut revient aussi au responsable du ministère.
 - Utilisez le bouton **Modifier** du groupe pour renommer le ministère ou le supprimer.
 
@@ -110,10 +110,10 @@ La carte **Fournisseurs de contenu** au bas de la page Service du ministère rel
 | Tâche | Autorisation requise |
 |---|---|
 | Ajouter un ministère, ajouter une équipe, renommer ou supprimer l'un ou l'autre, modifier les membres et les responsables | Autorisation **Modifier les groupes** |
-| Ajouter, modifier ou supprimer un type de plan ; créer et modifier des plans, des postes, des affectations, des horaires et l'ordre du culte | Autorisation **Modifier les plans**, ou appartenance au ministère du plan |
+| Ajouter, modifier ou supprimer un type de plan ; créer et modifier des plans, des postes, des affectations, des horaires et l'ordre du culte | Autorisation **Modifier les plans**, ou être responsable du ministère du plan |
 | Enregistrer des dates d'indisponibilité pour un bénévole sur la page de l'équipe | Autorisation **Modifier les plans** |
-| Utiliser les outils de modification de la vue d'ensemble des plans (affecter depuis la grille, Planification automatique, Écrire aux bénévoles ou envoyer un texto) | Autorisation **Modifier les plans** (les membres du ministère sans cette autorisation voient la grille en lecture seule) |
-| Lier ou délier un fournisseur de contenu | Accès à la page Service du ministère |
+| Utiliser les outils de modification de la vue d'ensemble des plans (affecter depuis la grille, Planification automatique, Écrire aux bénévoles ou envoyer un texto) | Autorisation **Modifier les plans** (les responsables du ministère et les membres sans cette autorisation voient la grille en lecture seule) |
+| Lier ou délier un fournisseur de contenu | Autorisation **Modifier les plans** |
 
 ## Articles connexes {#related-articles}
 

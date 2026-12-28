@@ -72,7 +72,7 @@ HTML에 시각 편집기가 디자인의 일부를 잃지 않고는 편집할 �
 - 워크플로 [Send Text](../serving/workflows.md#sending-a-text) 작업의 **Start from a template**(템플릿에서 시작) 목록에도 나타납니다.
 - 워크플로 **Send Email**(이메일 보내기) 작업을 포함하여 이메일 템플릿 선택기에서는 빠집니다.
 
-문자를 보내려면 연결된 [문자 서비스 제공자](./church-settings.md#texting)가 필요합니다.
+문자를 보내려면 연결된 [문자 서비스 제공자](./church-settings.md#texting)가 필요합니다. 제공자가 WhatsApp이라면 여기서 쓰는 템플릿은 Meta가 승인하는 템플릿이 아닙니다. 이곳의 문자 템플릿은 일반 공지 안에 한 줄로, 최대 900자까지 포함되어 발송됩니다. [WhatsApp 문자 보내기](./whatsapp.md#sending-messages)를 참고하세요.
 
 ## 템플릿 미리 보기 {#previewing-a-template}
 

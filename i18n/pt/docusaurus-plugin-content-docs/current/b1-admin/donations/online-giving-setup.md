@@ -1,13 +1,13 @@
 ---
 title: "Configuração de Ofertas Online"
-description: "Conecte Stripe, Kingdom Funding ou Paystack ao B1 Admin para que os membros possam ofertar online pelo seu site B1.church e as contribuições sejam sincronizadas com seus registros."
+description: "Conecte Stripe, Kingdom Funding, Paystack ou PawaPay ao B1 Admin para que os membros possam ofertar online pelo seu site B1.church e as contribuições sejam sincronizadas com seus registros."
 ---
 
 # Configuração de Ofertas Online
 
 <div class="article-intro">
 
-O B1 Admin integra-se com **Stripe**, **Kingdom Funding** e **Paystack** (para igrejas na África) para que seus membros possam ofertar online pelo seu site B1.church. Depois de configurado, as doações online aparecem automaticamente nos seus registros de doações, junto com as contribuições lançadas manualmente, mantendo tudo em um único sistema.
+O B1 Admin integra-se com **Stripe**, **Kingdom Funding**, **Paystack** (para igrejas na África) e **PawaPay** (dinheiro móvel na África) para que seus membros possam ofertar online pelo seu site B1.church. Depois de configurado, as doações online aparecem automaticamente nos seus registros de doações, junto com as contribuições lançadas manualmente, mantendo tudo em um único sistema.
 
 </div>
 
@@ -193,6 +193,27 @@ Os doadores concluem o pagamento em uma janela segura do Paystack e podem escolh
 - **Ofertas recorrentes** exigem cartão; o dinheiro móvel não pode ser cobrado novamente de forma automática, por isso o Paystack só permite ofertas únicas em dinheiro móvel.
 - As ofertas recorrentes do Paystack podem ser canceladas pelo B1, mas não pausadas nem editadas -- cancele e crie uma nova para alterar o valor.
 - Os padrões de **Taxa de Processamento** refletem as taxas do Paystack para cartões locais na sua moeda; edite-os se as suas taxas negociadas forem diferentes.
+
+## Configurando o PawaPay (dinheiro móvel) {#pawapay}
+
+A [PawaPay](https://pawapay.io) aceita **dinheiro móvel** em cerca de 20 países africanos por meio de uma única conta, incluindo M-Pesa, MTN MoMo, Airtel Money, Orange Money e Wave. Os doadores informam o número de telefone na sua página de contribuições e aprovam a oferta com o PIN do dinheiro móvel. Não é preciso cartão nem conta bancária. Quais redes você pode usar depende do que a PawaPay ativou para a sua conta.
+
+1. Crie uma conta na [PawaPay](https://dashboard.sandbox.pawapay.io/#/merchant-signup). Você começa no painel de testes deles (o sandbox); o painel ao vivo é aberto depois que a PawaPay aprova a sua igreja.
+2. No B1 Admin, vá em **Configurações**, abra a seção **Contribuições** e clique em editar. Defina o **Provedor** como **PawaPay** e copie a **URL de webhook** exibida abaixo dele.
+3. No painel da PawaPay, abra **System Configuration → Callback URLs** e cole esse endereço tanto em **deposits** quanto em **refunds**. A PawaPay pede isso antes de permitir que você crie um token.
+4. Ainda em **System Configuration**, abra **API Tokens**, gere um token e copie-o. A PawaPay o mostra somente uma vez.
+5. De volta ao B1 Admin, cole-o em **API Token**, defina o **Modo** de acordo com o painel de onde ele veio (**Teste (sandbox)** ou **Ao vivo**) e escolha a sua **Moeda**.
+6. Informe as suas tarifas da PawaPay em **Taxas e extratos** se quiser que os doadores possam cobrir a taxa.
+7. Salve. O B1 verifica o token com a PawaPay e avisa se ele não for aceito, ou se a sua conta não puder receber a moeda que você escolheu.
+
+Observações:
+
+- **Entrar em produção** exige um novo token do painel ao vivo, com as URLs de callback configuradas também lá. Mude o **Modo** para **Ao vivo** e cole o novo token.
+- **Ofertas recorrentes** não estão disponíveis, porque cada pagamento por dinheiro móvel precisa ser aprovado no telefone do doador.
+- **Uma moeda por vez.** Os doadores veem as redes que aceitam a moeda que você escolheu.
+- Algumas redes aceitam apenas valores inteiros, e cada uma tem seu próprio valor mínimo e máximo por pagamento. O formulário de contribuição informa isso ao doador.
+- Deixe **only accept signed requests** desativado na PawaPay. O B1 não assina as suas solicitações e se recusará a salvar se a opção estiver ativada.
+- **Reembolsos** iniciados no B1 podem levar algum tempo. Se a PawaPay ainda estiver devolvendo o dinheiro, a oferta muda para **Reembolsado** assim que a PawaPay confirmar.
 
 ## Próximos Passos
 

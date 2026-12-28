@@ -88,7 +88,19 @@ Jeder Schritt kann eine Liste von **automatischen Aktionen** enthalten, die von 
 | **Aufgabe erstellen** | Erstellt eine [Aufgabe](./tasks.md) mit dem von Ihnen eingegebenen **Aufgabentitel** und optionaler Beschreibung, zugewiesen an die Person Ihrer Wahl. Füllen Sie **Aufgabe fällig in Tagen** aus, um der Aufgabe ein Fälligkeitsdatum zu geben. |
 | **Person benachrichtigen** | Sendet einer Mitarbeiterin, einem Mitarbeiter oder einer ehrenamtlichen Person Ihrer Wahl eine E-Mail und eine B1-Benachrichtigung zur Karte (siehe unten). |
 
-Die Tabelle folgt der Reihenfolge der Liste der Aktionstypen. Eine neue Aktion beginnt als **Warten**, bis Sie einen anderen Typ wählen. Workflows für [Bestätigungen von Dienstaufträgen](#serving-assignment-confirmations) bieten eine etwas andere Liste an, mit **Dienstanfrage senden** anstelle von **E-Mail senden**, **Textnachricht senden** und **Zu Workflow hinzufügen**.
+Einige Aktionen erfordern außerdem die Berechtigung, dieselbe Aktion von Hand auszuführen. Die Liste der Aktionstypen lässt diejenigen aus, die Sie nicht hinzufügen können:
+
+| Aktion | Benötigt außerdem |
+|---|---|
+| **E-Mail senden**, **Zu Gruppe hinzufügen**, **Aus Gruppe entfernen** | **Gruppenmitglieder bearbeiten** |
+| **Textnachricht senden** | **Textnachrichten senden** |
+| **Anwesenheit erfassen** | **Anwesenheit bearbeiten** oder **Checkin** |
+| **Webhook aufrufen** | **Kircheneinstellungen bearbeiten** |
+| **Feld setzen** | Die eigene Bearbeitungsberechtigung des Feldes, falls es eine gibt |
+
+Sie können einen Schritt, der bereits eine dieser Aktionen enthält, weiterhin speichern, solange Sie diese Aktion nicht ändern. Um einen Workflow zu duplizieren, benötigen Sie die Berechtigung für jede Aktion darin.
+
+Die Tabelle der Aktionen folgt der Reihenfolge der Liste der Aktionstypen. Eine neue Aktion beginnt als **Warten**, bis Sie einen anderen Typ wählen. Workflows für [Bestätigungen von Dienstaufträgen](#serving-assignment-confirmations) bieten eine etwas andere Liste an, mit **Dienstanfrage senden** anstelle von **E-Mail senden**, **Textnachricht senden** und **Zu Workflow hinzufügen**.
 
 Nachdem alle Aktionen eines Schritts abgeschlossen sind, **bleibt die Karte auf diesem Schritt**, damit eine Person sie bearbeiten kann -- es sei denn, der Schritt hat eine automatische Weiterleitung, die die Karte weiterbewegt (siehe [Vollautomatische Schritte](#fully-automated-steps)).
 
@@ -127,7 +139,7 @@ Wählen Sie **Textnachricht senden** und geben Sie die **Textnachricht** ein (bi
 - Wenn die Nachricht versendet wird, vermerkt der Verlauf der Karte **Textnachricht gesendet**. Schlägt der Versand fehl -- etwa weil kein Anbieter für Textnachrichten verbunden ist oder Ihrer Gemeinde die Textguthaben ausgegangen sind -- wird der Fehler im Verlauf der Karte protokolliert, und die übrigen Aktionen des Schritts werden trotzdem ausgeführt.
 
 :::warning
-Textnachrichten werden über den eigenen [Anbieter für Textnachrichten](../settings/church-settings.md#texting) Ihrer Gemeinde versendet. Ist kein Anbieter verbunden, warnt der Aktionseditor mit *„No texting provider is set up“*, und Nachrichten werden nicht versendet.
+Textnachrichten werden über den eigenen [Anbieter für Textnachrichten](../settings/church-settings.md#texting) Ihrer Gemeinde versendet. Ist kein Anbieter verbunden, warnt der Aktionseditor mit *„No texting provider is set up“*, und Nachrichten werden nicht versendet. Bei WhatsApp ist der Text auf etwa 900 Zeichen begrenzt und wird in einer Vorlage versendet, die Meta genehmigt hat. Siehe [WhatsApp-Nachrichten](../settings/whatsapp.md#sending-messages).
 :::
 
 ### An das Haushaltsoberhaupt senden {#head-of-household-fallback}
@@ -303,6 +315,8 @@ Ein Auslöser **Donation · Created** startet für eine Gabe, die eine Person un
 - Bei einer Gabe, die auf mehrere Fonds aufgeteilt ist, trifft **Fund** *is* (oder *is one of*) zu, sobald ein Fonds der Gabe zutrifft; **Fund** *is not* (oder *is not one of*) trifft nur zu, wenn keiner ihrer Fonds zutrifft, und **Amount** vergleicht den Gesamtbetrag der Gabe, nicht den Anteil eines Fonds.
 
 Fügen Sie unter **Nur wenn** Bedingungen hinzu, damit nur passende Datensätze eine Karte starten. Jede Bedingungszeile besteht aus einem **Feld**, einem **Operator** und einem **Wert**. Textfelder bieten *ist*, *ist nicht*, *enthält*, *ist eines von* und *ist nicht eines von* an; Zahlen bieten *ist*, *ist nicht*, *größer als*, *kleiner als*, *mindestens* und *höchstens*; und Auswahlfelder wie Fonds, Gruppe oder Mitgliedschaftsstatus bieten *ist*, *ist nicht*, *ist eines von* und *ist nicht eines von* mit einer Auswahlliste der Werte Ihrer Gemeinde. Wählen Sie **Alle Bedingungen erfüllen** oder **Eine Bedingung erfüllen**, um festzulegen, wie mehrere Zeilen kombiniert werden. Ohne Zeilen heißt es beim Auslöser *„Läuft für jedes passende Ereignis.“*
+
+Das Hinzufügen eines Auslösers **Spende** oder **Wiederkehrende Gabe** oder das Verweisen eines Auslösers auf einen anderen Workflow erfordert ebenfalls die Berechtigung, Spenden anzusehen, da jede Karte zeigt, wer gegeben hat.
 
 ### Zeitplan-Auslöser {#schedule-triggers}
 

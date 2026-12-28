@@ -88,11 +88,11 @@ Você precisa de um tablet para o quiosque e, opcionalmente, de uma impressora d
 
 No mínimo:
 - **Um tablet iPad, Android ou Amazon Fire** -- veja os [tablets recomendados](../attendance/check-in.md#recommended-hardware)
-- **Uma impressora de etiquetas conectada à sua rede** -- um modelo Brother QL, como a QL-1110NWB, ou uma impressora de etiquetas de rede Zebra
-- **Etiquetas** -- Brother DK-1201 (1,1" x 3,5") para uma impressora Brother, ou etiquetas de 1,1" x 3,5" para uma Zebra
+- **Uma impressora de etiquetas conectada à sua rede** — um modelo Brother QL, como o QL-1110NWB, ou uma impressora de etiquetas de rede Zebra. Outras impressoras de etiquetas de rede que entendem ZPL ou TSPL também funcionam
+- **Etiquetas** — Brother DK-1201 (1,1" x 3,5") para uma impressora Brother, ou etiquetas de 1,1" x 3,5" para qualquer outra impressora de etiquetas
 
 :::warning
-O aplicativo B1 Checkin imprime somente em impressoras Brother QL e Zebra que estejam na mesma rede do tablet. Impressoras apenas USB ou apenas Bluetooth não funcionarão. Veja [Configuração da impressora](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
+O aplicativo B1 Checkin imprime somente em impressoras que estejam na mesma rede do tablet. Impressoras apenas USB e apenas Bluetooth não funcionarão. Veja [Configuração da impressora](../../b1-checkin/getting-started/printer-setup.md#supported-printers-and-labels).
 :::
 
 ## Passo 6: Faça um Check-In de Teste {#step-6-run-a-test-check-in}

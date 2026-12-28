@@ -17,7 +17,7 @@ B1 Admin controlla automaticamente i tuoi piani alla ricerca di problemi prima d
 - Crea un [piano di servizio](./plans.md) e assegna i volontari alle posizioni
 - Aggiungi gli [orari del servizio](./plans.md) al piano, così il rilevamento dei conflitti può verificare le sovrapposizioni
 - Assicurati che i volontari abbiano [installato l'app B1](../../b1-church/getting-started/installing-pwa.md) per ricevere le notifiche push
-- Per inviare notifiche, devi poter modificare il piano: il tuo ruolo ha il permesso **Piani** > **Modifica** (vedi [Ruoli e permessi](../settings/roles-permissions.md)), oppure sei membro del ministero a cui appartiene il piano
+- Per inviare notifiche, devi poter modificare il piano: il tuo ruolo ha il permesso **Piani** > **Modifica** (vedi [Ruoli e permessi](../settings/roles-permissions.md)), oppure sei responsabile del ministero a cui appartiene il piano
 
 </div>
 

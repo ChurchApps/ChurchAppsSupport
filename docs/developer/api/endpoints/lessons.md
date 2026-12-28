@@ -358,8 +358,8 @@ Base path: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Get one of the church's variants by ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | The church's variants for every resource on one content item, ordered by `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | The church's variants for a resource, ordered by `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Starts a WEBM transcode for every resource, in any church, that has an MP4 variant and no `WEBM` variant yet. Returns `{}` |
-| POST | `/` | JWT | Lessons.Edit | Create or update variants (batch). Each item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 if `resourceId` is not the church's. Flags the bundle for zipping and starts a WEBM transcode when the resource has an MP4 and no `WEBM` variant |
+| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Does nothing now: AWS ended the transcoding service it used on November 13, 2025, so no new WEBM copies are made and videos play from their MP4. Returns `{}` |
+| POST | `/` | JWT | Lessons.Edit | Create or update variants (batch). Each item: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 if `resourceId` is not the church's. Flags the bundle for zipping |
 | DELETE | `/:id` | JWT | Lessons.Edit | Delete a variant and its stored file, and flag the bundle for zipping. Returns `{}` |
 
 ## Assets

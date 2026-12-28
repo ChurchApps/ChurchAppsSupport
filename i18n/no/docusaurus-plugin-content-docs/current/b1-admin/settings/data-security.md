@@ -62,19 +62,19 @@ ChurchApps støtter GDPR-samsvar for menigheter med medlemmer i Storbritannia el
 
 ChurchApps tilbyr verktøy som hjelper menigheter med å besvare henvendelser fra registrerte:
 
-- **Innsynsrett (artikkel 15)** — Medlemmer kan be om en kopi av sine personopplysninger ved å kontakte menigheten sin. Administratorer kan eksportere en hvilken som helst persons data med **Eksporter data** på personens registrering, eller fra delen **Datahåndtering** i persons redigeringsskjema, i B1.church Admin.
-- **Rett til sletting (artikkel 17)** — Medlemmer kan selv be om sletting av kontoen sin fra profilsiden sin (se [Behandle forespørsler om sletting av konto](../profile/account-deletion.md)), eller ved å kontakte menigheten sin direkte. Administratorer kan også anonymisere en persons data i alle moduler fra delen **Datahåndtering** på personens detaljside. Anonymisering erstatter personopplysninger med generiske verdier, men beholder samlede registreringer (gavesummer, oppmøtetall) som trengs for menighetens økonomirapportering.
+- **Innsynsrett (artikkel 15)** — Medlemmer kan be om en kopi av sine personopplysninger ved å kontakte menigheten sin. Domain Admins kan eksportere en hvilken som helst persons data med **Eksporter data** på personens registrering, eller fra delen **Datahåndtering** i persons redigeringsskjema, i B1.church Admin.
+- **Rett til sletting (artikkel 17)** — Medlemmer kan selv be om sletting av kontoen sin fra profilsiden sin (se [Behandle forespørsler om sletting av konto](../profile/account-deletion.md)), eller ved å kontakte menigheten sin direkte. Domain Admins kan også anonymisere en persons data i alle moduler fra delen **Datahåndtering** på personens detaljside. Anonymisering erstatter personopplysninger med generiske verdier, men beholder samlede registreringer (gavesummer, oppmøtetall) som trengs for menighetens økonomirapportering.
 - **Rett til begrensning (artikkel 18)** — Medlemmer kan be om begrensning av behandlingen ved å kontakte menigheten sin, blant annet ved å reservere seg mot kommunikasjon.
-- **Rett til dataportabilitet (artikkel 20)** — Administratorer kan eksportere personopplysninger i et strukturert, maskinlesbart JSON-format på vegne av medlemmer som ber om det.
+- **Rett til dataportabilitet (artikkel 20)** — Domain Admins kan eksportere personopplysninger i et strukturert, maskinlesbart JSON-format på vegne av medlemmer som ber om det.
 
 ### Bruke verktøyene for datahåndtering {#using-the-data-management-tools}
 
-For å åpne GDPR-verktøyene for en enkeltperson:
+Bare **Domain Admins** kan bruke disse verktøyene. For å åpne dem for en enkeltperson:
 
 1. Gå til **Personer** i B1 Admin og åpne personens registrering.
 2. Klikk på **Rediger** for å gå i redigeringsmodus.
 3. Scroll ned til delen **Datahåndtering** (skjult som standard) og klikk for å utvide den.
-4. Bruk **Eksporter data** for å laste ned en JSON-fil med alle data som er lagret for personen. (Den samme lenken **Eksporter data** finnes også blant handlingene under personens navn, uten at du må åpne redigeringsskjemaet.)
+4. Bruk **Eksporter data** for å laste ned en JSON-fil med dataene som er lagret for personen. Private meldinger er ikke med. (Den samme lenken **Eksporter data** finnes også blant handlingene under personens navn, uten at du må åpne redigeringsskjemaet.)
 5. Bruk **Anonymiser** for å erstatte personopplysninger med generiske verdier. Du blir bedt om å skrive `ANONYMIZE` for å bekrefte — denne handlingen kan ikke angres.
 
 :::warning

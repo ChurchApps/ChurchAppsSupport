@@ -16,7 +16,7 @@ Der Bereich Dienste ist Ihre Zentrale für die Koordination von Freiwilligen und
 
 Wenn Sie die Seite **Dienste** öffnen, sehen Sie Ihre Dienstbereiche oben als Reiter. Jeder Dienstbereich hat eigene Planarten und Teams, sodass Sie mehrere Dienstbereiche unabhängig voneinander verwalten können. Beispielsweise könnten Sie separate Reiter für Anbetung, Kinderarbeit und Gastfreundschaft haben.
 
-Auch Mitarbeitende ohne Administratorrechte, die einem Dienstbereich angehören, können die Seite Dienste öffnen. Sie sehen nur die Dienstbereiche, denen sie angehören, und können für ihren Dienstbereich Pläne, Zuweisungen, Planarten und die Gottesdienstordnung erstellen und bearbeiten – ohne vollständige Administratorrechte.
+Auch Mitarbeitende ohne Administratorrechte, die einem Dienstbereich angehören, können die Seite Dienste öffnen. Sie sehen nur die Dienstbereiche, denen sie angehören. Leitende eines Dienstbereichs können dessen Pläne, Zuweisungen, Planarten und die Gottesdienstordnung erstellen und bearbeiten, ohne vollständige Administratorrechte zu benötigen; andere Mitglieder können die Pläne ansehen, aber nicht ändern.
 
 :::tip
 Wenn Sie Administrator sind, zeigen die Reiter die Dienstbereiche, denen Sie angehören, sowie alle Dienstbereiche ohne Mitglieder (**Meine**). Wählen Sie **Alle**, um jeden Dienstbereich zu sehen. Das hilft, wenn Sie Zuweisungen über mehrere Teams hinweg prüfen müssen. Hat Ihre Gemeinde viele Dienstbereiche, erscheint ein Feld **Dienstbereich suchen**, mit dem Sie die Reiter nach Namen filtern können.

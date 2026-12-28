@@ -62,6 +62,10 @@ Premi **Esc** per chiudere la palette. Se nulla corrisponde a ciò che hai digit
 
 Clicca sul tuo nome o avatar in alto a destra per aprire il menu utente. Oltre a cambiare chiesa e a uscire, contiene un interruttore **Tema** con **Chiaro** e **Scuro**. FreePlay Admin parte con la modalità preferita dal tuo dispositivo e ricorda la tua scelta in quel browser.
 
+## Lingua {#language}
+
+FreePlay Admin appare nella lingua preferita del browser, con date e orari scritti di conseguenza. Offre le [stesse lingue dell'app per TV](../getting-started/index.md#language), più il rumeno, e mostra l'inglese per tutte le altre. Per cambiarla, modifica la lingua preferita nelle impostazioni del browser e ricarica la pagina. I nomi di schermate, playlist e calendari restano come li hai digitati.
+
 ## La checklist Per iniziare
 
 Finché ogni passaggio non è completato, la pagina **Schermi** mostra una checklist **Per iniziare** con quattro passaggi e un link per ciascuno: **Collega un provider**, **Crea una playlist**, **Metti sul calendario** e **Abbina uno schermo**. I passaggi completati mostrano un segno di spunta. Clicca su **Nascondi** per chiudere la checklist in modo definitivo in questo browser. Vedi [Modalità programmata](./index.md#getting-started) per ciò che comporta ciascun passaggio.

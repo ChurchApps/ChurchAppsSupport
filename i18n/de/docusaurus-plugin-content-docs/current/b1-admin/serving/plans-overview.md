@@ -29,7 +29,7 @@ Die Planübersicht gibt Ihnen einen Gesamtblick auf alle Freiwilligenzuweisungen
 Die Übersicht bezieht sich auf die Planart, aus der Sie sie geöffnet haben. Klicken Sie oben in der Übersicht auf den Namen der Planart, um zurück zu deren Planliste zu gelangen.
 
 :::info
-Wer die Planart öffnen kann, kann das Raster lesen. Die Bearbeitungswerkzeuge der Übersicht – auf eine Zelle klicken zum Zuweisen, **Automatisch planen**, **Freiwillige per E-Mail kontaktieren** und **Freiwillige per SMS kontaktieren** – benötigen jedoch die Berechtigung **Pläne bearbeiten** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)). Mitarbeitende aus Dienstteams, die Pläne ohne diese Berechtigung verwalten, sehen die Übersicht nur lesend und weisen stattdessen auf der Teamseite des Plans selbst zu. **CSV exportieren** funktioniert für alle, die das Raster sehen können.
+Wer die Planart öffnen kann, kann das Raster lesen. Die Bearbeitungswerkzeuge der Übersicht – auf eine Zelle klicken zum Zuweisen, **Automatisch planen**, **Freiwillige per E-Mail kontaktieren** und **Freiwillige per SMS kontaktieren** – benötigen jedoch die Berechtigung **Pläne bearbeiten** (siehe [Rollen & Berechtigungen](../settings/roles-permissions.md)). Leitende eines Dienstbereichs, die Pläne ohne diese Berechtigung verwalten, sehen die Übersicht nur lesend und weisen stattdessen auf der Teamseite des Plans selbst zu. **CSV exportieren** funktioniert für alle, die das Raster sehen können.
 :::
 
 ## Das Übersichtsraster lesen {#reading-the-overview-grid}

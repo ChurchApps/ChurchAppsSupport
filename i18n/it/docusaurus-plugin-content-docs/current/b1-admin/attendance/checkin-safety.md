@@ -86,7 +86,7 @@ Aggiungete foto alle persone autorizzate al ritiro ogni volta che è possibile -
 
 ## Page-a-Parent e Emergency Broadcast {#page-a-parent-and-emergency-broadcast}
 
-Entrambe le funzioni inviano messaggi di testo attraverso il provider di messaggistica connesso della vostra chiesa -- non c'è alcun servizio SMS integrato, quindi uno dei provider supportati deve essere configurato prima.
+Entrambe le funzioni inviano messaggi di testo attraverso il provider di messaggistica connesso della vostra chiesa -- non c'è alcun servizio SMS integrato, quindi uno dei provider supportati deve essere configurato prima. Se il vostro è [WhatsApp](../settings/whatsapp.md), prevedete un secondo modo per raggiungere i genitori, perché la consegna non è garantita.
 
 - **Avvisa genitore** -- Da [Live Check-in](live-check-in.md#paging-a-parent) in B1 Admin, lo staff fa clic su **Avvisa genitore** nella riga di un bambino registrato per inviare un SMS agli adulti del suo nucleo familiare (ad esempio, "Per favore venite in nursery").
 - **Broadcast di emergenza** -- Da [Live Check-in](live-check-in.md#emergency-broadcast), lo staff può inviare un SMS a tutti gli adulti di ogni nucleo familiare registrato per il servizio selezionato in una volta sola. L'invio richiede di digitare **SEND** per confermare.

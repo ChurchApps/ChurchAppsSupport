@@ -82,9 +82,21 @@ Las donaciones se procesan de forma segura a través del proveedor de pagos que 
 - **Stripe** -- tarjeta de crédito o débito (incluidos Apple Pay y Google Pay para donaciones únicas), o cuenta bancaria (ACH en EE. UU., débito preautorizado en Canadá).
 - **Kingdom Funding** -- tarjeta de crédito o débito, o cuenta bancaria (ACH), que se elige con el selector **Tarjeta** / **Banco (ACH)**. Su iglesia puede establecer una comisión de procesamiento distinta para los pagos bancarios, así que la comisión que se le ofrece para cubrirla se actualiza cuando cambia entre **Tarjeta** y **Banco (ACH)**.
 - **Paystack** (iglesias en África) -- tarjetas locales, dinero móvil y transferencia bancaria, en tu moneda local; el pago termina en una ventana segura de Paystack.
+- **PawaPay** (dinero móvil en África) -- elija su **Mobile money network**, ingrese su **Mobile money phone number** y apruebe la ofrenda con su PIN en ese teléfono. Consulte [Dar con dinero móvil](#mobile-money).
 - **PayPal y Venmo** -- las iglesias que ya tenían PayPal configurado muestran los botones **PayPal** y **Venmo** encima de los campos de tarjeta para donaciones únicas. Las donaciones recurrentes usan los campos de tarjeta.
 
 Cuando has iniciado sesión, tus métodos de pago pueden guardarse para usarlos en el futuro, lo que hace más rápido dar la próxima vez.
+
+### Dar con dinero móvil {#mobile-money}
+
+Cuando su iglesia usa PawaPay, el formulario de donación pide una **Mobile money network** y un **Mobile money phone number** en lugar de una tarjeta:
+
+1. Elija su red e ingrese su número como normalmente lo dice, con o sin el código de país.
+2. Algunas redes necesitan primero un código de un solo uso. El formulario le indica qué marcar, y usted ingresa el código en **Code from your network**.
+3. Haga clic en **Donate**. Aparece **Approve the payment**, y su teléfono le pide su PIN de dinero móvil. Con Wave, haga clic en **Open Wave** y apruébelo allí.
+4. Mantenga la página abierta hasta que aparezca "Thank you for your donation."
+
+Si hace clic en **Stop waiting** y aprueba el pago después, vuelva a presionar el botón de donar con los mismos datos. Se usa el pago que ya hizo, y no se le pide pagar dos veces. Las ofrendas con dinero móvil son solo de una vez.
 
 :::info Dar con cuenta bancaria sin iniciar sesión
 Si das como invitado (sin iniciar sesión) con una cuenta bancaria, la cuenta debe verificarse al instante iniciando sesión en tu banco. Si no se puede, verás "No se pudo verificar esta cuenta bancaria al instante. Dona con tarjeta, o inicia sesión y agrega la cuenta bancaria en tu perfil de donaciones." Las cuentas bancarias que necesitan unos días de verificación solo se pueden agregar después de iniciar sesión.

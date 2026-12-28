@@ -19,9 +19,11 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 
 凡表格中标注 **Member** 的行，对于没有 People.View 权限的调用者，将根据教会的 `directoryVisibility` 设置决定是否放行：`Members`（默认）允许会籍状态为 Member 或 Staff 的人员访问，`Regular Attendees` 增加 Regular Attendee，`Everyone` 再增加 Visitor，`Staff` 则不允许任何人访问。
 
+以 **Member** 身份获准进入、但也缺少 People.Edit 权限的调用者，只能从列出或搜索人员的路由中获取目录字段：`id`、`name`、`contactInfo`、`photo`、`photoUpdated`、`membershipStatus`、`householdId`、`householdRole` 和 `allowDirectMessages`。`contactInfo` 会省略该人员隐藏的任何内容，并且按电子邮件或电话搜索时，不会匹配调用者无法看到的值。
+
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/` | JWT | People.View or Member | 列出教会的所有人员。没有 People.View 或 People.Edit 权限的调用者只能获取目录字段：`id`、`name`、`contactInfo`、`photo`、`photoUpdated`、`membershipStatus`、`householdId`、`householdRole` 和 `allowDirectMessages` |
+| GET | `/` | JWT | People.View or Member | 列出教会的所有人员。没有 People.View 或 People.Edit 权限的调用者只能获取目录字段。每位有住户的人员还会附带 `householdOrder`，即其在住户中的位置（从 0 开始计数）：户主、配偶、子女，然后是其他人；每组均按从年长到年幼排序，再按姓名排序。该值根据所返回的人员计算，从不保存，因此客户端无需出生日期即可为家庭排序 |
 | GET | `/list?pageSize=` | JWT | People.View or Member | 按字母顺序排列的人员（先按姓氏，再按名字）。`pageSize` 用于限制返回数量；省略或发送 `0` 则返回所有人员。没有 People.View 的调用者需要具备目录访问权限，并获得目录视图：已退订的人员以及不在教会 `directoryVisibility` 层级内的人员会被排除，调用者无权查看的联系字段会被移除 |
 | GET | `/:id` | JWT | People.View or own record | 根据 ID 获取人员（包含表单提交内容） |
 | GET | `/:id/household` | JWT | People.View or Member | 按目录所列出的该人员所在家庭：`[{ id, name: { display }, photo, photoUpdated, membershipStatus, householdRole }]`。若该人员没有家庭或未列在目录中，则返回 `[]` |
@@ -33,22 +35,22 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 | GET | `/guest-register/options?churchId=` | Public | — | 二维码访客登记检查清单：返回 `{ email, phone, address, birthDate, gender, maritalStatus, grade, comments }`，每项的值为 `"off"`、`"optional"` 或 `"required"`（从公开的 `guestRegistrationFields` 设置中解析；缺失或格式错误的值会回退为：电子邮件和电话为可选，其余为关闭）。除非请求携带匹配的网站或教会令牌，否则需要开启 `enableQRGuestRegistration`；有速率限制（429） |
 | GET | `/search?term=&email=` | JWT | People.View, Member, or People.ViewNames | 按姓名或电子邮件搜索人员（最多 100 人，按姓氏再按名字排序）。仅具有 People.ViewNames 而不具有 People.View 的调用者（即使是拥有目录访问权限的成员）会获得返回基础模型的姓名搜索结果；使用 `email` 搜索则返回 `[]` |
 | GET | `/search/phone?number=` | JWT | People.View or Member | 按电话号码搜索 |
-| GET | `/search/group?groupId=` | JWT | People.View or Member | 获取特定小组中的人员 |
+| GET | `/search/group?groupId=` | JWT | People.View or Member | 获取特定小组中的人员。除非调用者具有 GroupMembers.View 或属于该小组，否则返回 `401` |
 | GET | `/household/:householdId` | JWT | People.View, People.Edit, Attendance.Checkin, or own household | 获取某家庭中的所有人员。仅具有 Attendance.Checkin 而没有任何人员权限的调用者获得签到模型（姓名、照片、`membershipStatus`、`householdId`、`householdRole`、`birthDate`、`grade`、`nametagNotes`）。其他没有 People.View 或 People.Edit 的调用者只能读取自己所在家庭的数据（否则返回 401） |
 | GET | `/attendance` | JWT | People.Edit | 按筛选条件加载出席者（campusId、serviceId、serviceTimeId、groupId、categoryName、startDate、endDate） |
 | GET | `/demographics` | JWT | People.View | 教会人员的统计数据：`{ total, ageGroups, membershipStatus, gender, maritalStatus, campus }`。`ageGroups` 为每个年龄段包含一个 `{ group, female, male, unassigned }` 条目（从 `0-3` 到 `65+`，仅统计有出生日期的人员）。其余为 `{ name, count }` 列表（`campus` 还包含校区 `id`），空白值统计为 `Unassigned` |
 | GET | `/possibleDuplicates` | JWT | People.Edit | 扫描全教会范围内可能重复的记录。最多返回 100 组 `{ person1, person2, matchedOn }`，其中 `matchedOn` 列出 `email`、`phone` 和/或 `nameBirthDate`（名字、姓氏和出生日期相同）。电子邮件和电话的匹配还需名字相同，被超过六人共用的值会被跳过 |
-| GET | `/timeline?personIds=&groupIds=` | JWT | — | 加载人员和小组的时间线数据 |
+| GET | `/timeline?personIds=&groupIds=` | JWT | — | 加载人员和小组的时间线数据。若无 People.View，人员将以基本模型返回，且不包括选择退出的人员。若无 GroupMembers.View，调用者不属于的保密小组将被省略 |
 | GET | `/directory/:id` | JWT | People.View, Member, or own record | 获取用于通讯录视图的人员信息（遵循可见性偏好）。将 `all` 作为 ID 发送可获取整个通讯录。具有 People.View 的调用者获得包含表单提交内容的完整记录；对于 `all`，则获得所有人员。请求本人记录的调用者也会获得完整记录。其他调用者需要目录访问权限（否则返回 401），并获得姓名、照片、`membershipStatus`，以及可见性规则允许其查看的联系字段；对于 `all`，他们获得教会 `directoryVisibility` 层级内人员的基础模型，且不包括已退订的人员 |
 | GET | `/claim/:churchId` | JWT | — | 为当前用户在某教会认领一条人员记录 |
 | POST | `/` | JWT | People.Edit or EditSelf | 创建或更新人员（批量） |
 | POST | `/search` | JWT | People.View, Member, or People.ViewNames | 搜索人员（POST 变体）。请求体：`{ term }` 或 `{ email }`；仅姓名可见的规则与 `GET /search` 相同 |
-| POST | `/advancedSearch` | JWT | People.View or Member | 多条件搜索（年龄、出生月份、会籍状态等）。请求体为条件数组；空请求体表示无条件，其他非数组的请求体返回 400 |
+| POST | `/advancedSearch` | JWT | People.View or People.Edit | 多条件搜索（年龄、出生月份、会籍状态等）。请求体为条件数组；空请求体表示无条件，其他非数组的请求体返回 400 |
 | POST | `/loadOrCreate` | Public | — | 按电子邮件查找或创建人员。请求体：`{ churchId, email, firstName, lastName }` |
 | POST | `/guest-register` | Public | — | 二维码访客登记。请求体：`{ churchId, members: [{ firstName, lastName, email?, phone?, birthDate?, gender?, grade? }], address?, maritalStatus?, comments? }`（1–10 位成员；email、phone、maritalStatus 仅适用于第一位成员）。教会已关闭的字段会被丢弃；缺少必填项或值无效则返回 400。该接口会先复用已有人员：当恰好有一位未被移除的人员与某成员名字相同（不区分大小写），且电子邮件或电话号码数字（住宅、工作或手机）相同时即视为匹配；没有电子邮件或电话的成员则在已匹配的家庭内按名字匹配。已匹配的人员绝不会被编辑。未匹配的成员会加入已匹配的家庭，若无匹配家庭则新建一个家庭（以第一位成员的姓氏命名），会籍状态为 `membershipStatus: "Visitor"`，并使用共享的 `address`。`comments` 会作为备注保存在第一位成员名下；若设置了 `guestRegistrationGroupId`，则所有人会加入该私密小组；当 `guestRegistrationRecordAttendance` 为 `"true"` 时，还会为该小组当前签到窗口已开放的排定礼拜时间记录出勤。返回 `{ householdId, people: [{ id, name }] }`，回显提交的姓名而非存储的姓名。与选项接口相同的选择加入、令牌和速率限制规则 |
 | POST | `/household/:householdId` | JWT | People.Edit | 更新家庭成员分配 |
 | POST | `/public/email` | Public | — | 向某人发送电子邮件。请求体：`{ churchId, personId, subject, body, appName }` |
-| POST | `/duplicates` | JWT | People.View or Member | 将一组信息与现有人员进行比对，例如在创建记录之前。请求体：`{ email, phone, firstName, lastName, birthDate }`（均为可选）。最多返回 25 位人员，其电子邮件匹配、住宅/工作/手机号码数字相同，或名字、姓氏和出生日期相同。当请求体中没有电子邮件、没有电话、也没有完整的姓名和出生日期时返回 `[]`。没有 People.View 的调用者获得目录视图，与 `GET /list` 相同 |
+| POST | `/duplicates` | JWT | People.View or People.Edit | 将一组信息与现有人员进行比对，例如在创建记录之前。请求体：`{ email, phone, firstName, lastName, birthDate }`（均为可选）。最多返回 25 位人员，其电子邮件匹配、住宅/工作/手机号码数字相同，或名字、姓氏和出生日期相同。当请求体中没有电子邮件、没有电话、也没有完整的姓名和出生日期时返回 `[]`。没有 People.View 的调用者只能获得通讯录所列出的人员 |
 | POST | `/merge` | JWT | People.Edit, plus access to what moves | 合并两条记录。请求体：`{ winnerId, loserId, person? }`，其中 `person` 包含要保留的字段值。小组成员身份、出勤、奉献、表单、备注等全部转移到 `winnerId`，并删除 `loserId`，要么全部成功，要么全部不执行。调用者还需要对小组成员、出勤和奉献具有查看权限，对表单具有访问权限，并且对被删除人员拥有记录的所有位置具有编辑权限；否则返回 `401`，原因在 `error` 中说明。ID 缺失、两者相同，或 `loserId` 是调用者自己的记录时返回 `400`；任一人员不存在时返回 `404`。返回 `{ id, removedId, sharedLogin }` |
 | POST | `/stationGuest` | 站点密钥 | Attendance.Checkin | 从签到站点为现有家庭添加访客。请求体：`{ first, last, email, householdId }`。返回 `{ id }`。其他类型的凭据返回 `403`；字段缺失或家庭不存在时返回 `400` |
 | POST | `/familyMember` | JWT | People.EditSelf | 将人员添加到调用者本人所在的家庭。请求体：`{ first, last, prefix, mobilePhone, email, photo, householdRole }`；仅 `first` 为必填（缺少则返回 400）。`last` 默认为调用者的姓氏，`householdRole`（`Head`、`Spouse`、`Child` 或 `Other`）默认为 `Other`。`photo` 为不超过 5 MB 的 PNG data URL，其他格式会被忽略。若教会设置了目录审批小组（`directoryApprovalGroupId` 设置），返回 403；若调用者没有人员记录或家庭，返回 401。会发送 `person.created` |
@@ -101,7 +103,7 @@ Authorization: Bearer <token>
 | POST | `/updateEmail` | JWT | — | 更改用户的电子邮件地址 |
 | POST | `/updatePassword` | JWT | — | 更改用户密码（至少 6 个字符） |
 | POST | `/updateOptedOut` | JWT | — | 设置人员的退订状态 |
-| POST | `/sendInviteEmail` | JWT | People.Edit | 向本教会的某人发送邀请邮件（`email`、`personName`、`contextName`）。对于没有账号的人，按钮显示 **Sign Up**（注册）；对于已有账号的用户，显示 **Log In**（登录）。从未登录过的用户则会收到一个 **Set Your Password**（设置密码）链接，该链接 7 天后过期。这是固定模板，因此不计入教会每日邮件上限 |
+| POST | `/sendInviteEmail` | JWT | People.Edit | 向本教会的某人发送邀请邮件（`email`、`personName`、`contextName`）。对于没有账号的人，按钮显示 **Sign Up**（注册）；对于已有账号的用户，显示 **Log In**（登录）。从未登录过的用户则会收到一个 **Set Your Password**（设置密码）链接，该链接 7 天后过期。这是固定模板，因此不计入教会每日邮件上限。邀请另有其自身的限制：同一地址每天 5 次邀请，全教会每天 300 次（超出后返回 `429`） |
 | GET | `/search?term=` | JWT | Server.Admin | 按姓名/电子邮件搜索所有用户 |
 | DELETE | `/` | JWT | — | 删除当前用户账号 |
 
@@ -160,7 +162,7 @@ Authorization: Bearer <token>
 | GET | `/health/summary` | JWT | GroupMembers.View | 每个 `standard` 小组一行：`{ groupId, name, categoryName, memberCount, leaderCount, averageAge, femaleCount, maleCount, joins90, leaves90, churnRate90 }`。`joins90` 和 `leaves90` 统计最近 90 天的数据，`churnRate90` 为离开人数占该时段开始时小组规模的百分比 |
 | GET | `/:id/health` | JWT | GroupMembers.View or group leader | 单个小组的健康度详情：`{ memberCount, leaderCount, averageAge, joins90, leaves90, churnRate90, monthly, demographics }`。`monthly` 包含最近 12 个自然月中每月的 `{ month, joins, leaves }`，`demographics` 包含成员的性别和年龄段分布 |
 | GET | `/:id/plans` | JWT | Group member, Groups.Edit, or Plans.Edit | 该小组通过[关联小组](#associated-groups)与内容类型为 `planType` 的记录所关联的服事计划，按服事日期从新到旧排列。链接的 `settings` 为 `past` 或 `future` 时，会将其计划限制在今天的相应一侧。对于既不是成员又没有上述任一权限的调用者返回 403；若未关联任何计划类型，则返回 `[]` |
-| POST | `/` | JWT | Groups.Edit | 创建或更新小组（自动生成 slug） |
+| POST | `/` | JWT | Groups.Edit | 创建或更新小组（自动生成 slug）。请求体为数组；若不是数组，或某小组既无 `name` 也无 `slug`，则返回 `400` |
 | DELETE | `/:id` | JWT | Groups.Edit | 删除小组（对于事工小组，同时删除子团队） |
 
 ## 小组成员
@@ -174,11 +176,11 @@ Authorization: Bearer <token>
 | GET | `/my` | JWT | — | 获取当前用户的小组成员资格 |
 | GET | `/basic/:groupId` | JWT | — (confidential groups: group member or GroupMembers.View) | 获取某小组的基础成员名单（`id`、`groupId`、`personId`、`displayName`）。对于保密小组，调用者必须属于该小组或具有 GroupMembers.View（否则返回 401）。已知未满 13 岁的成员会被排除，除非调用者具有 GroupMembers.View、Attendance.View 或 Attendance.Edit 权限，或是该小组的负责人 |
 | GET | `/public/leaders/:churchId/:groupId` | Public | — | 获取小组负责人（公开） |
-| GET | `/public/:churchId/:groupId` | Public | — | 获取小组的公开名册（最少字段：`personId`、`displayName`、`leader`、照片）。仅当小组通过 `publicRoster` 选择加入时可用；为网站构建器的 `staffGrid` 元素提供数据 |
+| GET | `/public/:churchId/:groupId` | Public | — | 获取小组的公开名册（最少字段：`personId`、`displayName`、`leader`、照片）。仅当小组通过 `publicRoster` 选择加入且未归档、不属于保密小组时可用；为网站构建器的 `staffGrid` 元素提供数据 |
 | POST | `/` | JWT | GroupMembers.Edit | 添加或更新小组成员 |
 | POST | `/bulk-add` | JWT | GroupMembers.Edit | 将多位人员添加到同一小组。请求体：`{ groupId, personIds }`。已在该小组中的人员会被跳过，其余人员以非负责人身份加入。返回 `{ success, addedIds, count, batchId }`（`addedIds` 为人员 ID），并为每人发送 `group.member.added`。缺少 `groupId` 或 `personIds` 时返回 400。可通过 [批次](#batches) 撤销该 `batchId` |
 | POST | `/bulk-remove` | JWT | GroupMembers.Edit | 将多位人员移出同一小组。请求体：`{ groupId, personIds }`。不在该小组中的 ID 会被忽略。返回 `{ success, removedIds, count, batchId }`（`removedIds` 为人员 ID），并为每人发送 `group.member.removed`。缺少 `groupId` 或 `personIds` 时返回 400。可通过 [批次](#batches) 撤销该 `batchId` |
-| POST | `/self` | JWT | — | 以已登录人员的身份加入小组。请求体：`{ groupId }`（缺少则返回 400）。仅当小组的 `joinPolicy` 为 `open`（默认值）时有效。若小组接受加入申请，返回 409 并附带 `{ redirect: "request" }`（请改用[小组加入申请](#group-join-requests)）；若小组为 `closed`，或为不接受申请的保密小组，返回 403；若小组不存在或已归档，返回 404；若调用者没有人员记录，返回 401。已是成员的调用者会获得现有的成员资格。会发送 `group.member.added` |
+| POST | `/self` | JWT | — | 以已登录人员的身份加入小组。请求体：`{ groupId }`（缺少则返回 400）。仅当小组的 `joinPolicy` 为 `open`（默认值）时有效。若小组接受加入申请，返回 409 并附带 `{ redirect: "request" }`（请改用[小组加入申请](#group-join-requests)）；若小组为 `closed`、为事工（标记为 `ministry`，无论其 `joinPolicy` 为何），或为不接受申请的保密小组，返回 403；若小组不存在或已归档，返回 404；若调用者没有人员记录，返回 401。已是成员的调用者会获得现有的成员资格。会发送 `group.member.added` |
 | DELETE | `/:id` | JWT | GroupMembers.Edit | 移除小组成员 |
 
 ## 小组加入申请 {#group-join-requests}
@@ -344,7 +346,7 @@ Authorization: Bearer <token>
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/roles/:id` | JWT | Roles.View | 获取某角色的权限（使用 `null` 作为 ID 可获取 "Everyone" 角色的权限） |
-| POST | `/` | JWT | Roles.Edit | 创建或更新角色权限 |
+| POST | `/` | JWT | Roles.Edit | 创建或更新角色权限。除非调用者是服务器管理员，否则对 `Lessons` 权限（编辑 Lessons.church 目录）返回 `400`；教会自己的 `Schedules` 权限则允许 |
 | DELETE | `/:id` | JWT | Roles.Edit | 删除角色权限 |
 
 ## 权限
@@ -570,8 +572,8 @@ Authorization: Bearer <token>
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/people/:personId/export` | JWT | People.Edit | 所有模块中关于某一人员的全部存储数据，合并为一个 JSON 对象：人员和家庭、小组及加入申请、可见性偏好、自定义字段值、表单权限和提交内容（包括答案）、奉献和付款记录、到访、设备、通知、私信、备注、服事分配、不可服事日期和任务、报名、活动 RSVP 和预订，以及文档。仅当调用者同时具有 People.ViewConfidentialNotes 时才会包含保密备注；`confidentialNotesIncluded` 表示是否已包含 |
-| DELETE | `/people/:personId/anonymize` | JWT | People.Edit | 删除某一人员的个人数据。人员记录会保留，但会被重命名（名为 `Anonymized`，姓为 `User`），其联系方式和个人字段被清除，并被标记为已移除和已退订。小组成员资格、付款方式和订阅、设备、通知、私信、服事分配、不可服事日期、报名、文档以及照片都会被删除。奉献和到访记录会保留，但不再关联该人员，该人员所发布消息的文本会被清空。该人员在本教会的登录账号会被移除，若没有其他教会使用该账号，则将其删除。若该人员是教会唯一的域名管理员，返回 400。会发送 `person.destroyed`。此操作不可撤销 |
+| GET | `/people/:personId/export` | JWT | Domain.Admin | 所有模块中关于某一人员的全部存储数据，合并为一个 JSON 对象：人员和家庭、小组及加入申请、可见性偏好、自定义字段值、表单权限和提交内容（包括答案）、奉献和付款记录、到访、设备、通知、备注、服事分配、不可服事日期和任务、报名、活动 RSVP 和预订，以及文档。私信不包括在内。仅当调用者同时具有 People.ViewConfidentialNotes 时才会包含保密备注；`confidentialNotesIncluded` 表示是否已包含 |
+| DELETE | `/people/:personId/anonymize` | JWT | Domain.Admin | 删除某一人员的个人数据。人员记录会保留，但会被重命名（名为 `Anonymized`，姓为 `User`），其联系方式和个人字段被清除，并被标记为已移除和已退订。小组成员资格、付款方式和订阅、设备、通知、私信、服事分配、不可服事日期、报名、文档以及照片都会被删除。奉献和到访记录会保留，但不再关联该人员，该人员所发布消息的文本会被清空。该人员在本教会的登录账号会被移除，若没有其他教会使用该账号，则将其删除。若该人员是教会唯一的域名管理员，返回 400。会发送 `person.destroyed`。此操作不可撤销 |
 
 ## 服务器健康 {#server-health}
 

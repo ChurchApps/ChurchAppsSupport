@@ -14,7 +14,7 @@ Hinahayaan ka ng pahinang Live Stream Times na i-configure ang iskedyul ng strea
 
 ## Training Video {#training-video}
 
-<YouTube id="tpEY-sEYW6A" title="Pag-set Up ng Live Streaming sa B1" next="Pag-customize ng Member App ng Iyong Simbahan sa B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
+<YouTube id="4weXtoUZsdM" title="Pag-set Up ng Live Streaming sa B1" next="Pag-customize ng Member App ng Iyong Simbahan sa B1" nextUrl="/docs/b1-admin/settings/mobile-app" />
 
 <div class="prereqs">
 <h4>Bago Ka Magsimula</h4>

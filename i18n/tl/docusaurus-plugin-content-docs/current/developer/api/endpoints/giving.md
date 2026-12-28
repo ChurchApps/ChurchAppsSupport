@@ -107,7 +107,16 @@ Humahawak sa pampublikong daloy ng donasyon, kabilang ang mga singil, subscripti
 | POST | `/captcha-verify` | Public | — | I-verify ang reCAPTCHA token. Body: `{ token, churchId? }`. Ang sagot na tao ay nagbabalik ng `{ response: "human", pass }`, kung saan ang `pass` ay naka-sign na guest-giving pass na valid nang 10 minuto (at para lang sa `churchId` kapag may ipinadala) |
 | POST | `/register-domain` | Public | — | Irehistro ang domain ng website sa Stripe gateway ng simbahan bilang payment method domain, na kailangan ng mga wallet payment gaya ng Apple Pay sa host na iyon. Body: `{ churchId, domain }`. Dapat ang domain ay ang sariling `b1.church` subdomain ng simbahan o custom domain na pag-aari nito, kung hindi ay `400`. Nagbabalik ng `{ registered: true, created }`, o `{ registered: false, reason }` na may `reason` na `local` (localhost) o `unsupported`. Ang paulit-ulit na tawag para sa parehong simbahan at domain sa loob ng isang oras ay nagbabalik ng `{ registered: true, created: false }` nang hindi nakikipag-ugnayan sa gateway. `404` kapag walang Stripe gateway ang simbahan; `502` kapag pumalya ang tawag sa gateway |
 
-Kapag tumatakbo ang Api na may `CAPTCHA_ENFORCE=true`, dapat isama sa body ang `captchaPass` sa mga tawag ng guest (hindi naka-sign in) sa `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, at `/giving/paymentmethods/ach-setup-intent-anon` (at sa mga guest na may presyong tawag sa `POST /content/registrations/register`), kung hindi ay magbabalik sila ng 403 `Captcha verification required`. Maaaring gamitin muli ang pass hanggang mag-expire ito, dahil dalawang tawag ang ginagawa ng Stripe guest flow (idagdag ang card, pagkatapos ang singil). Hindi apektado ang mga naka-sign in na tawag. Ang default ng `CAPTCHA_ENFORCE` ay `false`; awtomatikong ipinapadala ng mga guest giving form ng `@churchapps/apphelper` ang pass.
+Ang tumatawag na hindi naka-sign in, o ang login na hindi pa kabilang sa isang simbahan, ay isang **bisita** sa mga money route.
+
+Kapag tumatakbo ang Api na may `CAPTCHA_ENFORCE=true`, dapat isama sa body ang `captchaPass` sa mga tawag ng bisita sa `/giving/donate/create-order`, `/charge`, `/subscribe`, `/giving/paymentmethods/addcard`, at `/giving/paymentmethods/ach-setup-intent-anon` (at sa mga bisitang may presyong tawag sa `POST /content/registrations/register`), kung hindi ay magbabalik sila ng 403 `Captcha verification required`. Maaaring gamitin muli ang pass hanggang mag-expire ito, dahil dalawang tawag ang ginagawa ng Stripe guest flow (idagdag ang card, pagkatapos ang singil). Hindi apektado ang mga tawag mula sa naka-sign in na miyembro ng simbahan. Ang default ng `CAPTCHA_ENFORCE` ay `false`; awtomatikong ipinapadala ng mga guest giving form ng `@churchapps/apphelper` ang pass.
+
+Ang mga route na iyon ng `/giving` ay nagbabalik din ng `429` pagkatapos ng sobrang dami ng pagtatangka sa loob ng isang oras. Nilalaktawan ang mga tumatawag na may Donations.Edit, maliban sa `create-order`. Palaging binibilang bilang pagtatangka ng bisita ang `ach-setup-intent-anon`.
+
+| Tumatawag | Mga pagtatangka kada oras | Mga tinanggihang bayad kada oras |
+|---|---|---|
+| Bisita | 60 kada IP address, at 600 pagtatangka ng bisita para sa buong simbahan | 15 kada IP address |
+| Naka-sign in na miyembro | 200 kada login | 15 kada login |
 
 ### Halimbawa: Iproseso ang Singil ng Donasyon
 

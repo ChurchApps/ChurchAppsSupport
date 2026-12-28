@@ -28,6 +28,7 @@ FreePlay는 교회를 위한 TV 앱으로, 교실 TV에 수업 콘텐츠를 표�
 - **콘텐츠 제공자** - [Lessons.church](/docs/lessons-church/), Bible Project, Dropbox, OneDrive 같은 외부 소스에서 콘텐츠를 찾아보고 다운로드합니다
 - **공지 슬라이드** - 연결된 제공자의 슬라이드 폴더를 반복 재생합니다 -- [공지 슬라이드](./content-providers/announcements.md)를 참조하세요
 - **TV 리모컨 지원** - 방향 버튼과 선택 버튼을 사용하여 일반 TV 리모컨만으로 앱 전체를 탐색할 수 있습니다
+- **29개 언어** - FreePlay는 TV의 언어 설정을 따릅니다 -- [언어](./getting-started/index.md#language)를 참고하세요
 - **접을 수 있는 사이드바** - 화면을 어지럽히지 않으면서도 탐색 메뉴에 쉽게 접근할 수 있도록 얇은 사이드바를 제공합니다
 
 ## 작동 방식

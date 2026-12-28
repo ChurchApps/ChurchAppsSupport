@@ -176,7 +176,7 @@ Pagkatapos mong magpadala ng request, papalitan ang button ng notice na **Reques
 
 Kung hindi ka naka-log in at na-click mo ang **Sign in to join**, babalik ka sa grupo pagkatapos mag-sign in, at awtomatikong magsisimula ang join step: idaragdag ka agad ng bukas na grupo, at ang grupong nangangailangan ng pag-apruba ay magbubukas ng dialog na **Request to Join**.
 
-Kung walang lumilitaw na alinmang button, sarado ang grupo at kailangang idagdag nang mano-mano ng lider o administrator ang mga miyembro.
+Kung walang lumilitaw na alinmang button, sarado ang grupo at kailangang idagdag nang mano-mano ng lider o administrator ang mga miyembro. Hindi nagpapakita ng join button ang mga serving ministry, dahil ang mga lider nila ang pumipili kung sino ang kabilang.
 
 :::info
 Kailangan kang naka-sign in para sumali o humiling na sumali sa grupo. Kung sarado ang grupo at gusto mong sumali, makipag-ugnayan sa opisina ng iyong simbahan o sa isa sa mga lider ng grupo.

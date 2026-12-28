@@ -48,6 +48,7 @@ The screen has two parts: **Station mode** at the top and **Device settings** be
 | **Scanner camera** | Shows **Front** or **Rear**. Tap to switch which camera the code scanners open with. The front camera is the default, for a tablet facing the family. |
 | **Start on scanner** | Switch. Opens the camera scanner instead of the keypad, and returns to it after each check-in. Not shown in Checkout mode. See [Starting on the Scanner](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Register station** | Turns this tablet into a managed station with its own device sign-in. Only shown until the tablet is registered. See [Registering a Managed Station](#registering-a-managed-station). |
+| **Server** | Shows **Standard server**, or the address of your church's own B1 server. Only change it if your church runs its own server; changing it signs the tablet out. See [Using Your Own B1 Server](./logging-in.md#using-your-own-b1-server). |
 | **Logout** | Signs the tablet out. See [Logging Out](#logging-out). |
 
 The app version number is shown at the bottom of the screen. Have it handy if you contact support.
@@ -152,7 +153,7 @@ Turn on **Start on scanner** on a station where most families [check in on their
 1. Open Admin Settings and tap **Logout**.
 2. A window asks **Are you sure you want to logout?** and warns: *Signing out clears your waiting lists on this station for all services. Complete any pending check-ins first.* Tap **Logout** to confirm or **Cancel** to stay signed in.
 
-Logging out removes the saved sign-in (or the station registration), the church selection, the kiosk PIN, and any waiting list, resets the station mode to **Self Check-in**, and returns to the [login screen](./logging-in.md). The printer selection, **Scanner camera**, and **Start on scanner** settings stay on the tablet, so after logging back in you do not need to set the printer up again.
+Logging out removes the saved sign-in (or the station registration), the church selection, the kiosk PIN, and any waiting list, resets the station mode to **Self Check-in**, and returns to the [login screen](./logging-in.md). The printer selection, **Scanner camera**, **Start on scanner**, and **Server** settings stay on the tablet, so after logging back in you do not need to set the printer up again.
 
 :::warning
 Only log out when you need to switch accounts or churches. A logged-out kiosk needs the account email, password, and any two-factor code before it can check anyone in.
@@ -169,6 +170,7 @@ Only log out when you need to switch accounts or churches. A logged-out kiosk ne
 | Waiting list (last four phone digits only, for up to two hours) | Arrival list on an Assisted Check-in station | Removing each entry, expiry, or Logout |
 | Selected printer | [Printer settings](./printer-setup.md) | Choosing **No Printer** |
 | Scanner camera, Start on scanner | Admin Settings | Changing the setting |
+| Server address, if your church runs its own | Login screen or Admin Settings | **Use the standard server** |
 | Cached label templates and kiosk theme | Downloaded automatically | Refreshed on each load |
 
 ## Related Articles

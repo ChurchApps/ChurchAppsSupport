@@ -21,17 +21,21 @@ Basisbane: `/messaging/conversations`
 |--------|------|---------|------------|-------------|
 | GET | `/timeline/ids?ids=` | JWT | — | Laster samtaler etter kommaseparerte id-er, med første og siste meldinger |
 | GET | `/messages/:contentType/:contentId` | JWT | — | Laster samtaler for innhold med paginerte meldinger (`?page=&limit=`) |
-| GET | `/posts` | JWT | — | Henter innleggsamtaler for den innloggede brukerens grupper |
+| GET | `/posts` | JWT | — | Hent innleggssamtaler for den innloggede brukerens grupper. Private meldingstråder tas aldri med |
 | GET | `/posts/group/:groupId` | JWT | — | Henter innleggsamtaler for en bestemt gruppe |
 | GET | `/notes/feed?section=&limit=&before=` | JWT | — | Nyeste notater på tvers av alle poster, for siden Notater i B1 Admin. `section` er `people`, `groups`, `events` eller `workflows` (400 ellers). `limit` er 25 som standard (maks 100). `before` er markøren fra forrige side. Hvert notat må fortsatt oppfylle regelen for sin egen type (tillatelsen People Edit / konfidensielle notater, ledere av gruppen, arrangementsseere, seere av arbeidsflytkort), så kallere ser bare notater de ville kunne åpne. Notatteksten kuttes til 300 tegn |
 | GET | `/eventRequests/counts?eventIds=` | JWT | — | Antall meldinger i diskusjonene om arrangementsforespørsler: én rad `{ eventId, postCount }` per forespørsel som har en tråd. Opptil 200 kommaseparerte arrangements-id-er. Kalenderansvarlige (Content Edit eller Calendars Admin) får alle id-er; andre får bare forespørslene de selv har sendt inn |
 | GET | `/current/:churchId/:contentType/:contentId` | Public | — | Henter eller oppretter gjeldende samtale for innhold (dekrypterer contentId automatisk) |
 | GET | `/:churchId/:contentType/:contentId` | Public | — | Laster samtaler etter innholdstype og id |
 | GET | `/:churchId/:id` | Public | — | Laster én samtale etter id |
-| POST | `/` | JWT | — | Oppretter eller oppdaterer samtaler (batch) |
-| POST | `/start` | JWT | — | Starter en ny samtale med en innledende kommentarmelding |
+| POST | `/` | JWT | — | Opprett eller oppdater samtaler (batch). For å starte en med en `groupId`, må innringeren tilhøre den gruppen eller ha `content.edit` |
+| POST | `/start` | JWT | — | Start en ny samtale med en innledende kommentarmelding. Samme regler som `POST /` |
 | POST | `/ensure` | JWT | — | Henter eller oppretter det offentlige chatrommet for direktesending for den innloggede menighetens samtale. Body: `{ contentType, contentId }`, der `contentType` må være `streamingLive`. Returnerer gjeldende samtale for `contentId`, og oppretter den (offentlig, anonyme innlegg tillatt) hvis det ikke finnes noen. `401` uten innlogget bruker, for en annen `contentType`, eller når `contentId` mangler |
 | DELETE | `/:churchId/:id` | JWT | `content.edit` | Sletter en samtale |
+
+### Tilgangskontroll for private meldinger {#private-message-access-control}
+
+Samtaler med `contentType: "privateMessage"` kan bare leses og skrives til av de to personene i dem. Ingen tillatelse gir tilgang, inkludert `content.edit`: ansatte kan ikke lese, redigere eller slette en privat melding eller tråden til den gjennom noen rute på denne siden. Slike kall får `401`, og ruter som returnerer lister, utelater private tråder. `GET /current/:churchId/privateMessage/:contentId` returnerer alltid `401`; åpne en tråd med samtale-ID-en i stedet.
 
 ### Tilgangskontroll for personnotater {#person-notes-access-control}
 
@@ -86,10 +90,10 @@ Basisbane: `/messaging/messages`
 | GET | `/conversation/:conversationId` | JWT | — | Laster alle meldinger i en samtale |
 | GET | `/catchup/:churchId/:conversationId` | Public | — | Laster alle meldinger i en samtale (offentlig innhenting for direktechat) |
 | GET | `/:churchId/:id` | Public | — | Laster én melding etter id |
-| POST | `/` | JWT | — | Lagrer meldinger (batch). Sender sanntidsoppdateringer og utløser varsler. Å oppdatere en eksisterende melding krever at du er forfatteren eller har `content.edit`. Den lagrede forfatteren kan aldri endres |
+| POST | `/` | JWT | — | Lagre meldinger (batch). Sender sanntidsoppdateringer og utløser varsler. En ny melding lagres alltid som den innloggede personen, uansett hvilken `personId` som sendes. Å oppdatere en eksisterende melding krever at du er forfatteren eller har `content.edit` (bare forfatteren i en privat melding); forfatteren og samtalen kan ikke endres. `404` når meldingen ikke finnes |
 | POST | `/send` | Public | — | Sender meldinger (batch, offentlig). Sender sanntidsoppdateringer via WebSocket og utløser varsler |
 | POST | `/setCallout` | JWT | — | (utgått) Kringkaster en fremhevet melding i sanntid. Ingen aktiv klient; chatten i direktesendingen viser ikke lenger fremhevinger |
-| POST | `/:messageId/reactions` | JWT | Conversation participant | Veksler en emoji-reaksjon for den innloggede brukeren. Body: `{ emoji }`. Legger til reaksjonen, eller fjerner den når den som kaller allerede har reagert med den emojien, og kringkaster en `reaction`-hendelse til samtalen. Returnerer `{ messageId, emoji, added }`. Tillatt for gruppemedlemmer i gruppens strømmer (også strømmer de ikke kan skrive til), de to personene i en privat melding, verter med `chat.host` i vertschat, alle som kan skrive til notatet eller åpne arbeidsflytkortet eller oppgaven, alle innloggede menighetsbrukere i et offentlig direktesendingsrom, og `content.edit`-ansatte overalt; ellers `401`. `400` uten `emoji`; `404` når meldingen eller samtalen ikke finnes |
+| POST | `/:messageId/reactions` | JWT | Conversation participant | Veksler en emoji-reaksjon for den innloggede brukeren. Body: `{ emoji }`. Legger til reaksjonen, eller fjerner den når den som kaller allerede har reagert med den emojien, og kringkaster en `reaction`-hendelse til samtalen. Returnerer `{ messageId, emoji, added }`. Tillatt for gruppemedlemmer i gruppens strømmer (også strømmer de ikke kan skrive til), de to personene i en privat melding, verter med `chat.host` i vertschat, alle som kan skrive til notatet eller åpne arbeidsflytkortet eller oppgaven, alle innloggede menighetsbrukere i et offentlig direktesendingsrom, og `content.edit`-ansatte overalt unntatt i private meldinger; ellers `401`. `400` uten `emoji`; `404` når meldingen eller samtalen ikke finnes |
 | DELETE | `/:id` | JWT | Author or moderator | Sletter en melding og kringkaster slettingen i sanntid. `404` når meldingen ikke finnes; `401` når den som kaller verken er forfatteren eller har lov til å moderere den. Se [Moderering av meldinger](#message-moderation) |
 
 ### Moderering av meldinger {#message-moderation}
@@ -97,7 +101,7 @@ Basisbane: `/messaging/messages`
 Å slette en melding er tillatt for:
 
 - forfatteren av meldingen;
-- ansatte med `content.edit` (hvor som helst i menigheten);
+- ansatte med `content.edit` (hvor som helst i menigheten unntatt private meldinger);
 - **gruppeledere**, for samtaler med `contentType` `group` eller `groupAnnouncement` der `contentId` er en gruppe de leder (`leaderGroupIds` i JWT-en).
 
 Diskusjoner om arrangementsforespørsler (`contentType` `eventRequest`, `contentId` er arrangements-id-en) leses og skrives bare av kalenderansvarlige (Content Edit eller Calendars Admin) og personen som ba om arrangementet. De holdes atskilt fra arrangementets interne notater (`eventNote`). Den som ba om forespørselen, kan bare slette sine egne meldinger; kalenderansvarlige kan slette alle i tråden.
@@ -164,7 +168,7 @@ Basisbane: `/messaging/notifications`
 | POST | `/create` | JWT | `messaging.admin` | Oppretter varsler for flere personer. Body: `{ peopleIds, contentType, contentId, message, link }` |
 | POST | `/markRead/:churchId/:personId` | JWT | — | Markerer alle varsler for en person som lest |
 | POST | `/sendTest` | JWT | — | Sender et testvarsel. Body: `{ personId, title }` |
-| POST | `/ping` | JWT | `messaging.admin` | Oppretter et varsel for én person i menighetens egen menighet. Body: `{ personId, contentType, contentId, message, triggeredByPersonId? }`. En `churchId` i body leses ikke |
+| POST | `/ping` | JWT | `messaging.admin` | Opprett et varsel for én person i menighetens egen menighet. Body: `{ personId, contentType, contentId, message }`. Den som kaller registreres som personen som utløste det. En `churchId` eller `triggeredByPersonId` i body leses ikke |
 | DELETE | `/my` | JWT | — | Sletter alle den innloggede brukerens varsler. Skjulte oppføringer som sporer uleste private meldinger, beholdes |
 | DELETE | `/:churchId/:id` | JWT | Own notification or `messaging.admin` | Sletter et varsel |
 | GET | `/groupPreview/:groupId` | JWT | `groupMembers.edit` | Teller hvor mange av gruppens medlemmer et push-varsel ville nå |
@@ -311,7 +315,7 @@ Nettleserens push-abonnementer (W3C Web Push med VAPID-nøkler). Et abonnement l
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|---------|------------|-------------|
 | GET | `/publicKey` | Public | — | `{ publicKey, enabled }`: serverens VAPID-offentlige nøkkel (`""` når ingen er satt) og om web push er konfigurert, det vil si at begge VAPID-nøklene finnes |
-| POST | `/subscribe` | JWT | — | Lagrer den innloggede brukerens nettleserabonnement. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` må være en `https`-URL, og `appName` er som standard `B1AppPwa`. Oppdaterer menighetens enhet som allerede har det abonnementet eller endepunktet (ellers opprettes en), kobler den til den som kaller, og fjerner menighetens andre enhetsrader for samme endepunkt. Returnerer `{ success: true, id }`; en ugyldig body gir `200` med `{ success: false, error: "invalid subscription" }` |
+| POST | `/subscribe` | JWT | — | Lagre den innloggede brukerens nettleserabonnement. Body: `{ subscription: { endpoint, keys: { p256dh, auth } }, appName?, deviceInfo?, label? }`; `endpoint` må være en `https`-URL på en offentlig vert, og `appName` er som standard `B1AppPwa`. Oppdaterer menighetens enhet som allerede har det abonnementet eller endepunktet (ellers opprettes en), kobler den til den som kaller, og fjerner menighetens andre enhetsrader for samme endepunkt. Returnerer `{ success: true, id }`; en ugyldig body gir `200` med `{ success: false, error: "invalid subscription" }` |
 | POST | `/unsubscribe` | Public | — | Sletter alle enhetsrader som har et abonnementsendepunkt, i alle menigheter. Body: `{ endpoint }`, en `https`-URL på minst 40 tegn (ellers `{ success: false }`). Ingen innlogging er nødvendig; kunnskap om endepunkt-URL-en er den eneste kontrollen. Returnerer `{ success: true }` |
 | DELETE | `/subscription/:id` | JWT | Own device or `content.edit` | Sletter et abonnement etter enhets-ID-en. Returnerer `{ success: true }`. `401` når enheten ikke tilhører den som kaller, eller ikke finnes |
 
@@ -319,14 +323,19 @@ Nettleserens push-abonnementer (W3C Web Push med VAPID-nøkler). Et abonnement l
 
 Basisbane: `/messaging/texting`
 
-Administrerer leverandører for SMS, gruppetekstmeldinger og sporing av levering.
+Administrerer leverandører for SMS og WhatsApp-tekstmeldinger, gruppetekstmeldinger og sporing av levering.
 
 | Metode | Sti | Autentisering | Tillatelse | Beskrivelse |
 |--------|------|---------|------------|-------------|
 | GET | `/providers` | JWT | `texting.send` or `settings.edit` | Laster leverandører for tekstmeldinger for menigheten (påloggingsdetaljer er maskert) |
-| GET | `/status` | JWT | — | `{ enabled }` -- om menigheten har en aktivert leverandør for tekstmeldinger. Alle innloggede brukere i menigheten; brukes til å vise alternativene **Tekst** bare når tekstmeldinger kan sendes |
-| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url }` -- menighetens webhook-URL for innkommende meldinger (STOP), som limes inn hos leverandøren |
-| POST | `/inbound/:churchId/:token` | Public | — | Webhook for innkommende meldinger fra leverandøren. `token` er en HMAC av menighets-id-en (`401` når den ikke stemmer). Et svar som er nøyaktig et stoppord (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) markerer alle personer med det mobilnummeret som `smsOptedOut` og slår av deres `allowSms`, og returnerer `{ optedOut: <count> }`. Et svar på `START` eller `UNSTOP` fjerner `smsOptedOut` for disse personene og returnerer `{ optedIn: <count> }`; det slår ikke `allowSms` tilbake på. Andre svar returnerer `{ optedOut: 0 }` |
+| GET | `/status` | JWT | — | `{ enabled, channel }` -- om menigheten har en aktivert leverandør for tekstmeldinger, og om tekstmeldingene går ut som `sms` eller `whatsapp`. Alle innloggede brukere i menigheten; brukes til å vise alternativene **Tekst** bare når tekstmeldinger kan sendes |
+| GET | `/inboundUrl` | JWT | `texting.send` or `settings.edit` | `{ url, verifyToken }` -- menighetens webhook-URL for innkommende meldinger (STOP), som limes inn hos leverandøren, og verifiseringstokenet Meta ber om med WhatsApp |
+| GET | `/inbound/:churchId/:token` | Public | — | Metas webhook-sjekk for WhatsApp. Returnerer `hub.challenge` som ren tekst når tokenet i stien og `hub.verify_token` begge stemmer med menigheten, ellers `403` |
+| POST | `/inbound/:churchId/:token` | Public | — | Webhook for innkommende meldinger fra leverandøren. `token` er en HMAC av menighets-id-en (`401` når den ikke stemmer). Et svar som er nøyaktig et stoppord (`STOP`, `STOPALL`, `UNSUBSCRIBE`, `CANCEL`, `END`, `QUIT`, `OPTOUT`, `REVOKE`) markerer alle personer med det mobilnummeret som `smsOptedOut` og slår av deres `allowSms`, og returnerer `{ optedOut: <count> }`. Et svar på `START` eller `UNSTOP` fjerner `smsOptedOut` for disse personene og returnerer `{ optedIn: <count> }`; det slår ikke `allowSms` tilbake på. Andre svar returnerer `{ optedOut: 0 }`. En WhatsApp-webhook (`object: "whatsapp_business_account"`) kan inneholde flere svar og leveringsfeil samtidig og returnerer `{ optedOut, optedIn, failed }` |
+| GET | `/whatsapp/number` | JWT | `texting.send` | Menighetens WhatsApp-nummer slik Meta rapporterer det: `{ displayNumber, verifiedName, status }`, der `status` er `CONNECTED` når det er registrert. `{ error: "number_unavailable" }` når Meta ikke kan nås. `400` når menighetens leverandør ikke er WhatsApp |
+| POST | `/whatsapp/number/register` | JWT | `texting.send` | Registrer nummeret hos Meta slik at det kan sende. Body: `{ pin }` (6 siffer; lagres ikke). Returnerer `{ success: true }`, eller `400` med Metas melding. Ikke prøv på nytt automatisk: Meta tillater 10 forsøk på 72 timer |
+| GET | `/whatsapp/templates` | JWT | `texting.send` | Menighetens WhatsApp-maler: `{ templates, starters, languages }`. `starters` er de generelle malene B1 kan sende inn. Når Meta ikke kan nås, er `templates` tom og `error` er `templates_unavailable`. `400` når menighetens leverandør ikke er WhatsApp |
+| POST | `/whatsapp/templates` | JWT | `texting.send` | Send en generell mal til Meta for godkjenning, og abonner appen på kontoens webhooks. Body: `{ starter, language }`, der `starter` er `notice` eller `announcement` og `language` er `en`, `fr`, `pt_PT` eller `sw`. Returnerer `{ status }`, pluss `webhookError` når malen ble godkjent men abonnementet mislyktes. `400` med Metas melding når malen avvises |
 | GET | `/credits` | JWT | — | Status for tekstmeldingskreditter for menigheten. Ingen aktivert leverandør: `{ configured: false, supported: false }`. En leverandør annen enn MinistryStuff: `{ configured: true, supported: false }`. MinistryStuff: `{ configured: true, supported: true }` pluss kreditfeltene den tjenesten rapporterer, eller `hasCredits: false, error: "unavailable"` når saldoen ikke kan hentes. Skrivebeskyttet; ingen kreditter brukes |
 | GET | `/preview/:groupId` | JWT | `texting.send` | Forhåndsviser mottakere for en gruppetekst (antall berettigede, avmeldte og uten telefon) |
 | POST | `/preview` | JWT | `texting.send` | Forhåndsviser mottakere for en tekst til bestemte personer. Body: `{ personIds }`. Returnerer bare antall: `{ totalMembers, eligibleCount, optedOutCount, noPhoneCount }`. Personer som deler et mobilnummer teller én gang i `eligibleCount`. Ingenting sendes |

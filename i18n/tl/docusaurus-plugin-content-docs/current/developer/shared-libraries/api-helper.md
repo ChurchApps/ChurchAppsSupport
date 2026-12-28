@@ -1,13 +1,13 @@
 ---
 title: "ApiHelper"
-description: "Sanggunian sa @churchapps/apihelper package na ginagamit ng lahat ng ChurchApps Express API sa Packages workspace, na sumasaklaw sa lokal na build, pagsubok gamit ang Yarn portal, at changeset publishing."
+description: "Sanggunian sa @churchapps/apihelper package na ginagamit ng mga ChurchApps Express API sa Packages workspace, na sumasaklaw sa lokal na build, pagsubok gamit ang Yarn portal, at changeset publishing."
 ---
 
 # ApiHelper
 
 <div class="article-intro">
 
-Ang package na `@churchapps/apihelper` ay nagbibigay ng mga utility sa panig ng server para sa lahat ng ChurchApps Express.js API. Kasama rito ang base controller class, JWT authentication, mga database utility, at mga integrasyon sa AWS na kailangan ng bawat API project.
+Ang package na `@churchapps/apihelper` ay nagbibigay ng mga utility sa panig ng server para sa mga ChurchApps Express.js API. Kasama rito ang base controller class, JWT authentication, mga database utility, at mga integrasyon sa AWS.
 
 </div>
 
@@ -24,11 +24,12 @@ Ang package na `@churchapps/apihelper` ay nagbibigay ng mga utility sa panig ng 
 
 - **CustomBaseController** -- base class para sa mga API controller, nakabatay sa `inversify-express-utils`
 - **Auth** -- JWT authentication sa pamamagitan ng `CustomAuthProvider`, `AuthenticatedUser`, at `Principal`
-- **Mga database utility** -- `DB.query` / `DB.queryOne` at ang klaseng `Pool` para sa pamamahala ng koneksyon sa MySQL, pati na ang `MySqlHelper` at `DBCreator` para sa setup ng schema. Gumagamit na ng SQLite ang Api at LessonsApi para sa kanilang datos, kaya hindi na nila ginagamit ang mga ito
+- **Mga database utility** -- `DB.query` / `DB.queryOne` at ang klaseng `Pool` para sa pamamahala ng koneksyon sa MySQL, pati na ang `MySqlHelper` at `DBCreator` para sa setup ng schema. Gumagamit ng SQLite ang Api para sa datos nito at hindi ito ginagamit. Simula 2.0.0, opsyonal na peer dependency ang `mysql2`: ang app na gumagamit ng `Pool`, `DB`, o `DBCreator` ay dapat idagdag ang `mysql2` sa sarili nitong dependencies, kung hindi ay magkakaroon ng error ang `Pool.initPool()` na nagsasabi nito
 - **Mga integrasyon sa AWS** -- `AwsHelper` para sa S3 file storage at pagbasa ng SSM Parameter Store
 - **Email** -- `EmailHelper` na sumusuporta sa SES at SMTP transport
 - **Pag-load ng config** -- binabasa ng `EnvironmentBase` ang mga connection string at secret mula sa mga environment variable o Parameter Store
-- **Iba pa** -- `EncryptionHelper`, `FileStorageHelper`, `LoggingHelper`, `BasePermissions`, `SlugHelper`
+- **Logging** -- Nagsusulat ang `LoggingHelper` ng isang linya ng JSON bawat mensahe sa stdout. Sa Lambda, napupunta ang mga linya sa sariling CloudWatch log group ng function; bago ang 2.0.0, napupunta ang mga ito sa hiwalay na `<appName>_<appEnv>` group
+- **Iba pa** -- `EncryptionHelper`, `FileStorageHelper`, `BasePermissions`, `SlugHelper`
 
 ## Setup para sa Lokal na Development
 
@@ -61,7 +62,7 @@ Para subukan ang mga pagbabago sa loob ng isang API na gumagamit nito, gumamit n
 Dumadaan ang mga release sa changesets: patakbuhin ang `yarn changeset` sa root ng workspace para sa bawat pagbabago, at pagkatapos ay `yarn publish-all` kapag handa na ang release. Tingnan ang [Shared Libraries Overview](./index.md#releasing-with-changesets) para sa buong flow.
 
 :::info
-Dependency ang package na ito ng bawat ChurchApps API -- ng core Api, AskApi, at LessonsApi. Kapag gumagawa ng pagbabago, subukan ito laban sa isang API nang lokal bago i-publish.
+Ang core Api at AskApi ay nakadepende sa package na ito (nasa mas lumang 0.x version pa ang AskApi). Hindi na ito ginagamit ng LessonsApi at nagpapanatili ito ng sarili nitong maliliit na helper sa `src/shared/` at `src/http/`. Kapag gumagawa ng pagbabago, subukan ito laban sa core Api nang lokal bago i-publish.
 :::
 
 ## Mga Kaugnay na Artikulo

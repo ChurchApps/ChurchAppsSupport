@@ -32,7 +32,7 @@ Registrar doações no B1 Admin é feito pelo sistema de Lotes. Você cria um lo
 ## Lançando Doações Individuais {#entering-individual-donations}
 
 1. Na página de detalhes do lote, o painel de lançamento de doações aparece ao lado da lista de doações. Em **Selecione a pessoa ou anônimo**, digite o nome do doador no campo de busca para encontrá-lo, ou clique em **Anônimo**. (Clicar em **Adicionar Doação** no topo da página leva a este painel.)
-2. Depois de selecionar uma pessoa, o formulário de lançamento mostra os campos **Data** (começando na data do lote), **Forma** (Cheque, Dinheiro, Cartão ou Em bens), **Fundo** (exibido quando a sua igreja tem mais de um fundo), **Memorando (aparece no recibo)**, **Observações (interno)**, **Valor** e **Nº do cheque** (ou **Últimos 4 dígitos** para doações com cartão, ou **Item** para descrever uma doação em bens; as doações em dinheiro não têm campo de detalhe). Clique em **Alterar**, ao lado do nome do doador, para escolher outra pessoa.
+2. Depois de selecionar uma pessoa, o formulário de lançamento mostra os campos **Data** (começando na data do lote), **Forma** (Cheque, Dinheiro, Cartão, Mobile Money ou Em bens), **Fundo** (exibido quando a sua igreja tem mais de um fundo), **Memorando (aparece no recibo)**, **Observações (interno)**, **Valor** e **Nº do cheque** (ou **Últimos 4 dígitos** para doações com cartão, ou **Item** para descrever uma doação em bens; as doações em dinheiro não têm campo de detalhe). Clique em **Alterar**, ao lado do nome do doador, para escolher outra pessoa.
 3. Preencha os dados e clique em **Adicionar Doação** (ou pressione Enter). Se o valor estiver vazio ou for zero, o formulário pedirá um valor maior que zero em vez de salvar. A única exceção é uma [oferta em espécie](#in-kind-gifts), que pode ser salva sem valor.
 4. A doação é incluída na lista de doações, e o formulário é limpo para que você lance a próxima. A data, a forma, o fundo, o memorando e as observações permanecem como você definiu, de modo que uma pilha de cheques semelhantes exige apenas o doador, o valor e o número do cheque.
 
@@ -77,7 +77,7 @@ Se as suas doações já estiverem em uma planilha -- por exemplo, uma exportaç
    - **Valor** (obrigatório; `Total` também funciona) -- Símbolos de moeda e vírgulas são ignorados, então `$1,250.00` é aceito. O valor precisa ser maior que zero, inclusive para ofertas em espécie.
    - **Date** -- Use um formato como `2026-10-25` ou `10/25/2026`. Se estiver em branco, é usada a data do lote.
    - **Fund** -- O nome do fundo, comparado sem diferenciar maiúsculas de minúsculas. Se estiver em branco, é usado o seu primeiro fundo.
-   - **Method** -- **Check**, **Cash**, **Card** ou **In-Kind**. Se estiver em branco, é usado **Check**.
+   - **Method** -- **Check**, **Cash**, **Card**, **Mobile Money** ou **In-Kind**. Se estiver em branco, é usado **Check**.
    - **Check Number** -- O número do cheque (ou outro detalhe do pagamento).
    - **Notes**
    - **Email**, **Name**, ou **First Name** e **Last Name** -- Usados para associar o doador a alguém do seu banco de dados. Um nome escrito como "Smith, John" é lido como "John Smith".
@@ -96,7 +96,7 @@ Depois de importar, use **Editar** em qualquer doação anônima para escolher a
 Para registrar uma única contribuição sem abrir um lote, abra o registro do doador em **Pessoas** e clique em **Registrar doação** (no resumo de doações ou na visão de doações da pessoa).
 
 1. Defina a **Data** e o **Valor**. (Uma [oferta em espécie](#in-kind-gifts) pode ser salva sem valor.)
-2. Escolha o **Fundo** e a **Forma** (Cheque, Dinheiro, Cartão ou Em bens) e informe o **Nº do cheque**, os **Últimos 4 dígitos** ou o **Item** (para doações em bens), se necessário.
+2. Escolha o **Fundo** e a **Forma** (Cheque, Dinheiro, Cartão, Mobile Money ou Em bens) e informe o **Nº do cheque**, os **Últimos 4 dígitos** ou o **Item** (para doações em bens), se necessário.
 3. Opcionalmente, adicione **Observações** e clique em **Salvar**.
 
 A contribuição é salva no lote dessa data. Se ainda não existir um lote para a data, um será criado automaticamente, com a data como nome.
@@ -115,7 +115,7 @@ Dividir doações entre fundos é comum quando um doador emite um único cheque 
 
 ## Editando ou Removendo Doações {#editing-or-removing-donations}
 
-Para editar uma doação, clique no botão **Editar** na linha dela no lote. Você pode alterar a data, o valor, o fundo, a forma de pagamento (Cheque, Dinheiro, Cartão ou Em bens) ou qualquer outro detalhe, incluindo o **Memorando** e as **Observações**. Para uma doação em bens, o editor rotula o campo de detalhe como **Item**, para que você descreva o que foi doado. Clique em **Salvar** quando terminar.
+Para editar uma doação, clique no botão **Editar** na linha dela no lote. Você pode alterar a data, o valor, o fundo, a forma de pagamento (Cheque, Dinheiro, Cartão, Mobile Money ou Em bens) ou qualquer outro detalhe, incluindo o **Memorando** e as **Observações**. Para uma doação em bens, o editor rotula o campo de detalhe como **Item**, para que você descreva o que foi doado. Clique em **Salvar** quando terminar.
 
 :::tip
 A linha abaixo do nome do lote, no topo da página, é atualizada automaticamente para mostrar a data do lote, a quantidade de contribuições e o valor somado conforme você adiciona ou edita lançamentos. Use-a para conferir com o seu comprovante de depósito.
@@ -156,6 +156,8 @@ O botão **Estornar** sempre devolve tudo o que restou da oferta -- não há com
 O botão **Estornar** só aparece para quem tem a permissão **Editar Doações**, e somente para doações pagas online (que têm uma transação no gateway) e que ainda estejam com a situação **Concluída**. As doações lançadas manualmente (dinheiro, cheque) não têm uma transação no gateway para estornar -- edite ou exclua essas doações.
 :::
 
+Reembolsos de dinheiro móvel pela **PawaPay** podem levar mais tempo do que um reembolso de cartão. Se o dinheiro ainda estiver a caminho, o B1 informa isso e a oferta muda para **Reembolsado** assim que a PawaPay confirmar.
+
 ### Estornos feitos no painel do seu provedor {#refunds-in-provider-dashboard}
 
 Quando você estorna uma oferta no painel do **Stripe**, **PayPal** ou **Paystack**, o B1 atualiza a oferta para você:
@@ -167,6 +169,8 @@ Quando você estorna uma oferta no painel do **Stripe**, **PayPal** ou **Paystac
 **PayPal:** se sua igreja conectou o PayPal antes de dezembro de 2026, abra suas [configurações de ofertas](online-giving-setup.md) e clique em **Salvar** uma vez para que o PayPal comece a informar o B1 sobre os estornos.
 
 **Kingdom Funding:** o B1 só é informado quando um pagamento é anulado antes de ser liquidado, e somente se o evento `transaction.void.success` estiver ativado no seu painel de comerciante. Registre manualmente um estorno feito após a liquidação, editando a oferta.
+
+**PawaPay:** o B1 só conhece os reembolsos que você inicia no B1 Admin. Se você reembolsar uma oferta no painel da PawaPay, edite a oferta no B1 manualmente.
 :::
 
 ## Imprimindo um Recibo de Uma Contribuição {#printing-a-receipt-for-one-gift}

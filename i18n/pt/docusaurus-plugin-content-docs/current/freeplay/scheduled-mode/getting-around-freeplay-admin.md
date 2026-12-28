@@ -62,6 +62,10 @@ Pressione **Esc** para fechar a paleta. Se nada corresponder ao que você digito
 
 Clique no seu nome ou avatar no canto superior direito para abrir o menu do usuário. Além de trocar de igreja e sair, ele tem uma alternância de **Tema** com **Claro** e **Escuro**. O FreePlay Admin começa no modo que o seu dispositivo prefere e lembra sua escolha naquele navegador.
 
+## Idioma {#language}
+
+O FreePlay Admin aparece no idioma preferido do seu navegador, com datas e horários escritos de acordo com ele. Oferece [os mesmos idiomas do aplicativo para TV](../getting-started/index.md#language), além do romeno, e mostra inglês para qualquer outro. Para alterá-lo, mude o idioma preferido nas configurações do seu navegador e recarregue a página. Os nomes de telas, playlists e calendários permanecem como você os digitou.
+
 ## A Lista de Primeiros Passos
 
 Enquanto cada etapa não estiver concluída, a página **Telas** mostra uma lista **Primeiros passos** com quatro etapas e um link para cada uma: **Conectar um provedor**, **Montar uma playlist**, **Colocar no calendário** e **Parear uma tela**. As etapas concluídas mostram um sinal de marcado. Clique em **Ocultar** para dispensar a lista de vez neste navegador. Veja [Modo Programado](./index.md#getting-started) para saber o que cada etapa envolve.

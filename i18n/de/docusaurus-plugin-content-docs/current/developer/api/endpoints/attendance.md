@@ -137,7 +137,7 @@ Ein B1Checkin-Tablet, das als verwaltete Station registriert ist, authentifizier
 | Methode | Pfad | Authentifizierung | Berechtigung | Beschreibung |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | Alle Besuche auflisten. Mit `?personId=` filtern |
-| GET | `/:id` | JWT | Attendance.View | Einen Besuch anhand der ID abrufen |
+| GET | `/:id` | JWT | Attendance.View | Einen Besuch anhand der ID abrufen. `404`, wenn er nicht existiert |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Check-in-Daten für Personen bei einem Gottesdienst laden. Gibt Besuche mit Besuchssitzungen vom zuletzt erfassten Datum zurück |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Aktuelle Besuche (siehe [unten](#current-visits)), die noch nicht ausgecheckt sind, für eine durch Kommas getrennte Liste von Personen-IDs. Jeder Besuch enthält seine `visitSessions`, jeweils mit ihrer `session`. `400`, wenn `peopleIds` leer ist |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Aktuelle Besuche (siehe [unten](#current-visits)), die noch nicht ausgecheckt sind und den Sicherheitscode `code` tragen (Groß-/Kleinschreibung wird nicht beachtet), mit `visitSessions` und deren `session`. Wird beim Check-out verwendet, um alle zu finden, die unter einem Code eingecheckt wurden |

@@ -137,7 +137,7 @@ Une tablette B1Checkin enregistrée comme poste géré s'authentifie avec une cl
 | Méthode | Chemin | Authentification | Autorisation | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | Lister toutes les visites. Filtrer avec `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Obtenir une visite par son ID |
+| GET | `/:id` | JWT | Attendance.View | Obtenir une visite par son ID. `404` lorsqu'elle n'existe pas |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Charger les données d'enregistrement de personnes à un service. Renvoie les visites avec leurs sessions de visite, à partir de la dernière date enregistrée |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Visites en cours (voir [ci-dessous](#current-visits)) qui n'ont pas été enregistrées à la sortie, pour une liste d'ID de personnes séparés par des virgules. Chaque visite comprend ses `visitSessions`, chacune avec sa `session`. `400` lorsque `peopleIds` est vide |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Visites en cours (voir [ci-dessous](#current-visits)) qui n'ont pas été enregistrées à la sortie et portent le code de sécurité `code` (insensible à la casse), avec leurs `visitSessions` et leur `session`. Utilisé à la sortie pour retrouver toutes les personnes enregistrées sous un même code |

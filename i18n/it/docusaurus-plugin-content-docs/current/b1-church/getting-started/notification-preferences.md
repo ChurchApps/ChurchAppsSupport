@@ -24,7 +24,7 @@ In cima alla schermata trovi le impostazioni che valgono per tutto:
 - **Consegna**
   - **Notifiche push** -- Attiva o disattiva le notifiche push per il tuo account ("Consenti avvisi push su questo account"). Per configurare le push sul dispositivo che stai usando, attivale dalla tua posta in arrivo -- vedi [Notifiche push su questo dispositivo](#push-notifications-on-this-device).
   - **Notifiche push al giorno** -- Limita quanti avvisi push riceve il tuo account in un giorno: **Nessun limite**, **3**, **5**, **10** o **20**.
-  - **Messaggi di testo** -- Compare solo se la tua chiesa ha attivato gli SMS. Attivalo per ricevere promemoria per i servizi e gli eventi via SMS sul numero di cellulare presente nel tuo profilo. È disattivato finché non lo attivi. Il personale della chiesa può anche attivarlo o disattivarlo per te dalla tua scheda in B1 Admin.
+  - **Messaggi di testo** -- Compare solo se la tua chiesa ha attivato gli SMS. Attivalo per ricevere promemoria per i servizi e gli eventi via SMS sul numero di cellulare presente nel tuo profilo. È disattivato finché non lo attivi. Il personale della chiesa può anche attivarlo o disattivarlo per te dalla tua scheda in B1 Admin. Se la tua chiesa usa WhatsApp invece degli SMS, questo si chiama **Messaggi WhatsApp**, e l'opzione **Testo** qui sotto si chiama **WhatsApp**.
   - **Silenzia tutte le notifiche** -- Silenzia temporaneamente tutti i canali finché non lo disattivi di nuovo.
 - **Email** -- Scegli una **Frequenza email**:
   - **Per notifica** -- Invia un'email man mano che succedono le cose.

@@ -62,19 +62,19 @@ ChurchApps soutient la conformité au RGPD pour les églises ayant des membres a
 
 ChurchApps fournit des outils pour aider les églises à répondre aux demandes des personnes concernées :
 
-- **Droit d'accès (article 15)** — Les membres peuvent demander une copie de leurs données personnelles en contactant leur église. Les administrateurs peuvent exporter les données de toute personne avec **Exporter les données** sur la fiche de la personne, ou depuis la section **Gestion des données** du formulaire de modification de la personne, dans B1.church Admin.
-- **Droit à l'effacement (article 17)** — Les membres peuvent demander eux-mêmes la suppression de leur compte depuis leur page de profil (voir [Examiner les demandes de suppression de compte](../profile/account-deletion.md)), ou en contactant directement leur église. Les administrateurs peuvent aussi anonymiser les données d'une personne dans tous les modules depuis la section **Gestion des données** de la page de détails de la personne. L'anonymisation remplace les informations personnelles par des valeurs génériques tout en conservant les données agrégées (totaux de dons, nombres de présences) nécessaires à la gestion financière de l'église.
+- **Droit d'accès (article 15)** — Les membres peuvent demander une copie de leurs données personnelles en contactant leur église. Les **Domain Admins** peuvent exporter les données de toute personne avec **Exporter les données** sur la fiche de la personne, ou depuis la section **Gestion des données** du formulaire de modification de la personne, dans B1.church Admin.
+- **Droit à l'effacement (article 17)** — Les membres peuvent demander eux-mêmes la suppression de leur compte depuis leur page de profil (voir [Examiner les demandes de suppression de compte](../profile/account-deletion.md)), ou en contactant directement leur église. Les **Domain Admins** peuvent aussi anonymiser les données d'une personne dans tous les modules depuis la section **Gestion des données** de la page de détails de la personne. L'anonymisation remplace les informations personnelles par des valeurs génériques tout en conservant les données agrégées (totaux de dons, nombres de présences) nécessaires à la gestion financière de l'église.
 - **Droit à la limitation du traitement (article 18)** — Les membres peuvent demander la limitation du traitement en contactant leur église, notamment pour se désabonner des communications.
-- **Droit à la portabilité des données (article 20)** — Les administrateurs peuvent exporter les données personnelles dans un format JSON structuré et lisible par machine, pour le compte des membres qui en font la demande.
+- **Droit à la portabilité des données (article 20)** — Les **Domain Admins** peuvent exporter les données personnelles dans un format JSON structuré et lisible par machine, pour le compte des membres qui en font la demande.
 
 ### Utiliser les outils de gestion des données {#using-the-data-management-tools}
 
-Pour accéder aux outils de données RGPD pour une personne :
+Seuls les **Domain Admins** peuvent utiliser ces outils. Pour accéder aux outils de données RGPD pour une personne :
 
 1. Allez dans **Personnes** dans B1 Admin et ouvrez la fiche de la personne.
 2. Cliquez sur **Modifier** pour passer en mode modification.
 3. Faites défiler jusqu'à la section **Gestion des données** (repliée par défaut) et cliquez pour la développer.
-4. Utilisez **Exporter les données** pour télécharger un fichier JSON de toutes les données stockées pour cette personne. (Le même lien **Exporter les données** figure aussi parmi les actions sous le nom de la personne, sans ouvrir le formulaire de modification.)
+4. Utilisez **Exporter les données** pour télécharger un fichier JSON de toutes les données stockées pour cette personne. Les messages privés ne sont pas inclus. (Le même lien **Exporter les données** figure aussi parmi les actions sous le nom de la personne, sans ouvrir le formulaire de modification.)
 5. Utilisez **Anonymiser** pour remplacer les informations personnelles par des valeurs génériques. Il vous sera demandé de saisir `ANONYMIZE` pour confirmer — cette action est irréversible.
 
 :::warning

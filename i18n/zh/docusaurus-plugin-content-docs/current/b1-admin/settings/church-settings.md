@@ -113,7 +113,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
 
 ## 短信 {#texting}
 
-连接短信服务商后，你就可以从 B1 Admin 向个人或整个小组发送短信。短信通过你在服务商处的自有账户发出，因此适用其定价和限额。
+连接短信服务商后，你就可以从 B1 Admin 向个人或整个小组发送短信或 WhatsApp 消息。短信通过你在服务商处的自有账户发出，因此适用其定价和限额。
 
 1. 在设置页面上，点击左侧列表中的 **Texting**（短信），然后点击 **Texting** 部分中的 **Edit**。
 2. 选择 **Provider**（服务商）：
@@ -121,6 +121,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
    - **Text In Church** -- 输入 **API Key**。请先向 Text In Church 支持团队申请开发者 API 访问权限，然后在你的账户设置 > Developer API 部分创建密钥。
    - **Nalo Solutions**（加纳）-- 将你的 Nalo Solutions 账户中的授权密钥作为 **API Key** 输入，并输入 Nalo 为你批准的 **Sender ID**（发送者 ID）（最多 11 个字符）。
    - **Twilio** -- 使用你教会自己的 Twilio 账户；Twilio 会直接向你收费。从 [Twilio Console](https://console.twilio.com) 复制 **Account SID** 和 **Auth Token**，并输入 **From Number**（发送号码）-- 一个已注册 A2P 10DLC 的 Twilio 电话号码，格式如 `+15551234567`（也可以在此填写 Twilio Messaging Service SID）。保存后，请将下方的入站 Webhook 网址粘贴到 Twilio 中该号码的 **A message comes in**（收到消息时）Webhook 中，以便 B1 也能记录 STOP 回复。
+   - **WhatsApp** -- 使用您教会自己的 WhatsApp 号码；由 Meta 直接向您收费。输入 **Access Token**、**WhatsApp Business Account ID** 和 **Phone Number ID**。消息需要使用 Meta 已批准的模板，因此请从一开始就遵循 [WhatsApp 短信](./whatsapp.md)。
 3. 点击 **Save**。
 
 若要停止发送短信，请将 **Provider** 设为 **None**（无）并保存。这会移除已保存的服务商。
@@ -135,7 +136,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
 这与 **Hide me from the member directory**（在会员名录中隐藏我）使用的是同一退订设置，因此回复 STOP 的人在其资料中也会显示为 **Hidden from directory**（已从名录中隐藏）。该字段仅在已保存的服务商被选中时才会显示 -- 如果你将下拉菜单切换为其他服务商，请先保存，才能再次看到该网址。
 :::
 
-连接服务商后，具有发送短信权限的工作人员会在小组页面（**Text this group**（给此小组发短信））以及拥有手机号码的个人页面（**Send text message**（发送短信））上看到 **Text**（短信）按钮。输入消息并点击 **Send**（发送）。对话框会统计字符数和短信段数。对于小组，它会在你发送前显示将收到短信的成员人数：
+连接服务商后，具有发送短信权限的工作人员会在小组页面（**Text this group**（给此小组发短信））以及拥有手机号码的个人页面（**Send text message**（发送短信））上看到 **Text**（短信）按钮。输入消息并点击 **Send**（发送）。对话框会统计字符数和短信段数。（使用 WhatsApp 时，您还可以[选择已获批准的模板](./whatsapp.md#sending-messages)。）对于小组，它会在你发送前显示将收到短信的成员人数：
 
 - 档案中没有手机号码的成员会被跳过。
 - 选择了 **Hide me from the member directory** 的成员会被计为已退订，并被跳过。
@@ -148,7 +149,7 @@ B1 将此时区用于全教会范围的时间，例如活动提醒以及你的 [
 若要复用某条消息，请将其保存为[短信模板](./email-templates.md#text-templates)（即类别为 **Text** 的电子邮件模板），然后在短信窗口顶部的 **Load Template (optional)**（加载模板（可选））中选择它。
 
 :::info
-1,600 个字符的限制适用于你输入时的消息内容。填入占位符后，任何超过 1,600 个字符的文本都会在该长度处被截断。
+1,600 个字符的限制（WhatsApp 为 900 个字符）适用于你输入时的消息内容。填入占位符后，任何超过 1,600 个字符的文本都会在该长度处被截断。
 :::
 
 短信也可以通过[工作流](../serving/workflows.md#sending-a-text)步骤中的 **Send Text**（发送短信）操作自动发出，该操作使用相同的服务商和占位符。

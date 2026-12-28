@@ -1,13 +1,13 @@
 ---
 title: "헌금 아키텍처"
-description: "ChurchApps 헌금 개발자 가이드: B1 Admin과 B1.church가 Stripe, PayPal, Kingdom Funding, Paystack 게이트웨이를 통해 헌금을 처리하는 방식을 설명합니다."
+description: "ChurchApps 헌금 개발자 가이드: B1 Admin과 B1.church가 Stripe, PayPal, Kingdom Funding, Paystack, 또는 PawaPay 게이트웨이를 통해 헌금을 처리하는 방식을 설명합니다."
 ---
 
 # 헌금 아키텍처
 
 <div class="article-intro">
 
-ChurchApps는 게이트웨이 연동 모델로 헌금을 처리합니다. 교회가 자체 Stripe(또는 PayPal, Kingdom Funding, Paystack) 계정을 보유하며, B1은 플랫폼 결제 처리자로서 자금의 흐름에 개입하지 않습니다. 카드 정보는 브라우저에서 토큰화되며 ChurchApps 서버에 전달되지 않습니다. 이 페이지는 전체 스택을 설명합니다. `@churchapps/apphelper`의 클라이언트 측 결제 제공자 레지스트리, GivingApi 게이트웨이 추상화, 헌금 데이터 모델, 그리고 게이트웨이 웹훅이 데이터베이스에 어떻게 다시 반영되어 대조되는지를 다룹니다.
+ChurchApps는 게이트웨이 연동 모델로 헌금을 처리합니다. 교회가 자체 Stripe(또는 PayPal, Kingdom Funding, Paystack, 또는 PawaPay) 계정을 보유하며, B1은 플랫폼 결제 처리자로서 자금의 흐름에 개입하지 않습니다. 카드 정보는 브라우저에서 토큰화되며 ChurchApps 서버에 전달되지 않습니다. 이 페이지는 전체 스택을 설명합니다. `@churchapps/apphelper`의 클라이언트 측 결제 제공자 레지스트리, GivingApi 게이트웨이 추상화, 헌금 데이터 모델, 그리고 게이트웨이 웹훅이 데이터베이스에 어떻게 다시 반영되어 대조되는지를 다룹니다.
 
 </div>
 
@@ -47,12 +47,12 @@ ChurchApps는 게이트웨이 연동 모델로 헌금을 처리합니다. 교회
 
 ## 클라이언트 측: 결제 제공자 레지스트리 (`@churchapps/apphelper`)
 
-레지스트리는 `Packages/apphelper/src/donations/providers/`에 있으며, 각 제공자의 위젯과 도우미는 자체 하위 폴더(`providers/stripe/`, `providers/paypal/`, `providers/kingdomfunding/`, `providers/paystack/`)에 있습니다. `providers/` 바깥의 어떤 코드도 제공자 이름으로 분기하지 않습니다. `PaymentProvider`(`providers/types.ts` 참고)는 호스트 앱이 게이트웨이 하나에 필요한 모든 것을 묶은 것입니다. 관리자 레이블, 지원 통화, 수수료 필드, 기본 수수료율, 대시보드/가입 URL을 담은 `descriptor`, 기능 플래그 집합(저장된 카드, ACH, 정기 결제, 인라인 새 카드 입력, 토큰화 시 암묵적 저장), 교인 입력용 React 위젯(`MemberWrapper`/`MemberEntry`), 손님 헌금(`GuestForm`), 저장된 결제 수단 편집(`MethodEditForm`), 양식 질문 결제(`FormPayment`), 그리고 `buildChargeRequest(ctx, token)`입니다. `buildChargeRequest`는 제공자마다 결제 요청 본문의 모양이 다르게 되는 유일한 지점입니다. 각 제공자의 `MemberWrapper`는 게이트웨이 레코드의 공개 키로 자체 SDK를 불러오므로, 호스트 앱은 게이트웨이 SDK를 직접 가져오지 않습니다(B1App과 B1Admin에는 `@stripe/*` 의존성이 없습니다). `pickDefaultGateway(gateways, capability?)`는 어떤 화면이 교회의 게이트웨이 중 무엇을 사용할지 한곳에서 정합니다.
+레지스트리는 `Packages/apphelper/src/donations/providers/`에 있으며, 각 제공자의 위젯과 도우미는 자체 하위 폴더(`providers/stripe/`, `providers/paypal/`, `providers/kingdomfunding/`, `providers/paystack/`, `providers/pawapay/`)에 있습니다. `providers/` 바깥의 어떤 코드도 제공자 이름으로 분기하지 않습니다. `PaymentProvider`(`providers/types.ts` 참고)는 호스트 앱이 게이트웨이 하나에 필요한 모든 것을 묶은 것입니다. 관리자 레이블, 지원 통화, 수수료 필드, 기본 수수료율, 대시보드/가입 URL을 담은 `descriptor`, `capabilities` 플래그 집합(저장된 카드, ACH, 정기 결제, 인라인 새 카드 입력, 토큰화 시 암묵적 저장), 교인 입력용 React 위젯(`MemberWrapper`/`MemberEntry`), 손님 헌금(`GuestForm`), 저장된 결제 수단 편집(`MethodEditForm`), 양식 질문 결제(`FormPayment`), 그리고 `buildChargeRequest(ctx, token)`입니다. `buildChargeRequest`는 제공자마다 결제 요청 본문의 모양이 달라지는 유일한 지점입니다. 각 제공자의 `MemberWrapper`는 게이트웨이 레코드의 공개 키로 자체 SDK를 불러오므로, 호스트 앱은 게이트웨이 SDK를 직접 가져오지 않습니다(B1App과 B1Admin에는 `@stripe/*` 의존성이 없습니다). `pickDefaultGateway(gateways, capability?)`는 어떤 화면이 교회의 게이트웨이 중 무엇을 사용할지 한곳에서 정합니다.
 
 `providers/registry.ts`에는 기본 제공 제공자가 들어 있습니다. 이 제공자들은 모듈의 부수 효과로 등록되지 않고 **값으로 직접 참조**되므로, 번들러의 트리 셰이킹으로 등록이 빠질 수 없습니다.
 
 ```typescript
-for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider]) builtins.set(p.key, p);
+for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, PaystackProvider, PawaPayProvider]) builtins.set(p.key, p);
 ```
 
 | 함수 | 목적 |
@@ -62,7 +62,7 @@ for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, Paystac
 | `listPaymentProviders()` | 기본 제공 + 사용자 지정 제공자 열거. 관리자 게이트웨이 드롭다운을 만드는 데 사용 |
 | `hasPaymentProvider(name)` | 포함 여부 확인 |
 
-**기본 제공 클라이언트 제공자: Stripe, PayPal, Kingdom Funding, Paystack.** B1App과 B1Admin은 레지스트리를 *읽기만* 합니다(`getPaymentProvider`, `listPaymentProviders`). 어느 쪽도 `registerPaymentProvider`를 호출하지 않으며, 등록은 apphelper 안에 머무릅니다.
+**기본 제공 클라이언트 제공자: Stripe, PayPal, Kingdom Funding, Paystack, PawaPay.** B1App과 B1Admin은 레지스트리를 *읽기만* 합니다(`getPaymentProvider`, `listPaymentProviders`). 어느 쪽도 `registerPaymentProvider`를 호출하지 않으며, 등록은 apphelper 안에 머무릅니다.
 
 각 제공자는 토큰화 방식이 다르지만, 모두 카드를 B1 밖에 둡니다.
 
@@ -72,6 +72,7 @@ for (const p of [StripeProvider, KingdomFundingProvider, PayPalProvider, Paystac
 | Kingdom Funding | 게이트웨이 공개 키로 식별되는 호스팅 토큰화 양식 | 일회용 nonce |
 | PayPal | PayPal Hosted Fields(카드, 정기 결제)와 Venmo 결제를 포함한 PayPal Smart Buttons(일회성). 둘은 하나의 SDK 로드를 공유하며, 서버 주문은 `/donate/client-token` + `/donate/create-order`로 만들어짐 | 캡처된 주문 ID |
 | Paystack | Paystack Inline 팝업(`js.paystack.co/v2/inline.js`). 팝업 자체가 결제를 처리함(카드, 모바일 머니, 계좌 이체, USSD) | 결제 완료된 거래 참조. 저장된 수단은 Paystack `AUTH_…` 승인 코드 |
+| PawaPay | `MobileMoneyEntry`(네트워크 + 휴대폰 번호). `tokenize()`는 결제를 시작하고, 헌금자가 휴대폰에서 승인할 때까지 폴링한 뒤에만 완료됩니다 | PawaPay 입금 ID, 이미 결제됨(`type: "mobile"`) |
 
 Stripe의 `finalizeResult`는 헌금이 완료된 것으로 간주되기 전에 브라우저에서 3-D Secure / SCA를 실행합니다(`providers/stripe/stripe3DS.ts` → `stripe.confirmCardPayment`). 공유 양식은 그 내용을 알지 못한 채 `provider.finalizeResult(result)`만 호출합니다.
 
@@ -96,10 +97,20 @@ DonateController ─▶ GatewayService ─▶ GatewayFactory.getProvider(name) �
 | PayPal | 항상 사용 |
 | Kingdom Funding | 항상 사용 |
 | Paystack | 항상 사용(나이지리아, 가나, 남아프리카, 케냐, 코트디부아르 가맹점. 통화 NGN/GHS/ZAR/KES/XOF/USD) |
+| PawaPay | 항상 켜져 있음(모바일 머니; 통화는 ZMW/UGX/TZS/RWF/KES/GHS/NGN/MWK/MZN/XOF/XAF/CDF/ETB/LSL/SLE/USD이며, 교회의 PawaPay 계정에서 활성화된 통화로 제한됨) |
 | Square | `ENABLE_SQUARE` 환경 플래그로 선택 활성화 |
 | ePayMints | `ENABLE_EPAYMINTS` 환경 플래그로 선택 활성화 |
 
 Paystack은 GivingApi가 관여하기 전에 돈이 먼저 움직인다는 점에서 다른 제공자와 다릅니다. 팝업이 헌금자에게 결제하고, `processCharge`는 `GET /transaction/verify/:reference`이며, 결제된 금액과 통화가 기록할 헌금과 일치해야 합니다(이미 등록된 참조는 절대 두 번 기록되지 않습니다). 정기 헌금 일정의 첫 헌금은 `finalizeSubscription`에서 기록됩니다(verify → `POST /plan` → `start_date`를 한 주기 뒤로 설정한 `POST /subscription`). 웹훅은 비밀 키 자체로 서명되며(`x-paystack-signature`, 원본 본문에 대한 HMAC-SHA512), Paystack에는 웹훅 관리 API가 없으므로, 관리자 화면은 교회가 자체 대시보드에 붙여 넣을 URL을 보여 줍니다. 갱신 `charge.success` 이벤트에는 펀드 분할 정보가 없으므로, 제공자가 헌금자의 로컬 `subscriptions`/`subscriptionFunds` 행에서 이를 복원합니다. 카드 승인만 `reusable`이며, 모바일 머니 헌금은 일회성이므로 `createSubscription`이 이를 거부합니다. 데모 데이터는 Paystack 테스트 모드 GHS 게이트웨이를 가진 두 번째 교회(Accra Community Church, `CHU00000002`)를 시드하므로, Paystack Playwright 테스트 모음이 Grace의 Stripe 테스트 옆에서 실행됩니다.
+
+PawaPay는 팝업 없이 결제 전에도 돈을 받습니다:
+
+1. `GET /giving/donate/mobile-money/networks/:churchId`는 교회 계정에서 해당 통화에 대해 활성화된 네트워크를 한도, 소수점 자릿수, 승인 유형(PIN 입력, 일회용 코드 또는 리디렉션)과 함께 나열합니다.
+2. `POST /giving/donate/mobile-money/start`는 PawaPay에 돈을 요청하기 **전에** 헌금(자금, 사람, 메모, 목적)을 `eventLogs`에 `mobile:<depositId>`로 저장하므로, 헌금자가 페이지를 닫더라도 콜백이 자금 분배와 함께 헌금을 기록할 수 있습니다. 입금 ID는 브라우저가 고르므로, 재시도가 두 번째 결제를 시작할 수는 없습니다.
+3. `GET /giving/donate/mobile-money/status/:churchId/:id`는 `pending`, `complete` 또는 `failed`를 반환합니다. 승인이 첫 번째 통과 값보다 오래 걸릴 수 있으므로, 완료 시 새 captcha 통과 값을 반환합니다.
+4. 입금 ID와 함께 `POST /giving/donate/charge`는 PawaPay에서 결제를 조회하고, 금액, 통화, 목적을 확인하며, 콜백이 이미 기록하지 않았다면 헌금을 기록합니다.
+
+PawaPay 콜백의 본문은 힌트일 뿐입니다. `verifyWebhookSignature`는 교회 고유 토큰으로 결제를 조회하며, 메타데이터가 그 교회를 가리키지 않으면 무시합니다. 토큰은 게이트웨이를 저장할 때(`validateCredentials`) 확인되며, `gateways.environment`(`sandbox` 또는 라이브의 경우 그 밖의 값)가 PawaPay 호스트를 선택합니다. 로컬 테스트에서는 `PAWAPAY_API_URL`이 Api를 대역(스탠드인) 서버로 향하게 합니다. 정기 결제는 지원되지 않습니다.
 
 `ENABLE_CUSTOM_GATEWAY_PROVIDERS`가 설정되면 사용자 지정 제공자를 실행 중에 등록할 수 있으며, `AbstractExperimentalGatewayProvider`가 그 기본 클래스입니다. 제공자 이름은 대소문자를 구분하지 않고 일치합니다.
 
@@ -139,7 +150,7 @@ giving 스키마(`Api/src/modules/giving/db/DatabaseTypes.ts`, 모델은 `models
 
 ### 손님 / 익명 헌금
 
-공개 헌금 페이지(`B1App/src/app/[sdSlug]/(public)/[pageSlug]/components/DonatePage.tsx`)와 "지금 헌금하기" 패널은 `@churchapps/apphelper/website`의 `NonAuthDonationWrapper`를 렌더링합니다. 이 래퍼는 reCAPTCHA와 게이트웨이 Elements 컨텍스트를 제공자의 `GuestForm` 주변에 주입합니다. 손님은 로그인, 저장된 결제 수단, 이력이 없습니다. 흐름은 `GET /giving/funds/churchId/:id`와 `GET /giving/donate/gateways/:churchId`(공개 키만)를 가져오고, `POST /giving/donate/captcha-verify`로 방문자를 확인하고, 브라우저에서 토큰화한 뒤 `/giving/donate/charge`(또는 `/subscribe`)로 보냅니다. 확인 호출은 10분짜리 HMAC 서명 `captchaPass`(`Api/src/modules/giving/helpers/CaptchaPass.ts`)를 반환하며, 양식은 손님의 모든 금전 호출에 이것을 함께 보냅니다. `CAPTCHA_ENFORCE=true`이면 Api는 해당 교회에 대해 유효한 통과 값이 없는 손님의 `create-order`, `charge`, `subscribe`, `addcard`, `ach-setup-intent-anon` 호출을 거부합니다. 손님의 유료 행사 등록(`POST /content/registrations/register`)도 결제 직전에 같은 통과 값을 확인합니다([행사 등록](./registrations.md#payment-flow) 참고). 손님의 ACH는 익명 `POST /giving/paymentmethods/ach-setup-intent-anon`을 사용하며, 이는 즉시 확인(Financial Connections)만 허용합니다. 소액 입금 확인은 며칠 뒤에 끝나는데, 그때는 손님이 이미 페이지를 떠났으므로 헌금을 완료할 수 없기 때문입니다. 양식은 확인되지 않은 SetupIntent로 결제하기를 거부하고, 헌금자에게 카드 또는 로그인한 상태의 은행 설정을 사용하도록 안내합니다.
+공개 헌금 페이지(`B1App/src/app/[sdSlug]/(public)/[pageSlug]/components/DonatePage.tsx`)와 "지금 헌금하기" 패널은 `@churchapps/apphelper/website`의 `NonAuthDonationWrapper`를 렌더링합니다. 이 래퍼는 reCAPTCHA와 게이트웨이 Elements 컨텍스트를 제공자의 `GuestForm` 주변에 주입합니다. 손님은 로그인, 저장된 결제 수단, 이력이 없습니다. 서버에서는 `DonationRequestGuard.isGuest`도 어떤 교회에도 속하지 않는 로그인을 손님으로 취급합니다. 흐름은 `GET /giving/funds/churchId/:id`와 `GET /giving/donate/gateways/:churchId`(공개 키만)를 가져오고, `POST /giving/donate/captcha-verify`로 방문자를 확인하고, 브라우저에서 토큰화한 뒤 `/giving/donate/charge`(또는 `/subscribe`)로 보냅니다. 확인 호출은 10분짜리 HMAC 서명 `captchaPass`(`Api/src/modules/giving/helpers/CaptchaPass.ts`)를 반환하며, 양식은 손님의 모든 금전 호출에 이것을 함께 보냅니다. `CAPTCHA_ENFORCE=true`이면 Api는 해당 교회에 대해 유효한 통과 값이 없는 손님의 `create-order`, `charge`, `subscribe`, `addcard`, `ach-setup-intent-anon` 호출을 거부합니다. 손님의 유료 행사 등록(`POST /content/registrations/register`)도 결제 직전에 같은 통과 값을 확인합니다([행사 등록](./registrations.md#payment-flow) 참고). 손님의 ACH는 익명 `POST /giving/paymentmethods/ach-setup-intent-anon`을 사용하며, 이는 즉시 확인(Financial Connections)만 허용합니다. 소액 입금 확인은 며칠 뒤에 끝나는데, 그때는 손님이 이미 페이지를 떠났으므로 헌금을 완료할 수 없기 때문입니다. 양식은 확인되지 않은 SetupIntent로 결제하기를 거부하고, 헌금자에게 카드 또는 로그인한 상태의 은행 설정을 사용하도록 안내합니다.
 
 같은 결제 호출에 여러 손님 양식 옵션이 함께 쓰입니다. 헌금 URL의 `?fundId=`와 `?amount=`는 펀드 분할을 미리 선택합니다(각 제공자의 손님 양식이 마운트될 때 읽으며, 일반 펀드 변경 처리기를 거쳐 합계와 수수료가 갱신됨). `?recurring=1`(`DonationHelper.isRecurringLink` / `isRecurringLinkValue`로 파싱)은 Stripe, PayPal, Paystack, Kingdom Funding 손님 양식과 회원용 `MultiGatewayDonationForm`을 정기 헌금으로 시작하게 합니다. 일회성/정기 선택이 제공되는 곳에서만 적용되며, 헌금자는 여전히 바꿀 수 있습니다. B1Admin의 `GivingLinkDialog`(`buildGivingLink`)는 기금의 링크(**Giving Link**) 또는 페이지 링크(**Giving Page Link**)용 URL을 만듭니다. `anonymous: true`이면 `DonateController.charge`가 클라이언트가 보낸 사람을 모두 버리고 `personId = null`로 헌금을 기록합니다. 손님 양식은 `/people/loadOrCreate`와 고객/보관소 단계를 건너뛰며, 즉시 기록하는 세 제공자는 게이트웨이 고객에서 사람을 찾지 않습니다. Apple Pay는 페이지의 도메인이 Stripe에 등록되어 있어야 하므로, Stripe 손님 양식은 세션당 한 번 공개되고 속도 제한이 있는 `POST /giving/donate/register-domain`에 요청합니다. 이 엔드포인트는 교회 소유의 도메인(`<subDomain>.b1.church`, 콘텐츠 모듈의 domains 테이블에 있는 행, 또는 로컬 호스트)만 받아들인 뒤 Stripe의 payment-method-domains API를 호출합니다.
 
@@ -189,6 +200,7 @@ Stripe 가져오기(`B1Admin/src/donations/StripeImportPage.tsx`)는 B1 밖에�
 | Stripe | `charge.refunded`, 그리고 분쟁이 패소로 끝난 경우 `charge.dispute.closed` |
 | PayPal | `PAYMENT.CAPTURE.REFUNDED`, `PAYMENT.CAPTURE.REVERSED` (이 이벤트가 추가되기 전에 저장된 게이트웨이는 구독하려면 다시 저장해야 함) |
 | Paystack | `refund.processed` |
+| PawaPay | 환불 콜백(`refund.completed`). `refundCharge`는 약 12초를 기다리며, 그 이후 `/donate/refund/:id`는 `{ success: true, pending: true, refundId }`로 응답하고, 콜백이 올 때까지 헌금은 `complete` 상태로 남습니다 |
 | Kingdom Funding | 정산 전 취소(`transaction.void.success`, 판매자 포털에서 켜야 함)만 해당. 정산 후의 환불은 도착하지 않으며 직접 입력해야 함 |
 
 등록 요금은 그렇게 태그되어 등록에 적립되며([등록](./registrations.md) 참고), 웹훅은 이를 헌금으로 기록하지 않습니다.
@@ -203,7 +215,7 @@ Stripe의 경우 `charge.refunded`와 `charge.dispute.closed`는 모두 환불�
 
 `failed` 헌금은 복구 작업의 단위입니다. `GET /giving/donations/failed`는 이들을 `eventLogs`의 가장 최근 게이트웨이 실패 메시지와, 게이트웨이 기능에서 얻은 `canRetry` 플래그와 함께 나열합니다. `POST /giving/donate/retry/:donationId`는 제공자의 `retryFailedPayment`를 호출하고(Stripe는 미결 인보이스를 결제), 그 결과 웹훅이 일반 중복 제거 경로를 통해 행을 `complete`로 승격합니다. 재청구 독촉 이메일은 웹훅 핸들러가 0일째에 헌금자에게 보내고, 이후 3일과 7일째에는 자정 타이머(`lambda/timer-handler.ts`와 `RailwayCron.ts` 모두에 연결됨)의 `DunningHelper.run`이 보냅니다. 각 발송은 `eventLogs`에 `provider: "dunning"`, `providerId: "<donationId>:<day>"`로 기록되므로, 다시 실행해도 두 번 보내지 않습니다. Stripe가 포기하고 구독을 취소하면(`customer.subscription.deleted`와 `cancellation_details.reason: "payment_failed"`), `DunningHelper.notifyCanceled`가 헌금자에게 한 번 이메일을 보냅니다(`providerId: "<subscriptionId>:canceled"`). 헌금자나 관리자가 시작한 취소는 조용히 넘어갑니다. Stripe는 기존 엔드포인트에 이벤트를 추가하지 않습니다. `StripeHelper.webhookEvents`를 바꾼 뒤에는 게이트웨이를 다시 저장하거나, 운영 환경에 대해 `tools/manual/stripe-webhook-events.ts`를 실행하세요(기본은 드라이 런이며, `--apply`를 붙이면 기록합니다).
 
-`logsDonationsImmediately`를 가진 제공자(PayPal, Kingdom Funding, Paystack)는 `/charge` 응답에서 결제를 기록합니다(정상 경로에서는 웹훅 왕복이 필요 없음). 반면 Stripe는 `payment_intent.succeeded` / `invoice.paid`와 ACH `payment_intent.processing`에 의존합니다. 수수료 처리(`POST /giving/donate/fee`, `payFees` 게이트웨이 플래그, 각 제공자의 `calculateFees`)는 "수수료 부담" 총액 인상을 헌금자 쪽에서 계산합니다. B1은 플랫폼 수수료를 떼지 않으므로 애플리케이션 수수료는 절대 추가되지 않습니다. 요금 요청의 `type`이 요율 세트를 결정합니다. `type: "ach"`이면 `DonateController.calculateFee`가 `GatewayService.calculateFees`에 `paymentType: "bank"`를 전달하고, 그 외에는 `"card"`를 전달합니다. Stripe의 은행 경로는 `hardLimitACH`로 상한이 정해진 `flatRateACH`(백분율)를 사용하고, Kingdom Funding은 `flatRateKFACH` / `transFeeKFACH`를 사용합니다. 이 값이 설정되지 않았거나 비어 있으면 각각 `flatRateKF` / `transFeeKF`로 대체됩니다(`0`은 실제 값입니다). Stripe, Kingdom Funding, 회원용(`MultiGatewayDonationForm`) 양식은 은행 헌금에 `type: "ach"`를 보내며, Kingdom Funding 게스트 양식은 헌금자가 Card / Bank를 전환할 때 수수료를 다시 요청합니다.
+`logsDonationsImmediately`를 가진 제공자(PayPal, Kingdom Funding, Paystack, PawaPay)는 `/charge` 응답에서 결제를 기록합니다(정상 경로에서는 웹훅 왕복이 필요 없음). 반면 Stripe는 `payment_intent.succeeded` / `invoice.paid`와 ACH `payment_intent.processing`에 의존합니다. 수수료 처리(`POST /giving/donate/fee`, `payFees` 게이트웨이 플래그, 각 제공자의 `calculateFees`)는 "수수료 부담" 총액 인상을 헌금자 쪽에서 계산합니다. B1은 플랫폼 수수료를 떼지 않으므로 애플리케이션 수수료는 절대 추가되지 않습니다. 요금 요청의 `type`이 요율 세트를 결정합니다. `type: "ach"`이면 `DonateController.calculateFee`가 `GatewayService.calculateFees`에 `paymentType: "bank"`를 전달하고, 그 외에는 `"card"`를 전달합니다. Stripe의 은행 경로는 `hardLimitACH`로 상한이 정해진 `flatRateACH`(백분율)를 사용하고, Kingdom Funding은 `flatRateKFACH` / `transFeeKFACH`를 사용합니다. 이 값이 설정되지 않았거나 비어 있으면 각각 `flatRateKF` / `transFeeKF`로 대체됩니다(`0`은 실제 값입니다). Stripe, Kingdom Funding, 회원용(`MultiGatewayDonationForm`) 양식은 은행 헌금에 `type: "ach"`를 보내며, Kingdom Funding 손님 양식은 헌금자가 Card / Bank를 전환할 때 수수료를 다시 요청합니다.
 
 :::info
 결제 경로와 웹훅 경로는 같은 `donations` / `fundDonations` 행을 씁니다. `transactionId`가 결합 키로서, 낙관적 결제 기록과 나중에 도착하는 웹훅이 하나의 헌금에 대해 두 개의 헌금을 만들지 않도록 막습니다.

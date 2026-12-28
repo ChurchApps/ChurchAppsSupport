@@ -131,6 +131,8 @@ Una vez que su iglesia haya conectado un [proveedor de mensajes de texto](../set
 4. Escriba o edite su mensaje. Para personalizarlo, haga clic en una ficha de marcador debajo del cuadro del mensaje —**Nombre**, **Apellido**, **Nombre para mostrar**, **Nombre de la iglesia** o **Nombre del grupo**— para insertarlo en el cursor. Cada marcador se completa con los datos propios del destinatario cuando se envía el texto; **Nombre del grupo** se convierte en el nombre del grupo.
 5. Haga clic en **Enviar**.
 
+Si su iglesia envía mensajes por WhatsApp, también puede elegir una **plantilla de WhatsApp** aprobada y completar sus espacios en blanco. Consulte [Mensajes de WhatsApp](../settings/whatsapp.md#sending-messages).
+
 Consulte [Personalizar textos con campos de combinación](../settings/church-settings.md#personalizing-texts-with-merge-fields) para más detalles.
 
 ## Exportar datos del grupo {#exporting-group-data}

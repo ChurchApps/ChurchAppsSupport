@@ -141,8 +141,8 @@ GET /content/pages/abc-church-id/tree?url=/about
 | GET | `/public/:churchId/categories` | 公开 | — | 已发布文章中所有不重复的分类，已去除空白并按字母顺序排序 |
 | GET | `/public/:churchId/slug/:slug` | Public | — | 按 slug 获取已发布的文章 |
 | GET | `/rss/:churchId?siteUrl=` | Public | — | 已发布文章的 RSS 2.0 订阅源（链接格式为 `{siteUrl}/blog/{slug}`） |
-| GET | `/:id` | JWT | — | 根据 ID 获取文章 |
-| GET | `/` | JWT | — | 列出教会的所有文章 |
+| GET | `/:id` | JWT | — | 根据 ID 获取文章。草稿或定时发布的文章返回 `null`，除非调用者具有 Content.Edit 权限 |
+| GET | `/` | JWT | — | 列出教会的所有文章。不具有 Content.Edit 的调用者仅可获取其有权阅读的已发布文章 |
 | POST | `/` | JWT | Content.Edit | 创建或更新文章（批量） |
 | DELETE | `/:id` | JWT | Content.Edit | 删除文章 |
 
@@ -304,7 +304,7 @@ RSVP 属于小组活动，并按场次存储：每位人员针对每个 `occurre
 | GET | `/calendar?startTime=&endTime=&roomId=&resourceId=` | JWT | — | 列出未被拒绝的预订，用于可用性日历。每行增加 `eventTitle`、`eventStart`、`eventEnd`、`eventRecurrenceRule`、`roomName` 和 `resourceName`。一次性活动在与时间窗口重叠时返回（默认为从现在起至未来一年）；重复活动始终返回，由客户端展开。`roomId` 和 `resourceId` 为可选筛选条件 |
 | GET | `/pending` | JWT | — | 审批收件箱：待处理的预订，按最早的申请在前排序，包含活动、房间和资源详情，以及 `conflicts` 数组（格式同 `POST /content/events/conflicts`）。具有 Content.Edit 或 Calendars.Admin 的调用者可以看到所有待处理预订；其他调用者只能看到其房间或资源的审批小组为其所属小组的预订 |
 | GET | `/resolved` | JWT | — | 审批历史：已批准和已拒绝的预订，按最近做出决定的排在最前，范围与 `/pending` 相同 |
-| POST | `/` | JWT | Content.Edit, Calendars.Admin, or group leader | 创建或更新预订（批量）。每项包含 `eventId`、`roomId` 或 `resourceId`、`quantity`（默认为 1），以及可选的 `setupMinutes` / `teardownMinutes`（每场次前后的缓冲时间）或 `startTime` / `endTime`（替代活动时间的绝对时间窗口）。负责人只能为其所负责小组的活动预订。新预订会将调用者记录为 `requestedBy`，并根据上述审批小组规则确定其状态。更新时只保存 `quantity`、`status`、准备/收尾时间以及 `startTime` / `endTime`：预订的活动、房间和资源在创建后固定不变，只有具有 Content.Edit 或 Calendars.Admin 的调用者才能设置 `status`（对于负责人，该状态会被保留，或在数量变化时重新计算）。若 `id` 不存在则返回 `404` |
+| POST | `/` | JWT | Content.Edit, Calendars.Admin, or group leader | 创建或更新预订（批量）。每项包含 `eventId`、`roomId` 或 `resourceId`（二者同时发送时返回 `400`）、`quantity`（默认为 1），以及可选的 `setupMinutes` / `teardownMinutes`（每场次前后的缓冲时间）或 `startTime` / `endTime`（替代活动时间的绝对时间窗口）。负责人只能为其所负责小组的活动预订。新预订会将调用者记录为 `requestedBy`，并根据上述审批小组规则确定其状态。更新时只保存 `quantity`、`status`、准备/收尾时间以及 `startTime` / `endTime`：预订的活动、房间和资源在创建后固定不变，只有具有 Content.Edit 或 Calendars.Admin 的调用者才能设置 `status`（对于负责人，该状态会被保留；但当数量、准备/收尾时间或 `startTime` / `endTime` 发生变化时会重新计算，因此已批准的预订可能会回到 `pending`）。若 `id` 不存在则返回 `404` |
 | POST | `/:id/approve` | JWT | Content.Edit, Calendars.Admin, or approval group member | 批准预订：将 `status` 设为 `approved`，记录 `resolvedBy` 和 `resolvedDate`，并通知申请人。可选请求体：`{ publish?, curatedCalendarId? }`。`publish: true` 还会将该预订的活动设为公开，并需要 Content.Edit 或 Calendars.Admin；若提供 `curatedCalendarId`，该活动还会被添加到该精选日历，这需要 Content.Edit（若日历不存在则返回 `400`）。若预订不存在则返回 `404` |
 | POST | `/:id/reject` | JWT | Content.Edit, Calendars.Admin, or approval group member | 拒绝预订：将 `status` 设为 `rejected`，记录 `resolvedBy` 和 `resolvedDate`，并通知申请人。请求体：`{ reason? }`（可选，前 500 个字符会加入通知）。若预订不存在则返回 `404` |
 | DELETE | `/:id` | JWT | Content.Edit or own request | 删除预订。没有 Content.Edit 的调用者只能删除自己申请的预订。若预订不存在则返回 `404` |
@@ -417,12 +417,13 @@ RSVP 属于小组活动，并按场次存储：每位人员针对每个 `occurre
 `POST /register` 会应用以下规则。除非另有说明，任何失败都不会保存任何内容。
 
 - **活动。** 活动不存在时返回 `404`。报名未开启、尚未开始（`registrationOpenDate`）或已截止（`registrationCloseDate`）时返回 `400`。
-- **速率限制。** 未登录的调用者，每个 IP 地址每小时超过 30 次报名，或每个访客邮箱每小时超过 5 次报名，将返回 `429`。
+- **访客。** 未登录的调用者，或已登录其他教会的调用者，在以下规则中被视为访客。
+- **速率限制。** 访客每个 IP 地址每小时超过 30 次报名，或每个访客邮箱每小时超过 5 次报名，将返回 `429`。失败的收费也受到限制：每小时超过 15 次即返回 `429`，已登录的会员按登录账户计算，访客则按 IP 地址计算。
 - **报名人。** 提供 `guestInfo` 时，报名人为教会中拥有该邮箱的人员，若不存在则新建一位会籍状态为 `Guest` 的人员。未提供时，已登录成员通过发送自己的 `personId` 为自己报名。在该教会具有 Registrations.Edit 的调用者若发送了他人的 `personId`，则将该人员作为工作人员添加（若该人员不存在则返回 `404`），且该报名永远不会被收费。若报名人已有一份未取消的该活动报名，返回 `409`。
 - **参与者和选项。** 对于不是该活动有效且启用的参与者类型或选项、数量不是 1 或更大的整数，以及（当活动设有分价格的参与者类型时）没有参与者或参与者没有类型的请求，返回 `400`。参与者的 `personId` 仅对报名人家庭中的人员保留；工作人员添加的人员不受此限制，而没有人员记录的调用者提交的访客报名无法关联任何人。除非发送了 `guestInfo`，否则当报名人或已关联的参与者已在另一份未取消的报名中时，调用会返回 `409` 并附带 `status: "already-registered"` 和 `personIds`。
 - **价格。** 总额为每位参与者的类型 `price` 加上每个选项的 `price` 乘以其数量。此处会再次校验 `couponCode` 并应用其折扣；无效的优惠码返回 `400` 并附带 `reason`（列于[报名优惠码](#registration-coupons)下）。
 - **容量。** 活动已满时，若活动启用了 `waitlistEnabled`，则报名保存为 `waitlisted`（不收取付款，响应中 `status` 为 `"waitlisted"`）；否则调用返回 `409` 并附带 `status: "full"`。参与者类型已满时返回 `409` 并附带 `status: "type-full"` 和 `registrationTypeId`；选项已满时返回 `409` 并附带 `status: "selection-full"` 和 `selectionId`。
-- **付款。** 总额为零时立即变为 `confirmed`。其他报名开始时为 `pending`，并在同一次调用中收取费用；但若由工作人员添加、教会没有付款网关，或发送了 `payLater: true` 而活动允许稍后付款（`allowPayLater`），则不收费（若活动不允许，返回 `400`）。收费金额为当前应付的金额：具有 `depositAmount` 的参与者类型取其定金，其他项目取全额，且不超过折扣后的总额。付款字段包括 `provider` 或 `gatewayId`（二者必须提供其一）、`type`（默认为 `card`）、`token` 或 `id`、`customerId`、`paymentMethodId` 以及 `currency`。收费成功后会记录为付款，并确认报名，剩余部分作为余额保留。收费失败返回 `400`。当启用了验证码校验时，未登录的调用者还必须提供来自 `POST /giving/donate/captcha-verify` 的 `captchaPass`，否则调用返回 `403`。
+- **付款。** 总额为零时立即变为 `confirmed`。其他报名开始时为 `pending`，并在同一次调用中收取费用；但若由工作人员添加、教会没有付款网关，或发送了 `payLater: true` 而活动允许稍后付款（`allowPayLater`），则不收费（若活动不允许，返回 `400`）。收费金额为当前应付的金额：具有 `depositAmount` 的参与者类型取其定金，其他项目取全额，且不超过折扣后的总额。付款字段包括 `provider` 或 `gatewayId`（二者必须提供其一）、`type`（默认为 `card`）、`token` 或 `id`、`customerId`、`paymentMethodId` 以及 `currency`。收费成功后会记录为付款，并确认报名，剩余部分作为余额保留。收费失败返回 `400`。当启用了验证码校验时，访客还必须提供来自 `POST /giving/donate/captcha-verify` 的 `captchaPass`，否则调用返回 `403`。
 - **之后。** 保存成功的报名会发出 `registration.created` Webhook，并向报名人发送确认邮件。候补报名会收到邮件，但不会发出 Webhook。若网关要求进一步的客户身份验证，调用会返回仍为 `pending` 的报名及一个 `payment` 对象；此时不会记录付款，也不会发送 Webhook 或邮件。
 
 ## 报名付款
@@ -434,7 +435,7 @@ RSVP 属于小组活动，并按场次存储：每位人员针对每个 `occurre
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/payments/:registrationId` | JWT | Registrations.View or own registration | 列出某报名的账本行，按最早在前排序：`{ id, registrationId, kind, method, amount, currency, provider, transactionId, status, personId, createdDate }`。报名不存在则返回 `404` |
-| POST | `/:id/pay` | JWT | Registrations.Edit or own registration | 通过教会付款网关支付全部应付余额。请求体为 `POST /register` 的付款字段（`provider` 或 `gatewayId`、`type`、`token` 或 `id`、`customerId`、`paymentMethodId`、`currency`）。记录一条 `charge` 行，并在全额付清后确认 `pending` 的报名；返回该报名。若网关要求进一步的客户身份验证，则返回附带 `payment` 对象的报名，且不记录任何内容。报名处于 `waitlisted` 时返回 `409`；没有余额或收费失败时返回 `400`；报名不存在则返回 `404` |
+| POST | `/:id/pay` | JWT | Registrations.Edit or own registration | 通过教会付款网关收取全部应付余额。请求体：`POST /register` 的付款字段（`provider` 或 `gatewayId`、`type`、`token` 或 `id`、`customerId`、`paymentMethodId`、`currency`）。会记录一条 `charge` 行，并在全额付清后确认 `pending` 的报名；返回该报名。每小时超过 15 次失败的收费返回 `429`（与 `POST /register` 共用计数），但具有 Registrations.Edit 的调用者除外。若网关要求进一步的客户身份验证，则返回附带 `payment` 对象的报名，且不记录任何内容。报名处于 `waitlisted` 时返回 `409`；没有余额或收费失败时返回 `400`；报名不存在则返回 `404` |
 | POST | `/:id/payments` | JWT | Registrations.Edit | 记录线下付款。请求体：`{ amount, method, checkNumber? }`，其中 `method` 为 `cash`、`check` 或 `other` 之一（`checkNumber` 仅用于支票）。`amount` 必须大于零、最多两位小数，且不超过应付余额，否则返回 `400`。全额付清后确认 `pending` 的报名。对于已取消或候补中的报名、60 秒内重复录入的相同付款，或保存期间报名发生变化的情况，返回 `409`。返回 `{ registration, payments }` |
 | POST | `/:id/refunds` | JWT | Registrations.Edit | 记录线下退款；不调用网关。请求体与 `/:id/payments` 相同。当 `amount` 无效或大于 `amountPaid` 时返回 `400`；60 秒内重复录入相同退款，或保存期间报名发生变化时返回 `409`。返回 `{ registration, payments }` |
 | POST | `/payments/:paymentId/refund` | JWT | Registrations.Edit | 通过付款网关对在线收费进行全额或部分退款。请求体：`{ amount }`。当付款不是在线收费、`amount` 超过该笔收费在之前退款后的剩余金额或超过报名的 `amountPaid`、网关不支持退款或网关拒绝时返回 `400`。当该报名上另一笔退款正在处理中时返回 `409`。付款不存在则返回 `404`。返回 `{ registration, payments }` |
@@ -658,10 +659,10 @@ GET /content/bibles/de4e12af7f28f599-02/verses/GEN.1.1-GEN.1.3
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
-| GET | `/raw/:id` | JWT | — | 获取某诗歌的原始 PraiseCharts 数据 |
+| GET | `/raw/:id` | JWT | — | 获取某诗歌的原始 PraiseCharts 数据。PraiseCharts 无匹配项时返回 `{}` |
 | GET | `/hasAccount` | JWT | — | 检查用户是否已关联 PraiseCharts 账户 |
 | GET | `/search?q=` | JWT | — | 搜索 PraiseCharts 目录 |
-| GET | `/products/:id?keys=` | JWT | — | 获取某诗歌的产品（已身份验证时从资料库获取，否则从目录获取） |
+| GET | `/products/:id?keys=` | JWT | — | 获取某诗歌的产品（已身份验证时从资料库获取，否则从目录获取）。无匹配项时返回 `[]` |
 | GET | `/arrangement/raw/:id?keys=` | JWT | — | 从资料库获取原始编排数据 |
 | GET | `/download?skus=&keys=&file_name=` | JWT | — | 从 PraiseCharts 下载文件（PDF 或 ZIP）。返回 `{ redirectUrl }` |
 | GET | `/authUrl?returnUrl=` | Public | — | 获取 PraiseCharts 的 OAuth 授权 URL |

@@ -48,6 +48,7 @@ Der Bildschirm besteht aus zwei Teilen: **Stationsmodus** oben und darunter **Ge
 | **Scanner-Kamera** | Zeigt **Vorne** oder **Hinten** an. Tippen Sie, um zu wechseln, mit welcher Kamera die Code-Scanner öffnen. Die Frontkamera ist der Standard, für ein Tablet, das der Familie zugewandt ist. |
 | **Am Scanner starten** | Schalter. Öffnet den Kamera-Scanner statt des Tastenfelds und kehrt nach jedem Check-in dorthin zurück. Im Auscheck-Modus nicht angezeigt. Siehe [Am Scanner starten](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Station registrieren** | Macht dieses Tablet zu einer verwalteten Station mit eigener Geräteanmeldung. Nur angezeigt, bis das Tablet registriert ist. Siehe [Eine verwaltete Station registrieren](#registering-a-managed-station). |
+| **Server** | Zeigt **Standard server** oder die Adresse des eigenen B1-Servers Ihrer Gemeinde. Ändern Sie dies nur, wenn Ihre Gemeinde einen eigenen Server betreibt; eine Änderung meldet das Tablet ab. Siehe [Eigenen B1-Server verwenden](./logging-in.md#using-your-own-b1-server). |
 | **Abmelden** | Meldet das Tablet ab. Siehe [Abmelden](#logging-out). |
 
 Die Versionsnummer der App steht unten auf dem Bildschirm. Halten Sie sie bereit, falls Sie den Support kontaktieren.
@@ -152,7 +153,7 @@ Schalten Sie **Am Scanner starten** an einer Station ein, an der die meisten Fam
 1. Öffnen Sie die Admin-Einstellungen und tippen Sie auf **Abmelden**.
 2. Ein Fenster fragt **Sind Sie sicher, dass Sie sich abmelden möchten?** und warnt: *Das Abmelden löscht Ihre Wartelisten an dieser Station für alle Gottesdienste. Schließen Sie zuerst alle ausstehenden Check-ins ab.* Tippen Sie auf **Abmelden**, um zu bestätigen, oder auf **Abbrechen**, um angemeldet zu bleiben.
 
-Das Abmelden entfernt die gespeicherte Anmeldung (bzw. die Stationsregistrierung), die Auswahl der Gemeinde, die Kiosk-PIN und alle Wartelisten, setzt den Stationsmodus auf **Selbst-Check-in** zurück und führt zurück zum [Anmeldebildschirm](./logging-in.md). Die Einstellungen für Drucker, **Scanner-Kamera** und **Am Scanner starten** bleiben auf dem Tablet erhalten, sodass Sie den Drucker nach der erneuten Anmeldung nicht neu einrichten müssen.
+Das Abmelden entfernt die gespeicherte Anmeldung (bzw. die Stationsregistrierung), die Auswahl der Gemeinde, die Kiosk-PIN und alle Wartelisten, setzt den Stationsmodus auf **Selbst-Check-in** zurück und führt zurück zum [Anmeldebildschirm](./logging-in.md). Die Einstellungen für Drucker, **Scanner-Kamera**, **Am Scanner starten** und **Server** bleiben auf dem Tablet erhalten, sodass Sie den Drucker nach der erneuten Anmeldung nicht neu einrichten müssen.
 
 :::warning
 Melden Sie sich nur ab, wenn Sie das Konto oder die Gemeinde wechseln müssen. Ein abgemeldeter Kiosk braucht die E-Mail-Adresse des Kontos, das Passwort und gegebenenfalls einen Zwei-Faktor-Code, bevor er jemanden einchecken kann.
@@ -169,6 +170,7 @@ Melden Sie sich nur ab, wenn Sie das Konto oder die Gemeinde wechseln müssen. E
 | Warteliste (nur die letzten vier Telefonziffern, bis zu zwei Stunden) | Ankunftsliste an einer Station mit assistiertem Check-in | Entfernen jedes Eintrags, Ablauf oder Abmelden |
 | Ausgewählter Drucker | [Druckereinstellungen](./printer-setup.md) | Auswahl von **Kein Drucker** |
 | Scanner-Kamera, Am Scanner starten | Admin-Einstellungen | Ändern der Einstellung |
+| Serveradresse, falls Ihre Gemeinde einen eigenen Server betreibt | Anmeldebildschirm oder Admin-Einstellungen | **Use the standard server** |
 | Zwischengespeicherte Etikettenvorlagen und Kiosk-Design | Automatisch heruntergeladen | Bei jedem Laden aktualisiert |
 
 ## Verwandte Artikel

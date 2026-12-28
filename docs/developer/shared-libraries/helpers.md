@@ -21,7 +21,7 @@ The `@churchapps/helpers` package provides base utilities used by all ChurchApps
 
 ## Who Consumes This
 
-Every ChurchApps API (the core Api, AskApi, and LessonsApi) and every web frontend (B1Admin, B1App, B1Transfer, LessonsApp) depends on this package directly. Frontends also get many of its exports (`ApiHelper`, `DateHelper`, `UserHelper`, and other interfaces) re-exported through [`@churchapps/apphelper`](./app-helper.md). The other shared packages declare it as a peer dependency so each app resolves exactly one copy.
+The core Api, AskApi, and every web frontend (B1Admin, B1App, B1Transfer, LessonsApp) depend on this package directly. LessonsApi does not. Frontends also get many of its exports (`ApiHelper`, `DateHelper`, `UserHelper`, and other interfaces) re-exported through [`@churchapps/apphelper`](./app-helper.md). The other shared packages declare it as a peer dependency so each app resolves exactly one copy.
 
 ## Setup for Local Development
 
@@ -59,7 +59,7 @@ Releases go through changesets rather than manual version bumps:
 New shared interfaces go in `helpers/src/interfaces/` and are re-exported through the package barrel. The website builder's element-type catalog (`ElementTypes.ts` — 35 types with their answers schemas) also lives here; it is the contract shared by the apphelper renderers, the B1Admin editor forms, and the AI generation prompts (see [Website Builder Architecture](../architecture/website-builder.md)).
 
 :::warning
-Since this package is used by every ChurchApps project, changes here have a wide impact. A release of `helpers` automatically bumps `apihelper` and `apphelper` so their dependency ranges stay current. Test with a Yarn portal in at least one consuming API and one consuming web app before publishing.
+Since this package is used by almost every ChurchApps project, changes here have a wide impact. A release of `helpers` automatically bumps `apihelper` and `apphelper` so their dependency ranges stay current. Test with a Yarn portal in at least one consuming API and one consuming web app before publishing.
 :::
 
 ## Related Articles

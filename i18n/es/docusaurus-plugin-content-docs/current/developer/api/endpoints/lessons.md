@@ -358,8 +358,8 @@ Ruta base: `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Obtiene una de las variantes de la iglesia por ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Las variantes de la iglesia de cada recurso de un elemento de contenido, ordenadas por `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Las variantes de la iglesia de un recurso, ordenadas por `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Mantenimiento. Inicia una transcodificación WEBM para cada recurso, de cualquier iglesia, que tenga una variante MP4 y todavía no tenga una variante `WEBM`. Devuelve `{}` |
-| POST | `/` | JWT | Lessons.Edit | Crea o actualiza variantes (por lote). Cada elemento: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 si `resourceId` no es de la iglesia. Marca el paquete para comprimirse en zip e inicia una transcodificación WEBM cuando el recurso tiene un MP4 y no tiene variante `WEBM` |
+| GET | `/createWebms` | JWT | Lessons.Edit | Mantenimiento. No hace nada ahora: AWS dio por terminado el servicio de transcodificación que usaba el 13 de noviembre de 2025, así que no se crean nuevas copias WEBM y los videos se reproducen desde su MP4. Devuelve `{}` |
+| POST | `/` | JWT | Lessons.Edit | Crea o actualiza variantes (por lote). Cada elemento: `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 si `resourceId` no es de la iglesia. Marca el paquete para comprimirse en zip |
 | DELETE | `/:id` | JWT | Lessons.Edit | Elimina una variante y su archivo guardado, y marca el paquete para comprimirse en zip. Devuelve `{}` |
 
 ## Elementos

@@ -185,12 +185,15 @@ Beispieldatei: `dotenv.sample.txt`
 
 | Variable | Beschreibung | Beispiel |
 |----------|-------------|----------|
-| `EXPO_PUBLIC_STAGE` | Legt fest, mit welchem API-Satz sich die App verbindet: `dev` (lokale API unter `http://127.0.0.1:8084`), `staging` oder `prod` (Standard, wenn nicht gesetzt) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Legt fest, mit welchem API-Satz sich die App verbindet: `dev` (lokale API unter `http://127.0.0.1:8084`), `staging`, `selfhost` oder leer für Produktion | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | Nur `selfhost`: Basisadresse Ihrer API | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | Nur `selfhost`: Basisadresse hochgeladener Dateien | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | Nur `selfhost`: Adresse der B1App-Seite der Gemeinde | `https://church.example.org` |
 
-B1Checkin verwendet nur die API-Module Membership und Attendance sowie die URL der Inhaltsauslieferung. Ihre Adressen für jede Stufe sind in `src/helpers/EnvironmentHelper.ts` festgelegt.
+B1Checkin verwendet nur die API-Module Membership und Attendance sowie die URL der Inhaltsauslieferung. Ihre Adressen für jede Stufe sind in `src/helpers/EnvironmentHelper.ts` festgelegt. Eine Serveradresse, die auf dem Tablet eingegeben wird (`src/helpers/ServerHelper.ts`), überschreibt die Stufe.
 
 :::info
-Expo fügt nur Variablen mit dem Präfix `EXPO_PUBLIC_` in das App-Bundle ein. Starten Sie den Entwicklungsserver nach einer Änderung an `.env` mit `yarn start --reset-cache` neu.
+Expo fügt nur Variablen mit dem Präfix `EXPO_PUBLIC_` in das App-Bundle ein. Starten Sie den Entwicklungsserver nach einer Änderung an `.env` mit `yarn start --clear` neu.
 :::
 
 ---

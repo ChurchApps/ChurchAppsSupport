@@ -78,6 +78,8 @@ description: "B1 Admin에서 푸시, 이메일, 문자 이벤트 알림을 설�
 
 각 문자는 교회 이름으로 시작하며, 한 통의 문자 메시지로 제한되고, "Reply STOP to opt out."(수신 거부는 STOP으로 답장하세요.)로 끝납니다. STOP으로 답장한 사람은 교회의 문자를 더 받지 않습니다. STOP 답장이 B1에 전달되도록 [문자 설정](../settings/church-settings.md#texting)에 있는 **Inbound (STOP) webhook URL**을 문자 제공업체의 수신 메시지 webhook에 붙여 넣으세요.
 
+교회가 [WhatsApp](../settings/whatsapp.md)으로 문자를 보내는 경우, B1 앱에서 채널은 **WhatsApp**으로 표시되며, 알림은 승인된 **Reminder** 템플릿으로 발송됩니다.
+
 ## 구성원이 직접 정할 수 있는 것 {#what-members-can-control}
 
 알림은 항상 구성원의 [알림 설정](../../b1-church/getting-started/notification-preferences.md)을 따릅니다. 구성원은 다음을 할 수 있습니다.

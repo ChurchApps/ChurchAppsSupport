@@ -82,9 +82,21 @@ Gaver behandles trygt av betalingsleverandøren menigheten din er koblet til. Hv
 - **Stripe** -- kreditt- eller debetkort (inkludert Apple Pay og Google Pay for engangsgaver), eller bankkonto (ACH i USA, forhåndsautorisert debet i Canada).
 - **Kingdom Funding** -- kreditt- eller debetkort, eller bankkonto (ACH), valgt med bryteren **Card** / **Bank (ACH)**. Menigheten din kan sette et annet behandlingsgebyr for banktransaksjoner, så gebyret du tilbys å dekke, oppdateres når du bytter mellom **Card** og **Bank (ACH)**.
 - **Paystack** (menigheter i Afrika) -- lokale kort, mobilbetaling og banktransfer, i din lokale valuta; betalingen fullføres i et sikkert Paystack-vindu.
+- **PawaPay** (mobilpenger i Afrika) -- velg **Mobile money network**, skriv inn **Mobile money phone number**, og godkjenn gaven med PIN-koden din på telefonen. Se [Gi med mobilpenger](#mobile-money).
 - **PayPal og Venmo** -- menigheter som allerede hadde PayPal satt opp, viser knapper for **PayPal** og **Venmo** over kortfeltene for engangsgaver. Faste gaver bruker kortfeltene.
 
 Når du er innlogget, kan betalingsmetodene dine lagres for senere bruk, slik at det går raskere å gi neste gang.
+
+### Gi med mobilpenger {#mobile-money}
+
+Når menigheten din bruker PawaPay, ber gaveskjemaet om et **Mobile money network** og et **Mobile money phone number** i stedet for et kort:
+
+1. Velg nettverket ditt og skriv inn nummeret slik du vanligvis sier det, med eller uten landskode.
+2. Noen nettverk krever først en engangskode. Skjemaet forteller deg hva du skal ringe, og du skriver inn koden under **Code from your network**.
+3. Klikk på **Donate**. **Approve the payment** vises, og telefonen din ber om PIN-koden for mobilpenger. Med Wave klikker du på **Open Wave** og godkjenner der.
+4. La siden stå åpen til «Thank you for your donation.» vises.
+
+Hvis du klikker på **Stop waiting** og godkjenner betalingen etterpå, trykker du på donasjonsknappen igjen med de samme opplysningene. Betalingen du allerede har gjort, brukes, og du blir ikke bedt om å betale to ganger. Gaver med mobilpenger er bare engangsgaver.
 
 :::info Giving med bankkonto uten innlogging
 Hvis du gir som gjest (uten å logge inn) med bankkonto, må kontoen verifiseres umiddelbart ved at du logger inn i banken din. Hvis det ikke går, ser du «Denne bankkontoen kunne ikke verifiseres umiddelbart. Gi med kort, eller logg inn og legg til bankkontoen under givingprofilen din.» Bankkontoer som trenger noen dager med verifisering, kan bare legges til etter at du har logget inn.

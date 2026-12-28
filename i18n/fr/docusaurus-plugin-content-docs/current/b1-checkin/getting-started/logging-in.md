@@ -71,9 +71,32 @@ Une tablette [enregistrée comme poste géré](./admin-settings.md#registering-a
 Comme le kiosque se connecte automatiquement, vous n'avez besoin de saisir vos identifiants qu'une seule fois lors de la configuration initiale. Ensuite, il suffit d'allumer la tablette pour qu'elle soit prête à l'emploi.
 :::
 
+## Utiliser votre propre serveur B1 {#using-your-own-b1-server}
+
+Ignorez cette section sauf si votre église [exploite son propre serveur B1](../../developer/deployment/docker.md). L'application se connecte aux serveurs ChurchApps standard, sauf si vous modifiez ce réglage.
+
+1. Sur l'écran de connexion, touchez **Server** sous la carte de connexion. Sur une tablette déjà connectée, ouvrez [Paramètres d'administration](./admin-settings.md) et touchez **Server**.
+2. Saisissez votre **Server address**, par exemple `https://church.example.org/api`. Il doit s'agir d'une adresse `https://` avec un certificat approuvé par la tablette. Vous pouvez omettre `https://` ; si vous ne saisissez que l'adresse de votre site, l'application l'essaie aussi avec `/api` à la fin.
+3. Touchez **Connect**. L'application vérifie qu'un serveur B1 répond à cette adresse.
+4. Si la tablette était connectée ou possède encore un NIP, une fenêtre **Change servers?** vous avertit que *This station will sign out and clear its PIN and waiting lists.* Touchez **Change server** pour continuer.
+5. Connectez-vous avec un compte de votre propre serveur.
+
+L'adresse utilisée est affichée à côté de **Server** sur l'écran de connexion. Pour revenir en arrière, ouvrez le même écran et touchez **Use the standard server**.
+
+| Message | Que faire |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | L'adresse n'est pas valide ou commence par `http://`. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | Rien n'a répondu. Vérifiez l'adresse, le serveur et le Wi-Fi de la tablette. |
+| **That address answered, but it isn't a B1 server.** | Un site a répondu, mais pas l'API B1. Incluez le chemin de l'API, généralement `/api`. |
+
+:::info
+- La [fiche d'inscription des visiteurs par code QR](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) n'est pas affichée sur une tablette qui utilise sa propre adresse de serveur, car l'application ne connaît pas l'adresse de votre site membre. Les bénévoles peuvent quand même [ajouter des visiteurs](../check-in/adding-guests.md) sur la borne.
+- Si vous ne voyez pas **Server**, mettez à jour B1 Church Checkin depuis la boutique d'applications.
+:::
+
 ## Paramètres d'administration
 
-Les paramètres d'administration sont cachés derrière le logo de l'en-tête : touchez le **logo de l'église sept fois** de suite, rapidement, et saisissez le NIP du kiosque s'il est défini. Vous pouvez alors choisir le mode de poste (Enregistrement libre-service, Enregistrement assisté ou Sortie), changer le service ou l'imprimante, lancer les diagnostics du poste, modifier le NIP, choisir la caméra du scanneur, commencer par le scanneur, enregistrer la tablette comme poste géré ou vous déconnecter. Consultez [Paramètres d'administration et NIP du kiosque](./admin-settings.md) pour toutes les options.
+Les paramètres d'administration sont cachés derrière le logo de l'en-tête : touchez le **logo de l'église sept fois** de suite, rapidement, et saisissez le NIP du kiosque s'il est défini. Vous pouvez alors choisir le mode de poste (Enregistrement libre-service, Enregistrement assisté ou Sortie), changer le service ou l'imprimante, lancer les diagnostics du poste, modifier le NIP, choisir la caméra du scanneur, commencer par le scanneur, enregistrer la tablette comme poste géré, changer le serveur ou vous déconnecter. Consultez [Paramètres d'administration et NIP du kiosque](./admin-settings.md) pour toutes les options.
 
 :::warning
 La déconnexion efface la connexion enregistrée, la sélection de l'église et le NIP du kiosque. Vous devrez ressaisir votre courriel et votre mot de passe pour utiliser de nouveau le kiosque. Ne vous déconnectez que lorsque vous devez changer de compte ou reconfigurer le kiosque.

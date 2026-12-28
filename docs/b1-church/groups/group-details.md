@@ -176,7 +176,7 @@ After you send a request, the button is replaced by a **Request Pending** notice
 
 If you were not logged in and clicked **Sign in to join**, you return to the group after signing in and the join step starts automatically: an open group adds you right away, and a group that requires approval opens the **Request to Join** dialog.
 
-If neither button appears, the group is closed and members must be added manually by a leader or administrator.
+If neither button appears, the group is closed and members must be added manually by a leader or administrator. Serving ministries never show a join button, because their leaders choose who belongs.
 
 :::info
 You must be signed in to join or request to join a group. If a group is closed and you want to join, contact your church office or one of the group's leaders.

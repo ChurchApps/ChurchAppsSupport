@@ -107,7 +107,16 @@ Authorization: Bearer <token>
 | POST | `/captcha-verify` | Public | — | 验证 reCAPTCHA 令牌。请求体：`{ token, churchId? }`。通过人机验证时返回 `{ response: "human", pass }`，其中 `pass` 是一个有效期为 10 分钟的已签名访客奉献通行证（若发送了 `churchId`，则仅对该教会有效） |
 | POST | `/register-domain` | Public | — | 将网站域名注册为教会 Stripe 网关的付款方式域名，Apple Pay 等钱包付款需要在该主机上完成此注册。请求体：`{ churchId, domain }`。域名必须是教会自己的 `b1.church` 子域名，或属于该教会的自定义域名，否则返回 `400`。返回 `{ registered: true, created }`，或 `{ registered: false, reason }`，其中 `reason` 为 `local`（localhost）或 `unsupported`。同一教会和域名在一小时内重复调用时，返回 `{ registered: true, created: false }`，且不会联系网关。教会没有 Stripe 网关时返回 `404`；网关调用失败时返回 `502` |
 
-当 API 以 `CAPTCHA_ENFORCE=true` 运行时，访客（未登录）调用 `/giving/donate/create-order`、`/charge`、`/subscribe`、`/giving/paymentmethods/addcard` 和 `/giving/paymentmethods/ach-setup-intent-anon`（以及访客的付费 `POST /content/registrations/register` 调用）时，请求体中必须包含该 `captchaPass`，否则将返回 403 `Captcha verification required`。由于 Stripe 访客流程会进行两次调用（先添加银行卡，再扣款），通行证在过期前可以重复使用。已登录的调用不受影响。`CAPTCHA_ENFORCE` 默认为 `false`；`@churchapps/apphelper` 的访客奉献表单会自动发送该通行证。
+未登录或其登录账户尚不属于任何教会的调用者，在资金相关路由上均为**访客**。
+
+当 API 以 `CAPTCHA_ENFORCE=true` 运行时，访客调用 `/giving/donate/create-order`、`/charge`、`/subscribe`、`/giving/paymentmethods/addcard` 和 `/giving/paymentmethods/ach-setup-intent-anon`（以及访客的付费 `POST /content/registrations/register` 调用）时，请求体中必须包含该 `captchaPass`，否则将返回 403 `Captcha verification required`。由于 Stripe 访客流程会进行两次调用（先添加银行卡，再扣款），通行证在过期前可以重复使用。已登录的教会成员的调用不受影响。`CAPTCHA_ENFORCE` 默认为 `false`；`@churchapps/apphelper` 的访客奉献表单会自动发送该通行证。
+
+这些 `/giving` 路由在一小时内尝试次数过多时也会返回 `429`。具有 Donations.Edit 的调用者豁免，但 `create-order` 除外。`ach-setup-intent-anon` 始终计为访客尝试。
+
+| 调用者 | 每小时尝试次数 | 每小时被拒付款次数 |
+|---|---|---|
+| 访客 | 每个 IP 地址 60 次，且整个教会的访客尝试共 600 次 | 每个 IP 地址 15 次 |
+| 已登录的会员 | 每次登录 200 次 | 每次登录 15 次 |
 
 ### 示例：处理一次性奉献扣款
 

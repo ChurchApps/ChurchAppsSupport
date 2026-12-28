@@ -71,9 +71,32 @@ Ang tablet na [nairehistro bilang managed station](./admin-settings.md#registeri
 Dahil awtomatikong nag-lo-login ang kiosk, kailangan mo lang ilagay ang mga credential minsan sa paunang setup. Pagkatapos nito, puwede nang buksan ang tablet at handa na itong gamitin.
 :::
 
+## Paggamit ng Sarili Mong B1 Server {#using-your-own-b1-server}
+
+Laktawan ang seksyong ito maliban kung [nagpapatakbo ng sarili nitong B1 server](../../developer/deployment/docker.md) ang iyong simbahan. Kumokonekta ang app sa mga karaniwang server ng ChurchApps maliban kung babaguhin mo ito.
+
+1. Sa login screen, i-tap ang **Server** sa ilalim ng login card. Sa tablet na naka-sign in na, buksan ang [Admin Settings](./admin-settings.md) at i-tap ang **Server**.
+2. I-type ang **Server address**, gaya ng `https://church.example.org/api`. Dapat itong `https://` na address na may certificate na pinagkakatiwalaan ng tablet. Maaari mong alisin ang `https://`, at kung ang address lamang ng iyong site ang i-type mo, susubukan din ito ng app na may `/api` sa dulo.
+3. I-tap ang **Connect**. Sinusuri ng app kung may sumasagot na B1 server sa address na iyon.
+4. Kung naka-sign in na ang tablet o may PIN pa ito, may babalang **Change servers?** na nagsasabing *This station will sign out and clear its PIN and waiting lists.* I-tap ang **Change server** para magpatuloy.
+5. Mag-sign in gamit ang account sa sarili mong server.
+
+Ipinapakita sa tabi ng **Server** sa login screen ang address na ginagamit. Para bumalik, buksan ang parehong screen at i-tap ang **Use the standard server**.
+
+| Mensahe | Ano ang gagawin |
+|---|---|
+| **Enter a secure address, such as https://church.example.org/api** | Hindi wasto ang address o nagsisimula ito sa `http://`. |
+| **Couldn't reach that address. Check the spelling and that the server is running.** | Walang sumagot. Suriin ang address, ang server, at ang Wi-Fi ng tablet. |
+| **That address answered, but it isn't a B1 server.** | May sumagot na website, pero hindi ang B1 API. Isama ang path papunta sa API, karaniwang `/api`. |
+
+:::info
+- Hindi ipinapakita ang [guest registration QR code](../../b1-admin/attendance/check-in.md#guest-registration-via-qr-code) sa tablet na gumagamit ng sarili nitong server address, dahil hindi alam ng app ang address ng iyong member site. Maaari pa ring [magdagdag ng bisita](../check-in/adding-guests.md) ang mga boluntaryo sa kiosk.
+- Kung hindi mo makita ang **Server**, i-update ang B1 Church Checkin mula sa app store.
+:::
+
 ## Admin Settings {#admin-settings}
 
-Nakatago sa likod ng header logo ang Admin Settings: i-tap ang **church logo nang pitong beses** nang mabilisan at ilagay ang kiosk PIN kung may nakatakda. Mula roon, maaari mong piliin ang station mode (Self Check-in, Assisted Check-in, o Checkout), palitan ang serbisyo o printer, magpatakbo ng station diagnostics, palitan ang PIN, pumili ng scanner camera, magsimula sa scanner, iparehistro ang tablet bilang managed station, o mag-log out. Tingnan ang [Admin Settings at Kiosk PIN](./admin-settings.md) para sa bawat opsyon.
+Nakatago sa likod ng header logo ang Admin Settings: i-tap ang **church logo nang pitong beses** nang mabilisan at ilagay ang kiosk PIN kung may nakatakda. Mula roon, maaari mong piliin ang station mode (Self Check-in, Assisted Check-in, o Checkout), palitan ang serbisyo o printer, magpatakbo ng station diagnostics, palitan ang PIN, pumili ng scanner camera, magsimula sa scanner, iparehistro ang tablet bilang managed station, palitan ang server, o mag-log out. Tingnan ang [Admin Settings at Kiosk PIN](./admin-settings.md) para sa bawat opsyon.
 
 :::warning
 Kapag nag-log out, mabubura ang naka-save na sign-in, ang napiling simbahan, at ang kiosk PIN. Kailangan mong ilagay muli ang iyong email at password para magamit ulit ang kiosk. Mag-log out lang kapag kailangan mong magpalit ng account o i-reconfigure ang kiosk.

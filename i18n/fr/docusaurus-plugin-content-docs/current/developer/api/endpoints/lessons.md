@@ -358,8 +358,8 @@ Chemin de base : `/variants`
 | GET | `/:id` | JWT | Lessons.Edit | Obtenir une variante de l'église par ID |
 | GET | `/content/:contentType/:contentId` | JWT | Lessons.Edit | Les variantes de l'église pour chaque ressource d'un élément de contenu, triées par `name` |
 | GET | `/resourceId/:resourceId` | JWT | Lessons.Edit | Les variantes de l'église pour une ressource, triées par `name` |
-| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Lance un transcodage WEBM pour chaque ressource, dans n'importe quelle église, qui a une variante MP4 et aucune variante `WEBM` pour l'instant. Renvoie `{}` |
-| POST | `/` | JWT | Lessons.Edit | Créer ou mettre à jour des variantes (lot). Chaque élément : `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 si `resourceId` n'appartient pas à l'église. Marque le paquet pour compression et lance un transcodage WEBM lorsque la ressource a un MP4 et aucune variante `WEBM` |
+| GET | `/createWebms` | JWT | Lessons.Edit | Maintenance. Ne fait rien désormais : AWS a mis fin au service de transcodage qu'il utilisait le 13 novembre 2025, donc aucune nouvelle copie WEBM n'est créée et les vidéos sont lues à partir de leur MP4. Renvoie `{}` |
+| POST | `/` | JWT | Lessons.Edit | Créer ou mettre à jour des variantes (lot). Chaque élément : `{ id?, resourceId, fileId, name, downloadDefault, playerDefault, hidden }`. 404 si `resourceId` n'appartient pas à l'église. Marque le paquet pour compression |
 | DELETE | `/:id` | JWT | Lessons.Edit | Supprimer une variante et son fichier stocké, et marquer le paquet pour compression. Renvoie `{}` |
 
 ## Actifs

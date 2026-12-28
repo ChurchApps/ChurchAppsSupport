@@ -34,7 +34,7 @@ NotificationHelper.createNotifications(...) / checkShouldNotify(...) / ReminderE
        │    ├─ socket delivery via DeliveryHelper  ← skipped for reminders/broadcasts (they start at push)
        │    └─ push preference gate
        │         └─ WebPushHelper.sendBulkTypedMessages(tokens, title, body, type, contentId)
-       │              └─ web-push library → VAPID-signed POST → browser push service
+       │              └─ WebPushSender → VAPID-signed POST → browser push service
        └─ email preference gate → timer-driven, escalates unread rows separately
 ```
 
@@ -48,7 +48,7 @@ VAPID 키는 `Environment`에 저장되며, 푸시를 활성화하려면 반드�
 | `WEB_PUSH_PRIVATE_KEY` | `webPushPrivateKey` | VAPID 비공개 키. 발송하는 모든 푸시에 서명하는 데 사용됩니다. |
 | `WEB_PUSH_SUBJECT` | `webPushSubject` | 푸시 서비스에 보고되는 `mailto:` URI. 기본값은 `mailto:support@churchapps.org`입니다. |
 
-두 키 중 하나라도 없으면 `WebPushHelper.isEnabled()`가 `false`를 반환합니다. 메시징 모듈은 계속 작동하며, 푸시 전달만 아무 일도 하지 않습니다. 그러면 B1App 모바일 사이트는 설정을 제공하는 대신 교인에게 푸시가 켜져 있지 않다고 알려 줍니다.
+`WebPushHelper.isEnabled()`는 두 키 중 하나라도 없으면 `false`를 반환합니다. 메시징 모듈은 계속 작동하며, 푸시 전달만 아무 일도 하지 않습니다. 암호화와 VAPID 서명은 npm 패키지가 아니라 메시징 모듈의 `WebPushSender.ts`가 수행합니다. 비공개 또는 로컬 호스트를 가리키는 구독 엔드포인트는 거부됩니다. 그러면 B1App 모바일 사이트는 설정을 제공하는 대신 교인에게 푸시가 켜져 있지 않다고 알려 줍니다.
 
 ### VAPID 키 쌍 만들기 {#generating-a-vapid-key-pair}
 

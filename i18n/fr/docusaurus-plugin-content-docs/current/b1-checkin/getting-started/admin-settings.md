@@ -48,6 +48,7 @@ L'écran comporte deux parties : **Mode de poste** en haut et **Paramètres de l
 | **Caméra du scanneur** | Affiche **Avant** ou **Arrière**. Touchez pour changer la caméra avec laquelle les scanneurs de codes s'ouvrent. La caméra avant est la valeur par défaut, pour une tablette tournée vers la famille. |
 | **Démarrer sur le scanneur** | Interrupteur. Ouvre le scanneur de caméra au lieu du clavier, et y revient après chaque enregistrement. Non affiché en mode Sortie. Voir [Démarrer sur le scanneur](../check-in/scanning-codes.md#starting-on-the-scanner). |
 | **Enregistrer le poste** | Fait de cette tablette un poste géré doté de sa propre connexion d'appareil. Affiché seulement tant que la tablette n'est pas enregistrée. Voir [Enregistrer un poste géré](#registering-a-managed-station). |
+| **Server** | Affiche **Standard server**, ou l'adresse du serveur B1 propre à votre église. Ne la modifiez que si votre église exploite son propre serveur ; la modifier déconnecte la tablette. Voir [Utiliser votre propre serveur B1](./logging-in.md#using-your-own-b1-server). |
 | **Déconnexion** | Déconnecte la tablette. Voir [Se déconnecter](#logging-out). |
 
 La version de l'application est affichée en bas de l'écran. Gardez-la sous la main si vous contactez le support.
@@ -152,7 +153,7 @@ Activez **Démarrer sur le scanneur** sur un poste où la plupart des familles [
 1. Ouvrez les paramètres d'administration et touchez **Déconnexion**.
 2. Une fenêtre demande **Voulez-vous vraiment vous déconnecter ?** et avertit : *Se déconnecter efface vos listes d'attente sur ce poste pour tous les services. Terminez d'abord les enregistrements en attente.* Touchez **Déconnexion** pour confirmer, ou **Annuler** pour rester connecté.
 
-La déconnexion supprime la connexion enregistrée (ou l'enregistrement du poste), la sélection de l'église, le NIP de la borne et toute liste d'attente, remet le mode de poste sur **Enregistrement libre-service**, puis renvoie à l'[écran de connexion](./logging-in.md). Les réglages de l'imprimante, de **Caméra du scanneur** et de **Démarrer sur le scanneur** restent sur la tablette ; après une nouvelle connexion, vous n'avez donc pas à reconfigurer l'imprimante.
+La déconnexion supprime la connexion enregistrée (ou l'enregistrement du poste), la sélection de l'église, le NIP de la borne et toute liste d'attente, remet le mode de poste sur **Enregistrement libre-service**, puis renvoie à l'[écran de connexion](./logging-in.md). Les réglages de l'imprimante, de **Caméra du scanneur**, de **Démarrer sur le scanneur** et de **Server** restent sur la tablette ; après une nouvelle connexion, vous n'avez donc pas à reconfigurer l'imprimante.
 
 :::warning
 Ne vous déconnectez que lorsque vous devez changer de compte ou d'église. Une borne déconnectée a besoin du courriel du compte, du mot de passe et de tout code à deux facteurs avant de pouvoir enregistrer qui que ce soit.
@@ -169,6 +170,7 @@ Ne vous déconnectez que lorsque vous devez changer de compte ou d'église. Une 
 | Liste d'attente (quatre derniers chiffres du téléphone seulement, pendant deux heures au maximum) | Liste d'arrivée sur un poste d'enregistrement assisté | Suppression de chaque entrée, expiration ou déconnexion |
 | Imprimante sélectionnée | [Paramètres de l'imprimante](./printer-setup.md) | Choix de **Aucune imprimante** |
 | Caméra du scanneur, Démarrer sur le scanneur | Paramètres d'administration | Modification du réglage |
+| Adresse du serveur, si votre église en exploite un | Écran de connexion ou Paramètres d'administration | **Use the standard server** |
 | Modèles d'étiquettes en cache et thème de la borne | Téléchargés automatiquement | Actualisés à chaque chargement |
 
 ## Articles connexes

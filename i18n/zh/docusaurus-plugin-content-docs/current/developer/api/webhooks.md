@@ -96,7 +96,7 @@ Content-Type: application/json
 | `donation.created` | 礼物被记录（手动输入或在线）。开始时即为待定状态的礼物，会在首次以 `status` 为 `pending` 记录时触发一次；若其后完成，则随后触发 `donation.completed` |
 | `donation.updated` | 捐赠记录被编辑并保存。支付网关报告的状态变化不会触发此事件 |
 | `donation.completed` | 待定礼物完成，或失败的礼物通过重试得以支付。每笔礼物触发一次。记录时即已完成的礼物只会触发 `donation.created` |
-| `donation.refunded` | 礼物的全部或部分金额在 B1 中退款，或在会报告退款的网关中退款（Stripe、PayPal、Paystack；Kingdom Funding 仅报告作废）。每次退款触发一次。`refundAmount` 为本次退还的金额。部分退款后，`status` 保持为 `complete`，`amount` 为剩余金额；全额退款后，`status` 为 `refunded`，`amount` 为原始捐出的金额 |
+| `donation.refunded` | 礼物的全部或部分金额在 B1 中退款，或在会报告退款的网关中退款（Stripe、PayPal、Paystack；Kingdom Funding 仅报告作废，PawaPay 仅报告在 B1 中发起的退款）。每次退款触发一次。`refundAmount` 为本次退还的金额。部分退款后，`status` 保持为 `complete`，`amount` 为剩余金额；全额退款后，`status` 为 `refunded`，`amount` 为原始捐出的金额 |
 | `subscription.created` | 捐赠者开始一笔定期礼物（负载包含 `amount`、`interval` 和 `subscriptionFunds`） |
 | `subscription.cancelled` | 定期礼物停止：由捐赠者或工作人员在 B1 中取消，或在会报告此事件的网关中结束（Stripe、PayPal、Paystack）。负载包含 `subscriptionFunds`。暂停不会触发此事件 |
 | `attendance.recorded` | 访问被记录（手动输入或签到） |

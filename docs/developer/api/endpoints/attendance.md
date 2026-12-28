@@ -137,7 +137,7 @@ A B1Checkin tablet registered as a managed station authenticates with a `b1s_` s
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Attendance.View | List all visits. Filter by `?personId=` |
-| GET | `/:id` | JWT | Attendance.View | Get a visit by ID |
+| GET | `/:id` | JWT | Attendance.View | Get a visit by ID. `404` when it does not exist |
 | GET | `/checkin?serviceId=&peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Load check-in data for people at a service. Returns visits with visit sessions from the last logged date |
 | GET | `/active?peopleIds=` | JWT | Attendance.View or Attendance.Checkin | Current visits (see [below](#current-visits)) that have not been checked out, for a comma-separated list of person IDs. Each visit includes its `visitSessions`, each with its `session`. `400` when `peopleIds` is empty |
 | GET | `/code/:code` | JWT | Attendance.View or Attendance.Checkin | Current visits (see [below](#current-visits)) that have not been checked out and carry the security code `code` (case-insensitive), with `visitSessions` and their `session`. Used at checkout to find everyone checked in under one code |

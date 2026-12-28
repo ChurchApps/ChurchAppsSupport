@@ -185,12 +185,15 @@ File di esempio: `dotenv.sample.txt`
 
 | Variabile | Descrizione | Esempio |
 |----------|-------------|---------|
-| `EXPO_PUBLIC_STAGE` | Seleziona l'insieme di API a cui si connette l'app: `dev` (API locale su `http://127.0.0.1:8084`), `staging` oppure `prod` (il valore predefinito se non impostata) | `dev` |
+| `EXPO_PUBLIC_STAGE` | Seleziona l'insieme di API a cui si connette l'app: `dev` (API locale su `http://127.0.0.1:8084`), `staging`, `selfhost`, oppure vuoto per la produzione | `dev` |
+| `EXPO_PUBLIC_API_ROOT` | Solo `selfhost`: indirizzo base della tua API | `https://church.example.org/api` |
+| `EXPO_PUBLIC_CONTENT_ROOT` | Solo `selfhost`: indirizzo base dei file caricati | `https://church.example.org/api/content` |
+| `EXPO_PUBLIC_APP_ROOT` | Solo `selfhost`: indirizzo del sito B1App della chiesa | `https://church.example.org` |
 
-B1Checkin utilizza solo i moduli API Membership e Attendance, oltre all'URL di distribuzione dei contenuti; i loro indirizzi per ciascun stage sono impostati in `src/helpers/EnvironmentHelper.ts`.
+B1Checkin utilizza solo i moduli API Membership e Attendance, oltre all'URL di distribuzione dei contenuti; i loro indirizzi per ciascun stage sono impostati in `src/helpers/EnvironmentHelper.ts`. Un indirizzo del server inserito sul tablet (`src/helpers/ServerHelper.ts`) sostituisce lo stage.
 
 :::info
-Expo include nel bundle dell'app solo le variabili con il prefisso `EXPO_PUBLIC_`. Riavvia il server di sviluppo con `yarn start --reset-cache` dopo aver modificato `.env`.
+Expo include nel bundle dell'app solo le variabili con il prefisso `EXPO_PUBLIC_`. Riavvia il server di sviluppo con `yarn start --clear` dopo aver modificato `.env`.
 :::
 
 ---
