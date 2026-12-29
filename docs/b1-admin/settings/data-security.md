@@ -1,6 +1,6 @@
 ---
 title: "Data Security"
-description: "See how ChurchApps protects your church's data in B1 Admin, from hashed passwords and HTTPS to a separate database file for each church and GDPR data tools."
+description: "See how ChurchApps protects your church's data in B1 Admin, what is stored, which outside services receive it, how long copies are kept, and the GDPR data tools."
 ---
 
 # Data Security
@@ -22,19 +22,39 @@ While there is no such thing as a perfectly secure system, ChurchApps takes data
 
 ## Limiting Sensitive Data Stored
 
-Our first approach is to not store any more sensitive data than necessary. This means never storing any credit card or bank account details used for making donations. When a user makes a donation using B1.church Admin or B1, the credit card data is never transmitted to any of our servers, only your payment gateway (Stripe). This means in the event of a data breach, no credit card or bank info would be compromised.
+We never store the full card or bank account numbers used for giving. With Stripe, card details go straight from the giver's browser or phone to Stripe and never reach our servers. For a saved payment method we may keep a short description, such as the card type and last four digits.
 
-We also never store passwords in our system. All passwords are processed through a one-way hashing algorithm in which some of the data is destroyed, making it impossible for anyone to retrieve passwords from the database, even us. To verify passwords, the entered value must pass through the same one-way hash and produce the same result.
+We also never store passwords. Each password goes through a one-way hash, so nobody can read it back from the database, including us.
 
-After removing these two sources the only sensitive data that remains is a list of names and contact info.
+## What Is Stored
 
-:::tip
-Because ChurchApps never stores credit card or bank information, even a worst-case data breach would not expose financial account details. Only names and contact information would be at risk.
+What B1 holds depends on what your church enters. Much of it is private, and some of it is sensitive:
+
+- **People:** names, contact details, birth dates, gender, marital status, photos, households, and any custom fields, notes, and documents your church adds
+- **Children:** the same details as other people, plus check-in records and who may pick them up
+- **Health details:** name tag notes, which often hold a child's allergies, and anything about health your church puts in a form, note, or custom field
+- **Giving:** who gave, when, how much, and to which fund
+- **Attendance, groups, and serving**
+- **Messages:** emails, texts, group conversations, and private messages sent through B1
+- **Sign-ins:** login emails, sign-in times, and internet addresses
+
+Being listed in a church's records can also show a person's religion, which UK and EU law treats as sensitive.
+
+:::warning
+If someone broke into a church's records, any of the information above could be exposed. Full card and bank account numbers and readable passwords would not be, because we don't store them. Enter only what your church needs, and use [Roles & Permissions](./roles-permissions.md) to limit who can see it.
 :::
 
 ## Using Standard Best Practices
 
-We use the industry standard best practices for security, including encrypting all data in transit to and from our servers using HTTPS. All servers are hosted in a secure physical datacenter with Amazon Web Services. All database servers are stored behind a firewall and are inaccessible from the Internet.
+Data is encrypted on its way to and from our servers with HTTPS, and encrypted where it is stored on Amazon Web Services (AWS). The databases can't be reached directly from the internet.
+
+You can turn on [two-factor sign-in](../profile/managing-profile.md#two-factor-sign-in) for your own account, and Domain Admins can review changes in the [Audit Log](../reports/audit-log.md).
+
+## Backups
+
+Each church's file is copied to separate AWS storage, usually within 15 minutes of a change. We also keep older copies, usually up to two weeks old, in case a problem isn't noticed right away. Copies made before server maintenance are kept for up to 30 days. Backups are encrypted and are not public.
+
+When you delete or anonymize someone, the change is immediate in B1, but the older copies still hold that person until they are replaced or removed, which can take up to 30 days.
 
 ## Data Segregation
 
@@ -48,11 +68,11 @@ Because every church has its own file, its records are kept apart from every oth
 
 ## Limited Access
 
-Access to the production servers is strictly limited to the server administrators who require access. This is currently two individuals who are also members of the board. Developers, volunteers and other board members are not permitted access to the production servers.
+Only the server administrators who need it can sign in to the production servers. This is currently two individuals, who are also members of the board. Developers, volunteers, and other board members are not given access. Automated jobs also reach the servers to release updates and look after the databases.
 
 ## Privacy Policy
 
-Your data is yours and will never be sold to third parties. You can read our full privacy policy [here](https://churchapps.org/privacy).
+Your data is yours, and we never sell it. We do share some of it with the services that help us run B1, listed under [Sub-Processors](#sub-processors). You can read our full privacy policy [here](https://churchapps.org/privacy).
 
 ## GDPR Compliance
 
@@ -83,18 +103,41 @@ Anonymization is permanent. Donation totals and attendance counts are preserved 
 
 ### Data Processing
 
-ChurchApps acts as a **data processor** on behalf of your church (the **data controller**). Our [Data Processing Agreement](https://churchapps.org/terms) outlines the responsibilities of each party, including sub-processor usage, breach notification procedures, and data handling on termination.
+ChurchApps acts as a **data processor** on behalf of your church (the **data controller**). For our own records of the churches and leaders who sign up, ChurchApps is the controller. Our [Data Processing Agreement](https://churchapps.org/terms) outlines the responsibilities of each party, including sub-processor usage, breach notification procedures, and data handling on termination.
 
 ### International Data Transfers
 
-ChurchApps data is hosted on Amazon Web Services (AWS) in the United States. International data transfers from the UK/EU are covered by AWS's Standard Contractual Clauses (SCCs) under the [AWS Data Processing Addendum](https://aws.amazon.com/compliance/data-processing-addendum/). The AWS DPA is automatically incorporated into the AWS Service Terms for all customers. EU-based hosting is not required when appropriate transfer mechanisms like SCCs are in place.
+ChurchApps data is hosted on Amazon Web Services (AWS) in the United States. Transfers to AWS from the UK/EU are covered by its Standard Contractual Clauses (SCCs) under the [AWS Data Processing Addendum](https://aws.amazon.com/compliance/data-processing-addendum/). The AWS DPA is automatically incorporated into the AWS Service Terms for all customers. The other services listed below have their own terms.
 
 For details on how transfer risks have been evaluated, see the [Transfer Risk Assessment](./transfer-risk-assessment.md).
 
 ### Sub-Processors
 
-- **Amazon Web Services (AWS)** — Infrastructure hosting, data storage, and content delivery
-- **Stripe** — Payment processing for donations (no card data is stored by ChurchApps)
+These services receive some data so that B1 can work on churchapps.org's servers:
+
+| Service | What it is for | What it can receive |
+|---|---|---|
+| **Amazon Web Services (AWS)** | Runs our servers, stores data, sends email | All data in B1 |
+| **Vercel** | Runs the b1.church websites and member app | Pages visited, internet address, and browser details. When someone is signed in, their browser also sends their name, email, and sign-in token |
+| **Sentry** | Tells us when something breaks | Error details, which can include what was being saved at that moment, page addresses, internet address, and device. It also records the screen steps of some visits, with text hidden and images blocked out |
+| **Google Analytics** | Counts how B1 is used | Pages visited, device, approximate location, and which church's site it was |
+| **HubSpot** and **Mautic** | Our contact with churches that sign up | The church's name and address, and the name and email of the person who registered it. Mautic also receives the email address used at sign-in, to count sign-ins by church leaders |
+| **OpenRouter**, **Vercel**, **OpenAI**, and the AI companies they connect to | Help chat, AI people search, and AI website and sermon tools | What you type into the tool, which could include a name, website text and pictures, and sermon captions. AI people search does not send your member list |
+| **Expo**, **Apple**, **Google**, and browser makers | Deliver notifications to phones and browsers | The notification's text and the device's address for notifications |
+| **Google** | Checks against robots when someone gives, registers, or sends a form without signing in, and maps on church websites | Internet address, browser details, and the address being shown |
+| **OpenStreetMap** | Finds a church on the map | The church's address |
+
+These receive data only if your church or the person signing in chooses to use them:
+
+| Service | What it can receive |
+|---|---|
+| **Stripe**, **PayPal**, **Square**, **Paystack**, **PawaPay**, **Kingdom Funding**, or **ePayMints** | The giver's name, contact details, gift, and payment details |
+| **Google** or **Microsoft** sign-in | That the person is signing in to B1. They send us the person's name, email, and photo |
+| **Texting and WhatsApp providers**, such as Twilio or Clearstream | Phone numbers and message text |
+| **Google Drive**, **Dropbox**, **OneDrive**, and other file storage and content providers | The files your church links or stores there |
+| **Apps you connect yourself** with an API key, webhook, or AI assistant | Whatever you allow the app to read |
+
+If you run B1 on your own server, the services you set up take the place of these.
 
 :::info
 For full details on how we handle personal data, see our [Privacy Policy](https://churchapps.org/privacy) and [Terms of Service](https://churchapps.org/terms). If you have questions about GDPR compliance, contact us at support@churchapps.org.
