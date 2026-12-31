@@ -53,6 +53,7 @@ A request can include the person's name, photo, birth date, anniversary, email, 
 - **New photo** shows the uploaded picture. Applying it replaces the person's photo.
 - **Remove photo** appears when the member tapped **Remove photo** in the app. Applying it takes their photo down, so their record shows the default picture.
 - **Anniversary** shows the new anniversary date. Applying it saves the date on the person's record.
+- **Custom fields** your church lets members update (see [Fields members can see or update](../settings/customizations.md#member-app-fields)) appear with their own label, such as *Shirt Size*. Applying the request saves them to the person. You need permission to edit the field; if B1 can't save one, it shows the reason, applies nothing, and leaves the request open.
 
 The task will close automatically once the changes are applied.
 
