@@ -21,7 +21,15 @@ Maaaring i-access ng mga user na may permisong Server.Admin ang server admin pan
 
 1. Mag-log in sa [admin.b1.church](https://admin.b1.church)
 2. Buksan ang [Jump menu](../b1-admin/introduction.md#getting-around-with-the-jump-menu), palawakin ang **Settings**, at i-click ang **Server Admin**. (Maaari ka ring dumiretso sa `admin.b1.church/admin`.)
-3. Inililista ng Server Admin panel ang mga seksyon nito sa kaliwa sa tatlong grupo: **Directory** (Churches, Users, Impersonate User), **Operations** (Background Jobs, Commons, Usage Trends), at **System** (Translation Lookups, Server Health, Database Migrations)
+3. Ang panel ng Server Admin ay naglilista ng mga seksyon nito sa kaliwang bahagi sa tatlong grupo: **Directory** (Churches, Users, Impersonate User), **Operations** (Today, Background Jobs, Commons, Scorecard), at **System** (Translation Lookups, Server Health, Database Migrations)
+
+## Ngayon {#today}
+
+Ipinapakita ng seksyong **Today** kung sino ang kailangang asikasuhin ngayon. Sa ngayon, isa sa anim nitong kahon ang ginagamit: **Scheduled jobs**. Ang iba ay nagsasabing **Not watched yet**.
+
+Ang **Scheduled jobs** ay nagpapakita ng **All ran on time**, o kung ilang job ang kailangang pansinin. Nakalista sa ilalim ng mga kahon ang mga job na huminto o paulit-ulit na nabibigo, bawat isa kasama kung saan ito tumatakbo (**AWS** o **GitHub**) at huling tagumpay nito. Kapag nabigo mismo ang pagsusuri, sasabihin ng kahon na **Couldn't check** o **Couldn't check GitHub**, para hindi kailanman magmukhang magandang balita ang nabigong pagsusuri. Nagre-refresh ang page kada 5 minuto.
+
+Sinusuri lamang ang mga GitHub job sa production server ng ChurchApps, na nagpapadala rin ng email sa support nang isang beses kapag may huminto sa pagtatagumpay. Galing ang data sa [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Pag-reset ng Two-Factor Sign-In
 
@@ -111,6 +119,19 @@ Hindi maaaring magpadala ang mga simbahan ng email na sinulat ng simbahan (group
 3. I-click ang chip at kumpirmahin para aprubahan ang simbahan, o bawiin ang approval.
 
 Humihiling ng approval ang staff ng simbahan gamit ang butones na **Request review** sa Send Email dialog ng B1 Admin. Ipinapadala ang request sa support address at inililista ang pangalan ng simbahan, ID, petsa ng registration, lokasyon, at kung sino ang humiling. Isang request kada linggo ang maaaring ipadala ng simbahan. Tingnan ang [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) para sa araw-araw na allowance at sa awtomatikong pag-pause dahil sa bounce at reklamo.
+
+## Scorecard {#scorecard}
+
+Pumalit ang seksyong **Scorecard** sa Usage Trends. May isang row ito para sa bawat isa sa huling 12 buong buwan:
+
+- **Signed In** -- mga simbahang may nag-sign in sa B1 Admin, B1, Lessons.church, o FreePlay, na may bilang para sa bawat produkto. Kasama rin ang mga FreePlay TV.
+- **FreeShow** -- isang pagtantya, dahil walang login ang FreeShow: mga computer na nagbukas nito sa buwang iyon, mula sa Google Analytics, na hinati sa 3.
+- **Active Churches** -- mga simbahang naka-sign in kasama ang pagtatantya ng FreeShow.
+- **Countries** -- kung nasaan ang mga simbahang naka-sign in.
+- **New That Stayed** -- sa mga simbahang nagpatala sa buwang iyon, ilan ang nag-sign in sa 5 o higit pang araw sa unang 90 araw nila. Walang laman ito hanggang makumpleto ng lahat ng mga ito ang kanilang 90 araw.
+- **Cost Per Church** at **Equivalent Per Church** -- magkano ang gastos sa paglilingkod sa bawat aktibong simbahan, kasama ang halagang babayaran ng isang karaniwang simbahan para sa katulad na mga tool.
+
+Ituro ang isang may salungguhit na numero para makita kung paano ito kinuwenta. Ang **What the numbers mean**, sa ilalim ng talahanayan, ay nagpapaliwanag sa bawat column. Nananatiling walang laman ang mga column na nakadepende sa FreeShow hanggang sa maikonekta ang Google Analytics sa server.
 
 ## Ulat ng Mga Bagong Simbahan {#new-churches-report}
 

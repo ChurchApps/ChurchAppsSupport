@@ -1,6 +1,6 @@
 ---
 title: "Sécurité des données"
-description: "Découvrez comment ChurchApps protège les données de votre église dans B1 Admin, des mots de passe hachés et du HTTPS à un fichier de base de données distinct pour chaque église et aux outils de données RGPD."
+description: "Découvrez comment ChurchApps protège les données de votre église dans B1 Admin, ce qui est stocké, quels services externes les reçoivent, combien de temps les copies sont conservées, et les outils de données RGPD."
 ---
 
 # Sécurité des données
@@ -22,19 +22,39 @@ Aucun système n'est parfaitement sûr, mais ChurchApps prend la sécurité des 
 
 ## Limiter les données sensibles stockées {#limiting-sensitive-data-stored}
 
-Notre première approche consiste à ne pas stocker plus de données sensibles que nécessaire. Cela signifie que nous ne conservons jamais les coordonnées de carte de crédit ou de compte bancaire utilisées pour les dons. Lorsqu'un utilisateur fait un don depuis B1.church Admin ou B1, les données de la carte ne sont jamais transmises à nos serveurs, seulement à votre passerelle de paiement (Stripe). En cas de violation de données, aucune information de carte ou de compte bancaire ne pourrait donc être compromise.
+Nous ne stockons jamais les numéros complets de carte ou de compte bancaire utilisés pour les dons. Avec Stripe, les données de carte sont envoyées directement du navigateur ou du téléphone du donateur à Stripe et n'atteignent jamais nos serveurs. Pour un moyen de paiement enregistré, nous pouvons conserver une brève description, comme le type de carte et les quatre derniers chiffres.
 
-Nous ne stockons également jamais les mots de passe dans notre système. Tous les mots de passe passent par un algorithme de hachage à sens unique qui détruit une partie des données, rendant impossible la récupération des mots de passe depuis la base de données, même pour nous. Pour vérifier un mot de passe, la valeur saisie doit passer par le même hachage à sens unique et produire le même résultat.
+Nous ne stockons jamais non plus les mots de passe. Chaque mot de passe est soumis à un hachage à sens unique, de sorte que personne ne peut le relire dans la base de données, nous compris.
 
-Une fois ces deux sources retirées, la seule donnée sensible restante est une liste de noms et de coordonnées.
+## Ce qui est stocké {#what-is-stored}
 
-:::tip
-Comme ChurchApps ne stocke jamais les informations de carte ou de compte bancaire, même dans le pire scénario de violation de données, les coordonnées financières ne seraient pas exposées. Seuls les noms et les coordonnées seraient en jeu.
+Ce que B1 contient dépend de ce que votre église saisit. Une grande partie est privée, et une partie est sensible :
+
+- **Personnes :** noms, coordonnées, dates de naissance, sexe, situation matrimoniale, photos, foyers, ainsi que les champs personnalisés, notes et documents que votre église ajoute
+- **Enfants :** les mêmes informations que pour les autres personnes, ainsi que les enregistrements d'arrivée et les personnes autorisées à venir les chercher
+- **Données de santé :** notes des étiquettes de nom, qui contiennent souvent les allergies d'un enfant, et toute information sur la santé que votre église place dans un formulaire, une note ou un champ personnalisé
+- **Dons :** qui a donné, quand, combien et à quel fonds
+- **Présences, groupes et service**
+- **Messages :** courriels, messages textes, conversations de groupe et messages privés envoyés via B1
+- **Connexions :** courriels de connexion, heures de connexion et adresses internet
+
+Le fait d'être inscrit dans les registres d'une église peut aussi révéler la religion d'une personne, que le droit britannique et européen considère comme une donnée sensible.
+
+:::warning
+Si quelqu'un s'introduisait dans les registres d'une église, toutes les informations ci-dessus pourraient être exposées. Les numéros complets de carte et de compte bancaire ainsi que les mots de passe lisibles ne le seraient pas, car nous ne les stockons pas. Ne saisissez que ce dont votre église a besoin, et utilisez [Rôles et autorisations](./roles-permissions.md) pour limiter qui peut les voir.
 :::
 
 ## Appliquer les bonnes pratiques standard {#using-standard-best-practices}
 
-Nous appliquons les bonnes pratiques de sécurité reconnues par l'industrie, notamment le chiffrement de toutes les données en transit vers et depuis nos serveurs au moyen de HTTPS. Tous les serveurs sont hébergés dans un centre de données physique sécurisé d'Amazon Web Services. Tous les serveurs de bases de données sont placés derrière un pare-feu et sont inaccessibles depuis Internet.
+Les données sont chiffrées lors de leur transit vers nos serveurs et depuis ceux-ci avec HTTPS, et chiffrées lorsqu'elles sont stockées sur Amazon Web Services (AWS). Les bases de données ne sont pas accessibles directement depuis Internet.
+
+Vous pouvez activer la [connexion en deux étapes](../profile/managing-profile.md#two-factor-sign-in) pour votre propre compte, et les administrateurs de domaine peuvent consulter les modifications dans le [journal d'audit](../reports/audit-log.md).
+
+## Sauvegardes {#backups}
+
+Le fichier de chaque église est copié sur un stockage AWS distinct, généralement dans les 15 minutes suivant une modification. Nous conservons aussi des copies plus anciennes, généralement jusqu'à deux semaines, au cas où un problème ne serait pas remarqué immédiatement. Les copies réalisées avant une maintenance des serveurs sont conservées jusqu'à 30 jours. Les sauvegardes sont chiffrées et ne sont pas publiques.
+
+Lorsque vous supprimez ou anonymisez une personne, la modification est immédiate dans B1, mais les copies plus anciennes conservent encore cette personne jusqu'à leur remplacement ou leur suppression, ce qui peut prendre jusqu'à 30 jours.
 
 ## Séparation des données {#data-segregation}
 
@@ -48,11 +68,11 @@ Chaque église disposant de son propre fichier, ses enregistrements sont sépar�
 
 ## Accès limité {#limited-access}
 
-L'accès aux serveurs de production est strictement limité aux administrateurs de serveurs qui en ont besoin. Il s'agit actuellement de deux personnes, également membres du conseil d'administration. Les développeurs, les bénévoles et les autres membres du conseil n'ont pas accès aux serveurs de production.
+Seuls les administrateurs de serveurs qui en ont besoin peuvent se connecter aux serveurs de production. Il s'agit actuellement de deux personnes, également membres du conseil d'administration. Les développeurs, les bénévoles et les autres membres du conseil n'y ont pas accès. Des tâches automatisées accèdent aussi aux serveurs pour publier les mises à jour et entretenir les bases de données.
 
 ## Politique de confidentialité {#privacy-policy}
 
-Vos données vous appartiennent et ne seront jamais vendues à des tiers. Vous pouvez lire notre politique de confidentialité complète [ici](https://churchapps.org/privacy).
+Vos données vous appartiennent, et nous ne les vendons jamais. Nous en partageons toutefois une partie avec les services qui nous aident à faire fonctionner B1, listés sous [Sous-traitants ultérieurs](#sub-processors). Vous pouvez lire notre politique de confidentialité complète [ici](https://churchapps.org/privacy).
 
 ## Conformité au RGPD {#gdpr-compliance}
 
@@ -83,18 +103,41 @@ L'anonymisation est définitive. Les totaux de dons et les nombres de présences
 
 ### Traitement des données {#data-processing}
 
-ChurchApps agit en tant que **sous-traitant de données** pour le compte de votre église (le **responsable du traitement**). Notre [accord de traitement des données](https://churchapps.org/terms) définit les responsabilités de chaque partie, notamment le recours à des sous-traitants ultérieurs, les procédures de notification de violation et le traitement des données à la résiliation.
+ChurchApps agit en tant que **sous-traitant de données** pour le compte de votre église (le **responsable du traitement**). Pour nos propres registres des églises et des responsables qui s'inscrivent, ChurchApps est le responsable du traitement. Notre [accord de traitement des données](https://churchapps.org/terms) définit les responsabilités de chaque partie, notamment le recours à des sous-traitants ultérieurs, les procédures de notification de violation et le traitement des données à la résiliation.
 
 ### Transferts internationaux de données {#international-data-transfers}
 
-Les données de ChurchApps sont hébergées sur Amazon Web Services (AWS) aux États-Unis. Les transferts internationaux depuis le Royaume-Uni ou l'UE sont couverts par les clauses contractuelles types (CCT) d'AWS, dans le cadre de l'[addendum sur le traitement des données d'AWS](https://aws.amazon.com/compliance/data-processing-addendum/). L'addendum d'AWS est automatiquement intégré aux conditions de service d'AWS pour tous les clients. Un hébergement dans l'UE n'est pas nécessaire lorsque des mécanismes de transfert appropriés, comme les CCT, sont en place.
+Les données de ChurchApps sont hébergées sur Amazon Web Services (AWS) aux États-Unis. Les transferts vers AWS depuis le Royaume-Uni ou l'UE sont couverts par ses clauses contractuelles types (CCT), dans le cadre de l'[addendum sur le traitement des données d'AWS](https://aws.amazon.com/compliance/data-processing-addendum/). L'addendum DPA d'AWS est automatiquement intégré aux conditions de service d'AWS pour tous les clients. Les autres services listés ci-dessous ont leurs propres conditions.
 
 Pour plus de détails sur l'évaluation des risques liés aux transferts, voir l'[évaluation des risques de transfert](./transfer-risk-assessment.md).
 
 ### Sous-traitants ultérieurs {#sub-processors}
 
-- **Amazon Web Services (AWS)** — Hébergement de l'infrastructure, stockage des données et diffusion de contenu
-- **Stripe** — Traitement des paiements des dons (ChurchApps ne stocke aucune donnée de carte)
+Ces services reçoivent certaines données afin que B1 puisse fonctionner sur les serveurs de churchapps.org :
+
+| Service | Utilisation | Ce qu'il peut recevoir |
+|---|---|---|
+| **Amazon Web Services (AWS)** | Fait fonctionner nos serveurs, stocke les données, envoie les courriels | Toutes les données de B1 |
+| **Vercel** | Fait fonctionner les sites b1.church et l'application pour membres | Pages consultées, adresse internet et détails du navigateur. Lorsqu'une personne est connectée, son navigateur envoie aussi son nom, son courriel et son jeton de connexion |
+| **Sentry** | Nous signale lorsqu'une erreur survient | Détails des erreurs, qui peuvent inclure ce qui était en cours d'enregistrement à ce moment-là, adresses de pages, adresse internet et appareil. Il enregistre aussi les étapes à l'écran de certaines visites, le texte étant masqué et les images bloquées |
+| **Google Analytics** | Compte l'utilisation de B1 | Pages consultées, appareil, localisation approximative et site de l'église concernée |
+| **HubSpot** et **Mautic** | Notre contact avec les églises qui s'inscrivent | Le nom et l'adresse de l'église, et le nom et le courriel de la personne qui l'a enregistrée. Mautic reçoit aussi l'adresse courriel utilisée à la connexion, pour compter les connexions des responsables d'églises |
+| **OpenRouter**, **Vercel**, **OpenAI** et les entreprises d'IA auxquelles ils se connectent | Chat d'aide, recherche de personnes assistée par IA, outils d'IA pour les sites web et les sermons | Ce que vous saisissez dans l'outil, qui peut inclure un nom, du texte et des images de site web, et des légendes de sermons. La recherche de personnes assistée par IA n'envoie pas votre liste de membres |
+| **Expo**, **Apple**, **Google** et les éditeurs de navigateurs | Livrent les notifications aux téléphones et aux navigateurs | Le texte de la notification et l'adresse de l'appareil pour les notifications |
+| **Google** | Détecte les robots lorsqu'une personne fait un don, s'inscrit ou envoie un formulaire sans se connecter, et affiche les cartes sur les sites des églises | Adresse internet, détails du navigateur et adresse affichée |
+| **OpenStreetMap** | Localise une église sur la carte | L'adresse de l'église |
+
+Ces services ne reçoivent des données que si votre église ou la personne qui se connecte choisit de les utiliser :
+
+| Service | Ce qu'il peut recevoir |
+|---|---|
+| **Stripe**, **PayPal**, **Square**, **Paystack**, **PawaPay**, **Kingdom Funding** ou **ePayMints** | Le nom du donateur, ses coordonnées, le don et les détails de paiement |
+| Connexion avec **Google** ou **Microsoft** | Le fait que la personne se connecte à B1. Ils nous transmettent son nom, son courriel et sa photo |
+| **Services de messagerie texte et WhatsApp**, comme Twilio ou Clearstream | Numéros de téléphone et texte des messages |
+| **Google Drive**, **Dropbox**, **OneDrive** et d'autres fournisseurs de stockage et de contenu de fichiers | Les fichiers que votre église y lie ou y stocke |
+| **Applications que vous connectez vous-même** avec une clé d'API, un webhook ou un assistant IA | Tout ce que vous autorisez l'application à lire |
+
+Si vous faites fonctionner B1 sur votre propre serveur, les services que vous configurez remplacent ceux-ci.
 
 :::info
 Pour tous les détails sur la façon dont nous traitons les données personnelles, consultez notre [politique de confidentialité](https://churchapps.org/privacy) et nos [conditions d'utilisation](https://churchapps.org/terms). Si vous avez des questions sur la conformité au RGPD, écrivez-nous à support@churchapps.org.

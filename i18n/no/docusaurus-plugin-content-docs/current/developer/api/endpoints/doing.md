@@ -160,6 +160,15 @@ Basissti: `/doing/times`
 | POST | `/` | JWT | Plan edit | Opprett eller oppdater tider |
 | DELETE | `/:id` | JWT | Plan edit | Slett en tid |
 
+## Handle på vegne av et barn {#acting-for-a-child}
+
+En husstands Hovedperson eller Ektefelle kan arbeide med husstandens barns tjenesteposter mens de er logget inn som seg selv. Et barn er noen med rollen Barn som ikke er kjent for å være 18 eller eldre; en Hovedperson eller Ektefelle som er kjent for å være under 18, kvalifiserer ikke. Regelen er `HouseholdRole` i `Api/src/shared/helpers/`, brukt gjennom `HouseholdAccess`.
+
+- **Lister**: legg til `?personId=` med barnets id på `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (bare oppgaver tildelt barnet), eller `/doing/tasks/cards/my`. `401` når den som kaller ikke kan handle for den personen.
+- **Endringer**: godta eller avslå et oppdrag, lagre eller slette blokkeringsdatoer og planleggingspreferanser (send barnets `personId`), og `POST /doing/tasks/:id/complete` på et kort tildelt barnet.
+
+Tilkoblede apper og API-nøkler handler bare for sin eier, så de avvises for et barn.
+
 ## Tildelinger
 
 Basissti: `/doing/assignments`
@@ -177,8 +186,8 @@ Basissti: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Hent tildelinger for flere planer etter kommaseparerte plan-ID-er |
 | GET | `/plan/:planId` | JWT | — | Hent alle tildelinger for en plan |
 | POST | `/` | JWT | Plan edit | Opprett eller oppdater tildelinger (setter status til "Unconfirmed" som standard) |
-| POST | `/accept/:id` | JWT | — | Godta en tildeling (må være den tildelte personen) |
-| POST | `/decline/:id` | JWT | — | Avslå en tildeling (må være den tildelte personen) |
+| POST | `/accept/:id` | JWT | — | Godta et oppdrag (må være den tildelte personen eller [deres forelder](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Avslå et oppdrag (må være den tildelte personen eller [deres forelder](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Utsted en ny kalendertoken for den innloggede brukeren, som gjør at alle lenker utstedt tidligere slutter å fungere. Returnerer `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Bruk svaret tokenet bærer: setter tildelingen til Accepted eller Declined, varsler tjenestens ledere, og ved avslag lagres det valgfrie skjemafeltet `reason` (opptil 255 tegn), og posisjonen fylles med en erstatter når planen har `autoReplaceOnDecline`. Returnerer en HTML-side; samme tokenregler og feil som for GET |
 | POST | `/signup` | JWT | — | Selvpåmelding til en posisjon. Body: `{ positionId }`. Posisjonen må tillate selvpåmelding og ha plass; oppretter en Accepted-tildeling. Avvises med "Signup deadline has passed" når planens påmeldingsfrist (telt tilbake fra første gudstjenestetid, som ovenfor) har passert |
@@ -212,8 +221,8 @@ Basissti: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Hent flere blokkeringsdatoer etter kommaseparerte ID-er |
 | GET | `/my` | JWT | — | Hent blokkeringsdatoer for den innloggede brukeren |
 | GET | `/upcoming` | JWT | — | Hent alle kommende blokkeringsdatoer for kirken |
-| POST | `/` | JWT | Plans.Edit or own record | Opprett eller oppdater blokkeringsdatoer (setter personId til innlogget bruker hvis den ikke er oppgitt) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Slett en blokkeringsdato |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Opprett eller oppdater blokkeringsdatoer (setter personId til innlogget bruker hvis den ikke er oppgitt) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Slett en blokkeringsdato |
 
 ## Planleggingspreferanser
 
@@ -226,7 +235,7 @@ Basissti: `/doing/schedulingPreferences`
 | GET | `/my` | JWT | — | Hent den innloggede brukerens planleggingspreferanse |
 | GET | `/people?ids=` | JWT | — | Hent preferansene til flere personer etter kommaseparerte person-ID-er (`[]` uten `ids`) |
 | GET | `/:id` | JWT | — | Hent en planleggingspreferanse etter ID |
-| POST | `/` | JWT | Plans.Edit or own record | Opprett eller oppdater planleggingspreferanser (batch). `personId` settes til den innloggede brukeren som standard. En person har én post, så lagring oppdaterer den eksisterende |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Opprett eller oppdater planleggingspreferanser (batch). `personId` settes til den innloggede brukeren som standard. En person har én post, så lagring oppdaterer den eksisterende |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Slett en planleggingspreferanse |
 
 ## Oppgaver {#tasks}
@@ -260,7 +269,7 @@ En oppgave med en `workflowId` er et arbeidsflytkort (se [Arbeidsflyter](#workfl
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Flytt et kort til et annet steg i arbeidsflyten. Body: `{ stepId }` (400 når steget ikke finnes i kortets arbeidsflyt). Dette er en manuell flytting: stegets handlinger og `onEnter`-ruter kjøres ikke, men stegets frist og, for et ikke-tildelt kort, dets standard ansvarlige gjelder fortsatt |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Flytt et kort manuelt til neste steg i `sort`-rekkefølge. Kortet returneres uendret når det ikke finnes et neste steg |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Flytt et kort manuelt til forrige steg. Kortet returneres uendret når det ikke finnes et forrige steg |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Fullfør kortets nåværende steg. Body: `{ routeId? }`. Med id-en til en rute på kortets nåværende steg, følger kortet den: til rutens `targetStepId` (og kjører det stegets handlinger og `onEnter`-ruter), eller, for en `targetWorkflowId`, lukkes kortet og et nytt kort for samme emne starter i den arbeidsflyten. Uten rute, eller med en rute uten mål, lukkes kortet. Et kort for bekreftelse av tjenesteoppdrag lukkes ikke på denne måten: det forblir åpent, utsatt til svarfristen, til frivillige svarer |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Fullfør kortets nåværende steg. Body: `{ routeId? }`. Med id-en til en rute på kortets nåværende steg, følger kortet den: til rutens `targetStepId` (og kjører det stegets handlinger og `onEnter`-ruter), eller, for en `targetWorkflowId`, lukkes kortet og et nytt kort for samme emne starter i den arbeidsflyten. Uten rute, eller med en rute uten mål, lukkes kortet. Et kort for bekreftelse av tjenesteoppdrag lukkes ikke på denne måten: det forblir åpent, utsatt til svarfristen, til frivillige svarer |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Lukk et kort uten å kjøre ruter eller handlinger, og før `Removed` i historikken. Bruk dette for å fjerne et kort fra en tavle; `DELETE /:id` avviser arbeidsflytkort |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Tildel kortet på nytt. Body: `{ assignedToType, assignedToId, assignedToLabel }`. Endringen føres i kortets historikk, og en nytildelt person får beskjed med mindre de tildelte kortet til seg selv |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Fest eller løsne et korts tildeling. Body: `{ pinned }` (standard true). Mens den er festet, brukes ikke stegets standard ansvarlige når kortet går inn i steget |

@@ -21,7 +21,15 @@ Server.Admin अनुमति वाले उपयोगकर्ता B1 A
 
 1. [admin.b1.church](https://admin.b1.church) में लॉग इन करें
 2. [Jump menu](../b1-admin/introduction.md#getting-around-with-the-jump-menu) खोलें, **Settings** का विस्तार करें, और **Server Admin** पर क्लिक करें। (आप सीधे `admin.b1.church/admin` पर भी जा सकते हैं।)
-3. सर्वर एडमिन पैनल बाईं ओर तीन समूहों में अपने अनुभाग सूचीबद्ध करता है: **Directory** (Churches, Users, Impersonate User), **Operations** (Background Jobs, Commons, Usage Trends), और **System** (Translation Lookups, Server Health, Database Migrations)
+3. Server Admin पैनल अपने अनुभाग बाईं ओर तीन समूहों में सूचीबद्ध करता है: **Directory** (Churches, Users, Impersonate User), **Operations** (Today, Background Jobs, Commons, Scorecard), और **System** (Translation Lookups, Server Health, Database Migrations)
+
+## आज {#today}
+
+**Today** अनुभाग दिखाता है कि अभी किसे किसी व्यक्ति की ज़रूरत है। अभी तक इसके छह बॉक्सों में से केवल एक उपयोग में है: **Scheduled jobs**। बाकी **Not watched yet** कहते हैं।
+
+**Scheduled jobs** **All ran on time** दिखाता है, या कितनी जॉब्स पर ध्यान देने की ज़रूरत है। जो जॉब रुक गए हैं या लगातार विफल हो रहे हैं, वे बॉक्सों के नीचे सूचीबद्ध होते हैं, हर एक के साथ कि वह कहाँ चलता है (**AWS** या **GitHub**) और उसकी अंतिम सफलता। यदि जाँच स्वयं विफल हो जाए, तो बॉक्स **Couldn't check** या **Couldn't check GitHub** कहता है, ताकि विफल जाँच कभी अच्छी खबर जैसी न लगे। पेज हर 5 मिनट में रीफ़्रेश होता है।
+
+GitHub जॉब्स की जाँच केवल ChurchApps के प्रोडक्शन सर्वर पर होती है, जो सहायता को एक बार ईमेल भी करता है जब उनमें से कोई सफल होना बंद कर दे। डेटा [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health) से आता है।
 
 ## दो-चरणीय साइन-इन रीसेट करना
 
@@ -111,6 +119,19 @@ Writers टैब किसी गीतकार के ChurchApps अकाउ
 3. चर्च को स्वीकृत करने, या किसी स्वीकृति को रद्द करने के लिए चिप पर क्लिक करें और पुष्टि करें।
 
 चर्च स्टाफ़ B1 Admin के Send Email डायलॉग में **Request review** बटन से स्वीकृति माँगते हैं। अनुरोध सहायता पते पर ईमेल होता है और चर्च का नाम, ID, पंजीकरण तारीख, स्थान, और किसने माँगा, सूचीबद्ध करता है। एक चर्च हर सप्ताह एक अनुरोध भेज सकता है। दैनिक भत्ते और bounces और शिकायतों पर स्वचालित रोक के लिए [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) देखें।
+
+## स्कोरकार्ड {#scorecard}
+
+**Scorecard** अनुभाग ने Usage Trends की जगह ले ली है। इसमें पिछले 12 पूर्ण महीनों में से हर एक के लिए एक पंक्ति होती है:
+
+- **Signed In** -- वे चर्च जिनमें किसी ने B1 Admin, B1, Lessons.church, या FreePlay में साइन इन किया, हर उत्पाद के लिए एक गिनती के साथ। FreePlay टीवी उपकरण भी गिने जाते हैं।
+- **FreeShow** -- एक अनुमान, क्योंकि FreeShow में कोई लॉगिन नहीं होता: वे कंप्यूटर जिन्होंने उस महीने उसे खोला, Google Analytics से, 3 से विभाजित।
+- **Active Churches** -- साइन इन किए गए चर्च प्लस FreeShow अनुमान।
+- **Countries** -- वे देश जहाँ साइन इन किए गए चर्च हैं।
+- **New That Stayed** -- उस महीने साइन अप करने वाले चर्चों में से, कितनों ने अपने पहले 90 दिनों में 5 या अधिक दिनों पर साइन इन किया। जब तक उन सभी के 90 दिन नहीं बीत जाते, यह खाली रहता है।
+- **Cost Per Church** और **Equivalent Per Church** -- हर सक्रिय चर्च को सेवा देने की लागत, और समान उपकरणों के लिए एक औसत चर्च जो भुगतान करता, उसके बगल में।
+
+किसी रेखांकित संख्या पर इंगित करें ताकि देख सकें कि वह कैसे निकाली गई। तालिका के नीचे **What the numbers mean** हर कॉलम की व्याख्या करता है। FreeShow पर निर्भर कॉलम तब तक खाली रहते हैं जब तक सर्वर पर Google Analytics जुड़ा न हो।
 
 ## नए चर्च रिपोर्ट {#new-churches-report}
 

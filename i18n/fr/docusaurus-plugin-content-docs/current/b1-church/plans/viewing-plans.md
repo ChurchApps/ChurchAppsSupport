@@ -48,6 +48,27 @@ Chaque affectation affiche la **date du service**, puis le **nom du plan** et vo
 Votre église peut vous envoyer des **rappels** avant les cultes auxquels vous êtes planifié, par courriel et sous forme de notification dans l'application. Si votre église envoie des textos, vous pouvez aussi les recevoir par texto en activant les **Messages texte** dans vos [préférences de notification](../getting-started/notification-preferences.md). Si vous n'avez pas encore répondu, vous pouvez **Accepter** ou **Refuser** directement depuis le courriel de rappel -- aucune connexion n'est nécessaire.
 :::
 
+## Gérer l'horaire de votre enfant {#your-childs-schedule}
+
+Si un enfant de votre foyer sert, vous pouvez répondre à sa place depuis votre propre compte. Il n'a pas besoin de compte de connexion.
+
+Une rangée de boutons près du haut de la page Plans affiche **Moi** et le nom de chaque enfant. Appuyez sur un enfant pour voir son horaire. Vous pouvez alors :
+
+- **Accepter** ou **Refuser** leurs demandes, y compris **Tout accepter**
+- Ajouter ou supprimer leurs **Dates de blocage**
+- Modifier leurs **Préférences de planification**
+- Voir leurs affectations à venir et passées
+
+Appuyez sur **Moi** pour revenir à votre propre horaire. **S'inscrire pour servir** et **Calendrier des services** ne sont disponibles que sur votre propre horaire.
+
+Lorsque vous ouvrez un plan auquel votre enfant participe, ses postes apparaissent dans une section intitulée **Pour** et son nom (par exemple **Pour Emma**), avec les mêmes boutons **Accepter** et **Refuser**. Lorsque vous répondez, les responsables du ministère voient que vous avez répondu pour votre enfant, par exemple « Sarah (pour Emma) a accepté ».
+
+Les demandes de service et les rappels de votre enfant vous parviennent aussi, commençant par « Pour Emma : ». Vos [préférences de notification](../getting-started/notification-preferences.md) personnelles déterminent comment ils vous parviennent.
+
+:::info
+Les boutons apparaissent lorsque votre rôle dans le foyer est **Chef de famille** ou **Conjoint** et que le rôle de l'enfant est **Enfant**. Ils n'apparaissent pas pour un enfant dont la date de naissance indique qu'il a 18 ans ou plus. Si votre enfant n'apparaît pas, demandez à votre église de vérifier les rôles dans votre foyer, puis déconnectez-vous et reconnectez-vous.
+:::
+
 ## Accepter plusieurs demandes à la fois {#accepting-several-requests-at-once}
 
 Lorsque plusieurs affectations attendent dans **Votre réponse est attendue**, un lien **Tout accepter** apparaît en haut de cette section. Appuyez dessus pour accepter toutes les demandes en attente d'un coup. Avant d'accepter, B1 vérifie chaque demande par rapport à votre horaire et ignore celles qui tombent à une date que vous avez bloquée, après la date limite d'inscription du plan, ou en même temps qu'une affectation que vous avez déjà acceptée (y compris une autre demande acceptée au cours de la même opération). Les demandes ignorées restent dans la liste avec une note telle que « 2 acceptées sur 3. Examinez les demandes restantes une à une. », suivie d'une ligne par demande indiquant la raison (**Indisponible**, **La date limite d'inscription est passée.** ou **Chevauche une autre affectation**). Si B1 ne peut pas vérifier votre horaire, rien n'est accepté et vous voyez « Impossible de vérifier votre horaire. Veuillez réessayer. »

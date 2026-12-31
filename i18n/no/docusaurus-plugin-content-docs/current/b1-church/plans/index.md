@@ -16,12 +16,13 @@ Delen **Planer** i B1.church lar deg se tjenesteplanene du er satt opp på. Ente
 Planer kan inneholde flere typer innhold, avhengig av hvordan kirken din har satt dem opp:
 
 - **Dine oppdrag** – Se hvilke posisjoner du er satt opp på, og når du er nødvendig. Hvert oppdrag viser navnet på posisjonen, datoen for gudstjenesten og statusen din (for eksempel Akseptert, Takket nei eller Trenger svar). Du kan akseptere nye oppdrag (eller flere samtidig med **Aksepter alle**), oppgi en valgfri grunn når du takker nei, og trekke tilbake et du allerede har akseptert hvis planene dine endrer seg.
-- **Planleggingspreferanser** – Si fra til planleggerne hvor mange ganger i måneden du vil tjenestegjøre, hvilke gudstjenestetider du foretrekker, og om husstanden din skal planlegges sammen.
-- **Tjenestekalender** – Abonner på tidspunktene du har akseptert, slik at de vises i din egen kalenderapp.
-- **Sangbibliotek** – Hvis menigheten din legger til en fane **Songs**, kan du bla gjennom alle sanger i alle tonearter, søke etter tittel eller artist, og åpne sangtekster, akkorder, noter og øvingsspor. Se [Sangbibliotek](./songs.md).
 - **Gudstjenesteorden** – Se gudstjenesteordenen med tidsangivelser, sangopplysninger og beskrivelser av elementene, slik at du vet forløpet i gudstjenesten på forhånd.
 - **Læreplaninnhold** – Noen planer inkluderer tilknyttet leksjons- eller læreplaninnhold fra leverandører som [Lessons.church](../content/lessons.md). Du kan forhåndsvise dette innholdet direkte i planen.
 - **Blokkeringsdatoer** – Gi beskjed til teamlederne dine når du ikke er tilgjengelig, ved å administrere blokkeringsdatoene dine.
+- **Planleggingspreferanser** – Si fra til planleggerne hvor mange ganger i måneden du vil tjenestegjøre, hvilke gudstjenestetider du foretrekker, og om husstanden din skal planlegges sammen.
+- **Barnets tjenesteplan** -- Hvis du er forelder, svar på forespørsler og angi blokkeringsdatoer [for et barn i husstanden din](./viewing-plans.md#your-childs-schedule).
+- **Tjenestekalender** – Abonner på tidspunktene du har akseptert, slik at de vises i din egen kalenderapp.
+- **Sangbibliotek** – Hvis menigheten din legger til en fane **Songs**, kan du bla gjennom alle sanger i alle tonearter, søke etter tittel eller artist, og åpne sangtekster, akkorder, noter og øvingsspor. Se [Sangbibliotek](./songs.md).
 - **Forhåndsvisning på Hjem** – Dine neste oppdrag vises også i seksjonen **Du tjener** på [Hjem-dashbordet](../getting-started/navigating.md#home), der du kan akseptere eller takke nei til dem som trenger svar.
 
 ## Komme i gang

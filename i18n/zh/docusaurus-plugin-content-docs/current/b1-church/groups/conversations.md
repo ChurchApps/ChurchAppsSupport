@@ -61,6 +61,20 @@ description: "了解如何在 B1.church 小组聊天中发布、编辑、回应�
 
 工具栏会为您的文字添加简单的 Markdown 格式：`**bold**`、`_italic_`，行首的 `- ` 表示项目符号列表，`1. ` 表示编号列表。您也可以自行输入这些符号。聊天中的所有人都能看到格式化后的消息；网页链接仍可点击（在新标签页中打开）；指向图片（.jpg、.png、.gif 等）的链接会在消息下方显示图片；换行也会被保留。相同的格式设置同样适用于公告、[领袖备注](./group-details.md#leader-notes)和私信。
 
+## 附加文件 {#attaching-a-file}
+
+如果教会已连接自己的 Google Drive、Dropbox 或 OneDrive，消息框左侧会显示一个回形针图标（**Attach a file**）。使用它可分享照片或文档：
+
+1. 如果想随文件附上说明，请先在消息框中输入。
+2. 点击回形针，选择一个不超过 10 MB 的 **PDF**、**JPG** 或 **PNG** 文件。
+3. 文件会上传并立即发送，同时附上您输入的文字。
+
+图片会显示在对话中；点击即可查看全尺寸。PDF 会以文件名显示；点击即可打开。如需发送多个文件，请逐个发送。
+
+附件可在**聊天**、**公告**（供负责人使用）以及[私人消息](../community/messages.md)中使用。[负责人备注](./group-details.md#leader-notes)仅支持文字。文件保存在教会自己的存储空间中，只有能够阅读该对话的人才能从对话中打开它们。（在 Google Drive 上，B1 会以链接形式共享每个文件，因此任何获得该 Drive 链接的人都可以打开它。）删除消息也会删除文件。"Attachment not available" 表示文件已被移除，或您没有访问权限。
+
+如果您看不到回形针图标，说明教会尚未连接自己的存储空间。管理员可以在 B1 Admin 的[设置 > 文件存储](/docs/b1-admin/settings/church-settings#file-storage)中进行设置。
+
 ## 编辑或删除您的消息 {#editing-or-deleting-your-messages}
 
 您可以编辑或删除您发布的任何消息：

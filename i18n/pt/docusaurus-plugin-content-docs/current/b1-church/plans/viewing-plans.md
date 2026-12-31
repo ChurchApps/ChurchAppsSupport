@@ -48,6 +48,27 @@ Cada atribuição mostra a **data do serviço**, depois o **nome do plano** e a 
 Sua igreja pode enviar **lembretes** antes dos cultos para os quais você foi escalado, por e-mail e como notificação do aplicativo. Se sua igreja enviar mensagens de texto, você também pode recebê-las por SMS ativando **Mensagens de texto** nas suas [Preferências de notificação](../getting-started/notification-preferences.md). Se você ainda não respondeu, pode **Aceitar** ou **Recusar** diretamente pelo e-mail de lembrete -- sem precisar entrar.
 :::
 
+## Gerenciando a escala do seu filho {#your-childs-schedule}
+
+Se uma criança do seu domicílio serve, você pode responder por ela a partir da sua própria conta. Ela não precisa de login.
+
+Uma linha de botões perto do topo da página Planos mostra **Eu** e o nome de cada criança. Toque em uma criança para ver a escala dela. Então você pode:
+
+- **Aceitar** ou **Recusar** as solicitações dela, incluindo **Aceitar todas**
+- Adicionar ou remover as **Datas de indisponibilidade** dela
+- Editar as **Preferências de escala** dela
+- Ver as escalas futuras e passadas dela
+
+Toque em **Eu** para voltar à sua própria escala. **Inscrever-se para servir** e **Calendário de serviço** aparecem apenas na sua própria escala.
+
+Quando você abre um plano do qual seu filho participa, as posições dele aparecem em uma seção com o título **Para** e o nome dele (por exemplo, **Para Emma**), com os mesmos botões **Aceitar** e **Recusar**. Quando você responde, os líderes do ministério veem que você respondeu pela sua criança, por exemplo, "Sarah (para Emma) aceitou".
+
+As solicitações de serviço e os lembretes da sua criança também chegam a você, começando com "Para Emma:". Suas próprias [Preferências de notificação](../getting-started/notification-preferences.md) definem como eles chegam até você.
+
+:::info
+Os botões aparecem quando o seu papel no domicílio é **Responsável** ou **Cônjuge** e o papel da criança é **Filho(a)**. Eles não aparecem para uma criança cuja data de nascimento mostre que ela tem 18 anos ou mais. Se a sua criança não aparecer, peça à sua igreja que verifique os papéis do domicílio e depois saia e entre novamente.
+:::
+
 ## Aceitando várias solicitações de uma vez {#accepting-several-requests-at-once}
 
 Quando mais de uma atribuição está aguardando em **Precisa da sua resposta**, um link **Aceitar todas** aparece no topo dessa seção. Toque nele para aceitar todas as solicitações pendentes de uma vez. Antes de aceitar, o B1 verifica cada solicitação com a sua agenda e pula qualquer uma que caia em uma data que você bloqueou, depois do prazo de inscrição do plano, ou no mesmo horário de algo que você já aceitou (incluindo outra solicitação aceita na mesma etapa). As solicitações puladas continuam na lista com uma nota como "Aceitas 2 de 3. Analise as solicitações restantes individualmente.", seguida de uma linha por solicitação explicando o motivo (**Indisponível**, **O prazo de inscrição já passou.** ou **Sobrepõe outra atribuição**). Se o B1 não conseguir verificar a sua agenda, nada é aceito e você vê "Não foi possível verificar sua agenda. Tente novamente."

@@ -160,6 +160,15 @@ Caminho base: `/doing/times`
 | POST | `/` | JWT | Plan edit | Cria ou atualiza horários |
 | DELETE | `/:id` | JWT | Plan edit | Exclui um horário |
 
+## Agindo em nome de uma criança {#acting-for-a-child}
+
+O Responsável ou o Cônjuge de um domicílio pode trabalhar com os registros de serviço dos filhos do domicílio enquanto está conectado como ele mesmo. Uma criança é alguém com o papel Filho(a) que não se sabe ter 18 anos ou mais; um Responsável ou Cônjuge que se sabe ter menos de 18 anos não se qualifica. A regra é `HouseholdRole` em `Api/src/shared/helpers/`, aplicada por meio de `HouseholdAccess`.
+
+- **Listas**: adicione `?personId=` com o id da criança a `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (somente tarefas atribuídas à criança) ou `/doing/tasks/cards/my`. `401` quando o chamador não pode agir em nome dessa pessoa.
+- **Alterações**: aceitar ou recusar uma atribuição, salvar ou excluir datas de indisponibilidade e preferências de escala (envie o `personId` da criança) e `POST /doing/tasks/:id/complete` em um card atribuído à criança.
+
+Aplicativos conectados e chaves de API agem somente para o seu proprietário, então são recusados para uma criança.
+
 ## Atribuições
 
 Caminho base: `/doing/assignments`
@@ -177,8 +186,8 @@ Caminho base: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Obtém as atribuições de vários planos por IDs de planos separados por vírgula |
 | GET | `/plan/:planId` | JWT | — | Obtém todas as atribuições de um plano |
 | POST | `/` | JWT | Plan edit | Cria ou atualiza atribuições (define o status como "Unconfirmed" por padrão) |
-| POST | `/accept/:id` | JWT | — | Aceita uma atribuição (precisa ser a pessoa designada) |
-| POST | `/decline/:id` | JWT | — | Recusa uma atribuição (precisa ser a pessoa designada) |
+| POST | `/accept/:id` | JWT | — | Aceita uma atribuição (precisa ser a pessoa designada ou [o responsável dela](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Recusa uma atribuição (precisa ser a pessoa designada ou [o responsável dela](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Emite um novo token de calendário para o usuário atual, o que faz deixar de funcionar todo link emitido antes. Retorna `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Aplica a resposta contida no token: define a atribuição como Aceita ou Recusada, notifica os líderes do ministério e, em caso de recusa, armazena o campo opcional de formulário `reason` (até 255 caracteres) e preenche a posição com um substituto quando o plano tem `autoReplaceOnDecline`. Retorna uma página HTML; mesmas regras de token e erros do GET |
 | POST | `/signup` | JWT | — | Inscrição própria em uma posição. Corpo: `{ positionId }`. A posição precisa permitir inscrição própria e ter vaga; cria uma atribuição Aceita. Rejeitada com "Signup deadline has passed" depois que o prazo de inscrição do plano (contado a partir do primeiro horário de culto, como acima) passa |
@@ -212,8 +221,8 @@ Caminho base: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Obtém várias datas de indisponibilidade por IDs separados por vírgula |
 | GET | `/my` | JWT | — | Obtém as datas de indisponibilidade do usuário atual |
 | GET | `/upcoming` | JWT | — | Obtém todas as datas de indisponibilidade futuras da igreja |
-| POST | `/` | JWT | Plans.Edit or own record | Cria ou atualiza datas de indisponibilidade (define o personId como o usuário atual, se não informado) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Exclui uma data de indisponibilidade |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Cria ou atualiza datas de indisponibilidade (define o personId como o usuário atual, se não informado) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Exclui uma data de indisponibilidade |
 
 ## Preferências de escala
 
@@ -226,7 +235,7 @@ Um registro por pessoa, lido pelo preenchimento automático dos planos: `maxPerM
 | GET | `/my` | JWT | — | Obtém a preferência de escala do usuário atual |
 | GET | `/people?ids=` | JWT | — | Obtém as preferências de várias pessoas por IDs de pessoas separados por vírgula (`[]` sem `ids`) |
 | GET | `/:id` | JWT | — | Obtém uma preferência de escala pelo ID |
-| POST | `/` | JWT | Plans.Edit or own record | Cria ou atualiza preferências de escala (em lote). `personId` assume o usuário atual por padrão. Cada pessoa tem um único registro, então salvar atualiza o existente |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Cria ou atualiza preferências de escala (em lote). `personId` assume o usuário atual por padrão. Cada pessoa tem um único registro, então salvar atualiza o existente |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Exclui uma preferência de escala |
 
 ## Tarefas {#tasks}
@@ -260,7 +269,7 @@ Uma tarefa com `workflowId` é um card de fluxo de trabalho (veja [Fluxos de tra
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Move um card para outra etapa do seu fluxo. Corpo: `{ stepId }` (400 quando a etapa não está no fluxo do card). É uma movimentação manual: as ações e as rotas `onEnter` da etapa não são executadas, mas o prazo dela e, para um card sem responsável, o responsável padrão ainda se aplicam |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Move manualmente um card para a próxima etapa na ordem de `sort`. O card é retornado sem alteração quando não há próxima etapa |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Move manualmente um card para a etapa anterior. O card é retornado sem alteração quando não há etapa anterior |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Conclui a etapa atual de um card. Corpo: `{ routeId? }`. Com o ID de uma rota da etapa atual do card, o card segue por ela: para o `targetStepId` da rota (executando as ações e as rotas `onEnter` dessa etapa), ou, para um `targetWorkflowId`, o card é fechado e um novo card para o mesmo assunto começa nesse fluxo. Sem rota, ou com uma rota sem destino, o card é fechado. Um card de confirmação de atendimento não é fechado dessa forma: ele permanece aberto, adiado até o prazo de resposta, até que o voluntário responda |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Conclui a etapa atual de um card. Corpo: `{ routeId? }`. Com o ID de uma rota da etapa atual do card, o card segue por ela: para o `targetStepId` da rota (executando as ações e as rotas `onEnter` dessa etapa), ou, para um `targetWorkflowId`, o card é fechado e um novo card para o mesmo assunto começa nesse fluxo. Sem rota, ou com uma rota sem destino, o card é fechado. Um card de confirmação de atendimento não é fechado dessa forma: ele permanece aberto, adiado até o prazo de resposta, até que o voluntário responda |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Fecha um card sem executar rotas ou ações, e registra `Removed` no histórico dele. Use isso para tirar um card de um quadro; `DELETE /:id` recusa cards de fluxo de trabalho |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Reatribui um card. Corpo: `{ assignedToType, assignedToId, assignedToLabel }`. A mudança é registrada no histórico do card, e uma pessoa recém-atribuída é notificada, a menos que tenha atribuído o card a si mesma |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Fixa ou desfixa a atribuição de um card. Corpo: `{ pinned }` (padrão true). Enquanto fixado, o responsável padrão de uma etapa não é aplicado quando o card entra nela |

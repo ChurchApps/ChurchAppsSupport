@@ -74,7 +74,7 @@ Cada núcleo familiar pode ter uma lista de pessoas que são — ou não — aut
 2. Clique em **Adicionar**. Pesquise uma pessoa existente, ou adicione alguém não no sistema inserindo seu **Nome**, **Relacionamento** e uma foto.
 3. Defina o **Status**:
    - **Autorizada** -- No checkout, esta pessoa aparece como um card de busca tocável com sua foto, tornando a busca verificada rápida.
-   - **Não Autorizada** -- Se alguém tentar buscar sob este nome, o quiosque bloqueia o checkout com um aviso. Um membro da equipe pode substituir, e a substituição é registrada no registro de presença.
+   - **Não Autorizada** -- Se alguém tentar buscar sob este nome, o quiosque bloqueia o checkout com um aviso. Um membro da equipe pode liberar a retirada mesmo assim, e essa exceção fica no registro de presença. A lista é verificada novamente quando o checkout é confirmado, então uma alteração feita aqui passa a valer imediatamente, mesmo que o quiosque já esteja com a família aberta.
 
 Clique no chip de status de uma pessoa no card para alternar entre Autorizada e Não Autorizada.
 

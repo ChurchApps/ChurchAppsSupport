@@ -171,3 +171,7 @@ Husstander lar deg koble familiemedlemmer sammen. Dette er spesielt nyttig for [
 6. Velg husstandsrollen til hvert nytt medlem, og klikk **Save** for å fullføre oppsettet av husstanden. Ingenting lagres før du klikker **Save**.
 
 Hvis personen ikke finnes i B1 ennå, klikker du på **Add New Person** under søket i stedet. I tillegg til navn, tittel, e-post og mobilnummer ber dialogen om **Household Role** (Head, Spouse, Child eller Other). Den nye personen opprettes og plasseres i denne husstanden med den rollen. Klikk **Save** for å fullføre.
+
+:::info Hva husstandsrollene styrer
+Den som har rollen **Hovedperson** eller **Ektefelle** kan handle på vegne av husstandsmedlemmer med rollen **Barn** i B1-appen: svare på [tjenesteforespørslene deres](../../b1-church/plans/viewing-plans.md#your-childs-schedule), angi blokkeringsdatoene deres og se oppgavene deres. De får også barnets tjenesteforespørsler og påminnelser. Dette stopper når barnets fødselsdato viser at de er 18, og gjelder aldri en Hovedperson eller Ektefelle hvis fødselsdato viser at de er under 18. Sjekk rollene hvis en forelder ikke ser barnet sitt, eller hvis noen ikke skal ha denne tilgangen.
+:::

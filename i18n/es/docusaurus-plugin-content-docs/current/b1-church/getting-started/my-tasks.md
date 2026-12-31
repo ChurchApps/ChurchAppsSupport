@@ -34,6 +34,10 @@ Cuando llega una notificación sobre una tarea o tarjeta (una nueva asignación 
 
 Cuando se le asigna una tarjeta de flujo de trabajo, también recibe un correo con los detalles de la tarjeta y un botón **Abrir tarjeta** que lo lleva al mismo lugar. Si abre un enlace a una tarjeta asignada a otra persona, la tarjeta se abre aquí cuando tiene permiso para verla.
 
+### Tarjetas y tareas de tu hijo {#your-childs-tasks}
+
+Si eres el **Jefe de familia** o el **Cónyuge** de tu hogar, **My tasks** también tiene una sección para cada hijo que tenga elementos abiertos, como **For Emma**. Lista las tarjetas y tareas asignadas a ese hijo. Puedes abrir una tarjeta y tocar **Complete** (o su botón de resultado) por él. Posponer, las notas y las filas **Call** y **Email** no se muestran en la tarjeta de un hijo, y las tareas simples de un hijo son solo de lectura. Estos elementos aparecen solo en **My tasks**, no en Inicio ni en tu página Yo.
+
 ## Trabajar una tarjeta
 
 Las tarjetas provienen de los flujos de trabajo que el personal de la iglesia configura en B1 Admin (por ejemplo, un flujo de seguimiento de visitantes). Toque una tarjeta para abrirla. La hoja muestra:

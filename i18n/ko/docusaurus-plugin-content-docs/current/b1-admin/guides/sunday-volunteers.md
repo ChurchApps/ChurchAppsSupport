@@ -109,8 +109,9 @@ B1 Admin은 더 이상 반복 일정으로 업무를 만들지 않습니다. 사
 1. 봉사자는 [B1.church 및 B1 App](../../b1-church/plans/viewing-plans.md)에서 자신의 계획을 볼 수 있습니다
 2. 휴대폰이나 컴퓨터에서 배정을 바로 수락하거나 거절할 수 있습니다
 3. 참여할 수 없는 주일을 이용 불가 날짜로 설정하고 [일정 선호도](../../b1-church/plans/viewing-plans.md#scheduling-preferences)를 정할 수 있으며, 자신의 캘린더 앱에서 수락한 봉사 시간을 구독할 수 있습니다. 앱을 쓰지 않는 봉사자라면 팀 페이지에서 이용 불가 날짜를 입력해 줄 수 있습니다([이용 불가 날짜](../serving/plans.md#block-out-dates) 참조)
-4. 계획은 연습을 위해 출력하거나 무대 뒤에 게시할 수 있으며, **Include chord charts**를 체크하면 각 찬양곡의 코드 차트 페이지가 함께 인쇄됩니다
-5. 봉사자는 [봉사자 신청 페이지](../../b1-church/serving/volunteer-signup.md)에서 모집 중인 자리를 둘러보고 신청할 수 있습니다
+4. 부모는 봉사하는 자녀를 위해 요청에 응답하고 불가능한 날짜를 설정할 수 있습니다 (참고: [자원봉사자가 자녀인 경우](../serving/plans.md#child-volunteers))
+5. 리허설을 위해 계획을 인쇄하거나 무대 뒤에 게시할 수 있으며, **Include chord charts**를 체크하면 각 찬양곡의 코드 차트 페이지가 함께 인쇄됩니다
+6. 봉사자는 [봉사자 신청 페이지](../../b1-church/serving/volunteer-signup.md)에서 모집 중인 자리를 둘러보고 신청할 수 있습니다
 
 :::tip
 B1 App의 푸시 알림은 봉사자에게 새 배정이 생기거나 계획이 변경될 때 알려 줍니다.

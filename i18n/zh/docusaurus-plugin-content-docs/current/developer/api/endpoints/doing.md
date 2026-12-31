@@ -160,6 +160,15 @@ Authorization: Bearer <token>
 | POST | `/` | JWT | Plan edit | 创建或更新时间 |
 | DELETE | `/:id` | JWT | Plan edit | 删除时间 |
 
+## 代子女行事 {#acting-for-a-child}
+
+家庭的户主或配偶可以以本人身份登录，处理该家庭子女的服事记录。子女是指家庭角色为子女、且未知是否已满 18 岁的人；已知未满 18 岁的户主或配偶不符合条件。该规则为 `Api/src/shared/helpers/` 中的 `HouseholdRole`，通过 `HouseholdAccess` 应用。
+
+- **列表**：对 `GET /doing/assignments/my`、`/doing/blockoutDates/my`、`/doing/schedulingPreferences/my`、`/doing/tasks`（仅限分配给该子女的任务）或 `/doing/tasks/cards/my` 添加 `?personId=` 并附上子女的 id。当调用者无权代该人行事时，返回 `401`。
+- **更改**：接受或拒绝安排、保存或删除不可服事日期和排班偏好（需发送子女的 `personId`），以及对分配给子女的卡片调用 `POST /doing/tasks/:id/complete`。
+
+已连接的应用和 API 密钥只能代其所有者行事，因此对子女的请求会被拒绝。
+
 ## 安排
 
 基础路径：`/doing/assignments`
@@ -177,8 +186,8 @@ Authorization: Bearer <token>
 | GET | `/plan/ids?planIds=` | JWT | — | 根据逗号分隔的计划 ID 获取多个计划的安排 |
 | GET | `/plan/:planId` | JWT | — | 获取某计划的所有安排 |
 | POST | `/` | JWT | Plan edit | 创建或更新安排（状态默认为 "Unconfirmed"） |
-| POST | `/accept/:id` | JWT | — | 接受安排（必须是被分配的人员本人） |
-| POST | `/decline/:id` | JWT | — | 婉拒安排（必须是被分配的人员本人） |
+| POST | `/accept/:id` | JWT | — | 接受安排（必须是被分配的人员本人或[其家长](#acting-for-a-child)） |
+| POST | `/decline/:id` | JWT | — | 婉拒安排（必须是被分配的人员本人或[其家长](#acting-for-a-child)） |
 | POST | `/my/calendar/reset` | JWT | — | 为当前用户签发新的日历令牌，使之前签发的所有链接全部失效。返回 `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | 应用令牌所携带的回复：将安排设为已接受或已婉拒，通知事工的负责人；若婉拒，则保存可选的表单字段 `reason`（最多 255 个字符），并且当计划设置了 `autoReplaceOnDecline` 时，用替补人员填补该岗位。返回 HTML 页面；令牌规则和错误与 GET 相同 |
 | POST | `/signup` | JWT | — | 自助报名某个岗位。请求体：`{ positionId }`。该岗位必须允许自助报名且仍有名额；将创建一条已接受的安排。计划的报名截止时间（如上所述，从其第一个礼拜时间倒推计算）已过后，将返回 "Signup deadline has passed" |
@@ -212,8 +221,8 @@ Authorization: Bearer <token>
 | GET | `/ids?ids=` | JWT | — | 根据逗号分隔的 ID 获取多个不可服事日期 |
 | GET | `/my` | JWT | — | 获取当前用户的不可服事日期 |
 | GET | `/upcoming` | JWT | — | 获取教会所有即将到来的不可服事日期 |
-| POST | `/` | JWT | Plans.Edit or own record | 创建或更新不可服事日期（若未提供 personId，则默认为当前用户） |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | 删除不可服事日期 |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 创建或更新不可服事日期（若未提供 personId，则默认为当前用户） |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 删除不可服事日期 |
 
 ## 排班偏好
 
@@ -226,7 +235,7 @@ Authorization: Bearer <token>
 | GET | `/my` | JWT | — | 获取当前用户的排班偏好 |
 | GET | `/people?ids=` | JWT | — | 按逗号分隔的人员 ID 获取多人的偏好（未提供 `ids` 时返回 `[]`） |
 | GET | `/:id` | JWT | — | 根据 ID 获取排班偏好 |
-| POST | `/` | JWT | Plans.Edit or own record | 创建或更新排班偏好（批量）。`personId` 默认为当前用户。每人只有一条记录，因此保存时会更新其已有记录 |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 创建或更新排班偏好（批量）。`personId` 默认为当前用户。每人只有一条记录，因此保存时会更新其已有记录 |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | 删除排班偏好 |
 
 ## 任务 {#tasks}
@@ -260,7 +269,7 @@ Authorization: Bearer <token>
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | 将卡片移至其工作流中的另一个步骤。请求体：`{ stepId }`（若该步骤不在卡片所属工作流中，返回 400）。这是手动移动：该步骤的动作和 `onEnter` 路由不会运行，但其到期日期，以及对于未分配的卡片其默认负责人，仍会生效 |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | 按 `sort` 顺序手动将卡片移至下一个步骤。若没有下一个步骤，则原样返回该卡片 |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | 手动将卡片移回上一个步骤。若没有上一个步骤，则原样返回该卡片 |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | 完成卡片当前步骤。请求体：`{ routeId? }`。若提供了卡片当前步骤上某路由的 ID，卡片将沿该路由前进：前往该路由的 `targetStepId`（并运行该步骤的动作和 `onEnter` 路由）；若为 `targetWorkflowId`，则卡片关闭，并在该工作流中为同一对象开始一张新卡片。若没有路由，或路由没有目标，则卡片关闭。服事安排确认卡片不能通过此方式关闭：它会保持未完成，并被暂缓至回复截止时间，直到志愿者作出回应 |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | 完成卡片当前步骤。请求体：`{ routeId? }`。若提供了卡片当前步骤上某路由的 ID，卡片将沿该路由前进：前往该路由的 `targetStepId`（并运行该步骤的动作和 `onEnter` 路由）；若为 `targetWorkflowId`，则卡片关闭，并在该工作流中为同一对象开始一张新卡片。若没有路由，或路由没有目标，则卡片关闭。服事安排确认卡片不能通过此方式关闭：它会保持未完成，并被暂缓至回复截止时间，直到志愿者作出回应 |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | 在不运行路由和动作的情况下关闭卡片，并在其历史记录中记录 `Removed`。用于将卡片从看板上移除；`DELETE /:id` 会拒绝工作流卡片 |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | 重新分配卡片。请求体：`{ assignedToType, assignedToId, assignedToLabel }`。此变更会记录在卡片的历史中；被新分配的人员会收到通知，除非其是将卡片分配给自己的人 |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | 固定或取消固定卡片的分配。请求体：`{ pinned }`（默认为 true）。固定期间，卡片进入某步骤时不会应用该步骤的默认负责人 |

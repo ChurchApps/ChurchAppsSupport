@@ -109,8 +109,9 @@ Les bénévoles affectés voient automatiquement leurs plans et peuvent y répon
 1. Les bénévoles consultent leurs plans sur [B1.church et dans l'application B1](../../b1-church/plans/viewing-plans.md)
 2. Ils peuvent accepter ou refuser les affectations directement depuis leur téléphone ou leur ordinateur
 3. Ils peuvent indiquer des dates d'indisponibilité pour les semaines où ils ne sont pas disponibles et leurs [préférences de planification](../../b1-church/plans/viewing-plans.md#scheduling-preferences), et s'abonner à leurs créneaux de service acceptés dans leur propre application de calendrier. Pour les bénévoles qui n'utilisent pas l'application, vous pouvez saisir les dates d'indisponibilité sur la page de l'équipe (voir [Dates d'indisponibilité](../serving/plans.md#block-out-dates))
-4. Les plans peuvent être imprimés pour les répétitions ou affichés en coulisses, avec une page de grille d'accords pour chaque chant si vous cochez **Inclure les grilles d'accords**
-5. Les bénévoles peuvent parcourir les postes ouverts et s'y inscrire via la [page d'inscription des bénévoles](../../b1-church/serving/volunteer-signup.md)
+4. Les parents peuvent répondre aux demandes et définir des dates de blocage pour un enfant qui sert (voir [Lorsqu'un bénévole est un enfant](../serving/plans.md#child-volunteers))
+5. Les plans peuvent être imprimés pour les répétitions ou affichés en coulisses, avec une page de grille d'accords pour chaque chant si vous cochez **Inclure les grilles d'accords**
+6. Les bénévoles peuvent parcourir les postes ouverts et s'y inscrire via la [page d'inscription des bénévoles](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 Les notifications push de l'application B1 avertissent les bénévoles lorsqu'ils reçoivent de nouvelles affectations ou lorsque les plans sont modifiés.

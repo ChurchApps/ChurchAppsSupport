@@ -37,6 +37,10 @@ B1 Admin s'intègre à **Stripe**, **Kingdom Funding**, **Paystack** (pour les �
 Votre Clé secrète Stripe n'est affichée qu'une seule fois. Copiez-la dans un endroit sûr avant de quitter le tableau de bord Stripe. Si vous la perdez, vous devrez générer une nouvelle clé.
 :::
 
+:::info
+Toute personne pouvant modifier les paramètres de votre église reçoit un courriel lorsque les dons en ligne sont configurés ou que leur compte change. Voir [Courriel lors d'une modification des paramètres de dons](giving-settings.md#change-alerts).
+:::
+
 ## Choisir votre devise {#choosing-your-currency}
 
 Après avoir sélectionné Stripe comme fournisseur, une liste déroulante **Devise** apparaît à côté de vos clés API. Choisissez la devise qui correspond à la devise de règlement de votre compte Stripe afin que les dons soient débités correctement.

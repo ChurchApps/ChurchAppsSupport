@@ -182,7 +182,7 @@ Aggiungi il link di registrazione alla pagina "Pianifica la tua visita" o "Sono 
 
 B1 cerca innanzitutto le persone già presenti in **Persone**. Un membro della famiglia viene abbinato a una persona esistente quando esattamente una persona ha lo stesso nome e la stessa email o lo stesso numero di telefono. Un bambino inserito senza email o telefono viene abbinato per nome all'interno del nucleo familiare abbinato. Le persone abbinate vengono riutilizzate così come sono -- l'iscrizione non modifica mai i loro dati, la foto né lo stato di membership -- e chiunque sia nuovo entra nel nucleo familiare abbinato.
 
-Quando nessuno corrisponde, l'iscrizione crea un nuovo nucleo familiare con il cognome del contatto principale e una scheda persona per ogni membro della famiglia. Tutti i nuovi vengono aggiunti a **Persone** con lo stato di membership **Visitatore**, con il contatto principale come capofamiglia.
+Quando nessuno corrisponde, l'iscrizione crea un nuovo nucleo familiare con il cognome del contatto principale e una scheda persona per ogni membro della famiglia. Tutti i nuovi vengono aggiunti a **Persone** con lo stato di membership **Visitatore**, con il contatto principale come capofamiglia. Poiché chiunque può aprire la pagina di iscrizione, non può aggiungere un **Coniuge** a una famiglia già esistente: quella persona viene salvata come **Altro**, e il personale può [cambiare il ruolo](../people/adding-people.md#managing-households).
 
 Le persone abbinate e quelle nuove vengono aggiunte al gruppo che hai scelto (se non ne fanno già parte) e, se attivato, vedono registrata la loro presenza. I commenti vengono salvati come nota sul contatto principale.
 

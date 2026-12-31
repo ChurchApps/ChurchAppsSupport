@@ -79,7 +79,7 @@ Der Code erscheint unter dem Inhalt jedes veröffentlichten Beitrags. Der Kommen
 
 ### In der App anzeigen {#showing-it-in-the-app}
 
-Standardmäßig wird der Code nur auf Ihrer Website angezeigt. Um ihn auch in der App Ihrer Gemeinde anzuzeigen, aktivieren Sie unter dem Codefeld **Auch in der App anzeigen** und klicken Sie auf **Speichern**. Er erscheint dann unter jedem Beitrag, den ein Mitglied in der App über **Alle Neuigkeiten** öffnet. In der Vorschau des Beitrags, die sich vom Startbildschirm öffnet, wird er nicht angezeigt; diese Vorschau endet mit **Auf der Website ansehen**.
+Standardmäßig wird der Code nur auf Ihrer Website angezeigt. Um ihn auch in der App Ihrer Gemeinde anzuzeigen, aktivieren Sie unter dem Codefeld **Auch in der App anzeigen** und klicken Sie auf **Speichern**. Er erscheint dann unter jedem Beitrag, den ein Mitglied in der App öffnet, sowohl vom Startbildschirm als auch über **Alle Neuigkeiten**.
 
 Code, der für eine Website-Seite geschrieben wurde, passt nicht immer auf einen Telefonbildschirm. Öffnen Sie daher nach dem Einschalten einen Beitrag in der App.
 

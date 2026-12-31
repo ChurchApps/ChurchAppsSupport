@@ -145,6 +145,12 @@ description: "B1 Admin에서 자원봉사 일정 설정하기: 날짜별 예배 
 회원 신청 페이지에서는 각 계획의 빈 자리가 먼저 카테고리별로, 그다음 이름별로 나열됩니다. [설정 > 자원봉사 신청](../settings/church-settings.md#volunteer-signup)에서 **Show only the next week of each plan type**(계획 유형별로 다음 주만 표시)을 켜지 않으면, 회원은 빈 자리가 있는 모든 예정 주를 볼 수 있습니다.
 :::
 
+## 자원봉사자가 자녀인 경우 {#child-volunteers}
+
+부모는 봉사하는 자녀를 대신해 응답할 수 있습니다. **자녀** 가구 역할을 가진 사람을 예약하면, 그 가구의 **세대주**와 **배우자**도 봉사 요청, 이메일로 보내는 일정, 문자, 알림을 받습니다. 이때 자녀의 이름으로 시작합니다(예: "For Emma: ..."). 부모는 B1 앱에서 수락 또는 거절하고, 자녀의 불가능한 날짜를 추가하고, 자녀의 일정 선호도를 설정할 수 있습니다. 응답하면 리더들에게 누가 대신 응답했는지 알려 주며, 예를 들어 "Sarah (for Emma) accepted"처럼 표시됩니다.
+
+자녀에게 이메일, 전화번호, 로그인이 없어도 작동합니다. 자녀와 부모가 같은 이메일 주소나 전화번호를 공유하면, 그 주소나 번호로 두 통이 아니라 한 통만 보내집니다. 이것이 제대로 작동하려면 가구 역할이 정확해야 합니다. [가구 관리](../people/adding-people.md#managing-households)를 참고하세요. 부모가 보는 내용은 [자녀의 일정 관리](../../b1-church/plans/viewing-plans.md#your-childs-schedule)를 참고하세요.
+
 ## 자원봉사자 알림 {#volunteer-reminders}
 
 B1은 자원봉사자가 배정된 예배 전에 자동으로 알림을 보낼 수 있으므로, 매주 팀을 일일이 챙길 필요가 없습니다. 알림은 **배정된 모든 사람**에게 전송됩니다. 즉 이미 확인한 사람과 아직 응답하지 않은 사람 모두에게 갑니다. 예외는 [확인 워크플로](./workflows.md#serving-assignment-confirmations)를 통해 보낸 요청입니다. 이 경우 해당 자원봉사자는 수락한 후에만 알림을 받는데, 그 전까지는 워크플로가 후속 조치를 담당하기 때문입니다. 각 알림 이메일에는 자원봉사자의 자리, 예배 날짜, 계획 메모, 그리고 사용자 지정 메시지가 포함됩니다.
@@ -168,7 +174,7 @@ B1은 자원봉사자가 배정된 예배 전에 자동으로 알림을 보낼 �
 
 ### 문자 알림 {#text-reminders}
 
-**Text**(문자) 옵션은 교회에 문자 서비스 제공자가 연결되어 있을 때만 나타납니다. 문자는 교회의 문자 서비스 제공자를 통해 발송되며, 문자 한 통마다 교회에 비용이 발생할 수 있습니다. 자원봉사자는 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 **Text messages**(문자 메시지)를 켜 두고 프로필에 휴대폰 번호가 있어야만 문자 알림을 받습니다. 문자 메시지를 보낼 권한이 있는 직원은 자원봉사자의 [기록](../people/adding-people.md#text-reminders)에서 자원봉사자의 **Text reminders**를 켤 수 있습니다. 모든 문자는 교회 이름으로 시작하며, 단일 문자 메시지로 보내지고, "Reply STOP to opt out."(수신 거부는 STOP으로 답장하세요.)로 끝납니다. STOP으로 답장한 사람은 교회로부터 더 이상 문자를 받지 않습니다. STOP 답장이 B1에 전달되도록 하려면, [문자 설정](../settings/church-settings.md#texting)에 있는 **Inbound (STOP) webhook URL**(수신(STOP) 웹훅 URL)을 제공자의 수신 메시지 웹훅에 붙여 넣으세요.
+**Text** 옵션은 교회에 문자 서비스 제공자가 연결되어 있을 때만 나타납니다. 문자는 교회의 문자 서비스 제공자를 통해 발송되며, 문자 한 통마다 교회에 비용이 발생할 수 있습니다. 자원봉사자는 [알림 설정](../../b1-church/getting-started/notification-preferences.md)에서 **Text messages**를 켜 두고 프로필에 휴대폰 번호가 있어야만 문자 알림을 받습니다. 자녀의 알림을 받는 부모는 본인 프로필에서 이 두 가지가 모두 필요합니다. 문자 메시지를 보낼 권한이 있는 직원은 자원봉사자의 [기록](../people/adding-people.md#text-reminders)에서 자원봉사자의 **Text reminders**를 켤 수 있습니다. 모든 문자는 교회 이름으로 시작하며, 단일 문자 메시지로 보내지고, "Reply STOP to opt out."(수신 거부는 STOP으로 답장하세요.)로 끝납니다. STOP으로 답장한 사람은 교회로부터 더 이상 문자를 받지 않습니다. STOP 답장이 B1에 전달되도록 하려면, [문자 설정](../settings/church-settings.md#texting)에 있는 **Inbound (STOP) webhook URL**을 제공자의 수신 메시지 웹훅에 붙여 넣으세요.
 
 일정이 잡힌 모든 사람에게 특정 날짜 범위의 문자를 바로 보내려면, [계획 개요](./plans-overview.md#texting-everyone-scheduled)의 **Text Volunteers**(자원봉사자에게 문자 보내기)를 사용하세요.
 

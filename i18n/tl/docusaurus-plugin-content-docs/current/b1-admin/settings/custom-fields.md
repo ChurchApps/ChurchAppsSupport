@@ -98,6 +98,23 @@ Para palitan ang pangalan ng field, baguhin ang `label` nito, hindi ang `key`: a
 Hindi mo kailangang isulat ang JSON mismo. I-**Download .json** ang pack, ibigay ang file at ang pahina ng [Customizations](./customizations.md) sa isang AI assistant, at ilarawan ang field na gusto mo. I-paste ang sagot nito sa editor, na susuriin ito bago may mai-publish.
 :::
 
+## Pagpapakita ng Field sa mga Miyembro {#showing-a-field-to-members}
+
+Para sa staff lamang ang custom field maliban kung bubuksan mo ang mga ito sa mga miyembro. Para ipakita ang person field sa sariling profile ng bawat miyembro sa B1 app, idagdag ang `memberApp` sa field sa pack:
+
+- `"memberApp": "view"` -- nakikita ng mga miyembro ang sarili nilang halaga.
+- `"memberApp": "edit"` -- maaari ring baguhin ng mga miyembro ang halaga.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+I-publish ang pack, at lalabas ang field sa ilalim ng **Additional info** sa [profile](../../b1-church/getting-started/editing-your-profile.md#additional-info) ng miyembro. Kung may [Directory Approval Group](../profile/approving-profile-changes.md) ang simbahan mo, mapupunta muna sa grupong iyon ang mga pagbabago ng mga miyembro. Kung wala, agad na sine-save ang mga ito.
+
+:::warning
+Palaging nakikita ng miyembro ang sarili niyang halaga sa field na minarkahan mo sa ganitong paraan, kahit na nilimitahan mo kung aling staff ang makakakita nito. Huwag markahan ang mga field na naglalaman ng pribadong tala ng staff.
+:::
+
 ## Pag-alis ng Field
 
 Burahin ang field sa pack (kasama ang mga lugar kung saan ito ipinapakita) at i-publish. Ia-archive ang field: mawawala ito sa mga profile, form, at paghahanap, pero mananatili ang mga naka-imbak nitong value. Pareho ang gagawin sa pagbura ng buong pack: ia-archive ang mga field na tanging ang pack na iyon ang nagtakda, at mananatili ang mga value nila. Pinapanatili ng bawat pack ang kasaysayan ng bersyon nito, kaya maibabalik ng **History / Rollback** ang nakaraang bersyon.

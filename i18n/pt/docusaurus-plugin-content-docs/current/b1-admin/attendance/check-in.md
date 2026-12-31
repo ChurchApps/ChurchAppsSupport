@@ -182,7 +182,7 @@ Adicione o link de cadastro às páginas "Planeje sua visita" ou "Sou novo" do s
 
 O B1 primeiro procura pessoas que já estão em **Pessoas**. Um integrante da família é associado a uma pessoa existente quando exatamente uma pessoa tem o mesmo primeiro nome e o mesmo e-mail ou telefone. Uma criança informada sem e-mail ou telefone é associada pelo primeiro nome dentro do domicílio que foi associado. As pessoas associadas são reutilizadas como estão -- o cadastro nunca altera os dados, a foto nem a situação de membro delas -- e qualquer pessoa nova passa a fazer parte do domicílio associado.
 
-Quando ninguém é associado, o cadastro cria um novo domicílio com o nome do sobrenome do contato principal, com um registro de pessoa para cada integrante da família. Todas as pessoas novas são adicionadas em **Pessoas** com a situação de membro **Visitante**, tendo o contato principal como responsável pelo domicílio.
+Quando ninguém é associado, o cadastro cria um novo domicílio com o nome do sobrenome do contato principal, com um registro de pessoa para cada integrante da família. Todas as pessoas novas são adicionadas em **Pessoas** com a situação de membro **Visitante**, tendo o contato principal como responsável pelo domicílio. Como qualquer pessoa pode abrir a página de cadastro, ela não consegue adicionar um **Cônjuge** a uma família que você já tem: essa pessoa é salva como **Outro**, e a equipe pode [alterar a função](../people/adding-people.md#managing-households).
 
 Tanto as pessoas associadas quanto as novas são adicionadas ao grupo que você escolheu (se ainda não estiverem nele) e têm a presença registrada quando essa opção estiver ativada. Os comentários são salvos como uma anotação no contato principal.
 

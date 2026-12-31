@@ -23,6 +23,12 @@ Nasa iisang seksyon ng **Settings** ang lahat ng configuration ng giving ng iyon
 
 Buksan ang [Jump menu](../introduction.md#getting-around-with-the-jump-menu), i-click ang **Settings**, at i-click ang **Giving** sa listahan sa kaliwa (dinadala ka rin dito ng button na **Statement format** ng pahina ng Giving Statements). Ipinapakita ng read-only na view ang iyong provider at currency, halimbawa "Stripe · USD". I-click ang **Edit** para baguhin ang anuman. Sabay-sabay na sine-save ang bawat field sa ibaba kapag na-click mo ang **Save**, at tinatapon ng **Cancel** ang mga pagbabago.
 
+## Email Kapag Nagbago ang Giving Settings {#change-alerts}
+
+Kapag may pagbabagong maaaring makaapekto sa kung saan mapupunta ang iyong mga regalo, nagpapadala ang B1 ng email sa lahat ng may pahintulot mag-edit ng settings ng simbahan mo. Nakasaad sa email, na "Your online giving settings changed", kung sino ang gumawa ng pagbabago at ano ito: naitakda o naalis ang giving, bagong provider, bagong account key, ibang mode, o iba pang setting ng provider. Hindi kailanman kasama sa email ang mga key. Ang pagbabago lamang sa fees o currency, o pag-save nang walang anumang pagbabago, ay hindi nagpapadala ng anuman.
+
+Kung makatanggap ka ng email na ito at hindi mo ito inaasahan, tingnan ang seksyong **Giving** at tanungin ang taong binanggit doon.
+
 ## Payment Gateway
 
 ### Provider

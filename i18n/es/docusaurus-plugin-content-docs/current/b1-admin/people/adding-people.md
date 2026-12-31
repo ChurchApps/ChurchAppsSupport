@@ -171,3 +171,7 @@ Los hogares le permiten vincular a los miembros de la familia. Esto es especialm
 6. Elija el rol en el hogar de cada nuevo miembro y haga clic en **Save** para completar la configuración del hogar. No se guarda nada hasta que haga clic en **Save**.
 
 Si la persona todavía no está en B1, haga clic en **Add New Person** debajo de la búsqueda. Además del nombre, el título, el correo electrónico y el teléfono móvil, el cuadro de diálogo pide su **Household Role** (Head, Spouse, Child u Other). La nueva persona se crea y se coloca en este hogar con ese rol; haga clic en **Save** para terminar.
+
+:::info Qué controlan los roles del hogar
+Una persona con el rol de **Jefe de familia** o **Cónyuge** puede actuar en nombre de los miembros del hogar con el rol de **Hijo** en la aplicación B1: responder sus [solicitudes de servicio](../../b1-church/plans/viewing-plans.md#your-childs-schedule), fijar sus fechas no disponibles y ver sus tareas. También reciben las solicitudes de servicio y los recordatorios del hijo. Esto se detiene cuando la fecha de nacimiento del hijo indica que tiene 18 años, y nunca se aplica a un jefe de familia o cónyuge cuya fecha de nacimiento indique que es menor de 18. Revise los roles si un padre o madre no puede ver a su hijo, o si alguien no debería tener este acceso.
+:::

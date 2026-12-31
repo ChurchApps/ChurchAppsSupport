@@ -51,7 +51,7 @@ Una vez que envía el formulario, aparece una pantalla de confirmación con el m
 Su registro crea registros en la base de datos de la iglesia:
 
 - Se crea un **hogar** con el apellido del contacto principal, y el contacto principal como jefe de hogar.
-- Se crean **registros de personas** para cada miembro de la familia con un estado de membresía de "Visitante". Cada miembro de la familia recibe el rol en el hogar que eligió, o **Otro** si no se pidió ninguno, y el correo electrónico y la foto que ingresó para esa persona. Una foto ayuda a los voluntarios a reconocer a su familia cuando registra la entrada y recoge a sus hijos.
+- **Registros de personas** se crean para cada miembro de la familia con un estado de membresía de "Visitante". Cada miembro de la familia recibe el rol en el hogar que eligió, o **Otro** si no se pidió ninguno (un cónyuge agregado a una familia que la iglesia ya tiene también se guarda como **Otro** hasta que el personal lo cambie), y el correo electrónico y la foto que ingresó para esa persona. Una foto ayuda a los voluntarios a reconocer a tu familia cuando registras la entrada y recoges a tus hijos.
 - Los comentarios que escribió se guardan como una nota en el registro del contacto principal, para que el personal de la iglesia los lea.
 - Si la iglesia eligió un grupo para los nuevos invitados, su familia se agrega a él. Es posible que la iglesia también registre su asistencia automáticamente si se registra durante uno de los horarios de servicio programados de ese grupo.
 - Un voluntario o administrador de la iglesia puede entonces registrar la entrada de su familia usando el kiosco de [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md).

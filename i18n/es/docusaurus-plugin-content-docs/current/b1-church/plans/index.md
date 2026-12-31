@@ -20,6 +20,7 @@ Los planes pueden incluir varios tipos de contenido, según cómo los configure 
 - **Contenido de currículo**: algunos planes incluyen contenido de lecciones o currículo asociado de proveedores como [Lessons.church](../content/lessons.md). Puedes previsualizar este contenido directamente dentro del plan.
 - **Fechas de no disponibilidad**: avisa a los líderes de tu equipo cuándo no estarás disponible administrando tus fechas de no disponibilidad.
 - **Preferencias de programación**: indica a tus programadores cuántas veces al mes quieres servir, qué horarios de servicio prefieres y si quieres que te programen junto con tu hogar.
+- **El horario de su hijo** -- Si es padre o madre, responda solicitudes y fije fechas no disponibles [para un hijo de su hogar](./viewing-plans.md#your-childs-schedule).
 - **Calendario de servicio**: suscríbete para que los horarios que has aceptado aparezcan en tu propia aplicación de calendario.
 - **Biblioteca de canciones**: si tu iglesia agrega una pestaña **Canciones**, explora todas las canciones en todas las tonalidades, busca por título o artista, y abre letras, acordes, partituras y pistas de ensayo. Consulte [Biblioteca de canciones](./songs.md).
 - **Vista previa en Home**: tus próximas asignaciones también aparecen en la sección **You're serving** del [panel Home](../getting-started/navigating.md#home), donde puedes aceptar o rechazar las que necesitan respuesta.

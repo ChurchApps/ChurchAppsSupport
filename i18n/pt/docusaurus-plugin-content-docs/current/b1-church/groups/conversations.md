@@ -61,6 +61,20 @@ Em um computador, você também pode pressionar **Ctrl+B** (ou **Cmd+B** em um M
 
 A barra de ferramentas adiciona markdown simples ao seu texto: `**bold**`, `_italic_`, um `- ` no início de uma linha para uma lista com marcadores, e `1. ` para uma lista numerada. Você também pode digitar esses comandos diretamente. Todos no chat veem a mensagem formatada, os links da web continuam clicáveis (abrem em uma nova aba), um link para uma imagem (.jpg, .png, .gif e similares) mostra a imagem abaixo da mensagem, e as quebras de linha são mantidas. A mesma formatação funciona nos avisos, nas [anotações do líder](./group-details.md#leader-notes) e nas mensagens privadas.
 
+## Anexando um arquivo {#attaching-a-file}
+
+Se a sua igreja tiver conectado o próprio Google Drive, Dropbox ou OneDrive, um clipe (**Anexar um arquivo**) aparece à esquerda da caixa de mensagem. Use-o para compartilhar uma foto ou um documento:
+
+1. Se quiser dizer algo junto com o arquivo, digite primeiro na caixa de mensagem.
+2. Toque no clipe e escolha um arquivo **PDF**, **JPG** ou **PNG** de até 10 MB.
+3. O arquivo é enviado e sai imediatamente, junto com o texto que você digitou.
+
+Uma imagem aparece na conversa; toque nela para abri-la em tamanho completo. Um PDF aparece pelo nome do arquivo; toque nele para abri-lo. Para enviar vários arquivos, envie um de cada vez.
+
+Os anexos funcionam no **Chat**, em **Anúncios** (para líderes) e em [mensagens privadas](../community/messages.md). [Anotações do líder](./group-details.md#leader-notes) são somente texto. Os arquivos ficam no armazenamento próprio da sua igreja, e somente quem pode ler a conversa consegue abri-los por ela. (No Google Drive, o B1 compartilha cada arquivo por link, então qualquer pessoa a quem você der esse link do Drive pode abri-lo.) Excluir a mensagem também exclui o arquivo. "Anexo indisponível" significa que o arquivo foi removido ou que você não tem acesso a ele.
+
+Se você não vir o clipe, a sua igreja não conectou o próprio armazenamento. Um administrador pode fazer isso no B1 Admin em [Configurações > Armazenamento de arquivos](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Editando ou apagando suas mensagens {#editing-or-deleting-your-messages}
 
 Você pode editar ou apagar qualquer mensagem que tenha publicado:

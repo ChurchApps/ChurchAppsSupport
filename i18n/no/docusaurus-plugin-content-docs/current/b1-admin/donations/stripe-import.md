@@ -30,13 +30,22 @@ Importprosessen bruker en arbeidsflyt i to steg: først forhåndsviser du hva so
 3. Under **Velg datoperiode** angir du **Startdato** og **Sluttdato** for transaksjonene du vil importere. Perioden starter 1. januar i år og går til i dag.
 4. Klikk **Forhåndsvisning** for å kjøre en tørrkjøringskontroll. **Importer manglende** er deaktivert til en forhåndsvisning finner nye transaksjoner, og hvis du endrer en av datoene, fjernes forhåndsvisningen, slik at du må forhåndsvise den nye perioden først.
 
+:::info Hvor langt tilbake Stripe går
+For Stripe går listen tilbake til 1. februar 2026 for engangsgaver. Gjentakende gaver kan bare importeres for de siste rundt 30 dagene, fordi det er så lenge Stripe beholder postene B1 trenger for dem. En eldre gjentakende belastning vises som **Hoppet over**, selv om B1 aldri registrerte den, så sjekk giverens post og [legg til gaven manuelt](recording-donations.md) hvis den mangler.
+:::
+
 ## Gå gjennom forhåndsvisningen
 
 Forhåndsvisningen viser hver transaksjon med **Hendelses-ID** (Stripe-hendelsen, eller Kingdom Funding-transaksjons-ID-en), **Type**, **Beløp**, **Dato** og en **Status**:
 
 - **Ny** -- denne transaksjonen er ikke importert ennå, og den vil bli tatt med hvis du fortsetter.
 - **Allerede importert** -- denne transaksjonen finnes allerede i B1 Admin, og den hoppes over. B1 samsvarer på tre måter: hendelsen eller transaksjonen er allerede behandlet, transaksjons-ID-en står på en gave (slik gjenkjennes banke-gaver som gjør opp flere dager senere; kolonnen **Notater** sier "Samsvarte med eksisterende gave etter transaksjons-ID"), eller en gave med samme beløp, dato og giver finnes allerede ("Samsvarte med eksisterende gave etter beløp/dato/person").
-- **Hoppet over** -- (kun Stripe) en belastning som hører til en gjentakende gave. Stripe rapporterer disse to ganger, én gang som belastning og én gang som betalt faktura; B1 registrerer fakturaen, så belastningen hoppes over med notatet "Abonnementshendelse - håndtert av invoice.paid". Kingdom Funding rapporterer hver gjentakende belastning én gang, så ingenting hoppes over. Refusjoner og mislykkede belastninger vises ikke i det hele tatt.
+- **Hoppet over** -- denne transaksjonen blir ikke importert. Kolonnen **Notater** forklarer hvorfor:
+  - "Abonnementshendelse - håndtert av invoice.paid" (kun Stripe): belastningen hører til en gjentakende gave. Stripe rapporterer disse to ganger, én gang som belastning og én gang som betalt faktura, og B1 registrerer fakturaen.
+  - "Refundert i Stripe - ikke importert" eller "Tvist i Stripe - ikke importert": noe eller alle pengene er tilbakebetalt, eller giverens bank bestrider beløpet. Hvis en del av gaven skal telle, [legg den til manuelt](recording-donations.md).
+  - "Betaling for arrangementspåmelding": betalingen var for et arrangement, ikke en gave.
+
+Mislykkede belastninger vises ikke i det hele tatt.
 
 Et sammendrag øverst viser det totale **Totalt** antallet hendelser, og hvor mange som er **Nye**, **Allerede importert** og **Hoppet over**. Hvis en hendelse ikke kunne leses, vises et antall **Feil**, og hendelsens rad viser meldingen i kolonnen **Notater**.
 

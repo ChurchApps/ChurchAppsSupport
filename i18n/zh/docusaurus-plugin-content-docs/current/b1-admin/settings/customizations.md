@@ -348,7 +348,7 @@ description: "编写 B1 Admin 配置包：一个 JSON 文件，为任意 ChurchA
    - **不支持方法调用。** 写 `lower(s)`，而不是 `s.toLowerCase()`；写 `map(list, x => x.id)`，而不是 `list.map(...)`。只存在[内置函数](#built-in-functions)。
 2. **未知键在任何地方都是错误。** 验证器会建议最接近的有效键（`unknown field "colour". Did you mean "color"?`）。
 3. **只能使用目录中的 id。** 页面 id、插槽名称、版块 id、表格 id、内置列 id、图标、组件/输入/操作类型以及函数，都必须来自[目录](#catalogs)。拼写错误会报错，而不是被静默忽略。
-4. **先声明自定义字段，再放置它们。** 将每个字段放在 `objects.<objectType>.fields` 下，并以 `custom.<key>` 读取。已声明的字段在被插槽、表单、表格列或操作使用之前**不会显示在任何地方**，因此要在每个字段被编辑和显示的位置都进行放置。未声明的 `custom.<key>` 是**警告**而非错误，因为其他配置包可能会声明它。
+4. **先声明自定义字段，再放置它们。** 将每个字段放在 `objects.<objectType>.fields` 下，并以 `custom.<key>` 读取。已声明的字段在 B1 Admin 中被插槽、表单、表格列或操作使用之前**不会显示在任何地方**，因此要在每个字段被编辑和显示的位置都进行放置。（`memberApp` 是独立的：它会在 B1 应用中将人员字段放到会员自己的个人资料上。）未声明的 `custom.<key>` 是**警告**而非错误，因为其他配置包可能会声明它。
 5. **字段键是永久的。** `key` 必须匹配 `/^[a-z][a-z0-9_]*$/`（例如 `bg_check_status`）。数值按键存储，因此重命名键会使现有数据成为孤立数据。请改为修改 `label`。
 6. **只允许安全的 URL。** `openUrl` 操作以及 `link`/`image` 的 `url` 模板必须**以字面量开头**：`https://<host>`、`mailto:`、`tel:` 或应用内的 `/path`。`http://`、`javascript:`、`data:`、`vbscript:`、`file:` 和协议相对的 `//host` 都会被拒绝。主机名必须以字面量形式书写（不能是 `https://{custom.host}/`）。
 7. **外部主机需加入允许列表。** 模板打开的每个 `https://` 主机都必须以纯主机名的形式列在 `allowedHosts` 中（例如 `"app.protectmyministry.com"`，不带协议、路径或通配符）。
@@ -402,6 +402,7 @@ description: "编写 B1 Admin 配置包：一个 JSON 文件，为任意 ChurchA
 | `required` | 否 | 编辑页面上必须填写该字段。 |
 | `validation` | 否 | `{ min?, max?, minLength?, maxLength?, pattern?, message? }`。`pattern` 是正则表达式源码（不含斜杠），最多 200 个字符。 |
 | `permissions` | 否 | `{ view?, edit? }`。它们比对象的[默认权限](#objects-and-native-fields)更严格，并由 API 强制执行。 |
+| `memberApp` | 否 | 仅限人员字段。`"view"` 会在 B1 应用中将该字段显示在会员自己的个人资料上；`"edit"` 还允许会员更改它（若教会设有目录审批小组，则需经该小组审批）。若未设置，则仅工作人员可以看到该字段。无论 `permissions` 如何设置，会员始终能看到自己的值。不允许用于 `personRef`、`groupRef`、`fundRef` 或 `file` 字段。参见[向会员显示字段](./custom-fields.md#showing-a-field-to-members)。 |
 | `sort` | 否 | 在通用字段列表中的排序。 |
 
 **字段类型：** `text`、`textarea`、`number`（整数）、`decimal`、`currency`、`boolean`、`date`（存储为 `YYYY-MM-DD`）、`dateTime`、`select`、`multiSelect`、`email`、`phone`、`url`、`rating`、`personRef` / `groupRef` / `fundRef`（存储记录 id），以及 `file`。

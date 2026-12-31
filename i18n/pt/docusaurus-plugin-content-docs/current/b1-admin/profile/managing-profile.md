@@ -33,6 +33,16 @@ A página Perfil mostra seu nome e endereço de e-mail à esquerda, com um botã
 
 Para atualizar suas informações, edite os campos e clique no botão **Salvar alterações**. A mensagem **Alterações salvas.** confirma a atualização. Clique em **Cancelar** (ou no link **Voltar para** com o seu nome) para voltar ao perfil sem salvar. Clique no ícone de olho em um campo de senha para mostrar ou ocultar o que você digitou.
 
+## Alterando seu e-mail {#changing-your-email}
+
+O B1 verifica se você é o titular de um novo endereço de e-mail antes que você possa entrar com ele.
+
+1. Na página Perfil, clique em **Editar**.
+2. Digite o novo endereço em **E-mail** e clique em **Salvar alterações**. O B1 envia um código de 6 dígitos para o novo endereço, e um campo **Código do e-mail** aparece.
+3. Digite o código e clique em **Salvar alterações** novamente.
+
+Seu endereço antigo continua funcionando até você digitar o código. O código vale por 15 minutos. Se ele expirar, recarregue a página e comece de novo.
+
 ## Alterando sua senha {#changing-your-password}
 
 1. Na página Perfil, clique em **Editar**.

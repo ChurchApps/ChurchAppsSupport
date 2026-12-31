@@ -34,7 +34,7 @@ Kung mas maraming tao ang kailangan ng isang posisyon kaysa sa kasalukuyang nait
 Kung naitalaga ang isang volunteer sa dalawang posisyon na nagkakapatong sa oras sa loob ng iisang plan, mamarkahan ito ng validation panel bilang conflict -- halimbawa, *"Jane Smith: time conflict between Worship Leader and Children's Check-in during Sunday Service."* Nahuhuli nito ang mga double-booking bago pa maging problema sa Linggong umaga.
 
 ### Mga Blockout Date {#blockout-dates}
-Maaaring magtakda ang mga volunteer ng mga petsang hindi sila available sa B1 App. Kung may naitalagang tao sa plan na nasa loob ng isa sa kanyang blockout date, awtomatikong ipapakita ng validation panel ang conflict para makahanap ka ng kapalit.
+Maaaring magtakda ang mga volunteer ng mga petsang hindi sila available sa B1 App. Kung may naitalagang tao sa plan na nasa loob ng isa sa kanyang blockout date, awtomatikong ipapakita ng validation panel ang conflict para makahanap ka ng kapalit. Maaaring itakda ng mga magulang ang mga petsang ito para sa batang naglilingkod (tingnan ang [Kapag Volunteer ang Bata](./plans.md#child-volunteers)).
 
 Ang parehong volunteer ay nagpapakita rin ng pulang badge na **Unavailable** sa tabi ng kanilang pangalan sa listahan ng posisyon, sa dialog na **Assign Position**, at sa [Plans Overview](./plans-overview.md) grid. Maaaring magdagdag ang staff ng block-out dates para sa mga volunteer na hindi gumagamit ng app mula sa card na **Block-out dates** ng team (tingnan ang [Block-Out Dates](./plans.md#block-out-dates)).
 

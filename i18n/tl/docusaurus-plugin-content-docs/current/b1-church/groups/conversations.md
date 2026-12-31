@@ -61,6 +61,20 @@ Sa computer, maaari mo ring pindutin ang **Ctrl+B** (o **Cmd+B** sa Mac) para sa
 
 Nagdaragdag ang toolbar ng simpleng markdown sa iyong teksto: `**bold**`, `_italic_`, ang `- ` sa simula ng linya para sa bulleted list, at `1. ` para sa numbered list. Maaari mo rin itong i-type nang mag-isa. Nakikita ng lahat sa chat ang naka-format na mensahe, nananatiling clickable ang mga web link (nagbubukas ang mga ito sa bagong tab), ang link sa larawan (.jpg, .png, .gif, at katulad) ay nagpapakita ng larawan sa ilalim ng mensahe, at pinananatili ang mga line break. Gumagana rin ang parehong format sa mga anunsyo, [mga tala ng lider](./group-details.md#leader-notes), at mga pribadong mensahe.
 
+## Pagkakabit ng File {#attaching-a-file}
+
+Kung nagkonekta ang simbahan mo ng sarili nitong Google Drive, Dropbox, o OneDrive, may paperclip (**Attach a file**) na lumalabas sa kaliwa ng message box. Gamitin ito para magbahagi ng larawan o dokumento:
+
+1. Kung gusto mong sabihin ang isang bagay kasama ng file, i-type muna ito sa message box.
+2. I-tap ang paperclip at pumili ng isang file na **PDF**, **JPG**, o **PNG** na hanggang 10 MB.
+3. Ina-upload ang file at agad itong ipinapadala, kasama ang tekstong na-type mo.
+
+Lumalabas ang larawan sa usapan; i-tap ito para buksan nang buong laki. Lumalabas ang PDF bilang pangalan ng file nito; i-tap ito para buksan. Para magpadala ng ilang file, ipadala ang mga ito nang isa-isa.
+
+Gumagana ang mga attachment sa **Chat**, sa **Announcements** (para sa mga leader), at sa [mga private message](../community/messages.md). Teksto lamang ang [Mga tala ng leader](./group-details.md#leader-notes). Nakaimbak ang mga file sa sariling storage ng simbahan mo, at tanging mga taong makakabasa ng usapan ang makakabukas sa mga ito mula roon. (Sa Google Drive, ibinabahagi ng B1 ang bawat file sa pamamagitan ng link, kaya sinumang bigyan mo ng Drive link na iyon ay makakabukas nito.) Kapag binura ang mensahe, nabubura rin ang file. Ang "Attachment not available" ay nangangahulugang inalis na ang file o wala kang access dito.
+
+Kung wala kang nakikitang paperclip, hindi pa nagkokonekta ng sariling storage ang simbahan mo. Maaaring gawin ito ng administrator sa B1 Admin sa ilalim ng [Settings > File Storage](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Pag-edit o Pagbura ng Iyong Mga Mensahe {#editing-or-deleting-your-messages}
 
 Maaari mong i-edit o burahin ang alinmang mensaheng ipinost mo:

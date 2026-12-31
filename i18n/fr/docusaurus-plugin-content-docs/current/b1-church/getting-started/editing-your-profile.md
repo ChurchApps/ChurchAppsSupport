@@ -25,7 +25,7 @@ La page de votre profil dans le portail des membres vous permet de mettre à jou
 
 ## Ouvrir votre profil {#opening-your-profile}
 
-Appuyez sur votre photo de profil dans la barre d'application supérieure, ou appuyez sur **Modifier le profil** en haut de la page **Plus** ou sur votre [page Moi](./me-page.md), pour ouvrir **Votre profil** à l'adresse `/mobile/profileEdit`. La page est constituée de sections — **Photo et nom**, **Contact**, **Foyer**, **Compte** et **Confidentialité** — chacune affichant vos informations actuelles avec un lien **Modifier** (ou **Ajouter un membre de la famille** / **Changer**) qui ouvre un panneau où vous apportez vos modifications.
+Appuyez sur votre photo de profil dans la barre d'application supérieure, ou appuyez sur **Modifier le profil** en haut de la page **Plus** ou sur votre [page Moi](./me-page.md), pour ouvrir **Votre profil** à l'adresse `/mobile/profileEdit`. La page se compose d'une feuille de sections -- **Photo et nom**, **Contact**, **Informations supplémentaires** (seulement si votre église l'utilise), **Foyer**, **Compte** et **Confidentialité** -- chacune affichant vos informations actuelles avec un lien **Modifier** (ou **Ajouter un membre de la famille** / **Changer**) qui ouvre un panneau où vous apportez vos modifications.
 
 ## Photo et nom, et Contact {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Effectuez vos modifications dans le panneau et appuyez sur **Enregistrer les mod
 Si votre église exige une approbation pour les modifications de l'annuaire, la page indique « Les modifications de votre profil sont transmises au personnel de l'église pour approbation. » et le bouton affiche **Soumettre pour approbation** — vos modifications sont envoyées sous forme de demande au lieu d'être appliquées immédiatement. Consultez [Approuver les modifications de profil](/docs/b1-admin/profile/approving-profile-changes) pour savoir comment votre église les examine.
 :::
 
+## Informations supplémentaires {#additional-info}
+
+Votre église peut afficher certains de ses propres champs sur votre profil, comme une taille de t-shirt ou un contact d'urgence. Ils apparaissent dans la section **Informations supplémentaires** avec vos réponses actuelles. Si votre église n'a ouvert aucun champ aux membres, la section n'apparaît pas.
+
+Si la section comporte un lien **Modifier**, appuyez dessus pour changer les champs que votre église vous permet de mettre à jour, puis appuyez sur **Enregistrer les modifications** (ou **Soumettre pour approbation**). Les champs que vous pouvez seulement consulter ne figurent pas dans le panneau. Si une réponse ne convient pas au champ, une note apparaît dessous et vous ne pouvez pas enregistrer tant que vous ne l'avez pas corrigée ; un lien doit commencer par `https://`.
+
 ## Foyer {#household}
 
 La section Foyer affiche les autres personnes rattachées à votre foyer, chacune avec son rôle dans le foyer (Chef de famille, Conjoint, Enfant, etc.). Appuyez sur un membre du foyer pour afficher ses informations, ou appuyez sur **Modifier** à côté d'un enfant pour mettre à jour son profil (voir [Modifier le profil d'un enfant](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ Pour ajouter un membre de la famille qui n'est pas encore dans le système :
 1. Appuyez sur **Ajouter un membre de la famille**.
 2. Saisissez son **prénom**. Le **nom** est prérempli avec votre nom de famille ; modifiez-le si le sien est différent.
 3. Ajoutez éventuellement son **Titre**, son **courriel** et son **téléphone mobile**, et appuyez sur **Ajouter une photo** pour lui donner une image.
-4. Choisissez son **rôle dans le foyer** : **Chef de famille**, **Conjoint**, **Enfant** ou **Autre** (par défaut).
+4. Choisissez son **rôle dans le foyer** : **Chef de famille**, **Conjoint**, **Enfant** ou **Autre** (par défaut). Si vous n'êtes pas vous-même chef de famille ou conjoint, une personne que vous ajoutez comme **Chef de famille** ou **Conjoint** est enregistrée comme **Autre** ; le personnel de l'église peut modifier le rôle.
 5. Appuyez sur **Ajouter**. Il ou elle apparaît sous **Membres de la famille en attente** avec son rôle ; appuyez sur **Retirer** pour retirer quelqu'un de la liste. Répétez l'opération pour les autres personnes.
 6. Appuyez sur **Enregistrer les modifications** (ou **Soumettre pour approbation**).
 
@@ -74,7 +80,7 @@ Vos modifications sont transmises au personnel de l'église sous forme de demand
 La section Compte gère votre connexion plutôt que votre profil d'église. Appuyez sur **Modifier** pour l'ouvrir :
 
 - **Nom d'affichage** — le prénom et le nom affichés sur votre connexion (distincts du nom figurant sur votre profil d'église). Son bouton **Enregistrer** apparaît dès que vous le modifiez.
-- **Changer de courriel** — modifiez l'adresse courriel que vous utilisez pour vous connecter.
+- **Changer de courriel** — modifiez l'adresse courriel que vous utilisez pour vous connecter. Lorsque vous appuyez sur **Enregistrer**, B1 envoie un code à 6 chiffres à la nouvelle adresse. Saisissez-le dans **Code courriel** et appuyez à nouveau sur **Enregistrer** pour terminer. Jusque-là, vous continuez à vous connecter avec votre ancienne adresse. Le code est valable 15 minutes ; pour en obtenir un autre, appuyez sur **Envoyer un nouveau code**, puis sur **Enregistrer**.
 - **Changer de mot de passe** — saisissez votre mot de passe actuel, puis votre nouveau mot de passe deux fois. Votre nouveau mot de passe doit comporter au moins 8 caractères.
 
 Chaque partie possède son propre bouton **Enregistrer**.

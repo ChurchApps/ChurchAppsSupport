@@ -106,7 +106,8 @@ Ipinapasa ang mga parameter ng ulat bilang mga halaga ng query string (hal. `?st
 | `groupAttendanceDownload` | Group Attendance Download | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Headcount Trend | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Lapsed Givers | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Usage Trends | Server.Admin | — |
+| `scorecard` | Scorecard | Server.Admin | — |
+| `usageTrends` | Usage Trends (hindi na ginagamit ng B1 Admin) | Server.Admin | — |
 
 ## Mga Platform Endpoint
 

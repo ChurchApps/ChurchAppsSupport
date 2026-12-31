@@ -37,6 +37,10 @@ Nakikipag-integrate ang B1 Admin sa **Stripe**, **Kingdom Funding**, **Paystack*
 Isang beses lamang ipinapakita ang iyong Stripe Secret Key. Kopyahin ito sa ligtas na lugar bago umalis sa Stripe dashboard. Kapag nawala ito, kakailanganin mong gumawa ng bagong key.
 :::
 
+:::info
+Lahat ng may pahintulot mag-edit ng settings ng simbahan mo ay nakakatanggap ng email kapag na-set up ang online giving o nagbago ang account nito. Tingnan ang [Email Kapag Nagbago ang Giving Settings](giving-settings.md#change-alerts).
+:::
+
 ## Pagpili ng Iyong Currency {#choosing-your-currency}
 
 Pagkatapos mong piliin ang Stripe bilang provider, lalabas ang **Currency** dropdown sa tabi ng iyong API keys. Piliin ang currency na tumutugma sa settlement currency ng iyong Stripe account para tama ang pagsingil sa mga donasyon.

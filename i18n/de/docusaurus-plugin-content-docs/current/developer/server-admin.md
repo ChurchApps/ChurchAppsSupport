@@ -21,7 +21,15 @@ Benutzer mit der Berechtigung Server.Admin können das Panel der Serververwaltun
 
 1. Melden Sie sich unter [admin.b1.church](https://admin.b1.church) an.
 2. Öffnen Sie das [Sprungmenü](../b1-admin/introduction.md#getting-around-with-the-jump-menu), klappen Sie **Settings** (Einstellungen) auf und klicken Sie auf **Server Admin**. (Sie können auch direkt `admin.b1.church/admin` aufrufen.)
-3. Das Panel der Serververwaltung listet seine Bereiche links in drei Gruppen auf: **Directory** (Verzeichnis: Churches, Users, Impersonate User), **Operations** (Betrieb: Background Jobs, Commons, Usage Trends) und **System** (Translation Lookups, Server Health, Database Migrations)
+3. Das Panel der Serververwaltung listet seine Bereiche links in drei Gruppen auf: **Directory** (Verzeichnis: Churches, Users, Impersonate User), **Operations** (Betrieb: Today, Background Jobs, Commons, Scorecard) und **System** (Translation Lookups, Server Health, Database Migrations)
+
+## Heute {#today}
+
+Der Bereich **Today** zeigt, was jetzt eine Person braucht. Bisher ist eines der sechs Felder in Gebrauch: **Scheduled jobs**. Die anderen zeigen **Not watched yet**.
+
+**Scheduled jobs** zeigt **All ran on time** oder die Anzahl der Aufgaben, die Aufmerksamkeit brauchen. Aufgaben, die angehalten wurden oder wiederholt fehlschlagen, sind unterhalb der Felder aufgeführt, jeweils mit Angabe, wo sie laufen (**AWS** oder **GitHub**), und ihrem letzten Erfolg. Wenn die Prüfung selbst fehlschlägt, zeigt das Feld **Couldn't check** bzw. **Couldn't check GitHub**, damit eine fehlgeschlagene Prüfung nie wie eine gute Nachricht aussieht. Die Seite aktualisiert sich alle 5 Minuten.
+
+Die GitHub-Aufgaben werden nur auf dem Produktionsserver von ChurchApps geprüft, der außerdem den Support einmal per E-Mail benachrichtigt, wenn eine davon nicht mehr erfolgreich läuft. Die Daten stammen von [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Zwei-Faktor-Anmeldung zurücksetzen
 
@@ -111,6 +119,19 @@ Gemeinden können von Gemeinde verfasste E-Mails (E-Mails an Gruppen, Nachfass-E
 3. Klicken Sie auf den Chip und bestätigen Sie, um die Gemeinde zu genehmigen oder eine Genehmigung zu widerrufen.
 
 Mitarbeitende einer Gemeinde beantragen die Genehmigung über die Schaltfläche **Request review** im Dialog Send Email der B1-Administration. Die Anfrage wird an die Support-Adresse gesendet und enthält den Namen der Gemeinde, ihre ID, das Registrierungsdatum, den Standort und die anfragende Person. Eine Gemeinde kann einmal pro Woche eine Anfrage stellen. Das tägliche Kontingent und die automatische Pausierung bei Bounces und Beschwerden finden Sie unter [Limits für von Gemeinden verfasste E-Mails](/docs/developer/architecture/notifications#church-authored-email-limits).
+
+## Scorecard {#scorecard}
+
+Der Bereich **Scorecard** hat die Nutzungstrends ersetzt. Er enthält für jeden der letzten 12 vollständigen Monate eine Zeile:
+
+- **Angemeldet** -- Gemeinden, in denen sich jemand bei B1 Admin, B1, Lessons.church oder FreePlay angemeldet hat, mit einer Anzahl für jedes Produkt. FreePlay-TVs zählen ebenfalls.
+- **FreeShow** -- eine Schätzung, da FreeShow keine Anmeldung hat: Computer, die es in diesem Monat geöffnet haben, aus Google Analytics, geteilt durch 3.
+- **Aktive Gemeinden** -- angemeldete Gemeinden plus die FreeShow-Schätzung.
+- **Länder** -- wo die angemeldeten Gemeinden liegen.
+- **Neu und geblieben** -- von den Gemeinden, die sich in diesem Monat registriert haben, wie viele sich an mindestens 5 Tagen in ihren ersten 90 angemeldet haben. Die Spalte bleibt leer, bis alle ihre 90 Tage hinter sich haben.
+- **Kosten pro Gemeinde** und **Vergleichswert pro Gemeinde** -- was es kostet, jede aktive Gemeinde zu betreuen, neben dem, was eine durchschnittliche Gemeinde für ähnliche Werkzeuge zahlen würde.
+
+Zeigen Sie auf eine unterstrichene Zahl, um zu sehen, wie sie berechnet wurde. **Was die Zahlen bedeuten** unter der Tabelle erklärt jede Spalte. Die Spalten, die von FreeShow abhängen, bleiben leer, bis Google Analytics auf dem Server verbunden ist.
 
 ## Bericht über neue Gemeinden {#new-churches-report}
 

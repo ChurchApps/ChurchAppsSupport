@@ -33,6 +33,16 @@ La page Profil affiche votre nom et votre adresse courriel à gauche, avec un bo
 
 Pour mettre à jour vos informations, modifiez les champs puis cliquez sur le bouton **Enregistrer les modifications**. Un message **Modifications enregistrées.** confirme la mise à jour. Cliquez sur **Annuler** (ou sur le lien **Retour à** suivi de votre nom) pour revenir à votre profil sans enregistrer. Cliquez sur l'icône en forme d'œil dans un champ de mot de passe pour afficher ou masquer ce que vous avez saisi.
 
+## Modifier votre courriel {#changing-your-email}
+
+B1 vérifie que vous êtes bien le propriétaire d'une nouvelle adresse courriel avant que vous puissiez vous connecter avec elle.
+
+1. Sur la page Profil, cliquez sur **Modifier**.
+2. Saisissez la nouvelle adresse dans **Courriel** et cliquez sur **Enregistrer les modifications**. B1 envoie un code à 6 chiffres à la nouvelle adresse, et un champ **Code courriel** apparaît.
+3. Saisissez le code et cliquez à nouveau sur **Enregistrer les modifications**.
+
+Votre ancienne adresse continue de fonctionner jusqu'à ce que vous saisissiez le code. Le code est valable 15 minutes. S'il expire, rechargez la page et recommencez.
+
 ## Changer votre mot de passe {#changing-your-password}
 
 1. Sur la page Profil, cliquez sur **Modifier**.

@@ -25,7 +25,7 @@ La pagina del profilo nel portale membri ti permette di aggiornare i tuoi dati d
 
 ## Aprire il tuo profilo {#opening-your-profile}
 
-Tocca la foto del profilo nella barra superiore dell'app, oppure tocca **Modifica profilo** in cima alla pagina **Altro** o nella tua [pagina Io](./me-page.md), per aprire **Il tuo profilo** all'indirizzo `/mobile/profileEdit`. La pagina è un unico foglio composto da sezioni -- **Foto e nome**, **Contatto**, **Nucleo familiare**, **Account** e **Privacy** -- ognuna delle quali mostra le tue informazioni attuali con un link **Modifica** (oppure **Aggiungi membro della famiglia** / **Cambia**) che apre un pannello in cui apportare le modifiche.
+Tocca la foto del profilo nella barra superiore dell'app, oppure tocca **Modifica profilo** in cima alla pagina **Altro** o nella tua [pagina Io](./me-page.md), per aprire **Il tuo profilo** all'indirizzo `/mobile/profileEdit`. La pagina è un unico foglio composto da sezioni -- **Foto e nome**, **Contatto**, **Informazioni aggiuntive** (solo se la tua chiesa la usa), **Nucleo familiare**, **Account** e **Privacy** -- ognuna delle quali mostra le tue informazioni attuali con un link **Modifica** (oppure **Aggiungi membro della famiglia** / **Cambia**) che apre un pannello in cui apportare le modifiche.
 
 ## Foto e nome e Contatto {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Apporta le modifiche nel pannello e tocca **Salva modifiche**. Le foto possono e
 Se la tua chiesa richiede l'approvazione per le modifiche alla rubrica, la pagina mostra il messaggio "Le modifiche al tuo profilo vengono inviate al personale della chiesa per l'approvazione." e il pulsante riporta **Invia per approvazione** -- le tue modifiche vengono inviate come richiesta invece di essere applicate subito. Consulta [Approvazione delle modifiche al profilo](/docs/b1-admin/profile/approving-profile-changes) per sapere come la tua chiesa le esamina.
 :::
 
+## Informazioni aggiuntive {#additional-info}
+
+La tua chiesa può mostrare nel tuo profilo alcuni campi propri, come una taglia di maglietta o un contatto d'emergenza. Compaiono nella sezione **Informazioni aggiuntive** con le tue risposte attuali. Se la chiesa non ha aperto nessun campo ai membri, la sezione non c'è.
+
+Se la sezione ha un link **Modifica**, toccalo per cambiare i campi che la chiesa ti permette di aggiornare, poi tocca **Salva modifiche** (o **Invia per approvazione**). I campi che puoi solo visualizzare non sono nel pannello. Se una risposta non è adatta al campo, sotto compare una nota e non puoi salvare finché non la correggi; un link deve iniziare con `https://`.
+
 ## Nucleo familiare {#household}
 
 La sezione Nucleo familiare mostra le altre persone collegate al tuo nucleo, ognuna con il proprio ruolo familiare (Capofamiglia, Coniuge, Figlio e così via). Tocca un membro del nucleo per visualizzarne i dettagli, oppure tocca **Modifica** accanto a un figlio per aggiornarne il profilo (vedi [Modificare il profilo di un figlio](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ Per aggiungere un familiare che non è ancora nel sistema:
 1. Tocca **Aggiungi membro della famiglia**.
 2. Inserisci il suo **Nome**. Il **Cognome** è precompilato con il tuo; modificalo se il suo è diverso.
 3. Facoltativamente, aggiungi il suo **Titolo**, **Email** e **Cellulare**, e tocca **Aggiungi foto** per dargli un'immagine.
-4. Scegli il suo **Ruolo familiare**: **Capofamiglia**, **Coniuge**, **Figlio** o **Altro** (l'impostazione predefinita).
+4. Scegli il suo **Ruolo familiare**: **Capofamiglia**, **Coniuge**, **Figlio** o **Altro** (l'impostazione predefinita). Se non sei tu il Capofamiglia o il Coniuge, qualcuno che aggiungi come **Capofamiglia** o **Coniuge** viene salvato come **Altro**; lo staff della chiesa può cambiare il ruolo.
 5. Tocca **Aggiungi**. Compariranno sotto **Membri della famiglia in attesa** con il loro ruolo; tocca **Rimuovi** per eliminare qualcuno dall'elenco. Ripeti per chiunque altro.
 6. Tocca **Salva modifiche** (oppure **Invia per approvazione**).
 
@@ -74,7 +80,7 @@ Le tue modifiche arrivano allo staff della chiesa come richiesta, e la scheda de
 La sezione Account gestisce il tuo accesso anziché il profilo della chiesa. Tocca **Modifica** per aprirla:
 
 - **Nome visualizzato** — il nome e il cognome mostrati nel tuo accesso (separati dal nome presente nel tuo profilo della chiesa). Il suo pulsante **Salva** compare quando lo modifichi.
-- **Cambia email** — aggiorna l'indirizzo email che usi per accedere.
+- **Cambia email** — aggiorna l'indirizzo email che usi per accedere. Quando tocchi **Salva**, B1 invia un codice a 6 cifre al nuovo indirizzo. Inseriscilo in **Codice email** e tocca di nuovo **Salva** per completare. Fino ad allora continui ad accedere con il vecchio indirizzo. Il codice vale per 15 minuti; per riceverne un altro, tocca **Invia un nuovo codice**, poi **Salva**.
 - **Cambia password** — inserisci la password attuale, poi la nuova password due volte. La nuova password deve contenere almeno 8 caratteri.
 
 Ogni parte ha il proprio pulsante **Salva**.

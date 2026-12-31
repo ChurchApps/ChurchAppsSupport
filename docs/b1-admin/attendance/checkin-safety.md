@@ -74,7 +74,7 @@ Each household can carry a list of people who are — or are not — allowed to 
 2. Click **Add**. Search for an existing person, or add someone not in the system by entering their **Name**, **Relationship**, and a photo.
 3. Set the **Status**:
    - **Trusted** -- At check-out, this person appears as a tappable pickup card with their photo, making verified pickup fast.
-   - **Not Authorized** -- If someone attempts pickup under this name, the kiosk blocks check-out with a warning. A staff member can override, and the override is recorded on the attendance record.
+   - **Not Authorized** -- If someone attempts pickup under this name, the kiosk blocks check-out with a warning. A staff member can override, and the override is recorded on the attendance record. The list is checked again when check-out is confirmed, so a change you make here takes effect right away, even if the kiosk already has the family open.
 
 Click a person's status chip on the card to toggle between Trusted and Not Authorized.
 

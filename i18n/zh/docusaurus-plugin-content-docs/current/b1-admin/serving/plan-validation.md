@@ -34,7 +34,7 @@ B1 Admin 会在主日到来之前自动检查你的计划是否存在问题，�
 如果某位志愿者在同一计划中被分派到两个时间重叠的岗位，验证面板会标记该冲突，例如 *"Jane Smith: time conflict between Worship Leader and Children's Check-in during Sunday Service."*（Jane Smith：主日礼拜期间，敬拜领导与儿童签到的时间冲突。）。这可以在变成主日早晨的问题之前，发现重复排班的情况。
 
 ### 不可服事日期 {#blockout-dates}
-志愿者可以在 B1 App 中设置他们无法服事的日期。如果某人被分派到的计划落在其不可服事日期之内，验证面板会自动提示该冲突，以便你找人替补。
+志愿者可以在 B1 App 中设置他们无法服事的日期。如果某人被分派到的计划落在其不可服事日期之内，验证面板会自动提示该冲突，以便你找人替补。家长可以为担任服事的子女设置这些日期（参见[当志愿者是子女时](./plans.md#child-volunteers)）。
 
 同一批志愿者在岗位列表、**Assign Position**（分派岗位）对话框以及[计划总览](./plans-overview.md)网格中，其姓名旁边也会显示红色的 **Unavailable**（不可服事）标记。对于不使用应用的志愿者，工作人员可以在团队的 **Block-out dates**（停用日期）卡片中为其添加不可服事日期（参见[停用日期](./plans.md#block-out-dates)）。
 

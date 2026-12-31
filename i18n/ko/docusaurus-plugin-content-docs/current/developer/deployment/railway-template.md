@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+`SUPPORT_EMAIL`은 서버가 보내는 주소입니다. 이 주소는 아무도 결제를 헌금으로 저장하지 않은 온라인 결제 목록(매일 밤) 같은 알림도 받으므로, 누군가 읽는 메일함을 사용하세요.
+
 알아 둘 만한 제공자 세 곳은 다음과 같습니다.
 
 #### Resend -- 가장 간단한 무료 옵션(하루 100통)

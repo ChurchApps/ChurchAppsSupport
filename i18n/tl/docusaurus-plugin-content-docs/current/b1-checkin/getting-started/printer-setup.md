@@ -89,7 +89,7 @@ Idadagdag ang printer sa listahan at pipiliin ito. Mag-run ng [test print](#test
 Ang mga printer na idinagdag na may pagpipiliang ZPL, TSPL, o ESC/POS ay dapat tumanggap ng raw network printing sa port 9100, na karaniwang default. Kung mali ang laki ng test label, subukan ang kabilang resolution. Kung nagpi-print ito ng mga linya ng code o wala talagang lumalabas, subukan ang kabilang wika.
 
 :::info
-Kung hindi mo makita ang mga pagpipiliang ZPL, TSPL, at ESC/POS, i-update ang B1 Church Checkin mula sa app store.
+Ang mga pagpipiliang ZPL, TSPL, at ESC/POS ay nangangailangan ng bagong install ng B1 Church Checkin. Maaaring hindi ito ilista ng mas lumang install, o ilista ito pero hindi makapag-print. Alinman doon, i-update ang app mula sa app store.
 :::
 
 :::tip

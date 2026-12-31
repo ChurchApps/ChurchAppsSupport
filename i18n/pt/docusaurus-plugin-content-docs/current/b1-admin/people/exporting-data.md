@@ -28,6 +28,8 @@ A forma mais rápida de exportar o seu diretório é diretamente na página **Pe
 3. Clique no botão **Exportar** no cabeçalho da página Pessoas.
 4. Um arquivo CSV chamado `people.csv` será baixado para o seu computador, com as pessoas que estiverem nos resultados atuais, incluindo nome, dados de contato, endereço, série e escola, e outros campos padrão. Se você não tiver feito nenhuma pesquisa, a exportação inclui todo o diretório, mesmo que a página mostre apenas a primeira parte dele.
 
+Se as colunas **Possui login**, **E-mail de login** ou **Login criado** [estiverem marcadas](searching-people.md#customizing-columns) na página Pessoas, o arquivo também as inclui.
+
 O arquivo também tem uma coluna para cada um dos seus [campos personalizados](../settings/custom-fields.md), posicionada depois das colunas padrão e com o nome do campo no cabeçalho:
 
 - Textos e números aparecem como foram digitados, datas como data curta, campos Sim/Não como *Sim* ou *Não*, e campos de Múltipla escolha com o rótulo da opção.

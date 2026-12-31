@@ -34,7 +34,7 @@ Se uma posição exigir mais pessoas do que as atualmente atribuídas, o painel 
 Se um voluntário estiver atribuído a duas posições que se sobrepõem no tempo dentro do mesmo plano, o painel de validação sinaliza o conflito — por exemplo, *"Jane Smith: conflito de horário entre Líder de louvor e Check-in infantil durante o Culto de domingo."* Isso detecta escalas duplicadas antes que se tornem um problema no domingo de manhã.
 
 ### Datas de indisponibilidade {#blockout-dates}
-Os voluntários podem definir datas em que não estão disponíveis no aplicativo B1. Se alguém for atribuído a um plano que cai em uma dessas datas, o painel de validação mostra o conflito automaticamente para que você possa encontrar um substituto.
+Os voluntários podem definir datas em que não estão disponíveis no aplicativo B1. Se alguém for atribuído a um plano que cai em uma dessas datas, o painel de validação mostra o conflito automaticamente para que você possa encontrar um substituto. Os pais podem definir essas datas para um filho que serve como voluntário (veja [Quando um voluntário é uma criança](./plans.md#child-volunteers)).
 
 Os mesmos voluntários também exibem um selo vermelho **Indisponível** ao lado do nome na lista de posições, na caixa **Atribuir posição** e na grade de [Visão geral dos planos](./plans-overview.md). A equipe pode adicionar datas de indisponibilidade para voluntários que não usam o aplicativo pelo cartão **Datas de indisponibilidade** da equipe (veja [Datas de indisponibilidade](./plans.md#block-out-dates)).
 

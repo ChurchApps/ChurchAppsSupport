@@ -62,8 +62,10 @@ https://yourchurchname.b1.church/mobile/install
 ## 在 iPhone 上安装（iOS -- Safari） {#installing-on-iphone-ios--safari}
 
 1. 在您的 iPhone 上打开 **Safari**，访问 `https://yourchurchname.b1.church/mobile/install`（将 `yourchurchname` 替换为您教会网址的标识）。
-2. 点击屏幕底部的**分享**按钮（带有向上箭头的方框图标）。
-3. 在分享面板中向下滚动，然后点击**添加到主屏幕**。
+2. 点击 **Share**（带有向上箭头的方框图标）。其位置取决于您的 Safari 布局：
+   - 如果您在 Safari 工具栏中看到 **Share** 按钮，请点击它。
+   - 如果没有，请点击网址旁边的菜单按钮（三个点或三条线），然后点击 **Share**。
+3. 在分享面板中向下滚动，然后点击**添加到主屏幕**。如果列表中没有该选项，请点击 **View More**（如果您看到它），或滚动到底部并点击 **Edit Actions** 以添加它。
 4. 名称默认为您教会的名称。点击右上角的**添加**。
 
 应用图标将出现在您的主屏幕上。点击即可全屏打开成员门户。

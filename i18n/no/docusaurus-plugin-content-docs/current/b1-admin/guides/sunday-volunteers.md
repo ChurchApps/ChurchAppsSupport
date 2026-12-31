@@ -109,8 +109,9 @@ Tildelte frivillige ser planene sine automatisk og kan svare.
 1. Frivillige ser planene sine på [B1.church og i B1 App](../../b1-church/plans/viewing-plans.md)
 2. De kan godta eller takke nei til oppdrag direkte fra telefonen eller datamaskinen
 3. De kan angi blokkeringsdatoer for uker de ikke er tilgjengelige og [planleggingspreferanser](../../b1-church/plans/viewing-plans.md#scheduling-preferences), og abonnere på sine godkjente tjenestetider i sin egen kalenderapp. For frivillige som ikke bruker appen, kan du legge inn blokkeringsdatoer på teamets side (se [Blokkeringsdatoer](../serving/plans.md#block-out-dates))
-4. Planer kan skrives ut til øvelser eller henges opp bak scenen, med en akkordarkside for hver sang hvis du krysser av for **Include chord charts**
-5. Frivillige kan bla i og melde seg på ledige posisjoner via [påmeldingssiden for frivillige](../../b1-church/serving/volunteer-signup.md)
+4. Foreldre kan svare på forespørsler og angi blokkeringsdatoer for et barn som tjener (se [Når en frivillig er et barn](../serving/plans.md#child-volunteers))
+5. Planer kan skrives ut til øvelser eller henges opp bak scenen, med en akkordarkside for hver sang hvis du krysser av for **Include chord charts**
+6. Frivillige kan bla i og melde seg på ledige posisjoner via [påmeldingssiden for frivillige](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 Push-varsler i B1 App varsler frivillige når de får nye oppdrag, eller når planer endres.

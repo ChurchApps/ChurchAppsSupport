@@ -45,7 +45,7 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 | GET | `/claim/:churchId` | JWT | — | 为当前用户在某教会认领一条人员记录 |
 | POST | `/` | JWT | People.Edit or EditSelf | 创建或更新人员（批量） |
 | POST | `/search` | JWT | People.View, Member, or People.ViewNames | 搜索人员（POST 变体）。请求体：`{ term }` 或 `{ email }`；仅姓名可见的规则与 `GET /search` 相同 |
-| POST | `/advancedSearch` | JWT | People.View or People.Edit | 多条件搜索（年龄、出生月份、会籍状态等）。请求体为条件数组；空请求体表示无条件，其他非数组的请求体返回 400 |
+| POST | `/advancedSearch` | JWT | People.View or People.Edit | 多条件搜索（年龄、出生月份、会籍状态等）。`hasLogin` 条件（`"true"` 或 `"false"`）需要 People.View，否则返回 403。请求体为条件数组；空请求体表示无条件，其他非数组的请求体返回 400 |
 | POST | `/loadOrCreate` | Public | — | 按电子邮件查找或创建人员。请求体：`{ churchId, email, firstName, lastName }` |
 | POST | `/guest-register` | Public | — | 二维码访客登记。请求体：`{ churchId, members: [{ firstName, lastName, email?, phone?, birthDate?, gender?, grade? }], address?, maritalStatus?, comments? }`（1–10 位成员；email、phone、maritalStatus 仅适用于第一位成员）。教会已关闭的字段会被丢弃；缺少必填项或值无效则返回 400。该接口会先复用已有人员：当恰好有一位未被移除的人员与某成员名字相同（不区分大小写），且电子邮件或电话号码数字（住宅、工作或手机）相同时即视为匹配；没有电子邮件或电话的成员则在已匹配的家庭内按名字匹配。已匹配的人员绝不会被编辑。未匹配的成员会加入已匹配的家庭，若无匹配家庭则新建一个家庭（以第一位成员的姓氏命名），会籍状态为 `membershipStatus: "Visitor"`，并使用共享的 `address`。`comments` 会作为备注保存在第一位成员名下；若设置了 `guestRegistrationGroupId`，则所有人会加入该私密小组；当 `guestRegistrationRecordAttendance` 为 `"true"` 时，还会为该小组当前签到窗口已开放的排定礼拜时间记录出勤。返回 `{ householdId, people: [{ id, name }] }`，回显提交的姓名而非存储的姓名。与选项接口相同的选择加入、令牌和速率限制规则 |
 | POST | `/household/:householdId` | JWT | People.Edit | 更新家庭成员分配 |
@@ -53,7 +53,7 @@ Membership 模块负责管理人员、教会、校区、小组、家庭、已保
 | POST | `/duplicates` | JWT | People.View or People.Edit | 将一组信息与现有人员进行比对，例如在创建记录之前。请求体：`{ email, phone, firstName, lastName, birthDate }`（均为可选）。最多返回 25 位人员，其电子邮件匹配、住宅/工作/手机号码数字相同，或名字、姓氏和出生日期相同。当请求体中没有电子邮件、没有电话、也没有完整的姓名和出生日期时返回 `[]`。没有 People.View 的调用者只能获得通讯录所列出的人员 |
 | POST | `/merge` | JWT | People.Edit, plus access to what moves | 合并两条记录。请求体：`{ winnerId, loserId, person? }`，其中 `person` 包含要保留的字段值。小组成员身份、出勤、奉献、表单、备注等全部转移到 `winnerId`，并删除 `loserId`，要么全部成功，要么全部不执行。调用者还需要对小组成员、出勤和奉献具有查看权限，对表单具有访问权限，并且对被删除人员拥有记录的所有位置具有编辑权限；否则返回 `401`，原因在 `error` 中说明。ID 缺失、两者相同，或 `loserId` 是调用者自己的记录时返回 `400`；任一人员不存在时返回 `404`。返回 `{ id, removedId, sharedLogin }` |
 | POST | `/stationGuest` | 站点密钥 | Attendance.Checkin | 从签到站点为现有家庭添加访客。请求体：`{ first, last, email, householdId }`。返回 `{ id }`。其他类型的凭据返回 `403`；字段缺失或家庭不存在时返回 `400` |
-| POST | `/familyMember` | JWT | People.EditSelf | 将人员添加到调用者本人所在的家庭。请求体：`{ first, last, prefix, mobilePhone, email, photo, householdRole }`；仅 `first` 为必填（缺少则返回 400）。`last` 默认为调用者的姓氏，`householdRole`（`Head`、`Spouse`、`Child` 或 `Other`）默认为 `Other`。`photo` 为不超过 5 MB 的 PNG data URL，其他格式会被忽略。若教会设置了目录审批小组（`directoryApprovalGroupId` 设置），返回 403；若调用者没有人员记录或家庭，返回 401。会发送 `person.created` |
+| POST | `/familyMember` | JWT | People.EditSelf | 将人员添加到调用者本人所在的家庭。请求体：`{ first, last, prefix, mobilePhone, email, photo, householdRole }`；仅 `first` 为必填（缺少则返回 400）。`last` 默认为调用者的姓氏，`householdRole`（`Head`、`Spouse`、`Child` 或 `Other`）默认为 `Other`。若调用者不是该家庭的户主或配偶（或已知未满 18 岁），则不能添加 `Head` 或 `Spouse`；该角色会保存为 `Other`。`photo` 为不超过 5 MB 的 PNG data URL，其他格式会被忽略。若教会设置了目录审批小组（`directoryApprovalGroupId` 设置），返回 403；若调用者没有人员记录或家庭，返回 401。会发送 `person.created` |
 | POST | `/bulk-update` | JWT | People.Edit | 为多位人员设置相同的值。请求体：`{ personIds, updates }`，其中 `updates` 可包含 `membershipStatus`、`maritalStatus`、`gender`、`optedOut`、`campusId`、`grade` 和 `school`；其他键会被忽略。当 `personIds` 为空，或 `updates` 中不包含上述任何键时返回 400；当任一 ID 不属于该教会时返回 404（并附带 `missingIds`），此时不会更改任何数据。返回 `{ success, updatedIds, count, batchId }`，并为每位人员发送 `person.updated`。可通过 [批次](#batches) 撤销该 `batchId` |
 | POST | `/bulk-delete` | JWT | People.Edit | 一次删除多位人员。请求体：`{ personIds }`。列表为空时返回 400；当任一 ID 不属于该教会时返回 404（并附带 `missingIds`），此时不会删除任何数据。返回 `{ success, deletedIds, count, batchId }`，并为每位人员发送 `person.destroyed`。可通过 [批次](#batches) 撤销该 `batchId` |
 | DELETE | `/:id` | JWT | People.Edit | 删除人员 |
@@ -100,7 +100,7 @@ Authorization: Bearer <token>
 | POST | `/verifyCredentials` | Public | — | 验证电子邮件/密码，并返回关联的教会 |
 | POST | `/loadOrCreate` | JWT | — | 按电子邮件/userId 查找或创建用户 |
 | POST | `/setDisplayName` | JWT | — | 更新用户的名字和姓氏 |
-| POST | `/updateEmail` | JWT | — | 更改用户的电子邮件地址 |
+| POST | `/updateEmail` | JWT | — | 更改用户的电子邮件地址。请求体：`{ email, userId?, code? }`。当调用者更改自己的地址且服务器可以发送邮件时，不带 `code` 的请求会向新地址发送一个 6 位数的验证码，并返回未更改的用户，其中包含 `codeSent: true`；在 15 分钟内带 `code` 重复该请求即可完成更改。验证码错误或已过期时返回 400，验证码或尝试次数过多时返回 429 |
 | POST | `/updatePassword` | JWT | — | 更改用户密码（至少 6 个字符） |
 | POST | `/updateOptedOut` | JWT | — | 设置人员的退订状态 |
 | POST | `/sendInviteEmail` | JWT | People.Edit | 向本教会的某人发送邀请邮件（`email`、`personName`、`contextName`）。对于没有账号的人，按钮显示 **Sign Up**（注册）；对于已有账号的用户，显示 **Log In**（登录）。从未登录过的用户则会收到一个 **Set Your Password**（设置密码）链接，该链接 7 天后过期。这是固定模板，因此不计入教会每日邮件上限。邀请另有其自身的限制：同一地址每天 5 次邀请，全教会每天 300 次（超出后返回 `429`） |
@@ -304,7 +304,7 @@ Authorization: Bearer <token>
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
 | GET | `/?entityType=&includeArchived=` | JWT | Object view | 教会的字段，可针对某一对象类型，或针对调用者可查看的所有类型。除非 `includeArchived=true`，否则已归档的字段会被排除。`entityType` 未知时返回 400 |
-| POST | `/` | JWT | Object edit | 创建或更新一个字段或字段数组。没有 `id` 的条目会按 `entityType` 和键名匹配已有字段。由定制包拥有的字段，以及字段的 `config.permissions`，需要 Settings.Edit |
+| POST | `/` | JWT | Object edit | 创建或更新一个字段或字段数组。没有 `id` 的条目会按 `entityType` 和键名匹配已有字段。由定制包拥有的字段，以及字段的 `config.permissions` 或 `config.memberApp`，需要 Settings.Edit |
 | DELETE | `/:id?purge=` | JWT | Object edit | 归档字段（保留其值）。`purge=true`（需要 Settings.Edit）会删除字段及其所有值 |
 
 ## 自定义字段值
@@ -313,6 +313,8 @@ Authorization: Bearer <token>
 
 | Method | Path | Auth | Permission | Description |
 |--------|------|------|------------|-------------|
+| GET | `/self` | JWT | — | 已登录人员自己在标有 `memberApp` 的人员字段中的值：`{ fields, values }`。每个字段都有 `key`、`label`、`type`、`mode`（`view` 或 `edit`）及其输入设置；`values` 会将字段键映射到其存储的文本。当登录账户未关联人员时返回 401 |
+| POST | `/self` | JWT | People.EditSelf | 设置已登录人员自己的值。请求体：`[{ fieldKey, value }]`，仅适用于标记为 `edit` 的字段。所有条目会在写入任何内容之前先行检查（遇到第一个问题即返回 400）。若教会设有目录审批小组，返回 403；请改为发送带有 `custom.<key>` 行的 `directoryUpdate` 任务。返回的结构与 `GET /self` 相同 |
 | GET | `/:entityType/:entityId` | JWT | Object view | 调用者可查看的某一条记录的所有值 |
 | POST | `/query` | JWT | Object view | 一次获取多条记录的值。请求体：`{ entityType, entityIds, fieldKeys? }` |
 | POST | `/` | JWT | Object edit | 设置或清除值（单个条目或数组）。在写入任何数据之前，会先检查每个条目对该对象和字段的编辑权限 |
@@ -484,6 +486,7 @@ Authorization: Bearer <token>
 |--------|------|------|------------|-------------|
 | GET | `/userid/:userId` | JWT | — | 根据用户 ID 获取用户与教会的关联记录 |
 | GET | `/personid/:personId` | JWT | — | 获取某人员所关联用户的电子邮件 |
+| GET | `/logins` | JWT | People.View | 教会中关联到人员的每个登录账户，按账户创建时间从早到晚排列：`[{ personId, email, registrationDate }]` |
 | GET | `/user/:userId` | JWT | Server.Admin | 加载某用户的所有教会 |
 | POST | `/` | JWT | — | 创建用户与教会的关联 |
 | PATCH | `/:userId` | JWT | — | 更新最近访问时间并记录访问日志 |
@@ -585,6 +588,7 @@ Authorization: Bearer <token>
 |--------|------|------|------------|-------------|
 | GET | `/` | JWT | Server.Admin | 配置检查清单：`{ environment, groups }`，其中每个分组以 `{ key, label, configured, detail }` 的形式列出各项。说明各项设置是否已配置（密钥、邮件、存储、第三方密钥、模块 URL、数据库连接），且从不返回密钥的值。`detail` 仅包含非敏感的名称，例如环境、邮件系统和文件存储 |
 | GET | `/jobs` | JWT | Server.Admin | 计划任务状态：`{ latest, recentFailures }`，即每个任务的最近一次运行，以及最近 25 次失败的运行 |
+| GET | `/today` | JWT | Server.Admin | 需要立即处理的人员问题：`{ jobs: { problems, recorded, githubUnknown } }`。`problems` 列出已停止或持续失败的定时作业，格式为 `{ job, runsOn, lastSuccess? }`（`runsOn` 为 `AWS` 或 `GitHub`）；如果尚无作业运行，`recorded` 为 `false`；如果无法查询 GitHub，`githubUnknown` 为 `true` |
 | GET | `/migrations` | JWT | Server.Admin | 为兼容现有客户端而保留。返回 `{ environment, storage: "sqlite", modules: [] }`。API 会自行升级其数据库文件，因此没有任何需要列出或执行的内容。 |
 
 ## 相关页面

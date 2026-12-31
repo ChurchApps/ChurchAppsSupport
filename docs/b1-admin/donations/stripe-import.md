@@ -30,13 +30,22 @@ The import process uses a two-step workflow: first you preview what would be imp
 3. Under **Select Date Range**, set the **Start Date** and **End Date** for the transactions you want to import. The range starts on January 1 of this year through today.
 4. Click **Preview** to run a dry-run check. **Import Missing** stays disabled until a preview finds new transactions, and changing either date clears the preview so you preview the new range first.
 
+:::info How far back Stripe goes
+For Stripe, the list goes back to February 1, 2026 for one-time gifts. Recurring gifts can only be imported for about the last 30 days, because that is how long Stripe keeps the records B1 needs for them. An older recurring charge shows as **Skipped** even if B1 never recorded it, so check the donor's record and [add the gift by hand](recording-donations.md) if it is missing.
+:::
+
 ## Reviewing the Preview
 
 The preview lists each transaction with its **Event ID** (the Stripe event, or the Kingdom Funding transaction ID), **Type**, **Amount**, **Date**, and a **Status**:
 
 - **New** -- this transaction has not been imported yet and will be included if you proceed.
 - **Already Imported** -- this transaction already exists in B1 Admin and will be skipped. B1 matches in three ways: the event or transaction was already processed, the transaction ID is on a gift (this is how bank gifts that settle days later are recognized; the **Notes** column says "Matched existing donation by transaction id"), or a gift with the same amount, date, and donor already exists ("Matched existing donation by amount/date/person").
-- **Skipped** -- (Stripe only) a charge that belongs to a recurring gift. Stripe reports those twice, once as a charge and once as a paid invoice; B1 records the invoice, so the charge is skipped with the note "Subscription event - handled by invoice.paid". Kingdom Funding reports each recurring charge once, so nothing is skipped. Refunds and failed charges are not listed at all.
+- **Skipped** -- this transaction will not be imported. The **Notes** column says why:
+  - "Subscription event - handled by invoice.paid" (Stripe only): the charge belongs to a recurring gift. Stripe reports those twice, once as a charge and once as a paid invoice, and B1 records the invoice.
+  - "Refunded in Stripe - not imported" or "Disputed in Stripe - not imported": some or all of the money went back, or the donor's bank is disputing it. If part of the gift should count, [add it by hand](recording-donations.md).
+  - "Event registration payment": the payment was for an event, not a gift.
+
+Failed charges are not listed at all.
 
 A summary at the top shows the **Total** number of events and how many are **New**, **Already Imported**, and **Skipped**. If any event could not be read, an **Errors** count appears and the event's row shows the message in the **Notes** column.
 

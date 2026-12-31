@@ -85,7 +85,7 @@ Kung may nakakabit na [texting provider](../settings/church-settings.md#texting)
 3. I-type ang iyong **Message**. Maaari kang mag-click ng placeholder para ipasok ang pangalan ng bawat volunteer o pangalan ng simbahan mo.
 4. I-click ang **Send**. Ipinapaalam ng B1 kung ilang text ang naipadala.
 
-Bawat volunteer na naitalaga sa saklaw ng petsa ay makakatanggap ng isang text sa mobile number ng kanyang profile, kahit na naglilingkod siya sa ilang petsa. Ang mga taong may iisang phone number (gaya ng family phone) ay isang text lang ang natatanggap. Nilalaktawan ang mga volunteer na sumagot ng STOP sa naunang text.
+Bawat volunteer na naitalaga sa saklaw ng petsa ay makakatanggap ng isang text sa mobile number ng kanyang profile, kahit na naglilingkod siya sa ilang petsa. Ang mga taong may iisang phone number (gaya ng family phone) ay isang text lang ang natatanggap. Nilalaktawan ang mga volunteer na sumagot ng STOP sa naunang text. Kapag ang volunteer ay bata, makakatanggap din ng text ang mga magulang niya, at magsisimula ito sa pangalan ng bata (tingnan ang [Kapag Volunteer ang Bata](./plans.md#child-volunteers)).
 
 :::info
 Ipinapadala ang mga text sa sarili mong texting provider ng simbahan, kaya naaangkop ang presyo nito. Kung nauubusan ng texting credits ang simbahan mo, titigil ang pagpapadala at sasabihin ito ng dialog. Hanggang 200 volunteer lamang ang maaabot ng isang pagpapadala; paliitin ang saklaw ng petsa kung mas marami pa.

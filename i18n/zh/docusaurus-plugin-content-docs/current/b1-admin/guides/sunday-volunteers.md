@@ -109,8 +109,9 @@ B1 Admin 不再建立定期重复的任务。若要处理需要让人员逐步�
 1. 志愿者可在 [B1.church 和 B1 App](../../b1-church/plans/viewing-plans.md) 中查看自己的计划
 2. 他们可以直接用手机或电脑接受或婉拒分派的工作
 3. 他们可以为无法服事的周次设置不可服事日期，并设置[排班偏好](../../b1-church/plans/viewing-plans.md#scheduling-preferences)，也可以在自己的日历应用中订阅已接受的服事时间。对于不使用应用程序的志愿者，你可以在团队页面中为他们输入不可服事日期（参见[不可服事日期](../serving/plans.md#block-out-dates)）
-4. 计划可以打印出来用于排练，或张贴在后台；如果勾选了 **Include chord charts**（包含和弦谱），每首诗歌都会附上一页和弦谱
-5. 志愿者可以通过[志愿者报名页面](../../b1-church/serving/volunteer-signup.md)浏览并报名开放的岗位
+4. 家长可以代为服事的子女回复请求并设置不可服事日期（参见[当志愿者是子女时](../serving/plans.md#child-volunteers)）
+5. 计划可以打印出来用于排练，或张贴在后台；如果勾选了 **Include chord charts**，每首诗歌都会附上一页和弦谱
+6. 志愿者可以通过[志愿者报名页面](../../b1-church/serving/volunteer-signup.md)浏览并报名开放的岗位
 
 :::tip
 当志愿者收到新的分派或计划有变动时，B1 App 中的推送通知会提醒他们。

@@ -42,6 +42,14 @@ På telefon vises hver batch som et stablet kort med feltene merket (for eksempe
 
 Den nye batchen vises i listen, klar for at du kan legge til gaver.
 
+For å sette opp flere ukentlige batcher etter hverandre, klikk på **Save and add another** i stedet for **Save**. B1 lagrer batchen og holder skjemaet åpent med neste batch fylt ut:
+
+- Datoen flyttes en uke frem.
+- Et navn som slutter på et tall, telles opp, slik at *Week 1* blir *Week 2*.
+- Et navn som slutter på batchens egen dato, flyttes med den, slik at *Sunday Offering - Jan 3* blir *Sunday Offering - Jan 10*. Andre navn beholdes slik du skrev dem.
+
+Endre en av boksene hvis du trenger det, og lagre på nytt. Når du er ferdig, klikk **Save** for den siste batchen, eller **Cancel** hvis du ikke vil ha den som er fylt ut.
+
 ## Arbeide med batcher
 
 - **Vis gaver** -- klikk på navnet på en batch for å åpne den og se alle enkeltgavene den inneholder. Derfra kan du legge til, redigere eller fjerne gaver, eller klikke på **Import CSV** for å legge til mange gaver samtidig fra et regneark (se [Importere gaver fra en CSV-fil](recording-donations.md#importing-donations-from-a-csv-file)).

@@ -61,6 +61,20 @@ Su computer puoi anche premere **Ctrl+B** (o **Cmd+B** su Mac) per il grassetto 
 
 La barra degli strumenti aggiunge al tuo testo una semplice sintassi markdown: `**bold**`, `_italic_`, un `- ` all'inizio di una riga per un elenco puntato e `1. ` per un elenco numerato. Puoi digitarli anche tu direttamente. Tutti nella chat vedono il messaggio formattato, i link web restano cliccabili (si aprono in una nuova scheda), un link a un'immagine (.jpg, .png, .gif e simili) mostra la figura sotto il messaggio e le interruzioni di riga vengono mantenute. La stessa formattazione funziona anche negli annunci, nelle [note del leader](./group-details.md#leader-notes) e nei messaggi privati.
 
+## Allegare un file {#attaching-a-file}
+
+Se la tua chiesa ha collegato il proprio Google Drive, Dropbox o OneDrive, una graffetta (**Allega un file**) compare a sinistra della casella del messaggio. Usala per condividere una foto o un documento:
+
+1. Se vuoi dire qualcosa insieme al file, scrivilo prima nella casella del messaggio.
+2. Tocca la graffetta e scegli un file **PDF**, **JPG** o **PNG** di massimo 10 MB.
+3. Il file viene caricato e inviato subito, insieme al testo che hai scritto.
+
+Un'immagine compare nella conversazione; toccala per aprirla a grandezza intera. Un PDF compare con il suo nome di file; toccalo per aprirlo. Per inviare più file, inviali uno alla volta.
+
+Gli allegati funzionano in **Chat**, in **Annunci** (per i responsabili) e nei [messaggi privati](../community/messages.md). Le [note del responsabile](./group-details.md#leader-notes) sono solo testo. I file sono conservati nello spazio di archiviazione della tua chiesa, e solo le persone che possono leggere la conversazione possono aprirli da lì. (Su Google Drive, B1 condivide ogni file tramite link, quindi chiunque tu abbia dato quel link di Drive può aprirlo.) Eliminare il messaggio elimina anche il file. "Allegato non disponibile" significa che il file è stato rimosso o che non hai accesso.
+
+Se non vedi la graffetta, la tua chiesa non ha collegato un proprio spazio di archiviazione. Un amministratore può farlo in B1 Admin sotto [Impostazioni > Archiviazione file](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Modificare o eliminare i tuoi messaggi {#editing-or-deleting-your-messages}
 
 Puoi modificare o eliminare qualsiasi messaggio che hai pubblicato:

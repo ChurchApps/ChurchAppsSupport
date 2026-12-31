@@ -28,6 +28,8 @@ Den raskeste måten å eksportere katalogen din på er direkte fra siden **Perso
 3. Klikk på knappen **Eksporter** i sidetoppen på siden Personer.
 4. En CSV-fil med navnet `people.csv` lastes ned til datamaskinen din. Den inneholder personene som nå er i resultatene dine, med navn, kontaktinformasjon, adresse, klassetrinn og skole, og andre standardfelt. Hvis du ikke har søkt, inneholder eksporten hele katalogen din, selv når siden bare viser den første delen av den.
 
+Hvis **Has Login**, **Login Email** eller **Login Created** [kolonnene](searching-people.md#customizing-columns) er avkrysset på siden People, inkluderer filen dem også.
+
 Filen har også én kolonne for hvert av menighetens [egendefinerte felt](../settings/custom-fields.md), plassert etter standardkolonnene og med feltets navn som overskrift:
 
 - Tekst og tall vises slik de ble registrert, datoer som en kort dato, ja/nei-felt som *Yes* eller *No*, og flervalgsfelt som etikettene til alternativet.

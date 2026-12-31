@@ -30,13 +30,22 @@ description: "B1 Admin에 기록되지 않은 Stripe 또는 Kingdom Funding 헌�
 3. **Select Date Range**(기간 선택)에서 가져올 거래의 **Start Date**(시작일)와 **End Date**(종료일)를 설정하세요. 기간은 올해 1월 1일부터 오늘까지가 기본입니다.
 4. **Preview**를 클릭해 시험 실행 검사를 하세요. 미리 보기에서 새 거래가 발견되기 전까지 **Import Missing**은 비활성화되어 있습니다. 어느 날짜든 바꾸면 미리 보기가 지워지므로, 새 기간을 먼저 미리 봐야 합니다.
 
+:::info Stripe 가져오기가 거슬러 올라가는 범위
+Stripe의 경우, 목록은 일회성 헌금에 대해 2026년 2월 1일까지 거슬러 올라갑니다. 정기 헌금은 최근 30일 정도만 가져올 수 있는데, Stripe가 B1에 필요한 기록을 그 기간만 보관하기 때문입니다. 더 오래된 정기 결제는 B1이 기록하지 않았더라도 **Skipped**로 표시됩니다. 따라서 교인 기록을 확인하고, 누락되었다면 [헌금을 직접 추가](recording-donations.md)하세요.
+:::
+
 ## 미리 보기 검토하기
 
 미리 보기에는 각 거래가 **Event ID**(Stripe 이벤트 또는 Kingdom Funding 거래 ID), **Type**(유형), **Amount**(금액), **Date**(날짜), **Status**(상태)와 함께 나열됩니다.
 
 - **New**(신규) -- 이 거래는 아직 가져오지 않았으며, 진행하면 포함됩니다.
 - **Already Imported**(이미 가져옴) -- 이 거래는 B1 Admin에 이미 있으며, 건너뜁니다. B1은 세 가지 방식으로 일치 여부를 확인합니다. 이벤트 또는 거래가 이미 처리되었거나, 거래 ID가 헌금 기록에 있거나(며칠 뒤에 정산되는 은행 헌금을 이렇게 인식합니다. **Notes**(비고) 열에 "Matched existing donation by transaction id"라고 표시됩니다), 또는 금액, 날짜, 헌금자가 같은 헌금 기록이 이미 있는 경우입니다("Matched existing donation by amount/date/person").
-- **Skipped**(건너뜀) -- (Stripe만 해당) 정기 헌금에 속한 결제입니다. Stripe는 이런 결제를 두 번 보고합니다. 한 번은 charge로, 한 번은 결제 완료된 invoice로 보고하는데, B1은 invoice를 기록하므로 charge는 건너뜁니다. 비고에는 "Subscription event - handled by invoice.paid"라고 표시됩니다. Kingdom Funding은 정기 결제를 한 번만 보고하므로 건너뛰는 항목이 없습니다. 환불과 실패한 결제는 목록에 전혀 나타나지 않습니다.
+- **Skipped** -- 이 거래는 가져오지 않습니다. **Notes** 열에 이유가 나옵니다:
+  - "Subscription event - handled by invoice.paid" (Stripe만 해당): 이 결제는 정기 헌금에 속합니다. Stripe는 이런 결제를 두 번 보고합니다. 한 번은 charge로, 한 번은 결제 완료된 invoice로 보고하며, B1은 invoice를 기록합니다.
+  - "Refunded in Stripe - not imported" 또는 "Disputed in Stripe - not imported": 금액의 일부 또는 전부가 환불되었거나, 헌금자의 은행이 이의를 제기한 경우입니다. 헌금의 일부가 집계되어야 한다면 [직접 추가](recording-donations.md)하세요.
+  - "Event registration payment": 이 결제는 헌금이 아니라 행사 등록비입니다.
+
+실패한 결제는 목록에 전혀 나타나지 않습니다.
 
 맨 위의 요약에는 이벤트의 **Total**(전체) 개수와 **New**(신규), **Already Imported**(이미 가져옴), **Skipped**(건너뜀) 개수가 표시됩니다. 이벤트를 읽을 수 없는 경우 **Errors**(오류) 개수가 나타나고, 해당 이벤트 행의 **Notes** 열에 메시지가 표시됩니다.
 

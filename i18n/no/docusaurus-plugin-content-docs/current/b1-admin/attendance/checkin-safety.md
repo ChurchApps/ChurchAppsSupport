@@ -74,7 +74,7 @@ Hver husstand kan ha en liste over personer som har – eller ikke har – lov t
 2. Klikk på **Legg til**. Søk etter en eksisterende person, eller legg til noen som ikke finnes i systemet ved å fylle inn **Navn**, **Relasjon** og et bilde.
 3. Angi **Status**:
    - **Betrodd** -- Ved utsjekking vises denne personen som et hentekort man kan trykke på, med bilde, slik at kontrollert henting går raskt.
-   - **Ikke autorisert** -- Hvis noen forsøker å hente under dette navnet, blokkerer kiosken utsjekkingen med en advarsel. En medarbeider kan overstyre, og overstyringen registreres på oppmøteregistreringen.
+   - **Ikke autorisert** -- Hvis noen forsøker å hente under dette navnet, blokkerer kiosken utsjekkingen med en advarsel. En medarbeider kan overstyre, og overstyringen registreres på oppmøteregistreringen. Listen kontrolleres igjen når utsjekkingen bekreftes, så en endring du gjør her trer i kraft med en gang, selv om kiosken allerede har familien åpen.
 
 Klikk på en persons statusmerke på kortet for å bytte mellom Betrodd og Ikke autorisert.
 

@@ -21,7 +21,15 @@ ChurchApps 的服务器管理功能仅对拥有 **Server.Admin** 权限的用户
 
 1. 登录 [admin.b1.church](https://admin.b1.church)
 2. 打开[快速跳转菜单](../b1-admin/introduction.md#getting-around-with-the-jump-menu)，展开 **Settings**，然后点击 **Server Admin**。（你也可以直接访问 `admin.b1.church/admin`。）
-3. 服务器管理面板左侧按三组列出各个板块：**Directory**（目录：Churches、Users、Impersonate User）、**Operations**（运维：Background Jobs、Commons、Usage Trends）和 **System**（系统：Translation Lookups、Server Health、Database Migrations）
+3. 服务器管理面板左侧按三组列出各个板块：**Directory**（目录：Churches、Users、Impersonate User）、**Operations**（运维：Today、Background Jobs、Commons、Scorecard）和 **System**（系统：Translation Lookups、Server Health、Database Migrations）
+
+## 今日 {#today}
+
+**今日**板块显示当前需要人员处理的事项。目前其六个方框中仅使用了一个：**Scheduled jobs**。其余方框显示 **Not watched yet**。
+
+**Scheduled jobs** 显示 **All ran on time**，或需要关注的作业数量。已停止或持续失败的作业会列在方框下方，每项都标明其运行位置（**AWS** 或 **GitHub**）及其最后一次成功时间。如果检查本身失败，方框会显示 **Couldn't check** 或 **Couldn't check GitHub**，因此检查失败不会被误认为正常。页面每 5 分钟刷新一次。
+
+GitHub 作业仅在 ChurchApps 生产服务器上进行检查，该服务器还会在其中一项作业停止成功时向支持人员发送一次电子邮件。数据来自 [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health)。
 
 ## 重置两步登录
 
@@ -111,6 +119,19 @@ Commons 审核仅限工作人员使用——各个教会永远看不到这个队
 3. 点击该标签并确认，即可批准教会，或撤销批准。
 
 教会工作人员可以在 B1 Admin 的发送电子邮件对话框中点击 **Request review**（请求审核）来申请批准。该请求会以电子邮件形式发送到支持邮箱，并列出教会名称、ID、注册日期、所在地以及申请人。每个教会每周可以提交一次请求。每日配额以及退信和投诉自动暂停的规则，请参阅[教会撰写邮件的限制](/docs/developer/architecture/notifications#church-authored-email-limits)。
+
+## 记分卡 {#scorecard}
+
+**记分卡**板块取代了 Usage Trends。它为最近 12 个完整月份各提供一行：
+
+- **Signed In** -- 某人登录 B1 Admin、B1、Lessons.church 或 FreePlay 的教会，并按产品分别计数。FreePlay 电视也计入。
+- **FreeShow** -- 估算值，因为 FreeShow 没有登录功能：根据 Google Analytics，当月打开过它的电脑数量除以 3。
+- **Active Churches** -- 已登录的教会加上 FreeShow 估算值。
+- **Countries** -- 已登录教会所在的国家。
+- **New That Stayed** -- 在该月注册的教会中，其前 90 天内有 5 天或以上登录过的教会数量。在所有教会都满 90 天之前，此项为空。
+- **Cost Per Church** 和 **Equivalent Per Church** -- 服务每个活跃教会的成本，以及一个普通教会为类似工具所需支付的费用。
+
+将鼠标指向带下划线的数字，即可查看其计算方式。表格下方的 **What the numbers mean** 会解释每一列的含义。依赖 FreeShow 的列在 Google Analytics 连接到服务器之前将保持为空。
 
 ## 新教会报告 {#new-churches-report}
 

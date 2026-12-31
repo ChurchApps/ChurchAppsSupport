@@ -63,6 +63,8 @@ Accepte l'un de trois types d'identifiants :
 
 Il n'y a pas de champ `token` au niveau supérieur. Chaque entrée de `userChurches` contient un `jwt` limité à cette église ; envoyez-le sous la forme `Authorization: Bearer <jwt>` dans les requêtes suivantes. `user.jwt` n'identifie que l'utilisateur (sans église ni autorisations), et chaque entrée de `apis` a son propre `jwt`, avec les mêmes revendications que le jeton de l'église plus `apiName`. Tous expirent après 2 jours ; `user.jwt` peut toutefois être renvoyé à ce point de terminaison sous la forme `jwt` pendant 30 jours après cette échéance pour obtenir une nouvelle réponse.
 
+Une entrée peut aussi comporter `actFor`, les enfants que la personne peut représenter, sous la forme `[{ id, name }]`. Utilisez-le uniquement pour décider de ce qu'il faut afficher : l'API vérifie elle-même chaque requête (voir [Agir pour un enfant](./doing.md#acting-for-a-child)).
+
 Si les données d'une église ne peuvent pas être lues pendant la connexion, cette église est exclue de `userChurches` et son identifiant figure dans `unavailableChurchIds`. Ce champ et `incompleteChurchRoleLookup` (`true` lorsque certaines recherches de rôles ont échoué) n'apparaissent que lorsqu'il y a un problème.
 
 L'exemple est abrégé. Chaque `church` contient aussi `archivedDate`, ses champs d'adresse et un tableau `settings` contenant les paramètres de son logo ; chaque groupe a aussi `tags` ; chaque autorisation a aussi `contentId` ; et `apis` peut inclure une entrée `ReportingApi` avec une liste `permissions` vide. Une connexion échouée répond `401` avec `{ "errors": ["Login failed"] }`, et un trop grand nombre de tentatives échouées répond `429`.

@@ -20,6 +20,7 @@ Maaaring maglaman ng ilang uri ng nilalaman ang mga plano depende sa kung paano 
 - **Nilalamang curriculum** -- May kasamang kaugnay na lesson o nilalamang curriculum mula sa mga provider gaya ng [Lessons.church](../content/lessons.md) ang ilang plano. Maaari mong i-preview ang nilalamang ito mismo sa loob ng plano.
 - **Blockout dates** -- Ipaalam sa mga lider ng iyong team kung kailan ka hindi available sa pamamagitan ng pamamahala ng iyong blockout dates.
 - **Mga kagustuhan sa scheduling** -- Sabihin sa iyong mga scheduler kung ilang beses sa isang buwan mo gustong maglingkod, aling mga oras ng serbisyo ang gusto mo, at kung isasabay ba ang iyong sambahayan sa pag-iiskedyul.
+- **Iskedyul ng iyong anak** -- Kung ikaw ay magulang, sumagot sa mga request at magtakda ng blockout date [para sa batang nasa iyong household](./viewing-plans.md#your-childs-schedule).
 - **Serving calendar** -- Mag-subscribe sa mga oras na tinanggap mo para lumitaw ang mga ito sa sarili mong calendar app.
 - **Song library** -- Kung nagdagdag ang iyong simbahan ng tab na **Songs**, mag-browse ng bawat kanta sa bawat key, maghanap ayon sa pamagat o artist, at magbukas ng lyrics, chord, chart, at rehearsal track. Tingnan ang [Song Library](./songs.md).
 - **Home preview** -- Lumalabas din ang iyong susunod na mga assignment sa seksyong **You're serving** ng [Home dashboard](../getting-started/navigating.md#home), kung saan maaari mong tanggapin o tanggihan ang mga nangangailangan ng sagot.

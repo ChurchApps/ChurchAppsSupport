@@ -34,7 +34,7 @@ Se una posizione richiede più persone di quelle attualmente assegnate, il panne
 Se un volontario è assegnato a due posizioni che si sovrappongono nel tempo all'interno dello stesso piano, il pannello di verifica segnala il conflitto, ad esempio *"Jane Smith: conflitto di orario tra Guida di lode e Accoglienza bambini durante il Servizio domenicale."* In questo modo individui le doppie prenotazioni prima che diventino un problema della domenica mattina.
 
 ### Date di indisponibilità {#blockout-dates}
-I volontari possono impostare nell'app B1 le date in cui non sono disponibili. Se qualcuno è assegnato a un piano che cade in una delle sue date di indisponibilità, il pannello di verifica segnala automaticamente il conflitto, così puoi trovare un sostituto.
+I volontari possono impostare nell'app B1 le date in cui non sono disponibili. Se qualcuno è assegnato a un piano che cade in una delle sue date di indisponibilità, il pannello di verifica segnala automaticamente il conflitto, così puoi trovare un sostituto. I genitori possono impostare queste date per un figlio che presta servizio (vedi [Quando un volontario è un bambino](./plans.md#child-volunteers)).
 
 Gli stessi volontari mostrano anche un badge rosso **Non disponibile** accanto al nome nell'elenco delle posizioni, nella finestra **Assegna posizione** e nella griglia della [Panoramica dei piani](./plans-overview.md). Lo staff può aggiungere date di indisponibilità per i volontari che non usano l'app dalla scheda **Date di indisponibilità** del team (vedi [Date di indisponibilità](./plans.md#block-out-dates)).
 

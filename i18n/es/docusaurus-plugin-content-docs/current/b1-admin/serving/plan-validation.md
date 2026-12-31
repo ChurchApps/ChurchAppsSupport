@@ -34,7 +34,7 @@ Si un puesto requiere más personas de las que tiene asignadas, el panel de vali
 Si un voluntario está asignado a dos puestos que se solapan en el tiempo dentro del mismo plan, el panel de validación marca el conflicto, por ejemplo, *"Jane Smith: conflicto de horario entre Líder de adoración y Registro de niños durante el Servicio dominical."* Esto detecta las dobles asignaciones antes de que se conviertan en un problema el domingo por la mañana.
 
 ### Fechas bloqueadas {#blockout-dates}
-Los voluntarios pueden indicar en la aplicación B1 las fechas en que no están disponibles. Si alguien está asignado a un plan que cae dentro de una de sus fechas bloqueadas, el panel de validación muestra el conflicto automáticamente para que pueda buscar un reemplazo.
+Los voluntarios pueden indicar en la aplicación B1 las fechas en que no están disponibles. Si alguien está asignado a un plan que cae dentro de una de sus fechas bloqueadas, el panel de validación muestra el conflicto automáticamente para que pueda buscar un reemplazo. Los padres pueden fijar estas fechas para un hijo que sirve (vea [Cuando un voluntario es un niño](./plans.md#child-volunteers)).
 
 Los mismos voluntarios también muestran una insignia roja **Unavailable** junto a su nombre en la lista de puestos, en el cuadro de diálogo **Assign Position** y en la cuadrícula de [Resumen de planes](./plans-overview.md). El personal puede añadir fechas de bloqueo para los voluntarios que no usan la app desde la tarjeta **Block-out dates** del equipo (consulte [Fechas de bloqueo](./plans.md#block-out-dates)).
 

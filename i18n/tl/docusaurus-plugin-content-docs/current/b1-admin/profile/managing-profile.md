@@ -33,6 +33,16 @@ Ipinapakita ng pahinang Profile ang iyong pangalan at email address sa kaliwa, k
 
 Para i-update ang iyong impormasyon, i-edit ang mga field at i-click ang button na **Save Changes**. Kukumpirmahin ng mensaheng **Changes saved.** ang update. I-click ang **Cancel** (o ang link na **Back to** kasama ang iyong pangalan) para bumalik sa iyong profile nang hindi nagse-save. I-click ang icon na mata sa field ng password para ipakita o itago ang iyong tinype.
 
+## Pagpapalit ng Iyong Email {#changing-your-email}
+
+Tinitiyak muna ng B1 na sa iyo ang bagong email address bago ka makapag-sign in dito.
+
+1. Sa Profile page, i-click ang **Edit**.
+2. I-type ang bagong address sa **Email** at i-click ang **Save Changes**. Nagpapadala ang B1 ng 6-digit na code sa bagong address, at lumalabas ang field na **Email code**.
+3. Ilagay ang code at i-click muli ang **Save Changes**.
+
+Patuloy na gagana ang lumang address mo hanggang mailagay mo ang code. Valid ang code sa loob ng 15 minuto. Kapag nag-expire ito, i-reload ang page at magsimula muli.
+
 ## Pagpapalit ng Password {#changing-your-password}
 
 1. Sa pahinang Profile, i-click ang **Edit**.

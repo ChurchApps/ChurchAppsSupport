@@ -25,7 +25,7 @@ Profilsiden din i medlemsportalen lar deg oppdatere kontaktopplysningene dine, a
 
 ## Åpne profilen din {#opening-your-profile}
 
-Trykk på profilbildet ditt i den øverste appfeltet, eller trykk på **Rediger profil** øverst på siden **Mer** eller på [Me-siden](./me-page.md), for å åpne **Din profil** på `/mobile/profileEdit`. Siden består av ett ark med seksjoner -- **Bilde og navn**, **Kontakt**, **Husstand**, **Konto** og **Personvern**. Hver viser gjeldende opplysninger med en lenke til **Rediger** (eller **Legg til familiemedlem** / **Endre**), som åpner et panel der du gjør endringer.
+Trykk på profilbildet ditt i den øverste appfeltet, eller trykk på **Rediger profil** øverst på siden **Mer** eller på [Me-siden](./me-page.md), for å åpne **Din profil** på `/mobile/profileEdit`. Siden består av ett ark med seksjoner -- **Bilde og navn**, **Kontakt**, **Additional info** (bare når menigheten din bruker den), **Husstand**, **Konto** og **Personvern** -- der hver viser gjeldende opplysninger med en lenke til **Rediger** (eller **Legg til familiemedlem** / **Endre**), som åpner et panel der du gjør endringer.
 
 ## Bilde og navn og Kontakt {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Gjør endringene i panelet og trykk på **Lagre endringer**. Bilder kan være PN
 Hvis menigheten din krever godkjenning av endringer i katalogen, står det på siden «Endringer i profilen din sendes til menighetens ansatte for godkjenning.», og knappen heter **Send inn for godkjenning**. Redigeringene dine sendes da som en forespørsel i stedet for å tre i kraft med en gang. Se [Godkjenne profilendringer](/docs/b1-admin/profile/approving-profile-changes) for hvordan menigheten din gjennomgår dette.
 :::
 
+## Additional info {#additional-info}
+
+Menigheten din kan vise noen av sine egne felt på profilen din, for eksempel en T-skjortestørrelse eller en nødkontakt. De vises i seksjonen **Additional info** med dine nåværende svar. Hvis menigheten ikke har åpnet noen felt for medlemmer, finnes ikke seksjonen.
+
+Hvis seksjonen har en **Rediger**-lenke, trykk på den for å endre feltene menigheten lar deg oppdatere, og trykk deretter **Save Changes** (eller **Submit for Approval**). Felt du bare kan se, er ikke med i panelet. Hvis et svar ikke passer til feltet, vises en merknad under det, og du kan ikke lagre før du retter det. En lenke må starte med `https://`.
+
 ## Husstand {#household}
 
 Seksjonen Husstand viser de andre personene som er knyttet til husstanden din, hver med sin husstandsrolle (Hovedperson, Ektefelle, Barn og så videre). Trykk på et husstandsmedlem for å se detaljene, eller trykk på **Rediger** ved siden av et barn for å oppdatere profilen deres (se [Redigere et barns profil](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ Slik legger du til et familiemedlem som ikke finnes i systemet ennå:
 1. Trykk på **Legg til familiemedlem**.
 2. Skriv inn **fornavnet** deres. **Etternavn** er fylt ut med ditt etternavn; endre det hvis deres er et annet.
 3. Legg eventuelt til **Tittel**, **e-post** og **mobiltelefon**, og trykk på **Add Photo** for å gi dem et bilde.
-4. Velg **husstandsrollen** deres: **Hovedperson**, **Ektefelle**, **Barn** eller **Annet** (standard).
+4. Velg deres **husstandsrollen**: **Hovedperson**, **Ektefelle**, **Barn** eller **Annet** (standard). Hvis du selv ikke er hovedperson eller ektefelle, lagres en person du legger til som **Hovedperson** eller **Ektefelle**, som **Annet**; menighetens ansatte kan endre rollen.
 5. Trykk på **Legg til**. De vises under **Ventende familiemedlemmer** med rollen sin. Trykk på **Fjern** for å ta noen av listen. Gjenta for alle andre.
 6. Trykk på **Lagre endringer** (eller **Send inn for godkjenning**).
 
@@ -74,7 +80,7 @@ Endringene dine sendes til menighetens ansatte som en forespørsel, og barnets p
 Seksjonen Konto administrerer innloggingen din i stedet for profilen din i menigheten. Trykk på **Rediger** for å åpne den:
 
 - **Visningsnavn** -- fornavnet og etternavnet som vises ved innlogging (adskilt fra navnet på profilen din i menigheten). **Save**-knappen vises når du endrer det.
-- **Endre e-post** -- oppdater e-postadressen du bruker til å logge inn.
+- **Endre e-post** — oppdater e-postadressen du bruker til å logge inn. Når du trykker **Save**, sender B1 en 6-sifret kode til den nye adressen. Skriv den inn i **Email code** og trykk **Save** igjen for å fullføre. Inntil da logger du fortsatt inn med den gamle adressen. Koden gjelder i 15 minutter; for å få en ny, trykk **Send a new code**, og deretter **Save**.
 - **Endre passord** -- skriv inn gjeldende passord, og deretter det nye passordet to ganger. Det nye passordet må ha minst 8 tegn.
 
 Hver del har sin egen knapp for **Lagre**.

@@ -30,13 +30,22 @@ Il processo di importazione usa un flusso in due passaggi: prima visualizzi in a
 3. Sotto **Seleziona intervallo di date**, imposta la **Data di inizio** e la **Data di fine** per le transazioni che vuoi importare. L'intervallo parte dal 1° gennaio di quest'anno fino a oggi.
 4. Fai clic su **Anteprima** per eseguire un controllo a secco. **Importa mancanti** resta disattivato finché un'anteprima non trova nuove transazioni, e cambiare una delle due date cancella l'anteprima così da visualizzare in anteprima prima il nuovo intervallo.
 
+:::info Quanto indietro arriva Stripe
+Per Stripe, l'elenco risale fino al 1° febbraio 2026 per le offerte una tantum. Le offerte ricorrenti possono essere importate solo per circa gli ultimi 30 giorni, perché è il periodo per cui Stripe conserva i dati che B1 richiede per queste. Un addebito ricorrente più vecchio appare come **Saltata** anche se B1 non lo ha mai registrato, quindi controlla la scheda del donatore e [aggiungi l'offerta manualmente](recording-donations.md) se manca.
+:::
+
 ## Controllare l'anteprima
 
 L'anteprima elenca ogni transazione con il suo **ID evento** (l'evento Stripe, oppure l'ID della transazione di Kingdom Funding), il **Tipo**, l'**Importo**, la **Data** e uno **Stato**:
 
 - **Nuova** -- questa transazione non è ancora stata importata e verrà inclusa se procedi.
 - **Già importata** -- questa transazione esiste già in B1 Admin e verrà saltata. B1 la riconosce in tre modi: l'evento o la transazione sono già stati elaborati, l'ID della transazione è presente su un'offerta (è così che vengono riconosciute le offerte bancarie che si accreditano dopo alcuni giorni; la colonna **Note** dice "Corrisponde a una donazione esistente per ID transazione"), oppure esiste già un'offerta con lo stesso importo, data e donatore ("Corrisponde a una donazione esistente per importo/data/persona").
-- **Saltata** -- (solo Stripe) un addebito che appartiene a un'offerta ricorrente. Stripe segnala questi due volte, una come addebito e una come fattura pagata; B1 registra la fattura, quindi l'addebito viene saltato con la nota "Evento di abbonamento - gestito da invoice.paid". Kingdom Funding segnala ogni addebito ricorrente una sola volta, quindi non viene saltato nulla. I rimborsi e gli addebiti non riusciti non vengono elencati affatto.
+- **Saltata** -- questa transazione non verrà importata. La colonna **Note** spiega il motivo:
+  - «Evento di abbonamento - gestito da invoice.paid» (solo Stripe): l'addebito appartiene a un'offerta ricorrente. Stripe segnala questi due volte, una come addebito e una come fattura pagata, e B1 registra la fattura.
+  - «Rimborsato in Stripe - non importato» oppure «Contestato in Stripe - non importato»: parte o tutto il denaro è stato restituito, oppure la banca del donatore sta contestando il pagamento. Se una parte dell'offerta deve essere conteggiata, [aggiungila manualmente](recording-donations.md).
+  - «Pagamento di registrazione a un evento»: il pagamento era per un evento, non un'offerta.
+
+Gli addebiti non riusciti non vengono elencati affatto.
 
 In cima, un riepilogo mostra il **Totale** di eventi e quanti sono **Nuovi**, **Già importati** e **Saltati**. Se un evento non può essere letto, compare un conteggio di **Errori** e la riga dell'evento mostra il messaggio nella colonna **Note**.
 

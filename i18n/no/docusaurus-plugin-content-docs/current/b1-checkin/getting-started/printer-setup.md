@@ -89,7 +89,7 @@ Skriveren legges til i listen og velges. Kjør en [testutskrift](#test-printing)
 Skrivere som legges til med valget ZPL, TSPL eller ESC/POS, må godta rå nettverksutskrift på port 9100, som er den vanlige standarden. Hvis testetiketten får feil størrelse, prøv den andre oppløsningen. Hvis den skriver ut kodelinjer eller ingenting i det hele tatt, prøv det andre språket.
 
 :::info
-Hvis du ikke ser valgene ZPL, TSPL og ESC/POS, oppdaterer du B1 Church Checkin fra appbutikken.
+ZPL-, TSPL- og ESC/POS-valgene krever en nylig installasjon av B1 Church Checkin. En eldre installasjon viser dem kanskje ikke, eller viser dem men klarer ikke å skrive ut. I begge tilfeller oppdaterer du appen fra appbutikken.
 :::
 
 :::tip

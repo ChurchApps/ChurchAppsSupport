@@ -20,6 +20,7 @@ B1.church में **Plans** section आपको उन service plans को �
 - **Curriculum content** -- कुछ plans में [Lessons.church](../content/lessons.md) जैसे providers की संबंधित lesson या curriculum content होती है। आप इस content का preview सीधे plan के भीतर देख सकते हैं।
 - **Blockout dates** -- अपने blockout dates प्रबंधित करके अपने team leaders को बताएं कि आप कब उपलब्ध नहीं हैं।
 - **Scheduling preferences** -- अपने schedulers को बताएं कि आप महीने में कितनी बार सेवा करना चाहते हैं, कौन से service times आपको पसंद हैं, और क्या अपने household को एक साथ शेड्यूल करना है।
+- **आपके बच्चे का शेड्यूल** -- यदि आप माता-पिता हैं, तो [अपने परिवार के एक बच्चे](./viewing-plans.md#your-childs-schedule) के लिए अनुरोधों का उत्तर दें और ब्लॉकआउट तिथियाँ सेट करें।
 - **Serving calendar** -- जिन समयों के लिए आपने स्वीकार किया है उनकी सदस्यता लें, ताकि वे आपके अपने calendar ऐप में दिखें।
 - **Song library** -- यदि आपके चर्च ने **Songs** टैब जोड़ा है, तो हर कुंजी में हर गाना ब्राउज़ करें, शीर्षक या कलाकार से खोजें, और lyrics, chords, charts, और rehearsal tracks खोलें। देखें [Song Library](./songs.md)।
 - **Home preview** -- आपकी अगली assignments [Home dashboard](../getting-started/navigating.md#home) के **You're serving** section में भी दिखती हैं, जहां आप उन्हें स्वीकार या अस्वीकार कर सकते हैं जिनका जवाब देना बाकी है।

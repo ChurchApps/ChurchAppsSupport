@@ -21,7 +21,15 @@ Los usuarios con el permiso Server.Admin pueden acceder al panel de administraci
 
 1. Inicie sesión en [admin.b1.church](https://admin.b1.church)
 2. Abra el [menú Jump](../b1-admin/introduction.md#getting-around-with-the-jump-menu), expanda **Settings** y haga clic en **Server Admin**. (También puede ir directamente a `admin.b1.church/admin`).
-3. El panel de Server Admin enumera sus secciones en el lado izquierdo, en tres grupos: **Directorio** (Churches, Users, Impersonate User), **Operaciones** (Background Jobs, Commons, Usage Trends) y **Sistema** (Translation Lookups, Server Health, Database Migrations)
+3. El panel de Server Admin enumera sus secciones a la izquierda, en tres grupos: **Directorio** (Churches, Users, Impersonate User), **Operaciones** (Today, Background Jobs, Commons, Scorecard) y **Sistema** (Translation Lookups, Server Health, Database Migrations)
+
+## Hoy {#today}
+
+La sección **Today** muestra qué necesita atención de una persona ahora. Hasta ahora una de sus seis casillas está en uso: **Scheduled jobs**. Las demás dicen **Not watched yet**.
+
+**Scheduled jobs** muestra **All ran on time**, o cuántos trabajos necesitan atención. Los trabajos que se detuvieron o siguen fallando aparecen debajo de las casillas, cada uno con dónde se ejecuta (**AWS** o **GitHub**) y su último éxito. Si la comprobación en sí falla, la casilla dice **Couldn't check** o **Couldn't check GitHub**, para que una comprobación fallida nunca parezca una buena noticia. La página se actualiza cada 5 minutos.
+
+Los trabajos de GitHub solo se comprueban en el servidor de producción de ChurchApps, que también envía un correo a soporte una vez cuando uno de ellos deja de tener éxito. Los datos vienen de [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Restablecer la verificación en dos pasos
 
@@ -111,6 +119,19 @@ Las iglesias no pueden enviar correo redactado por la iglesia (correo de grupo, 
 3. Haga clic en la etiqueta y confirme para aprobar la iglesia o para revocar una aprobación.
 
 El personal de la iglesia solicita la aprobación con el botón **Request review** del cuadro de diálogo Send Email de B1 Admin. La solicitud se envía por correo a la dirección de soporte e incluye el nombre de la iglesia, su ID, la fecha de registro, la ubicación y quién la pidió. Una iglesia puede enviar una solicitud por semana. Consulte [Límites de correo redactado por la iglesia](/docs/developer/architecture/notifications#church-authored-email-limits) para ver la cuota diaria y la pausa automática por rebotes y quejas.
+
+## Tablero de resultados {#scorecard}
+
+La sección **Scorecard** reemplazó a Usage Trends. Tiene una fila por cada uno de los últimos 12 meses completos:
+
+- **Signed In** -- iglesias en las que alguien inició sesión en B1 Admin, B1, Lessons.church o FreePlay, con un conteo para cada producto. Las TV de FreePlay también cuentan.
+- **FreeShow** -- una estimación, porque FreeShow no tiene inicio de sesión: computadoras que lo abrieron ese mes, según Google Analytics, divididas entre 3.
+- **Active Churches** -- iglesias con inicio de sesión más la estimación de FreeShow.
+- **Countries** -- dónde están las iglesias con inicio de sesión.
+- **New That Stayed** -- de las iglesias que se registraron ese mes, cuántas iniciaron sesión en 5 o más días de sus primeros 90. Está vacía hasta que todas hayan completado sus 90 días.
+- **Cost Per Church** y **Equivalent Per Church** -- cuánto cuesta atender a cada iglesia activa, junto a lo que pagaría una iglesia promedio por herramientas similares.
+
+Señale un número subrayado para ver cómo se calculó. **What the numbers mean**, debajo de la tabla, explica cada columna. Las columnas que dependen de FreeShow quedan vacías hasta que Google Analytics esté conectado en el servidor.
 
 ## Informe de iglesias nuevas {#new-churches-report}
 

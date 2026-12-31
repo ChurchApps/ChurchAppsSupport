@@ -34,6 +34,10 @@ Kapag may dumating na notification tungkol sa task o card -- bagong assignment, 
 
 Kapag naitalaga sa iyo ang isang workflow card, makakatanggap ka rin ng email na may detalye ng card at button na **Buksan ang card** na magdadala sa iyo sa parehong lugar. Kung magbukas ka ng link sa card na naitalaga sa iba, bubukas dito ang card kapag may pahintulot kang tingnan ito.
 
+### Mga Card at Task ng Iyong Anak {#your-childs-tasks}
+
+Kung ikaw ang **Head** o **Spouse** ng iyong household, may seksyon din ang **My tasks** para sa bawat batang may bukas na item, gaya ng **For Emma**. Inililista nito ang mga card at task na naitalaga sa batang iyon. Maaari mong buksan ang isang card at i-tap ang **Complete** (o ang outcome button nito) para sa kanila. Hindi mo nakikita ang snooze, mga tala, at ang mga row na **Call** at **Email** sa card ng bata, at read-only ang mga simpleng task ng bata. Lumalabas lamang ang mga item na ito sa **My tasks**, hindi sa Home o sa iyong Me page.
+
 ## Pagtatrabaho sa Isang Card {#working-a-card}
 
 Nagmumula ang mga card sa mga workflow na inihanda ng staff sa B1 Admin (halimbawa, workflow ng follow-up sa bisita). I-tap ang card para buksan ito. Ipinapakita ng sheet ang:

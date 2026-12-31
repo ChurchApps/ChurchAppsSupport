@@ -160,6 +160,15 @@ Base path: `/doing/times`
 | POST | `/` | JWT | Plan edit | Create or update times |
 | DELETE | `/:id` | JWT | Plan edit | Delete a time |
 
+## Acting for a Child {#acting-for-a-child}
+
+A household's Head or Spouse can work with the serving records of the household's children while signed in as themselves. A child is someone with the Child role who isn't known to be 18 or older; a Head or Spouse known to be under 18 doesn't qualify. The rule is `HouseholdRole` in `Api/src/shared/helpers/`, applied through `HouseholdAccess`.
+
+- **Lists**: add `?personId=` with the child's id to `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (only tasks assigned to the child), or `/doing/tasks/cards/my`. `401` when the caller may not act for that person.
+- **Changes**: accepting or declining an assignment, saving or deleting blockout dates and scheduling preferences (send the child's `personId`), and `POST /doing/tasks/:id/complete` on a card assigned to the child.
+
+Connected apps and API keys act only for their owner, so they are refused for a child.
+
 ## Assignments
 
 Base path: `/doing/assignments`
@@ -177,8 +186,8 @@ Base path: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Get assignments for multiple plans by comma-separated plan IDs |
 | GET | `/plan/:planId` | JWT | — | Get all assignments for a plan |
 | POST | `/` | JWT | Plan edit | Create or update assignments (defaults status to "Unconfirmed") |
-| POST | `/accept/:id` | JWT | — | Accept an assignment (must be the assigned person) |
-| POST | `/decline/:id` | JWT | — | Decline an assignment (must be the assigned person) |
+| POST | `/accept/:id` | JWT | — | Accept an assignment (must be the assigned person or [their parent](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Decline an assignment (must be the assigned person or [their parent](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Issue a new calendar token for the current user, which stops every link issued earlier from working. Returns `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Apply the response carried by the token: sets the assignment to Accepted or Declined, notifies the ministry's leaders, and on a decline stores the optional form field `reason` (up to 255 characters) and fills the position with a replacement when the plan has `autoReplaceOnDecline`. Returns an HTML page; same token rules and errors as the GET |
 | POST | `/signup` | JWT | — | Self-signup for a position. Body: `{ positionId }`. The position must allow self-signup and have room; creates an Accepted assignment. Rejected with "Signup deadline has passed" once the plan's signup deadline (counted back from its first service time, as above) has passed |
@@ -212,8 +221,8 @@ Base path: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Get multiple blockout dates by comma-separated IDs |
 | GET | `/my` | JWT | — | Get blockout dates for the current user |
 | GET | `/upcoming` | JWT | — | Get all upcoming blockout dates for the church |
-| POST | `/` | JWT | Plans.Edit or own record | Create or update blockout dates (defaults personId to current user if not provided) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Delete a blockout date |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Create or update blockout dates (defaults personId to current user if not provided) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Delete a blockout date |
 
 ## Scheduling Preferences
 
@@ -226,7 +235,7 @@ One record per person, read by plan auto-fill: `maxPerMonth` (people at their ca
 | GET | `/my` | JWT | — | Get the current user's scheduling preference |
 | GET | `/people?ids=` | JWT | — | Get the preferences of several people by comma-separated person IDs (`[]` without `ids`) |
 | GET | `/:id` | JWT | — | Get a scheduling preference by ID |
-| POST | `/` | JWT | Plans.Edit or own record | Create or update scheduling preferences (batch). `personId` defaults to the current user. A person has one record, so saving updates their existing one |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Create or update scheduling preferences (batch). `personId` defaults to the current user. A person has one record, so saving updates their existing one |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Delete a scheduling preference |
 
 ## Tasks
@@ -260,7 +269,7 @@ A task with a `workflowId` is a workflow card (see [Workflows](#workflows)). Car
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Move a card to another step of its workflow. Body: `{ stepId }` (400 when the step is not in the card's workflow). This is a manual move: the step's actions and `onEnter` routes do not run, but its due date and, for an unassigned card, its default assignee still apply |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Manually move a card to the next step in `sort` order. The card is returned unchanged when there is no next step |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Manually move a card to the previous step. The card is returned unchanged when there is no previous step |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Complete a card's current step. Body: `{ routeId? }`. With the id of a route on the card's current step, the card follows it: to the route's `targetStepId` (running that step's actions and `onEnter` routes), or, for a `targetWorkflowId`, the card is closed and a new card for the same subject starts in that workflow. With no route, or a route with no target, the card is closed. A serving confirmation card is not closed this way: it stays open, snoozed until the response deadline, until the volunteer answers |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Complete a card's current step. Body: `{ routeId? }`. With the id of a route on the card's current step, the card follows it: to the route's `targetStepId` (running that step's actions and `onEnter` routes), or, for a `targetWorkflowId`, the card is closed and a new card for the same subject starts in that workflow. With no route, or a route with no target, the card is closed. A serving confirmation card is not closed this way: it stays open, snoozed until the response deadline, until the volunteer answers |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Close a card without running routes or actions, and record `Removed` in its history. Use this to take a card off a board; `DELETE /:id` rejects workflow cards |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Reassign a card. Body: `{ assignedToType, assignedToId, assignedToLabel }`. The change is recorded in the card's history, and a newly assigned person is notified unless they assigned the card to themselves |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Pin or unpin a card's assignment. Body: `{ pinned }` (defaults to true). While pinned, a step's default assignee is not applied when the card enters it |

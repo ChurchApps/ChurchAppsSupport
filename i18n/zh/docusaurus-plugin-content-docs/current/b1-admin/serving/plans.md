@@ -145,6 +145,12 @@ description: "在 B1 Admin 中设置志愿者排班：按日期创建崇拜计�
 在会员报名页面上，每份计划的空缺岗位会先按类别、再按名称列出。除非你在[设置 > 志愿者报名](../settings/church-settings.md#volunteer-signup)中开启 **Show only the next week of each plan type**（仅显示每种计划类型的下一周），否则会员可以看到所有存在空缺岗位的即将到来的周次。
 :::
 
+## 当志愿者是子女时 {#child-volunteers}
+
+家长可以代为服事的子女作答。当你为家庭角色为**子女**的人安排服事时，其家庭中的**户主**和**配偶**也会收到服事请求、以电子邮件发送的时间表、短信和提醒，并以子女的姓名开头（例如 "For Emma: ..."）。家长可以在 B1 应用中为子女接受或拒绝，添加不可服事日期，并设置子女的排班偏好。家长作答后，负责人会被告知是谁作答，例如 "Sarah (for Emma) accepted"。
+
+即使子女没有电子邮件、电话或登录账户，此功能也可正常使用。如果子女与家长共用同一电子邮件地址或电话号码，该地址或号码只会收到一条消息，而不是两条。要使此功能生效，家庭角色必须设置正确；参见[管理家庭](../people/adding-people.md#managing-households)。关于家长所看到的内容，参见[管理子女的时间表](../../b1-church/plans/viewing-plans.md#your-childs-schedule)。
+
 ## 志愿者提醒 {#volunteer-reminders}
 
 B1 可以在志愿者被安排服事的礼拜之前自动提醒他们，让你无需每周逐一催促团队。提醒会发送给**所有已被安排的人**，包括已确认的和尚未回复的。例外情况是通过[确认工作流](./workflows.md#serving-assignment-confirmations)发出的请求：该志愿者只有在接受后才会收到提醒，因为在此之前，工作流会负责跟进。每封提醒邮件都包含志愿者的岗位、礼拜日期、计划备注以及你自定义的消息。
@@ -168,7 +174,7 @@ B1 可以在志愿者被安排服事的礼拜之前自动提醒他们，让你�
 
 ### 短信提醒 {#text-reminders}
 
-只有在你的教会连接了短信服务商后，才会出现 **Text**（短信）选项。短信通过你教会的短信服务商发送，每条短信可能会产生费用。只有在志愿者已在其[通知偏好](../../b1-church/getting-started/notification-preferences.md)中开启 **Text messages**（短信），并且个人资料中有手机号码时，才会收到短信提醒。具有发送短信权限的工作人员，可以从志愿者的[记录](../people/adding-people.md#text-reminders)中为其开启 **Text reminders**（短信提醒）。每条短信都以你教会的名称开头，内容限制为一条短信，并以 "Reply STOP to opt out."（回复 STOP 即可退订。）结尾。回复 STOP 的人将不再收到你教会发来的短信。要让 STOP 回复能够传送到 B1，请将[短信设置](../settings/church-settings.md#texting)中的 **Inbound (STOP) webhook URL**（入站（STOP）Webhook 网址）粘贴到你的服务商的入站消息 Webhook 中。
+**Text** 选项仅在你的教会已连接短信服务商时才会出现。短信通过你教会的短信服务商发送，每条短信可能会产生费用。只有在志愿者已在其[通知偏好](../../b1-church/getting-started/notification-preferences.md)中开启 **Text messages**（短信），并且个人资料中有手机号码时，才会收到短信提醒。获取子女提醒的家长，需要在其自己的个人资料中同时开启这两项。具有发送短信权限的工作人员，可以从志愿者的[记录](../people/adding-people.md#text-reminders)中为其开启 **Text reminders**（短信提醒）。每条短信都以你教会的名称开头，内容限制为一条短信，并以 "Reply STOP to opt out."（回复 STOP 即可退订。）结尾。回复 STOP 的人将不再收到你教会发来的短信。要让 STOP 回复能够传送到 B1，请将[短信设置](../settings/church-settings.md#texting)中的 **Inbound (STOP) webhook URL**（入站（STOP）Webhook 网址）粘贴到你的服务商的入站消息 Webhook 中。
 
 如需立即向某个日期范围内的所有已排班人员发送短信，请使用[计划总览](./plans-overview.md#texting-everyone-scheduled)中的 **Text Volunteers**（短信通知志愿者）。
 

@@ -61,6 +61,20 @@ Sur ordinateur, vous pouvez aussi utiliser **Ctrl+B** (ou **Cmd+B** sur Mac) pou
 
 La barre d'outils ajoute une mise en forme markdown simple à votre texte : `**bold**`, `_italic_`, un `- ` en début de ligne pour une liste à puces, et `1. ` pour une liste numérotée. Vous pouvez aussi les saisir vous-même. Tous les membres du chat voient le message mis en forme, les liens web restent cliquables (ils s'ouvrent dans un nouvel onglet), un lien vers une image (.jpg, .png, .gif, etc.) affiche l'image sous le message, et les sauts de ligne sont conservés. La même mise en forme fonctionne dans les annonces, les [notes du responsable](./group-details.md#leader-notes) et les messages privés.
 
+## Joindre un fichier {#attaching-a-file}
+
+Si votre église a connecté son propre Google Drive, Dropbox ou OneDrive, un trombone (**Joindre un fichier**) s'affiche à gauche de la zone de message. Utilisez-le pour partager une photo ou un document :
+
+1. Si vous voulez accompagner le fichier d'un texte, saisissez-le d'abord dans la zone de message.
+2. Appuyez sur le trombone et choisissez un seul fichier **PDF**, **JPG** ou **PNG** d'au plus 10 Mo.
+3. Le fichier est téléversé et envoyé aussitôt, avec le texte que vous avez saisi.
+
+Une image s'affiche dans la conversation ; appuyez dessus pour l'ouvrir en taille réelle. Un PDF s'affiche sous son nom de fichier ; appuyez dessus pour l'ouvrir. Pour envoyer plusieurs fichiers, envoyez-les un à la fois.
+
+Les pièces jointes fonctionnent dans **Chat**, dans **Annonces** (pour les responsables) et dans les [messages privés](../community/messages.md). Les [notes du responsable](./group-details.md#leader-notes) ne comportent que du texte. Les fichiers sont conservés dans le stockage propre à votre église, et seules les personnes pouvant lire la conversation peuvent les ouvrir depuis celle-ci. (Sur Google Drive, B1 partage chaque fichier par lien : toute personne à qui vous donnez ce lien Drive peut donc l'ouvrir.) La suppression du message supprime aussi le fichier. « Pièce jointe non disponible » signifie que le fichier a été supprimé ou que vous n'y avez pas accès.
+
+Si vous ne voyez pas le trombone, votre église n'a pas connecté son propre stockage. Un administrateur peut le faire dans B1 Admin, sous [Paramètres > Stockage des fichiers](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Modifier ou supprimer vos messages {#editing-or-deleting-your-messages}
 
 Vous pouvez modifier ou supprimer tout message que vous avez publié :

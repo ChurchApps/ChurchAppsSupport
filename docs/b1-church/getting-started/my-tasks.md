@@ -34,6 +34,10 @@ When a notification arrives about a task or card -- a new assignment, or a new n
 
 When a workflow card is assigned to you, you also get an email with the card's details and an **Open card** button that brings you to the same place. If you open a link to a card that is assigned to someone else, the card opens here when you're allowed to view it.
 
+### Your Child's Cards and Tasks {#your-childs-tasks}
+
+If you are the **Head** or **Spouse** of your household, **My tasks** also has a section for each child who has open items, such as **For Emma**. It lists the cards and tasks assigned to that child. You can open a card and tap **Complete** (or its outcome button) for them. Snoozing, notes, and the **Call** and **Email** rows aren't shown to you on a child's card, and a child's plain tasks are read-only. These items appear only on **My tasks**, not on Home or your Me page.
+
 ## Working a Card
 
 Cards come from the workflows church staff set up in B1 Admin (for example, a visitor follow-up workflow). Tap a card to open it. The sheet shows:

@@ -63,7 +63,7 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
 
 第一次点击会按升序排列该列（A 到 Z、从年轻到年长、最早的日期在前），标题旁的箭头会显示排序方向。该列没有值的人员始终排在最后。这样便于按字母顺序、年龄或任何其他可见列查找人员。B1 会在该设备上记住排序方式，因此刷新页面或稍后返回时，表格仍保持相同的排序。
 
-## 自定义列
+## 自定义列 {#customizing-columns}
 
 并非所有信息都需要同时显示。你可以选择表格中显示哪些列：
 
@@ -77,6 +77,7 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
    - **Gender**、**Grade**、**School**、**Membership Status**、**Donor Number**、**Campus**、**Marital Status** 和 **Anniversary**
    - **Name Tag Notes**
    - **Date Added**——人员记录的创建时间
+   - **Has Login**、**Login Email** 和 **Login Created** -- 该人员是否拥有 B1 账户、其用于登录的电子邮件，以及账户的创建日期（该日期可能早于其加入教会的日期）（仅在你有权查看人员时提供）
    - **Delete Option**——在每一行添加一个删除图标（仅当你有编辑人员的权限时才提供）
    **Donor Number** 默认未勾选。如果你的教会为奉献者编号，请开启此列，并点击其标题按该编号排序。
 3. 表格会立即根据你的选择更新。点击 **Done**（或 **Close**）即可关闭 **Select Columns** 对话框。B1 会在该设备上记住你的列设置。
@@ -102,7 +103,7 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
 
 ## 高级搜索 {#advanced-search}
 
-高级搜索允许你通过组合多个条件来构建精确的筛选器。点击 People 页面搜索框下方的 **Advanced** 即可打开它，然后展开一个类别，勾选你想要筛选的字段（点击字段名称或其复选框均可），并为每个字段选择运算符和值。类别包括 **Names**、**Demographics**（包括 **Grade** 和 **School**）、**Contact Information**、**Membership & Groups**（会籍状态、校区、添加日期、小组成员资格和小组类别）、**Activity**（奉献和考勤）以及 **Custom Fields**。
+高级搜索允许你通过组合多个条件来构建精确的筛选器。点击 People 页面搜索框下方的 **Advanced** 即可打开它，然后展开一个类别，勾选你想要筛选的字段（点击字段名称或其复选框均可），并为每个字段选择运算符和值。类别包括 **Names**、**Demographics**（包括 **Grade** 和 **School**）、**Contact Information**、**Membership & Groups**（会籍状态、校区、添加日期、是否拥有登录账户、小组成员资格和小组类别）、**Activity**（奉献和考勤）以及 **Custom Fields**。
 
 没有搜索按钮：你更改筛选条件后，结果会在大约半秒后自动更新，并且人员必须符合你勾选的所有筛选条件。已开启的筛选条件会以标签的形式显示在类别上方——点击标签上的 **x** 即可移除该筛选条件，或点击 **Clear All** 全部移除。再次点击 **Advanced** 即可隐藏面板。
 
@@ -113,6 +114,8 @@ People 页面顶部的 **Find a household or person** 搜索框可让你实时�
 **Birth Month** 和 **Anniversary Month** 包括 **This month** 选项。使用此选项的[已保存列表](./lists.md)会始终按照日历运作，因此“本月生日”列表无需编辑即可在 12 月显示 12 月的生日。
 
 若要查找新加入的人员，请打开 **Membership & Groups** 并勾选 **Date Added**。它默认为 **in the last N days**，并已填入 30，因此只需一次点击即可找到上个月添加的所有人员；你可以更改天数，或切换为 *equals / after / before* 以选择某个日期。**Birth Date** 和 **Anniversary** 同样提供 **in the last N days**。Date Added 仅会为 2026 年 10 月下旬之后创建的人员记录；更早加入的人员没有此日期，因此此筛选器无法找到他们。
+
+按 **Has Login**（位于 **Membership & Groups** 之下）可找到拥有 B1 账户（**Yes**）或尚未拥有账户（**No**）的人。将 **No** 搜索结果保存为[列表](./lists.md)，以便跟踪哪些人仍需邀请。仅当你有权查看人员时，此选项才会出现。
 
 ### 查找未奉献的人员
 

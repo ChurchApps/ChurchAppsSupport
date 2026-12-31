@@ -157,6 +157,8 @@ Pickup people are a membership entity, per household: `householdPickupPeople` (`
 
 At check-out (`B1Checkin/app/checkout.tsx`) the kiosk loads the household's pickup list: `trusted` entries render as tappable pickup cards alongside the household-adult photo grid, and a free-typed "Other" name is fuzzy-matched (Levenshtein, `src/helpers/PickupMatchHelper.ts`) against `notAuthorized` entries — a match blocks check-out with a warning sheet and a staff **Override** button. The override is logged on the visit itself: it posts `checkedOutBy` as `"OVERRIDE: {name}"` through the normal `POST /attendance/visits/checkout`, and the server cuts that value to 210 characters and appends ` [station <apiKeyId>]` (station-key principal) or ` [staff <userId>]`, so it lands in the attendance record and the `attendance.checkout` webhook rather than a separate audit table. A shared station records the station, not the volunteer.
 
+The server checks the list again, because the kiosk's copy can be out of date. Unless `checkedOutBy` starts with `OVERRIDE: `, `VisitController` loads the not-authorized people of every household being checked out (`MembershipModuleGateway.loadNotAuthorizedPickups`) and runs the same matching (`Api/src/modules/attendance/helpers/PickupMatchHelper.ts`, which must stay in step with the kiosk's copy). A match returns `409` with `notAuthorized: true` and checks out nobody, and the kiosk (`src/hooks/usePickupReview.ts`) then shows its usual warning with **Override**.
+
 ### Page-a-parent and emergency broadcast
 
 `CheckinController` (`Api/src/modules/attendance/controllers/CheckinController.ts`, `/attendance/checkin`) exposes two SMS endpoints:

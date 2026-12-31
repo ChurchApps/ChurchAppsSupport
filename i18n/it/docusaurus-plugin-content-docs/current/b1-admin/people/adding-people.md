@@ -171,3 +171,7 @@ I nuclei familiari ti permettono di collegare tra loro i membri di una famiglia.
 6. Scegli il ruolo nel nucleo di ogni nuovo membro e clicca su **Salva** per completare la configurazione del nucleo. Non si salva nulla finché non clicchi su **Salva**.
 
 Se la persona non è ancora in B1, clicca invece su **Aggiungi nuova persona** sotto la ricerca. Oltre a nome, titolo, email e cellulare, la finestra chiede il loro **Ruolo nel nucleo** (Capofamiglia, Coniuge, Figlio o Altro). La nuova persona viene creata e inserita in questo nucleo con quel ruolo; clicca su **Salva** per terminare.
+
+:::info Cosa controllano i ruoli familiari
+Chi ha il ruolo **Capofamiglia** o **Coniuge** può agire per i membri della famiglia con il ruolo **Figlio** nell'app B1: rispondere alle loro [richieste di servizio](../../b1-church/plans/viewing-plans.md#your-childs-schedule), impostare le loro date di indisponibilità e vedere le loro attività. Ricevono anche le richieste di servizio e i promemoria del figlio. Questo termina quando la data di nascita del figlio indica che ha 18 anni e non si applica mai a un capofamiglia o a un coniuge la cui data di nascita indica che ha meno di 18 anni. Controlla i ruoli se un genitore non riesce a vedere il proprio figlio, o se qualcuno non dovrebbe avere questo accesso.
+:::

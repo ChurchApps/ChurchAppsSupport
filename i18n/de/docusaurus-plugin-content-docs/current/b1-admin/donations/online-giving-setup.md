@@ -37,6 +37,10 @@ B1 Admin lässt sich mit **Stripe**, **Kingdom Funding**, **Paystack** (für Gem
 Ihr Stripe Secret Key wird nur einmal angezeigt. Kopieren Sie ihn an einen sicheren Ort, bevor Sie das Stripe-Dashboard verlassen. Wenn Sie ihn verlieren, müssen Sie einen neuen Schlüssel erzeugen.
 :::
 
+:::info
+Jede Person, die die Einstellungen Ihrer Gemeinde bearbeiten darf, erhält eine E-Mail, wenn Online-Spenden eingerichtet werden oder sich das Konto ändert. Siehe [E-Mail bei Änderung der Spendeneinstellungen](giving-settings.md#change-alerts).
+:::
+
 ## Die Währung wählen {#choosing-your-currency}
 
 Nachdem Sie Stripe als Anbieter ausgewählt haben, erscheint neben Ihren API-Schlüsseln ein Auswahlmenü **Currency**. Wählen Sie die Währung, die der Abrechnungswährung Ihres Stripe-Kontos entspricht, damit Spenden korrekt belastet werden.

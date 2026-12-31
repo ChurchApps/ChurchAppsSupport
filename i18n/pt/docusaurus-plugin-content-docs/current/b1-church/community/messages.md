@@ -39,6 +39,8 @@ Digite na caixa **Digite uma mensagem…** na parte inferior da conversa. Toque 
 
 Para deixar o texto em negrito ou itálico, ou adicionar uma lista, selecione-o e use a linha de botões abaixo da caixa de mensagem -- do mesmo jeito que no [chat do grupo](../groups/conversations.md#formatting-your-message).
 
+Se a sua igreja tiver conectado o próprio armazenamento, toque no clipe ao lado do botão de carinha sorridente para enviar uma foto ou um PDF, do mesmo modo que na [conversa em grupo](../groups/conversations.md#attaching-a-file).
+
 Novas mensagens aparecem imediatamente para as duas pessoas enquanto a conversa estiver aberta, e cada mensagem mostra quando foi enviada ("agora" no último minuto). Um link para uma imagem mostra a própria imagem. Uma conversa recém-criada começa com "Comece a conversa com" o nome da pessoa. Toque no nome da pessoa no topo da conversa para abrir o perfil dela no diretório.
 
 ## Editando ou excluindo suas mensagens

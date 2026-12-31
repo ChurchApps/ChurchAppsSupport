@@ -62,8 +62,10 @@ Quando você abrir o aplicativo instalado, ele vai direto para o seu painel de m
 ## Instalando no iPhone (iOS — Safari) {#installing-on-iphone-ios--safari}
 
 1. Abra o **Safari** no seu iPhone e acesse `https://yourchurchname.b1.church/mobile/install` (substitua `yourchurchname` pelo identificador do endereço da sua igreja).
-2. Toque no botão **Compartilhar** (a caixa com uma seta apontando para cima) na parte inferior da tela.
-3. Role para baixo na folha de compartilhamento e toque em **Adicionar à Tela de Início**.
+2. Toque em **Compartilhar** (a caixa com uma seta apontando para cima). Onde ele fica depende do layout do seu Safari:
+   - Se você vir o botão **Compartilhar** na barra de ferramentas do Safari, toque nele.
+   - Se não vir, toque no botão de menu ao lado do endereço da web (três pontos ou três linhas) e depois em **Compartilhar**.
+3. Role para baixo na folha de compartilhamento e toque em **Adicionar à Tela de Início**. Se ele não estiver na lista, toque em **Ver mais**, se você o vir, ou role até o fim e toque em **Editar ações** para adicioná-lo.
 4. O nome virá por padrão com o nome da sua igreja. Toque em **Adicionar** no canto superior direito.
 
 O ícone do aplicativo aparecerá na sua tela inicial. Toque nele para abrir o portal de membros em tela cheia.

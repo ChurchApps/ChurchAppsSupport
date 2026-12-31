@@ -34,7 +34,7 @@ Hvis en posisjon krever flere personer enn det som er tilordnet akkurat nå, lis
 Hvis en frivillig er tilordnet to posisjoner som overlapper i tid innenfor samme plan, markerer valideringspanelet konflikten — for eksempel *«Jane Smith: tidskonflikt mellom Lovsangsleder og Barnesjekk-inn under søndagsgudstjenesten.»* Dette fanger opp dobbeltbooking før det blir et problem en søndag morgen.
 
 ### Blokkerte datoer {#blockout-dates}
-Frivillige kan angi datoer de ikke er tilgjengelige i B1-appen. Hvis noen er tilordnet en plan som faller innenfor en av deres blokkerte datoer, viser valideringspanelet konflikten automatisk, slik at du kan finne en erstatning.
+Frivillige kan angi datoer de ikke er tilgjengelige i B1-appen. Hvis noen er tilordnet en plan som faller innenfor en av deres blokkerte datoer, viser valideringspanelet konflikten automatisk, slik at du kan finne en erstatning. Foreldre kan angi disse datoene for et barn som tjener (se [Når en frivillig er et barn](./plans.md#child-volunteers)).
 
 De samme frivillige viser også et rødt merke **Unavailable** ved siden av navnet sitt i posisjonslisten, i dialogen **Assign Position** og i rutenettet på [Planoversikt](./plans-overview.md). Ansatte kan legge inn blokkeringsdatoer for frivillige som ikke bruker appen, fra kortet **Block-out dates** for teamet (se [Blokkeringsdatoer](./plans.md#block-out-dates)).
 

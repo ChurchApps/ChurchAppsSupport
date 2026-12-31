@@ -63,6 +63,8 @@ Godtar en av tre typer legitimasjon:
 
 Det finnes ikke noe token på toppnivå. Hver `userChurches`-oppføring inneholder et `jwt` avgrenset til den kirken; send det som `Authorization: Bearer <jwt>` i påfølgende forespørsler. `user.jwt` identifiserer bare brukeren (ingen kirke, ingen tillatelser), og hver `apis`-oppføring har et eget `jwt` med de samme påstandene som kirke-tokenet, pluss `apiName`. Alle utløper etter 2 dager; `user.jwt` kan fortsatt sendes tilbake til dette endepunktet som `jwt` i 30 dager etter det, for å få en ny respons.
 
+En oppføring kan også inneholde `actFor`, barna personen kan handle for, som `[{ id, name }]`. Bruk det bare for å bestemme hva som vises: API-et kontrollerer hver forespørsel selv (se [Handle på vegne av et barn](./doing.md#acting-for-a-child)).
+
 Hvis en menighets data ikke kan leses under innloggingen, utelates den menigheten fra `userChurches`, og IDen står i `unavailableChurchIds`. Både det feltet og `incompleteChurchRoleLookup` (`true` når noen rolleoppslag mislyktes) vises bare når det er et problem.
 
 Eksempelet er forkortet. Hver `church` har også `archivedDate`, adressefeltene og en `settings`-matrise med logoinnstillingene; hver gruppe har `tags`; hver tillatelse har `contentId`; og `apis` kan inkludere en `ReportingApi`-oppføring med en tom `permissions`-liste. En mislykket innlogging svarer `401` med `{ "errors": ["Login failed"] }`, og for mange mislykkede forsøk svarer `429`.

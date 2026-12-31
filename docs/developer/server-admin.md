@@ -21,7 +21,15 @@ Users with Server.Admin permission can access the server admin panel from B1 Adm
 
 1. Log in to [admin.b1.church](https://admin.b1.church)
 2. Open the [Jump menu](../b1-admin/introduction.md#getting-around-with-the-jump-menu), expand **Settings**, and click **Server Admin**. (You can also go straight to `admin.b1.church/admin`.)
-3. The Server Admin panel lists its sections down the left side in three groups: **Directory** (Churches, Users, Impersonate User), **Operations** (Background Jobs, Commons, Usage Trends), and **System** (Translation Lookups, Server Health, Database Migrations)
+3. The Server Admin panel lists its sections down the left side in three groups: **Directory** (Churches, Users, Impersonate User), **Operations** (Today, Background Jobs, Commons, Scorecard), and **System** (Translation Lookups, Server Health, Database Migrations)
+
+## Today {#today}
+
+The **Today** section shows what needs a person now. So far one of its six boxes is in use: **Scheduled jobs**. The others say **Not watched yet**.
+
+**Scheduled jobs** reads **All ran on time**, or how many jobs need attention. Jobs that stopped or keep failing are listed below the boxes, each with where it runs (**AWS** or **GitHub**) and its last success. If the check itself fails, the box says **Couldn't check** or **Couldn't check GitHub**, so a failed check never looks like good news. The page refreshes every 5 minutes.
+
+The GitHub jobs are checked only on the ChurchApps production server, which also emails support once when one of them stops succeeding. The data comes from [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Resetting Two-Factor Sign-In
 
@@ -111,6 +119,19 @@ Churches cannot send church-written email (group email, form follow-ups, workflo
 3. Click the chip and confirm to approve the church, or to revoke an approval.
 
 Church staff ask for approval with the **Request review** button in B1 Admin's Send Email dialog. The request is emailed to the support address and lists the church's name, ID, registration date, location, and who asked. A church can send one request per week. See [Church-authored email limits](/docs/developer/architecture/notifications#church-authored-email-limits) for the daily allowance and the automatic pause on bounces and complaints.
+
+## Scorecard {#scorecard}
+
+The **Scorecard** section replaced Usage Trends. It has a row for each of the last 12 full months:
+
+- **Signed In** -- churches where someone signed in to B1 Admin, B1, Lessons.church, or FreePlay, with a count for each product. FreePlay TVs count too.
+- **FreeShow** -- an estimate, because FreeShow has no login: computers that opened it that month, from Google Analytics, divided by 3.
+- **Active Churches** -- signed-in churches plus the FreeShow estimate.
+- **Countries** -- where the signed-in churches are.
+- **New That Stayed** -- of the churches that signed up that month, how many signed in on 5 or more days in their first 90. It is empty until all of them have had their 90 days.
+- **Cost Per Church** and **Equivalent Per Church** -- what each active church costs to serve, next to what an average church would pay for similar tools.
+
+Point at an underlined number to see how it was worked out. **What the numbers mean**, under the table, explains each column. The columns that depend on FreeShow stay empty until Google Analytics is connected on the server.
 
 ## New Churches Report {#new-churches-report}
 

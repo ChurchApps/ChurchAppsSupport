@@ -23,6 +23,12 @@ All konfigurasjon av menighetens giving ligger i én seksjon under **Settings**.
 
 Åpne [hurtigmenyen](../introduction.md#getting-around-with-the-jump-menu), klikk på **Settings**, og klikk på **Giving** i listen til venstre (knappen **Statement format** på siden Giving Statements tar deg hit også). Visningen som bare kan leses, viser leverandør og valuta, for eksempel «Stripe · USD». Klikk på **Edit** for å endre noe. Alle feltene nedenfor lagres sammen når du klikker på **Save**, og **Cancel** forkaster endringene.
 
+## E-post når innstillingene for gaver endres {#change-alerts}
+
+Når en endring kan påvirke hvor gavene dine går, sender B1 e-post til alle som kan redigere menighetens innstillinger. E-posten, «Your online giving settings changed», forteller hvem som gjorde endringen og hva den besto i: gavebehandling satt opp eller fjernet, en ny leverandør, nye kontonøkler, en annen modus eller andre leverandørinnstillinger. Nøklene tas aldri med. Endringer av bare gebyrer eller valuta, eller lagring uten endringer, sender ingenting.
+
+Hvis du får denne e-posten og ikke ventet den, sjekk seksjonen **Giving** og spør personen som er nevnt i den.
+
 ## Betalingsløsning
 
 ### Leverandør

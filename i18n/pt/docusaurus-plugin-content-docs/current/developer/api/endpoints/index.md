@@ -106,7 +106,8 @@ Os parâmetros do relatório são passados como valores de query string (ex: `?s
 | `groupAttendanceDownload` | Download de Frequência dos Grupos | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Tendência de Contagem de Pessoas | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Doadores Inativos | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Tendências de Uso | Server.Admin | — |
+| `scorecard` | Painel de indicadores | Server.Admin | — |
+| `usageTrends` | Tendências de Uso (não mais usado pelo B1 Admin) | Server.Admin | — |
 
 ## Endpoints da Plataforma
 

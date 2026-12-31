@@ -77,6 +77,7 @@ Not every piece of information needs to be visible at once. You can choose which
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status**, and **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- when the person's record was created
+   - **Has Login**, **Login Email**, and **Login Created** -- whether the person has a B1 account, the email they sign in with, and the date they made the account, which can be earlier than the day they joined your church (only offered if you can view people)
    - **Delete Option** -- adds a delete icon to each row (only offered if you can edit people)
    **Donor Number** is unchecked by default. Turn it on if your church numbers its givers, and click its header to sort by it.
 3. The table updates immediately to reflect your selections. Click **Done** (or **Close**) to close the **Select Columns** dialog. B1 remembers your columns on that device.
@@ -102,7 +103,7 @@ For more advanced queries -- like finding everyone who hasn't attended in the la
 
 ## Advanced Search {#advanced-search}
 
-Advanced Search lets you build precise filters by combining conditions. Open it by clicking **Advanced** below the search box on the People page, then expand a category and check the fields you want to filter on (you can click the field's name or its checkbox), choosing an operator and value for each. Categories include **Names**, **Demographics** (including **Grade** and **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, group membership, and group category), **Activity** (donations and attendance), and **Custom Fields**.
+Advanced Search lets you build precise filters by combining conditions. Open it by clicking **Advanced** below the search box on the People page, then expand a category and check the fields you want to filter on (you can click the field's name or its checkbox), choosing an operator and value for each. Categories include **Names**, **Demographics** (including **Grade** and **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, has login, group membership, and group category), **Activity** (donations and attendance), and **Custom Fields**.
 
 There is no search button: the results update automatically about half a second after you change a filter, and people must match every filter you check. The filters you have turned on appear as chips above the categories -- click the **x** on a chip to remove that filter, or **Clear All** to remove them all. Click **Advanced** again to hide the panel.
 
@@ -113,6 +114,8 @@ There is no search button: the results update automatically about half a second 
 **Birth Month** and **Anniversary Month** include a **This month** option. A [saved list](./lists.md) that uses it always follows the calendar, so a "Birthdays this month" list shows December birthdays in December without being edited.
 
 To find new people, open **Membership & Groups** and check **Date Added**. It starts on **in the last N days** with 30 filled in, so you can find everyone added in the last month in one click; change the number of days, or switch to *equals / after / before* to pick a date. **Birth Date** and **Anniversary** also offer **in the last N days**. Date Added is only recorded for people created since late October 2026; people added earlier have no date, so this filter doesn't find them.
+
+**Has Login** (under **Membership & Groups**) finds people who have a B1 account (**Yes**) or don't have one yet (**No**). Save the **No** search as a [List](./lists.md) to keep track of who still needs an invite. It only appears if you can view people.
 
 ### Finding People Who Have Not Donated
 

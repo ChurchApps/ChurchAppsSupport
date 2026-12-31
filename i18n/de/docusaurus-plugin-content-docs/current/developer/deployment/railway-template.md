@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+`SUPPORT_EMAIL` ist die Adresse, von der Ihr Server sendet. Sie empfängt auch Warnungen, etwa die nächtliche Liste von Online-Zahlungen, die nie als Gaben erfasst wurden. Verwenden Sie daher ein Postfach, das jemand liest.
+
 Drei Anbieter, die sich lohnen:
 
 #### Resend — einfachste kostenlose Option (100 E-Mails pro Tag)

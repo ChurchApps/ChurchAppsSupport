@@ -63,6 +63,8 @@ POST /membership/users/login
 
 최상위 토큰은 없습니다. `userChurches`의 각 항목에는 그 교회 범위의 `jwt`가 들어 있으며, 이후 요청에 `Authorization: Bearer <jwt>`로 보냅니다. `user.jwt`는 사용자만 식별하며(교회와 권한 없음), `apis`의 각 항목은 교회 토큰과 같은 클레임에 `apiName`을 더한 자체 `jwt`를 가집니다. 모든 토큰은 2일 뒤에 만료됩니다. `user.jwt`는 만료 후에도 30일 동안 이 엔드포인트에 `jwt`로 다시 보내 새 응답을 받을 수 있습니다.
 
+항목에는 `actFor`도 포함될 수 있으며, 이는 `[{ id, name }]` 형태로 그 사람이 대신할 수 있는 자녀 목록입니다. 이것은 표시할 내용을 결정하는 데만 사용하세요. API는 각 요청을 직접 확인합니다([자녀를 대신하기](./doing.md#acting-for-a-child) 참고).
+
 로그인 중에 교회의 데이터를 읽을 수 없으면, 그 교회는 `userChurches`에서 제외되고 해당 ID는 `unavailableChurchIds`에 표시됩니다. 이 필드와 `incompleteChurchRoleLookup`(일부 역할 조회가 실패한 경우 `true`)은 문제가 있을 때만 나타납니다.
 
 이 예시는 간략화된 것입니다. 각 `church`에는 `archivedDate`, 주소 필드, 로고 설정을 담은 `settings` 배열도 있으며, 각 그룹에는 `tags`가, 각 권한에는 `contentId`가 있고, `apis`에는 빈 `permissions` 목록을 가진 `ReportingApi` 항목이 포함될 수 있습니다. 로그인에 실패하면 `401`과 `{ "errors": ["Login failed"] }`를 반환하며, 실패 시도가 너무 많으면 `429`를 반환합니다.

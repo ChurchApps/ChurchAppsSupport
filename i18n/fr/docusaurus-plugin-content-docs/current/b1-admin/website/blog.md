@@ -79,7 +79,7 @@ Le code apparaît sous le contenu de chaque billet publié. Votre service de com
 
 ### Affichage dans l'application {#showing-it-in-the-app}
 
-Par défaut, le code ne s'affiche que sur votre site web. Pour l'afficher aussi dans l'application de votre église, cochez **Afficher aussi dans l'application** sous la zone de code et cliquez sur **Enregistrer**. Il apparaît alors sous chaque billet qu'un membre ouvre depuis **Toutes les actualités** dans l'application. L'aperçu du billet ouvert depuis l'écran d'accueil ne l'affiche pas ; cet aperçu se termine par **Voir sur le site web**.
+Par défaut, le code n'apparaît que sur votre site web. Pour l'afficher aussi dans l'application de votre église, cochez **Afficher aussi dans l'application** sous la zone de code et cliquez sur **Enregistrer**. Il apparaît ensuite sous chaque billet qu'un membre ouvre dans l'application, depuis l'accueil ou depuis **Toutes les actualités**.
 
 Le code écrit pour une page de site web ne convient pas toujours à un écran de téléphone ; ouvrez donc un billet dans l'application après avoir activé cette option.
 

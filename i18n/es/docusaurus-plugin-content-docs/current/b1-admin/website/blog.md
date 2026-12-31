@@ -79,7 +79,7 @@ El código aparece debajo del contenido de cada entrada publicada. Su servicio d
 
 ### Mostrarlo en la app {#showing-it-in-the-app}
 
-De forma predeterminada, el código se muestra solo en su sitio web. Para mostrarlo también en la app de su iglesia, marque **Also show in the app** debajo del cuadro de código y haga clic en **Save**. Entonces aparecerá debajo de cada entrada que un miembro abra desde **All news** en la app. La vista previa de la entrada que se abre desde la pantalla de inicio no lo muestra; esa vista previa termina con **View on website**.
+De forma predeterminada, el código se muestra solo en su sitio web. Para mostrarlo también en la app de su iglesia, marque **Also show in the app** debajo del cuadro de código y haga clic en **Save**. Entonces aparece debajo de cada entrada que un miembro abra en la app, desde la pantalla de inicio o desde **All news**.
 
 El código escrito para una página web no siempre se ajusta a la pantalla de un teléfono, así que abra una entrada en la app después de activar esta opción.
 

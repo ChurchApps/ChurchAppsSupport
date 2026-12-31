@@ -98,6 +98,23 @@ Para renomear um campo, altere o `label`, não a `key`: os valores são armazena
 Você não precisa escrever o JSON por conta própria. Clique em **Baixar .json** no pacote, entregue o arquivo e a página de [Personalizações](./customizations.md) a um assistente de IA e descreva o campo que você quer. Cole a resposta no editor, que a verifica antes de qualquer publicação.
 :::
 
+## Mostrando um campo aos membros {#showing-a-field-to-members}
+
+Campos personalizados são somente para a equipe, a menos que você os abra para os membros. Para mostrar um campo de pessoa no perfil de cada membro no aplicativo B1, adicione `memberApp` ao campo no pacote:
+
+- `"memberApp": "view"` -- os membros podem ver o próprio valor.
+- `"memberApp": "edit"` -- os membros também podem alterá-lo.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Publique o pacote, e o campo aparece em **Informações adicionais** no [perfil](../../b1-church/getting-started/editing-your-profile.md#additional-info) do membro. Se sua igreja tiver um [Grupo de aprovação do diretório](../profile/approving-profile-changes.md), as alterações dos membros vão primeiro para esse grupo. Caso contrário, são salvas imediatamente.
+
+:::warning
+Um membro sempre vê o próprio valor em um campo marcado dessa forma, mesmo que você tenha limitado quais membros da equipe podem vê-lo. Não marque campos que contêm anotações internas da equipe.
+:::
+
 ## Removendo um campo
 
 Exclua o campo do pacote (junto com os lugares onde ele é exibido) e publique. O campo é arquivado: ele desaparece dos perfis, dos formulários e da pesquisa, mas os valores armazenados são mantidos. Excluir um pacote inteiro funciona da mesma forma: os campos definidos somente por esse pacote são arquivados, e os seus valores são mantidos. Cada pacote mantém seu histórico de versões, então **Histórico / Reverter** traz de volta uma versão anterior.

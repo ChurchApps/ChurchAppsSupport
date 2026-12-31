@@ -53,6 +53,7 @@ Maaaring kasama sa kahilingan ang pangalan ng tao, larawan, birth date, annivers
 - **New photo** ang nagpapakita ng na-upload na larawan. Kapag in-apply ito, papalitan nito ang larawan ng tao.
 - **Remove photo** ay lumalabas kapag tinapik ng miyembro ang **Remove photo** sa app. Kapag in-apply ito, tatanggalin ang kanyang larawan, kaya ang default na larawan ang makikita sa kanyang record.
 - **Anniversary** ang nagpapakita ng bagong anniversary date. Kapag in-apply ito, sine-save ang petsa sa record ng tao.
+- **Mga custom field ng simbahan mo** ay lumalabas sa sarili nilang pangalan kapag [pinapayagan ng simbahan ang mga miyembro na baguhin ang mga ito](../settings/custom-fields.md#showing-a-field-to-members). Pinaghihiwalay ng kuwit ang listahan ng mga pagpipilian, at ang yes/no field ay nagpapakita ng *Yes* o *No*. Para mailapat ang mga ito, kailangan mo ng pahintulot na mag-edit ng mga tao. Kung hindi ma-save ang isang custom field, may mensaheng nagpapaliwanag kung bakit, walang ilalapat sa kahilingan, at mananatiling bukas ang task.
 
 Awtomatikong magsasara ang task kapag na-apply na ang mga pagbabago.
 

@@ -39,6 +39,8 @@ Scrivi nella casella **Scrivi un messaggio…** in fondo alla conversazione. Toc
 
 Per rendere il testo in grassetto o in corsivo, oppure per aggiungere un elenco, evidenzialo e usa la riga di pulsanti sotto la casella del messaggio -- allo stesso modo della [chat di gruppo](../groups/conversations.md#formatting-your-message).
 
+Se la tua chiesa ha collegato un proprio spazio di archiviazione, tocca la graffetta accanto al pulsante con la faccina sorridente per inviare una foto o un PDF, come nella [chat di gruppo](../groups/conversations.md#attaching-a-file).
+
 I nuovi messaggi compaiono subito per entrambe le persone mentre la conversazione è aperta, e ogni messaggio mostra quando è stato inviato ("ora" per l'ultimo minuto). Un link a un'immagine mostra l'immagine stessa. Una conversazione appena creata inizia con "Inizia la conversazione con" il nome della persona. Tocca il nome della persona in cima alla conversazione per aprirne il profilo nella rubrica.
 
 ## Modificare o eliminare i tuoi messaggi

@@ -157,6 +157,8 @@ B1Admin इन्हें एक कॉलम परिभाषा से र�
 
 चेक-आउट (`B1Checkin/app/checkout.tsx`) पर किओस्क परिवार की पिकअप सूची लोड करता है: `trusted` प्रविष्टियाँ परिवार के वयस्कों की फ़ोटो ग्रिड के साथ टैप योग्य पिकअप कार्ड के रूप में दिखती हैं, और मुक्त-टाइप किया गया "Other" नाम `notAuthorized` प्रविष्टियों के विरुद्ध फ़ज़ी-मैच होता है (Levenshtein, `src/helpers/PickupMatchHelper.ts`) — एक मैच चेतावनी शीट के साथ चेक-आउट ब्लॉक करता है और स्टाफ़ **Override** बटन देता है। ओवरराइड विज़िट पर ही लॉग होता है: यह सामान्य `POST /attendance/visits/checkout` के माध्यम से `checkedOutBy` को `"OVERRIDE: {name}"` के रूप में भेजता है, और सर्वर उस मान को 210 अक्षरों तक काटकर ` [station <apiKeyId>]` (स्टेशन-कुंजी प्रिंसिपल) या ` [staff <userId>]` जोड़ता है, इसलिए यह एक अलग ऑडिट तालिका के बजाय उपस्थिति रिकॉर्ड और `attendance.checkout` webhook में जाता है। एक साझा स्टेशन स्वयंसेवक के बजाय स्टेशन को दर्ज करता है।
 
+सर्वर सूची फिर से जाँचता है, क्योंकि किओस्क की प्रति पुरानी हो सकती है। जब तक `checkedOutBy` `OVERRIDE: ` से शुरू नहीं होता, `VisitController` चेक-आउट किए जा रहे हर परिवार के अनधिकृत पिकअप व्यक्तियों को लोड करता है (`MembershipModuleGateway.loadNotAuthorizedPickups`) और वही मिलान चलाता है (`Api/src/modules/attendance/helpers/PickupMatchHelper.ts`, जो किओस्क की प्रति के साथ तालमेल में रहना चाहिए)। मिलान होने पर `409` के साथ `notAuthorized: true` लौटता है और किसी को चेक-आउट नहीं करता, और किओस्क (`src/hooks/usePickupReview.ts`) फिर **Override** के साथ अपनी सामान्य चेतावनी दिखाता है।
+
 ### माता-पिता को पेज करना और आपातकालीन प्रसारण {#page-a-parent-and-emergency-broadcast}
 
 `CheckinController` (`Api/src/modules/attendance/controllers/CheckinController.ts`, `/attendance/checkin`) दो SMS endpoints देता है:

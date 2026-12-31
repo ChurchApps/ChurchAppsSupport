@@ -63,6 +63,8 @@ createNotifications(
 
 **审批组请求。** 通过 `POST /doing/tasks?type=directoryUpdate` 保存一个新的 Open 状态 `directoryUpdate` 任务时，会调用 `DirectoryUpdateHelper.notifyReviewers`，该函数会通知教会 `directoryApprovalGroupId` 组中除任务创建者以外的每位成员，使用 `emailImmediate` 发送，正文为固定文字"A profile change request is waiting for your review."（绝不使用会员提供的任务标题，否则它会成为邮件主题），并附上 B1Admin 中 `/serving/tasks/:id` 的链接。每次保存发送一条通知；如果提交的会员已有一个关于其本人的 Open 状态 `directoryUpdate` 任务，则不会发送通知。通过 SSO 登录创建的照片任务（`sso.photoSubmitted`）不会发送通知。账户删除请求会通过 `AccountDeletionHelper.notifyReviewers` 通知同一组成员。
 
+**发给父母的副本。** 调用方传入 `includeParents` 时，子女的户主和配偶会各自收到一份副本，并以 "For Emma: " 开头。志愿者请求、以电子邮件发送的时间表，以及 `serving_schedule` 提醒（不包括负责人的空缺提醒）会使用此参数。`NotificationHelper.parentCopies` 负责生成副本；与父母共用电子邮件的子女只会收到应用内的那一份。每位家长各自的偏好设置适用。提醒短信、**Text Volunteers** 以及确认工作流请求会在各自的代码中添加家长，共用的电话号码只会收到一条短信。谁算家长、谁算子女，由 `HouseholdRole` 决定（参见[代子女行事](../api/endpoints/doing.md#acting-for-a-child)）。
+
 ## 渠道升级链 {#channel-escalation-chain}
 
 投递从某一级别开始（默认为 0，提醒或显式发送可以更高），且只有在前一渠道未成功时才会进入下一渠道。每一级在尝试之前都会先经过 `PreferenceGateHelper` 的检查。

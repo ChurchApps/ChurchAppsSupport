@@ -106,7 +106,8 @@ Authorization: Bearer <token>
 | `groupAttendanceDownload` | Выгрузка посещаемости групп | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Динамика количества присутствующих | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Переставшие жертвовать | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Динамика использования | Server.Admin | — |
+| `scorecard` | Таблица показателей | Server.Admin | — |
+| `usageTrends` | Динамика использования (больше не используется в B1 Admin) | Server.Admin | — |
 
 ## Платформенные эндпоинты
 

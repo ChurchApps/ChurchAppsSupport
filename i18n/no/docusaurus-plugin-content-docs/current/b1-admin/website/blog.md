@@ -79,7 +79,7 @@ Koden vises under innholdet i hvert publiserte innlegg. Kommentartjenesten din h
 
 ### Vise den i appen {#showing-it-in-the-app}
 
-Som standard vises koden bare på nettstedet ditt. For å vise den i menighetens app også, kryss av for **Also show in the app** under kodeboksen og klikk **Save**. Den vises da under hvert innlegg et medlem åpner fra **All news** i appen. Forhåndsvisningen av innlegget som åpnes fra startskjermen, viser den ikke; den forhåndsvisningen slutter med **View on website**.
+Som standard vises koden bare på nettstedet ditt. For å vise den i menighetens app også, kryss av for **Also show in the app** under kodeboksen og klikk **Save**. Den vises da under hvert innlegg et medlem åpner i appen, fra startskjermen eller fra **All news**.
 
 Kode skrevet for en nettside passer ikke alltid på en telefonskjerm, så åpne et innlegg i appen etter at du har slått dette på.
 

@@ -39,6 +39,8 @@ Escriba en el cuadro **Escriba un mensaje…** en la parte inferior de la conver
 
 Para poner el texto en negrita o cursiva, o agregar una lista, resáltelo y use la fila de botones debajo del cuadro de mensaje -- de la misma forma que en el [chat de grupo](../groups/conversations.md#formatting-your-message).
 
+Si tu iglesia conectó su propio almacenamiento, toca el clip junto al botón de carita sonriente para enviar una foto o un PDF, igual que en el [chat de grupo](../groups/conversations.md#attaching-a-file).
+
 Los mensajes nuevos aparecen de inmediato para ambas personas mientras la conversación está abierta, y cada mensaje muestra cuándo se envió ("ahora" para el último minuto). Un enlace a una imagen muestra la imagen en sí. Una conversación nueva comienza con "Comience la conversación con" el nombre de la persona. Toque el nombre de la persona en la parte superior de la conversación para abrir su perfil del directorio.
 
 ## Editar o eliminar sus mensajes

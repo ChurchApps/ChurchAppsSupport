@@ -62,8 +62,10 @@ Når du starter den installerte appen, åpnes den direkte på medlemsoversikten 
 ## Installere på iPhone (iOS -- Safari) {#installing-on-iphone-ios--safari}
 
 1. Åpne **Safari** på iPhone-en din og gå til `https://yourchurchname.b1.church/mobile/install` (erstatt `yourchurchname` med menighetens URL-navn).
-2. Trykk på knappen **Del** (boksen med en pil som peker oppover) nederst på skjermen.
-3. Scroll ned i delemenyen og trykk på **Legg til på startskjerm**.
+2. Trykk **Del** (boksen med en pil som peker oppover). Hvor den er, avhenger av Safari-oppsettet ditt:
+   - Hvis du ser **Del**-knappen i Safaris verktøylinje, trykk på den.
+   - Hvis ikke, trykk på menyknappen ved siden av nettadressen (tre prikker eller tre streker), og trykk deretter **Del**.
+3. Scroll ned i delemenyen og trykk på **Legg til på startskjerm**. Hvis det ikke står i listen, trykk **View More** hvis du ser det, eller scroll til bunnen og trykk **Edit Actions** for å legge det til.
 4. Navnet settes automatisk til menighetens navn. Trykk på **Legg til** øverst til høyre.
 
 Appikonet vises på startskjermen. Trykk på det for å åpne medlemsportalen i fullskjerm.

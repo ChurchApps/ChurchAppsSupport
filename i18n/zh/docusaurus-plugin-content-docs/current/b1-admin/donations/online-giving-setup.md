@@ -37,6 +37,10 @@ B1 Admin 与 **Stripe**、**Kingdom Funding**、**Paystack**（适用于非洲�
 您的 Stripe 私密密钥只会显示一次。请在离开 Stripe 控制台之前将其复制到安全的地方。如果您丢失了它，则需要重新生成一个新密钥。
 :::
 
+:::info
+每位有权编辑贵教会设置的人，在开通在线奉献或更改其账户时都会收到一封电子邮件。请参阅[奉献设置更改时的电子邮件](giving-settings.md#change-alerts)。
+:::
+
 ## 选择货币 {#choosing-your-currency}
 
 选择 Stripe 作为提供商后，**API 密钥**旁边会出现一个 **Currency**（货币）下拉菜单。请选择与您 Stripe 账户结算货币一致的货币，以确保奉献被正确扣款。

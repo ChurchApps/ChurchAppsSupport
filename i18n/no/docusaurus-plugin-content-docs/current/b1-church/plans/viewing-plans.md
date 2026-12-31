@@ -48,6 +48,27 @@ Hvert oppdrag viser **tjenestedatoen**, deretter **planens navn** og **posisjone
 Menigheten din kan sende **påminnelser** før gudstjenestene du er satt opp på, både på e-post og som varsel i appen. Hvis menigheten din sender tekstmeldinger, kan du også få dem som tekst ved å slå på **Tekstmeldinger** i [varselinnstillingene](../getting-started/notification-preferences.md). Hvis du ikke har svart ennå, kan du **Aksepter** eller **Avslå** direkte fra påminnelses-e-posten – uten å måtte logge inn.
 :::
 
+## Administrere barnets tjenesteplan {#your-childs-schedule}
+
+Hvis et barn i husstanden din tjener, kan du svare for dem fra din egen konto. De trenger ingen innlogging.
+
+En rad med knapper nær toppen av Plans-siden viser **Me** og hvert barns navn. Trykk på et barn for å se tjenesteplanen deres. Du kan deretter:
+
+- **Accept** eller **Decline** forespørslene deres, inkludert **Accept all**
+- Legge til eller fjerne deres **Blockout dates**
+- Redigere deres **Scheduling preferences**
+- Se deres kommende og tidligere oppdrag
+
+Trykk **Me** for å gå tilbake til din egen tjenesteplan. **Sign up to serve** og **Serving calendar** finnes bare på din egen plan.
+
+Når du åpner en plan barnet ditt er med på, vises posisjonene deres i en seksjon med overskriften **For** og navnet deres (for eksempel **For Emma**), med de samme knappene **Accept** og **Decline**. Når du svarer, ser lederne for tjenesten at du svarte for barnet ditt, for eksempel "Sarah (for Emma) accepted".
+
+Tjenesteforespørsler og påminnelser for barnet ditt kommer også til deg, og starter med "For Emma:". Dine egne [varslingsinnstillinger](../getting-started/notification-preferences.md) bestemmer hvordan de når deg.
+
+:::info
+Knappene vises når husstandsrollen din er **Hovedperson** eller **Ektefelle**, og barnets rolle er **Barn**. De vises ikke for et barn hvis fødselsdato viser at de er 18 eller eldre. Hvis barnet ditt mangler, be menigheten sjekke husstandsrollene dine, og logg deretter ut og inn igjen.
+:::
+
 ## Akseptere flere forespørsler samtidig
 
 Når mer enn ett oppdrag venter i **Trenger ditt svar**, vises en lenke **Aksepter alle** øverst i seksjonen. Trykk på den for å akseptere alle ventende forespørsler i ett steg. Før du aksepterer, sjekker B1 hver forespørsel mot kalenderen din og hopper over alle som er på en dato du har reservert, etter planens påmeldingsfrist, eller samtidig med noe du allerede har akseptert (også en annen forespørsel akseptert i samme steg). Hoppede forespørsler blir stående i listen med en merknad som «Accepted 2 of 3. Review the remaining requests individually.», etterfulgt av én linje per forespørsel som sier hvorfor (**Blocked out**, **The signup deadline has passed.** eller **Overlaps another assignment**). Hvis B1 ikke kan sjekke kalenderen din, blir ingenting akseptert, og du ser «Unable to check your schedule. Please try again.»

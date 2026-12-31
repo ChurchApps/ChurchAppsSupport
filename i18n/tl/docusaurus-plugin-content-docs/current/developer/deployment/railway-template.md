@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+Ang `SUPPORT_EMAIL` ang address na pinanggagalingan ng iyong server. Tumatanggap din ito ng mga alerto, gaya ng nightly na listahan ng mga online na bayad na hindi kailanman naitala bilang regalo, kaya gumamit ng mailbox na binabasa ng isang tao.
+
 Tatlong provider na sulit malaman:
 
 #### Resend -- pinakasimpleng libreng opsyon (100 email/araw)

@@ -63,6 +63,8 @@ Accetta uno di tre tipi di credenziali:
 
 Non esiste un token di primo livello. Ogni voce di `userChurches` contiene un `jwt` limitato a quella chiesa; invialo come `Authorization: Bearer <jwt>` nelle richieste successive. `user.jwt` identifica solo l'utente (senza chiesa né permessi), e ogni voce di `apis` ha un proprio `jwt` con le stesse rivendicazioni del token della chiesa più `apiName`. Tutti scadono dopo 2 giorni; `user.jwt` può comunque essere inviato di nuovo a questo endpoint come `jwt` per altri 30 giorni dopo la scadenza, per ottenere una nuova risposta.
 
+Una voce può anche includere `actFor`, i figli per cui la persona può agire, come `[{ id, name }]`. Usalo solo per decidere cosa mostrare: l'API controlla ogni richiesta da sola (vedi [Agire per un figlio](./doing.md#acting-for-a-child)).
+
 Se i dati di una chiesa non possono essere letti durante l'accesso, quella chiesa viene esclusa da `userChurches` e il suo ID viene elencato in `unavailableChurchIds`. Questo campo e `incompleteChurchRoleLookup` (`true` quando alcune ricerche di ruolo sono fallite) compaiono solo quando c'è un problema.
 
 L'esempio è abbreviato. Ogni `church` contiene anche `archivedDate`, i campi dell'indirizzo e un array `settings` con le impostazioni del logo; ogni gruppo ha anche `tags`; ogni permesso ha anche `contentId`; e `apis` può includere una voce `ReportingApi` con un elenco `permissions` vuoto. Un accesso non riuscito riceve `401` con `{ "errors": ["Login failed"] }`, e troppi tentativi falliti ricevono `429`.

@@ -62,8 +62,10 @@ Wenn du die installierte App startest, öffnet sie sich direkt auf deinem Mitgli
 ## Auf dem iPhone installieren (iOS -- Safari) {#installing-on-iphone-ios--safari}
 
 1. Öffne **Safari** auf deinem iPhone und rufe `https://yourchurchname.b1.church/mobile/install` auf (ersetze `yourchurchname` durch den Kurznamen der Adresse deiner Gemeinde).
-2. Tippe unten auf dem Bildschirm auf die Schaltfläche **Teilen** (das Kästchen mit dem nach oben zeigenden Pfeil).
-3. Scrolle im Teilen-Menü nach unten und tippe auf **Zum Home-Bildschirm**.
+2. Tippe auf **Teilen** (das Kästchen mit dem nach oben zeigenden Pfeil). Wo sich die Schaltfläche befindet, hängt von deinem Safari-Layout ab:
+   - Siehst du die Schaltfläche **Teilen** in der Werkzeugleiste von Safari, tippe darauf.
+   - Wenn nicht, tippe auf die Menütaste neben der Webadresse (drei Punkte oder drei Linien) und dann auf **Teilen**.
+3. Scrolle im Teilen-Menü nach unten und tippe auf **Zum Home-Bildschirm**. Steht sie nicht in der Liste, tippe auf **Mehr anzeigen**, falls du es siehst, oder scrolle nach unten und tippe auf **Aktionen bearbeiten**, um sie hinzuzufügen.
 4. Der Name wird standardmäßig auf den Namen deiner Gemeinde gesetzt. Tippe oben rechts auf **Hinzufügen**.
 
 Das App-Symbol erscheint nun auf deinem Startbildschirm. Tippe darauf, um das Mitgliederportal im Vollbildmodus zu öffnen.

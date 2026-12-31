@@ -51,7 +51,7 @@ Une fois le formulaire envoyé, un écran de confirmation apparaît avec le mess
 Votre inscription crée des fiches dans la base de données de l'église :
 
 - Un **foyer** est créé à partir du nom de famille du contact principal, celui-ci en étant le chef de famille.
-- Des **fiches de personnes** sont créées pour chaque membre de la famille, avec le statut de membre « Visiteur ». Chaque membre de la famille reçoit le rôle dans le foyer que vous avez choisi, ou **Autre** si aucun rôle n'a été demandé.
+- Des **fiches de personnes** sont créées pour chaque membre de la famille avec le statut de membre « Visiteur ». Chaque membre de la famille reçoit le rôle dans le foyer que vous avez choisi, ou **Autre** si aucun rôle n'a été demandé (un conjoint ajouté à une famille déjà enregistrée à l'église est également enregistré comme **Autre** jusqu'à ce que le personnel le modifie), ainsi que le courriel et la photo que vous avez saisis pour lui. Une photo aide les bénévoles à reconnaître votre famille lorsque vous enregistrez vos enfants et venez les chercher.
 - Les commentaires que vous avez saisis sont enregistrés comme une note sur la fiche du contact principal, afin que le personnel de l'église puisse les lire.
 - Si l'église a choisi un groupe pour les nouveaux invités, votre famille y est ajoutée. L'église peut aussi enregistrer automatiquement votre présence si vous vous inscrivez pendant l'un des horaires de service prévus de ce groupe.
 - Un bénévole ou un administrateur de l'église peut ensuite pointer l'arrivée de votre famille à l'aide de la borne [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md).

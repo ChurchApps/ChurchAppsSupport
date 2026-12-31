@@ -39,6 +39,8 @@ Saisissez dans la zone **Écrire un message…** en bas de la conversation. Touc
 
 Pour mettre le texte en gras ou en italique, ou ajouter une liste, sélectionnez-le et utilisez la rangée de boutons sous la zone de message -- de la même façon que dans le [chat de groupe](../groups/conversations.md#formatting-your-message).
 
+Si votre église a connecté son propre stockage, appuyez sur le trombone à côté du bouton smiley pour envoyer une photo ou un PDF, comme dans la [discussion de groupe](../groups/conversations.md#attaching-a-file).
+
 Les nouveaux messages apparaissent immédiatement pour les deux personnes tant que la conversation est ouverte, et chaque message indique quand il a été envoyé (« maintenant » pour la dernière minute). Un lien vers une image affiche l'image elle-même. Une conversation toute nouvelle commence par « Commencez la conversation avec » suivi du nom de la personne. Touchez le nom de la personne en haut de la conversation pour ouvrir son profil dans le répertoire.
 
 ## Modifier ou supprimer vos messages

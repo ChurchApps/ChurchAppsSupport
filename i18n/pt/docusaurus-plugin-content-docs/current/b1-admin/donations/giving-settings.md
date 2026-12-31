@@ -23,6 +23,12 @@ Toda a configuração de doações da sua igreja fica em uma seção de **Config
 
 Abra o [menu Jump](../introduction.md#getting-around-with-the-jump-menu), clique em **Configurações** e clique em **Doações** na lista à esquerda (o botão **Formato do extrato** na página Extratos de doações também leva até aqui). A visão somente leitura mostra o seu provedor e a moeda, por exemplo "Stripe · USD". Clique em **Editar** para alterar qualquer coisa. Todos os campos abaixo são salvos juntos quando você clica em **Salvar**, e **Cancelar** descarta as alterações.
 
+## E-mail quando as configurações de doação forem alteradas {#change-alerts}
+
+Quando uma alteração pode afetar para onde suas doações vão, o B1 envia um e-mail para todas as pessoas que podem editar as configurações da sua igreja. O e-mail, "As configurações de doação online foram alteradas", informa quem fez a alteração e o que foi alterado: doação configurada ou removida, um novo provedor, novas chaves de conta, um modo diferente ou outras configurações do provedor. Ele nunca inclui as chaves. Alterar apenas taxas ou a moeda, ou salvar sem alterações, não envia nada.
+
+Se você receber este e-mail e não esperava por ele, verifique a seção **Doações** e pergunte à pessoa citada nela.
+
 ## Gateway de pagamento
 
 ### Provedor

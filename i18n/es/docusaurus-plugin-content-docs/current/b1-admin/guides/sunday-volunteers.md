@@ -109,8 +109,9 @@ Los voluntarios asignados ven automáticamente sus planes y pueden responder.
 1. Los voluntarios ven sus planes en [B1.church y en la aplicación B1](../../b1-church/plans/viewing-plans.md)
 2. Pueden aceptar o rechazar asignaciones directamente desde su teléfono o computadora
 3. Pueden marcar fechas de no disponibilidad para las semanas en las que no puedan participar y [preferencias de programación](../../b1-church/plans/viewing-plans.md#scheduling-preferences), y suscribirse a sus horarios de servicio aceptados desde la aplicación de calendario de su preferencia. Para los voluntarios que no usan la aplicación, usted puede introducir las fechas de no disponibilidad en la página del equipo (consulte [Fechas de no disponibilidad](../serving/plans.md#block-out-dates))
-4. Los planes se pueden imprimir para los ensayos o publicar detrás del escenario, con una página de cifrados de acordes para cada canción si marca **Include chord charts**
-5. Los voluntarios pueden explorar e inscribirse en las posiciones abiertas a través de la [página de inscripción de voluntarios](../../b1-church/serving/volunteer-signup.md)
+4. Los padres pueden responder solicitudes y fijar fechas no disponibles para un hijo que sirve (vea [Cuando un voluntario es un niño](../serving/plans.md#child-volunteers))
+5. Los planes se pueden imprimir para los ensayos o publicar detrás del escenario, con una página de cifrados de acordes para cada canción si marca **Include chord charts**
+6. Los voluntarios pueden explorar e inscribirse en las posiciones abiertas a través de la [página de inscripción de voluntarios](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 Las notificaciones push de la aplicación B1 avisan a los voluntarios cuando reciben nuevas asignaciones o cuando cambian los planes.

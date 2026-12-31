@@ -61,6 +61,20 @@ På en datamaskin kan du også trykke **Ctrl+B** (eller **Cmd+B** på en Mac) fo
 
 Verktøylinjen legger til enkel markdown i teksten din: `**bold**`, `_italic_`, et `- ` i begynnelsen av en linje for en punktliste, og `1. ` for en nummerert liste. Du kan også skrive disse selv. Alle i chatten ser den formaterte meldingen, weblenker er fortsatt klikkbare (de åpnes i en ny fane), en lenke til et bilde (.jpg, .png, .gif og lignende) viser bildet under meldingen, og linjeskift beholdes. Den samme formateringen fungerer i kunngjøringer, [lederens notater](./group-details.md#leader-notes) og private meldinger.
 
+## Vedlegge en fil {#attaching-a-file}
+
+Hvis menigheten din har koblet til sin egen Google Drive, Dropbox eller OneDrive, vises en binders (**Attach a file**) til venstre for meldingsboksen. Bruk den til å dele et bilde eller et dokument:
+
+1. Hvis du vil si noe sammen med filen, skriv det i meldingsboksen først.
+2. Trykk på binderset og velg én **PDF**-, **JPG**- eller **PNG**-fil på opptil 10 MB.
+3. Filen lastes opp og sendes med en gang, sammen med teksten du skrev.
+
+Et bilde vises i samtalen; trykk på det for å åpne det i full størrelse. En PDF vises med filnavnet; trykk på det for å åpne den. For å sende flere filer, send dem én om gangen.
+
+Vedlegg fungerer i **Chat**, i **Announcements** (for ledere) og i [private meldinger](../community/messages.md). [Notater fra ledere](./group-details.md#leader-notes) er bare tekst. Filer lagres i menighetens egen lagring, og bare personer som kan lese samtalen, kan åpne dem derfra. (På Google Drive deler B1 hver fil med lenke, så alle du gir den Drive-lenken, kan åpne den.) Hvis du sletter meldingen, slettes filen også. «Attachment not available» betyr at filen er fjernet, eller at du ikke har tilgang til den.
+
+Hvis du ikke ser binderset, har menigheten din ikke koblet til sin egen lagring. En administrator kan gjøre det i B1 Admin under [Settings > File Storage](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Redigere eller slette meldingene dine {#editing-or-deleting-your-messages}
 
 Du kan redigere eller slette enhver melding du har skrevet:

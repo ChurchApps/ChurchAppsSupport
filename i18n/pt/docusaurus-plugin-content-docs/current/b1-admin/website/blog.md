@@ -79,7 +79,7 @@ O código aparece abaixo do conteúdo de todas as postagens publicadas. O seu se
 
 ### Mostrando no aplicativo {#showing-it-in-the-app}
 
-Por padrão, o código aparece apenas no seu site. Para mostrá-lo também no aplicativo da sua igreja, marque **Também mostrar no aplicativo** abaixo da caixa de código e clique em **Salvar**. Ele então aparece abaixo de cada publicação que um membro abre em **Todas as notícias** no aplicativo. A prévia da publicação que se abre pela tela Início não mostra o código; essa prévia termina com **Ver no site**.
+Por padrão, o código aparece apenas no seu site. Para mostrá-lo também no aplicativo da sua igreja, marque **Também mostrar no aplicativo** abaixo da caixa de código e clique em **Salvar**. Ele então aparece abaixo de cada publicação que um membro abre no aplicativo, a partir da tela Início ou de **Todas as notícias**.
 
 O código escrito para uma página do site nem sempre cabe na tela de um celular; por isso, abra uma publicação no aplicativo depois de ativar esta opção.
 

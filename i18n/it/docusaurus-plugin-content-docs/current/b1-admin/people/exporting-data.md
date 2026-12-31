@@ -28,6 +28,8 @@ Il modo più rapido per esportare l'anagrafica è direttamente dalla pagina **Pe
 3. Clicca sul pulsante **Esporta** nell'intestazione della pagina Persone.
 4. Sul tuo computer viene scaricato un file CSV chiamato `people.csv` con le persone presenti nei risultati attuali, inclusi nome, dati di contatto, indirizzo, classe e scuola e altri campi standard. Se non hai effettuato una ricerca, l'esportazione include l'intera anagrafica, anche se la pagina mostra solo la prima parte.
 
+Se le colonne **Has Login**, **Login Email** o **Login Created** [columns](searching-people.md#customizing-columns) sono selezionate nella pagina Persone, il file le include anch'esse.
+
 Il file ha anche una colonna per ciascun [campo personalizzato](../settings/custom-fields.md) della tua chiesa, posizionata dopo le colonne standard e intestata con il nome del campo:
 
 - I testi e i numeri compaiono come sono stati inseriti, le date in formato breve, i campi Sì/No come *Sì* o *No*, e i campi a scelta multipla con l'etichetta dell'opzione.

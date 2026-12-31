@@ -85,7 +85,7 @@ Si votre église a connecté un [fournisseur de messages texte](../settings/chur
 3. Saisissez votre **message**. Vous pouvez cliquer sur un espace réservé pour insérer le nom de chaque bénévole ou celui de votre église.
 4. Cliquez sur **Envoyer**. B1 indique combien de messages ont été envoyés.
 
-Chaque bénévole affecté dans la plage de dates reçoit un seul message au numéro de téléphone mobile de son profil, même s'il sert à plusieurs dates. Les personnes qui partagent un même numéro de téléphone (comme un téléphone familial) ne reçoivent qu'un seul message. Les bénévoles ayant répondu STOP à un message précédent sont ignorés.
+Chaque bénévole affecté dans la plage de dates reçoit un seul message au numéro de téléphone mobile de son profil, même s'il sert à plusieurs dates. Les personnes qui partagent un même numéro de téléphone (comme un téléphone familial) ne reçoivent qu'un seul message. Les bénévoles ayant répondu STOP à un message précédent sont ignorés. Lorsqu'un bénévole est un enfant, ses parents reçoivent aussi le message, commençant par le nom de l'enfant (voir [Lorsqu'un bénévole est un enfant](./plans.md#child-volunteers)).
 
 :::info
 Les messages texte sont envoyés par le fournisseur de messages de votre église, et sa tarification s'applique. Si votre église n'a plus de crédits de messages texte, l'envoi s'arrête et la boîte de dialogue vous en avertit. Un seul envoi atteint au maximum 200 bénévoles ; réduisez la plage de dates si vous en avez davantage.

@@ -85,7 +85,7 @@ Si su iglesia tiene conectado un [proveedor de mensajes de texto](../settings/ch
 3. Escriba su **Mensaje**. Puede hacer clic en un marcador para insertar el nombre de cada voluntario o el nombre de su iglesia.
 4. Haga clic en **Enviar**. B1 informa cuántos mensajes se enviaron.
 
-Cada voluntario asignado en el rango de fechas recibe un mensaje en el número de celular de su perfil, aunque sirva en varias fechas. Las personas que comparten un número de teléfono (como el teléfono de una familia) reciben solo un mensaje. Los voluntarios que respondieron STOP a un mensaje anterior se omiten.
+Cada voluntario asignado en el rango de fechas recibe un mensaje de texto en el número de celular de su perfil, aunque sirva en varias fechas. Las personas que comparten un número de teléfono (como el teléfono de una familia) reciben solo un mensaje. Los voluntarios que respondieron STOP a un mensaje anterior se omiten. Cuando un voluntario es un niño, sus padres también reciben el mensaje, que empieza con el nombre del niño (vea [Cuando un voluntario es un niño](./plans.md#child-volunteers)).
 
 :::info
 Los mensajes se envían a través del propio proveedor de mensajes de texto de su iglesia, por lo que se aplica su tarifa. Si su iglesia se queda sin créditos de mensajes, el envío se detiene y el diálogo se lo indica. Un solo envío llega a un máximo de 200 voluntarios; reduzca el rango de fechas si tiene más.

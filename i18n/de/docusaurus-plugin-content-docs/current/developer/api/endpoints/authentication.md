@@ -63,6 +63,8 @@ Akzeptiert einen von drei Anmeldedatentypen:
 
 Es gibt kein Token auf oberster Ebene. Jeder Eintrag in `userChurches` enthält ein `jwt`, das auf diese Gemeinde beschränkt ist; senden Sie es bei nachfolgenden Anfragen als `Authorization: Bearer <jwt>`. `user.jwt` identifiziert nur den Benutzer (keine Gemeinde, keine Berechtigungen), und jeder Eintrag in `apis` hat ein eigenes `jwt` mit denselben Angaben wie das Gemeinde-Token sowie `apiName`. Alle laufen nach 2 Tagen ab; `user.jwt` kann danach noch 30 Tage lang als `jwt` an diesen Endpunkt zurückgesendet werden, um eine neue Antwort zu erhalten.
 
+Ein Eintrag kann außerdem `actFor` enthalten, die Kinder, für die die Person handeln darf, als `[{ id, name }]`. Verwenden Sie es nur, um zu entscheiden, was angezeigt wird: Die API prüft jede Anfrage selbst (siehe [Für ein Kind handeln](./doing.md#acting-for-a-child)).
+
 Kann ein Datenbestand einer Gemeinde beim Anmelden nicht gelesen werden, wird diese Gemeinde aus `userChurches` ausgelassen und ihre ID in `unavailableChurchIds` aufgeführt. Dieses Feld und `incompleteChurchRoleLookup` (`true`, wenn einige Rollenabfragen fehlschlugen) erscheinen nur, wenn ein Problem vorliegt.
 
 Das Beispiel ist gekürzt. Jede `church` enthält außerdem `archivedDate`, ihre Adressfelder und ein Array `settings` mit ihren Logo-Einstellungen; jede Gruppe hat außerdem `tags`; jede Berechtigung hat außerdem `contentId`; und `apis` kann einen Eintrag `ReportingApi` mit einer leeren Liste `permissions` enthalten. Eine fehlgeschlagene Anmeldung antwortet mit `401` und `{ "errors": ["Login failed"] }`, und zu viele Fehlversuche antworten mit `429`.

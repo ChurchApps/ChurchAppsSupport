@@ -37,6 +37,10 @@ B1 Admin si integra con **Stripe**, **Kingdom Funding**, **Paystack** (per le ch
 La tua Secret Key di Stripe viene mostrata una sola volta. Copiala in un luogo sicuro prima di lasciare la dashboard di Stripe. Se la perdi, dovrai generarne una nuova.
 :::
 
+:::info
+Chiunque possa modificare le impostazioni della tua chiesa riceve un'email quando le offerte online vengono attivate o cambia il loro account. Vedi [Email quando cambiano le impostazioni delle offerte](giving-settings.md#change-alerts).
+:::
+
 ## Scegliere la valuta {#choosing-your-currency}
 
 Dopo aver selezionato Stripe come provider, accanto alle tue chiavi API compare un menu a tendina **Valuta**. Scegli la valuta che corrisponde alla valuta di regolamento del tuo account Stripe, così le donazioni vengono addebitate correttamente.

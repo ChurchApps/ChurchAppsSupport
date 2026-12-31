@@ -63,6 +63,8 @@ Tumatanggap ng isa sa tatlong uri ng kredensyal:
 
 Walang top-level na token. Ang bawat entry ng `userChurches` ay may dalang `jwt` na nakasakop sa simbahang iyon; ipadala ito bilang `Authorization: Bearer <jwt>` sa mga susunod na request. Tinutukoy ng `user.jwt` ang user lamang (walang simbahan, walang permiso), at ang bawat entry ng `apis` ay may sariling `jwt` na may parehong claim ng church token kasama ang `apiName`. Lahat ng ito ay nag-e-expire pagkalipas ng 2 araw; maaari pa ring ibalik ang `user.jwt` sa endpoint na ito bilang `jwt` sa loob ng 30 araw pagkatapos noon para makakuha ng bagong response.
 
+Maaari ring magdala ang isang entry ng `actFor`, ang mga batang maaaring kumilos para sa tao bilang `[{ id, name }]`. Gamitin lamang ito para magpasya kung ano ang ipapakita: sinusuri ng API ang bawat request mismo (tingnan ang [Pagkilos para sa isang bata](./doing.md#acting-for-a-child)).
+
 Kung hindi mabasa ang datos ng isang simbahan habang nag-l-login, iiwanan ang simbahang iyon sa `userChurches` at ililista ang ID nito sa `unavailableChurchIds`. Lalabas lamang ang field na iyon at ang `incompleteChurchRoleLookup` (`true` kapag may ilang role lookup na pumalya) kapag may problema.
 
 Pinaikli ang halimbawa. Kasama rin sa bawat `church` ang `archivedDate`, mga field ng address, at isang `settings` array na naglalaman ng logo settings nito; may `tags` din ang bawat grupo; may `contentId` din ang bawat permiso; at maaaring magsama ang `apis` ng `ReportingApi` entry na may walang lamang listahan ng `permissions`. Ang sablay na login ay sumasagot ng `401` na may `{ "errors": ["Login failed"] }`, at ang sobrang dami ng sablay na pagsubok ay sumasagot ng `429`.

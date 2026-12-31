@@ -39,6 +39,8 @@ Skriv i boksen **Skriv en melding…** nederst i samtalen. Trykk smilefjes-knapp
 
 For å gjøre tekst fet eller kursiv, eller for å legge til en liste, marker teksten og bruk knappene under meldingsboksen -- på samme måte som i [gruppechat](../groups/conversations.md#formatting-your-message).
 
+Hvis menigheten din har koblet til sin egen lagring, trykk på binderset ved siden av smilefjes-knappen for å sende et bilde eller en PDF, på samme måte som i [gruppechatten](../groups/conversations.md#attaching-a-file).
+
 Nye meldinger vises med en gang for begge personene mens samtalen er åpen, og hver melding viser når den ble sendt ("nå" for det siste minuttet). En lenke til et bilde viser selve bildet. En helt ny samtale starter med "Start samtalen med" personens navn. Trykk på personens navn øverst i samtalen for å åpne profilen deres i katalogen.
 
 ## Redigere eller slette meldingene dine

@@ -30,13 +30,22 @@ Le processus d'import suit un flux en deux étapes : vous prévisualisez d'abord
 3. Sous **Sélectionner la période**, définissez la **Date de début** et la **Date de fin** des transactions à importer. La période commence le 1er janvier de cette année et va jusqu'à aujourd'hui.
 4. Cliquez sur **Aperçu** pour lancer une vérification à blanc. **Importer les manquants** reste désactivé tant qu'un aperçu ne trouve pas de nouvelles transactions, et modifier l'une des dates efface l'aperçu afin que vous prévisualisiez d'abord la nouvelle période.
 
+:::info Jusqu'où Stripe remonte
+Pour Stripe, la liste remonte au 1er février 2026 pour les dons ponctuels. Les dons récurrents ne peuvent être importés que pour environ les 30 derniers jours, car c'est la durée pendant laquelle Stripe conserve les données dont B1 a besoin pour eux. Un paiement récurrent plus ancien apparaît comme **Ignoré** même si B1 ne l'a jamais enregistré ; vérifiez alors la fiche du donateur et [ajoutez le don manuellement](recording-donations.md) s'il manque.
+:::
+
 ## Examiner l'aperçu
 
 L'aperçu liste chaque transaction avec son **ID d'événement** (l'événement Stripe, ou l'identifiant de transaction Kingdom Funding), son **Type**, son **Montant**, sa **Date** et un **Statut** :
 
 - **Nouveau** -- cette transaction n'a pas encore été importée et sera incluse si vous poursuivez.
 - **Déjà importé** -- cette transaction existe déjà dans B1 Admin et sera ignorée. B1 fait la correspondance de trois façons : l'événement ou la transaction a déjà été traité, l'identifiant de transaction figure sur un don (c'est ainsi que sont reconnus les dons bancaires réglés plusieurs jours plus tard ; la colonne **Notes** indique « Don existant associé par identifiant de transaction »), ou un don de même montant, même date et même donateur existe déjà (« Don existant associé par montant/date/personne »).
-- **Ignoré** -- (Stripe uniquement) un paiement lié à un don récurrent. Stripe signale ces paiements deux fois : une fois comme paiement et une fois comme facture payée ; B1 enregistre la facture, donc le paiement est ignoré avec la note « Événement d'abonnement - géré par invoice.paid ». Kingdom Funding signale chaque paiement récurrent une seule fois, donc rien n'est ignoré. Les remboursements et les paiements échoués ne sont pas listés du tout.
+- **Ignoré** -- cette transaction ne sera pas importée. La colonne **Remarques** indique la raison :
+  - « Événement d'abonnement - géré par invoice.paid » (Stripe uniquement) : le paiement fait partie d'un don récurrent. Stripe les signale deux fois, une fois comme paiement et une fois comme facture payée, et B1 enregistre la facture.
+  - « Remboursé dans Stripe - non importé » ou « Contesté dans Stripe - non importé » : tout ou partie de la somme a été restituée, ou la banque du donateur conteste le paiement. Si une partie du don doit être comptée, [ajoutez-la manuellement](recording-donations.md).
+  - « Paiement d'inscription à un événement » : le paiement concernait un événement, et non un don.
+
+Les paiements échoués ne sont pas listés du tout.
 
 Un résumé en haut indique le **Total** des événements, ainsi que le nombre de **Nouveaux**, **Déjà importés** et **Ignorés**. Si un événement n'a pas pu être lu, un compteur **Erreurs** apparaît et la ligne de l'événement affiche le message dans la colonne **Notes**.
 

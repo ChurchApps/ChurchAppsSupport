@@ -51,7 +51,7 @@ Once you submit the form, a confirmation screen appears with the message: "Regis
 Your registration creates records in the church database:
 
 - A **household** is created using the primary contact's last name, with the primary contact as head of household.
-- **Person records** are created for each family member with a "Visitor" membership status. Each family member gets the household role you picked, or **Other** if none was asked for, and the email and photo you entered for them. A photo helps volunteers recognize your family when you check in and pick up your children.
+- **Person records** are created for each family member with a "Visitor" membership status. Each family member gets the household role you picked, or **Other** if none was asked for (a spouse added to a family the church already has is also saved as **Other** until staff change it), and the email and photo you entered for them. A photo helps volunteers recognize your family when you check in and pick up your children.
 - Any comments you entered are saved as a note on the primary contact's record for church staff to read.
 - If the church has chosen a group for new guests, your family is added to it. The church may also have your attendance recorded automatically if you register during one of that group's scheduled service times.
 - A church volunteer or administrator can then check your family in using the [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md) kiosk.

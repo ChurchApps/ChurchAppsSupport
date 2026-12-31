@@ -28,6 +28,8 @@ Le moyen le plus rapide d'exporter votre annuaire est directement depuis la page
 3. Cliquez sur le bouton **Exporter** dans l'en-tête de la page Personnes.
 4. Un fichier CSV nommé `people.csv` sera téléchargé sur votre ordinateur, avec les personnes figurant actuellement dans vos résultats, incluant leur nom, leurs coordonnées, leur adresse, leur niveau et leur école, et les autres champs standard. Si vous n'avez pas effectué de recherche, l'export contient l'ensemble de votre annuaire, même si la page n'en affiche que la première partie.
 
+Si les [colonnes](searching-people.md#customizing-columns) **Has Login**, **Login Email** ou **Login Created** sont cochées sur la page People, le fichier les inclut également.
+
 Le fichier comporte aussi une colonne pour chacun des [champs personnalisés](../settings/custom-fields.md) de votre église, placée après les colonnes standard et intitulée du nom du champ :
 
 - Les textes et les nombres apparaissent tels qu'ils ont été saisis, les dates au format court, les champs Oui/Non sous la forme *Yes* ou *No*, et les champs à choix multiple sous le libellé de l'option.

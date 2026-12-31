@@ -63,7 +63,7 @@ Sa **Table** view, nakalista ang mga tao ayon sa last name, pagkatapos first nam
 
 Ang unang pag-click ay nag-aayos ng column nang pataas (A hanggang Z, pinakabata hanggang pinakamatanda, pinakaunang petsa muna), at ipinapakita ng arrow sa tabi ng header ang direksyon. Ang mga taong walang halaga sa column na iyon ay laging nasa dulo ng listahan. Pinapadali nitong mahanap ang mga tao ayon sa alpabeto, edad, o anumang nakikitang column. Tinatandaan ng B1 ang sort sa device na iyon, kaya mananatiling ganoon ang ayos ng table pagkatapos mong i-refresh ang page o bumalik mamaya.
 
-## Pag-customize ng Mga Column
+## Pag-customize ng Mga Column {#customizing-columns}
 
 Hindi kailangang lahat ng impormasyon ay nakikita nang sabay-sabay. Maaari mong piliin kung aling mga column ang lalabas sa table:
 
@@ -77,6 +77,7 @@ Hindi kailangang lahat ng impormasyon ay nakikita nang sabay-sabay. Maaari mong 
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status**, at **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- kailan ginawa ang record ng tao
+   - **Has Login**, **Login Email**, at **Login Created** -- kung may B1 account ang tao, ang email na ginagamit niya sa pag-sign in, at ang petsa kung kailan niya ginawa ang account, na maaaring mas maaga kaysa sa araw na sumali siya sa simbahan mo (available lamang kung may pahintulot kang tingnan ang mga tao)
    - **Delete Option** -- nagdaragdag ng delete icon sa bawat row (iniaalok lamang kung kaya mong mag-edit ng tao)
    Hindi naka-check ang **Donor Number** bilang default. I-on ito kung nagnunumero ng mga nagbibigay ang simbahan mo, at i-click ang header nito para i-sort ayon dito.
 3. Agad na ina-update ng table ang ipinapakita ayon sa iyong pinili. I-click ang **Done** (o **Close**) para isara ang **Select Columns** dialog. Tinatandaan ng B1 ang mga column mo sa device na iyon.
@@ -101,7 +102,7 @@ Para sa mas advanced na query — gaya ng paghahanap sa lahat ng hindi dumalo sa
 
 ## Advanced Search {#advanced-search}
 
-Hinahayaan ka ng Advanced Search na gumawa ng eksaktong filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pag-click sa **Advanced** sa ilalim ng search box sa People page, pagkatapos palawakin ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (maaari mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, group membership, at group category), **Activity** (donations at attendance), at **Custom Fields**.
+Hinahayaan ka ng Advanced Search na gumawa ng eksaktong filter sa pamamagitan ng pagsasama-sama ng mga kondisyon. Buksan ito sa pag-click sa **Advanced** sa ilalim ng search box sa People page, pagkatapos palawakin ang isang kategorya at lagyan ng check ang mga field na gusto mong i-filter (maaari mong i-click ang pangalan ng field o ang checkbox nito), pumipili ng operator at halaga para sa bawat isa. Kabilang sa mga kategorya ang **Names**, **Demographics** (kasama ang **Grade** at **School**), **Contact Information**, **Membership & Groups** (membership status, campus, date added, has login, group membership, at group category), **Activity** (donations at attendance), at **Custom Fields**.
 
 Walang search button: awtomatikong nag-u-update ang mga resulta mga kalahating segundo pagkatapos mong baguhin ang filter, at dapat tumugma ang mga tao sa bawat filter na may check. Lumalabas bilang chip sa itaas ng mga kategorya ang mga filter na nakabukas — i-click ang **x** sa chip para alisin ang filter na iyon, o ang **Clear All** para alisin silang lahat. I-click muli ang **Advanced** para itago ang panel.
 
@@ -112,6 +113,8 @@ Ang **Group Category** (sa ilalim ng **Membership & Groups**, pagkatapos mismo n
 Ang **Birth Month** at **Anniversary Month** ay may opsyong **This month**. Ang [naka-save na listahan](./lists.md) na gumagamit nito ay laging sumusunod sa kalendaryo, kaya ang listahang "Birthdays this month" ay nagpapakita ng mga kaarawan sa Disyembre tuwing Disyembre nang hindi ito kinakailangang i-edit.
 
 Para makahanap ng mga bagong tao, buksan ang **Membership & Groups** at lagyan ng check ang **Date Added**. Nagsisimula ito sa **in the last N days** na may nakalagay na 30, kaya madali mong mahahanap ang lahat ng naidagdag sa nakaraang buwan sa isang click; baguhin ang bilang ng araw, o lumipat sa *equals / after / before* para pumili ng petsa. Nag-aalok din ng **in the last N days** ang **Birth Date** at **Anniversary**. Naitatala lamang ang Date Added para sa mga taong ginawa mula huling bahagi ng Oktubre 2026; ang mga naunang naidagdag ay walang petsa, kaya hindi sila mahahanap ng filter na ito.
+
+Ang **Has Login** (sa ilalim ng **Membership & Groups**) ay naghahanap ng mga taong may B1 account (**Yes**) o wala pa nito (**No**). I-save ang **No** na search bilang [List](./lists.md) para masubaybayan kung sino pa ang kailangang bigyan ng imbitasyon. Lumalabas lamang ito kung may pahintulot kang tingnan ang mga tao.
 
 ### Paghahanap ng Mga Taong Hindi Nagbigay
 

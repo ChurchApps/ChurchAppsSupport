@@ -171,3 +171,7 @@ Hinahayaan ka ng mga household na i-link ang mga miyembro ng pamilya. Lalo itong
 6. Piliin ang household role ng bawat bagong miyembro at i-click ang **Save** para tapusin ang setup ng household. Walang nase-save hangga't hindi mo ini-click ang **Save**.
 
 Kung wala pa sa B1 ang tao, i-click ang **Add New Person** sa ilalim ng paghahanap. Bukod sa pangalan, title, email, at mobile phone, hinihingi ng dialog ang kanilang **Household Role** (Head, Spouse, Child, o Other). Gagawin ang bagong tao at ilalagay sa household na ito na may ganoong role; i-click ang **Save** para tapusin.
+
+:::info Ano ang kinokontrol ng mga household role
+Ang may role na **Head** o **Spouse** ay maaaring kumilos para sa mga miyembro ng household na may role na **Child** sa B1 app: sumagot sa kanilang [mga kahilingan sa paglilingkod](../../b1-church/plans/viewing-plans.md#your-childs-schedule), magtakda ng kanilang blockout date, at makita ang kanilang mga task. Natatanggap din nila ang mga kahilingan at reminder sa paglilingkod ng bata. Humihinto ito kapag ipinakita ng birth date ng bata na 18 na siya, at hindi kailanman ito nalalapat sa Head o Spouse na ang birth date ay nagpapakitang wala pa sa 18. Suriin ang mga role kung hindi makita ng magulang ang kanilang anak, o kung hindi dapat magkaroon ng access na ito ang isang tao.
+:::

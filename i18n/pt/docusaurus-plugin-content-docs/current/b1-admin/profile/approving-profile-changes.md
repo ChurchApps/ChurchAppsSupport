@@ -53,6 +53,7 @@ Uma solicitação pode incluir o nome, a foto, a data de nascimento, a data de a
 - **Nova foto** mostra a imagem enviada. Ao aplicá-la, a foto da pessoa é substituída.
 - **Remover foto** aparece quando o membro tocou em **Remover foto** no aplicativo. Ao aplicá-la, a foto é retirada, e o registro dela mostra a imagem padrão.
 - **Aniversário de casamento** mostra a nova data. Ao aplicá-la, a data é salva no registro da pessoa.
+- **Os campos personalizados da sua igreja** aparecem com os próprios nomes quando a igreja [permite que os membros os alterem](../settings/custom-fields.md#showing-a-field-to-members). Uma lista de opções é separada por vírgulas, e um campo de sim/não mostra *Sim* ou *Não*. Para aplicar essas alterações, você precisa de permissão para editar pessoas. Se um campo personalizado não puder ser salvo, uma mensagem informa o motivo, nada na solicitação é aplicado e a tarefa permanece aberta.
 
 A tarefa é fechada automaticamente assim que as alterações forem aplicadas.
 

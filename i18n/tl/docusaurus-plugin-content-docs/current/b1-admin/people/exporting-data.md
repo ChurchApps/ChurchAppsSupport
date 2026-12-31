@@ -28,6 +28,8 @@ Ang pinakamabilis na paraan para i-export ang directory mo ay direkta sa pahinan
 3. I-click ang button na **Export** sa header ng pahinang People.
 4. Made-download sa iyong computer ang CSV file na pinangalanang `people.csv` kasama ang mga taong nasa kasalukuyan mong resulta, kabilang ang pangalan, impormasyon ng contact, address, grade at school, at iba pang karaniwang field. Kung hindi ka nag-search, kasama sa export ang buong directory mo, kahit na ang pahina ay nagpapakita lang ng unang bahagi nito.
 
+Kung naka-check ang mga [column](searching-people.md#customizing-columns) na **Has Login**, **Login Email**, o **Login Created** sa People page, kasama rin sa file ang mga ito.
+
 Mayroon ding isang column ang file para sa bawat [custom field](../settings/custom-fields.md) ng iyong simbahan, nakalagay pagkatapos ng mga karaniwang column at may heading na pangalan ng field:
 
 - Ipinapakita ang text at numero gaya ng pagkakalagay ng mga ito, ang petsa bilang maikling petsa, ang Yes/No na field bilang *Yes* o *No*, at ang Multiple Choice na field bilang label ng opsyon.

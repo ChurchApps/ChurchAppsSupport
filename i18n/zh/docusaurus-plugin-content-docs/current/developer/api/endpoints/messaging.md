@@ -93,6 +93,9 @@ Authorization: Bearer <token>
 | POST | `/` | JWT | — | 保存消息（批量）。发送实时更新并触发通知。新消息始终以已登录人员的身份保存，无论发送的是什么 `personId`。更新已有消息需为其作者或拥有 `content.edit` 权限（私信中仅限作者）；其作者和对话不可更改。找不到消息时返回 `404` |
 | POST | `/send` | Public | — | 发送消息（批量，公开）。通过 WebSocket 发送实时更新并触发通知 |
 | POST | `/setCallout` | JWT | — | （旧版）实时广播提示消息。目前没有活跃客户端；直播聊天已不再渲染提示 |
+| POST | `/attachments/uploadUrl` | JWT | Can post to the conversation | 开始上传聊天附件。请求体：`{ conversationId, fileName, mimeType, size }`。仅限一个不超过 10 MB 的 PDF、JPG 或 PNG，且只能用于 `group`、`groupAnnouncement` 和 `privateMessage` 对话，并且仅当教会已连接 Google Drive、Dropbox 或 OneDrive 时可用。返回 `{ upload, uploadToken, fileName }`；浏览器会将文件发送至 `upload`。返回 `400` 并附 `unsupported_file_type`、`file_too_large`、`storage_not_connected` 或 `storage_provider_error`；调用者无法在该处发帖时返回 `401`；每小时上传 60 次后返回 `429` |
+| POST | `/attachments` | JWT | Can post to the conversation | 登记已上传的文件。请求体：`{ conversationId, uploadToken, fileName }`。系统会检查文件大小和开头字节，不良文件会被删除（返回 `400` 及 `invalid_file`）。返回 `{ id, fileName, fileType, size }`。请在消息的 `content` 中放置一个指向教会 B1 网站上 `/mobile/attachment/{id}` 的链接 |
+| GET | `/attachments/:fileId/link` | JWT | Can read the conversation | 获取 `{ url, fileName, fileType }` 以打开附件。Dropbox 和 OneDrive 的链接有效期较短。调用者无法读取该对话时返回 `401`；文件已不存在时返回 `404` |
 | POST | `/:messageId/reactions` | JWT | Conversation participant | 切换当前用户的表情回应。请求体：`{ emoji }`。若用户尚未以该表情回应则添加，若已回应则移除，并向对话广播 `reaction` 事件。返回 `{ messageId, emoji, added }`。允许的对象包括：小组动态中的小组成员（包括无法发帖的动态）、私信中的两位参与者、主持聊天中拥有 `chat.host` 权限的主持人、可向该备注发帖或打开该工作流卡片或任务的任何人、公开直播聊天室中任何已登录的教会用户，以及除私信外任何位置的 `content.edit` 工作人员；否则返回 `401`。缺少 `emoji` 时返回 `400`；找不到消息或其对话时返回 `404` |
 | DELETE | `/:id` | JWT | Author or moderator | 删除消息并实时广播删除事件。`404` 表示未找到该消息；若调用者既不是作者也无管理权限，则返回 `401`。参见[消息管理](#message-moderation) |
 

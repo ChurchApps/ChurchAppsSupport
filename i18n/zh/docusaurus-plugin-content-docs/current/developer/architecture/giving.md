@@ -180,7 +180,7 @@ B1Admin 的奉献板块（`B1Admin/src/donations/`）是财务团队的工作区
 
 任何返回可能包含多种币种奉献的单一合计金额的端点——奉献汇总的关键指标（`GivingKpiCards`）、批次合计、基金合计，以及 B1App 奉献页面的年初至今/时段合计——都会在服务端将其换算为教会的默认币种，而不是直接对不同币种求和。`Api/src/shared/helpers/ExchangeRateHelper.ts` 会从 `api.frankfurter.dev` 获取以教会币种为基准的汇率，将其在进程内缓存 12 小时，并提供 `convertTotals(rows, churchCurrency, rates)`：行数据先在 SQL 中按币种分组（只有少数几组，而不是逐笔换算），然后每组被换算并求和，结果带有一个 `isConverted` 标志，客户端据此显示"按当前汇率换算"的提示。`GET /donations/exchange-rates` 将汇率表提供给需要它的客户端（B1App 的奉献页面）；汇率本身永远不会接受来自请求的输入，只会在服务端获取，因此客户端无法影响报告的合计金额。单笔奉献记录以及按原始币种的历史报表永远不会被换算——只有合计金额会被换算。
 
-Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B1 之外产生的奉献：它先以 `dryRun: true` 调用 `POST /giving/donate/replay-stripe-events` 进行预览，然后以 `dryRun: false` 执行导入。服务端会列出该日期范围内的 Stripe 事件，并跳过已记录的内容——依次通过 `eventLogs` 的服务商 ID、交易 ID，以及 `DonationRepo.findMatchingDonation`（金额 + 日期 + 人员）进行匹配，因此重复运行不会造成重复导入。订阅的 `charge.succeeded` / `payment_intent.succeeded` 事件会被跳过，因为这些奉献已由 `invoice.paid` 记录；较新的 Stripe API 版本会移除 `PaymentIntent.invoice`，因此跳过逻辑同时依据"Subscription …"描述进行判断。
+Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B1 之外产生的奉献：它先以 `dryRun: true` 调用 `POST /giving/donate/replay-stripe-events` 进行预览，然后以 `dryRun: false` 执行导入。服务端会列出该日期范围内的 Stripe 事件，补充 Stripe 30 天事件历史之前已成功的一次性扣款（可回溯至 2026 年 2 月 1 日，因为较早的奉献保存时没有交易 ID），并跳过已记录的内容——依次通过 `eventLogs` 的服务商 ID、交易 ID，以及 `DonationRepo.findMatchingDonation`（金额 + 日期 + 人员）进行匹配，因此重复运行不会造成重复导入。订阅的 `charge.succeeded` / `payment_intent.succeeded` 事件会被跳过，因为这些奉献已由 `invoice.paid` 记录；较新的 Stripe API 版本会移除 `PaymentIntent.invoice`，因此跳过逻辑同时依据"Subscription …"描述进行判断。已退款和有争议的付款同样会被跳过，因为导入它们会记录全部金额。
 
 ## Webhook 与对账
 
@@ -190,6 +190,12 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 2. **事件去重** —— `EventLogRepo.loadByProviderId` 会跳过已记录在 `eventLogs` 中的 webhook。事件在其工作完成之后才被最后记录，因此中途失败的投递会由服务商重试，而不会被跳过。过程中写入的记录使用确定性 ID，因此重试不会把礼物重复保存两次。
 3. **奉献去重** —— 在创建任何记录之前，会针对 payload 可能携带的每个候选 ID 检查 `DonationRepo.loadByTransactionId`。这可以吸收重复投递、多阶段 ACH 事件（待处理 → 已结算），以及 `/donate/charge` 已乐观记录该笔奉献的情况。
 4. **应用** —— 服务商的 `classifyWebhookEvent(eventType)` 会说明该事件的含义（`donation` 待处理/已完成/已退款、`cancel-subscription`，或 `ignore`）；已完成的付款会创建一笔 `complete` 的奉献（或将已存在的 `pending` 或 `failed` 记录升级）；ACH 类事件在结算前以 `pending` 形式记录；失败的订阅发票（Stripe 的 `invoice.payment_failed`）会以发票 ID 为键创建一笔 `failed` 奉献；取消事件会删除本地的 `subscriptions` 记录，退款事件会更新对应的礼物（参见[退款](#refunds)）。对于 Stripe，`charge.refunded` 与 `charge.dispute.closed` 都会被归类为 refunded；`verifyWebhookSignature` 会丢弃争议结案中状态不是 `lost` 的事件，并且礼物会在该 webhook 所属的教会范围内，通过 payment intent 或争议的 `charge` ID 进行匹配（未知的 charge 不做任何操作，绝不会新增记录）。`charge.dispute.closed` 已包含在 `StripeHelper.webhookEvents` 中，因此在此之前创建的端点需要重新保存网关，或运行 `tools/manual/stripe-webhook-events.ts --apply`。控制器从不检查服务商特定的事件名称。
+
+一次性 Stripe 卡片奉献会以先到达的 `charge.succeeded` 或 `payment_intent.succeeded` 为准进行记录，因为 2026 年之前创建的 Webhook 端点只会接收前者。两者都以 PaymentIntent ID 保存，因此 `DonationRepo.saveOnce` 只保留一笔奉献。未捕获的扣款和订阅扣款会被忽略。
+
+**无奉献记录的付款。** `MissingGiftHelper` 会监视已成功但从未记录的付款。当一次性付款的奉献尚未到达时，`/donate/charge` 会在共享目录中添加一行，保存奉献后该行会被移除。定时任务每晚会向支持人员发送一份列表，其中列出 2 小时后（银行奉献为 8 天）仍未处理的行，包含教会名称和金额合计，但不包含奉献者姓名。定期奉献，以及需要奉献者银行另一步操作的付款，不在此范围内。自托管服务器仅在设置了 `SUPPORT_EMAIL` 时才执行此操作。
+
+**设置提醒。** 当教会的网关被添加或删除，或其服务商、密钥、模式或设置发生变更时，`GatewayAlertHelper` 会向所有有权编辑该教会设置的人发送电子邮件。手续费和货币的更改不计入其中，且邮件中从不包含密钥。
 
 ### 退款 {#refunds}
 
@@ -213,7 +219,7 @@ Stripe 导入（`B1Admin/src/donations/StripeImportPage.tsx`）用于回补在 B
 
 `failed` 状态的奉献是追回工作的基本单位。`GET /giving/donations/failed` 会列出它们，并附带来自 `eventLogs` 的最新网关失败信息，以及来自网关能力声明的 `canRetry` 标志；`POST /giving/donate/retry/:donationId` 会调用服务商的 `retryFailedPayment`（Stripe 会支付未结清的发票），由此产生的 webhook 会通过常规的去重路径将该记录升级为 `complete`。催款邮件由 webhook 处理器在第 0 天发送给捐献者，然后由午夜定时器中的 `DunningHelper.run`（同时接入 `lambda/timer-handler.ts` 和 `RailwayCron.ts`）在第 3 天和第 7 天发送；每次发送都会以 `provider: "dunning"`、`providerId: "<donationId>:<day>"` 的形式记录在 `eventLogs` 中，因此重新运行不会重复发送邮件。当 Stripe 放弃并取消订阅（`customer.subscription.deleted`，且 `cancellation_details.reason: "payment_failed"`）时，`DunningHelper.notifyCanceled` 会向捐献者发送一次邮件（`providerId: "<subscriptionId>:canceled"`）；由捐献者或管理员发起的取消则保持静默。Stripe 从不会向已有的端点添加事件：修改 `StripeHelper.webhookEvents` 之后，要么重新保存网关，要么针对生产环境运行 `tools/manual/stripe-webhook-events.ts`（默认为试运行，使用 `--apply` 才会写入）。
 
-设有 `logsDonationsImmediately` 的服务商（PayPal、Kingdom Funding、Paystack、PawaPay）会根据 `/charge` 的响应记录扣款（在正常流程中无需 webhook 往返），而 Stripe 则依赖 `payment_intent.succeeded` / `invoice.paid`，以及 ACH 的 `payment_intent.processing`。手续费处理（`POST /giving/donate/fee`、网关的 `payFees` 标志，以及各服务商的 `calculateFees`）在捐献者一侧计算"覆盖手续费"的总额加成——B1 不收取平台分成，因此从不会增加任何应用手续费。手续费请求中的 `type` 决定使用哪一套费率：`type: "ach"` 会让 `DonateController.calculateFee` 将 `paymentType: "bank"` 传给 `GatewayService.calculateFees`，其他任何值则传入 `"card"`。Stripe 的银行路径使用 `flatRateACH`（一个百分比），并以 `hardLimitACH` 为上限；Kingdom Funding 的银行路径使用 `flatRateKFACH` / `transFeeKFACH`，若其未设置或为空，则分别回退到 `flatRateKF` / `transFeeKF`（`0` 是有效值）。Stripe、Kingdom Funding 以及会员端（`MultiGatewayDonationForm`）表单在银行奉献时会发送 `type: "ach"`；Kingdom Funding 访客表单在捐献者切换"卡"/"银行"时会重新请求手续费。
+设有 `logsDonationsImmediately` 的服务商（PayPal、Kingdom Funding、Paystack、PawaPay）会根据 `/charge` 的响应记录扣款（在正常流程中无需 webhook 往返），而 Stripe 则依赖 `payment_intent.succeeded` 或 `charge.succeeded` / `invoice.paid`，以及 ACH 的 `payment_intent.processing`。手续费处理（`POST /giving/donate/fee`、网关的 `payFees` 标志，以及各服务商的 `calculateFees`）在捐献者一侧计算"覆盖手续费"的总额加成——B1 不收取平台分成，因此从不会增加任何应用手续费。手续费请求中的 `type` 决定使用哪一套费率：`type: "ach"` 会让 `DonateController.calculateFee` 将 `paymentType: "bank"` 传给 `GatewayService.calculateFees`，其他任何值则传入 `"card"`。Stripe 的银行路径使用 `flatRateACH`（一个百分比），并以 `hardLimitACH` 为上限；Kingdom Funding 的银行路径使用 `flatRateKFACH` / `transFeeKFACH`，若其未设置或为空，则分别回退到 `flatRateKF` / `transFeeKF`（`0` 是有效值）。Stripe、Kingdom Funding 以及会员端（`MultiGatewayDonationForm`）表单在银行奉献时会发送 `type: "ach"`；Kingdom Funding 访客表单在捐献者切换"卡"/"银行"时会重新请求手续费。
 
 :::info
 扣款路径和 webhook 路径写入的是同一批 `donations` / `fundDonations` 记录。`transactionId` 是关联键，它确保乐观的扣款日志与其后续的 webhook 不会为同一笔奉献生成两条奉献记录。

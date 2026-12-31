@@ -21,7 +21,15 @@ Gli utenti con il permesso Server.Admin possono accedere al pannello di amminist
 
 1. Accedi a [admin.b1.church](https://admin.b1.church)
 2. Apri il [menu di navigazione rapida](../b1-admin/introduction.md#getting-around-with-the-jump-menu), espandi **Impostazioni** e clicca su **Amministrazione server**. (Puoi anche andare direttamente su `admin.b1.church/admin`.)
-3. Il pannello di amministrazione del server elenca le sue sezioni sul lato sinistro, in tre gruppi: **Directory** (Chiese, Utenti, Impersona utente), **Operazioni** (Processi in background, Commons, Tendenze di utilizzo) e **Sistema** (Ricerche di traduzione, Stato del server, Migrazioni del database)
+3. Il pannello di amministrazione del server elenca le sue sezioni sul lato sinistro, in tre gruppi: **Directory** (Chiese, Utenti, Impersona utente), **Operazioni** (Oggi, Processi in background, Commons, Scheda di valutazione) e **Sistema** (Ricerche di traduzione, Stato del server, Migrazioni del database)
+
+## Oggi {#today}
+
+La sezione **Oggi** mostra cosa richiede subito una persona. Finora una delle sue sei caselle è in uso: **Processi pianificati**. Le altre dicono **Non ancora monitorata**.
+
+**Processi pianificati** mostra **Tutti eseguiti in orario**, oppure quanti processi richiedono attenzione. I processi che si sono fermati o continuano a fallire sono elencati sotto le caselle, ciascuno con il luogo in cui viene eseguito (**AWS** o **GitHub**) e il suo ultimo successo. Se il controllo stesso fallisce, la casella dice **Impossibile verificare** o **Impossibile verificare GitHub**, così un controllo fallito non sembra mai una buona notizia. La pagina si aggiorna ogni 5 minuti.
+
+I processi GitHub vengono controllati solo sul server di produzione di ChurchApps, che invia anche un'email al supporto una sola volta quando uno di essi smette di riuscire. I dati provengono da [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Reimpostare l'accesso a due fattori
 
@@ -111,6 +119,19 @@ Le chiese non possono inviare email scritte dalla chiesa (email di gruppo, follo
 3. Clicca sul badge e conferma per approvare la chiesa, oppure per revocare un'approvazione.
 
 Lo staff delle chiese chiede l'approvazione con il pulsante **Richiedi revisione** nella finestra Invia email di B1 Admin. La richiesta viene inviata via email all'indirizzo di supporto e riporta il nome della chiesa, l'ID, la data di registrazione, la località e chi l'ha richiesta. Una chiesa può inviare una richiesta a settimana. Vedi [Limiti delle email scritte dalla chiesa](/docs/developer/architecture/notifications#church-authored-email-limits) per il limite giornaliero e la pausa automatica in caso di rimbalzi e segnalazioni.
+
+## Scheda di valutazione {#scorecard}
+
+La sezione **Scheda di valutazione** ha sostituito Tendenze di utilizzo. Ha una riga per ciascuno degli ultimi 12 mesi completi:
+
+- **Accessi** -- chiese in cui qualcuno ha effettuato l'accesso a B1 Admin, B1, Lessons.church o FreePlay, con un conteggio per ciascun prodotto. Anche le TV FreePlay vengono conteggiate.
+- **FreeShow** -- una stima, perché FreeShow non ha un accesso: computer che lo hanno aperto in quel mese, da Google Analytics, diviso per 3.
+- **Chiese attive** -- chiese con accesso più la stima di FreeShow.
+- **Paesi** -- dove si trovano le chiese con accesso.
+- **Nuove che sono rimaste** -- delle chiese che si sono registrate in quel mese, quante hanno effettuato l'accesso in 5 o più giorni nei primi 90. È vuota finché tutte non hanno avuto i loro 90 giorni.
+- **Costo per chiesa** e **Equivalente per chiesa** -- quanto costa servire ciascuna chiesa attiva, accanto a quanto pagherebbe una chiesa media per strumenti simili.
+
+Passa sopra un numero sottolineato per vedere come è stato calcolato. **Cosa significano i numeri**, sotto la tabella, spiega ogni colonna. Le colonne che dipendono da FreeShow restano vuote finché Google Analytics non è collegato al server.
 
 ## Report delle nuove chiese {#new-churches-report}
 

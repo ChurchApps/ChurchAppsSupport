@@ -33,6 +33,16 @@ Die Profilseite zeigt links Ihren Namen und Ihre E-Mail-Adresse, darunter befind
 
 Um Ihre Angaben zu aktualisieren, bearbeiten Sie die Felder und klicken Sie auf **Änderungen speichern**. Eine Meldung **Änderungen gespeichert.** bestätigt die Aktualisierung. Klicken Sie auf **Abbrechen** (oder auf den Link **Zurück zu** mit Ihrem Namen), um zum Profil zurückzukehren, ohne zu speichern. Klicken Sie auf das Augensymbol in einem Passwortfeld, um Ihre Eingabe ein- oder auszublenden.
 
+## Ihre E-Mail-Adresse ändern {#changing-your-email}
+
+B1 prüft, ob Ihnen eine neue E-Mail-Adresse gehört, bevor Sie sich damit anmelden können.
+
+1. Klicken Sie auf der Profilseite auf **Bearbeiten**.
+2. Geben Sie die neue Adresse in **E-Mail** ein und klicken Sie auf **Änderungen speichern**. B1 sendet einen 6-stelligen Code an die neue Adresse, und ein Feld **E-Mail-Code** erscheint.
+3. Geben Sie den Code ein und klicken Sie erneut auf **Änderungen speichern**.
+
+Ihre alte Adresse funktioniert weiterhin, bis Sie den Code eingeben. Der Code ist 15 Minuten gültig. Wenn er abläuft, laden Sie die Seite neu und beginnen von vorn.
+
 ## Ihr Passwort ändern {#changing-your-password}
 
 1. Klicken Sie auf der Profilseite auf **Bearbeiten**.

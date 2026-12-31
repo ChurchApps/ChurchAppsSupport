@@ -45,7 +45,7 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 | GET | `/claim/:churchId` | JWT | — | 현재 사용자를 위해 교회의 교인 기록을 연결(claim) |
 | POST | `/` | JWT | People.Edit or EditSelf | 교인 생성 또는 업데이트(일괄) |
 | POST | `/search` | JWT | People.View, Member, or People.ViewNames | 교인 검색(POST 버전). 본문: `{ term }` 또는 `{ email }`. `GET /search`와 같은 이름 전용 규칙 적용 |
-| POST | `/advancedSearch` | JWT | People.View or People.Edit | 여러 조건 검색(나이, birthMonth, membershipStatus 등). 본문은 조건의 배열이며, 본문이 비어 있으면 조건이 없는 것으로 보고, 배열이 아닌 다른 본문은 400을 반환 |
+| POST | `/advancedSearch` | JWT | People.View or People.Edit | 여러 조건 검색(나이, birthMonth, membershipStatus 등). `hasLogin` 조건(`"true"` 또는 `"false"`)은 People.View가 필요하며, 없으면 403을 반환합니다. 본문은 조건의 배열이며, 본문이 비어 있으면 조건이 없는 것으로 보고, 배열이 아닌 다른 본문은 400을 반환 |
 | POST | `/loadOrCreate` | Public | — | 이메일로 교인을 찾거나 만들기. 본문: `{ churchId, email, firstName, lastName }` |
 | POST | `/guest-register` | Public | — | QR 손님 가입. 본문: `{ churchId, members: [{ firstName, lastName, email?, phone?, birthDate?, gender?, grade? }], address?, maritalStatus?, comments? }`(1~10명. email, phone, maritalStatus는 첫 번째 교인에게만 적용). 교회가 끈 필드는 버리며, 필수 값이 없거나 잘못된 값이면 400을 반환. 먼저 기존 교인을 재사용함. 교인은 같은 이름(대소문자 무시)을 가진 삭제되지 않은 사람이 정확히 한 명일 때, 같은 이메일 또는 전화번호 숫자(집, 직장, 휴대폰)를 가진 경우에 일치함. 이메일과 전화번호가 없는 교인은 일치한 가구 안에서 이름으로 일치함. 일치한 교인은 절대 수정하지 않음. 일치하지 않은 교인은 일치한 가구에 합류하거나, 그렇지 않으면 첫 번째 교인의 성을 이름으로 쓰는 새 가구에 공유 `address`와 함께 `membershipStatus: "Visitor"`로 추가됨. `comments`는 첫 번째 교인의 메모로 저장하며, `guestRegistrationGroupId`가 설정되어 있으면 모든 사람을 그 비공개 그룹에 추가함. `guestRegistrationRecordAttendance`가 `"true"`이면 그 그룹의 예정된 예배 시간 중 지금 체크인 기간이 열려 있는 시간에 출석을 기록함. `{ householdId, people: [{ id, name }] }`를 반환하며, 저장된 이름이 아니라 제출된 이름을 되돌려 줌. 옵션 호출과 같은 옵트인, 토큰, 요청 빈도 규칙 적용 |
 | POST | `/household/:householdId` | JWT | People.Edit | 가구 구성원 배정 업데이트 |
@@ -53,7 +53,7 @@ Membership 모듈은 교인, 교회, 캠퍼스, 그룹, 가구, 저장된 목록
 | POST | `/duplicates` | JWT | People.View or People.Edit | 기록을 만들기 전 등에, 한 세트의 정보를 기존 사람과 비교. 본문: `{ email, phone, firstName, lastName, birthDate }`(모두 선택 사항). 이메일이 일치하거나, 집, 직장, 휴대폰 번호의 숫자가 같거나, 이름, 성, 생년월일이 같은 사람을 최대 25명 반환. 본문에 이메일도, 전화번호도, 완전한 이름과 생년월일도 없으면 `[]`를 반환. People.View가 없는 호출자는 디렉터리에 등록된 사람만 받음 |
 | POST | `/merge` | JWT | People.Edit, plus access to what moves | 두 기록을 병합. 본문: `{ winnerId, loserId, person? }`, 여기서 `person`은 유지할 필드 값을 담음. 그룹 구성원 자격, 출석, 헌금, 양식, 메모 등은 `winnerId`로 옮겨지고 `loserId`는 제거되며, 전부 아니면 전무(all or nothing). 호출자는 또한 그룹 구성원, 출석, 헌금에 대한 보기 권한, 양식 접근 권한, 제거되는 사람의 기록이 있는 곳에 대한 편집 권한이 있어야 하며, 그렇지 않으면 이유가 `error`에 담긴 `401`. `id`가 없거나, 둘이 같거나, `loserId`가 호출자 본인의 기록이면 `400`; 어느 한 사람이라도 찾을 수 없으면 `404`. `{ id, removedId, sharedLogin }`을 반환 |
 | POST | `/stationGuest` | Station key | Attendance.Checkin | 체크인 스테이션에서 기존 가구에 손님을 추가. 본문: `{ first, last, email, householdId }`. `{ id }`를 반환. 다른 종류의 자격 증명이면 `403`; 필드가 없거나 가구가 존재하지 않으면 `400` |
-| POST | `/familyMember` | JWT | People.EditSelf | 호출자 본인의 가구에 교인 추가. 본문: `{ first, last, prefix, mobilePhone, email, photo, householdRole }`. `first`만 필수(없으면 400). `last`는 호출자의 성, `householdRole`(`Head`, `Spouse`, `Child`, `Other` 중 하나)은 `Other`가 기본값. `photo`는 최대 5MB의 PNG 데이터 URL이며, 그 밖의 값은 무시됨. 교회에 디렉터리 승인 그룹(`directoryApprovalGroupId` 설정)이 있으면 403을 반환하고, 호출자에게 교인 기록이나 가구가 없으면 401을 반환. `person.created`를 보냄 |
+| POST | `/familyMember` | JWT | People.EditSelf | 호출자 본인의 가구에 교인 추가. 본문: `{ first, last, prefix, mobilePhone, email, photo, householdRole }`. `first`만 필수(없으면 400). `last`는 호출자의 성이 기본값이고, `householdRole`(`Head`, `Spouse`, `Child`, 또는 `Other`)은 `Other`가 기본값. 호출자가 그 가구의 세대주나 배우자가 아니거나(또는 18세 미만인 것으로 확인된 경우) `Head` 또는 `Spouse`를 추가할 수 없으며, 그 역할은 `Other`로 저장됩니다. `photo`는 최대 5MB의 PNG 데이터 URL이며, 그 밖의 값은 무시됨. 교회에 디렉터리 승인 그룹(`directoryApprovalGroupId` 설정)이 있으면 403을 반환하고, 호출자에게 교인 기록이나 가구가 없으면 401을 반환. `person.created`를 보냄 |
 | POST | `/bulk-update` | JWT | People.Edit | 여러 교인에게 같은 값을 설정. 본문: `{ personIds, updates }`이며, `updates`에는 `membershipStatus`, `maritalStatus`, `gender`, `optedOut`, `campusId`, `grade`, `school`이 들어갈 수 있고 다른 키는 무시됨. `personIds`가 비어 있거나 `updates`에 위 키가 하나도 없으면 400을 반환하며, 교회에 없는 ID가 하나라도 있으면 404(`missingIds` 포함)를 반환하고 아무것도 변경하지 않음. `{ success, updatedIds, count, batchId }`를 반환하고 교인마다 `person.updated`를 보냄. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
 | POST | `/bulk-delete` | JWT | People.Edit | 여러 교인을 한 번에 삭제. 본문: `{ personIds }`. 목록이 비어 있으면 400을 반환하며, 교회에 없는 ID가 하나라도 있으면 404(`missingIds` 포함)를 반환하고 아무것도 삭제하지 않음. `{ success, deletedIds, count, batchId }`를 반환하고 교인마다 `person.destroyed`를 보냄. `batchId`는 [배치](#batches)를 통해 실행 취소할 수 있음 |
 | DELETE | `/:id` | JWT | People.Edit | 교인 삭제 |
@@ -100,7 +100,7 @@ Authorization: Bearer <token>
 | POST | `/verifyCredentials` | Public | — | 이메일/비밀번호를 확인하고 연결된 교회 반환 |
 | POST | `/loadOrCreate` | JWT | — | 이메일이나 userId로 사용자를 찾거나 만들기 |
 | POST | `/setDisplayName` | JWT | — | 사용자의 이름과 성 업데이트 |
-| POST | `/updateEmail` | JWT | — | 사용자의 이메일 주소 변경 |
+| POST | `/updateEmail` | JWT | — | 사용자의 이메일 주소를 변경. 본문: `{ email, userId?, code? }`. 호출자가 본인 주소를 변경하고 서버가 메일을 보낼 수 있으면, `code` 없는 요청은 새 주소로 6자리 코드를 보내고 변경되지 않은 사용자를 `codeSent: true`와 함께 반환합니다. 15분 안에 `code`와 함께 반복하면 변경됩니다. 잘못되었거나 만료된 코드는 400, 너무 많은 코드나 시도 후에는 429를 반환합니다 |
 | POST | `/updatePassword` | JWT | — | 사용자의 비밀번호 변경(최소 6자) |
 | POST | `/updateOptedOut` | JWT | — | 교인의 수신 거부 상태 설정 |
 | POST | `/sendInviteEmail` | JWT | People.Edit | 이 교회의 사람에게 초대 이메일 보내기(`email`, `personName`, `contextName`). 버튼은 계정이 없는 사람에게는 **Sign Up**, 기존 사용자에게는 **Log In**으로 표시됨. 한 번도 로그인하지 않은 사용자에게는 대신 7일 뒤 만료되는 **Set Your Password** 링크가 제공됨. 고정 템플릿이므로 교회의 일일 이메일 한도에는 포함되지 않음. 대신 별도의 한도가 있음: 한 주소에 하루 5건, 교회 전체에 하루 300건(초과하면 `429`) |
@@ -304,7 +304,7 @@ Authorization: Bearer <token>
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
 | GET | `/?entityType=&includeArchived=` | JWT | Object view | 교회의 필드를 객체 유형 하나에 대해, 또는 호출자가 볼 수 있는 모든 유형에 대해 반환. `includeArchived=true`가 아니면 보관된 필드는 제외. 알 수 없는 `entityType`이면 400 |
-| POST | `/` | JWT | Object edit | 필드 하나 또는 필드 배열을 생성하거나 업데이트. `id`가 없는 항목은 `entityType`과 키로 기존 필드와 맞춤. 팩이 소유한 필드와 필드의 `config.permissions`는 Settings.Edit가 필요 |
+| POST | `/` | JWT | Object edit | 필드 하나 또는 필드 배열을 생성하거나 업데이트. `id`가 없는 항목은 `entityType`과 키로 기존 필드와 맞춤. 팩이 소유한 필드와 필드의 `config.permissions` 또는 `config.memberApp`은 Settings.Edit가 필요 |
 | DELETE | `/:id?purge=` | JWT | Object edit | 필드를 보관(값은 유지). `purge=true`(Settings.Edit 필요)는 필드와 모든 값을 삭제 |
 
 ## 사용자 지정 필드 값 {#custom-field-values}
@@ -313,6 +313,8 @@ Authorization: Bearer <token>
 
 | 메서드 | 경로 | 인증 | 권한 | 설명 |
 |--------|------|------|------|------|
+| GET | `/self` | JWT | — | `memberApp`으로 표시된 사람 필드에 대해 로그인한 사람 본인의 값: `{ fields, values }`. 각 필드에는 `key`, `label`, `type`, `mode`(`view` 또는 `edit`)와 입력 설정이 있으며, `values`는 필드 키를 저장된 텍스트에 연결합니다. 로그인에 연결된 사람이 없으면 401 |
+| POST | `/self` | JWT | People.EditSelf | 로그인한 사람 본인의 값을 설정. 본문: `[{ fieldKey, value }]`, `edit`로 표시된 필드에만 해당. 무언가를 쓰기 전에 모든 항목을 확인합니다(첫 번째 문제에서 400). 교회에 디렉터리 승인 그룹이 있으면 403. 대신 `custom.<key>` 행을 가진 `directoryUpdate` 작업을 보내세요. `GET /self`와 같은 형태로 반환 |
 | GET | `/:entityType/:entityId` | JWT | Object view | 레코드 하나에 대해 호출자가 볼 수 있는 모든 값 |
 | POST | `/query` | JWT | Object view | 여러 레코드의 값을 한 번에 조회. 본문: `{ entityType, entityIds, fieldKeys? }` |
 | POST | `/` | JWT | Object edit | 값 설정 또는 지우기(항목 하나 또는 배열). 무엇이든 저장하기 전에 모든 항목을 객체와 필드의 편집 권한에 대해 확인 |
@@ -486,6 +488,7 @@ Authorization: Bearer <token>
 |--------|------|------|------|------|
 | GET | `/userid/:userId` | JWT | — | 사용자 ID로 사용자-교회 기록 가져오기 |
 | GET | `/personid/:personId` | JWT | — | 교인과 연결된 사용자의 이메일 가져오기 |
+| GET | `/logins` | JWT | People.View | 교회 내 사람에게 연결된 모든 로그인을 가장 오래된 계정부터: `[{ personId, email, registrationDate }]` |
 | GET | `/user/:userId` | JWT | Server.Admin | 사용자의 모든 교회 불러오기 |
 | POST | `/` | JWT | — | 사용자-교회 연결 생성 |
 | PATCH | `/:userId` | JWT | — | 마지막 접근 시각을 업데이트하고 접근을 기록 |
@@ -587,6 +590,7 @@ Authorization: Bearer <token>
 |--------|------|------|------|------|
 | GET | `/` | JWT | Server.Admin | 구성 체크리스트: `{ environment, groups }`. 각 그룹은 `{ key, label, configured, detail }` 형태의 항목을 나열함. 각 설정이 있는지(비밀 값, 메일, 저장소, 제3자 키, 모듈 URL, 데이터베이스 연결)를 알려 주며, 비밀 값은 절대 반환하지 않음. `detail`에는 환경, 메일 시스템, 파일 저장소 같은 비밀이 아닌 이름만 담김 |
 | GET | `/jobs` | JWT | Server.Admin | 예약 작업 상태: `{ latest, recentFailures }`. 각 작업의 가장 최근 실행과, 가장 최근 실패한 실행 25건을 반환 |
+| GET | `/today` | JWT | Server.Admin | 지금 사람의 확인이 필요한 문제: `{ jobs: { problems, recorded, githubUnknown } }`. `problems`는 중단되었거나 계속 실패하는 예약 작업을 `{ job, runsOn, lastSuccess? }`로 나열합니다(`runsOn`은 `AWS` 또는 `GitHub`). `recorded`는 아직 실행된 작업이 없으면 `false`이며, `githubUnknown`은 GitHub에 물어볼 수 없었을 때 `true`입니다 |
 | GET | `/migrations` | JWT | Server.Admin | 기존 클라이언트를 위해 유지됩니다. `{ environment, storage: "sqlite", modules: [] }`를 반환합니다. Api가 자체 데이터베이스 파일을 업그레이드하므로 나열하거나 실행할 것이 없습니다 |
 
 ## 관련 문서

@@ -25,7 +25,7 @@ A página do seu perfil no portal de membros permite atualizar suas informaçõe
 
 ## Abrindo seu perfil {#opening-your-profile}
 
-Toque na sua foto de perfil na barra superior, ou toque em **Editar perfil** no topo da página **Mais** ou na sua [página Eu](./me-page.md), para abrir **Seu perfil** em `/mobile/profileEdit`. A página é uma única folha de seções -- **Foto e nome**, **Contato**, **Família**, **Conta** e **Privacidade** -- cada uma mostrando suas informações atuais com um link **Editar** (ou **Adicionar membro da família** / **Alterar**) que abre um painel onde você faz as alterações.
+Toque na sua foto de perfil na barra superior, ou toque em **Editar perfil** no topo da página **Mais** ou na sua [página Eu](./me-page.md), para abrir **Seu perfil** em `/mobile/profileEdit`. A página é uma única folha de seções -- **Foto e nome**, **Contato**, **Informações adicionais** (somente quando a sua igreja a usa), **Família**, **Conta** e **Privacidade** -- cada uma mostrando suas informações atuais com um link **Editar** (ou **Adicionar membro da família** / **Alterar**) que abre um painel onde você faz as alterações.
 
 ## Foto e nome e Contato {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Faça as alterações no painel e toque em **Salvar alterações**. As fotos pod
 Se sua igreja exigir aprovação para alterações no diretório, a página diz "As alterações no seu perfil vão para a equipe da igreja para aprovação." e o botão mostra **Enviar para aprovação** -- suas edições são enviadas como uma solicitação em vez de serem aplicadas imediatamente. Consulte [Aprovando alterações de perfil](/docs/b1-admin/profile/approving-profile-changes) para saber como sua igreja analisa essas alterações.
 :::
 
+## Informações adicionais {#additional-info}
+
+Sua igreja pode mostrar alguns dos próprios campos no seu perfil, como tamanho de camiseta ou um contato de emergência. Eles aparecem na seção **Informações adicionais** com as suas respostas atuais. Se a sua igreja não tiver aberto nenhum campo para os membros, a seção não aparece.
+
+Se a seção tiver um link **Editar**, toque nele para alterar os campos que a sua igreja permite atualizar e depois toque em **Salvar alterações** (ou **Enviar para aprovação**). Campos que você só pode ver não estão no painel. Se uma resposta não couber no campo, uma observação aparece abaixo dele e você não pode salvar até corrigi-la; um link precisa começar com `https://`.
+
 ## Família {#household}
 
 A seção Família mostra as outras pessoas vinculadas à sua família, cada uma com o papel familiar (Responsável, Cônjuge, Filho(a) etc.). Toque em um membro da família para ver os detalhes dele, ou toque em **Editar** ao lado de um filho para atualizar o perfil dele (veja [Editando o perfil de um filho](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ Para adicionar um familiar que ainda não está no sistema:
 1. Toque em **Adicionar membro da família**.
 2. Informe o **Nome**. O **Sobrenome** já vem preenchido com o seu; altere-o se for diferente.
 3. Opcionalmente, informe o **Título**, o **E-mail** e o **Celular**, e toque em **Adicionar foto** para dar uma imagem a ele.
-4. Escolha o **Papel na família**: **Responsável**, **Cônjuge**, **Filho(a)** ou **Outro** (o padrão).
+4. Escolha o **Papel na família**: **Responsável**, **Cônjuge**, **Filho(a)** ou **Outro** (o padrão). Se você mesmo não for o Responsável ou o Cônjuge, alguém que você adicionar como **Responsável** ou **Cônjuge** é salvo como **Outro**; a equipe da igreja pode alterar o papel.
 5. Toque em **Adicionar**. A pessoa aparece em **Membros da família pendentes** com o papel escolhido; toque em **Remover** para tirá-la da lista. Repita para quem mais precisar.
 6. Toque em **Salvar alterações** (ou **Enviar para aprovação**).
 
@@ -74,7 +80,7 @@ Suas alterações vão para a equipe da igreja como uma solicitação, e o regis
 A seção Conta gerencia seu login, e não o seu perfil na igreja. Toque em **Editar** para abri-la:
 
 - **Nome de exibição** — o nome e sobrenome mostrados no seu login (separado do nome no seu perfil da igreja). O botão **Salvar** dele aparece assim que você o altera.
-- **Alterar e-mail** — atualize o endereço de e-mail que você usa para entrar.
+- **Alterar e-mail** — atualize o endereço de e-mail que você usa para entrar. Quando você tocar em **Salvar**, o B1 envia um código de 6 dígitos para o novo endereço. Digite-o em **Código do e-mail** e toque em **Salvar** novamente para concluir. Até lá, você continua entrando com o seu endereço antigo. O código vale por 15 minutos; para receber outro, toque em **Enviar um novo código** e depois em **Salvar**.
 - **Alterar senha** — informe sua senha atual e depois a nova senha duas vezes. A nova senha deve ter pelo menos 8 caracteres.
 
 Cada parte tem seu próprio botão **Salvar**.

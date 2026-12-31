@@ -106,7 +106,8 @@ Authorization: Bearer <token>
 | `groupAttendanceDownload` | Group Attendance Download | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Headcount Trend | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Lapsed Givers | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Usage Trends | Server.Admin | — |
+| `scorecard` | Scorecard | Server.Admin | — |
+| `usageTrends` | Usage Trends (अब B1 Admin द्वारा उपयोग नहीं होता) | Server.Admin | — |
 
 ## प्लेटफ़ॉर्म एंडपॉइंट
 

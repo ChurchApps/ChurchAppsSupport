@@ -33,6 +33,16 @@ The Profile page shows your name and email address on the left, with an **Edit**
 
 To update your information, edit the fields and click the **Save Changes** button. A **Changes saved.** message confirms the update. Click **Cancel** (or the **Back to** link with your name) to return to your profile without saving. Click the eye icon in a password field to show or hide what you typed.
 
+## Changing Your Email {#changing-your-email}
+
+B1 checks that you own a new email address before you can sign in with it.
+
+1. On the Profile page, click **Edit**.
+2. Type the new address in **Email** and click **Save Changes**. B1 emails a 6-digit code to the new address, and an **Email code** field appears.
+3. Enter the code and click **Save Changes** again.
+
+Your old address keeps working until you enter the code. The code works for 15 minutes. If it runs out, reload the page and start again.
+
 ## Changing Your Password
 
 1. On the Profile page, click **Edit**.

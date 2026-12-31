@@ -109,8 +109,9 @@ Awtomatikong nakikita ng mga naitalagang volunteer ang kanilang mga plan at maka
 1. Makikita ng mga volunteer ang kanilang mga plan sa [B1.church at sa B1 App](../../b1-church/plans/viewing-plans.md)
 2. Puwede nilang tanggapin o tanggihan nang direkta ang mga assignment mula sa kanilang telepono o computer
 3. Puwede rin nilang magtakda ng blockout date para sa mga linggong hindi sila available at ng [scheduling preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences), at mag-subscribe sa kanilang tinanggap na oras ng serbisyo sa sarili nilang calendar app. Para sa mga volunteer na hindi gumagamit ng app, maaari mong ilagay ang block-out date sa pahina ng team (tingnan ang [Block-Out Dates](../serving/plans.md#block-out-dates))
-4. Puwedeng i-print ang mga plan para sa mga rehearsal o i-post sa likod ng entablado, na may chord chart page para sa bawat kanta kung markahan mo ang **Include chord charts**
-5. Puwedeng magbrowse at mag-sign up ang mga volunteer para sa mga bukas na posisyon sa pamamagitan ng [volunteer signup page](../../b1-church/serving/volunteer-signup.md)
+4. Maaaring sumagot ang mga magulang sa mga kahilingan at magtakda ng blockout date para sa batang naglilingkod (tingnan ang [Kapag Volunteer ang Bata](../serving/plans.md#child-volunteers))
+5. Puwedeng i-print ang mga plan para sa mga rehearsal o i-post sa likod ng entablado, na may chord chart page para sa bawat kanta kung markahan mo ang **Include chord charts**
+6. Puwedeng magbrowse at mag-sign up ang mga volunteer para sa mga bukas na posisyon sa pamamagitan ng [volunteer signup page](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 Nagpapadala ang mga push notification sa B1 App ng alerto sa mga volunteer kapag nakatanggap sila ng bagong assignment o nagbago ang mga plan.

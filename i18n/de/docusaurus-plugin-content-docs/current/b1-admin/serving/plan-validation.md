@@ -34,7 +34,7 @@ Benötigt eine Position mehr Personen, als aktuell zugewiesen sind, listet der P
 Ist ein Freiwilliger zwei Positionen im selben Plan zugewiesen, die sich zeitlich überschneiden, markiert der Prüfbereich den Konflikt – zum Beispiel *„Jane Smith: Zeitkonflikt zwischen Anbetungsleitung und Kinder-Check-in beim Sonntagsgottesdienst.“* So fallen Doppelbuchungen auf, bevor sie zu einem Problem am Sonntagmorgen werden.
 
 ### Sperrtermine {#blockout-dates}
-Freiwillige können in der B1-App Termine festlegen, an denen sie nicht verfügbar sind. Ist jemand einem Plan zugewiesen, der in einen seiner Sperrtermine fällt, zeigt der Prüfbereich den Konflikt automatisch an, damit Sie einen Ersatz finden können.
+Freiwillige können in der B1-App Termine festlegen, an denen sie nicht verfügbar sind. Ist jemand einem Plan zugewiesen, der in einen seiner Sperrtermine fällt, zeigt der Prüfbereich den Konflikt automatisch an, damit Sie einen Ersatz finden können. Eltern können diese Termine für ein Kind festlegen, das dient (siehe [Wenn ein Freiwilliger ein Kind ist](./plans.md#child-volunteers)).
 
 Dieselben Freiwilligen zeigen außerdem ein rotes Abzeichen **Nicht verfügbar** neben ihrem Namen in der Positionsliste, im Dialog **Position zuweisen** und im Raster der [Planübersicht](./plans-overview.md). Mitarbeitende können für Freiwillige, die die App nicht nutzen, Sperrtermine auf der Karte **Sperrtermine** des Teams hinzufügen (siehe [Sperrtermine](./plans.md#block-out-dates)).
 

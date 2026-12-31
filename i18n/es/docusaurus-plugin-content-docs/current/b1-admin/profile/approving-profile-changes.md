@@ -53,6 +53,7 @@ Una solicitud puede incluir el nombre, la foto, la fecha de nacimiento, la fecha
 - **New photo** muestra la imagen subida. Al aplicarla, reemplaza la foto de la persona.
 - **Remove photo** aparece cuando el miembro tocó **Remove photo** en la app. Al aplicarla, se quita su foto, así que su registro muestra la imagen predeterminada.
 - **Anniversary** muestra la nueva fecha de aniversario. Al aplicarla, se guarda la fecha en el registro de la persona.
+- **Los campos personalizados de su iglesia** aparecen con sus propios nombres cuando la iglesia [permite que los miembros los cambien](../settings/custom-fields.md#showing-a-field-to-members). Una lista de opciones se separa con comas, y un campo de sí o no muestra *Yes* o *No*. Para aplicar estos cambios, necesita permiso para editar personas. Si no se puede guardar un campo personalizado, un mensaje indica por qué, no se aplica nada de la solicitud y la tarea queda abierta.
 
 La tarea se cierra automáticamente una vez aplicados los cambios.
 

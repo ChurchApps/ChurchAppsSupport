@@ -157,6 +157,8 @@ B1Admin은 이 값을 `B1Admin/src/attendance/checkinDetails.ts`(`checkinDetailC
 
 체크아웃(`B1Checkin/app/checkout.tsx`)에서 키오스크는 가구의 픽업 목록을 불러옵니다. `trusted` 항목은 가구 성인 사진 격자와 함께 누를 수 있는 픽업 카드로 표시됩니다. 직접 입력한 "Other" 이름은 `notAuthorized` 항목과 퍼지 매칭됩니다(레벤슈타인 거리, `src/helpers/PickupMatchHelper.ts`). 일치하면 경고 시트와 직원용 **Override**(우회) 버튼으로 체크아웃이 차단됩니다. 우회 기록은 방문 자체에 남습니다. 일반 `POST /attendance/visits/checkout`을 통해 `checkedOutBy`를 `"OVERRIDE: {name}"`으로 보내며, 서버는 그 값을 210자로 자르고 ` [station <apiKeyId>]`(스테이션 키 주체) 또는 ` [staff <userId>]`를 덧붙이므로, 별도의 감사 테이블이 아니라 출석 기록과 `attendance.checkout` 웹훅에 남습니다. 공용 스테이션은 자원봉사자가 아니라 스테이션을 기록합니다.
 
+서버는 키오스크의 사본이 오래되었을 수 있으므로 목록을 다시 확인합니다. `checkedOutBy`가 `OVERRIDE: `로 시작하지 않는 한, `VisitController`는 체크아웃되는 모든 가구의 픽업 불가 인원(`MembershipModuleGateway.loadNotAuthorizedPickups`)을 불러와 같은 매칭을 실행합니다(`Api/src/modules/attendance/helpers/PickupMatchHelper.ts`, 이는 키오스크의 사본과 같은 상태를 유지해야 함). 일치하면 `409`와 `notAuthorized: true`를 반환하고 아무도 체크아웃하지 않으며, 그러면 키오스크(`src/hooks/usePickupReview.ts`)는 **Override**와 함께 일반 경고를 표시합니다.
+
 ### 부모 호출과 긴급 방송 {#page-a-parent-and-emergency-broadcast}
 
 `CheckinController`(`Api/src/modules/attendance/controllers/CheckinController.ts`, `/attendance/checkin`)는 두 개의 SMS 엔드포인트를 노출합니다.

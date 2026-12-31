@@ -109,8 +109,9 @@ Os voluntários atribuídos veem automaticamente os seus planos e podem responde
 1. Os voluntários veem seus planos no [B1.church e no B1 App](../../b1-church/plans/viewing-plans.md)
 2. Eles podem aceitar ou recusar atribuições diretamente pelo celular ou pelo computador
 3. Podem definir datas de indisponibilidade para as semanas em que não estarão disponíveis e [preferências de escala](../../b1-church/plans/viewing-plans.md#scheduling-preferences), além de assinar os horários de culto aceitos no aplicativo de calendário deles. Para voluntários que não usam o aplicativo, você pode informar as datas de indisponibilidade na página da equipe (veja [Datas de indisponibilidade](../serving/plans.md#block-out-dates))
-4. Os planos podem ser impressos para ensaios ou afixados nos bastidores, com uma página de cifra para cada música se você marcar **Incluir cifras**
-5. Os voluntários podem navegar e se inscrever em posições abertas pela [página de inscrição de voluntários](../../b1-church/serving/volunteer-signup.md)
+4. Os pais podem responder às solicitações de serviço e definir datas de indisponibilidade de um filho que serve como voluntário (veja [Quando um voluntário é uma criança](../serving/plans.md#child-volunteers))
+5. Os planos podem ser impressos para ensaios ou afixados nos bastidores, com uma página de cifra para cada música se você marcar **Incluir cifras**
+6. Os voluntários podem navegar e se inscrever em posições abertas pela [página de inscrição de voluntários](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 As notificações push no B1 App avisam os voluntários quando recebem novas atribuições ou quando os planos são alterados.

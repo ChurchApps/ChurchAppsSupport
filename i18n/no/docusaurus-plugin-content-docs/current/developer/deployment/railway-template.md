@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+`SUPPORT_EMAIL` er adressen serveren din sender fra. Den mottar også varsler, for eksempel den nattlige listen over netbetalinger som aldri ble registrert som gaver, så bruk en postkasse som noen leser.
+
 Tre leverandører er verdt å vite om:
 
 #### Resend — enkleste gratisalternativ (100 e-poster/dag)

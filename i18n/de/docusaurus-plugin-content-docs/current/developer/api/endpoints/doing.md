@@ -160,6 +160,15 @@ Basispfad: `/doing/times`
 | POST | `/` | JWT | Plan edit | Zeiten erstellen oder aktualisieren |
 | DELETE | `/:id` | JWT | Plan edit | Eine Zeit löschen |
 
+## Für ein Kind handeln {#acting-for-a-child}
+
+Ein Haushaltsvorstand oder Ehepartner eines Haushalts kann mit den Dienstdatensätzen der Kinder des Haushalts arbeiten, während er selbst angemeldet ist. Ein Kind ist jemand mit der Rolle Child, von dem nicht bekannt ist, dass er 18 oder älter ist; ein Haushaltsvorstand oder Ehepartner, von dem bekannt ist, dass er unter 18 ist, erfüllt diese Bedingung nicht. Die Regel ist `HouseholdRole` in `Api/src/shared/helpers/`, angewendet über `HouseholdAccess`.
+
+- **Listen**: Fügen Sie `?personId=` mit der ID des Kindes zu `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (nur Aufgaben, die dem Kind zugewiesen sind) oder `/doing/tasks/cards/my` hinzu. `401`, wenn der Aufrufer nicht für diese Person handeln darf.
+- **Änderungen**: Annehmen oder Ablehnen einer Zuweisung, Speichern oder Löschen von Sperrterminen und Planungseinstellungen (senden Sie die `personId` des Kindes) sowie `POST /doing/tasks/:id/complete` für eine Karte, die dem Kind zugewiesen ist.
+
+Verbundene Apps und API-Schlüssel handeln nur für ihren Besitzer, daher werden sie für ein Kind abgelehnt.
+
 ## Zuweisungen
 
 Basispfad: `/doing/assignments`
@@ -177,8 +186,8 @@ Basispfad: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Zuweisungen mehrerer Pläne anhand kommagetrennter Plan-IDs abrufen |
 | GET | `/plan/:planId` | JWT | — | Alle Zuweisungen eines Plans abrufen |
 | POST | `/` | JWT | Plan edit | Zuweisungen erstellen oder aktualisieren (setzt den Status standardmäßig auf „Unconfirmed“) |
-| POST | `/accept/:id` | JWT | — | Eine Zuweisung annehmen (muss die zugewiesene Person sein) |
-| POST | `/decline/:id` | JWT | — | Eine Zuweisung ablehnen (muss die zugewiesene Person sein) |
+| POST | `/accept/:id` | JWT | — | Eine Zuweisung annehmen (muss die zugewiesene Person oder [deren Elternteil](#acting-for-a-child) sein) |
+| POST | `/decline/:id` | JWT | — | Eine Zuweisung ablehnen (muss die zugewiesene Person oder [deren Elternteil](#acting-for-a-child) sein) |
 | POST | `/my/calendar/reset` | JWT | — | Ein neues Kalendertoken für den aktuellen Benutzer ausgeben; alle zuvor ausgegebenen Links funktionieren danach nicht mehr. Gibt `{ churchId, personId, token }` zurück |
 | POST | `/public/respond?token=` | Public | — | Die im Token enthaltene Antwort anwenden: setzt die Zuweisung auf Accepted oder Declined, benachrichtigt die Leitung des Dienstbereichs und speichert bei einer Ablehnung das optionale Formularfeld `reason` (bis zu 255 Zeichen). Ist bei dem Plan `autoReplaceOnDecline` gesetzt, wird die Position außerdem mit einem Ersatz besetzt. Gibt eine HTML-Seite zurück; gleiche Token-Regeln und Fehler wie bei GET |
 | POST | `/signup` | JWT | — | Selbstanmeldung für eine Position. Body: `{ positionId }`. Die Position muss Selbstanmeldung erlauben und freie Plätze haben; es wird eine Zuweisung mit Status Accepted erstellt. Wird mit „Signup deadline has passed“ abgelehnt, sobald die Anmeldefrist des Plans abgelaufen ist (zurückgerechnet ab der ersten Gottesdienstzeit, wie oben beschrieben) |
@@ -212,8 +221,8 @@ Basispfad: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Mehrere Sperrtermine anhand kommagetrennter IDs abrufen |
 | GET | `/my` | JWT | — | Sperrtermine des aktuellen Benutzers abrufen |
 | GET | `/upcoming` | JWT | — | Alle bevorstehenden Sperrtermine der Gemeinde abrufen |
-| POST | `/` | JWT | Plans.Edit or own record | Sperrtermine erstellen oder aktualisieren (setzt `personId` standardmäßig auf den aktuellen Benutzer, wenn nichts angegeben ist) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Einen Sperrtermin löschen |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Sperrtermine erstellen oder aktualisieren (setzt `personId` standardmäßig auf den aktuellen Benutzer, wenn nichts angegeben ist) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Einen Sperrtermin löschen |
 
 ## Planungseinstellungen
 
@@ -226,7 +235,7 @@ Ein Datensatz je Person, den die automatische Besetzung eines Plans liest: `maxP
 | GET | `/my` | JWT | — | Die Planungseinstellung des aktuellen Benutzers abrufen |
 | GET | `/people?ids=` | JWT | — | Die Einstellungen mehrerer Personen anhand kommagetrennter Personen-IDs abrufen (`[]` ohne `ids`) |
 | GET | `/:id` | JWT | — | Eine Planungseinstellung anhand der ID abrufen |
-| POST | `/` | JWT | Plans.Edit or own record | Planungseinstellungen erstellen oder aktualisieren (als Stapel). `personId` ist standardmäßig der aktuelle Benutzer. Eine Person hat einen Datensatz, daher aktualisiert das Speichern den vorhandenen |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Planungseinstellungen erstellen oder aktualisieren (als Stapel). `personId` ist standardmäßig der aktuelle Benutzer. Eine Person hat einen Datensatz, daher aktualisiert das Speichern den vorhandenen |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Eine Planungseinstellung löschen |
 
 ## Aufgaben {#tasks}
@@ -260,7 +269,7 @@ Eine Aufgabe mit einer `workflowId` ist eine Workflow-Karte (siehe [Workflows](#
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Eine Karte zu einem anderen Schritt ihres Workflows verschieben. Body: `{ stepId }` (400, wenn der Schritt nicht zum Workflow der Karte gehört). Dies ist eine manuelle Verschiebung: Die Schritt-Aktionen und `onEnter`-Routen des Schritts werden nicht ausgeführt, aber sein Fälligkeitsdatum und, bei einer nicht zugewiesenen Karte, sein Standard-Zuständiger gelten weiterhin |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Eine Karte manuell zum nächsten Schritt in der Reihenfolge `sort` verschieben. Die Karte wird unverändert zurückgegeben, wenn kein nächster Schritt existiert |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Eine Karte manuell zum vorherigen Schritt verschieben. Die Karte wird unverändert zurückgegeben, wenn kein vorheriger Schritt existiert |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Den aktuellen Schritt einer Karte abschließen. Body: `{ routeId? }`. Mit der ID einer Route des aktuellen Schritts der Karte folgt die Karte ihr: zum `targetStepId` der Route (wobei die Schritt-Aktionen und `onEnter`-Routen dieses Schritts ausgeführt werden) oder, bei einem `targetWorkflowId`, wird die Karte geschlossen und eine neue Karte für denselben Betreff startet im genannten Workflow. Ohne Route oder mit einer Route ohne Ziel wird die Karte geschlossen. Eine Karte für eine Bestätigung von Dienstzuweisungen wird so nicht geschlossen: Sie bleibt offen, zurückgestellt bis zur Antwortfrist, bis der Ehrenamtliche antwortet |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Den aktuellen Schritt einer Karte abschließen. Body: `{ routeId? }`. Mit der ID einer Route des aktuellen Schritts der Karte folgt die Karte ihr: zum `targetStepId` der Route (wobei die Schritt-Aktionen und `onEnter`-Routen dieses Schritts ausgeführt werden) oder, bei einem `targetWorkflowId`, wird die Karte geschlossen und eine neue Karte für denselben Betreff startet im genannten Workflow. Ohne Route oder mit einer Route ohne Ziel wird die Karte geschlossen. Eine Karte für eine Bestätigung von Dienstzuweisungen wird so nicht geschlossen: Sie bleibt offen, zurückgestellt bis zur Antwortfrist, bis der Ehrenamtliche antwortet |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Eine Karte schließen, ohne Routen oder Aktionen auszuführen, und `Removed` in ihrem Verlauf vermerken. Verwenden Sie dies, um eine Karte von einem Board zu nehmen; `DELETE /:id` lehnt Workflow-Karten ab |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Eine Karte neu zuweisen. Body: `{ assignedToType, assignedToId, assignedToLabel }`. Die Änderung wird im Verlauf der Karte vermerkt, und eine neu zugewiesene Person wird benachrichtigt, sofern sie die Karte nicht sich selbst zugewiesen hat |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Die Zuweisung einer Karte anheften oder lösen. Body: `{ pinned }` (Standard true). Solange sie angeheftet ist, wird der Standard-Zuständige eines Schritts nicht angewendet, wenn die Karte ihn erreicht |

@@ -61,6 +61,20 @@ Am Computer kannst du außerdem **Strg+B** (oder **Cmd+B** auf dem Mac) für Fet
 
 Die Symbolleiste fügt deinem Text einfaches Markdown hinzu: `**bold**`, `_italic_`, ein `- ` am Zeilenanfang für eine Aufzählungsliste und `1. ` für eine nummerierte Liste. Du kannst diese auch selbst eintippen. Alle im Chat sehen die formatierte Nachricht, Weblinks bleiben anklickbar (sie öffnen sich in einem neuen Tab), ein Link auf ein Bild (.jpg, .png, .gif und ähnliche) zeigt das Bild unter der Nachricht, und Zeilenumbrüche bleiben erhalten. Dieselbe Formatierung funktioniert bei Ankündigungen, [Leiternotizen](./group-details.md#leader-notes) und privaten Nachrichten.
 
+## Eine Datei anhängen {#attaching-a-file}
+
+Wenn deine Gemeinde ihr eigenes Google Drive, Dropbox oder OneDrive verbunden hat, erscheint links neben dem Nachrichtenfeld eine Büroklammer (**Datei anhängen**). Damit kannst du ein Foto oder ein Dokument teilen:
+
+1. Wenn du mit der Datei etwas mitteilen möchtest, tippe es zuerst in das Nachrichtenfeld.
+2. Tippe auf die Büroklammer und wähle eine **PDF**-, **JPG**- oder **PNG**-Datei mit höchstens 10 MB.
+3. Die Datei wird hochgeladen und sofort zusammen mit dem eingegebenen Text gesendet.
+
+Ein Bild wird im Gespräch angezeigt; tippe darauf, um es in voller Größe zu öffnen. Eine PDF-Datei wird mit ihrem Dateinamen angezeigt; tippe darauf, um sie zu öffnen. Um mehrere Dateien zu senden, sende sie jeweils einzeln.
+
+Anhänge funktionieren im **Chat**, in **Ankündigungen** (für Leitende) und in [privaten Nachrichten](../community/messages.md). [Notizen für Leitende](./group-details.md#leader-notes) bestehen nur aus Text. Dateien werden im eigenen Speicher deiner Gemeinde abgelegt, und nur Personen, die das Gespräch lesen können, können sie von dort öffnen. (Bei Google Drive teilt B1 jede Datei per Link, sodass jeder, dem du diesen Drive-Link gibst, sie öffnen kann.) Wenn du die Nachricht löschst, wird auch die Datei gelöscht. „Anhang nicht verfügbar“ bedeutet, dass die Datei entfernt wurde oder du keinen Zugriff darauf hast.
+
+Wenn du die Büroklammer nicht siehst, hat deine Gemeinde keinen eigenen Speicher verbunden. Ein Administrator kann das in B1 Admin unter [Einstellungen > Dateispeicher](/docs/b1-admin/settings/church-settings#file-storage) tun.
+
 ## Deine Nachrichten bearbeiten oder löschen {#editing-or-deleting-your-messages}
 
 Du kannst jede Nachricht bearbeiten oder löschen, die du verfasst hast:

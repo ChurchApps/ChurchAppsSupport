@@ -106,7 +106,8 @@ Authorization: Bearer <token>
 | `groupAttendanceDownload` | 小组出席下载 | Attendance.View | `campusId`、`serviceId`、`startDate`、`endDate`、`groupIds`、`peopleIds` |
 | `headcountTrend` | 人数趋势 | Attendance.View | `campusId`、`serviceId`、`serviceTimeId`、`groupId` |
 | `lapsedGivers` | 流失奉献者 | Donations.View | `prevStart`、`prevEnd`、`currStart`、`currEnd` |
-| `usageTrends` | 使用趋势 | Server.Admin | — |
+| `scorecard` | 记分卡 | Server.Admin | — |
+| `usageTrends` | 使用趋势（B1 Admin 已不再使用） | Server.Admin | — |
 
 ## 平台端点
 

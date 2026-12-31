@@ -182,7 +182,7 @@ Idagdag ang registration link sa pahinang "Plan Your Visit" o "I'm New" ng websi
 
 Unang hinahanap ng B1 ang mga taong nasa **People** na. Itinutugma ang miyembro ng pamilya sa umiiral nang tao kapag eksaktong isang tao lamang ang may parehong first name at parehong email o phone number. Ang batang inilagay nang walang email o phone ay itinutugma sa pamamagitan ng first name sa loob ng household na naitugma. Ginagamit muli ang mga naitugmang tao nang buo ang kanilang detalye -- hindi binabago ng sign-up ang kanilang mga detalye, photo, o membership status -- at anumang bagong tao ay sumasali sa naitugmang household.
 
-Kapag walang natugma, lumilikha ang sign-up ng bagong household na pinangalanan ayon sa last name ng primary contact, na may person record para sa bawat miyembro ng pamilya. Lahat ng bago ay idinadagdag sa **People** na may membership status na **Visitor**, kasama ang primary contact bilang head ng household.
+Kapag walang natugma, lumilikha ang sign-up ng bagong household na pinangalanan ayon sa last name ng primary contact, na may person record para sa bawat miyembro ng pamilya. Lahat ng bago ay idinadagdag sa **People** na may membership status na **Visitor**, kasama ang primary contact bilang head ng household. Dahil maaaring buksan ng sinuman ang sign-up page, hindi ito makapagdadagdag ng **Spouse** sa pamilyang mayroon ka na: ise-save ang taong iyon bilang **Other**, at maaaring [baguhin ang role](../people/adding-people.md#managing-households) ng staff.
 
 Ang mga naitugma at bagong tao ay idinadagdag sa grupong pinili mo (kung wala pa sila roon) at naitatala ang kanilang attendance kapag naka-on iyon. Sine-save ang comments bilang note sa primary contact.
 
