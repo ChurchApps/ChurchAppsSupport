@@ -145,6 +145,8 @@ With **Create a person record from submissions** checked, you can also email eac
 
 Add the `{answers}` token to the body to include a copy of what the person submitted: a table with each question and their answer. Yes/No questions read **Yes** or **No**, multiple choice and checkbox answers show the choice text people saw, and headings and questions left blank are skipped. `{answers}` only works in the body; in the subject it is left out.
 
+Replies to the follow-up email go to your church's [Support Contact](../settings/church-settings.md#general-support-contact) when it is an email address.
+
 :::info
 Follow-up emails only go out after your church has been approved to send group email, and they count toward your church's daily email limit. See [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church).
 :::

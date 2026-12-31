@@ -114,6 +114,8 @@ Choose **Send Email**, pick one of your email templates, and optionally type a c
 
 When the email goes out, the card's history records **Email sent**. If it can't be sent -- for example, because your church's email isn't approved yet or the daily limit has been reached -- no "Email sent" entry is added.
 
+The email shows your church's name and logo. Replies go to your church's [Support Contact](../settings/church-settings.md#general-support-contact) when it is an email address.
+
 :::info
 Workflow emails only go out after your church has been approved to send group email, and they count toward your church's daily email limit. See [Turning On Group Email for Your Church](../groups/group-members.md#turning-on-group-email-for-your-church). The **Send Email** action warns you in the step editor when these emails won't send: *"Your church's email hasn't been approved yet..."* if approval is still pending, or *"Your church's email is paused..."* if recent messages bounced or were reported as spam.
 :::
@@ -369,7 +371,7 @@ A special kind of workflow can follow up on [serving requests](./plans.md#assign
 3. Edit the waits, messages, and steps to fit your church.
 4. Open a [plan's settings](./plans.md#plan-settings) and choose this workflow under **Confirmation workflow**.
 
-These workflows use a **Send serving request** action instead of **Send Email** and **Send Text**. Choose **Email** or **Text message** and, optionally, write a **Request message**. The request always includes the role, plan, service date, and a link to respond; you can use `{{planName}}`, `{{positionName}}`, and `{{serviceDate}}` in your message. Leave the message empty to use the default request. Volunteers' notification preferences, text opt-in, your texting provider, and your church's email approval all apply, and any skipped or blocked attempt is recorded on the card. **Send Email**, **Send Text**, and **Add to Workflow** aren't available on these boards.
+These workflows use a **Send serving request** action instead of **Send Email** and **Send Text**. Choose **Email** or **Text message** and, optionally, write a **Request message**. The request always includes the role, plan, service date, and a link to respond; you can use `{{planName}}`, `{{positionName}}`, and `{{serviceDate}}` in your message. Leave the message empty to use the default request. Volunteers' notification preferences, text opt-in, your texting provider, and your church's email approval all apply, and any skipped or blocked attempt is recorded on the card. Replies to the email go to your church's [Support Contact](../settings/church-settings.md#general-support-contact) when it is an email address. **Send Email**, **Send Text**, and **Add to Workflow** aren't available on these boards.
 
 The **Triggers** tab on a confirmation workflow explains how cards are started rather than offering triggers, and these workflows don't appear in the **Add to Workflow** lists for people.
 
