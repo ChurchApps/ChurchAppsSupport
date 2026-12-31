@@ -61,7 +61,7 @@ Each email has the subject "Your Recurring Donation Needs Attention", names the 
 If Stripe gives up after its own retries and cancels the recurring gift, the donor receives one more email, "Your Recurring Donation Was Canceled", explaining that no further charges will be made and inviting them to set the gift up again. A recurring gift you or the donor cancel on purpose sends no email.
 
 :::tip
-A **Recurring gift · Created** [workflow trigger](../serving/workflows.md#triggers) can add a donor to a follow-up board when they set up a new schedule, which is a good place to confirm that a gift cancelled after repeated failures has been replaced.
+A **Recurring gift · Created** [workflow trigger](../serving/workflows.md#triggers) can add a donor to a follow-up board when they set up a new schedule, which is a good place to confirm that a gift cancelled after repeated failures has been replaced. A gift Stripe cancels after repeated failures also starts a **Recurring gift · Stopped** trigger, so someone can check in with the donor.
 :::
 
 ## Failed Gateway Events on the Batches Page {#failed-gateway-events-on-the-batches-page}
