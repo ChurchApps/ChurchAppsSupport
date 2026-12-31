@@ -79,7 +79,7 @@ The code appears below the content of every published post. Your comments servic
 
 ### Showing It in the App
 
-By default the code shows on your website only. To show it in your church's app too, check **Also show in the app** under the code box and click **Save**. It then appears under each post a member opens from **All news** in the app. The post preview that opens from the Home screen does not show it; that preview ends with **View on website**.
+By default the code shows on your website only. To show it in your church's app too, check **Also show in the app** under the code box and click **Save**. It then appears under each post a member opens in the app, from Home or from **All news**.
 
 Code written for a website page does not always fit a phone screen, so open a post in the app after you turn this on.
 
