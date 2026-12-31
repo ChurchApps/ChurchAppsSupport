@@ -48,6 +48,27 @@ Jeder Einsatz zeigt zuerst das **Gottesdienstdatum**, dann den **Plannamen** und
 Deine Gemeinde kann dir **Erinnerungen** vor den Gottesdiensten schicken, für die du eingeteilt bist, per E-Mail und als App-Benachrichtigung. Versendet deine Gemeinde Textnachrichten, kannst du sie ebenfalls per SMS erhalten, wenn du **Textnachrichten** in deinen [Benachrichtigungseinstellungen](../getting-started/notification-preferences.md) einschaltest. Hast du noch nicht geantwortet, kannst du direkt aus der Erinnerungs-E-Mail **Annehmen** oder **Ablehnen** – ohne Anmeldung.
 :::
 
+## Den Dienstplan Ihres Kindes verwalten {#your-childs-schedule}
+
+Wenn ein Kind in Ihrem Haushalt dient, können Sie in Ihrem eigenen Konto für es antworten. Es braucht keine Anmeldung.
+
+Eine Reihe von Schaltflächen oben auf der Seite Pläne zeigt **Me** und den Namen jedes Kindes. Tippen Sie auf ein Kind, um seinen Dienstplan zu sehen. Dann können Sie:
+
+- **Zusagen** oder **Absagen** ihrer Anfragen, einschließlich **Alle zusagen**
+- **Sperrtermine** hinzufügen oder entfernen
+- Ihre **Planungseinstellungen** bearbeiten
+- Ihre kommenden und vergangenen Einsätze einsehen
+
+Tippen Sie auf **Me**, um zu Ihrem eigenen Dienstplan zurückzukehren. **Zum Dienst anmelden** und **Dienstkalender** sind nur in Ihrem eigenen Dienstplan verfügbar.
+
+Wenn Sie einen Plan öffnen, auf dem Ihr Kind steht, erscheinen seine Positionen in einem Abschnitt mit der Überschrift **Für** und dem Namen des Kindes (zum Beispiel **Für Emma**), mit denselben Schaltflächen **Zusagen** und **Absagen**. Wenn Sie antworten, sehen die Leitenden des Dienstbereichs, dass Sie für Ihr Kind geantwortet haben, zum Beispiel „Sarah (für Emma) hat zugesagt“.
+
+Dienstanfragen und Erinnerungen für Ihr Kind kommen ebenfalls zu Ihnen, beginnend mit „Für Emma:“. Ihre eigenen [Benachrichtigungseinstellungen](../getting-started/notification-preferences.md) bestimmen, wie sie Sie erreichen.
+
+:::info
+Die Schaltflächen erscheinen, wenn Ihre Haushaltsrolle **Haushaltsvorstand** oder **Ehepartner** ist und die Rolle des Kindes **Kind** ist. Sie erscheinen nicht für ein Kind, dessen Geburtsdatum zeigt, dass es 18 oder älter ist. Wenn Ihr Kind fehlt, bitten Sie Ihre Gemeinde, Ihre Haushaltsrollen zu prüfen, und melden Sie sich dann ab und wieder an.
+:::
+
 ## Mehrere Anfragen auf einmal annehmen
 
 Wartet mehr als eine Einteilung unter **Braucht deine Antwort**, erscheint oben in diesem Abschnitt ein Link **Alle annehmen**. Tippe darauf, um jede wartende Anfrage in einem Schritt anzunehmen. Vor dem Annehmen prüft B1 jede Anfrage anhand deines Terminkalenders und überspringt alle, die an einem Tag liegen, den du gesperrt hast, nach der Anmeldefrist des Plans liegen oder zur selben Zeit wie etwas stattfinden, das du bereits angenommen hast (einschließlich einer anderen Anfrage, die im selben Schritt angenommen wurde). Übersprungene Anfragen bleiben mit einem Hinweis wie „2 von 3 angenommen. Prüfe die übrigen Anfragen einzeln.“ in der Liste, gefolgt von einer Zeile pro Anfrage mit dem Grund (**Gesperrt**, **Die Anmeldefrist ist abgelaufen.** oder **Überschneidet sich mit einer anderen Einteilung**). Kann B1 deinen Terminkalender nicht prüfen, wird nichts angenommen, und du siehst „Terminkalender kann nicht geprüft werden. Bitte versuche es erneut.“

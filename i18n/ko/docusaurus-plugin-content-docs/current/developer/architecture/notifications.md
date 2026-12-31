@@ -63,6 +63,8 @@ createNotifications(
 
 **승인 그룹 요청.** `POST /doing/tasks?type=directoryUpdate`로 저장되는 새 Open `directoryUpdate` 작업은 `DirectoryUpdateHelper.notifyReviewers`를 호출합니다. 이 함수는 교회의 `directoryApprovalGroupId` 그룹에 속한 모든 구성원에게 작업 생성자를 제외하고 알립니다. 알림은 `emailImmediate`로 발송되며, 고정 문구 "A profile change request is waiting for your review."를 사용합니다(회원이 입력한 작업 제목은 이메일 제목이 되므로 절대 사용하지 않습니다). 알림 링크는 B1Admin의 `/serving/tasks/:id`를 가리킵니다. 저장할 때마다 알림이 한 번 발송되며, 제출한 회원에게 자신에 관한 Open `directoryUpdate` 작업이 이미 있으면 발송되지 않습니다. SSO 로그인으로 만든 사진 작업(`sso.photoSubmitted`)은 알리지 않습니다. 계정 삭제 요청은 `AccountDeletionHelper.notifyReviewers`를 통해 같은 그룹에 알립니다.
 
+**부모에게 사본 보내기.** `includeParents`를 전달한 호출자는 자녀의 세대주와 배우자에게 각자의 사본을 보내며, 제목은 "For Emma: "로 시작합니다. 봉사 요청, 이메일로 보내는 일정, `serving_schedule` 알림(리더 공백 알림 제외)이 이를 사용합니다. `NotificationHelper.parentCopies`가 사본을 만들며, 부모와 이메일을 공유하는 자녀는 앱 내 알림만 받습니다. 각 부모의 본인 설정이 적용됩니다. 알림 문자, **Text Volunteers**, 확인 워크플로 요청은 각자의 코드에서 부모를 추가하며, 공유 전화번호는 문자를 한 통만 받습니다. 누가 부모와 자녀로 간주되는지는 `HouseholdRole`이 결정합니다([자녀를 대신하기](../api/endpoints/doing.md#acting-for-a-child) 참고).
+
 ## 채널 에스컬레이션 사슬 {#channel-escalation-chain}
 
 전달은 레벨에서 시작하며(기본값은 0, 알림이나 명시적 발송의 경우 더 높음), 이전 채널이 성공하지 못했을 때만 다음 채널로 넘어갑니다. 각 레벨은 무언가를 시도하기 전에 `PreferenceGateHelper`로 게이트됩니다.

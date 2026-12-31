@@ -30,13 +30,22 @@ El proceso de importación usa un flujo de dos pasos: primero se muestra una vis
 3. En **Seleccionar rango de fechas**, configure la **Fecha de inicio** y la **Fecha de fin** de las transacciones que desea importar. El rango comienza el 1 de enero de este año y llega hasta hoy.
 4. Haga clic en **Vista previa** para ejecutar una verificación de prueba. **Importar faltantes** permanece deshabilitado hasta que una vista previa encuentre transacciones nuevas, y cambiar cualquiera de las dos fechas borra la vista previa para que primero vea el nuevo rango.
 
+:::info Hasta dónde llega Stripe
+Para Stripe, la lista llega hasta el 1 de febrero de 2026 para donativos únicos. Los donativos recurrentes solo se pueden importar de aproximadamente los últimos 30 días, porque ese es el tiempo que Stripe conserva los registros que B1 necesita para ellos. Un cargo recurrente más antiguo aparece como **Omitida** aunque B1 nunca lo haya registrado, así que revise el registro de la persona y [añada el donativo a mano](recording-donations.md) si falta.
+:::
+
 ## Revisar la vista previa
 
 La vista previa muestra cada transacción con su **ID del evento** (el evento de Stripe, o el ID de transacción de Kingdom Funding), **Tipo**, **Monto**, **Fecha** y un **Estado**:
 
 - **Nueva** -- esta transacción aún no se ha importado y se incluirá si continúa.
 - **Ya importada** -- esta transacción ya existe en B1 Admin y se omitirá. B1 la identifica de tres maneras: el evento o la transacción ya se procesó, el ID de la transacción está en una donación (así se reconocen las donaciones bancarias que se liquidan días después; la columna **Notas** dice "Coincide con una donación existente por ID de transacción"), o ya existe una donación con el mismo monto, fecha y donante ("Coincide con una donación existente por monto/fecha/persona").
-- **Omitida** -- (solo Stripe) un cargo que pertenece a una donación recurrente. Stripe informa esos cargos dos veces: una como cargo y otra como factura pagada; B1 registra la factura, así que el cargo se omite con la nota "Evento de suscripción - manejado por invoice.paid". Kingdom Funding informa cada cargo recurrente una sola vez, así que no se omite nada. Los reembolsos y los cargos fallidos no aparecen en absoluto.
+- **Omitida** -- esta transacción no se importará. La columna **Notes** indica el motivo:
+  - "Subscription event - handled by invoice.paid" (solo Stripe): el cargo pertenece a una donación recurrente. Stripe informa esos cargos dos veces, una como cargo y otra como factura pagada, y B1 registra la factura.
+  - "Refunded in Stripe - not imported" o "Disputed in Stripe - not imported": parte o todo el dinero fue devuelto, o el banco del donante está disputando el cargo. Si parte del donativo debe contar, [añádalo a mano](recording-donations.md).
+  - "Event registration payment": el pago fue por un evento, no un donativo.
+
+Los cargos fallidos no aparecen en absoluto.
 
 Un resumen en la parte superior muestra el **Total** de eventos y cuántos son **Nuevos**, **Ya importados** y **Omitidos**. Si no se pudo leer algún evento, aparece un contador de **Errores** y la fila del evento muestra el mensaje en la columna **Notas**.
 

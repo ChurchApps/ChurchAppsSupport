@@ -30,13 +30,22 @@ Der Import verläuft in zwei Schritten: Zuerst sehen Sie eine Vorschau dessen, w
 3. Legen Sie unter **Zeitraum auswählen** das **Startdatum** und das **Enddatum** für die Transaktionen fest, die Sie importieren möchten. Der Zeitraum beginnt am 1. Januar dieses Jahres und reicht bis heute.
 4. Klicken Sie auf **Vorschau**, um einen Probelauf zu starten. **Fehlende importieren** bleibt deaktiviert, bis eine Vorschau neue Transaktionen findet. Wenn Sie eines der beiden Datumsfelder ändern, wird die Vorschau gelöscht, damit Sie den neuen Zeitraum zuerst in der Vorschau prüfen.
 
+:::info Wie weit Stripe zurückreicht
+Bei Stripe reicht die Liste für einmalige Spenden bis zum 1. Februar 2026 zurück. Wiederkehrende Spenden können nur für etwa die letzten 30 Tage importiert werden, da Stripe die Datensätze, die B1 dafür benötigt, nur so lange aufbewahrt. Eine ältere wiederkehrende Abbuchung wird als **Übersprungen** angezeigt, auch wenn B1 sie nie erfasst hat. Prüfen Sie daher den Datensatz der spendenden Person und [erfassen Sie die Spende manuell](recording-donations.md), falls sie fehlt.
+:::
+
 ## Die Vorschau prüfen
 
 Die Vorschau listet jede Transaktion mit ihrer **Ereignis-ID** (das Stripe-Ereignis oder die Transaktions-ID von Kingdom Funding), **Typ**, **Betrag**, **Datum** und einem **Status**:
 
 - **Neu** -- Diese Transaktion wurde noch nicht importiert und wird übernommen, wenn Sie fortfahren.
 - **Bereits importiert** -- Diese Transaktion existiert bereits in B1 Admin und wird übersprungen. B1 erkennt sie auf drei Wegen: Das Ereignis oder die Transaktion wurde bereits verarbeitet, die Transaktions-ID steht bereits bei einer Gabe (so werden Banküberweisungen erkannt, die erst Tage später gutgeschrieben werden; die Spalte **Notizen** sagt dann „Mit vorhandener Spende über Transaktions-ID abgeglichen“), oder es gibt bereits eine Gabe mit gleichem Betrag, Datum und Spender („Mit vorhandener Spende nach Betrag/Datum/Person abgeglichen“).
-- **Übersprungen** -- (nur Stripe) Eine Abbuchung, die zu einer wiederkehrenden Spende gehört. Stripe meldet diese zweimal, einmal als Abbuchung und einmal als bezahlte Rechnung. B1 erfasst die Rechnung, daher wird die Abbuchung mit der Notiz „Abonnement-Ereignis – wird durch invoice.paid behandelt“ übersprungen. Kingdom Funding meldet jede wiederkehrende Abbuchung nur einmal, daher wird dort nichts übersprungen. Rückerstattungen und fehlgeschlagene Abbuchungen werden gar nicht aufgeführt.
+- **Übersprungen** -- Diese Transaktion wird nicht importiert. In der Spalte **Notizen** steht der Grund:
+  - „Abonnement-Ereignis – wird durch invoice.paid behandelt“ (nur Stripe): Die Abbuchung gehört zu einer wiederkehrenden Spende. Stripe meldet diese zweimal, einmal als Abbuchung und einmal als bezahlte Rechnung, und B1 erfasst die Rechnung.
+  - „In Stripe erstattet – nicht importiert“ oder „In Stripe beanstandet – nicht importiert“: Ein Teil oder der gesamte Betrag wurde zurückerstattet, oder die Bank der spendenden Person beanstandet die Zahlung. Falls ein Teil der Spende zählen soll, [erfassen Sie ihn manuell](recording-donations.md).
+  - „Zahlung für Veranstaltungsanmeldung“: Die Zahlung galt einer Veranstaltung, nicht einer Spende.
+
+Fehlgeschlagene Abbuchungen werden gar nicht aufgeführt.
 
 Eine Zusammenfassung oben zeigt die **Gesamtzahl** der Ereignisse sowie wie viele **neu**, **bereits importiert** und **übersprungen** sind. Konnte ein Ereignis nicht gelesen werden, erscheint eine Anzahl **Fehler**, und die Zeile des Ereignisses zeigt die Meldung in der Spalte **Notizen**.
 

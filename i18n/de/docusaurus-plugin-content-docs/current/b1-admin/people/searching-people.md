@@ -63,7 +63,7 @@ In der Ansicht **Table** sind Personen nach Nachname und dann Vorname sortiert. 
 
 Der erste Klick sortiert die Spalte aufsteigend (A bis Z, vom Jüngsten zum Ältesten, frühestes Datum zuerst), und der Pfeil neben der Überschrift zeigt die Richtung an. Personen ohne Wert in dieser Spalte stehen immer am Ende. So finden Sie Personen leicht alphabetisch, nach Alter oder nach einer anderen sichtbaren Spalte. B1 merkt sich die Sortierung auf diesem Gerät, sodass die Tabelle nach einem Neuladen oder späteren Aufrufen der Seite gleich sortiert bleibt.
 
-## Spalten anpassen
+## Spalten anpassen {#customizing-columns}
 
 Nicht jede Information muss gleichzeitig sichtbar sein. Sie können festlegen, welche Spalten in der Tabelle erscheinen:
 
@@ -77,6 +77,7 @@ Nicht jede Information muss gleichzeitig sichtbar sein. Sie können festlegen, w
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status** und **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- wann der Datensatz der Person angelegt wurde
+   - **Has Login**, **Login Email** und **Login Created** -- ob die Person ein B1-Konto hat, die E-Mail-Adresse, mit der sie sich anmeldet, und das Datum, an dem sie das Konto erstellt hat, das früher liegen kann als der Tag, an dem sie Ihrer Gemeinde beigetreten ist (nur verfügbar, wenn Sie Personen einsehen dürfen)
    - **Delete Option** -- fügt jeder Zeile ein Löschsymbol hinzu (wird nur angeboten, wenn Sie Personen bearbeiten dürfen)
    **Donor Number** ist standardmäßig deaktiviert. Aktivieren Sie es, wenn Ihre Gemeinde ihre Geber nummeriert, und klicken Sie auf die Überschrift, um danach zu sortieren.
 3. Die Tabelle aktualisiert sich sofort entsprechend Ihrer Auswahl. Klicken Sie auf **Done** (oder **Close**), um den Dialog **Select Columns** zu schließen. B1 merkt sich Ihre Spalten auf diesem Gerät.
@@ -101,7 +102,7 @@ Für komplexere Abfragen – etwa alle, die in den letzten drei Monaten nicht an
 
 ## Erweiterte Suche {#advanced-search}
 
-Die erweiterte Suche ermöglicht präzise Filter durch die Kombination mehrerer Bedingungen. Öffnen Sie sie, indem Sie auf der Seite People unterhalb des Suchfelds auf **Advanced** klicken, dann eine Kategorie aufklappen und die Felder aktivieren, nach denen Sie filtern möchten (Sie können auf den Feldnamen oder sein Kontrollkästchen klicken), und für jedes Feld einen Operator und einen Wert wählen. Zu den Kategorien gehören **Names**, **Demographics** (einschließlich **Grade** und **School**), **Contact Information**, **Membership & Groups** (Mitgliedschaftsstatus, Campus, Erfassungsdatum, Gruppenmitgliedschaft und Gruppenkategorie), **Activity** (Spenden und Anwesenheit) und **Custom Fields**.
+Die erweiterte Suche ermöglicht präzise Filter durch die Kombination mehrerer Bedingungen. Öffnen Sie sie, indem Sie auf der Seite People unterhalb des Suchfelds auf **Advanced** klicken, dann eine Kategorie aufklappen und die Felder aktivieren, nach denen Sie filtern möchten (Sie können auf den Feldnamen oder sein Kontrollkästchen klicken), und für jedes Feld einen Operator und einen Wert wählen. Zu den Kategorien gehören **Names**, **Demographics** (einschließlich **Grade** und **School**), **Contact Information**, **Membership & Groups** (Mitgliedschaftsstatus, Campus, Erfassungsdatum, Has Login, Gruppenmitgliedschaft und Gruppenkategorie), **Activity** (Spenden und Anwesenheit) und **Custom Fields**.
 
 Es gibt keine Suchschaltfläche: Die Ergebnisse aktualisieren sich etwa eine halbe Sekunde, nachdem Sie einen Filter ändern, und Personen müssen jeden aktivierten Filter erfüllen. Die aktivierten Filter erscheinen als Chips oberhalb der Kategorien – klicken Sie auf das **x** eines Chips, um diesen Filter zu entfernen, oder auf **Clear All**, um alle zu entfernen. Klicken Sie erneut auf **Advanced**, um das Panel auszublenden.
 
@@ -112,6 +113,8 @@ Es gibt keine Suchschaltfläche: Die Ergebnisse aktualisieren sich etwa eine hal
 **Birth Month** und **Anniversary Month** enthalten die Option **This month**. Eine [gespeicherte Liste](./lists.md), die sie nutzt, folgt immer dem Kalender; eine Liste „Birthdays this month“ zeigt also Dezember-Geburtstage im Dezember, ohne dass sie bearbeitet werden muss.
 
 Um neue Personen zu finden, öffnen Sie **Membership & Groups** und aktivieren Sie **Date Added**. Der Filter beginnt mit **in the last N days** und dem Wert 30, sodass Sie mit einem Klick alle finden, die im letzten Monat hinzugefügt wurden; ändern Sie die Anzahl der Tage oder wechseln Sie zu *equals / after / before*, um ein Datum auszuwählen. **Birth Date** und **Anniversary** bieten ebenfalls **in the last N days** an. Date Added wird nur für Personen erfasst, die seit Ende Oktober 2026 angelegt wurden; Personen, die früher hinzugefügt wurden, haben kein Datum, daher findet dieser Filter sie nicht.
+
+**Has Login** (unter **Membership & Groups**) findet Personen, die ein B1-Konto haben (**Yes**), oder solche, die noch keines haben (**No**). Speichern Sie die Suche **No** als [Liste](./lists.md), um festzuhalten, wer noch eine Einladung braucht. Sie erscheint nur, wenn Sie Personen einsehen dürfen.
 
 ### Personen finden, die nicht gespendet haben
 

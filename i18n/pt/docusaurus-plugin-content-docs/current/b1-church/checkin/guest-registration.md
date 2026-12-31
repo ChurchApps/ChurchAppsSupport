@@ -51,7 +51,7 @@ Assim que você envia o formulário, uma tela de confirmação aparece com a men
 O seu cadastro cria registros no banco de dados da igreja:
 
 - Uma **família** é criada usando o sobrenome do contato principal, com o contato principal como chefe da família.
-- São criados **registros de pessoas** para cada membro da família, com a situação de membro "Visitante". Cada membro da família recebe o papel na família que você escolheu, ou **Outro**, se nenhum tiver sido solicitado, além do e-mail e da foto que você informou para essa pessoa. Uma foto ajuda os voluntários a reconhecer a sua família no check-in e na retirada das crianças.
+- São criados **registros de pessoas** para cada membro da família, com a situação de membro "Visitante". Cada membro da família recebe o papel na família que você escolheu, ou **Outro**, se nenhum tiver sido solicitado (um cônjuge adicionado a uma família que a igreja já tem também é salvo como **Outro** até que a equipe o altere), além do e-mail e da foto que você informou para essa pessoa. Uma foto ajuda os voluntários a reconhecer a sua família no check-in e na retirada das crianças.
 - Quaisquer comentários que você informou são salvos como uma nota no cadastro do contato principal, para que a equipe da igreja leia.
 - Se a igreja tiver escolhido um grupo para novos visitantes, a sua família é adicionada a ele. A igreja também pode registrar a sua presença automaticamente, caso você se cadastre durante um dos horários de culto desse grupo.
 - Um voluntário ou administrador da igreja pode então fazer o check-in da sua família pelo quiosque do [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md).

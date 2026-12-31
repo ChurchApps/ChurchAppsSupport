@@ -98,6 +98,23 @@ Pour renommer un champ, modifiez son `label`, et non sa `key` : les valeurs sont
 Vous n'êtes pas obligé d'écrire le JSON vous-même. Cliquez sur **Télécharger .json** sur le pack, donnez le fichier et la page [Personnalisations](./customizations.md) à un assistant IA, puis décrivez le champ souhaité. Collez sa réponse dans l'éditeur, qui la vérifie avant toute publication.
 :::
 
+## Afficher un champ aux membres {#showing-a-field-to-members}
+
+Les champs personnalisés sont réservés au personnel, sauf si vous les ouvrez aux membres. Pour afficher un champ de personne sur le profil de chaque membre dans l'application B1, ajoutez `memberApp` au champ dans le lot :
+
+- `"memberApp": "view"` -- les membres peuvent voir leur propre valeur.
+- `"memberApp": "edit"` -- les membres peuvent aussi la modifier.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Publiez le lot, et le champ apparaît sous **Informations supplémentaires** sur le [profil](../../b1-church/getting-started/editing-your-profile.md#additional-info) du membre. Si votre église a un [groupe d'approbation du répertoire](../profile/approving-profile-changes.md), les modifications des membres vont d'abord à ce groupe. Sinon, elles sont enregistrées immédiatement.
+
+:::warning
+Un membre voit toujours sa propre valeur dans un champ que vous marquez ainsi, même si vous avez limité les membres du personnel pouvant le consulter. Ne marquez pas les champs qui contiennent des notes privées du personnel.
+:::
+
 ## Supprimer un champ
 
 Supprimez le champ du pack (ainsi que les emplacements où il est affiché) puis publiez. Le champ est archivé : il disparaît des profils, des formulaires et des recherches, mais ses valeurs enregistrées sont conservées. La suppression d'un pack entier fonctionne de la même façon : les champs définis uniquement par ce pack sont archivés, et leurs valeurs sont conservées. Chaque pack conserve son historique de versions ; **Historique / Restaurer** permet donc de revenir à une version antérieure.

@@ -160,6 +160,15 @@ Authorization: Bearer <token>
 | POST | `/` | JWT | Plan edit | 시간 생성 또는 업데이트 |
 | DELETE | `/:id` | JWT | Plan edit | 시간 삭제 |
 
+## 자녀를 대신하기 {#acting-for-a-child}
+
+가구의 세대주 또는 배우자는 본인 계정으로 로그인한 상태에서 가구 자녀들의 봉사 기록을 다룰 수 있습니다. 자녀는 자녀 역할을 가지며 18세 이상임이 확인되지 않은 사람입니다. 18세 미만인 것으로 확인된 세대주 또는 배우자는 해당하지 않습니다. 규칙은 `Api/src/shared/helpers/`의 `HouseholdRole`이며, `HouseholdAccess`를 통해 적용됩니다.
+
+- **목록**: `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks`(자녀에게 배정된 작업만), 또는 `/doing/tasks/cards/my`에 자녀의 id와 함께 `?personId=`를 추가하세요. 호출자가 그 사람을 대신할 수 없으면 `401`을 반환합니다.
+- **변경**: 배정 수락 또는 거절, 불가능한 날짜와 일정 선호도 저장 또는 삭제(자녀의 `personId`를 보냄), 그리고 자녀에게 배정된 카드에 대한 `POST /doing/tasks/:id/complete`.
+
+연결된 앱과 API 키는 소유자만을 위해 작동하므로, 자녀에 대해서는 거부됩니다.
+
 ## 배정 {#assignments}
 
 기본 경로: `/doing/assignments`
@@ -177,8 +186,8 @@ Authorization: Bearer <token>
 | GET | `/plan/ids?planIds=` | JWT | — | 쉼표로 구분된 계획 ID로 여러 계획의 배정 가져오기 |
 | GET | `/plan/:planId` | JWT | — | 계획의 모든 배정 가져오기 |
 | POST | `/` | JWT | Plan edit | 배정 생성 또는 업데이트(상태 기본값은 "Unconfirmed") |
-| POST | `/accept/:id` | JWT | — | 배정 수락(배정된 교인 본인이어야 함) |
-| POST | `/decline/:id` | JWT | — | 배정 거절(배정된 교인 본인이어야 함) |
+| POST | `/accept/:id` | JWT | — | 배정 수락(배정된 교인 본인 또는 [부모](#acting-for-a-child)여야 함) |
+| POST | `/decline/:id` | JWT | — | 배정 거절(배정된 교인 본인 또는 [부모](#acting-for-a-child)여야 함) |
 | POST | `/my/calendar/reset` | JWT | — | 현재 사용자의 새 캘린더 토큰을 발급. 이전에 발급된 모든 링크는 동작을 멈춤. `{ churchId, personId, token }`을 반환 |
 | POST | `/public/respond?token=` | Public | — | 토큰이 담고 있는 응답을 적용: 배정을 수락됨 또는 거절됨으로 설정하고, 사역의 리더에게 알리며, 거절의 경우 선택 사항인 양식 필드 `reason`(255자까지)을 저장하고, 계획에 `autoReplaceOnDecline`이 있으면 대체자로 자리를 채움. HTML 페이지를 반환. GET과 같은 토큰 규칙과 오류 |
 | POST | `/signup` | JWT | — | 자리에 셀프 가입. 본문: `{ positionId }`. 자리가 셀프 가입을 허용하고 자리가 남아 있어야 하며, 수락됨 상태의 배정을 만듦. 계획의 셀프 가입 마감(위와 같이 첫 예배 시간에서 거꾸로 계산)이 지나면 "Signup deadline has passed"로 거부됨 |
@@ -212,8 +221,8 @@ Authorization: Bearer <token>
 | GET | `/ids?ids=` | JWT | — | 쉼표로 구분된 ID로 여러 불가능한 날짜 가져오기 |
 | GET | `/my` | JWT | — | 현재 사용자의 불가능한 날짜 가져오기 |
 | GET | `/upcoming` | JWT | — | 교회의 모든 예정된 불가능한 날짜 가져오기 |
-| POST | `/` | JWT | Plans.Edit or own record | 불가능한 날짜 생성 또는 업데이트(`personId`를 주지 않으면 현재 사용자로 기본 설정) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | 불가능한 날짜 삭제 |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 불가능한 날짜 생성 또는 업데이트(personId를 주지 않으면 현재 사용자로 기본 설정) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 불가능한 날짜 삭제 |
 
 ## 일정 선호도 {#scheduling-preferences}
 
@@ -226,7 +235,7 @@ Authorization: Bearer <token>
 | GET | `/my` | JWT | — | 현재 사용자의 일정 선호도 가져오기 |
 | GET | `/people?ids=` | JWT | — | 쉼표로 구분된 교인 ID로 여러 사람의 선호도 가져오기(`ids`가 없으면 `[]`) |
 | GET | `/:id` | JWT | — | ID로 일정 선호도 가져오기 |
-| POST | `/` | JWT | Plans.Edit or own record | 일정 선호도 생성 또는 업데이트(일괄). `personId`의 기본값은 현재 사용자. 교인은 기록 하나만 가지므로, 저장하면 기존 기록이 업데이트됨 |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | 일정 선호도 생성 또는 업데이트(일괄). `personId`의 기본값은 현재 사용자. 교인은 기록 하나만 가지므로, 저장하면 기존 기록이 업데이트됨 |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | 일정 선호도 삭제 |
 
 ## 할 일 {#tasks}
@@ -260,7 +269,7 @@ Authorization: Bearer <token>
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | 카드를 워크플로의 다른 단계로 옮김. 본문: `{ stepId }`(단계가 카드의 워크플로에 없으면 400). 이는 수동 이동이며, 그 단계의 동작과 `onEnter` 라우트는 실행되지 않지만, 단계의 마감일과 담당자가 없는 카드의 경우 그 단계의 기본 담당자는 여전히 적용됨 |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | `sort` 순서에서 다음 단계로 카드를 수동으로 옮김. 다음 단계가 없으면 카드를 바꾸지 않고 반환 |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | 카드를 이전 단계로 수동으로 옮김. 이전 단계가 없으면 카드를 바꾸지 않고 반환 |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | 카드의 현재 단계를 완료. 본문: `{ routeId? }`. 카드의 현재 단계에 있는 라우트 ID를 주면 카드는 그 라우트를 따라감. 라우트의 `targetStepId`로 가거나(그 단계의 동작과 `onEnter` 라우트를 실행), `targetWorkflowId`이면 카드는 닫히고 같은 주제에 대한 새 카드가 그 워크플로에서 시작됨. 라우트가 없거나 대상이 없는 라우트이면 카드가 닫힘. 봉사 확인 카드는 이런 방식으로 닫히지 않음. 봉사자가 응답할 때까지 응답 마감까지 미뤄진 상태로 열려 있음 |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | 카드의 현재 단계를 완료. 본문: `{ routeId? }`. 카드의 현재 단계에 있는 라우트 ID를 주면 카드는 그 라우트를 따라감. 라우트의 `targetStepId`로 가거나(그 단계의 동작과 `onEnter` 라우트를 실행), `targetWorkflowId`이면 카드는 닫히고 같은 주제에 대한 새 카드가 그 워크플로에서 시작됨. 라우트가 없거나 대상이 없는 라우트이면 카드가 닫힘. 봉사 확인 카드는 이런 방식으로 닫히지 않음. 봉사자가 응답할 때까지 응답 마감까지 미뤄진 상태로 열려 있음 |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | 라우트와 동작을 실행하지 않고 카드를 닫으며, 기록에 `Removed`를 남김. 보드에서 카드를 치울 때 사용. `DELETE /:id`는 워크플로 카드를 거부함 |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | 카드를 다시 배정. 본문: `{ assignedToType, assignedToId, assignedToLabel }`. 변경 사항은 카드의 기록에 남으며, 새로 배정된 교인은 본인에게 배정한 것이 아니라면 알림을 받음 |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | 카드의 배정을 고정하거나 고정 해제. 본문: `{ pinned }`(기본값 true). 고정된 동안에는 카드가 단계에 들어갈 때 그 단계의 기본 담당자를 적용하지 않음 |

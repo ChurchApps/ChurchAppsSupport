@@ -171,3 +171,7 @@ Os domicílios permitem vincular os membros de uma família. Isso é especialmen
 6. Escolha o papel no domicílio de cada novo membro e clique em **Salvar** para concluir a configuração do domicílio. Nada é salvo até que você clique em **Salvar**.
 
 Se a pessoa ainda não estiver no B1, clique em **Adicionar nova pessoa** abaixo da pesquisa. Além de nome, título, e-mail e celular, a caixa de diálogo pede o **Papel no domicílio** (Responsável, Cônjuge, Filho ou Outro). A nova pessoa é criada e colocada neste domicílio com esse papel; clique em **Salvar** para concluir.
+
+:::info O que os papéis do domicílio controlam
+Quem tem o papel **Responsável** ou **Cônjuge** pode agir em nome dos membros do domicílio com o papel **Filho(a)** no aplicativo B1: responder às [solicitações de serviço](../../b1-church/plans/viewing-plans.md#your-childs-schedule), definir as datas de indisponibilidade e ver as tarefas deles. Eles também recebem as solicitações de serviço e os lembretes da criança. Isso para quando a data de nascimento da criança mostra que ela tem 18 anos, e nunca se aplica a um Responsável ou Cônjuge cuja data de nascimento mostre que ele tem menos de 18 anos. Verifique os papéis se um pai não consegue ver o filho, ou se alguém não deveria ter esse acesso.
+:::

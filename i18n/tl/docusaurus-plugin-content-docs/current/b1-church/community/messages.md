@@ -39,6 +39,8 @@ I-type sa kahong **Type a message…** sa ibaba ng usapan. I-tap ang smiley-face
 
 Para gawing bold o italic ang teksto, o magdagdag ng listahan, i-highlight ito at gamitin ang hanay ng mga button sa ilalim ng kahon ng mensahe -- pareho ito ng paraan sa [group chat](../groups/conversations.md#formatting-your-message).
 
+Kung nagkonekta ang simbahan mo ng sarili nitong storage, i-tap ang paperclip sa tabi ng smiley-face button para magpadala ng photo o PDF, kapareho ng sa [group chat](../groups/conversations.md#attaching-a-file).
+
 Agad lumalabas ang mga bagong mensahe sa dalawang taong nasa bukas na usapan, at ipinapakita ng bawat mensahe kung kailan ito ipinadala ("now" para sa huling minuto). Ang link sa larawan ay ipinapakita bilang mismong larawan. Ang bagong usapan ay nagsisimula sa "Start the conversation with" at pangalan ng tao. I-tap ang pangalan ng tao sa itaas ng usapan para buksan ang kanilang profile sa directory.
 
 ## Pag-edit o Pagbura ng Iyong Mga Mensahe

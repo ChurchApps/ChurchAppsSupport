@@ -37,6 +37,10 @@ B1 Admin se integra con **Stripe**, **Kingdom Funding**, **Paystack** (para igle
 Su Secret Key de Stripe solo se muestra una vez. Cópiela en un lugar seguro antes de salir del panel de Stripe. Si la pierde, tendrá que generar una clave nueva.
 :::
 
+:::info
+Todas las personas que pueden editar la configuración de su iglesia reciben un correo cuando se configuran los donativos en línea o cambia su cuenta. Vea [Correo cuando cambia la configuración de donaciones](giving-settings.md#change-alerts).
+:::
+
 ## Elegir su moneda {#choosing-your-currency}
 
 Después de seleccionar Stripe como proveedor, aparece un menú desplegable **Currency** junto a sus claves de API. Elija la moneda que coincida con la moneda de liquidación de su cuenta de Stripe para que las donaciones se cobren correctamente.

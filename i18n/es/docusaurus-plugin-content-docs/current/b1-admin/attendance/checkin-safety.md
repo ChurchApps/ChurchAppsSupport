@@ -74,7 +74,7 @@ Cada hogar puede tener una lista de personas que están — o no — autorizadas
 2. Haga clic en **Add**. Busque una persona existente, o agregue a alguien no en el sistema ingresando su **Name**, **Relationship** y una foto.
 3. Configure el **Status**:
    - **Trusted** -- Al salir, esta persona aparece como una tarjeta de recogida toqueble con su foto, lo que hace que la recogida verificada sea rápida.
-   - **Not Authorized** -- Si alguien intenta recoger bajo este nombre, el quiosco bloquea la salida con una advertencia. Un miembro del personal puede anular, y la anulación se registra en el registro de asistencia.
+   - **Not Authorized** -- Si alguien intenta recoger bajo este nombre, el quiosco bloquea la salida con una advertencia. Un miembro del personal puede anular, y la anulación se registra en el registro de asistencia. La lista se vuelve a revisar cuando se confirma la salida, así que un cambio que hagas aquí surte efecto de inmediato, incluso si el quiosco ya tiene abierta la familia.
 
 Haga clic en el chip de estado de una persona en la tarjeta para alternar entre Trusted y Not Authorized.
 

@@ -23,6 +23,12 @@ Toute la configuration des dons de votre église se trouve dans une seule sectio
 
 Ouvrez le [menu Jump](../introduction.md#getting-around-with-the-jump-menu), cliquez sur **Paramètres**, puis sur **Dons** dans la liste de gauche (le bouton **Format du relevé** de la page Relevés de dons vous y mène aussi). La vue en lecture seule affiche votre fournisseur et votre devise, par exemple « Stripe · USD ». Cliquez sur **Modifier** pour changer quoi que ce soit. Chaque champ ci-dessous est enregistré en même temps lorsque vous cliquez sur **Enregistrer** ; **Annuler** abandonne les modifications.
 
+## Courriel lors d'une modification des paramètres de dons {#change-alerts}
+
+Lorsqu'une modification pourrait affecter la destination de vos dons, B1 envoie un courriel à toutes les personnes pouvant modifier les paramètres de votre église. Le courriel, intitulé « Vos paramètres de dons en ligne ont été modifiés », indique qui a fait la modification et en quoi elle consistait : dons configurés ou supprimés, nouveau fournisseur, nouvelles clés de compte, mode différent ou autres paramètres du fournisseur. Il ne contient jamais les clés. La modification des seuls frais ou de la devise, ou un enregistrement sans modification, n'envoie rien.
+
+Si vous recevez ce courriel sans vous y attendre, vérifiez la section **Dons** et interrogez la personne qui y est mentionnée.
+
 ## Passerelle de paiement {#payment-gateway}
 
 ### Fournisseur {#provider}

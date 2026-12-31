@@ -53,6 +53,7 @@ Eine Anfrage kann den Namen, das Foto, das Geburtsdatum, das Hochzeitsdatum, die
 - **Neues Foto** zeigt das hochgeladene Bild. Beim Übernehmen wird das Foto der Person ersetzt.
 - **Foto entfernen** erscheint, wenn das Mitglied in der App auf **Foto entfernen** getippt hat. Beim Übernehmen wird ihr Foto entfernt, sodass ihr Datensatz das Standardbild zeigt.
 - **Hochzeitstag** zeigt das neue Datum. Beim Übernehmen wird es im Datensatz der Person gespeichert.
+- **Die benutzerdefinierten Felder Ihrer Gemeinde** erscheinen unter ihren eigenen Namen, wenn die Gemeinde [Mitgliedern erlaubt, sie zu ändern](../settings/custom-fields.md#showing-a-field-to-members). Eine Auswahlliste wird durch Kommas getrennt, und ein Ja/Nein-Feld zeigt *Ja* oder *Nein*. Um diese anzuwenden, benötigen Sie die Berechtigung, Personen zu bearbeiten. Wenn ein benutzerdefiniertes Feld nicht gespeichert werden kann, zeigt eine Meldung den Grund an, nichts in der Anfrage wird übernommen, und die Aufgabe bleibt offen.
 
 Die Aufgabe wird automatisch geschlossen, sobald die Änderungen übernommen wurden.
 

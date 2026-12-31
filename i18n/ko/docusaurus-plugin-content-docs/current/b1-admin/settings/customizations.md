@@ -348,7 +348,7 @@ description: "B1 Admin 사용자 지정 팩을 작성하세요. 하나의 JSON �
    - **메서드 호출은 없습니다.** `s.toLowerCase()`가 아니라 `lower(s)`를 쓰고, `list.map(...)`이 아니라 `map(list, x => x.id)`를 쓰세요. [기본 제공 함수](#built-in-functions)만 존재합니다.
 2. **알 수 없는 키는 어디서나 오류입니다.** 검증기는 가장 가까운 올바른 키를 제안합니다(`unknown field "colour". Did you mean "color"?`).
 3. **카탈로그에 있는 ID만 사용할 수 있습니다.** 화면 ID, 슬롯 이름, 섹션 ID, 표 ID, 기본 제공 열 ID, 아이콘, 위젯/입력/액션 유형, 함수는 [카탈로그](#catalogs)에 있는 것이어야 합니다. 오타는 조용히 무시되지 않고 오류가 됩니다.
-4. **사용자 지정 필드를 선언한 다음 배치하세요.** 각 필드를 `objects.<objectType>.fields` 아래에 두고 `custom.<key>`로 읽습니다. 선언된 필드는 슬롯, 양식, 표 열 또는 액션이 사용하기 전까지는 **어디에도** 표시되지 않으므로, 편집되는 위치와 표시되는 위치에 모든 필드를 배치하세요. 선언되지 않은 `custom.<key>`는 오류가 아니라 **경고**입니다. 다른 팩이 선언했을 수도 있기 때문입니다.
+4. **사용자 지정 필드를 선언한 다음 배치하세요.** 각 필드를 `objects.<objectType>.fields` 아래에 두고 `custom.<key>`로 읽습니다. 선언된 필드는 슬롯, 양식, 표 열 또는 액션이 사용하기 전까지 B1 Admin에서 **어디에도** 표시되지 않으므로, 편집되는 위치와 표시되는 위치에 모든 필드를 배치하세요. (`memberApp`은 별도입니다. 사람 필드를 B1 앱의 구성원 본인 프로필에 표시합니다.) 선언되지 않은 `custom.<key>`는 오류가 아니라 **경고**입니다. 다른 팩이 선언했을 수도 있기 때문입니다.
 5. **필드 키는 영구적입니다.** `key`는 `/^[a-z][a-z0-9_]*$/`와 일치해야 합니다(예: `bg_check_status`). 값은 키로 저장되므로, 키의 이름을 바꾸면 기존 데이터가 고아가 됩니다. 대신 `label`을 바꾸세요.
 6. **안전한 URL만 허용합니다.** `openUrl` 액션과 `link`/`image`의 `url` 템플릿은 **리터럴로 시작해야 합니다**: `https://<host>`, `mailto:`, `tel:` 또는 앱 내 `/path`. `http://`, `javascript:`, `data:`, `vbscript:`, `file:`, 프로토콜 상대 경로인 `//host`는 거부됩니다. 호스트는 리터럴로 적어야 합니다(`https://{custom.host}/`는 안 됩니다).
 7. **외부 호스트는 허용 목록에 등록하세요.** 템플릿이 여는 모든 `https://` 호스트는 `allowedHosts`에 프로토콜, 경로, 와일드카드 없이 호스트 이름만 적어 등록해야 합니다(`"app.protectmyministry.com"`).
@@ -402,6 +402,7 @@ description: "B1 Admin 사용자 지정 팩을 작성하세요. 하나의 JSON �
 | `required` | 아니요 | 편집 화면에서 필드를 반드시 입력해야 합니다. |
 | `validation` | 아니요 | `{ min?, max?, minLength?, maxLength?, pattern?, message? }`. `pattern`은 슬래시 없이 최대 200자인 정규식 소스입니다. |
 | `permissions` | 아니요 | `{ view?, edit? }`. 객체의 [기본 권한](#objects-and-native-fields)보다 엄격하며 API가 적용합니다. |
+| `memberApp` | 아니요 | 사람 필드에만 사용합니다. `"view"`는 B1 앱에서 구성원 본인 프로필에 필드를 표시하고, `"edit"`는 구성원이 값도 변경할 수 있게 합니다. 교회에 디렉터리 승인 그룹이 있으면 그 그룹을 거칩니다. 이 설정이 없으면 직원만 필드를 볼 수 있습니다. `permissions` 설정과 관계없이 구성원은 자신의 값을 봅니다. `personRef`, `groupRef`, `fundRef`, `file` 필드에는 허용되지 않습니다. 자세한 내용은 [구성원에게 필드 보여 주기](./custom-fields.md#showing-a-field-to-members)를 참고하세요. |
 | `sort` | 아니요 | 일반 필드 목록에서의 순서. |
 
 **필드 유형:** `text`, `textarea`, `number`(정수), `decimal`, `currency`, `boolean`, `date`(저장 형식 `YYYY-MM-DD`), `dateTime`, `select`, `multiSelect`, `email`, `phone`, `url`, `rating`, `personRef` / `groupRef` / `fundRef`(기록 ID 저장), `file`.

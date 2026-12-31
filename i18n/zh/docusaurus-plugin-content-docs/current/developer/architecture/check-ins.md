@@ -157,6 +157,8 @@ B1Admin 通过一个列定义渲染这些字段：`B1Admin/src/attendance/checki
 
 在签出（`B1Checkin/app/checkout.tsx`）时，签到亭会加载该家庭的接送人名单：`trusted` 条目显示为可点击的接送卡片，与家庭成年人的照片网格并列；自由输入的 "Other" 姓名会与 `notAuthorized` 条目进行模糊匹配（Levenshtein，`src/helpers/PickupMatchHelper.ts`）——一旦匹配，签出将被阻止，并弹出警告面板及工作人员的 **Override** 按钮。覆盖操作会记录在到访记录本身上：它通过常规的 `POST /attendance/visits/checkout` 提交 `checkedOutBy` 为 `"OVERRIDE: {name}"`，服务器会将该值截取为 210 个字符，并附加 ` [station <apiKeyId>]`（站点密钥身份）或 ` [staff <userId>]`，因此它会出现在出勤记录和 `attendance.checkout` webhook 中，而不是单独的审计表。共用站点记录的是站点，而非志愿者。
 
+服务器会再次检查名单，因为自助服务终端的副本可能已过时。除非 `checkedOutBy` 以 `OVERRIDE: ` 开头，否则 `VisitController` 会加载正在签出的每个家庭中被标记为不获授权接送的人员（`MembershipModuleGateway.loadNotAuthorizedPickups`），并运行相同的匹配（`Api/src/modules/attendance/helpers/PickupMatchHelper.ts`，该文件必须与自助服务终端的副本保持一致）。匹配成功时返回 `409` 并带有 `notAuthorized: true`，且不会签出任何人；随后自助服务终端（`src/hooks/usePickupReview.ts`）会显示其常规警告及**覆盖**按钮。
+
 ### 呼叫家长与紧急广播 {#page-a-parent-and-emergency-broadcast}
 
 `CheckinController`（`Api/src/modules/attendance/controllers/CheckinController.ts`，路由 `/attendance/checkin`）提供两个短信端点：

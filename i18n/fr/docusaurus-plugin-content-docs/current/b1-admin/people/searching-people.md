@@ -63,7 +63,7 @@ Dans la vue **Table**, les personnes sont listées par nom de famille, puis par 
 
 Le premier clic trie la colonne par ordre croissant (de A à Z, du plus jeune au plus âgé, date la plus ancienne en premier), et la flèche à côté de l'en-tête indique le sens du tri. Les personnes sans valeur dans cette colonne sont toujours listées en dernier. Cela facilite la recherche par ordre alphabétique, par âge ou selon n'importe quelle autre colonne visible. B1 mémorise le tri sur cet appareil : le tableau reste trié de la même façon après un rechargement de la page ou une visite ultérieure.
 
-## Personnaliser les colonnes
+## Personnaliser les colonnes {#customizing-columns}
 
 Toutes les informations n'ont pas besoin d'être visibles en même temps. Vous pouvez choisir les colonnes qui apparaissent dans le tableau :
 
@@ -77,6 +77,7 @@ Toutes les informations n'ont pas besoin d'être visibles en même temps. Vous p
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status** et **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- date de création de la fiche de la personne
+   - **Has Login**, **Login Email** et **Login Created** -- si la personne possède un compte B1, l'adresse courriel avec laquelle elle se connecte, et la date de création de son compte, qui peut être antérieure au jour où elle a rejoint votre église (proposé uniquement si vous pouvez consulter les personnes)
    - **Delete Option** -- ajoute une icône de suppression à chaque ligne (proposée uniquement si vous pouvez modifier les personnes)
    **Donor Number** est décochée par défaut. Activez-la si votre église numérote ses donateurs, puis cliquez sur son en-tête pour trier par cette colonne.
 3. Le tableau se met à jour immédiatement en fonction de vos choix. Cliquez sur **Done** (ou **Close**) pour fermer la boîte de dialogue **Select Columns**. B1 mémorise vos colonnes sur cet appareil.
@@ -101,7 +102,7 @@ Pour des requêtes plus avancées (par exemple retrouver toutes les personnes ab
 
 ## Recherche avancée {#advanced-search}
 
-La recherche avancée vous permet de créer des filtres précis en combinant des conditions. Ouvrez-la en cliquant sur **Advanced** sous la zone de recherche de la page People, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Names**, **Demographics** (y compris **Grade** et **School**), **Contact Information**, **Membership & Groups** (statut de membre, campus, date d'ajout, appartenance à un groupe et catégorie de groupe), **Activity** (dons et présences) et **Custom Fields**.
+La recherche avancée vous permet de créer des filtres précis en combinant des conditions. Ouvrez-la en cliquant sur **Advanced** sous la zone de recherche de la page People, puis développez une catégorie et cochez les champs sur lesquels filtrer (vous pouvez cliquer sur le nom du champ ou sur sa case), en choisissant un opérateur et une valeur pour chacun. Les catégories comprennent **Names**, **Demographics** (y compris **Grade** et **School**), **Contact Information**, **Membership & Groups** (statut de membre, campus, date d'ajout, compte de connexion, appartenance à un groupe et catégorie de groupe), **Activity** (dons et présences) et **Custom Fields**.
 
 Il n'y a pas de bouton de recherche : les résultats se mettent à jour automatiquement environ une demi-seconde après chaque modification d'un filtre, et les personnes doivent satisfaire à tous les filtres cochés. Les filtres activés apparaissent sous forme de puces au-dessus des catégories : cliquez sur le **x** d'une puce pour retirer ce filtre, ou sur **Clear All** pour tous les retirer. Cliquez à nouveau sur **Advanced** pour masquer le panneau.
 
@@ -112,6 +113,8 @@ Il n'y a pas de bouton de recherche : les résultats se mettent à jour automati
 **Birth Month** et **Anniversary Month** comportent une option **This month**. Une [liste enregistrée](./lists.md) qui utilise cette option suit toujours le calendrier : une liste « Birthdays this month » affiche donc les anniversaires de décembre en décembre, sans avoir à être modifiée.
 
 Pour retrouver les nouvelles personnes, ouvrez **Membership & Groups** et cochez **Date Added**. Le filtre commence sur **in the last N days** avec 30 renseigné, ce qui permet de trouver en un clic toutes les personnes ajoutées au cours du dernier mois ; modifiez le nombre de jours, ou passez à *equals / after / before* pour choisir une date. **Birth Date** et **Anniversary** proposent également **in the last N days**. La date d'ajout n'est enregistrée que pour les personnes créées depuis fin octobre 2026 : les personnes ajoutées auparavant n'ont pas de date, et ce filtre ne les trouve donc pas.
+
+**Has Login** (sous **Membership & Groups**) trouve les personnes qui ont un compte B1 (**Oui**) ou qui n'en ont pas encore (**Non**). Enregistrez la recherche **Non** comme une [Liste](./lists.md) pour suivre les personnes qui ont encore besoin d'une invitation. Elle n'apparaît que si vous pouvez consulter les personnes.
 
 ### Trouver les personnes qui n'ont pas donné
 

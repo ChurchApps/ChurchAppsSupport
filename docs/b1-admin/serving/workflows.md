@@ -377,6 +377,7 @@ The **Triggers** tab on a confirmation workflow explains how cards are started r
 
 - Cards start when you **Notify** volunteers on a published plan (see [Notifying Volunteers](./plan-validation.md#notifying-volunteers)). Each new, unanswered assignment gets one card. Saving, publishing, copying, or auto-filling a plan doesn't contact anyone on its own, and penciled-in plans send nothing.
 - Volunteers still get the usual in-app alert. Email and text follow-up come from the workflow.
+- When the volunteer is a child, their parents get the request too, and the card's history shows each message sent to a parent. See [When a Volunteer Is a Child](./plans.md#child-volunteers).
 - When the volunteer **accepts or declines**, their card closes automatically, along with any follow-up tasks linked to it.
 - The card drawer shows the position, service date, and a link to the plan. Instead of **Complete**, the button reads **Record follow-up done**. Clicking it records that someone followed up, but the card stays open and assigned (shown as **Awaiting response**) until the volunteer responds or the response deadline passes.
 - The response deadline is the end of the last service time that the position's team serves in. If the plan has no matching times, it's the end of the service day. If nobody has answered by then, the card closes with **Response deadline passed** and a **Review unanswered serving request** task goes to the card's current owner or the ministry leader so someone can decide how to cover the spot. The assignment stays **Unconfirmed**.

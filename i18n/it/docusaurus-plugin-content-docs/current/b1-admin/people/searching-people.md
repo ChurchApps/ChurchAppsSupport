@@ -63,7 +63,7 @@ Nella vista **Tabella**, le persone sono elencate per cognome, poi per nome. Puo
 
 Il primo clic ordina la colonna in modo crescente (dalla A alla Z, dal più giovane al più anziano, data più vecchia prima), e la freccia accanto all'intestazione indica la direzione. Le persone senza un valore in quella colonna vengono sempre elencate per ultime. Questo rende semplice trovare le persone in ordine alfabetico, per età o per qualsiasi altra colonna visibile. B1 ricorda l'ordinamento su questo dispositivo, quindi la tabella resta ordinata allo stesso modo dopo aver ricaricato la pagina o essere tornato più tardi.
 
-## Personalizzare le colonne
+## Personalizzare le colonne {#customizing-columns}
 
 Non tutte le informazioni devono essere visibili contemporaneamente. Puoi scegliere quali colonne compaiono nella tabella:
 
@@ -77,6 +77,7 @@ Non tutte le informazioni devono essere visibili contemporaneamente. Puoi scegli
    - **Genere**, **Classe**, **Scuola**, **Stato di membro**, **Numero donatore**, **Campus**, **Stato civile** e **Anniversario**
    - **Note per il cartellino**
    - **Data di aggiunta** — quando è stata creata la scheda della persona
+   - **Has Login**, **Login Email** e **Login Created** -- se la persona ha un account B1, l'email con cui accede e la data in cui ha creato l'account, che può essere precedente al giorno in cui è entrata nella tua chiesa (disponibile solo se puoi visualizzare le persone)
    - **Opzione eliminazione** — aggiunge un'icona di eliminazione a ogni riga (disponibile solo se puoi modificare le persone)
    Il **Numero donatore** è deselezionato per impostazione predefinita. Attivalo se la tua chiesa numera i suoi donatori, e clicca sulla sua intestazione per ordinare per quella colonna.
 3. La tabella si aggiorna subito in base alle tue selezioni. Clicca su **Fatto** (oppure **Chiudi**) per chiudere la finestra **Seleziona colonne**. B1 ricorda le tue colonne su questo dispositivo.
@@ -101,7 +102,7 @@ Per interrogazioni più avanzate, come trovare tutti quelli che non sono venuti 
 
 ## Ricerca avanzata {#advanced-search}
 
-La Ricerca avanzata ti permette di creare filtri precisi combinando più condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo un operatore e un valore per ciascuno. Le categorie includono **Nomi**, **Dati demografici** (con **Classe** e **Scuola**), **Recapiti**, **Appartenenza e gruppi** (stato di membro, campus, data di aggiunta, appartenenza a un gruppo e categoria di gruppo), **Attività** (donazioni e presenze) e **Campi personalizzati**.
+La Ricerca avanzata ti permette di creare filtri precisi combinando più condizioni. Aprila cliccando su **Avanzata** sotto la casella di ricerca nella pagina Persone, poi espandi una categoria e seleziona i campi su cui vuoi filtrare (puoi cliccare sul nome del campo oppure sulla sua casella), scegliendo un operatore e un valore per ciascuno. Le categorie includono **Nomi**, **Dati demografici** (con **Classe** e **Scuola**), **Recapiti**, **Appartenenza e gruppi** (stato di membro, campus, data di aggiunta, presenza di un account B1, appartenenza a un gruppo e categoria di gruppo), **Attività** (donazioni e presenze) e **Campi personalizzati**.
 
 Non c'è un pulsante di ricerca: i risultati si aggiornano automaticamente circa mezzo secondo dopo che modifichi un filtro, e le persone devono corrispondere a tutti i filtri selezionati. I filtri attivi compaiono come chip sopra le categorie — clicca sulla **x** di un chip per rimuovere quel filtro, oppure su **Cancella tutto** per rimuoverli tutti. Clicca di nuovo su **Avanzata** per nascondere il pannello.
 
@@ -112,6 +113,8 @@ Non c'è un pulsante di ricerca: i risultati si aggiornano automaticamente circa
 **Mese di nascita** e **Mese dell'anniversario** includono l'opzione **Questo mese**. Un [elenco salvato](./lists.md) che la usa segue sempre il calendario, quindi un elenco "Compleanni di questo mese" mostra i compleanni di dicembre a dicembre senza bisogno di modificarlo.
 
 Per trovare le persone nuove, apri **Appartenenza e gruppi** e seleziona **Data di aggiunta**. Parte da **negli ultimi N giorni** con 30 già inserito, così puoi trovare tutti quelli aggiunti nell'ultimo mese con un solo clic; cambia il numero di giorni, oppure passa a *uguale a / dopo / prima di* per scegliere una data. **Data di nascita** e **Anniversario** offrono anch'essi **negli ultimi N giorni**. La Data di aggiunta viene registrata solo per le persone create dalla fine di ottobre 2026; le persone aggiunte in precedenza non hanno una data, quindi questo filtro non le trova.
+
+**Has Login** (sotto **Appartenenza e gruppi**) trova le persone che hanno un account B1 (**Sì**) oppure che non ce l'hanno ancora (**No**). Salva la ricerca **No** come [Lista](./lists.md) per tenere traccia di chi deve ancora ricevere un invito. Appare solo se puoi visualizzare le persone.
 
 ### Trovare le persone che non hanno donato
 

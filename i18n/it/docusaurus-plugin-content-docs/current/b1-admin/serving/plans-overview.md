@@ -85,7 +85,7 @@ Se la tua chiesa ha collegato un [fornitore di SMS](../settings/church-settings.
 3. Scrivi il tuo **Messaggio**. Puoi fare clic su un segnaposto per inserire il nome di ciascun volontario o il nome della tua chiesa.
 4. Fai clic su **Invia**. B1 indica quanti SMS sono stati inviati.
 
-Ogni volontario assegnato nell'intervallo di date riceve un solo SMS al numero di cellulare presente nel suo profilo, anche se serve in più date. Le persone che condividono lo stesso numero di telefono (ad esempio, un telefono di famiglia) ricevono un solo SMS. I volontari che hanno risposto STOP a un messaggio precedente vengono saltati.
+Ogni volontario assegnato nell'intervallo di date riceve un solo SMS al numero di cellulare presente nel suo profilo, anche se serve in più date. Le persone che condividono lo stesso numero di telefono (ad esempio, un telefono di famiglia) ricevono un solo SMS. I volontari che hanno risposto STOP a un messaggio precedente vengono saltati. Quando un volontario è un bambino, anche i suoi genitori ricevono l'SMS, che inizia con il nome del bambino (vedi [Quando un volontario è un bambino](./plans.md#child-volunteers)).
 
 :::info
 Gli SMS vengono inviati tramite il fornitore di SMS della tua chiesa, quindi si applicano le sue tariffe. Se la tua chiesa ha esaurito i crediti SMS, l'invio si interrompe e la finestra te lo segnala. Un singolo invio raggiunge al massimo 200 volontari: se ne hai di più, restringi l'intervallo di date.

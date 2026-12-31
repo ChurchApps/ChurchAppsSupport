@@ -37,6 +37,10 @@ B1 Admin integreres med **Stripe**, **Kingdom Funding**, **Paystack** (for menig
 Stripe-hemmeligheten din (Secret Key) vises bare én gang. Kopier den til et trygt sted før du forlater Stripe-dashbordet. Hvis du mister den, må du generere en ny nøkkel.
 :::
 
+:::info
+Alle som kan redigere menighetens innstillinger får en e-post når nettgaver settes opp eller kontoen endres. Se [E-post når innstillingene for gaver endres](giving-settings.md#change-alerts).
+:::
+
 ## Velge valuta {#choosing-your-currency}
 
 Etter at du har valgt Stripe som leverandør, vises en nedtrekksmeny **Currency** ved siden av API-nøklene dine. Velg valutaen som tilsvarer oppgjørsvalutaen til Stripe-kontoen din, slik at gaver belastes riktig.

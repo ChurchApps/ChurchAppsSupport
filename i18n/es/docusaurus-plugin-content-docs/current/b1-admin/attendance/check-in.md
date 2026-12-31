@@ -182,7 +182,7 @@ Añada el enlace de registro a la página "Planifique su visita" o "Soy nuevo" d
 
 B1 primero busca personas que ya estén en **Personas**. Un miembro de la familia se relaciona con una persona existente cuando exactamente una persona tiene el mismo nombre y el mismo correo electrónico o teléfono. Un niño introducido sin correo electrónico ni teléfono se relaciona por nombre dentro del hogar que sí se relacionó. Las personas relacionadas se reutilizan tal como están: el registro nunca cambia sus datos, su foto ni su estado de membresía, y cualquier persona nueva se une al hogar relacionado.
 
-Cuando nadie coincide, el registro crea un nuevo hogar con el apellido del contacto principal, con un registro de persona para cada miembro de la familia. Todas las personas nuevas se añaden a **Personas** con el estado de membresía **Visitante**, y el contacto principal es el jefe del hogar.
+Cuando nadie coincide, el registro crea un nuevo hogar con el apellido del contacto principal, con un registro de persona para cada miembro de la familia. Todas las personas nuevas se añaden a **Personas** con el estado de membresía **Visitante**, y el contacto principal es el jefe del hogar. Como cualquiera puede abrir la página de registro, no puede añadir a un **Cónyuge** a una familia que ya tiene: esa persona se guarda como **Otro**, y el personal puede [cambiar el rol](../people/adding-people.md#managing-households).
 
 Tanto las personas relacionadas como las nuevas se añaden al grupo que eligió (si aún no están en él) y se registra su asistencia cuando esta opción está activada. Los comentarios se guardan como una nota en el contacto principal.
 

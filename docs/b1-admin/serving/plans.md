@@ -145,6 +145,12 @@ Each plan has additional settings you can configure by clicking **Edit** next to
 On the member signup page, each plan's open positions are listed by category and then by name. Members see every upcoming week with open positions unless you turn on **Show only the next week of each plan type** in [Settings > Volunteer Signup](../settings/church-settings.md#volunteer-signup).
 :::
 
+## When a Volunteer Is a Child {#child-volunteers}
+
+Parents can answer for a child who serves. When you schedule someone with the **Child** household role, the **Head** and **Spouse** of their household also get the serving requests, emailed schedules, texts, and reminders, starting with the child's name (for example, "For Emma: ..."). The parent can accept or decline, add blockout dates, and set scheduling preferences for the child in the B1 app. When they answer, leaders are told who did, for example "Sarah (for Emma) accepted".
+
+This works even if the child has no email, phone, or login. If a child and parent share an email address or phone number, that address or number gets one message, not two. The household roles have to be right for this to work; see [Managing Households](../people/adding-people.md#managing-households). For what parents see, see [Managing Your Child's Schedule](../../b1-church/plans/viewing-plans.md#your-childs-schedule).
+
 ## Volunteer Reminders {#volunteer-reminders}
 
 B1 can automatically remind volunteers ahead of the services they are scheduled for, so you do not have to chase down your team each week. Reminders go to **everyone scheduled** — both those who have confirmed and those who have not yet responded. The exception is a request sent through a [confirmation workflow](./workflows.md#serving-assignment-confirmations): that volunteer gets reminders only after they accept, since the workflow handles following up until then. Each reminder email includes the volunteer's position(s), the service date, the plan notes, and your custom message.
@@ -168,7 +174,7 @@ Volunteers who have not yet confirmed get **Accept** and **Decline** buttons rig
 
 ### Text Reminders
 
-The **Text** option only appears when your church has a texting provider connected. Texts go out through your church's texting provider, and each text may cost your church. A volunteer only receives a text reminder if they have turned on **Text messages** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) and have a mobile number on their profile. Staff with permission to send texts can turn **Text reminders** on for a volunteer from the volunteer's [record](../people/adding-people.md#text-reminders). Each text starts with your church's name, is kept to a single text message, and ends with "Reply STOP to opt out." Anyone who replies STOP stops receiving texts from your church. For STOP replies to reach B1, paste the **Inbound (STOP) webhook URL** from your [texting settings](../settings/church-settings.md#texting) into your provider's inbound message webhook.
+The **Text** option only appears when your church has a texting provider connected. Texts go out through your church's texting provider, and each text may cost your church. A volunteer only receives a text reminder if they have turned on **Text messages** in their [Notification Preferences](../../b1-church/getting-started/notification-preferences.md) and have a mobile number on their profile. A parent who gets a child's reminders needs both of these on their own profile. Staff with permission to send texts can turn **Text reminders** on for a volunteer from the volunteer's [record](../people/adding-people.md#text-reminders). Each text starts with your church's name, is kept to a single text message, and ends with "Reply STOP to opt out." Anyone who replies STOP stops receiving texts from your church. For STOP replies to reach B1, paste the **Inbound (STOP) webhook URL** from your [texting settings](../settings/church-settings.md#texting) into your provider's inbound message webhook.
 
 To text everyone scheduled over a range of dates right away, use **Text Volunteers** on the [Plans Overview](./plans-overview.md#texting-everyone-scheduled).
 

@@ -63,6 +63,8 @@ POST /membership/users/login
 
 响应中没有顶层令牌。每个 `userChurches` 条目都带有一个限定于该教会的 `jwt`；后续请求中应以 `Authorization: Bearer <jwt>` 的形式发送。`user.jwt` 仅标识用户（不包含教会和权限），每个 `apis` 条目都有自己的 `jwt`，其声明与教会令牌相同，另外还包含 `apiName`。以上所有令牌都会在 2 天后过期；此后 `user.jwt` 仍可在 30 天内作为 `jwt` 回传至该端点，以获取新的响应。
 
+条目还可以带有 `actFor`，即该人可以代为行事的子女，格式为 `[{ id, name }]`。这仅用于决定显示内容：API 会自行检查每个请求（参见[代子女行事](./doing.md#acting-for-a-child)）。
+
 若教会的数据在登录过程中无法读取，该教会会被排除在 `userChurches` 之外，其 ID 会列于 `unavailableChurchIds` 中。该字段与 `incompleteChurchRoleLookup`（当部分角色查询失败时为 `true`）仅在出现问题时才会出现。
 
 该示例做了简化。每个 `church` 还包含 `archivedDate`、地址字段以及保存其标志设置的 `settings` 数组；每个小组还包含 `tags`；每项权限还包含 `contentId`；`apis` 中可能包含一个 `ReportingApi` 条目，其 `permissions` 列表为空。登录失败时返回 `401` 及 `{ "errors": ["Login failed"] }`；失败次数过多时返回 `429`。

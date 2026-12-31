@@ -33,6 +33,16 @@ Profilsiden viser navnet og e-postadressen din til venstre, med en knapp **Redig
 
 For å oppdatere opplysningene dine, rediger feltene og klikk på knappen **Lagre endringer**. En melding **Endringer lagret.** bekrefter oppdateringen. Klikk på **Avbryt** (eller lenken **Tilbake til** med navnet ditt) for å gå tilbake til profilen din uten å lagre. Klikk på øyeikonet i et passordfelt for å vise eller skjule det du skrev.
 
+## Endre e-postadressen din {#changing-your-email}
+
+B1 kontrollerer at du eier en ny e-postadresse før du kan logge inn med den.
+
+1. På profilsiden klikker du på **Rediger**.
+2. Skriv den nye adressen i **Email** og klikk **Save Changes**. B1 sender en 6-sifret kode til den nye adressen, og feltet **Email code** vises.
+3. Skriv inn koden og klikk **Save Changes** igjen.
+
+Den gamle adressen fungerer fortsatt til du skriver inn koden. Koden gjelder i 15 minutter. Hvis den utløper, last siden på nytt og start på nytt.
+
 ## Endre passordet ditt {#changing-your-password}
 
 1. På profilsiden klikker du på **Rediger**.

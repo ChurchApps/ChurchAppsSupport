@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+`SUPPORT_EMAIL` is the address your server sends from. It also receives alerts, such as the nightly list of online payments that were never recorded as gifts, so use a mailbox someone reads.
+
 Three providers worth knowing about:
 
 #### Resend — simplest free option (100 emails/day)

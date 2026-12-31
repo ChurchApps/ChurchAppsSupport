@@ -28,6 +28,8 @@ Der schnellste Weg, Ihr Verzeichnis zu exportieren, führt direkt über die Seit
 3. Klicken Sie im Seitenkopf der Seite Personen auf die Schaltfläche **Exportieren**.
 4. Eine CSV-Datei namens `people.csv` wird auf Ihren Computer heruntergeladen. Sie enthält die Personen aus Ihren aktuellen Ergebnissen mit Name, Kontaktdaten, Adresse, Klassenstufe und Schule sowie anderen Standardfeldern. Haben Sie nicht gesucht, enthält der Export Ihr gesamtes Verzeichnis, auch wenn die Seite nur den ersten Teil anzeigt.
 
+Wenn auf der Seite People die [Spalten](searching-people.md#customizing-columns) **Has Login**, **Login Email** oder **Login Created** aktiviert sind, enthält die Datei diese ebenfalls.
+
 Die Datei enthält außerdem eine Spalte für jedes [Eigene Feld](../settings/custom-fields.md) Ihrer Gemeinde. Sie steht nach den Standardspalten und trägt den Namen des Feldes als Überschrift:
 
 - Text und Zahlen erscheinen so, wie sie eingegeben wurden, Datumsangaben als Kurzdatum, Ja/Nein-Felder als *Ja* oder *Nein* und Auswahlfelder als Bezeichnung der gewählten Option.

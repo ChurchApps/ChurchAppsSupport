@@ -11,7 +11,7 @@ Este documento registra la evaluación de ChurchApps de riesgos asociados con tr
 
 </div>
 
-**Última revisión:** Abril de 2026
+**Última revisión:** diciembre de 2026
 
 ## 1. Detalles de transferencia
 
@@ -20,20 +20,30 @@ Este documento registra la evaluación de ChurchApps de riesgos asociados con tr
 | **Exportador de datos** | Iglesias que usan ChurchApps (Controladores de datos) ubicadas en el Reino Unido/EEA |
 | **Importador de datos** | ChurchApps (Procesador de datos), operando desde los Estados Unidos |
 | **Categorías de sujetos de datos** | Miembros de iglesia, asistentes, visitantes, donantes, voluntarios, niños (gestionados por padres/administradores) |
-| **Categorías de datos personales** | Nombres, direcciones de correo electrónico, números de teléfono, direcciones postales, fechas de nacimiento, género, estado civil, fotos de perfil, registros de donación, registros de asistencia, membresías de grupo, asignaciones de voluntarios, historial de mensajería |
-| **Datos sensibles** | Ninguno recopilado intencionalmente. No se almacenan datos de salud, datos biométricos ni antecedentes penales. ChurchApps nunca almacena detalles de cuentas financieras (tarjetas de crédito, cuentas bancarias) -- estas son manejadas directamente por Stripe. |
+| **Categorías de datos personales** | Nombres, direcciones de correo electrónico, números de teléfono, direcciones postales, fechas de nacimiento, género, estado civil, fotos de perfil, registros de donación, registros de asistencia, membresías de grupo, asignaciones de voluntarios, historial de mensajería, registros de inicio de sesión, y cualquier campo personalizado, nota, formulario y documento que agregue una iglesia |
+| **Datos sensibles** | La membresía y la asistencia a una iglesia pueden revelar creencias religiosas (artículo 9 del RGPD). Las iglesias también pueden ingresar datos de salud, sobre todo alergias de niños en las notas de las etiquetas de nombre. También se guardan registros de donativos y mensajes privados. Nunca se almacenan los números completos de tarjetas ni de cuentas bancarias. |
 | **Propósito de la transferencia** | Proporcionar servicios de software de gestión de iglesia (gestión de miembros, donaciones, seguimiento de asistencia, comunicaciones, programación de voluntarios, registro de eventos) |
 | **País de destino** | Estados Unidos |
-| **Mecanismo de transferencia** | Cláusulas contractuales estándar de la UE (SCCs) y Apéndice de transferencia de datos internacional del Reino Unido (IDTA), incorporadas a través de la Adenda de procesamiento de datos de AWS |
+| **Mecanismo de transferencia** | Cláusulas contractuales estándar de la UE (SCC) y Apéndice de transferencia internacional de datos del Reino Unido (IDTA), incorporadas a través de la Adenda de procesamiento de datos de AWS. Otros subprocesadores se rigen por sus propios acuerdos, enumerados abajo |
 
 ## 2. Subprocesadores
 
 | Subprocesador | Rol | Ubicación | Mecanismo de transferencia |
 |---|---|---|---|
 | **Amazon Web Services (AWS)** | Alojamiento de infraestructura, almacenamiento de datos, entrega de contenido (región us-east-2) | Estados Unidos | AWS DPA con SCCs (incluidas automáticamente en los términos de servicio de AWS) |
-| **Stripe** | Procesamiento de pagos para donaciones | Estados Unidos | Stripe DPA con SCCs |
+| **Vercel** | Alojamiento de los sitios de b1.church y la aplicación para miembros, y herramientas de IA para sitios web | Estados Unidos | Por confirmar |
+| **Sentry** | Informes de errores y grabaciones de algunas visitas, con el texto oculto | Estados Unidos | Por confirmar |
+| **Google** (Analytics, reCAPTCHA, Maps, notificaciones push) | Conteos de uso, verificaciones de robots, mapas, notificaciones | Estados Unidos | Por confirmar |
+| **HubSpot** | Registros de contacto de las iglesias que se registran | Estados Unidos | Por confirmar |
+| **Mautic** | Registros de contacto de las iglesias que se registran, y conteos de inicios de sesión de los líderes de iglesia | Por confirmar | Por confirmar |
+| **OpenRouter** y **OpenAI**, con las empresas de IA a las que se conecta OpenRouter | Chat de ayuda, búsqueda de personas con IA, herramientas de IA para sitios web y sermones | Estados Unidos | Por confirmar |
+| **Expo** y **Apple** | Notificaciones push | Estados Unidos | Por confirmar |
+| **OpenStreetMap** | Ubica la dirección de una iglesia en el mapa (sin datos de miembros) | Reino Unido y UE | No necesario para datos de miembros |
+| **Stripe**, si la iglesia lo usa | Procesamiento de pagos para donativos | Estados Unidos | DPA de Stripe con SCC |
 
-Los datos de tarjetas de crédito y cuentas bancarias se transmiten directamente desde el navegador del usuario a Stripe y nunca se almacenan en o se transmiten a través de servidores de ChurchApps.
+Las iglesias también pueden conectar otros servicios de pago, mensajes de texto y almacenamiento de archivos bajo su propio acuerdo con ese servicio. Vea [Seguridad de datos](./data-security.md#sub-processors) para la lista y lo que recibe cada uno.
+
+Con Stripe, los datos de la tarjeta se envían directamente desde el navegador o teléfono de quien dona a Stripe. ChurchApps nunca almacena los números completos de tarjetas ni de cuentas bancarias.
 
 ## 3. Evaluación de riesgo
 
@@ -47,7 +57,8 @@ Los datos de tarjetas de crédito y cuentas bancarias se transmiten directamente
 - El acceso al servidor de producción se limita a dos individuos que son miembros de la junta directiva de ChurchApps.
 - Los desarrolladores, voluntarios y otros miembros de la junta no tienen acceso a servidores de producción ni bases de datos.
 - Los servidores de base de datos están detrás de un firewall y no son directamente accesibles desde Internet.
-- Los datos de la iglesia se separan lógicamente -- cada iglesia solo puede acceder a sus propios datos a través de controles de acceso a nivel de aplicación.
+- Los trabajos automáticos también llegan a los servidores para publicar actualizaciones y mantener las bases de datos.
+- Cada iglesia solo puede acceder a sus propios datos mediante controles de acceso a nivel de aplicación.
 
 ### 3.3 Segregación de datos
 
@@ -55,7 +66,7 @@ Los datos de cada iglesia se guardan en su propio archivo de base de datos, sepa
 
 ### 3.4 Minimización de datos
 
-- No se almacena información de tarjeta de crédito o cuenta bancaria (manejada por Stripe).
+- No se almacenan los números completos de tarjetas ni de cuentas bancarias.
 - Las contraseñas se almacenan usando hash unidireccional y no se pueden recuperar.
 - Las iglesias controlan qué datos recopilan de sus miembros.
 
@@ -64,7 +75,7 @@ Los datos de cada iglesia se guardan en su propio archivo de base de datos, sepa
 ChurchApps proporciona herramientas técnicas que permiten a las iglesias cumplir con solicitudes de sujetos de datos:
 
 - **Acceso y portabilidad:** Exportación completa de datos en formato JSON legible por máquina.
-- **Eliminación:** Anonimización en todos los módulos, reemplazando datos personales con valores genéricos mientras se conservan registros agregados requeridos para reportes financieros.
+- **Eliminación:** Anonimización en todos los módulos, reemplazando datos personales con valores genéricos mientras se conservan registros agregados requeridos para reportes financieros. Las copias de seguridad aún pueden contener a la persona durante hasta 30 días.
 - **Restricción:** El estado de membresía inactivo excluye individuos de búsqueda, directorio, reportes y mensajería mientras retiene su registro.
 - **Rectificación:** Los miembros y administradores pueden editar información personal a través de la aplicación.
 
@@ -76,25 +87,23 @@ ChurchApps se compromete a notificar a las iglesias afectadas dentro de 72 horas
 
 El riesgo principal asociado con datos alojados en EE.UU. es el acceso potencial de autoridades del gobierno estadounidense bajo la sección 702 de FISA u Orden ejecutiva 12333. Este riesgo se evalúa como **bajo** por las siguientes razones:
 
-- ChurchApps procesa datos de membresía y asistencia de iglesia, no datos de valor de inteligencia.
+- ChurchApps procesa registros de iglesias, que tienen poco valor de inteligencia, aunque pueden revelar creencias religiosas.
 - Los sujetos de datos son miembros de iglesia y asistentes -- no categorías típicamente dirigidas por programas de vigilancia.
-- No se almacena datos personales sensibles (salud, cuentas financieras, opiniones políticas).
 - El DPA de AWS incluye compromisos con respecto a solicitudes de acceso del gobierno e informes de transparencia.
 - El Marco de privacidad de datos UE-EE.UU. (establecido en 2023) proporciona protecciones adicionales para transferencias de datos a organizaciones estadounidenses certificadas.
 
 ## 4. Conclusión general de riesgo
 
-El riesgo para los sujetos de datos de esta transferencia internacional se evalúa como **bajo**. La combinación de:
+Los registros son sensibles. Pueden revelar creencias religiosas, e incluyen datos de niños, algunos datos de salud, donativos y mensajes privados. Una filtración podría causar daño real, así que las salvaguardas importan más que el bajo valor de inteligencia de los datos. Son:
 
-- Cláusulas contractuales estándar como mecanismo de transferencia legal
+- Cláusulas Contractuales Tipo para el almacenamiento de los registros de iglesias en AWS
 - Encriptación en tránsito y en reposo
-- Controles de acceso estricto con solo dos individuos autorizados
+- Inicio de sesión en los servidores de producción limitado a dos personas autorizadas
 - Un archivo de base de datos separado para cada iglesia
-- Sin almacenamiento de detalles de cuentas financieras
-- Baja sensibilidad y bajo valor de inteligencia de los datos procesados
-- Herramientas técnicas para ejercer todos los derechos del sujeto de datos
+- Sin almacenamiento de números completos de tarjetas ni de cuentas bancarias, ni de contraseñas legibles
+- Herramientas técnicas para ejercer los derechos del interesado
 
-proporciona medidas complementarias adecuadas para asegurar que los datos transferidos reciban un nivel de protección esencialmente equivalente al garantizado dentro del Reino Unido/EEA.
+Con estas salvaguardas, el riesgo restante de almacenar registros de iglesias en Estados Unidos se evalúa como **bajo a medio**. Los acuerdos marcados como "Por confirmar" en la sección 2 aún no forman parte de esta conclusión.
 
 ## 5. Programa de revisión
 

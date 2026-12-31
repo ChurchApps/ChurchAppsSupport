@@ -98,6 +98,23 @@ To rename a field, change its `label`, not its `key`: values are stored by key, 
 You don't have to write the JSON yourself. **Download .json** on the pack, give the file and the [Customizations](./customizations.md) page to an AI assistant, and describe the field you want. Paste its reply into the editor, which checks it before anything is published.
 :::
 
+## Showing a Field to Members {#showing-a-field-to-members}
+
+Custom fields are for staff only unless you open them to members. To show a person field on each member's own profile in the B1 app, add `memberApp` to the field in the pack:
+
+- `"memberApp": "view"` -- members can see their own value.
+- `"memberApp": "edit"` -- members can also change it.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Publish the pack, and the field appears under **Additional info** on the member's [profile](../../b1-church/getting-started/editing-your-profile.md#additional-info). If your church has a [Directory Approval Group](../profile/approving-profile-changes.md), members' changes go to that group first. Otherwise they are saved right away.
+
+:::warning
+A member always sees their own value in a field you mark this way, even if you limited which staff can view it. Don't mark fields that hold private staff notes.
+:::
+
 ## Removing a Field
 
 Delete the field from the pack (along with the places it is shown) and publish. The field is archived: it disappears from profiles, forms and search, but its stored values are kept. Deleting a whole pack works the same way: fields only that pack defined are archived, and their values are kept. Each pack keeps its version history, so **History / Rollback** brings back an earlier version.

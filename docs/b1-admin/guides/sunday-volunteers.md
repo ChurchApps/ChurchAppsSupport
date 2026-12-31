@@ -109,8 +109,9 @@ Assigned volunteers automatically see their plans and can respond.
 1. Volunteers see their plans on [B1.church and in the B1 App](../../b1-church/plans/viewing-plans.md)
 2. They can accept or decline assignments directly from their phone or computer
 3. They can set blockout dates for weeks they're unavailable and [scheduling preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences), and subscribe to their accepted serving times in their own calendar app. For volunteers who don't use the app, you can enter block-out dates on the team's page (see [Block-Out Dates](../serving/plans.md#block-out-dates))
-4. Plans can be printed for rehearsals or posted backstage, with a chord chart page for each song if you check **Include chord charts**
-5. Volunteers can browse and sign up for open positions via the [volunteer signup page](../../b1-church/serving/volunteer-signup.md)
+4. Parents can answer requests and set blockout dates for a child who serves (see [When a Volunteer Is a Child](../serving/plans.md#child-volunteers))
+5. Plans can be printed for rehearsals or posted backstage, with a chord chart page for each song if you check **Include chord charts**
+6. Volunteers can browse and sign up for open positions via the [volunteer signup page](../../b1-church/serving/volunteer-signup.md)
 
 :::tip
 Push notifications in the B1 App alert volunteers when they receive new assignments or when plans change.

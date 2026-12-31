@@ -34,7 +34,7 @@ B1 Admin은 주일 전에 계획에 문제가 없는지 자동으로 확인합�
 한 자원봉사자가 같은 계획 안에서 시간이 겹치는 두 자리에 배정되어 있으면, 검증 패널이 충돌을 표시합니다. 예: *"Jane Smith: time conflict between Worship Leader and Children's Check-in during Sunday Service."*(Jane Smith: 주일 예배 중 Worship Leader와 Children's Check-in 사이에 시간 충돌.) 이렇게 중복 배정을 주일 아침 문제가 되기 전에 잡아냅니다.
 
 ### 일정 차단 날짜 {#blockout-dates}
-자원봉사자는 B1 App에서 참석할 수 없는 날짜를 설정할 수 있습니다. 차단된 날짜에 해당하는 계획에 누군가 배정되어 있으면, 검증 패널이 충돌을 자동으로 표시하므로 대체자를 찾을 수 있습니다.
+자원봉사자는 B1 App에서 참석할 수 없는 날짜를 설정할 수 있습니다. 차단된 날짜 중 하나에 해당하는 계획에 누군가 배정되어 있으면, 검증 패널이 충돌을 자동으로 표시하므로 대체자를 찾을 수 있습니다. 부모는 봉사하는 자녀의 이 날짜를 설정할 수 있습니다([자원봉사자가 자녀인 경우](./plans.md#child-volunteers) 참고).
 
 같은 자원봉사자는 자리 목록, **Assign Position**(자리 배정) 대화 상자, [계획 개요](./plans-overview.md) 격자에서도 이름 옆에 빨간 **Unavailable**(사용 불가) 배지로 표시됩니다. 앱을 사용하지 않는 자원봉사자의 차단 날짜는 팀의 **Block-out dates**(차단 날짜) 카드에서 스태프가 추가할 수 있습니다([차단 날짜](./plans.md#block-out-dates) 참고).
 

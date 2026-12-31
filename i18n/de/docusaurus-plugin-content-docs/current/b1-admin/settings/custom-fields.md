@@ -98,6 +98,23 @@ Um ein Feld umzubenennen, ändern Sie sein `label`, nicht seinen `key`: Werte we
 Sie müssen das JSON nicht selbst schreiben. Klicken Sie beim Paket auf **.json herunterladen**, geben Sie die Datei und die Seite [Anpassungen](./customizations.md) einem KI-Assistenten und beschreiben Sie das gewünschte Feld. Fügen Sie die Antwort in den Editor ein, der sie prüft, bevor etwas veröffentlicht wird.
 :::
 
+## Ein Feld für Mitglieder anzeigen {#showing-a-field-to-members}
+
+Benutzerdefinierte Felder sind nur für Mitarbeitende bestimmt, sofern Sie sie nicht für Mitglieder öffnen. Um ein Personenfeld im eigenen Profil jedes Mitglieds in der B1-App anzuzeigen, fügen Sie `memberApp` im Paket zum Feld hinzu:
+
+- `"memberApp": "view"` -- Mitglieder können ihren eigenen Wert sehen.
+- `"memberApp": "edit"` -- Mitglieder können ihn auch ändern.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Veröffentlichen Sie das Paket, dann erscheint das Feld unter **Zusätzliche Informationen** im [Profil](../../b1-church/getting-started/editing-your-profile.md#additional-info) des Mitglieds. Wenn Ihre Gemeinde eine [Verzeichnis-Genehmigungsgruppe](../profile/approving-profile-changes.md) hat, gehen Änderungen der Mitglieder zuerst an diese Gruppe. Andernfalls werden sie sofort gespeichert.
+
+:::warning
+Ein Mitglied sieht immer seinen eigenen Wert in einem Feld, das Sie so markieren, selbst wenn Sie eingeschränkt haben, welche Mitarbeitenden es einsehen können. Markieren Sie keine Felder, die private Notizen von Mitarbeitenden enthalten.
+:::
+
 ## Ein Feld entfernen
 
 Löschen Sie das Feld aus dem Paket (zusammen mit den Stellen, an denen es angezeigt wird) und veröffentlichen Sie. Das Feld wird archiviert: Es verschwindet aus Profilen, Formularen und der Suche, aber seine gespeicherten Werte bleiben erhalten. Das Löschen eines ganzen Pakets funktioniert ebenso: Felder, die nur dieses Paket definiert hat, werden archiviert, und ihre Werte bleiben erhalten. Jedes Paket behält seinen Versionsverlauf, sodass **Verlauf / Zurücksetzen** eine frühere Version wiederherstellt.

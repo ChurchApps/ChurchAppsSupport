@@ -21,7 +21,15 @@ Les utilisateurs disposant de l'autorisation Server.Admin peuvent accéder au pa
 
 1. Connectez-vous à [admin.b1.church](https://admin.b1.church)
 2. Ouvrez le [menu de navigation rapide](../b1-admin/introduction.md#getting-around-with-the-jump-menu), développez **Paramètres**, puis cliquez sur **Administration du serveur**. (Vous pouvez aussi aller directement à `admin.b1.church/admin`.)
-3. Le panneau d'administration du serveur liste ses sections à gauche, en trois groupes : **Répertoire** (Églises, Utilisateurs, Se faire passer pour un utilisateur), **Opérations** (Tâches en arrière-plan, Commons, Tendances d'utilisation) et **Système** (Recherches de traduction, Santé du serveur, Migrations de base de données)
+3. Le panneau d'administration du serveur liste ses sections à gauche, en trois groupes : **Répertoire** (Églises, Utilisateurs, Se faire passer pour un utilisateur), **Opérations** (Aujourd'hui, Tâches en arrière-plan, Commons, Tableau de bord) et **Système** (Recherches de traduction, Santé du serveur, Migrations de base de données)
+
+## Aujourd'hui {#today}
+
+La section **Aujourd'hui** indique ce qui nécessite une intervention humaine maintenant. Pour l'instant, une seule de ses six cases est utilisée : **Tâches planifiées**. Les autres indiquent **Pas encore surveillé**.
+
+**Tâches planifiées** affiche **Toutes exécutées à temps**, ou le nombre de tâches nécessitant une attention. Les tâches arrêtées ou qui échouent sans cesse sont listées sous les cases, chacune avec son lieu d'exécution (**AWS** ou **GitHub**) et sa dernière réussite. Si la vérification elle-même échoue, la case indique **Impossible de vérifier** ou **Impossible de vérifier GitHub**, afin qu'un échec de vérification ne ressemble jamais à une bonne nouvelle. La page se rafraîchit toutes les 5 minutes.
+
+Les tâches GitHub ne sont vérifiées que sur le serveur de production de ChurchApps, qui envoie aussi un courriel au support une seule fois lorsque l'une d'elles cesse de réussir. Les données proviennent de [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Réinitialiser la connexion à deux facteurs
 
@@ -111,6 +119,19 @@ Les églises ne peuvent pas envoyer de courriels rédigés par l'église (courri
 3. Cliquez sur la pastille et confirmez pour approuver l'église, ou pour révoquer une approbation.
 
 Le personnel des églises demande l'approbation avec le bouton **Demander un examen** de la boîte de dialogue Envoyer un courriel de B1 Admin. La demande est envoyée par courriel à l'adresse de soutien et indique le nom de l'église, son identifiant, sa date d'inscription, son emplacement et la personne qui a fait la demande. Une église peut envoyer une seule demande par semaine. Voir [Limites des courriels rédigés par l'église](/docs/developer/architecture/notifications#church-authored-email-limits) pour l'allocation quotidienne et la suspension automatique en cas de rebonds et de plaintes.
+
+## Tableau de bord {#scorecard}
+
+La section **Tableau de bord** a remplacé Tendances d'utilisation. Elle comporte une ligne pour chacun des 12 derniers mois complets :
+
+- **Connectés** -- églises dont quelqu'un s'est connecté à B1 Admin, B1, Lessons.church ou FreePlay, avec un nombre pour chaque produit. Les téléviseurs FreePlay comptent aussi.
+- **FreeShow** -- une estimation, car FreeShow n'a pas de connexion : les ordinateurs qui l'ont ouvert ce mois-là, selon Google Analytics, divisés par 3.
+- **Églises actives** -- églises connectées plus l'estimation FreeShow.
+- **Pays** -- où se trouvent les églises connectées.
+- **Nouvelles qui sont restées** -- parmi les églises inscrites ce mois-là, celles qui se sont connectées au moins 5 jours sur leurs 90 premiers jours. Cette colonne reste vide tant que toutes n'ont pas écoulé leurs 90 jours.
+- **Coût par église** et **Équivalent par église** -- ce que coûte chaque église active, à côté de ce qu'une église moyenne paierait pour des outils similaires.
+
+Pointez sur un nombre souligné pour voir comment il a été calculé. **Ce que signifient les chiffres**, sous le tableau, explique chaque colonne. Les colonnes qui dépendent de FreeShow restent vides tant que Google Analytics n'est pas connecté sur le serveur.
 
 ## Rapport sur les nouvelles églises {#new-churches-report}
 

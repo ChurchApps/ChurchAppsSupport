@@ -37,6 +37,10 @@ B1 Admin integrates with **Stripe**, **Kingdom Funding**, **Paystack** (for chur
 Your Stripe Secret Key is only shown once. Copy it to a secure location before navigating away from the Stripe dashboard. If you lose it, you will need to generate a new key.
 :::
 
+:::info
+Everyone who can edit your church's settings gets an email when online giving is set up or its account changes. See [Email When Giving Settings Change](giving-settings.md#change-alerts).
+:::
+
 ## Choosing Your Currency {#choosing-your-currency}
 
 After selecting Stripe as your provider, a **Currency** dropdown appears alongside your API keys. Pick the currency that matches your Stripe account's settlement currency so donations are charged correctly.

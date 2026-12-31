@@ -28,6 +28,8 @@ La forma más rápida de exportar su directorio es directamente desde la página
 3. Haga clic en el botón **Export** en el encabezado de la página People.
 4. Se descargará a su computadora un archivo CSV llamado `people.csv` con las personas que estén en sus resultados actuales, incluidos su nombre, datos de contacto, dirección, grado y escuela, y otros campos estándar. Si no ha hecho ninguna búsqueda, la exportación incluye todo su directorio, aunque la página solo muestre la primera parte.
 
+Si las columnas **Has Login**, **Login Email** o **Login Created** de la página People están marcadas ([columnas](searching-people.md#customizing-columns)), el archivo también las incluye.
+
 El archivo también tiene una columna por cada [campo personalizado](../settings/custom-fields.md) de su iglesia, colocada después de las columnas estándar y con el nombre del campo como encabezado:
 
 - Los textos y números aparecen tal como se introdujeron, las fechas como fecha corta, los campos Sí/No como *Yes* o *No*, y los campos de opción múltiple como la etiqueta de la opción.

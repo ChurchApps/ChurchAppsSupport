@@ -89,7 +89,7 @@ La impresora se añade a la lista y queda seleccionada. Haz una [impresión de p
 Las impresoras agregadas con una opción ZPL, TSPL o ESC/POS deben aceptar impresión de red sin procesar en el puerto 9100, que es el valor predeterminado habitual. Si la etiqueta de prueba sale con un tamaño incorrecto, pruebe la otra resolución. Si imprime líneas de código o nada, pruebe el otro lenguaje.
 
 :::info
-Si no ve las opciones ZPL, TSPL y ESC/POS, actualice B1 Church Checkin desde la tienda de aplicaciones.
+Las opciones ZPL, TSPL y ESC/POS requieren una instalación reciente de B1 Church Checkin. Una instalación anterior puede no mostrarlas, o puede mostrarlas pero no imprimir. En cualquier caso, actualice la aplicación desde la tienda de aplicaciones.
 :::
 
 :::tip

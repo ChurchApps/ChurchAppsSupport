@@ -53,6 +53,7 @@ Una richiesta può includere il nome della persona, la foto, la data di nascita,
 - **Nuova foto** mostra l'immagine caricata. Applicandola, la foto della persona viene sostituita.
 - **Rimuovi foto** compare quando il membro ha toccato **Rimuovi foto** nell'app. Applicandola, la foto viene eliminata e la sua scheda mostra l'immagine predefinita.
 - **Anniversario** mostra la nuova data dell'anniversario. Applicandola, la data viene salvata nella scheda della persona.
+- **I campi personalizzati della tua chiesa** compaiono con il loro nome quando la chiesa [consente ai membri di modificarli](../settings/custom-fields.md#showing-a-field-to-members). Un elenco di scelte è separato da virgole, e un campo sì/no mostra *Sì* o *No*. Per applicare queste modifiche devi avere il permesso di modificare le persone. Se un campo personalizzato non può essere salvato, un messaggio ne spiega il motivo, nessuna parte della richiesta viene applicata e l'attività resta aperta.
 
 Il compito si chiude automaticamente una volta applicate le modifiche.
 

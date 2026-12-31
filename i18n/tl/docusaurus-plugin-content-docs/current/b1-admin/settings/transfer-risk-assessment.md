@@ -11,7 +11,7 @@ Ang dokumentong ito ay nag-record ng pagtatasa ng ChurchApps ng mga panganib na 
 
 </div>
 
-**Huling sinuri:** April 2026
+**Huling sinuri:** Disyembre 2026
 
 ## 1. Transfer Details
 
@@ -20,20 +20,30 @@ Ang dokumentong ito ay nag-record ng pagtatasa ng ChurchApps ng mga panganib na 
 | **Data Exporter** | Mga parokya na gumagamit ng ChurchApps (Data Controllers) na matatagpuan sa UK/EEA |
 | **Data Importer** | ChurchApps (Data Processor), na gumagana mula sa United States |
 | **Categories of Data Subjects** | Mga miyembro ng parokya, mga dumalo, mga bisita, mga donors, mga volunteer, mga bata (pinamamahalaan ng mga magulang/administrators) |
-| **Categories of Personal Data** | Mga pangalan, email addresses, mga numero ng telepono, mga postal address, mga petsa ng pagsilang, kasarian, marital status, mga larawan ng profile, mga record ng donasyon, mga record ng dumalo, mga miyembro ng grupo, mga paglalaan ng volunteer, messaging history |
-| **Sensitive Data** | Walang layunin na nakolekta. Walang health data, biometric data, o criminal records ang nakaimbak. Ang mga detalye ng financial account (credit cards, bank accounts) ay hindi kailanman nakaimbak ng ChurchApps — ang mga ito ay hinahawakan direkta ng Stripe. |
+| **Categories of Personal Data** | Mga pangalan, email addresses, mga numero ng telepono, mga postal address, mga petsa ng pagsilang, kasarian, marital status, mga larawan ng profile, mga record ng donasyon, mga record ng dumalo, mga miyembro ng grupo, mga paglalaan ng volunteer, messaging history, mga record ng sign-in, at anumang custom field, tala, form, at dokumentong idinadagdag ng simbahan |
+| **Sensitive Data** | Ang pagiging miyembro at pagdalo sa simbahan ay maaaring maglantad ng relihiyosong paniniwala (GDPR Article 9). Maaari ring maglagay ang mga simbahan ng health data, kadalasan ay allergy ng mga bata sa mga tala ng name tag. Iniimbak din ang mga tala ng regalo at pribadong mensahe. Hindi kailanman iniimbak ang buong numero ng card at bank account. |
 | **Purpose of Transfer** | Pagbibigay ng mga serbisyo ng software ng pamamahala ng parokya (management ng miyembro, mga donasyon, pagsubaybay ng dumalo, mga komunikasyon, pag-schedule ng volunteer, pagpaparehistro ng kaganapan) |
 | **Destination Country** | United States |
-| **Transfer Mechanism** | EU Standard Contractual Clauses (SCCs) at UK International Data Transfer Addendum (IDTA), na isinasama sa pamamagit ng AWS Data Processing Addendum |
+| **Transfer Mechanism** | EU Standard Contractual Clauses (SCCs) at UK International Data Transfer Addendum (IDTA), na isinama sa pamamagitan ng AWS Data Processing Addendum. Nakabatay sa sarili nilang kasunduan ang iba pang sub-processor, na nakalista sa ibaba |
 
 ## 2. Sub-Processors
 
 | Sub-Processor | Role | Location | Transfer Mechanism |
 |---|---|---|---|
 | **Amazon Web Services (AWS)** | Infrastructure hosting, data storage, content delivery (us-east-2 region) | United States | AWS DPA na may SCCs (awtomatikong kasama sa AWS Service Terms) |
-| **Stripe** | Payment processing para sa mga donasyon | United States | Stripe DPA na may SCCs |
+| **Vercel** | Hosting para sa mga website ng b1.church at member app, at mga AI website tool | United States | Kinukumpirma pa |
+| **Sentry** | Mga error report at recording ng ilang bisita, na nakatago ang teksto | United States | Kinukumpirma pa |
+| **Google** (Analytics, reCAPTCHA, Maps, push notifications) | Bilang ng paggamit, pagsusuri ng robot, mga mapa, notification | United States | Kinukumpirma pa |
+| **HubSpot** | Mga contact record ng mga simbahang nagpapatala | United States | Kinukumpirma pa |
+| **Mautic** | Mga contact record ng mga simbahang nagpapatala, at bilang ng sign-in ng mga church leader | Kinukumpirma pa | Kinukumpirma pa |
+| **OpenRouter** at **OpenAI**, kasama ang mga AI company na kinokonekta ng OpenRouter | Help chat, AI people search, mga AI tool para sa website at sermon | United States | Kinukumpirma pa |
+| **Expo** at **Apple** | Push notifications | United States | Kinukumpirma pa |
+| **OpenStreetMap** | Hinahanap ang address ng simbahan sa mapa (walang datos ng miyembro) | United Kingdom at EU | Hindi kailangan para sa datos ng miyembro |
+| **Stripe**, kung ginagamit ito ng simbahan | Pagproseso ng bayad para sa mga regalo | United States | Stripe DPA na may SCCs |
 
-Ang credit card at bank account data ay direktang ipinapadala mula sa browser ng user sa Stripe at hindi kailanman nakaimbak o ipinadala sa pamamagit ng mga server ng ChurchApps.
+Maaari ring ikonekta ng mga simbahan ang iba pang serbisyo sa pagbabayad, texting, at file storage sa ilalim ng sarili nilang kasunduan sa serbisyong iyon. Tingnan ang [Data Security](./data-security.md#sub-processors) para sa listahan at kung ano ang natatanggap ng bawat isa.
+
+Sa Stripe, direktang ipinapadala ang detalye ng card mula sa browser o telepono ng nagbibigay papunta sa Stripe. Hindi kailanman nag-iimbak ang ChurchApps ng buong numero ng card o bank account.
 
 ## 3. Risk Assessment
 
@@ -47,7 +57,8 @@ Ang credit card at bank account data ay direktang ipinapadala mula sa browser ng
 - Ang produksyon ng access sa server ay limitado sa dalawang indibidwal na mga miyembro ng board ng directors ng ChurchApps.
 - Ang mga developers, volunteers, at iba pang mga miyembro ng board ay walang access sa production servers o databases.
 - Ang mga database servers ay nasa likod ng isang firewall at hindi direktang accessible mula sa internet.
-- Ang data ng parokya ay logically separated — bawat parokya ay maaari lamang mag-access ng sariling data nito sa pamamagit ng application-level access controls.
+- Umaabot din sa mga server ang mga automated job para maglabas ng update at mag-ingat ng mga database.
+- Bawat simbahan ay makaka-access lamang sa sarili nitong datos sa pamamagitan ng application-level access controls.
 
 ### 3.3 Data Segregation
 
@@ -55,7 +66,7 @@ Ang datos ng bawat simbahan ay nakaimbak sa sarili nitong database file, hiwalay
 
 ### 3.4 Data Minimization
 
-- Walang credit card o bank account information na nakaimbak (hinahawakan ng Stripe).
+- Hindi iniimbak ang buong numero ng card at bank account.
 - Ang mga password ay nakaimbak gamit ang one-way hashing at hindi maaaring makuha.
 - Ang mga parokya ay nag-kontrol kung anong data ang kanilang kinokolekta mula sa kanilang mga miyembro.
 
@@ -64,7 +75,7 @@ Ang datos ng bawat simbahan ay nakaimbak sa sarili nitong database file, hiwalay
 Ang ChurchApps ay nagbibigay ng mga technical tools na nagpapahintulot sa mga parokya na tuparin ang mga kahilingan ng data subject:
 
 - **Access & Portability:** Kabuuang data export sa machine-readable JSON format.
-- **Erasure:** Anonymization sa lahat ng module, na pinapalitan ang personal data ng generic values habang pinapanatili ang aggregate records na kinakailangan para sa financial reporting.
+- **Erasure:** Anonymization sa lahat ng module, na pinapalitan ang personal data ng generic values habang pinapanatili ang aggregate records na kinakailangan para sa financial reporting. Maaaring hawakan pa rin ng mga backup copy ang taong ito nang hanggang 30 araw.
 - **Restriction:** Ang inactive membership status ay nagsasawalat sa mga indibidwal mula sa search, directory, reports, at messaging habang pinapanatili ang kanilang record.
 - **Rectification:** Ang mga miyembro at administrators ay maaaring mag-edit ng personal information sa pamamagit ng application.
 
@@ -76,25 +87,23 @@ Ang ChurchApps ay nagsasangkot upang notisahin ang mga apektadong parokya sa loo
 
 Ang pangunahing panganib na nauugnay sa US-hosted data ay ang potensyal na access ng mga US government authorities sa ilalim ng FISA Section 702 o Executive Order 12333. Ang panganib na ito ay sinuri bilang **low** para sa mga susunod na dahilan:
 
-- Ang ChurchApps ay nagpoproseso ng membership at attendance data ng parokya, hindi data ng intelligence value.
+- Pinoproseso ng ChurchApps ang mga tala ng simbahan, na may kaunting intelligence value, bagama't maaari nilang ilantad ang relihiyosong paniniwala.
 - Ang mga data subjects ay mga miyembro at dumalo ng parokya — hindi mga kategorya na karaniwang target ng surveillance programs.
-- Walang sensitive na personal data (kalusugan, financial accounts, political opinions) ang nakaimbak.
 - Ang AWS's DPA ay may commitments tungkol sa mga government access requests at transparency reporting.
 - Ang EU-US Data Privacy Framework (na itatag sa 2023) ay nagbibigay ng karagdagang safeguards para sa data transfers sa certified US organizations.
 
 ## 4. Overall Risk Conclusion
 
-Ang panganib sa mga data subjects mula sa international transfer na ito ay sinuri bilang **low**. Ang kombinasyon ng:
+Sensitibo ang mga tala. Maaari nilang ilantad ang relihiyosong paniniwala, at kasama rito ang mga detalye ng mga bata, ilang detalye sa kalusugan, mga regalo, at pribadong mensahe. Maaaring magdulot ng tunay na pinsala ang isang breach, kaya mas mahalaga ang mga safeguard kaysa sa mababang intelligence value ng datos. Ang mga ito ay:
 
-- Standard Contractual Clauses bilang legal transfer mechanism
+- Standard Contractual Clauses para sa pag-iimbak ng mga tala ng simbahan sa AWS
 - Encryption in transit at at rest
-- Mahigpit na access controls na may dalawang lamang na authorized individuals
+- Sign-in sa mga production server na limitado sa dalawang awtorisadong indibidwal
 - Hiwalay na database file para sa bawat simbahan
-- Walang pag-iimbak ng financial account details
-- Mababang sensitivity at mababang intelligence value ng data na napoproseso
-- Mga technical tools para sa pagsasagawa ng lahat ng data subject rights
+- Walang pag-iimbak ng buong numero ng card o bank account, o nababasang password
+- Mga technical tool para sa pagsasagawa ng data subject rights
 
-nagbibigay ng sapat na karagdagang measures upang masiguro na ang transferred data ay nakakatanggap ng isang antas ng proteksyon na karaniwang katulad ng garantisado sa loob ng UK/EEA.
+Sa mga safeguard na ito, ang natitirang panganib sa pag-iimbak ng mga tala ng simbahan sa United States ay tinatayang **low to medium**. Hindi pa bahagi ng konklusyong ito ang mga kasunduang may markang "Being confirmed" sa seksyon 2.
 
 ## 5. Review Schedule
 

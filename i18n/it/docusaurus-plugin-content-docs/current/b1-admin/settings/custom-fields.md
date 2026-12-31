@@ -98,6 +98,23 @@ Per rinominare un campo, cambia la sua `label`, non la sua `key`: i valori sono 
 Non devi scrivere il JSON da solo. Usa **Scarica .json** sul pacchetto, dai il file e la pagina [Personalizzazioni](./customizations.md) a un assistente IA e descrivi il campo che ti serve. Incolla la sua risposta nell'editor, che la controlla prima di pubblicare qualsiasi cosa.
 :::
 
+## Mostrare un campo ai membri {#showing-a-field-to-members}
+
+I campi personalizzati sono solo per il personale, a meno che tu non li apra ai membri. Per mostrare un campo persona sul profilo di ciascun membro nell'app B1, aggiungi `memberApp` al campo nel pacchetto:
+
+- `"memberApp": "view"` -- i membri possono vedere il proprio valore.
+- `"memberApp": "edit"` -- i membri possono anche modificarlo.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Pubblica il pacchetto e il campo compare sotto **Informazioni aggiuntive** nel [profilo](../../b1-church/getting-started/editing-your-profile.md#additional-info) del membro. Se la tua chiesa ha un [Gruppo di approvazione della rubrica](../profile/approving-profile-changes.md), le modifiche dei membri vanno prima a quel gruppo. Altrimenti vengono salvate subito.
+
+:::warning
+Un membro vede sempre il proprio valore in un campo contrassegnato in questo modo, anche se hai limitato quali membri dello staff possono visualizzarlo. Non contrassegnare campi che contengono note private dello staff.
+:::
+
 ## Rimuovere un campo
 
 Elimina il campo dal pacchetto (insieme ai punti in cui viene mostrato) e pubblica. Il campo viene archiviato: scompare da profili, moduli e ricerca, ma i valori memorizzati vengono conservati. Eliminare un intero pacchetto funziona allo stesso modo: i campi definiti solo da quel pacchetto vengono archiviati, e i loro valori vengono conservati. Ogni pacchetto mantiene la propria cronologia delle versioni, quindi **Cronologia / Ripristino** riporta una versione precedente.

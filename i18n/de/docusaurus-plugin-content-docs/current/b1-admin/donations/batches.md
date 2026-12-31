@@ -42,6 +42,14 @@ Auf einem Telefon wird jeder Stapel als Karte mit beschrifteten Feldern angezeig
 
 Ihr neuer Stapel erscheint in der Liste und ist bereit für die Spenden.
 
+Um mehrere wöchentliche Stapel nacheinander anzulegen, klicken Sie auf **Speichern und weiteren hinzufügen** statt auf **Speichern**. B1 speichert den Stapel und lässt das Formular mit dem nächsten, bereits ausgefüllten Stapel geöffnet:
+
+- Das Datum wird um eine Woche nach hinten verschoben.
+- Ein Name, der auf eine Zahl endet, zählt hoch, sodass *Woche 1* zu *Woche 2* wird.
+- Ein Name, der auf das Datum des Stapels endet, wandert mit diesem mit, sodass *Sonntagsopfer - 3. Jan.* zu *Sonntagsopfer - 10. Jan.* wird. Jeder andere Name bleibt so, wie Sie ihn eingegeben haben.
+
+Ändern Sie bei Bedarf eines der beiden Felder und speichern Sie anschließend erneut. Wenn Sie fertig sind, klicken Sie beim letzten Stapel auf **Speichern**, oder auf **Abbrechen**, wenn Sie den vorausgefüllten Stapel nicht anlegen möchten.
+
 ## Mit Stapeln arbeiten
 
 - **Spenden anzeigen** -- klicken Sie auf einen Stapelnamen, um ihn zu öffnen und alle enthaltenen einzelnen Spenden zu sehen. Dort können Sie Spenden hinzufügen, bearbeiten oder entfernen oder auf **Import CSV** klicken, um viele Spenden auf einmal aus einer Tabelle hinzuzufügen (siehe [Spenden aus einer CSV-Datei importieren](recording-donations.md#importing-donations-from-a-csv-file)).

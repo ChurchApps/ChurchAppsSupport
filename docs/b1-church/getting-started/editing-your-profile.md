@@ -25,7 +25,7 @@ Your profile page in the member portal lets you update your contact information,
 
 ## Opening Your Profile
 
-Tap your profile photo in the top app bar, or tap **Edit Profile** at the top of the **More** page or on your [Me page](./me-page.md), to open **Your profile** at `/mobile/profileEdit`. The page is one sheet of sections -- **Photo & name**, **Contact**, **Household**, **Account**, and **Privacy** -- each showing your current information with an **Edit** link (or **Add Family Member** / **Change**) that opens a panel where you make changes.
+Tap your profile photo in the top app bar, or tap **Edit Profile** at the top of the **More** page or on your [Me page](./me-page.md), to open **Your profile** at `/mobile/profileEdit`. The page is one sheet of sections -- **Photo & name**, **Contact**, **Additional info** (only when your church uses it), **Household**, **Account**, and **Privacy** -- each showing your current information with an **Edit** link (or **Add Family Member** / **Change**) that opens a panel where you make changes.
 
 ## Photo & Name and Contact
 
@@ -40,6 +40,12 @@ Make your changes in the panel and tap **Save Changes**. Photos can be PNG or JP
 If your church requires approval for directory changes, the page says "Changes to your profile go to church staff for approval." and the button reads **Submit for Approval** -- your edits are submitted as a request instead of applying immediately. See [Approving Profile Changes](/docs/b1-admin/profile/approving-profile-changes) for how your church reviews these.
 :::
 
+## Additional Info {#additional-info}
+
+Your church can show some of its own fields on your profile, such as a T-shirt size or an emergency contact. They appear in the **Additional info** section with your current answers. If your church hasn't opened any fields to members, the section isn't there.
+
+If the section has an **Edit** link, tap it to change the fields your church lets you update, then tap **Save Changes** (or **Submit for Approval**). Fields you can only view aren't in the panel. If an answer doesn't fit the field, a note appears under it and you can't save until you fix it; a link has to start with `https://`.
+
 ## Household
 
 The Household section shows the other people linked to your household, each with their household role (Head, Spouse, Child, and so on). Tap a household member to view their details, or tap **Edit** next to a child to update their profile (see [Editing a Child's Profile](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ To add a family member who isn't in the system yet:
 1. Tap **Add Family Member**.
 2. Enter their **First Name**. **Last Name** starts filled in with your last name; change it if theirs is different.
 3. Optionally add their **Title**, **Email**, and **Mobile Phone**, and tap **Add Photo** to give them a picture.
-4. Pick their **Household Role**: **Head**, **Spouse**, **Child**, or **Other** (the default).
+4. Pick their **Household Role**: **Head**, **Spouse**, **Child**, or **Other** (the default). If you aren't the Head or Spouse yourself, someone you add as **Head** or **Spouse** is saved as **Other**; church staff can change the role.
 5. Tap **Add**. They appear under **Pending Family Members** with their role; tap **Remove** to take someone off the list. Repeat for anyone else.
 6. Tap **Save Changes** (or **Submit for Approval**).
 
@@ -74,7 +80,7 @@ Your changes go to church staff as a request, and the child's record updates onc
 The Account section manages your login rather than your church profile. Tap **Edit** to open it:
 
 - **Display Name** — the first and last name shown on your login (separate from the name on your church profile). Its **Save** button appears once you change it.
-- **Change Email** — update the email address you use to sign in.
+- **Change Email** — update the email address you use to sign in. When you tap **Save**, B1 emails a 6-digit code to the new address. Enter it in **Email code** and tap **Save** again to finish. Until then you keep signing in with your old address. The code works for 15 minutes; to get another, tap **Send a new code**, then **Save**.
 - **Change Password** — enter your current password, then your new password twice. Your new password must be at least 8 characters.
 
 Each part has its own **Save** button.

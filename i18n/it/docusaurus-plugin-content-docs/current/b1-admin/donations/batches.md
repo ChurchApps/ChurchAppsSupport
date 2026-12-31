@@ -42,6 +42,14 @@ Su un telefono, ogni lotto appare come una scheda impilata con i suoi campi etic
 
 Il tuo nuovo lotto compare nell'elenco, pronto per aggiungere le donazioni.
 
+Per impostare più lotti settimanali di seguito, fai clic su **Salva e aggiungi un altro** invece di **Salva**. B1 salva il lotto e mantiene aperto il modulo con il successivo già compilato:
+
+- La data si sposta di una settimana in avanti.
+- Un nome che termina con un numero aumenta di uno, quindi *Settimana 1* diventa *Settimana 2*.
+- Un nome che termina con la data del lotto si sposta insieme ad essa, quindi *Offerta della domenica - 3 gen* diventa *Offerta della domenica - 10 gen*. Qualsiasi altro nome resta come lo hai digitato.
+
+Cambia una delle due caselle se necessario, poi salva di nuovo. Quando hai finito, fai clic su **Salva** per l'ultimo lotto, oppure su **Annulla** se non vuoi quello già compilato.
+
 ## Lavorare con i lotti
 
 - **Visualizzare le donazioni** -- clicca sul nome di un lotto per aprirlo e vedere tutte le singole donazioni che contiene. Da lì puoi aggiungere, modificare o rimuovere donazioni, oppure cliccare su **Importa CSV** per aggiungere molte donazioni in una volta da un foglio di calcolo (vedi [Importare donazioni da un file CSV](recording-donations.md#importing-donations-from-a-csv-file)).

@@ -106,7 +106,8 @@ Report parameters are passed as query string values (e.g. `?startDate=2024-01-01
 | `groupAttendanceDownload` | Group Attendance Download | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Headcount Trend | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Lapsed Givers | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Usage Trends | Server.Admin | — |
+| `scorecard` | Scorecard | Server.Admin | — |
+| `usageTrends` | Usage Trends (no longer used by B1 Admin) | Server.Admin | — |
 
 ## Platform Endpoints
 

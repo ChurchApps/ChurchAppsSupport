@@ -48,6 +48,27 @@ Ipinapakita ng bawat takda ang **service date**, kasunod ang **pangalan ng plano
 Maaaring magpadala ang iyong simbahan ng **mga paalala** bago ang mga serbisyong naka-iskedyul ka, sa pamamagitan ng email at bilang abiso sa app. Kung nagpapadala ng text ang iyong simbahan, maaari mo rin itong matanggap sa pamamagitan ng text sa pag-on ng **Text messages** sa iyong [Notification Preferences](../getting-started/notification-preferences.md). Kung hindi ka pa sumasagot, maaari mong i-**Accept** o i-**Decline** mismo mula sa email ng paalala -- hindi kailangang mag-sign in.
 :::
 
+## Pamamahala sa Iskedyul ng Iyong Anak {#your-childs-schedule}
+
+Kung may batang naglilingkod sa iyong household, maaari kang sumagot para sa kanila mula sa sarili mong account. Hindi nila kailangan ng login.
+
+Isang hanay ng mga button sa itaas ng pahinang Plans ang nagpapakita ng **Me** at pangalan ng bawat bata. I-tap ang isang bata para makita ang kanilang iskedyul. Pagkatapos, maaari mong:
+
+- **Accept** o **Decline** ang kanilang mga request, kasama ang **Accept all**
+- Magdagdag o mag-alis ng kanilang **Blockout dates**
+- I-edit ang kanilang **Scheduling preferences**
+- Tingnan ang kanilang paparating at nakaraang assignment
+
+I-tap ang **Me** para bumalik sa sarili mong iskedyul. Nasa sarili mo lamang na iskedyul ang **Sign up to serve** at **Serving calendar**.
+
+Kapag binuksan mo ang isang plan na kasama ang anak mo, lalabas ang mga posisyon niya sa seksyong may heading na **For** at pangalan niya (halimbawa, **For Emma**), kasama ang parehong button na **Accept** at **Decline**. Kapag sumagot ka, makikita ng mga leader ng ministeryo na sumagot ka para sa anak mo, halimbawa, "Sarah (for Emma) accepted".
+
+Dumarating din sa iyo ang mga kahilingan sa paglilingkod at reminder para sa anak mo, na nagsisimula sa "For Emma:". Ang sarili mong [Notification Preferences](../getting-started/notification-preferences.md) ang nagpapasya kung paano ito makakarating sa iyo.
+
+:::info
+Lumalabas ang mga button kapag ang household role mo ay **Head** o **Spouse** at ang role ng bata ay **Child**. Hindi sila lumalabas para sa batang ipinapakita ng birth date na 18 o mas matanda na. Kung nawawala ang anak mo, hilingin sa simbahan mo na suriin ang mga household role mo, pagkatapos ay mag-sign out at mag-sign in muli.
+:::
+
 ## Pagtanggap ng Maraming Kahilingan nang Sabay {#accepting-several-requests-at-once}
 
 Kapag higit sa isang takda ang naghihintay sa **Needs your reply**, may lalabas na link na **Accept all** sa itaas ng seksyong iyon. I-tap ito para tanggapin ang bawat kahilingang naghihintay sa isang hakbang. Bago tanggapin, sinusuri ng B1 ang bawat kahilingan laban sa iyong iskedyul at nilalaktawan ang mga nasa petsang na-block out mo, lampas na sa signup deadline ng plano, o sabay sa isang bagay na tinanggap mo na (kasama ang isa pang kahilingang tinanggap sa parehong hakbang). Ang mga nilaktawang kahilingan ay nananatili sa listahan na may tala gaya ng "Accepted 2 of 3. Review the remaining requests individually.", kasunod ng isang linya bawat kahilingan na nagsasabi kung bakit (**Blocked out**, **The signup deadline has passed.**, o **Overlaps another assignment**). Kung hindi masuri ng B1 ang iyong iskedyul, walang tatanggapin at makikita mo ang "Unable to check your schedule. Please try again."

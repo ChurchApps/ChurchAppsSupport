@@ -62,8 +62,10 @@ Kapag binuksan mo ang naka-install na app, dederetso ito sa iyong member dashboa
 ## Pag-install sa iPhone (iOS -- Safari) {#installing-on-iphone-ios--safari}
 
 1. Buksan ang **Safari** sa iyong iPhone at pumunta sa `https://yourchurchname.b1.church/mobile/install` (palitan ang `yourchurchname` ng URL slug ng iyong simbahan).
-2. I-tap ang button na **Share** (ang kahon na may arrow na nakaturo pataas) sa ibaba ng screen.
-3. Mag-scroll pababa sa share sheet at i-tap ang **Add to Home Screen**.
+2. I-tap ang **Share** (ang kahon na may arrow na nakaturo pataas). Nakadepende sa layout ng Safari mo kung nasaan ito:
+   - Kung makita mo ang button na **Share** sa toolbar ng Safari, i-tap ito.
+   - Kung hindi, i-tap ang menu button sa tabi ng web address (tatlong tuldok o tatlong linya), pagkatapos ay i-tap ang **Share**.
+3. Mag-scroll pababa sa share sheet at i-tap ang **Add to Home Screen**. Kung wala ito sa listahan, i-tap ang **View More** kung nakikita mo ito, o mag-scroll hanggang sa ibaba at i-tap ang **Edit Actions** para idagdag ito.
 4. Ang pangalan ay default na magiging pangalan ng iyong simbahan. I-tap ang **Add** sa kanang itaas na sulok.
 
 Lalabas ang icon ng app sa home screen mo. I-tap ito para buksan ang member portal sa full-screen mode.

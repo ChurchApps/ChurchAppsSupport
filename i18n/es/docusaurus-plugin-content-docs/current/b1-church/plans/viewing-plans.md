@@ -48,6 +48,27 @@ Cada asignación muestra la **fecha del servicio**, luego el **nombre del plan**
 Es posible que tu iglesia te envíe **recordatorios** antes de los servicios para los que estás programado, por correo electrónico y como notificación de la aplicación. Si tu iglesia envía mensajes de texto, también puedes recibirlos por texto activando **Mensajes de texto** en tus [Preferencias de notificación](../getting-started/notification-preferences.md). Si todavía no has respondido, puedes **Aceptar** o **Rechazar** directamente desde el correo de recordatorio, sin necesidad de iniciar sesión.
 :::
 
+## Administrar el horario de su hijo {#your-childs-schedule}
+
+Si un hijo de su hogar sirve, puede responder por él desde su propia cuenta. No necesita un inicio de sesión.
+
+Una fila de botones cerca de la parte superior de la página Plans muestra **Me** y el nombre de cada hijo. Pulse en un hijo para ver su horario. Luego puede:
+
+- **Accept** o **Decline** sus solicitudes, incluido **Accept all**
+- Añadir o quitar sus **Blockout dates**
+- Editar sus **Scheduling preferences**
+- Ver sus asignaciones próximas y pasadas
+
+Pulse **Me** para volver a su propio horario. **Sign up to serve** y **Serving calendar** solo aparecen en su propio horario.
+
+Cuando abra un plan en el que está su hijo, sus posiciones aparecen en una sección encabezada **For** y su nombre (por ejemplo, **For Emma**), con los mismos botones **Accept** y **Decline**. Cuando responda, los líderes del ministerio ven que respondió por su hijo, por ejemplo "Sarah (for Emma) accepted".
+
+Las solicitudes y recordatorios de servicio de su hijo también llegan a usted, empezando con "For Emma:". Sus propias [Preferencias de notificación](../getting-started/notification-preferences.md) deciden cómo le llegan.
+
+:::info
+Los botones aparecen cuando su rol en el hogar es **Jefe de familia** o **Cónyuge** y el rol del hijo es **Hijo**. No aparecen para un hijo cuya fecha de nacimiento indique que tiene 18 años o más. Si no aparece su hijo, pida a su iglesia que revise los roles de su hogar, y luego cierre sesión y vuelva a entrar.
+:::
+
 ## Aceptar varias solicitudes a la vez {#accepting-several-requests-at-once}
 
 Cuando hay más de una asignación en espera en **Necesita tu respuesta**, aparece un enlace **Aceptar todas** en la parte superior de esa sección. Tócalo para aceptar todas las solicitudes en espera en un solo paso. Antes de aceptar, B1 revisa cada solicitud con tu calendario y omite cualquiera que caiga en una fecha que hayas bloqueado, después de la fecha límite de inscripción del plan, o a la misma hora que algo que ya hayas aceptado (incluida otra solicitud aceptada en el mismo paso). Las solicitudes omitidas permanecen en la lista con una nota como "Aceptadas 2 de 3. Revisa las solicitudes restantes una por una.", seguida de una línea por solicitud que indica el motivo (**Fuera de disponibilidad**, **La fecha límite de inscripción ya pasó.** o **Se superpone con otra asignación**). Si B1 no puede revisar tu calendario, no se acepta nada y ves "No se pudo revisar tu calendario. Inténtalo de nuevo."

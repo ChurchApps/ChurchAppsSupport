@@ -25,7 +25,7 @@ Hinahayaan ka ng pahina ng iyong profile sa member portal na i-update ang iyong 
 
 ## Pagbukas ng Iyong Profile {#opening-your-profile}
 
-I-tap ang larawan ng iyong profile sa itaas na app bar, o i-tap ang **Edit Profile** sa itaas ng pahinang **More** o sa iyong [Me page](./me-page.md), para buksan ang **Your profile** sa `/mobile/profileEdit`. Ang pahina ay iisang sheet ng mga seksyon -- **Photo & name**, **Contact**, **Household**, **Account**, at **Privacy** -- na bawat isa ay nagpapakita ng iyong kasalukuyang impormasyon kasama ang link na **Edit** (o **Add Family Member** / **Change**) na nagbubukas ng panel kung saan ka gagawa ng mga pagbabago.
+I-tap ang larawan ng iyong profile sa itaas na app bar, o i-tap ang **Edit Profile** sa itaas ng pahinang **More** o sa iyong [Me page](./me-page.md), para buksan ang **Your profile** sa `/mobile/profileEdit`. Ang pahina ay iisang sheet ng mga seksyon -- **Photo & name**, **Contact**, **Additional info** (kung ginagamit ito ng simbahan mo), **Household**, **Account**, at **Privacy** -- na bawat isa ay nagpapakita ng iyong kasalukuyang impormasyon kasama ang link na **Edit** (o **Add Family Member** / **Change**) na nagbubukas ng panel kung saan ka gagawa ng mga pagbabago.
 
 ## Photo & Name at Contact {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Gawin ang iyong mga pagbabago sa panel at i-tap ang **Save Changes**. Maaaring P
 Kung nangangailangan ng pag-apruba ng iyong simbahan ang mga pagbabago sa direktoryo, sasabihin ng pahina ang "Changes to your profile go to church staff for approval." at ang button ay magsasabing **Submit for Approval** -- ang iyong mga pag-edit ay ipinapadala bilang kahilingan sa halip na agad na maipatupad. Tingnan ang [Pag-apruba ng mga Pagbabago sa Profile](/docs/b1-admin/profile/approving-profile-changes) para malaman kung paano ito sinusuri ng iyong simbahan.
 :::
 
+## Karagdagang Impormasyon {#additional-info}
+
+Maaaring ipakita ng simbahan mo ang ilan sa sarili nitong field sa iyong profile, gaya ng laki ng T-shirt o emergency contact. Lalabas ang mga ito sa seksyong **Additional info** kasama ang iyong kasalukuyang mga sagot. Kung walang field na binuksan ng simbahan mo sa mga miyembro, wala ang seksyong ito.
+
+Kung may link na **Edit** ang seksyon, i-tap ito para baguhin ang mga field na pinapayagan ka ng simbahan na i-update, pagkatapos ay i-tap ang **Save Changes** (o **Submit for Approval**). Wala sa panel ang mga field na view lamang ang maaari mo. Kung hindi bagay sa field ang sagot, may tala sa ilalim nito at hindi ka makapag-save hanggang maayos ito; kailangang magsimula ang link sa `https://`.
+
 ## Household {#household}
 
 Ipinapakita ng seksyong Household ang iba pang taong nakakabit sa iyong sambahayan, bawat isa ay may kanilang tungkulin sa sambahayan (Head, Spouse, Child, at iba pa). I-tap ang isang miyembro ng sambahayan para tingnan ang kanyang mga detalye, o i-tap ang **Edit** sa tabi ng bata para i-update ang kanyang profile (tingnan ang [Pag-edit ng Profile ng Bata](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ Para magdagdag ng miyembro ng pamilya na wala pa sa sistema:
 1. I-tap ang **Add Family Member**.
 2. Ilagay ang kanyang **First Name**. Ang **Last Name** ay nakapunan na ng apelyido mo; palitan ito kung iba ang sa kanya.
 3. Opsyonal na idagdag ang kanyang **Title**, **Email**, at **Mobile Phone**, at i-tap ang **Add Photo** para bigyan siya ng larawan.
-4. Piliin ang kanyang **Household Role**: **Head**, **Spouse**, **Child**, o **Other** (ang default).
+4. Piliin ang kanilang **Household Role**: **Head**, **Spouse**, **Child**, o **Other** (ang default). Kung hindi ikaw mismo ang Head o Spouse, ang sinumang idinagdag mo bilang **Head** o **Spouse** ay sine-save bilang **Other**; maaaring baguhin ng staff ng simbahan ang role.
 5. I-tap ang **Add**. Lilitaw sila sa ilalim ng **Pending Family Members** kasama ang kanilang tungkulin; i-tap ang **Remove** para alisin ang sinuman sa listahan. Ulitin para sa iba pa.
 6. I-tap ang **Save Changes** (o **Submit for Approval**).
 
@@ -74,7 +80,7 @@ Lumalabas ang **Edit** sa tabi lamang ng mga miyembro ng sambahayan na may role 
 Pinamamahalaan ng seksyong Account ang iyong login sa halip na ang iyong church profile. I-tap ang **Edit** para buksan ito:
 
 - **Display Name** -- ang unang pangalan at apelyidong nakikita sa iyong login (hiwalay sa pangalan sa iyong church profile). Lumalabas ang **Save** nitong button kapag binago mo ito.
-- **Change Email** -- i-update ang email address na ginagamit mo sa pag-sign in.
+- **Change Email** — i-update ang email address na ginagamit mo sa pag-sign in. Kapag i-tap mo ang **Save**, nagpapadala ang B1 ng 6-digit na code sa bagong address. Ilagay ito sa **Email code** at i-tap muli ang **Save** para matapos. Hanggang doon, patuloy kang mag-si-sign in gamit ang lumang address mo. Valid ang code sa loob ng 15 minuto; para makakuha ng bago, i-tap ang **Send a new code**, pagkatapos ay **Save**.
 - **Change Password** -- ilagay ang kasalukuyan mong password, pagkatapos ang bago mong password nang dalawang beses. Dapat hindi bababa sa 8 karakter ang bagong password mo.
 
 May sariling button na **Save** ang bawat bahagi.

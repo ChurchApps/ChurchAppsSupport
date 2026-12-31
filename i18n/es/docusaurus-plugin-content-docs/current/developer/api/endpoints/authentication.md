@@ -63,6 +63,8 @@ Acepta uno de tres tipos de credenciales:
 
 No hay un token en el nivel superior. Cada entrada de `userChurches` incluye un `jwt` limitado a esa iglesia; envíelo como `Authorization: Bearer <jwt>` en las solicitudes siguientes. `user.jwt` identifica solo al usuario (sin iglesia ni permisos), y cada entrada de `apis` tiene su propio `jwt`, con los mismos datos que el token de la iglesia más `apiName`. Todos caducan a los 2 días; `user.jwt` todavía puede enviarse a este endpoint como `jwt` durante 30 días después de eso para obtener una respuesta nueva.
 
+Una entrada también puede incluir `actFor`, los hijos que la persona puede representar como `[{ id, name }]`. Úselo solo para decidir qué mostrar: la API revisa cada solicitud por sí misma (vea [Actuar por un hijo](./doing.md#acting-for-a-child)).
+
 Si los datos de una iglesia no se pueden leer durante el inicio de sesión, esa iglesia se omite de `userChurches` y su ID aparece en `unavailableChurchIds`. Tanto ese campo como `incompleteChurchRoleLookup` (`true` cuando fallaron algunas búsquedas de roles) aparecen solo cuando hay un problema.
 
 El ejemplo está abreviado. Cada `church` también incluye `archivedDate`, sus campos de dirección y un arreglo `settings` con la configuración de su logotipo; cada grupo tiene además `tags`; cada permiso incluye también `contentId`; y `apis` puede incluir una entrada `ReportingApi` con una lista `permissions` vacía. Un inicio de sesión fallido responde `401` con `{ "errors": ["Login failed"] }`, y demasiados intentos fallidos responden `429`.

@@ -42,6 +42,14 @@ En un teléfono, cada lote aparece como una tarjeta apilada con sus campos etiqu
 
 Su nuevo lote aparece en la lista, listo para que agregue donaciones.
 
+Para configurar varios lotes semanales seguidos, haga clic en **Save and add another** en lugar de **Save**. B1 guarda el lote y mantiene el formulario abierto con el siguiente ya completado:
+
+- La fecha se mueve una semana más tarde.
+- Un nombre que termina en un número aumenta, así que *Semana 1* se convierte en *Semana 2*.
+- Un nombre que termina con la fecha propia del lote se mueve con ella, así que *Ofrenda del domingo - 3 ene* se convierte en *Ofrenda del domingo - 10 ene*. Cualquier otro nombre se mantiene como lo escribió.
+
+Cambie cualquiera de los dos campos si lo necesita, y luego guarde de nuevo. Cuando termine, haga clic en **Save** para el último lote, o en **Cancel** si no quiere el que quedó completado.
+
 ## Trabajar con lotes
 
 - **Ver donaciones** -- haga clic en el nombre de un lote para abrirlo y ver todas las donaciones individuales que contiene. Desde ahí puede agregar, editar o quitar donaciones, o hacer clic en **Import CSV** para agregar muchas donaciones a la vez desde una hoja de cálculo (vea [Importar donaciones desde un archivo CSV](recording-donations.md#importing-donations-from-a-csv-file)).

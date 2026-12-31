@@ -23,6 +23,12 @@ All of your church's giving configuration lives in one section of **Settings**. 
 
 Open the [Jump menu](../introduction.md#getting-around-with-the-jump-menu), click **Settings**, and click **Giving** in the left-hand list (the Giving Statements page's **Statement format** button brings you here too). The read-only view shows your provider and currency, for example "Stripe · USD". Click **Edit** to change anything. Every field below is saved together when you click **Save**, and **Cancel** discards the changes.
 
+## Email When Giving Settings Change {#change-alerts}
+
+When a change could affect where your gifts go, B1 emails everyone who can edit your church's settings. The email, "Your online giving settings changed", says who made the change and what it was: giving set up or removed, a new provider, new account keys, a different mode, or other provider settings. It never includes the keys. Changing only fees or the currency, or saving without changes, sends nothing.
+
+If you get this email and didn't expect it, check the **Giving** section and ask the person named in it.
+
 ## Payment Gateway
 
 ### Provider

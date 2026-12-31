@@ -48,6 +48,27 @@ Ogni incarico mostra la **data del servizio**, poi il **nome del piano** e la tu
 La tua chiesa potrebbe inviarti **promemoria** prima dei servizi per cui sei in programma, via email e come notifica nell'app. Se la tua chiesa invia SMS, puoi riceverli anche via SMS attivando i **Messaggi di testo** nelle tue [Preferenze di notifica](../getting-started/notification-preferences.md). Se non hai ancora risposto, puoi **Accettare** o **Rifiutare** direttamente dall'email di promemoria — non serve effettuare l'accesso.
 :::
 
+## Gestire il programma di tuo figlio {#your-childs-schedule}
+
+Se un figlio del tuo nucleo familiare presta servizio, puoi rispondere per lui dal tuo account. Non ha bisogno di un accesso.
+
+Una fila di pulsanti vicino alla parte superiore della pagina Piani mostra **Io** e il nome di ciascun figlio. Tocca un figlio per vedere il suo programma. Puoi poi:
+
+- **Accetta** o **Rifiuta** le sue richieste, incluso **Accetta tutto**
+- Aggiungi o rimuovi le sue **Date di indisponibilità**
+- Modifica le sue **Preferenze di pianificazione**
+- Vedi i suoi incarichi futuri e passati
+
+Tocca **Io** per tornare al tuo programma. **Iscriviti al servizio** e **Calendario del servizio** sono presenti solo nel tuo programma.
+
+Quando apri un piano a cui è assegnato tuo figlio, i suoi incarichi compaiono in una sezione intitolata **Per** e il suo nome (ad esempio, **Per Emma**), con gli stessi pulsanti **Accetta** e **Rifiuta**. Quando rispondi, i responsabili del ministero vedono che hai risposto per tuo figlio, ad esempio "Sarah (per Emma) ha accettato".
+
+Anche le richieste di servizio e i promemoria per tuo figlio arrivano a te, iniziando con "Per Emma:". Le tue [Preferenze di notifica](../getting-started/notification-preferences.md) decidono come ti raggiungono.
+
+:::info
+I pulsanti compaiono quando il tuo ruolo familiare è **Capofamiglia** o **Coniuge** e il ruolo del figlio è **Figlio**. Non compaiono per un figlio la cui data di nascita indica che ha 18 anni o più. Se tuo figlio non compare, chiedi alla tua chiesa di controllare i ruoli familiari, poi esci e rientra.
+:::
+
 ## Accettare più richieste insieme
 
 Quando in **Richiede la tua risposta** sono in attesa più incarichi, compare un link **Accetta tutti** in cima a quella sezione. Tocca per accettare in un solo passaggio ogni richiesta in attesa. Prima di accettare, B1 controlla ogni richiesta con il tuo calendario e salta quelle che cadono in una data che hai bloccato, oltre la scadenza di iscrizione del piano, o nello stesso orario di qualcosa che hai già accettato (compresa un'altra richiesta accettata nello stesso passaggio). Le richieste saltate restano nell'elenco con una nota come "Accettate 2 su 3. Esamina le richieste rimanenti una per una.", seguita da una riga per richiesta che spiega il motivo (**Bloccato**, **La scadenza di iscrizione è passata.** oppure **Si sovrappone a un altro incarico**). Se B1 non riesce a controllare il tuo calendario, non viene accettato nulla e vedi "Impossibile controllare il tuo calendario. Riprova."

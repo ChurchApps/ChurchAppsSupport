@@ -89,7 +89,7 @@ L'imprimante est ajoutée à la liste et sélectionnée. Lancez une [impression 
 Les imprimantes ajoutées avec un choix ZPL, TSPL ou ESC/POS doivent accepter l'impression réseau brute sur le port 9100, qui est la valeur par défaut habituelle. Si l'étiquette de test sort à la mauvaise taille, essayez l'autre résolution. Si elle imprime des lignes de code ou rien du tout, essayez l'autre langage.
 
 :::info
-Si vous ne voyez pas les choix ZPL, TSPL et ESC/POS, mettez à jour B1 Church Checkin depuis la boutique d'applications.
+Les choix ZPL, TSPL et ESC/POS nécessitent une installation récente de B1 Church Checkin. Une installation plus ancienne peut ne pas les afficher, ou les afficher sans parvenir à imprimer. Dans les deux cas, mettez l'application à jour depuis la boutique d'applications.
 :::
 
 :::tip

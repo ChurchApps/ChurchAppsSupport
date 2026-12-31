@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@yourchurch.org
 ```
 
+`SUPPORT_EMAIL` 是您的服务器发件地址。它也会接收提醒，例如每夜列出的未记录为奉献的在线付款清单，因此请使用有人会阅读的邮箱。
+
 值得了解的三个服务商：
 
 #### Resend —— 最简单的免费选项（每天 100 封邮件）

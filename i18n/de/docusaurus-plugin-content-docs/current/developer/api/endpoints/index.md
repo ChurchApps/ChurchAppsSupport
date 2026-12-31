@@ -106,7 +106,8 @@ Berichtsparameter werden als Query-String-Werte übergeben (z.B. `?startDate=202
 | `groupAttendanceDownload` | Download der Gruppenanwesenheit | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Teilnehmerzahl-Trend | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Inaktive Spender | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Nutzungstrends | Server.Admin | — |
+| `scorecard` | Scorecard | Server.Admin | — |
+| `usageTrends` | Nutzungstrends (wird von B1 Admin nicht mehr verwendet) | Server.Admin | — |
 
 ## Plattform-Endpoints
 

@@ -34,6 +34,10 @@ Quando arriva una notifica su un compito o una scheda -- una nuova assegnazione,
 
 Quando una scheda di flusso di lavoro ti viene assegnata, ricevi anche un'email con i dettagli della scheda e un pulsante **Apri scheda** che ti porta allo stesso punto. Se apri un link a una scheda assegnata a qualcun altro, la scheda si apre qui se hai il permesso di visualizzarla.
 
+### Le schede e le attività di tuo figlio {#your-childs-tasks}
+
+Se sei il **Capofamiglia** o il **Coniuge** del tuo nucleo familiare, **Le mie attività** ha anche una sezione per ogni figlio con elementi aperti, come **Per Emma**. Elenca le schede e le attività assegnate a quel figlio. Puoi aprire una scheda e toccare **Completa** (o il suo pulsante di esito) per lui. Posticipare, le note e le righe **Chiama** ed **Email** non sono mostrate a te sulla scheda di un figlio, e le attività semplici di un figlio sono di sola lettura. Questi elementi compaiono solo in **Le mie attività**, non nella Home o nella tua pagina Io.
+
 ## Lavorare una scheda {#working-a-card}
 
 Le schede arrivano dai flussi di lavoro che lo staff configura in B1 Admin (ad esempio, un flusso di follow-up per i visitatori). Tocca una scheda per aprirla. Il pannello mostra:

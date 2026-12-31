@@ -42,6 +42,14 @@ On a phone, each batch shows as a stacked card with its fields labelled (for exa
 
 Your new batch appears in the list, ready for you to add donations.
 
+To set up several weekly batches in a row, click **Save and add another** instead of **Save**. B1 saves the batch and keeps the form open with the next one filled in:
+
+- The date moves one week later.
+- A name that ends in a number counts up, so *Week 1* becomes *Week 2*.
+- A name that ends in the batch's own date moves with it, so *Sunday Offering - Jan 3* becomes *Sunday Offering - Jan 10*. Any other name stays as you typed it.
+
+Change either box if you need to, then save again. When you are done, click **Save** for the last batch, or **Cancel** if you don't want the one that is filled in.
+
 ## Working with Batches
 
 - **View donations** -- click a batch name to open it and see all the individual donations it contains. From there you can add, edit, or remove donations, or click **Import CSV** to add many donations at once from a spreadsheet (see [Importing Donations from a CSV File](recording-donations.md#importing-donations-from-a-csv-file)).

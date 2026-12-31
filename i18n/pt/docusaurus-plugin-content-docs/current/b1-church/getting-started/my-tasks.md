@@ -34,6 +34,10 @@ Quando chega uma notificação sobre uma tarefa ou cartão -- uma nova atribuiç
 
 Quando um cartão de fluxo de trabalho é atribuído a você, também recebe um e-mail com os detalhes do cartão e um botão **Abrir cartão** que leva ao mesmo lugar. Se você abrir um link para um cartão atribuído a outra pessoa, o cartão é aberto aqui quando você tiver permissão para vê-lo.
 
+### Cards e tarefas do seu filho {#your-childs-tasks}
+
+Se você é o **Responsável** ou o **Cônjuge** do seu domicílio, **Minhas tarefas** também tem uma seção para cada criança com itens em aberto, como **Para Emma**. Ela lista os cards e as tarefas atribuídos a essa criança. Você pode abrir um card e tocar em **Concluir** (ou no botão de resultado dele) por ela. Os adiamentos, as anotações e as linhas **Ligar** e **E-mail** não são mostrados para você no card de uma criança, e as tarefas simples de uma criança são somente leitura. Esses itens aparecem somente em **Minhas tarefas**, não na tela Início nem na sua página Eu.
+
 ## Trabalhando um cartão
 
 Os cartões vêm dos fluxos de trabalho que a equipe da igreja configura no B1 Admin (por exemplo, um fluxo de acompanhamento de visitantes). Toque em um cartão para abri-lo. A folha mostra:

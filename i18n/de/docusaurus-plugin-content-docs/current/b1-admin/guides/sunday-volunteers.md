@@ -109,8 +109,9 @@ Zugewiesene Ehrenamtliche sehen ihre Pläne automatisch und können darauf antwo
 1. Ehrenamtliche sehen ihre Pläne auf [B1.church und in der B1-App](../../b1-church/plans/viewing-plans.md)
 2. Sie können Einsätze direkt von ihrem Telefon oder Computer aus annehmen oder ablehnen
 3. Sie können Sperrtermine für Wochen festlegen, in denen sie nicht verfügbar sind, sowie [Planungseinstellungen](../../b1-church/plans/viewing-plans.md#scheduling-preferences) festlegen und ihre angenommenen Dienstzeiten in ihrer eigenen Kalender-App abonnieren. Für Ehrenamtliche, die die App nicht nutzen, können Sie Sperrtermine auf der Seite des Teams eintragen (siehe [Sperrtermine](../serving/plans.md#block-out-dates))
-4. Pläne können für Proben ausgedruckt oder hinter der Bühne ausgehängt werden, mit einer Akkordseite für jedes Lied, wenn Sie **Akkordblätter einschließen** aktivieren
-5. Ehrenamtliche können offene Positionen über die [Anmeldeseite für Ehrenamtliche](../../b1-church/serving/volunteer-signup.md) durchsuchen und sich dafür anmelden
+4. Eltern können Anfragen beantworten und Sperrtermine für ein Kind festlegen, das dient (siehe [Wenn ein Freiwilliger ein Kind ist](../serving/plans.md#child-volunteers))
+5. Pläne können für Proben ausgedruckt oder hinter der Bühne ausgehängt werden, mit einer Akkordseite für jedes Lied, wenn Sie **Akkordblätter einschließen** aktivieren
+6. Ehrenamtliche können offene Positionen über die [Anmeldeseite für Ehrenamtliche](../../b1-church/serving/volunteer-signup.md) durchsuchen und sich dafür anmelden
 
 :::tip
 Push-Benachrichtigungen in der B1-App informieren Ehrenamtliche, wenn sie neue Einsätze erhalten oder sich Pläne ändern.

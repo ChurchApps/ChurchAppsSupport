@@ -63,7 +63,7 @@ I visningen **Table** er personer listet etter etternavn, deretter fornavn. Du k
 
 Første klikk sorterer kolonnen stigende (A til Å, yngst til eldst, tidligste dato først), og pilen ved siden av overskriften viser retningen. Personer uten verdi i den kolonnen listes alltid sist. Dette gjør det enkelt å finne personer alfabetisk, etter alder eller etter en annen synlig kolonne. B1 husker sorteringen på denne enheten, så tabellen forblir sortert på samme måte etter at du oppdaterer siden eller kommer tilbake senere.
 
-## Tilpasse kolonner
+## Tilpasse kolonner {#customizing-columns}
 
 Ikke all informasjon trenger å være synlig samtidig. Du kan velge hvilke kolonner som vises i tabellen:
 
@@ -77,6 +77,7 @@ Ikke all informasjon trenger å være synlig samtidig. Du kan velge hvilke kolon
    - **Gender**, **Grade**, **School**, **Membership Status**, **Donor Number**, **Campus**, **Marital Status** og **Anniversary**
    - **Name Tag Notes**
    - **Date Added** -- når personens post ble opprettet
+   - **Has Login**, **Login Email** og **Login Created** -- om personen har en B1-konto, e-postadressen de logger inn med, og datoen de opprettet kontoen, som kan være tidligere enn dagen de ble med i menigheten din (vises bare hvis du kan se personer)
    - **Delete Option** -- legger til et slettikon på hver rad (tilbys bare hvis du kan redigere personer)
    **Donor Number** er ikke krysset av som standard. Slå den på hvis menigheten din nummererer sine givere, og klikk på overskriften for å sortere etter den.
 3. Tabellen oppdateres umiddelbart for å vise valgene dine. Klikk **Done** (eller **Close**) for å lukke dialogen **Select Columns**. B1 husker kolonnene dine på denne enheten.
@@ -102,7 +103,7 @@ For mer avanserte spørringer -- for eksempel å finne alle som ikke har møtt o
 
 ## Advanced Search {#advanced-search}
 
-Advanced Search lar deg lage presise filtre ved å kombinere betingelser. Åpne den ved å klikke på **Advanced** under søkeboksen på siden People. Utvid deretter en kategori og kryss av feltene du vil filtrere på (du kan klikke på feltets navn eller avkrysningsboksen), og velg en operator og verdi for hvert felt. Kategoriene inkluderer **Names**, **Demographics** (inkludert **Grade** og **School**), **Contact Information**, **Membership & Groups** (medlemsstatus, campus, dato lagt til, gruppemedlemskap og gruppekategori), **Activity** (gaver og oppmøte) og **Custom Fields**.
+Advanced Search lar deg lage presise filtre ved å kombinere betingelser. Åpne den ved å klikke på **Advanced** under søkeboksen på siden People, utvid deretter en kategori og kryss av feltene du vil filtrere på (du kan klikke på feltets navn eller avkrysningsboksen), og velg en operator og verdi for hvert felt. Kategoriene inkluderer **Names**, **Demographics** (inkludert **Grade** og **School**), **Contact Information**, **Membership & Groups** (medlemsstatus, campus, dato lagt til, has login, gruppemedlemskap og gruppekategori), **Activity** (gaver og oppmøte) og **Custom Fields**.
 
 Det finnes ingen søkeknapp: resultatene oppdateres automatisk omtrent et halvt sekund etter at du endrer et filter, og personene må samsvare med alle filtrene du har krysset av. Filtrene du har slått på, vises som brikker over kategoriene. Klikk på **x** på en brikke for å fjerne det filteret, eller **Clear All** for å fjerne alle. Klikk på **Advanced** igjen for å skjule panelet.
 
@@ -113,6 +114,8 @@ Det finnes ingen søkeknapp: resultatene oppdateres automatisk omtrent et halvt 
 **Birth Month** og **Anniversary Month** har et alternativ **This month**. En [lagret liste](./lists.md) som bruker det, følger alltid kalenderen, slik at en liste "Birthdays this month" viser desembers bursdager i desember uten å bli redigert.
 
 For å finne nye personer åpner du **Membership & Groups** og krysser av for **Date Added**. Det starter på **in the last N days** med 30 utfylt, slik at du kan finne alle som er lagt til den siste måneden med ett klikk. Endre antall dager, eller bytt til *equals / after / before* for å velge en dato. **Birth Date** og **Anniversary** tilbyr også **in the last N days**. Date Added registreres bare for personer opprettet siden slutten av oktober 2026. Personer lagt til tidligere har ingen dato, så dette filteret finner dem ikke.
+
+**Has Login** (under **Membership & Groups**) finner personer som har en B1-konto (**Yes**) eller som ikke har en ennå (**No**). Lagre **No**-søket som en [liste](./lists.md) for å holde oversikt over hvem som fortsatt trenger en invitasjon. Det vises bare hvis du kan se personer.
 
 ### Finne personer som ikke har gitt
 

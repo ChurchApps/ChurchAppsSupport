@@ -53,6 +53,7 @@ Une demande peut comprendre le nom de la personne, sa photo, sa date de naissanc
 - **Nouvelle photo** affiche l'image téléversée. Son application remplace la photo de la personne.
 - **Retirer la photo** apparaît lorsque le membre a appuyé sur **Retirer la photo** dans l'application. Son application supprime la photo de la personne, de sorte que sa fiche affiche l'image par défaut.
 - **Anniversaire de mariage** affiche la nouvelle date. Son application enregistre cette date dans la fiche de la personne.
+- **Les champs personnalisés de votre église** apparaissent sous leur propre nom lorsque l'église [permet aux membres de les modifier](../settings/custom-fields.md#showing-a-field-to-members). Une liste de choix est séparée par des virgules, et un champ oui/non affiche *Oui* ou *Non*. Pour les appliquer, vous devez avoir l'autorisation de modifier les personnes. Si un champ personnalisé ne peut pas être enregistré, un message indique pourquoi, rien de la demande n'est appliqué et la tâche reste ouverte.
 
 La tâche se ferme automatiquement une fois les modifications appliquées.
 

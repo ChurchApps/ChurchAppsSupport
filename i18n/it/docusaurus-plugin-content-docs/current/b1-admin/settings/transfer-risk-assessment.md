@@ -11,7 +11,7 @@ Questo documento registra la valutazione dei rischi di ChurchApps associati ai t
 
 </div>
 
-**Ultimo esame:** Aprile 2026
+**Ultimo esame:** Dicembre 2026
 
 ## 1. Dettagli del Trasferimento
 
@@ -20,20 +20,30 @@ Questo documento registra la valutazione dei rischi di ChurchApps associati ai t
 | **Data Exporter** | Chiese che utilizzano ChurchApps (Data Controllers) situate nel Regno Unito/SEE |
 | **Data Importer** | ChurchApps (Data Processor), operante dagli Stati Uniti |
 | **Categorie di Data Subjects** | Membri della chiesa, partecipanti, visitatori, donatori, volontari, bambini (gestiti da genitori/amministratori) |
-| **Categorie di Dati Personali** | Nomi, indirizzi email, numeri di telefono, indirizzi postali, date di nascita, genere, stato matrimoniale, foto di profilo, record di donazione, record di presenza, iscrizioni ai gruppi, assegnazioni di volontari, cronologia dei messaggi |
-| **Dati Sensibili** | Nessuno intenzionalmente raccolto. Nessun dato sanitario, dati biometrici o record penali sono archiviati. I dettagli degli account finanziari (carte di credito, conti bancari) non vengono mai archiviati da ChurchApps — questi vengono gestiti direttamente da Stripe. |
+| **Categorie di Dati Personali** | Nomi, indirizzi email, numeri di telefono, indirizzi postali, date di nascita, genere, stato matrimoniale, foto di profilo, record di donazione, record di presenza, iscrizioni ai gruppi, assegnazioni di volontari, cronologia dei messaggi, record di accesso e qualsiasi campo personalizzato, nota, modulo e documento aggiunto da una chiesa |
+| **Dati Sensibili** | L'appartenenza e la frequenza alla chiesa possono rivelare la fede religiosa (GDPR, articolo 9). Le chiese possono inserire anche dati sanitari, più spesso le allergie dei bambini nelle note sul cartellino del nome. Sono archiviati anche i record delle offerte e i messaggi privati. I numeri completi di carte e conti bancari non vengono mai archiviati. |
 | **Scopo del Trasferimento** | Fornitura di servizi di software di gestione della chiesa (gestione dei membri, donazioni, tracciamento della presenza, comunicazioni, pianificazione del volontariato, registrazione agli eventi) |
 | **Paese di Destinazione** | Stati Uniti |
-| **Meccanismo di Trasferimento** | Clausole Contrattuali Standard dell'UE (SCC) e Addendum Internazionale di Trasferimento di Dati del Regno Unito (IDTA), incorporate tramite l'Addendum di Elaborazione Dati di AWS |
+| **Meccanismo di Trasferimento** | Clausole Contrattuali Standard dell'UE (SCC) e Addendum Internazionale di Trasferimento di Dati del Regno Unito (IDTA), incorporate tramite l'Addendum di Elaborazione Dati di AWS. Gli altri sub-responsabili si basano sui propri accordi, elencati sotto |
 
 ## 2. Sub-Processor
 
 | Sub-Processor | Ruolo | Posizione | Meccanismo di Trasferimento |
 |---|---|---|---|
 | **Amazon Web Services (AWS)** | Hosting dell'infrastruttura, archiviazione dati, distribuzione di contenuti (regione us-east-2) | Stati Uniti | AWS DPA con SCC (automaticamente incluso nei Termini di Servizio di AWS) |
-| **Stripe** | Elaborazione dei pagamenti per le donazioni | Stati Uniti | Stripe DPA con SCC |
+| **Vercel** | Hosting per i siti di b1.church e l'app per i membri, e strumenti IA per siti web | Stati Uniti | In fase di conferma |
+| **Sentry** | Segnalazioni di errori e registrazioni di alcune visite, con il testo nascosto | Stati Uniti | In fase di conferma |
+| **Google** (Analytics, reCAPTCHA, Maps, notifiche push) | Conteggi di utilizzo, verifiche anti-robot, mappe, notifiche | Stati Uniti | In fase di conferma |
+| **HubSpot** | Record di contatto per le chiese che si registrano | Stati Uniti | In fase di conferma |
+| **Mautic** | Record di contatto per le chiese che si registrano, e conteggi degli accessi per i responsabili delle chiese | In fase di conferma | In fase di conferma |
+| **OpenRouter** e **OpenAI**, con le aziende di IA a cui si collega OpenRouter | Chat di aiuto, ricerca di persone con IA, strumenti IA per siti web e prediche | Stati Uniti | In fase di conferma |
+| **Expo** e **Apple** | Notifiche push | Stati Uniti | In fase di conferma |
+| **OpenStreetMap** | Trova l'indirizzo di una chiesa sulla mappa (nessun dato dei membri) | Regno Unito e UE | Non necessario per i dati dei membri |
+| **Stripe**, se la chiesa lo usa | Elaborazione dei pagamenti per le offerte | Stati Uniti | Stripe DPA con SCC |
 
-I dati della carta di credito e del conto bancario vengono trasmessi direttamente dal browser dell'utente a Stripe e non vengono mai archiviati su o trasmessi attraverso i server di ChurchApps.
+Le chiese possono anche collegare altri servizi di pagamento, SMS e archiviazione di file, secondo il proprio accordo con quel servizio. Vedi [Sicurezza dei dati](./data-security.md#sub-processors) per l'elenco e ciò che riceve ciascuno.
+
+Con Stripe, i dati della carta vengono inviati direttamente dal browser o dal telefono di chi dona a Stripe. ChurchApps non conserva mai i numeri completi di carte o conti bancari.
 
 ## 3. Valutazione dei Rischi
 
@@ -47,7 +57,8 @@ I dati della carta di credito e del conto bancario vengono trasmessi direttament
 - L'accesso al server di produzione è limitato a due individui che sono membri del consiglio di amministrazione di ChurchApps.
 - Gli sviluppatori, i volontari e gli altri membri del consiglio di amministrazione non hanno accesso ai server di produzione o ai database.
 - I server del database sono dietro un firewall e non sono direttamente accessibili da Internet.
-- I dati della chiesa sono logicamente separati — ogni chiesa può accedere solo ai propri dati attraverso controlli di accesso a livello di applicazione.
+- I processi automatici raggiungono anche i server per rilasciare aggiornamenti e mantenere i database.
+- Ogni chiesa può accedere solo ai propri dati tramite controlli di accesso a livello di applicazione.
 
 ### 3.3 Segregazione dei Dati
 
@@ -55,7 +66,7 @@ I dati di ogni chiesa sono conservati in un proprio file di database, separato d
 
 ### 3.4 Minimizzazione dei Dati
 
-- Nessuna informazione sulla carta di credito o sul conto bancario viene archiviata (gestita da Stripe).
+- I numeri completi di carte e conti bancari non sono archiviati.
 - Le password vengono archiviate utilizzando hash unidirezionale e non possono essere recuperate.
 - Le chiese controllano quali dati raccolgono dai loro membri.
 
@@ -64,7 +75,7 @@ I dati di ogni chiesa sono conservati in un proprio file di database, separato d
 ChurchApps fornisce strumenti tecnici che consentono alle chiese di adempiere alle richieste dei data subject:
 
 - **Accesso e Portabilità:** Esportazione completa dei dati in formato JSON leggibile da macchina.
-- **Cancellazione:** Anonimizzazione in tutti i moduli, sostituendo i dati personali con valori generici e preservando i record aggregati richiesti per la rendicontazione finanziaria.
+- **Cancellazione:** Anonimizzazione in tutti i moduli, sostituendo i dati personali con valori generici e preservando i record aggregati richiesti per la rendicontazione finanziaria. Le copie di backup possono ancora contenere la persona fino a 30 giorni.
 - **Restrizione:** Lo stato di iscrizione inattivo esclude gli individui dalla ricerca, dalla directory, dai rapporti e dalla messaggistica mantenendo il loro record.
 - **Rettifica:** I membri e gli amministratori possono modificare le informazioni personali attraverso l'applicazione.
 
@@ -76,25 +87,23 @@ ChurchApps si impegna a notificare alle chiese interessate entro 72 ore da quand
 
 Il rischio principale associato ai dati ospitati negli Stati Uniti è il potenziale accesso da parte delle autorità governative statunitensi secondo FISA Section 702 o Executive Order 12333. Questo rischio è valutato come **basso** per le seguenti ragioni:
 
-- ChurchApps elabora i dati di appartenenza e frequenza della chiesa, non dati di valore di intelligence.
+- ChurchApps elabora i registri delle chiese, che hanno poco valore di intelligence, anche se possono rivelare la fede religiosa.
 - I data subject sono membri della chiesa e partecipanti — non categorie tipicamente mirate dai programmi di sorveglianza.
-- Nessun dato personale sensibile (salute, conti finanziari, opinioni politiche) viene archiviato.
 - L'accordo DPA di AWS include impegni riguardanti le richieste di accesso del governo e la segnalazione della trasparenza.
 - Il Framework sulla Privacy dei Dati UE-USA (stabilito nel 2023) fornisce ulteriori salvaguardie per i trasferimenti di dati verso organizzazioni statunitensi certificate.
 
 ## 4. Conclusione Complessiva del Rischio
 
-Il rischio per i data subject da questo trasferimento internazionale è valutato come **basso**. La combinazione di:
+I registri sono sensibili. Possono rivelare la fede religiosa e includono dati dei bambini, alcuni dati sanitari, le offerte e i messaggi privati. Una violazione potrebbe causare danni reali, quindi le salvaguardie contano più del basso valore di intelligence dei dati. Sono:
 
-- Clausole Contrattuali Standard come meccanismo di trasferimento legale
+- Clausole Contrattuali Standard per la conservazione dei registri delle chiese su AWS
 - Crittografia in transito e a riposo
-- Severi controlli di accesso con solo due individui autorizzati
+- Accesso ai server di produzione limitato a due persone autorizzate
 - Un file di database separato per ogni chiesa
-- Nessun archiviamento di dettagli di account finanziari
-- Bassa sensibilità e basso valore di intelligence dei dati elaborati
-- Strumenti tecnici per esercitare tutti i diritti dei data subject
+- Nessuna conservazione di numeri completi di carte o conti bancari né di password leggibili
+- Strumenti tecnici per esercitare i diritti dei data subject
 
-fornisce misure supplementari adeguate per garantire che i dati trasferiti ricevano un livello di protezione essenzialmente equivalente a quello garantito all'interno del Regno Unito/SEE.
+Con queste salvaguardie, il rischio residuo di conservare i registri delle chiese negli Stati Uniti è valutato come **da basso a medio**. Gli accordi contrassegnati come "In fase di conferma" nella sezione 2 non fanno ancora parte di questa conclusione.
 
 ## 5. Programma di Esame
 

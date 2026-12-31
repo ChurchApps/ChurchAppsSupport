@@ -160,6 +160,15 @@ Chemin de base : `/doing/times`
 | POST | `/` | JWT | Plan edit | Créer ou mettre à jour des horaires |
 | DELETE | `/:id` | JWT | Plan edit | Supprimer un horaire |
 
+## Agir pour un enfant {#acting-for-a-child}
+
+Le chef de famille ou le conjoint d'un foyer peut travailler avec les dossiers de service des enfants du foyer tout en étant connecté en son propre nom. Un enfant est une personne ayant le rôle Enfant qui n'est pas connue pour avoir 18 ans ou plus ; un chef de famille ou un conjoint dont on sait qu'il a moins de 18 ans ne remplit pas cette condition. La règle est `HouseholdRole` dans `Api/src/shared/helpers/`, appliquée via `HouseholdAccess`.
+
+- **Listes** : ajoutez `?personId=` avec l'identifiant de l'enfant à `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (uniquement les tâches assignées à l'enfant) ou `/doing/tasks/cards/my`. `401` lorsque l'appelant ne peut pas agir pour cette personne.
+- **Modifications** : accepter ou refuser une affectation, enregistrer ou supprimer des dates de blocage et des préférences de planification (envoyez le `personId` de l'enfant), et `POST /doing/tasks/:id/complete` sur une carte assignée à l'enfant.
+
+Les applications connectées et les clés d'API n'agissent que pour leur propriétaire ; elles sont donc refusées pour un enfant.
+
 ## Affectations
 
 Chemin de base : `/doing/assignments`
@@ -177,8 +186,8 @@ Chemin de base : `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Obtenir les affectations de plusieurs plans par ID de plan séparés par des virgules |
 | GET | `/plan/:planId` | JWT | — | Obtenir toutes les affectations d'un plan |
 | POST | `/` | JWT | Plan edit | Créer ou mettre à jour des affectations (le statut est réglé par défaut sur « Unconfirmed », soit Non confirmé) |
-| POST | `/accept/:id` | JWT | — | Accepter une affectation (doit être la personne assignée) |
-| POST | `/decline/:id` | JWT | — | Refuser une affectation (doit être la personne assignée) |
+| POST | `/accept/:id` | JWT | — | Accepter une affectation (doit être la personne assignée ou [son parent](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Refuser une affectation (doit être la personne assignée ou [son parent](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Émettre un nouveau jeton de calendrier pour l'utilisateur actuel, ce qui empêche tous les liens émis précédemment de fonctionner. Renvoie `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Appliquer la réponse portée par le jeton : fixe l'affectation à Acceptée ou Refusée, avertit les responsables du ministère et, en cas de refus, enregistre le champ de formulaire facultatif `reason` (jusqu'à 255 caractères) et pourvoit le poste d'un remplaçant lorsque le plan a `autoReplaceOnDecline`. Renvoie une page HTML ; mêmes règles et erreurs de jeton que le GET |
 | POST | `/signup` | JWT | — | Inscription en libre-service à un poste. Corps : `{ positionId }`. Le poste doit autoriser l'inscription libre-service et avoir de la place ; crée une affectation Acceptée. Rejetée avec « Signup deadline has passed » (la date limite d'inscription est dépassée) une fois la date limite d'inscription du plan dépassée (décomptée à partir de son premier horaire de service, comme ci-dessus) |
@@ -212,8 +221,8 @@ Chemin de base : `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Obtenir plusieurs dates d'indisponibilité par ID séparés par des virgules |
 | GET | `/my` | JWT | — | Obtenir les dates d'indisponibilité de l'utilisateur actuel |
 | GET | `/upcoming` | JWT | — | Obtenir toutes les dates d'indisponibilité à venir de l'église |
-| POST | `/` | JWT | Plans.Edit or own record | Créer ou mettre à jour des dates d'indisponibilité (règle `personId` sur l'utilisateur actuel si non fourni) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Supprimer une date d'indisponibilité |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Créer ou mettre à jour des dates de blocage (par défaut personId correspond à l'utilisateur actuel si non fourni) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Supprimer une date de blocage |
 
 ## Préférences de planification
 
@@ -226,7 +235,7 @@ Un enregistrement par personne, lu par le remplissage automatique des plans : `m
 | GET | `/my` | JWT | — | Obtenir la préférence de planification de l'utilisateur actuel |
 | GET | `/people?ids=` | JWT | — | Obtenir les préférences de plusieurs personnes par ID de personne séparés par des virgules (`[]` sans `ids`) |
 | GET | `/:id` | JWT | — | Obtenir une préférence de planification par ID |
-| POST | `/` | JWT | Plans.Edit or own record | Créer ou mettre à jour des préférences de planification (lot). `personId` vaut par défaut l'utilisateur actuel. Une personne n'a qu'un enregistrement ; l'enregistrer met donc à jour l'existant |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Créer ou mettre à jour des préférences de planification (lot). `personId` prend par défaut l'utilisateur actuel. Une personne n'a qu'un enregistrement, donc l'enregistrer met à jour l'existant |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Supprimer une préférence de planification |
 
 ## Tâches {#tasks}
@@ -260,7 +269,7 @@ Une tâche dotée d'un `workflowId` est une carte de flux de travail (voir [Flux
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Déplacer une carte vers une autre étape de son flux de travail. Corps : `{ stepId }` (400 lorsque l'étape ne fait pas partie du flux de travail de la carte). Il s'agit d'un déplacement manuel : les actions de l'étape et ses routes `onEnter` ne s'exécutent pas, mais sa date d'échéance et, pour une carte non assignée, son assigné par défaut s'appliquent toujours |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Déplacer manuellement une carte vers l'étape suivante dans l'ordre de `sort`. La carte est renvoyée sans modification lorsqu'il n'y a pas d'étape suivante |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Déplacer manuellement une carte vers l'étape précédente. La carte est renvoyée sans modification lorsqu'il n'y a pas d'étape précédente |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Terminer l'étape actuelle d'une carte. Corps : `{ routeId? }`. Avec l'ID d'une route de l'étape actuelle de la carte, la carte la suit : vers le `targetStepId` de la route (en exécutant les actions et les routes `onEnter` de cette étape), ou, pour un `targetWorkflowId`, la carte est fermée et une nouvelle carte pour le même sujet démarre dans ce flux de travail. Sans route, ou avec une route qui n'a pas de cible, la carte est fermée. Une carte de confirmation de service n'est pas fermée de cette manière : elle reste ouverte, reportée jusqu'à la date limite de réponse, jusqu'à ce que le bénévole réponde |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Terminer l'étape actuelle d'une carte. Corps : `{ routeId? }`. Avec l'ID d'une route de l'étape actuelle de la carte, la carte la suit : vers le `targetStepId` de la route (en exécutant les actions et les routes `onEnter` de cette étape), ou, pour un `targetWorkflowId`, la carte est fermée et une nouvelle carte pour le même sujet démarre dans ce flux de travail. Sans route, ou avec une route sans cible, la carte est fermée. Une carte de confirmation de service n'est pas fermée de cette manière : elle reste ouverte, reportée jusqu'à la date limite de réponse, jusqu'à ce que le bénévole réponde |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Fermer une carte sans exécuter de routes ni d'actions, et consigner `Removed` dans son historique. À utiliser pour retirer une carte d'un tableau ; `DELETE /:id` refuse les cartes de flux de travail |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Réassigner une carte. Corps : `{ assignedToType, assignedToId, assignedToLabel }`. Le changement est consigné dans l'historique de la carte, et une personne nouvellement assignée est avertie, sauf si elle s'est assigné la carte elle-même |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Épingler ou désépingler l'assignation d'une carte. Corps : `{ pinned }` (vaut true par défaut). Tant qu'elle est épinglée, l'assigné par défaut d'une étape n'est pas appliqué lorsque la carte y entre |

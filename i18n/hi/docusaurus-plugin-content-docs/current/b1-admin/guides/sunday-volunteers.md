@@ -109,8 +109,9 @@ assign किए गए volunteers अपने plans अपने-आप दे
 1. volunteers [B1.church और B1 App पर](../../b1-church/plans/viewing-plans.md) अपने plans देखते हैं
 2. वे अपने फ़ोन या कंप्यूटर से सीधे assignments स्वीकार या अस्वीकार कर सकते हैं
 3. वे उन हफ़्तों के लिए blockout dates और [scheduling preferences](../../b1-church/plans/viewing-plans.md#scheduling-preferences) सेट कर सकते हैं, और अपने स्वीकृत serving times अपने कैलेंडर ऐप में subscribe कर सकते हैं। जो volunteers ऐप इस्तेमाल नहीं करते, उनके लिए आप team के पेज पर block-out dates दर्ज कर सकते हैं (देखें [Block-Out Dates](../serving/plans.md#block-out-dates))
-4. अगर आप **Include chord charts** चुनते हैं, तो rehearsals के लिए plans हर गीत के chord chart पेज के साथ प्रिंट किए जा सकते हैं या backstage पर लगाए जा सकते हैं
-5. volunteers [volunteer signup पेज](../../b1-church/serving/volunteer-signup.md) के माध्यम से खुली positions ब्राउज़ और उनमें signup कर सकते हैं
+4. माता-पिता उस बच्चे के लिए अनुरोधों का उत्तर दे सकते हैं और ब्लॉकआउट तिथियाँ सेट कर सकते हैं जो सेवा करता है (देखें [जब कोई स्वयंसेवक बच्चा हो](../serving/plans.md#child-volunteers))
+5. अगर आप **Include chord charts** चुनते हैं, तो रिहर्सल के लिए योजनाएँ हर गीत के कॉर्ड चार्ट पेज के साथ प्रिंट की जा सकती हैं या बैकस्टेज पर लगाई जा सकती हैं
+6. स्वयंसेवक [स्वयंसेवक साइन-अप पेज](../../b1-church/serving/volunteer-signup.md) के माध्यम से खुले पदों को ब्राउज़ कर सकते हैं और उनके लिए साइन अप कर सकते हैं
 
 :::tip
 B1 App में push notifications volunteers को सूचित करते हैं जब उन्हें नए assignments मिलते हैं या plans बदलते हैं।

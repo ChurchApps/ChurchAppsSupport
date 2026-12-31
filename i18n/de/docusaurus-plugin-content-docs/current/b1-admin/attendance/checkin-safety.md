@@ -74,7 +74,7 @@ Jeder Haushalt kann eine Liste von Personen haben, denen es gestattet ist – od
 2. Klicken Sie auf **Hinzufügen**. Suchen Sie nach einer bestehenden Person oder fügen Sie jemanden, der nicht im System ist, hinzu, indem Sie seinen **Namen**, **Beziehung** und ein Foto eingeben.
 3. Legen Sie den **Status** fest:
    - **Vertrauenswürdig** – Beim Auschecken erscheint diese Person als anklickbare Abholkarte mit ihrem Foto, was verifizierte Abhol schnell macht.
-   - **Nicht autorisiert** – Wenn jemand versucht, unter diesem Namen abzuholen, blockiert der Kiosk das Auschecken mit einer Warnung. Ein Mitarbeiter kann das übergeordnete Menü aufrufen, und das Übergeordnete wird im Teilnahmeeintrag aufgezeichnet.
+   - **Nicht autorisiert** -- Wenn jemand versucht, unter diesem Namen abzuholen, blockiert der Kiosk das Auschecken mit einer Warnung. Ein Mitarbeiter kann die Sperre übergehen; dies wird im Anwesenheitseintrag festgehalten. Die Liste wird beim Bestätigen des Auscheckens erneut geprüft, daher wirkt eine Änderung, die Sie hier vornehmen, sofort, auch wenn der Kiosk die Familie bereits geöffnet hat.
 
 Klicken Sie auf den Status-Chip einer Person auf der Karte, um zwischen Vertrauenswürdig und Nicht autorisiert umzuschalten.
 

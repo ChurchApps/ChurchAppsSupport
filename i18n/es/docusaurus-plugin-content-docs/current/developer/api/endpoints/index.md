@@ -106,7 +106,8 @@ Los parámetros del informe se pasan como valores de cadena de consulta (p. ej. 
 | `groupAttendanceDownload` | Descarga de asistencia de grupos | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Tendencia de conteo de asistentes | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Donantes inactivos | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Tendencias de uso | Server.Admin | — |
+| `scorecard` | Tablero de resultados | Server.Admin | — |
+| `usageTrends` | Tendencias de uso (ya no lo usa B1 Admin) | Server.Admin | — |
 
 ## Puntos de conexión de la plataforma
 

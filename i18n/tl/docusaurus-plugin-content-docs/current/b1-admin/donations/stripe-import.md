@@ -30,13 +30,22 @@ Ang proseso ng pag-import ay may dalawang hakbang: una mong ipo-preview kung ano
 3. Sa ilalim ng **Select Date Range**, itakda ang **Start Date** at **End Date** para sa mga transaksyong gusto mong i-import. Nagsisimula ang saklaw sa Enero 1 ng taong ito hanggang ngayong araw.
 4. I-click ang **Preview** para magpatakbo ng dry-run na pagsusuri. Mananatiling naka-disable ang **Import Missing** hangga't walang nahahanap na bagong transaksyon ang preview, at ang pagbabago ng alinmang petsa ay nag-aalis ng preview para maunang i-preview ang bagong saklaw.
 
+:::info Gaano kalayo ang naaabot ng Stripe
+Para sa Stripe, umaabot ang listahan hanggang Pebrero 1, 2026 para sa one-time na regalo. Maaari lamang i-import ang paulit-ulit na regalo para sa humigit-kumulang huling 30 araw, dahil ganoon katagal iniingatan ng Stripe ang mga record na kailangan ng B1 para sa mga ito. Ang mas lumang paulit-ulit na charge ay lumalabas bilang **Skipped** kahit hindi ito naitala ng B1, kaya tingnan ang record ng donor at [idagdag ang regalo nang manu-mano](recording-donations.md) kung wala ito.
+:::
+
 ## Pagsuri sa Preview
 
 Nakalista sa preview ang bawat transaksyon kasama ang **Event ID** nito (ang Stripe event, o ang transaction ID ng Kingdom Funding), **Type**, **Amount**, **Date**, at **Status**:
 
 - **New** -- Hindi pa ito na-import at isasama kung magpapatuloy ka.
 - **Already Imported** -- Umiiral na ang transaksyong ito sa B1 Admin at lalaktawan. Tatlong paraan ang pagtutugma ng B1: naproseso na ang event o transaksyon, nasa isang regalo ang transaction ID (ganito nakikilala ang mga regalo sa bangko na pumapasok pagkalipas ng ilang araw; ang column na **Notes** ay nagsasabing "Matched existing donation by transaction id"), o may umiiral nang regalong may parehong halaga, petsa, at donor ("Matched existing donation by amount/date/person").
-- **Skipped** -- (Stripe lang) isang charge na bahagi ng paulit-ulit na regalo. Dalawang beses iniuulat ng Stripe ang mga ito, minsan bilang charge at minsan bilang bayad na invoice; itinatala ng B1 ang invoice, kaya nilalaktawan ang charge na may tala na "Subscription event - handled by invoice.paid". Iniuulat ng Kingdom Funding ang bawat paulit-ulit na charge nang isang beses, kaya walang nilalaktawan. Hindi nakalista kailanman ang mga refund at nabigong charge.
+- **Skipped** -- hindi ii-import ang transaction na ito. Ipinapaliwanag ng column na **Notes** ang dahilan:
+  - "Subscription event - handled by invoice.paid" (Stripe lang): ang charge ay bahagi ng paulit-ulit na regalo. Dalawang beses itong iniuulat ng Stripe, minsan bilang charge at minsan bilang bayad na invoice, at itinatala ng B1 ang invoice.
+  - "Refunded in Stripe - not imported" o "Disputed in Stripe - not imported": ibinalik ang ilan o lahat ng pera, o kinukuwestiyon ng bangko ng donor ang bayad. Kung dapat mabilang ang bahagi ng regalo, [idagdag ito nang manu-mano](recording-donations.md).
+  - "Event registration payment": bayad para sa event ang transaction, hindi regalo.
+
+Hindi kailanman nakalista ang mga failed charge.
 
 May buod sa itaas na nagpapakita ng kabuuang **Total** ng mga event at kung ilan ang **New**, **Already Imported**, at **Skipped**. Kung may event na hindi mabasa, lilitaw ang bilang ng **Errors** at ipapakita ng row ng event ang mensahe sa column na **Notes**.
 

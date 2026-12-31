@@ -51,7 +51,7 @@ Når du sender inn skjemaet, vises en bekreftelsesskjerm med meldingen: «Regist
 Registreringen din oppretter poster i menighetens database:
 
 - En **husstand** opprettes med hovedkontaktens etternavn, og hovedkontakten som husstandens leder.
-- **Personregistreringer** opprettes for hvert familiemedlem med medlemsstatusen «Besøkende». Hvert familiemedlem får husstandsrollen du valgte, eller **Annen** hvis ingen ble spurt om den, og e-posten og fotoet du skrev inn for dem. Et foto hjelper frivillige å kjenne igjen familien din når dere sjekkes inn og barna hentes.
+- **Personregistreringer** opprettes for hvert familiemedlem med medlemsstatusen «Besøkende». Hvert familiemedlem får husstandsrollen du valgte, eller **Annen** hvis ingen ble spurt om den (en ektefelle som legges til en familie menigheten allerede har, lagres også som **Annen** til ansatte endrer den), og e-posten og fotoet du skrev inn for dem. Et foto hjelper frivillige å kjenne igjen familien din når dere sjekkes inn og barna hentes.
 - Eventuelle kommentarer du skrev inn, lagres som et notat på hovedkontaktens registrering, slik at menighetens ansatte kan lese dem.
 - Hvis menigheten har valgt en gruppe for nye gjester, legges familien din til i den. Menigheten kan også få oppmøtet ditt registrert automatisk hvis du registrerer deg under en av gruppens planlagte gudstjenestetider.
 - En frivillig eller administrator i menigheten kan deretter sjekke familien din inn med [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md)-kiosken.

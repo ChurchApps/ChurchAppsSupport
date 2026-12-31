@@ -106,7 +106,8 @@ Rapportparametere sendes som spørringsstrengverdier (f.eks. `?startDate=2024-01
 | `groupAttendanceDownload` | Nedlasting av gruppeoppmøte | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Trend for antall deltakere | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Inaktive givere | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Bruksstatistikk | Server.Admin | — |
+| `scorecard` | Scorecard | Server.Admin | — |
+| `usageTrends` | Bruksstatistikk (brukes ikke lenger av B1 Admin) | Server.Admin | — |
 
 ## Plattformendepunkter
 

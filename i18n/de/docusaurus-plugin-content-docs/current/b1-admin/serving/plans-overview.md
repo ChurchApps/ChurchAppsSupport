@@ -85,7 +85,7 @@ Wenn Ihre Gemeinde einen [SMS-Anbieter](../settings/church-settings.md#texting) 
 3. Geben Sie Ihre **Nachricht** ein. Sie können auf einen Platzhalter klicken, um den Namen jedes Freiwilligen oder den Namen Ihrer Gemeinde einzufügen.
 4. Klicken Sie auf **Senden**. B1 meldet, wie viele SMS versendet wurden.
 
-Jeder im Datumsbereich eingeplante Freiwillige erhält genau eine SMS an die Mobilnummer in seinem Profil, auch wenn er an mehreren Terminen dient. Personen, die sich eine Telefonnummer teilen (etwa ein Familientelefon), erhalten nur eine SMS. Freiwillige, die auf eine frühere SMS mit STOP geantwortet haben, werden übersprungen.
+Jeder im Datumsbereich eingeplante Freiwillige erhält genau eine SMS an die Mobilnummer in seinem Profil, auch wenn er an mehreren Terminen dient. Personen, die sich eine Telefonnummer teilen (etwa ein Familientelefon), erhalten nur eine SMS. Freiwillige, die auf eine frühere SMS mit STOP geantwortet haben, werden übersprungen. Ist ein Freiwilliger ein Kind, erhalten auch seine Eltern die SMS, beginnend mit dem Namen des Kindes (siehe [Wenn ein Freiwilliger ein Kind ist](./plans.md#child-volunteers)).
 
 :::info
 SMS werden über den eigenen SMS-Anbieter Ihrer Gemeinde versendet, daher gilt dessen Preismodell. Wenn Ihrer Gemeinde die SMS-Guthaben ausgehen, wird der Versand angehalten, und das Dialogfeld weist darauf hin. Ein einzelner Versand erreicht höchstens 200 Freiwillige; engen Sie den Datumsbereich ein, wenn Sie mehr haben.

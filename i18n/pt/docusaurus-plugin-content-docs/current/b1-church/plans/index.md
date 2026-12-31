@@ -20,6 +20,7 @@ Os planos podem incluir vários tipos de conteúdo, dependendo de como sua igrej
 - **Conteúdo de currículo** -- Alguns planos incluem conteúdo de lição ou currículo associado de provedores como o [Lessons.church](../content/lessons.md). Você pode visualizar esse conteúdo diretamente no plano.
 - **Datas de indisponibilidade** -- Avise os líderes da sua equipe quando você não estiver disponível, gerenciando suas datas de indisponibilidade.
 - **Preferências de escala** -- Informe aos responsáveis pelas escalas quantas vezes por mês você quer servir, quais horários de culto prefere e se deseja ser escalado junto com a sua família.
+- **Escala do seu filho** -- Se você for pai ou mãe, responda às solicitações e defina datas de indisponibilidade [de um filho do seu domicílio](./viewing-plans.md#your-childs-schedule).
 - **Calendário de serviço** -- Assine os horários em que você aceitou servir para que apareçam no seu próprio aplicativo de calendário.
 - **Biblioteca de músicas** -- Se a sua igreja adicionar uma aba **Músicas**, navegue por todas as músicas em todos os tons, pesquise por título ou artista e abra letras, cifras, partituras e faixas de ensaio. Veja [Biblioteca de músicas](./songs.md).
 - **Prévia na Início** -- Suas próximas escalas também aparecem na seção **Você está servindo** do [painel Início](../getting-started/navigating.md#home), onde você pode aceitar ou recusar as que precisam de resposta.

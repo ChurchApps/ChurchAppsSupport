@@ -106,7 +106,8 @@ I parametri del report vengono passati come valori nella query string (es. `?sta
 | `groupAttendanceDownload` | Download presenze ai gruppi | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Andamento dei conteggi presenze | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Donatori inattivi | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Tendenze di utilizzo | Server.Admin | — |
+| `scorecard` | Scheda di valutazione | Server.Admin | — |
+| `usageTrends` | Tendenze di utilizzo (non più usata da B1 Admin) | Server.Admin | — |
 
 ## Endpoint della Piattaforma
 

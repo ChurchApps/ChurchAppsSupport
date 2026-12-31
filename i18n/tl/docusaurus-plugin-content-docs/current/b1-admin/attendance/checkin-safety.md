@@ -74,7 +74,7 @@ Maaaring magkaroon ang bawat sambahayan ng listahan ng mga taong pinapayagan —
 2. I-click ang **Add**. Maghanap ng kasalukuyang tao, o magdagdag ng taong wala pa sa sistema sa pamamagitan ng paglalagay ng kanyang **Name**, **Relationship**, at larawan.
 3. Itakda ang **Status**:
    - **Trusted** -- Sa check-out, lalabas ang taong ito bilang pickup card na maaaring i-tap, kasama ang kanyang larawan, para mabilis ang na-verify na pagsundo.
-   - **Not Authorized** -- Kung may magtangkang sumundo gamit ang pangalang ito, haharangin ng kiosk ang check-out at magpapakita ng babala. Maaaring mag-override ang isang staff, at naitatala ang override sa attendance record.
+   - **Not Authorized** -- Kung may magtangkang sumundo gamit ang pangalang ito, haharangin ng kiosk ang check-out at magpapakita ng babala. Maaaring mag-override ang isang staff, at naitatala ang override sa attendance record. Muling sinusuri ang listahan kapag kinumpirma ang check-out, kaya agad na may epekto ang anumang pagbabagong gagawin mo rito, kahit bukas na sa kiosk ang pamilya.
 
 I-click ang status chip ng isang tao sa card para magpalit sa pagitan ng Trusted at Not Authorized.
 

@@ -21,7 +21,15 @@ Usuários com a permissão Server.Admin podem acessar o painel de administraçã
 
 1. Entre em [admin.b1.church](https://admin.b1.church)
 2. Abra o [menu Jump](../b1-admin/introduction.md#getting-around-with-the-jump-menu), expanda **Configurações** e clique em **Administração do servidor**. (Você também pode ir direto para `admin.b1.church/admin`.)
-3. O painel de Administração do servidor lista suas seções do lado esquerdo, em três grupos: **Diretório** (Igrejas, Usuários, Assumir usuário), **Operações** (Tarefas em segundo plano, Commons, Tendências de uso) e **Sistema** (Consultas de tradução, Saúde do servidor, Migrações do banco de dados)
+3. O painel de Administração do servidor lista suas seções do lado esquerdo, em três grupos: **Diretório** (Igrejas, Usuários, Assumir usuário), **Operações** (Hoje, Tarefas em segundo plano, Commons, Painel de indicadores) e **Sistema** (Consultas de tradução, Saúde do servidor, Migrações do banco de dados)
+
+## Hoje {#today}
+
+A seção **Hoje** mostra o que precisa de uma pessoa agora. Até agora, uma das suas seis caixas está em uso: **Tarefas agendadas**. As outras dizem **Ainda não monitorado**.
+
+**Tarefas agendadas** mostra **Todas executadas no horário**, ou quantas tarefas precisam de atenção. As tarefas que pararam ou continuam falhando aparecem listadas abaixo das caixas, cada uma com onde é executada (**AWS** ou **GitHub**) e seu último sucesso. Se a própria verificação falhar, a caixa diz **Não foi possível verificar** ou **Não foi possível verificar o GitHub**, para que uma verificação com falha nunca pareça uma boa notícia. A página é atualizada a cada 5 minutos.
+
+As tarefas do GitHub são verificadas somente no servidor de produção da ChurchApps, que também envia por e-mail ao suporte uma vez quando alguma delas deixa de ter sucesso. Os dados vêm de [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Redefinindo a verificação em duas etapas
 
@@ -111,6 +119,19 @@ As igrejas não podem enviar e-mails escritos por elas (e-mail de grupo, acompan
 3. Clique no selo e confirme para aprovar a igreja ou para revogar uma aprovação.
 
 A equipe da igreja pede a aprovação com o botão **Solicitar análise** na janela Enviar e-mail do B1 Admin. A solicitação é enviada por e-mail ao endereço de suporte e lista o nome da igreja, o ID, a data de cadastro, a localização e quem fez o pedido. Uma igreja pode enviar um pedido por semana. Veja [Limites de e-mail escrito pela igreja](/docs/developer/architecture/notifications#church-authored-email-limits) para a cota diária e a pausa automática em caso de devoluções e reclamações.
+
+## Painel de indicadores {#scorecard}
+
+A seção **Painel de indicadores** substituiu Tendências de Uso. Ela tem uma linha para cada um dos últimos 12 meses completos:
+
+- **Login realizado** -- igrejas em que alguém fez login no B1 Admin, no B1, no Lessons.church ou no FreePlay, com uma contagem para cada produto. Os TVs do FreePlay também contam.
+- **FreeShow** -- uma estimativa, porque o FreeShow não tem login: computadores que o abriram naquele mês, segundo o Google Analytics, divididos por 3.
+- **Igrejas ativas** -- igrejas com login realizado mais a estimativa do FreeShow.
+- **Países** -- onde estão as igrejas com login realizado.
+- **Novas que continuaram** -- das igrejas que se cadastraram naquele mês, quantas fizeram login em 5 ou mais dias nos primeiros 90. Fica vazio até que todas tenham completado seus 90 dias.
+- **Custo por igreja** e **Equivalente por igreja** -- quanto custa atender cada igreja ativa, ao lado do que uma igreja média pagaria por ferramentas semelhantes.
+
+Passe o cursor sobre um número sublinhado para ver como ele foi calculado. **O que os números significam**, abaixo da tabela, explica cada coluna. As colunas que dependem do FreeShow ficam vazias até que o Google Analytics esteja conectado no servidor.
 
 ## Relatório de novas igrejas {#new-churches-report}
 

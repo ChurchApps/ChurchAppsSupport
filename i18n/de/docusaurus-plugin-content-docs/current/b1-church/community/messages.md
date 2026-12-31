@@ -39,6 +39,8 @@ Schreiben Sie in das Feld **Nachricht eingeben…** unten in der Unterhaltung. T
 
 Um Text fett oder kursiv zu machen oder eine Liste hinzuzufügen, markieren Sie ihn und verwenden Sie die Buttonreihe unter dem Nachrichtenfeld. Das funktioniert genauso wie im [Gruppenchat](../groups/conversations.md#formatting-your-message).
 
+Wenn Ihre Gemeinde einen eigenen Speicher verbunden hat, tippen Sie auf die Büroklammer neben der Smiley-Schaltfläche, um ein Foto oder eine PDF-Datei zu senden, genauso wie im [Gruppenchat](../groups/conversations.md#attaching-a-file).
+
 Neue Nachrichten erscheinen für beide Personen sofort, solange die Unterhaltung geöffnet ist. Jede Nachricht zeigt, wann sie gesendet wurde („jetzt“ für die letzte Minute). Ein Link zu einem Bild zeigt das Bild selbst. Eine neue Unterhaltung beginnt mit „Beginnen Sie die Unterhaltung mit“ und dem Namen der Person. Tippen Sie oben in der Unterhaltung auf den Namen der Person, um ihr Profil im Verzeichnis zu öffnen.
 
 ## Ihre Nachrichten bearbeiten oder löschen

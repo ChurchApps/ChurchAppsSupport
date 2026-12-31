@@ -51,7 +51,7 @@ Quando invii il modulo, compare una schermata di conferma con il messaggio: "Reg
 La tua registrazione crea delle schede nel database della chiesa:
 
 - Viene creato un **nucleo familiare** con il cognome del contatto principale, e il contatto principale ne è il capofamiglia.
-- Per ogni familiare vengono create **schede persona** con lo stato di appartenenza "Visitatore". Ogni familiare riceve il ruolo nel nucleo familiare che hai scelto, oppure **Altro** se non ne è stato richiesto nessuno, e l'email e la foto che hai inserito per loro. Una foto aiuta i volontari a riconoscere la tua famiglia quando fai il check-in e ritiri i tuoi figli.
+- **Schede persona** vengono create per ogni membro della famiglia con lo stato di appartenenza "Visitatore". Ogni membro della famiglia riceve il ruolo familiare che hai scelto, oppure **Altro** se non ne è stato richiesto nessuno (un coniuge aggiunto a una famiglia che la chiesa già ha viene anch'esso salvato come **Altro** finché lo staff non lo cambia), e l'email e la foto che hai inserito per loro. Una foto aiuta i volontari a riconoscere la tua famiglia quando fai il check-in e ritiri i tuoi figli.
 - Eventuali commenti inseriti vengono salvati come nota nella scheda del contatto principale, perché lo staff della chiesa possa leggerli.
 - Se la chiesa ha scelto un gruppo per i nuovi ospiti, la tua famiglia viene aggiunta a quel gruppo. La chiesa potrebbe anche registrare automaticamente la tua presenza se ti registri durante uno degli orari di servizio programmati per quel gruppo.
 - Un volontario o un amministratore della chiesa può poi fare il check-in della tua famiglia tramite il chiosco [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md).

@@ -171,3 +171,7 @@ Mit Haushalten verknüpfen Sie Familienmitglieder miteinander. Das ist besonders
 6. Wählen Sie für jedes neue Mitglied die Haushaltsrolle aus und klicken Sie auf **Save**, um die Haushaltseinrichtung abzuschließen. Gespeichert wird erst, wenn Sie auf **Save** klicken.
 
 Ist die Person noch nicht in B1 erfasst, klicken Sie stattdessen unterhalb der Suche auf **Add New Person**. Neben Name, Titel, E-Mail-Adresse und Mobilnummer fragt der Dialog nach ihrer **Household Role** (Head, Spouse, Child oder Other). Die neue Person wird angelegt und mit dieser Rolle diesem Haushalt zugeordnet; klicken Sie auf **Save**, um den Vorgang abzuschließen.
+
+:::info Was die Haushaltsrollen steuern
+Eine Person mit der Rolle **Haushaltsvorstand** oder **Ehepartner** kann in der B1-App für Haushaltsmitglieder mit der Rolle **Kind** handeln: deren [Dienstanfragen](../../b1-church/plans/viewing-plans.md#your-childs-schedule) beantworten, deren Sperrtermine festlegen und deren Aufgaben einsehen. Sie erhalten außerdem die Dienstanfragen und Erinnerungen des Kindes. Dies endet, sobald das Geburtsdatum zeigt, dass das Kind 18 ist, und gilt nie für einen Haushaltsvorstand oder Ehepartner, dessen Geburtsdatum zeigt, dass er unter 18 ist. Prüfen Sie die Rollen, wenn ein Elternteil sein Kind nicht sehen kann oder jemand diesen Zugriff nicht haben sollte.
+:::

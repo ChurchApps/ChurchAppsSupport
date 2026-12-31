@@ -89,7 +89,7 @@ The printer is added to the list and selected. Run a [test print](#test-printing
 Printers added with a ZPL, TSPL, or ESC/POS choice must accept raw network printing on port 9100, which is the usual default. If the test label comes out the wrong size, try the other resolution. If it prints lines of code or nothing at all, try the other language.
 
 :::info
-If you don't see the ZPL, TSPL, and ESC/POS choices, update B1 Church Checkin from the app store.
+The ZPL, TSPL, and ESC/POS choices need a recent install of B1 Church Checkin. An older install may not list them, or may list them but fail to print. In either case, update the app from the app store.
 :::
 
 :::tip

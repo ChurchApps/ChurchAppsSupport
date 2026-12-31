@@ -33,6 +33,16 @@ La página Profile muestra su nombre y correo electrónico a la izquierda, con u
 
 Para actualizar su información, edite los campos y haga clic en el botón **Save Changes**. Un mensaje **Changes saved.** confirma la actualización. Haga clic en **Cancel** (o en el enlace **Back to** con su nombre) para volver a su perfil sin guardar. Haga clic en el icono del ojo de un campo de contraseña para mostrar u ocultar lo que escribió.
 
+## Cómo cambiar su correo electrónico {#changing-your-email}
+
+B1 verifica que usted sea dueño de una nueva dirección de correo antes de que pueda iniciar sesión con ella.
+
+1. En la página Profile, haga clic en **Edit**.
+2. Escriba la nueva dirección en **Email** y haga clic en **Save Changes**. B1 envía un código de 6 dígitos a la nueva dirección, y aparece un campo **Email code**.
+3. Escriba el código y haga clic en **Save Changes** de nuevo.
+
+Su dirección anterior sigue funcionando hasta que escriba el código. El código funciona durante 15 minutos. Si se acaba el tiempo, recargue la página y empiece de nuevo.
+
 ## Cómo cambiar su contraseña {#changing-your-password}
 
 1. En la página Profile, haga clic en **Edit**.

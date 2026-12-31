@@ -61,6 +61,20 @@ En una computadora también puedes presionar **Ctrl+B** (o **Cmd+B** en una Mac)
 
 La barra de herramientas agrega markdown sencillo a tu texto: `**bold**`, `_italic_`, un `- ` al inicio de una línea para una lista con viñetas, y `1. ` para una lista numerada. También puedes escribir estos códigos tú mismo. Todos en el chat ven el mensaje con formato, los enlaces web siguen siendo clicables (se abren en una nueva pestaña), un enlace a una imagen (.jpg, .png, .gif y similares) muestra la imagen debajo del mensaje, y los saltos de línea se conservan. El mismo formato funciona en los anuncios, en las [notas del líder](./group-details.md#leader-notes) y en los mensajes privados.
 
+## Adjuntar un archivo {#attaching-a-file}
+
+Si tu iglesia conectó su propio Google Drive, Dropbox u OneDrive, aparece un clip (**Attach a file**) a la izquierda del cuadro de mensaje. Úsalo para compartir una foto o un documento:
+
+1. Si quieres decir algo junto con el archivo, escríbelo primero en el cuadro de mensaje.
+2. Toca el clip y elige un archivo **PDF**, **JPG** o **PNG** de hasta 10 MB.
+3. El archivo se sube y se envía de inmediato, junto con el texto que escribiste.
+
+Una imagen se muestra en la conversación; tócala para abrirla a tamaño completo. Un PDF se muestra con su nombre de archivo; tócalo para abrirlo. Para enviar varios archivos, envíalos uno a la vez.
+
+Los adjuntos funcionan en **Chat**, en **Announcements** (para líderes) y en [mensajes privados](../community/messages.md). Las [notas del líder](./group-details.md#leader-notes) son solo texto. Los archivos se guardan en el almacenamiento propio de tu iglesia, y solo las personas que pueden leer la conversación pueden abrirlos desde ahí. (En Google Drive, B1 comparte cada archivo mediante un enlace, así que cualquier persona a la que le des ese enlace de Drive puede abrirlo.) Al eliminar el mensaje también se elimina el archivo. "Attachment not available" significa que el archivo se eliminó o que no tienes acceso.
+
+Si no ves el clip, tu iglesia no ha conectado su propio almacenamiento. Un administrador puede hacerlo en B1 Admin en [Configuración > Almacenamiento de archivos](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Editar o eliminar tus mensajes {#editing-or-deleting-your-messages}
 
 Puedes editar o eliminar cualquier mensaje que hayas publicado:

@@ -21,7 +21,15 @@ Brukere med tillatelsen Server.Admin kan åpne serveradministrasjonspanelet fra 
 
 1. Logg inn på [admin.b1.church](https://admin.b1.church)
 2. Åpne [hurtigmenyen](../b1-admin/introduction.md#getting-around-with-the-jump-menu), utvid **Innstillinger**, og klikk **Server Admin**. (Du kan også gå direkte til `admin.b1.church/admin`.)
-3. Panelet for serveradministrasjon lister seksjonene sine nedover venstre side i tre grupper: **Katalog** (Kirker, Brukere, Utgi deg for en bruker), **Drift** (Bakgrunnsjobber, Commons, Bruksrytmer) og **System** (Oversettelsesoppslag, Serverhelse, Databasemigreringer)
+3. Panelet for serveradministrasjon lister seksjonene sine nedover venstre side i tre grupper: **Katalog** (Kirker, Brukere, Utgi deg for en bruker), **Drift** (I dag, Bakgrunnsjobber, Commons, Scorecard) og **System** (Oversettelsesoppslag, Serverhelse, Databasemigreringer)
+
+## I dag {#today}
+
+Seksjonen **I dag** viser hva som må håndteres av en person nå. Så langt er én av de seks boksene i bruk: **Scheduled jobs**. De andre sier **Not watched yet**.
+
+**Scheduled jobs** viser **All ran on time**, eller hvor mange jobber som trenger oppmerksomhet. Jobber som har stoppet eller fortsetter å feile, listes under boksene, hver med hvor den kjører (**AWS** eller **GitHub**) og sist vellykkede kjøring. Hvis selve sjekken mislykkes, sier boksen **Couldn't check** eller **Couldn't check GitHub**, slik at en mislykket sjekk aldri ser ut som gode nyheter. Siden oppdateres hvert 5. minutt.
+
+GitHub-jobbene sjekkes bare på ChurchApps' produksjonsserver, som også sender e-post til support én gang når en av dem slutter å lykkes. Dataene kommer fra [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health).
 
 ## Tilbakestille tofaktorinnlogging
 
@@ -111,6 +119,19 @@ Kirker kan ikke sende kirkeskrevet e-post (gruppe-e-post, oppfølginger fra skje
 3. Klikk på merkelappen og bekreft for å godkjenne kirken, eller for å trekke tilbake en godkjenning.
 
 Kirkens personale ber om godkjenning med knappen **Request review** i B1 Admins dialog Send Email. Forespørselen sendes på e-post til supportadressen og lister kirkens navn, ID, registreringsdato, sted og hvem som ba om det. En kirke kan sende én forespørsel per uke. Se [Grenser for kirkeskrevet e-post](/docs/developer/architecture/notifications#church-authored-email-limits) for den daglige kvoten og den automatiske pausen ved returnerte e-poster og klager.
+
+## Scorecard {#scorecard}
+
+Seksjonen **Scorecard** erstattet Usage Trends. Den har en rad for hver av de siste 12 fulle månedene:
+
+- **Signed In** -- menigheter der noen logget inn i B1 Admin, B1, Lessons.church eller FreePlay, med et antall for hvert produkt. FreePlay-TV-er teller også med.
+- **FreeShow** -- et anslag, fordi FreeShow ikke har innlogging: datamaskiner som åpnet det den måneden, fra Google Analytics, delt på 3.
+- **Active Churches** -- menigheter som er innlogget, pluss FreeShow-anslaget.
+- **Countries** -- hvor de innloggede menighetene er.
+- **New That Stayed** -- av menighetene som registrerte seg den måneden, hvor mange som logget inn på 5 eller flere dager i de første 90. Den er tom til alle har fått sine 90 dager.
+- **Cost Per Church** og **Equivalent Per Church** -- hva hver aktiv menighet koster å betjene, ved siden av hva en gjennomsnittlig menighet ville betalt for lignende verktøy.
+
+Pek på et understreket tall for å se hvordan det ble beregnet. **What the numbers mean**, under tabellen, forklarer hver kolonne. Kolonnene som avhenger av FreeShow, forblir tomme til Google Analytics er koblet til serveren.
 
 ## Rapport over nye kirker {#new-churches-report}
 

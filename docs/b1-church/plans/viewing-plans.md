@@ -48,6 +48,27 @@ Each assignment shows the **service date**, then the **plan name** and your **po
 Your church may send **reminders** before the services you are scheduled for, by email and as an app notification. If your church sends texts, you can also get them by text by turning on **Text messages** in your [Notification Preferences](../getting-started/notification-preferences.md). If you have not responded yet, you can **Accept** or **Decline** right from the reminder email — no sign-in needed.
 :::
 
+## Managing Your Child's Schedule {#your-childs-schedule}
+
+If a child in your household serves, you can answer for them from your own account. They don't need a login.
+
+A row of buttons near the top of the Plans page shows **Me** and each child's name. Tap a child to see their schedule. You can then:
+
+- **Accept** or **Decline** their requests, including **Accept all**
+- Add or remove their **Blockout dates**
+- Edit their **Scheduling preferences**
+- See their upcoming and past assignments
+
+Tap **Me** to go back to your own schedule. **Sign up to serve** and **Serving calendar** are only on your own schedule.
+
+When you open a plan your child is on, their positions appear in a section headed **For** and their name (for example, **For Emma**), with the same **Accept** and **Decline** buttons. When you answer, the ministry's leaders see that you answered for your child, for example "Sarah (for Emma) accepted".
+
+Serving requests and reminders for your child come to you as well, starting with "For Emma:". Your own [Notification Preferences](../getting-started/notification-preferences.md) decide how they reach you.
+
+:::info
+The buttons appear when your household role is **Head** or **Spouse** and the child's role is **Child**. They don't appear for a child whose birth date shows they are 18 or older. If your child is missing, ask your church to check your household roles, then sign out and back in.
+:::
+
 ## Accepting Several Requests at Once
 
 When more than one assignment is waiting in **Needs your reply**, an **Accept all** link appears at the top of that section. Tap it to accept every waiting request in one step. Before accepting, B1 checks each request against your schedule and skips any that are on a date you've blocked out, past the plan's signup deadline, or at the same time as something you've already accepted (including another request accepted in the same step). Skipped requests stay in the list with a note such as "Accepted 2 of 3. Review the remaining requests individually.", followed by one line per request saying why (**Blocked out**, **The signup deadline has passed.**, or **Overlaps another assignment**). If B1 can't check your schedule, nothing is accepted and you see "Unable to check your schedule. Please try again."

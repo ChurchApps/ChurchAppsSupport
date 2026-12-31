@@ -23,6 +23,12 @@ Toda la configuración de donaciones de su iglesia está en una sola sección de
 
 Abra el [menú Jump](../introduction.md#getting-around-with-the-jump-menu), haga clic en **Configuración** y haga clic en **Donaciones** en la lista de la izquierda (el botón **Formato del estado** de la página de Estados de donación también lo lleva aquí). La vista de solo lectura muestra su proveedor y moneda, por ejemplo "Stripe · USD". Haga clic en **Editar** para cambiar cualquier cosa. Cada campo de abajo se guarda junto cuando hace clic en **Guardar**, y **Cancelar** descarta los cambios.
 
+## Correo cuando cambia la configuración de donaciones {#change-alerts}
+
+Cuando un cambio podría afectar a dónde van sus donativos, B1 envía un correo a todas las personas que pueden editar la configuración de su iglesia. El correo, "Your online giving settings changed", indica quién hizo el cambio y qué fue: donativos en línea configurados o eliminados, un nuevo proveedor, nuevas claves de cuenta, un modo distinto u otras configuraciones del proveedor. Nunca incluye las claves. Cambiar solo las comisiones o la moneda, o guardar sin cambios, no envía nada.
+
+Si recibe este correo y no lo esperaba, revise la sección **Giving** y pregunte a la persona que aparece en ella.
+
 ## Pasarela de pago {#payment-gateway}
 
 ### Proveedor {#provider}

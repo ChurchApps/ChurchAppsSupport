@@ -20,6 +20,7 @@ Les plans peuvent comporter plusieurs types de contenus selon la façon dont vot
 - **Contenu de programme** -- Certains plans incluent du contenu de leçon ou de programme provenant de fournisseurs comme [Lessons.church](../content/lessons.md). Vous pouvez prévisualiser ce contenu directement dans le plan.
 - **Dates d'indisponibilité** -- Informez vos responsables d'équipe de vos périodes d'indisponibilité en gérant vos dates de blocage.
 - **Préférences de planification** -- Indiquez à vos planificateurs combien de fois par mois vous souhaitez servir, les horaires de service que vous préférez, et s'ils doivent planifier votre foyer ensemble.
+- **Horaire de votre enfant** -- Si vous êtes parent, répondez aux demandes et définissez les dates de blocage [pour un enfant de votre foyer](./viewing-plans.md#your-childs-schedule).
 - **Calendrier de service** -- Abonnez-vous aux créneaux que vous avez acceptés pour qu'ils apparaissent dans votre propre application de calendrier.
 - **Bibliothèque de chants** -- Si votre église ajoute un onglet **Chants**, parcourez tous les chants dans toutes les tonalités, recherchez par titre ou artiste, et ouvrez les paroles, les accords, les partitions et les pistes de répétition. Voir [Bibliothèque de chants](./songs.md).
 - **Aperçu sur l'accueil** -- Vos prochaines affectations apparaissent aussi dans la section **Vous servez** du [tableau de bord Accueil](../getting-started/navigating.md#home), où vous pouvez accepter ou refuser celles qui nécessitent une réponse.

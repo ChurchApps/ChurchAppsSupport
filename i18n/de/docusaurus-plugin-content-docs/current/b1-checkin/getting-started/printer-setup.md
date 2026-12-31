@@ -89,7 +89,7 @@ Der Drucker wird zur Liste hinzugefügt und ausgewählt. Führen Sie einen [Test
 Mit ZPL, TSPL oder ESC/POS gewählte Drucker müssen rohen Netzwerkdruck über Port 9100 annehmen, was der übliche Standard ist. Wenn das Testetikett die falsche Größe hat, probieren Sie die andere Auflösung. Druckt er Programmzeilen oder gar nichts, probieren Sie die andere Sprache.
 
 :::info
-Wenn Sie die Auswahl ZPL, TSPL und ESC/POS nicht sehen, aktualisieren Sie B1 Church Checkin über den App Store.
+Die Auswahl ZPL, TSPL und ESC/POS setzt eine aktuelle Installation von B1 Church Checkin voraus. Eine ältere Installation zeigt sie unter Umständen nicht an oder listet sie auf, druckt dann aber nicht. Aktualisieren Sie die App in beiden Fällen über den App Store.
 :::
 
 :::tip

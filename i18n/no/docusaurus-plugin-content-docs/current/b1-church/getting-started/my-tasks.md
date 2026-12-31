@@ -34,6 +34,10 @@ Når et varsel kommer om en oppgave eller et kort -- en ny tildeling, eller et n
 
 Når et arbeidsflytkort er tilordnet deg, får du også en e-post med kortets detaljer og en knapp **Åpne kort** som tar deg til samme sted. Hvis du åpner en lenke til et kort som er tilordnet noen andre, åpnes kortet her når du har tillatelse til å se det.
 
+### Barnets kort og oppgaver {#your-childs-tasks}
+
+Hvis du er **Hovedperson** eller **Ektefelle** i husstanden din, har **My tasks** også en seksjon for hvert barn som har åpne punkter, for eksempel **For Emma**. Den viser kortene og oppgavene som er tildelt barnet. Du kan åpne et kort og trykke **Complete** (eller utfallsknappen) for dem. Utsettelse, notater og radene **Call** og **Email** vises ikke for deg på et barns kort, og et barns vanlige oppgaver er bare lesbare. Disse punktene vises bare på **My tasks**, ikke på Home eller Me-siden din.
+
 ## Arbeide med et kort
 
 Kort kommer fra arbeidsflytene menighetens ansatte har satt opp i B1 Admin (for eksempel en arbeidsflyt for oppfølging av besøkende). Trykk på et kort for å åpne det. Arket viser:

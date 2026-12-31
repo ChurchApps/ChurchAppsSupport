@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@suiglesia.org
 ```
 
+`SUPPORT_EMAIL` es la dirección desde la que envía su servidor. También recibe alertas, como la lista nocturna de pagos en línea que nunca se registraron como donativos, así que use un buzón que alguien lea.
+
 Tres proveedores que conviene conocer:
 
 #### Resend: la opción gratuita más sencilla (100 correos al día)

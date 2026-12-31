@@ -20,6 +20,7 @@ I piani possono includere diversi tipi di contenuti, a seconda di come la tua ch
 - **Contenuti di studio** -- Alcuni piani includono contenuti di lezione o di programma di studio da fornitori come [Lessons.church](../content/lessons.md). Puoi visualizzarne l'anteprima direttamente nel piano.
 - **Date di indisponibilità** -- Fai sapere ai responsabili del tuo team quando non sei disponibile gestendo le tue date di indisponibilità.
 - **Preferenze di pianificazione** -- Indica ai responsabili della pianificazione quante volte al mese vuoi servire, quali orari di culto preferisci e se pianificare insieme il tuo nucleo familiare.
+- **Il programma di tuo figlio** -- Se sei un genitore, rispondi alle richieste e imposta le date di indisponibilità [per un figlio del tuo nucleo familiare](./viewing-plans.md#your-childs-schedule).
 - **Calendario dei turni** -- Iscriviti per vedere nell'app del tuo calendario gli orari in cui hai accettato un turno.
 - **Libreria dei canti** -- Se la tua chiesa aggiunge una scheda **Canti**, sfoglia tutti i canti in ogni tonalità, cerca per titolo o artista, e apri testi, accordi, spartiti e tracce per le prove. Vedi [Libreria dei canti](./songs.md).
 - **Anteprima nella Home** -- I tuoi prossimi incarichi compaiono anche nella sezione **Stai servendo** della [dashboard Home](../getting-started/navigating.md#home), dove puoi accettare o rifiutare quelli che richiedono una risposta.

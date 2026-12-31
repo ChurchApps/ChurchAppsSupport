@@ -51,7 +51,7 @@ Pagkatapos mong isumite ang form, lalabas ang isang confirmation screen na may m
 Ang iyong pagpaparehistro ay gumagawa ng mga talaan sa database ng simbahan:
 
 - Isang **household** ang nalilikha gamit ang apelyido ng primary contact, kasama ang primary contact bilang head of household.
-- Nalilikha ang **mga talaan ng tao** para sa bawat miyembro ng pamilya na may membership status na "Visitor." Bawat miyembro ng pamilya ay makakakuha ng household role na pinili mo, o **Other** kung walang hiningi, at ang email at photo na inilagay mo para sa kanila. Malaking tulong ang photo para makilala ka ng mga volunteer kapag nag-check in ka at kumukuha ng mga anak mo.
+- Nalilikha ang **mga talaan ng tao** para sa bawat miyembro ng pamilya na may membership status na "Visitor." Bawat miyembro ng pamilya ay makakakuha ng household role na pinili mo, o **Other** kung walang hiningi (ang asawang idinagdag sa pamilyang mayroon nang simbahan ay sine-save ding bilang **Other** hanggang baguhin ito ng staff), at ang email at photo na inilagay mo para sa kanila. Malaking tulong ang photo para makilala ka ng mga volunteer kapag nag-check in ka at kumukuha ng mga anak mo.
 - Anumang comment na inilagay mo ay nai-save bilang note sa talaan ng primary contact para mabasa ng staff ng simbahan.
 - Kung pumili ang simbahan ng grupo para sa mga bagong guest, idaragdag ang pamilya mo rito. Maaari ring awtomatikong maitala ng simbahan ang attendance mo kung magpaparehistro ka sa isa sa mga nakatakdang service time ng grupong iyon.
 - Maaari nang i-check in ng isang volunteer o administrator ng simbahan ang pamilya mo gamit ang [B1 Checkin](../../b1-checkin/check-in/looking-up-members.md) kiosk.

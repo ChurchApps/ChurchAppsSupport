@@ -23,6 +23,12 @@ Tutta la configurazione delle donazioni della tua chiesa si trova in una sezione
 
 Apri il [menu Jump](../introduction.md#getting-around-with-the-jump-menu), fai clic su **Impostazioni**, poi su **Donazioni** nell'elenco a sinistra (anche il pulsante **Formato ricevuta** della pagina Ricevute di donazione ti porta qui). La vista di sola lettura mostra il tuo fornitore e la valuta, ad esempio "Stripe · USD". Fai clic su **Modifica** per cambiare qualcosa. Ogni campo qui sotto viene salvato insieme quando fai clic su **Salva**, e **Annulla** scarta le modifiche.
 
+## Email quando cambiano le impostazioni delle offerte {#change-alerts}
+
+Quando una modifica potrebbe influire su dove finiscono le tue offerte, B1 invia un'email a tutti coloro che possono modificare le impostazioni della chiesa. L'email, «Le impostazioni delle tue offerte online sono cambiate», indica chi ha fatto la modifica e di cosa si tratta: offerte attivate o rimosse, un nuovo fornitore, nuove chiavi dell'account, una modalità diversa o altre impostazioni del fornitore. Non include mai le chiavi. Modificare solo le commissioni o la valuta, oppure salvare senza modifiche, non invia nulla.
+
+Se ricevi questa email e non te la aspettavi, controlla la sezione **Offerte** e chiedi alla persona indicata al suo interno.
+
 ## Gateway di pagamento
 
 ### Fornitore

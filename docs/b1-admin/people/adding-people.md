@@ -171,3 +171,7 @@ Households let you link family members together. This is especially useful for [
 6. Choose each new member's household role and click **Save** to complete the household setup. Nothing is saved until you click **Save**.
 
 If the person isn't in B1 yet, click **Add New Person** under the search instead. Along with name, title, email, and mobile phone, the dialog asks for their **Household Role** (Head, Spouse, Child, or Other). The new person is created and placed in this household with that role; click **Save** to finish.
+
+:::info What household roles control
+Someone with the **Head** or **Spouse** role can act for household members with the **Child** role in the B1 app: answer their [serving requests](../../b1-church/plans/viewing-plans.md#your-childs-schedule), set their blockout dates, and see their tasks. They also get the child's serving requests and reminders. This stops when the child's birth date shows they are 18, and never applies to a Head or Spouse whose birth date shows they are under 18. Check the roles if a parent can't see their child, or if someone shouldn't have this access.
+:::

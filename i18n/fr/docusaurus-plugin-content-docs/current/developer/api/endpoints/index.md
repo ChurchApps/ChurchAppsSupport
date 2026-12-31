@@ -106,7 +106,8 @@ Les paramètres du rapport sont passés en tant que valeurs de chaîne de requê
 | `groupAttendanceDownload` | Téléchargement de la présence aux groupes | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | Tendance du nombre de présents | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | Donateurs inactifs | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | Tendances d'utilisation | Server.Admin | — |
+| `scorecard` | Tableau de bord | Server.Admin | — |
+| `usageTrends` | Tendances d'utilisation (n'est plus utilisé par B1 Admin) | Server.Admin | — |
 
 ## Points de terminaison de la plateforme
 

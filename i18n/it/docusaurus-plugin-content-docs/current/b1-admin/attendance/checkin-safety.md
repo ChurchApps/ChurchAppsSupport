@@ -74,7 +74,7 @@ Ogni nucleo familiare può avere un elenco di persone che sono -- o non sono -- 
 2. Fate clic su **Aggiungi**. Cercate una persona esistente, o aggiungete qualcuno non nel sistema inserendo il suo **Nome**, **Relazione**, e una foto.
 3. Impostate lo **Stato**:
    - **Autorizzata** -- Al check-out, questa persona appare come una scheda di ritiro toccabile con la sua foto, rendendo il ritiro verificato veloce.
-   - **Non autorizzata** -- Se qualcuno tenta il ritiro con questo nome, il chiosco blocca il check-out con un avvertimento. Un membro dello staff può scavalcare, e lo scavalcamento è registrato nel record di presenze.
+   - **Non autorizzata** -- Se qualcuno tenta il ritiro con questo nome, il chiosco blocca il check-out con un avvertimento. Un membro dello staff può autorizzare comunque il ritiro, e l'eccezione viene registrata nel record di presenze. L'elenco viene ricontrollato quando il check-out viene confermato, quindi una modifica fatta qui ha effetto subito, anche se il chiosco ha già aperto la famiglia.
 
 Fate clic sul chip di stato di una persona sulla scheda per passare tra Autorizzata e Non autorizzata.
 

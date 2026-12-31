@@ -42,6 +42,14 @@ Sur un téléphone, chaque lot apparaît sous forme de carte empilée dont les c
 
 Votre nouveau lot apparaît dans la liste, prêt à recevoir des dons.
 
+Pour créer plusieurs lots hebdomadaires à la suite, cliquez sur **Enregistrer et en ajouter un autre** au lieu de **Enregistrer**. B1 enregistre le lot et laisse le formulaire ouvert avec le lot suivant déjà rempli :
+
+- La date est reportée d'une semaine.
+- Un nom qui se termine par un nombre est incrémenté, ainsi *Semaine 1* devient *Semaine 2*.
+- Un nom qui se termine par la date propre au lot est reporté avec elle, ainsi *Offrande du dimanche - 3 janv.* devient *Offrande du dimanche - 10 janv.*. Tout autre nom reste tel que vous l'avez saisi.
+
+Modifiez l'une ou l'autre case si nécessaire, puis enregistrez à nouveau. Lorsque vous avez terminé, cliquez sur **Enregistrer** pour le dernier lot, ou sur **Annuler** si vous ne voulez pas de celui qui est rempli.
+
 ## Travailler avec les lots
 
 - **Voir les dons** -- cliquez sur le nom d'un lot pour l'ouvrir et voir tous les dons individuels qu'il contient. Vous pouvez alors ajouter, modifier ou retirer des dons, ou cliquer sur **Importer un CSV** pour ajouter de nombreux dons d'un coup depuis un tableur (voir [Importer des dons depuis un fichier CSV](recording-donations.md#importing-donations-from-a-csv-file)).

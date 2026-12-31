@@ -74,7 +74,7 @@ Chaque ménage peut avoir une liste de personnes qui sont — ou ne sont pas —
 2. Cliquez sur **Ajouter**. Recherchez une personne existante, ou ajoutez quelqu'un ne figurant pas dans le système en entrant son **Nom**, sa **Relation**, et une photo.
 3. Réglez le **Statut** :
    - **Autorisée** -- À la sortie, cette personne apparaît comme une carte de récupération tapable avec sa photo, ce qui rend la vérification rapide.
-   - **Non Autorisée** -- Si quelqu'un tente de récupérer sous ce nom, la borne bloque la sortie avec un avertissement. Un membre du personnel peut ignorer, et le remplacement est enregistré dans le dossier de participation.
+   - **Non Autorisée** -- Si quelqu'un tente de récupérer sous ce nom, la borne bloque la sortie avec un avertissement. Un membre du personnel peut passer outre, et cette dérogation est enregistrée dans le relevé de présence. La liste est vérifiée à nouveau lorsque la sortie est confirmée ; une modification faite ici prend donc effet immédiatement, même si la borne a déjà ouvert la famille.
 
 Cliquez sur le jeton de statut d'une personne sur la carte pour basculer entre Autorisée et Non Autorisée.
 

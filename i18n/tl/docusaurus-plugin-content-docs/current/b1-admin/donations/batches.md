@@ -42,6 +42,14 @@ Sa telepono, ipinapakita ang bawat batch bilang stacked card na may label ang mg
 
 Lalabas ang bago mong batch sa listahan, handa nang lagyan ng donasyon.
 
+Para mag-set up ng ilang weekly batch nang sunod-sunod, i-click ang **Save and add another** sa halip na **Save**. Sine-save ng B1 ang batch at nananatiling bukas ang form kasama ang susunod na batch na napunan na:
+
+- Lumilipat ng isang linggo ang petsa.
+- Ang pangalang nagtatapos sa numero ay tumataas ang bilang, kaya nagiging *Week 2* ang *Week 1*.
+- Ang pangalang nagtatapos sa mismong petsa ng batch ay gumagalaw kasama nito, kaya nagiging *Sunday Offering - Jan 10* ang *Sunday Offering - Jan 3*. Ang anumang ibang pangalan ay nananatili gaya ng iyong itinype.
+
+Baguhin ang alinmang kahon kung kailangan, pagkatapos ay i-save muli. Kapag tapos ka na, i-click ang **Save** para sa huling batch, o **Cancel** kung ayaw mo ang batch na napunan na.
+
 ## Pagtatrabaho sa mga Batch
 
 - **Tingnan ang mga donasyon** -- i-click ang pangalan ng batch para buksan ito at makita ang lahat ng indibidwal na donasyong nakalagay dito. Mula roon, maaari kang magdagdag, mag-edit, o magtanggal ng donasyon, o i-click ang **Import CSV** para magdagdag ng maraming donasyon nang sabay mula sa spreadsheet (tingnan ang [Pag-import ng Donasyon mula sa CSV File](recording-donations.md#importing-donations-from-a-csv-file)).

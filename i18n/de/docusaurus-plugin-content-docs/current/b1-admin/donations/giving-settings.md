@@ -23,6 +23,12 @@ Die gesamte Spendenkonfiguration Ihrer Kirche befindet sich in einem Bereich der
 
 Öffnen Sie das [Sprungmenü](../introduction.md#getting-around-with-the-jump-menu), klicken Sie auf **Einstellungen** und dann links in der Liste auf **Spenden** (auch die Schaltfläche **Bescheinigungsformat** auf der Seite Spendenbescheinigungen führt hierher). Die Nur-Lese-Ansicht zeigt Ihren Anbieter und Ihre Währung, zum Beispiel „Stripe · USD“. Klicken Sie auf **Bearbeiten**, um etwas zu ändern. Alle unten genannten Felder werden gemeinsam gespeichert, wenn Sie auf **Speichern** klicken; **Abbrechen** verwirft die Änderungen.
 
+## E-Mail bei Änderung der Spendeneinstellungen {#change-alerts}
+
+Wenn eine Änderung betreffen könnte, wohin Ihre Spenden fließen, sendet B1 eine E-Mail an alle, die die Einstellungen Ihrer Gemeinde bearbeiten dürfen. Die E-Mail mit dem Betreff „Ihre Online-Spendeneinstellungen wurden geändert“ nennt, wer die Änderung vorgenommen hat und worum es ging: Spenden eingerichtet oder entfernt, ein neuer Anbieter, neue Kontoschlüssel, ein anderer Modus oder andere Anbietereinstellungen. Die Schlüssel sind nie enthalten. Wenn nur Gebühren oder die Währung geändert werden oder ohne Änderungen gespeichert wird, wird nichts gesendet.
+
+Wenn Sie diese E-Mail erhalten und sie nicht erwartet haben, prüfen Sie den Bereich **Giving** und fragen Sie die darin genannte Person nach.
+
 ## Zahlungsgateway
 
 ### Anbieter

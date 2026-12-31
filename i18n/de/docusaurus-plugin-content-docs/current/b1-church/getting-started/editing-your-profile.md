@@ -25,7 +25,7 @@ Deine Profilseite im Mitgliederportal ermöglicht es dir, deine Kontaktdaten zu 
 
 ## Dein Profil öffnen {#opening-your-profile}
 
-Tippe in der oberen App-Leiste auf dein Profilfoto oder oben auf der Seite **Mehr** bzw. auf deiner [Ich-Seite](./me-page.md) auf **Profil bearbeiten**, um **Dein Profil** unter `/mobile/profileEdit` zu öffnen. Die Seite besteht aus einem Blatt mit Abschnitten -- **Foto & Name**, **Kontakt**, **Haushalt**, **Konto** und **Datenschutz** -- die jeweils deine aktuellen Angaben mit einem Link **Bearbeiten** (oder **Familienmitglied hinzufügen** / **Ändern**) zeigen, der ein Feld zum Ändern öffnet.
+Tippe in der oberen App-Leiste auf dein Profilfoto oder oben auf der Seite **Mehr** bzw. auf deiner [Ich-Seite](./me-page.md) auf **Profil bearbeiten**, um **Dein Profil** unter `/mobile/profileEdit` zu öffnen. Die Seite besteht aus einem Blatt mit Abschnitten -- **Foto & Name**, **Kontakt**, **Zusätzliche Informationen** (nur, wenn deine Gemeinde sie verwendet), **Haushalt**, **Konto** und **Datenschutz** -- die jeweils deine aktuellen Angaben mit einem Link **Bearbeiten** (oder **Familienmitglied hinzufügen** / **Ändern**) zeigen, der ein Feld zum Ändern öffnet.
 
 ## Foto & Name und Kontakt {#photo--name-and-contact}
 
@@ -40,6 +40,12 @@ Nimm deine Änderungen im Feld vor und tippe auf **Änderungen speichern**. Foto
 Verlangt deine Gemeinde eine Genehmigung für Verzeichnisänderungen, steht auf der Seite "Änderungen an deinem Profil gehen zur Prüfung an die Mitarbeiter der Gemeinde." und die Schaltfläche lautet **Zur Genehmigung einreichen** -- deine Änderungen werden als Anfrage eingereicht und nicht sofort übernommen. Wie deine Gemeinde diese prüft, erfährst du unter [Profiländerungen genehmigen](/docs/b1-admin/profile/approving-profile-changes).
 :::
 
+## Zusätzliche Informationen {#additional-info}
+
+Deine Gemeinde kann einige eigene Felder in deinem Profil anzeigen, etwa eine T-Shirt-Größe oder einen Notfallkontakt. Sie erscheinen im Abschnitt **Zusätzliche Informationen** mit deinen aktuellen Antworten. Wenn deine Gemeinde keine Felder für Mitglieder freigegeben hat, gibt es diesen Abschnitt nicht.
+
+Wenn der Abschnitt einen Link **Bearbeiten** hat, tippe darauf, um die Felder zu ändern, die deine Gemeinde dir zur Aktualisierung freigibt, und tippe dann auf **Änderungen speichern** (oder **Zur Genehmigung einreichen**). Felder, die du nur ansehen kannst, sind nicht im Formular enthalten. Passt eine Antwort nicht zum Feld, erscheint darunter ein Hinweis, und du kannst erst speichern, wenn du sie korrigierst; ein Link muss mit `https://` beginnen.
+
 ## Haushalt {#household}
 
 Der Abschnitt Haushalt zeigt die anderen Personen, die mit deinem Haushalt verbunden sind, jeweils mit ihrer Rolle im Haushalt (Haushaltsvorstand, Ehepartner, Kind usw.). Tippe auf ein Haushaltsmitglied, um dessen Details zu sehen, oder tippe neben einem Kind auf **Bearbeiten**, um dessen Profil zu aktualisieren (siehe [Profil eines Kindes bearbeiten](#editing-a-childs-profile)).
@@ -49,7 +55,7 @@ So fügst du ein Familienmitglied hinzu, das noch nicht im System ist:
 1. Tippe auf **Familienmitglied hinzufügen**.
 2. Gib den **Vornamen** ein. Der **Nachname** ist bereits mit deinem Nachnamen ausgefüllt; ändere ihn, wenn er ein anderer ist.
 3. Füge optional die **Anrede**, die **E-Mail-Adresse** und das **Mobiltelefon** hinzu und tippe auf **Foto hinzufügen**, um ein Bild hinzuzufügen.
-4. Wähle die **Rolle im Haushalt**: **Haushaltsvorstand**, **Ehepartner**, **Kind** oder **Sonstige** (Standard).
+4. Wähle die **Rolle im Haushalt**: **Haushaltsvorstand**, **Ehepartner**, **Kind** oder **Sonstige** (Standard). Wenn du selbst nicht Haushaltsvorstand oder Ehepartner bist, wird eine Person, die du als **Haushaltsvorstand** oder **Ehepartner** hinzufügst, als **Sonstige** gespeichert; Mitarbeitende der Gemeinde können die Rolle ändern.
 5. Tippe auf **Hinzufügen**. Die Person erscheint mit ihrer Rolle unter **Ausstehende Familienmitglieder**; tippe auf **Entfernen**, um jemanden von der Liste zu nehmen. Wiederhole dies für weitere Personen.
 6. Tippe auf **Änderungen speichern** (oder **Zur Genehmigung einreichen**).
 
@@ -74,7 +80,7 @@ Deine Änderungen gehen als Anfrage an die Mitarbeiter der Gemeinde, und der Dat
 Der Abschnitt Konto verwaltet deine Anmeldung statt deines Gemeindeprofils. Tippe auf **Bearbeiten**, um ihn zu öffnen:
 
 - **Anzeigename** -- der Vor- und Nachname, der bei deiner Anmeldung angezeigt wird (getrennt vom Namen in deinem Gemeindeprofil). Die Schaltfläche **Speichern** erscheint, sobald du ihn änderst.
-- **E-Mail ändern** -- aktualisiere die E-Mail-Adresse, mit der du dich anmeldest.
+- **E-Mail ändern** — aktualisiere die E-Mail-Adresse, mit der du dich anmeldest. Wenn du auf **Speichern** tippst, sendet B1 einen 6-stelligen Code an die neue Adresse. Gib ihn in **E-Mail-Code** ein und tippe erneut auf **Speichern**, um den Vorgang abzuschließen. Bis dahin meldest du dich weiterhin mit deiner alten Adresse an. Der Code ist 15 Minuten gültig; für einen neuen tippe auf **Neuen Code senden** und dann auf **Speichern**.
 - **Passwort ändern** -- gib dein aktuelles Passwort ein und dann dein neues Passwort zweimal. Das neue Passwort muss mindestens 8 Zeichen lang sein.
 
 Jeder Teil hat seine eigene Schaltfläche **Speichern**.

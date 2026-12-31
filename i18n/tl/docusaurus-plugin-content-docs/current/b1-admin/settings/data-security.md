@@ -1,6 +1,6 @@
 ---
 title: "Seguridad ng Datos"
-description: "Alamin kung paano pinoprotektahan ng ChurchApps ang datos ng simbahan mo sa B1 Admin, mula sa mga hashed na password at HTTPS hanggang sa hiwalay na database file para sa bawat simbahan at mga GDPR data tool."
+description: "Alamin kung paano pinoprotektahan ng ChurchApps ang datos ng simbahan mo sa B1 Admin, kung ano ang iniimbak, aling mga panlabas na serbisyo ang tumatanggap nito, gaano katagal itinatago ang mga kopya, at ang mga GDPR data tool."
 ---
 
 # Seguridad ng Datos
@@ -22,19 +22,39 @@ Bagaman walang bagay na ganap na ligtas na sistema, seryosong tinitingnan ng Chu
 
 ## Paglilimita sa Sensitibong Datos na Iniimbak {#limiting-sensitive-data-stored}
 
-Ang unang paraan namin ay huwag mag-imbak ng mas maraming sensitibong datos kaysa sa kinakailangan. Ibig sabihin, hindi kailanman nag-iimbak ng mga detalye ng credit card o bank account na ginagamit sa pagbibigay ng donasyon. Kapag nagbigay ng donasyon ang isang user gamit ang B1.church Admin o B1, hindi kailanman naipapadala ang datos ng credit card sa aming mga server; ang payment gateway mo (Stripe) lamang ang nakakatanggap nito. Ibig sabihin nito, kung magkaroon ng data breach, walang credit card o impormasyon sa bangko ang mapapahamak.
+Hindi kailanman iniimbak ang buong numero ng card o bank account na ginagamit sa pagbibigay. Sa Stripe, direktang napupunta ang detalye ng card mula sa browser o telepono ng nagbibigay papunta sa Stripe at hindi ito umaabot sa aming mga server. Para sa naka-save na paraan ng pagbabayad, maaari kaming magtago ng maikling paglalarawan, gaya ng uri ng card at huling apat na digit.
 
-Hindi rin kami kailanman nag-iimbak ng mga password sa aming sistema. Lahat ng password ay dumadaan sa isang one-way hashing algorithm kung saan may bahaging nasisira ang datos, kaya imposibleng makuha ng sinuman ang password mula sa database, kahit kami. Para ma-verify ang password, ang inilagay na halaga ay dapat dumaan sa parehong one-way hash at magbigay ng parehong resulta.
+Hindi rin kami kailanman nag-iimbak ng mga password. Bawat password ay dumadaan sa isang one-way hash, kaya walang makababasa nito pabalik mula sa database, kasama na kami.
 
-Pagkatapos alisin ang dalawang pinagmumulang ito, ang tanging sensitibong datos na natitira ay listahan ng mga pangalan at contact info.
+## Ano ang Iniimbak {#what-is-stored}
 
-:::tip
-Dahil hindi kailanman nag-iimbak ang ChurchApps ng impormasyon ng credit card o bangko, kahit ang pinakamasamang data breach ay hindi maglalantad ng mga detalye ng financial account. Pangalan at contact information lamang ang nanganganib.
+Nakadepende sa ilalagay ng simbahan mo ang laman ng B1. Malaking bahagi nito ay pribado, at ang ilan ay sensitibo:
+
+- **People:** pangalan, detalye ng contact, birth date, kasarian, marital status, larawan, household, at anumang custom field, tala, at dokumentong idinadagdag ng simbahan mo
+- **Mga bata:** kaparehong detalye ng ibang tao, kasama ang mga check-in record at kung sino ang maaaring sumundo sa kanila
+- **Mga detalye sa kalusugan:** mga tala sa name tag, na kadalasang naglalaman ng allergy ng bata, at anumang impormasyon tungkol sa kalusugan na ilalagay ng simbahan sa form, tala, o custom field
+- **Giving:** sino ang nagbigay, kailan, magkano, at para sa aling fund
+- **Attendance, groups, at paglilingkod**
+- **Mga mensahe:** mga email, text, usapan ng grupo, at pribadong mensaheng ipinadala sa pamamagitan ng B1
+- **Mga sign-in:** login email, oras ng sign-in, at internet address
+
+Ang pagkakalista sa mga tala ng simbahan ay maaari ring maglantad ng relihiyon ng isang tao, na itinuturing na sensitibo ng batas ng UK at EU.
+
+:::warning
+Kung may makapasok sa mga tala ng simbahan, maaaring mailantad ang alinman sa impormasyong nasa itaas. Hindi kasama rito ang buong numero ng card at bank account at ang nababasang password, dahil hindi namin ito iniimbak. Ilagay lamang ang kailangan ng simbahan mo, at gamitin ang [Roles & Permissions](./roles-permissions.md) para limitahan kung sino ang makakakita nito.
 :::
 
 ## Paggamit ng Karaniwang Best Practice {#using-standard-best-practices}
 
-Gumagamit kami ng mga industry-standard na best practice sa seguridad, kabilang ang pag-encrypt ng lahat ng datos na dumadaan papunta at mula sa aming mga server gamit ang HTTPS. Lahat ng server ay naka-host sa isang ligtas na pisikal na datacenter sa Amazon Web Services. Nasa likod ng firewall ang lahat ng database server at hindi ma-access mula sa Internet.
+Naka-encrypt ang datos habang papunta at mula sa aming mga server gamit ang HTTPS, at naka-encrypt din ito kung saan ito iniimbak sa Amazon Web Services (AWS). Hindi maaabot nang direkta mula sa internet ang mga database.
+
+Maaari mong i-on ang [two-factor sign-in](../profile/managing-profile.md#two-factor-sign-in) para sa sarili mong account, at maaaring suriin ng Domain Admins ang mga pagbabago sa [Audit Log](../reports/audit-log.md).
+
+## Mga Backup {#backups}
+
+Ang file ng bawat simbahan ay kinokopya sa hiwalay na storage ng AWS, karaniwan sa loob ng 15 minuto mula sa pagbabago. Nagtatago rin kami ng mas lumang kopya, karaniwan hanggang dalawang linggo ang tanda, kung sakaling hindi agad mapansin ang isang problema. Ang mga kopyang ginawa bago ang maintenance ng server ay itinatago nang hanggang 30 araw. Naka-encrypt ang mga backup at hindi pampubliko.
+
+Kapag binura mo o ginawang anonymous ang isang tao, agad itong nagbabago sa B1, pero nasa mga mas lumang kopya pa rin ang taong iyon hanggang mapalitan o maalis ang mga ito, na maaaring abutin ng hanggang 30 araw.
 
 ## Paghihiwalay ng Datos {#data-segregation}
 
@@ -48,11 +68,11 @@ Dahil may sariling file ang bawat simbahan, nakahiwalay ang mga record nito sa l
 
 ## Limitadong Access {#limited-access}
 
-Mahigpit na limitado ang access sa production server sa mga server administrator na kailangan talaga ng access. Sa kasalukuyan, dalawang indibidwal ito na miyembro rin ng board. Hindi pinapayagan ang mga developer, volunteer, at iba pang miyembro ng board na ma-access ang production server.
+Ang mga server administrator lamang na nangangailangan nito ang maaaring mag-sign in sa production server. Sa kasalukuyan, dalawang indibidwal ito na miyembro rin ng board. Hindi binibigyan ng access ang mga developer, volunteer, at iba pang miyembro ng board. Umaabot din sa mga server ang mga automated job para maglabas ng update at mag-ingat ng mga database.
 
 ## Patakaran sa Privacy {#privacy-policy}
 
-Pag-aari ninyo ang inyong datos at hindi ito kailanman ibebenta sa mga third party. Mababasa ninyo ang buong privacy policy namin [dito](https://churchapps.org/privacy).
+Pag-aari ninyo ang inyong datos, at hindi namin ito kailanman ibinebenta. Ibinabahagi namin ang ilan dito sa mga serbisyong tumutulong sa pagpapatakbo ng B1, na nakalista sa ilalim ng [Sub-Processors](#sub-processors). Mababasa ninyo ang buong privacy policy namin [dito](https://churchapps.org/privacy).
 
 ## Pagsunod sa GDPR {#gdpr-compliance}
 
@@ -83,18 +103,41 @@ Permanente ang anonymization. Pinananatili ang kabuuan ng donasyon at bilang ng 
 
 ### Pagproseso ng Datos {#data-processing}
 
-Kumikilos ang ChurchApps bilang **data processor** para sa simbahan mo (ang **data controller**). Inilalatag ng aming [Data Processing Agreement](https://churchapps.org/terms) ang mga responsibilidad ng bawat partido, kabilang ang paggamit ng sub-processor, mga pamamaraan sa pag-abiso ng breach, at paghawak ng datos sa pagwawakas.
+Kumikilos ang ChurchApps bilang **data processor** para sa simbahan mo (ang **data controller**). Para sa sarili naming tala ng mga simbahan at lider na nagpapatala, ang ChurchApps ang controller. Inilalatag ng aming [Data Processing Agreement](https://churchapps.org/terms) ang mga responsibilidad ng bawat partido, kabilang ang paggamit ng sub-processor, mga pamamaraan sa pag-abiso ng breach, at paghawak ng datos sa pagwawakas.
 
 ### Internasyonal na Paglilipat ng Datos {#international-data-transfers}
 
-Naka-host ang datos ng ChurchApps sa Amazon Web Services (AWS) sa United States. Ang mga internasyonal na paglilipat ng datos mula sa UK/EU ay saklaw ng Standard Contractual Clauses (SCCs) ng AWS sa ilalim ng [AWS Data Processing Addendum](https://aws.amazon.com/compliance/data-processing-addendum/). Awtomatikong kasama ang AWS DPA sa AWS Service Terms para sa lahat ng customer. Hindi kailangan ng EU-based na hosting kapag may angkop na transfer mechanism gaya ng SCCs.
+Naka-host ang datos ng ChurchApps sa Amazon Web Services (AWS) sa United States. Ang mga paglipat ng datos papunta sa AWS mula sa UK/EU ay saklaw ng Standard Contractual Clauses (SCCs) nito sa ilalim ng [AWS Data Processing Addendum](https://aws.amazon.com/compliance/data-processing-addendum/). Awtomatikong kasama ang AWS DPA sa AWS Service Terms para sa lahat ng customer. May sarili nang terms ang iba pang serbisyong nakalista sa ibaba.
 
 Para sa mga detalye kung paano sinuri ang mga panganib sa paglilipat, tingnan ang [Transfer Risk Assessment](./transfer-risk-assessment.md).
 
 ### Mga Sub-Processor {#sub-processors}
 
-- **Amazon Web Services (AWS)** -- Hosting ng imprastraktura, pag-iimbak ng datos, at content delivery
-- **Stripe** -- Pagproseso ng pagbabayad para sa mga donasyon (walang datos ng card na iniimbak ng ChurchApps)
+Tumatanggap ang mga serbisyong ito ng ilang datos para gumana ang B1 sa mga server ng churchapps.org:
+
+| Serbisyo | Para saan ito | Ano ang maaari nitong matanggap |
+|---|---|---|
+| **Amazon Web Services (AWS)** | Nagpapatakbo ng aming mga server, nag-iimbak ng datos, nagpapadala ng email | Lahat ng datos sa B1 |
+| **Vercel** | Nagpapatakbo ng mga website ng b1.church at ng member app | Mga pahinang binisita, internet address, at detalye ng browser. Kapag naka-sign in ang isang tao, ipinapadala rin ng browser niya ang pangalan, email, at sign-in token niya |
+| **Sentry** | Nagsasabi sa amin kapag may nasira | Mga detalye ng error, na maaaring kasama ang kung ano ang sinusubukang i-save sa sandaling iyon, mga page address, internet address, at device. Nagtatala rin ito ng mga hakbang sa screen ng ilang bisita, na nakatago ang teksto at nakaharang ang mga larawan |
+| **Google Analytics** | Nagbibilang kung paano ginagamit ang B1 | Mga pahinang binisita, device, tinatayang lokasyon, at kung aling site ng simbahan ito |
+| **HubSpot** at **Mautic** | Ang aming ugnayan sa mga simbahang nagpapatala | Pangalan at address ng simbahan, at pangalan at email ng taong nagparehistro nito. Tumatanggap din ang Mautic ng email address na ginamit sa sign-in, para mabilang ang mga sign-in ng mga church leader |
+| **OpenRouter**, **Vercel**, **OpenAI**, at ang mga AI company na kinokonekta nila | Help chat, AI people search, at mga AI tool para sa website at sermon | Ang tina-type mo sa tool, na maaaring kasama ang pangalan, teksto at larawan ng website, at mga caption ng sermon. Hindi ipinapadala ng AI people search ang listahan ng mga miyembro mo |
+| **Expo**, **Apple**, **Google**, at mga gumagawa ng browser | Nagpapadala ng notification sa mga telepono at browser | Ang teksto ng notification at ang address ng device para sa mga notification |
+| **Google** | Tinitiyak na hindi bot ang bisita kapag may nagbigay, nagparehistro, o nagpadala ng form nang hindi naka-sign in, at nagpapakita ng mga mapa sa mga website ng simbahan | Internet address, detalye ng browser, at address na ipinapakita |
+| **OpenStreetMap** | Hinahanap ang simbahan sa mapa | Ang address ng simbahan |
+
+Tumatanggap lamang ng datos ang mga ito kung pipiliin ng simbahan mo, o ng taong nagsa-sign in, na gamitin ang mga ito:
+
+| Serbisyo | Ano ang maaari nitong matanggap |
+|---|---|
+| **Stripe**, **PayPal**, **Square**, **Paystack**, **PawaPay**, **Kingdom Funding**, o **ePayMints** | Pangalan ng nagbibigay, mga detalye ng contact, regalo, at mga detalye ng bayad |
+| Sign-in gamit ang **Google** o **Microsoft** | Na nagsa-sign in ang tao sa B1. Ipinapadala nila sa amin ang pangalan, email, at larawan ng tao |
+| **Mga texting at WhatsApp provider**, gaya ng Twilio o Clearstream | Mga numero ng telepono at teksto ng mensahe |
+| **Google Drive**, **Dropbox**, **OneDrive**, at iba pang file storage at content provider | Mga file na iniuugnay o iniimbak ng simbahan mo roon |
+| **Mga app na ikinonekta mo mismo** gamit ang API key, webhook, o AI assistant | Anumang pinapayagan mong basahin ng app |
+
+Kung pinapatakbo mo ang B1 sa sarili mong server, ang mga serbisyong itinakda mo ang papalit sa mga ito.
 
 :::info
 Para sa buong detalye kung paano namin hinahawakan ang personal na datos, tingnan ang aming [Privacy Policy](https://churchapps.org/privacy) at [Terms of Service](https://churchapps.org/terms). Kung may mga tanong ka tungkol sa GDPR compliance, makipag-ugnayan sa amin sa support@churchapps.org.

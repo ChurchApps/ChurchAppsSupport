@@ -20,6 +20,7 @@ Plans can include several types of content depending on how your church sets the
 - **Curriculum content** -- Some plans include associated lesson or curriculum content from providers like [Lessons.church](../content/lessons.md). You can preview this content directly within the plan.
 - **Blockout dates** -- Let your team leaders know when you are unavailable by managing your blockout dates.
 - **Scheduling preferences** -- Tell your schedulers how many times a month you want to serve, which service times you prefer, and whether to schedule your household together.
+- **Your child's schedule** -- If you are a parent, answer requests and set blockout dates [for a child in your household](./viewing-plans.md#your-childs-schedule).
 - **Serving calendar** -- Subscribe to the times you have accepted so they show up in your own calendar app.
 - **Song library** -- If your church adds a **Songs** tab, browse every song in every key, search by title or artist, and open lyrics, chords, charts, and rehearsal tracks. See [Song Library](./songs.md).
 - **Home preview** -- Your next assignments also appear in the **You're serving** section of the [Home dashboard](../getting-started/navigating.md#home), where you can accept or decline ones that need a reply.

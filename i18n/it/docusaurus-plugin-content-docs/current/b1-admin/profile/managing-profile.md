@@ -33,6 +33,16 @@ La pagina Profilo mostra il tuo nome e l'indirizzo email a sinistra, con un puls
 
 Per aggiornare i dati, modifica i campi e clicca sul pulsante **Salva modifiche**. Un messaggio **Modifiche salvate.** conferma l'aggiornamento. Clicca su **Annulla** (oppure sul link **Torna a** con il tuo nome) per tornare al profilo senza salvare. Clicca sull'icona dell'occhio in un campo password per mostrare o nascondere quello che hai digitato.
 
+## Modificare la tua email {#changing-your-email}
+
+B1 verifica che tu sia il titolare di un nuovo indirizzo email prima che tu possa accedere con esso.
+
+1. Nella pagina Profilo, fai clic su **Modifica**.
+2. Scrivi il nuovo indirizzo in **Email** e fai clic su **Salva modifiche**. B1 invia un codice a 6 cifre al nuovo indirizzo e compare un campo **Codice email**.
+3. Inserisci il codice e fai clic di nuovo su **Salva modifiche**.
+
+Il tuo vecchio indirizzo continua a funzionare finché non inserisci il codice. Il codice vale per 15 minuti. Se scade, ricarica la pagina e ricomincia.
+
 ## Cambiare la password {#changing-your-password}
 
 1. Nella pagina Profilo, clicca su **Modifica**.

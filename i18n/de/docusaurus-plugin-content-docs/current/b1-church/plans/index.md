@@ -20,6 +20,7 @@ Pläne können je nach Einrichtung Ihrer Gemeinde verschiedene Inhalte umfassen:
 - **Lehrmaterial** -- Manche Pläne enthalten zugehörige Lektions- oder Lehrinhalte von Anbietern wie [Lessons.church](../content/lessons.md). Diese Inhalte können Sie direkt im Plan ansehen.
 - **Sperrtermine** -- Teilen Sie Ihren Teamleitungen mit, wann Sie nicht verfügbar sind, indem Sie Ihre Sperrtermine verwalten.
 - **Planungspräferenzen** -- Teilen Sie Ihren Planern mit, wie oft im Monat Sie dienen möchten, welche Gottesdienstzeiten Sie bevorzugen und ob Ihr Haushalt gemeinsam eingeplant werden soll.
+- **Dienstplan Ihres Kindes** -- Wenn Sie ein Elternteil sind, beantworten Sie Anfragen und legen Sperrtermine [für ein Kind in Ihrem Haushalt](./viewing-plans.md#your-childs-schedule) fest.
 - **Dienstkalender** -- Abonnieren Sie die Zeiten, die Sie angenommen haben, damit sie in Ihrer eigenen Kalender-App erscheinen.
 - **Liedbibliothek** -- Wenn Ihre Gemeinde einen Reiter **Lieder** hinzufügt, durchsuchen Sie jedes Lied in jeder Tonart, suchen Sie nach Titel oder Interpret und öffnen Sie Texte, Akkorde, Notenblätter und Probenaufnahmen. Siehe [Liedbibliothek](./songs.md).
 - **Vorschau auf der Startseite** -- Ihre nächsten Zuweisungen erscheinen auch im Abschnitt **Sie dienen** auf der [Startseite](../getting-started/navigating.md#home). Dort können Sie diejenigen annehmen oder ablehnen, die eine Antwort benötigen.

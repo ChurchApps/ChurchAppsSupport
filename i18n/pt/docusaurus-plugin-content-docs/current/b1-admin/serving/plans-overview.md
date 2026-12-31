@@ -85,7 +85,7 @@ Se a sua igreja tiver um [provedor de SMS](../settings/church-settings.md#textin
 3. Digite sua **Mensagem**. Você pode clicar em um marcador para inserir o nome de cada voluntário ou o nome da sua igreja.
 4. Clique em **Enviar**. O B1 informa quantos SMS foram enviados.
 
-Cada voluntário escalado no intervalo de datas recebe um SMS no número de celular do perfil dele, mesmo que sirva em várias datas. Pessoas que compartilham o mesmo número de telefone (como um telefone de família) recebem apenas um SMS. Voluntários que responderam STOP a um SMS anterior são ignorados.
+Cada voluntário escalado no intervalo de datas recebe um SMS no número de celular do perfil dele, mesmo que sirva em várias datas. Pessoas que compartilham o mesmo número de telefone (como um telefone de família) recebem apenas um SMS. Voluntários que responderam STOP a um SMS anterior são ignorados. Quando um voluntário é uma criança, os pais também recebem o SMS, começando com o nome da criança (veja [Quando um voluntário é uma criança](./plans.md#child-volunteers)).
 
 :::info
 Os SMS são enviados pelo provedor de SMS da própria igreja, e os preços dele se aplicam. Se a sua igreja estiver sem créditos de SMS, o envio é interrompido e a caixa de diálogo avisa. Um único envio atinge no máximo 200 voluntários; restrinja o intervalo de datas se tiver mais do que isso.

@@ -98,6 +98,23 @@ For å gi et felt nytt navn, endre `label`, ikke `key`: verdier lagres etter nø
 Du trenger ikke skrive JSON selv. Klikk på **Last ned .json** på pakken, gi filen og siden [Tilpasninger](./customizations.md) til en KI-assistent, og beskriv feltet du ønsker. Lim inn svaret i redigeringsverktøyet, som sjekker det før noe publiseres.
 :::
 
+## Vise et felt for medlemmer {#showing-a-field-to-members}
+
+Egendefinerte felt er bare for ansatte, med mindre du åpner dem for medlemmer. For å vise et personfelt på hvert medlems egen profil i B1-appen, legg til `memberApp` på feltet i pakken:
+
+- `"memberApp": "view"` -- medlemmer kan se sin egen verdi.
+- `"memberApp": "edit"` -- medlemmer kan også endre den.
+
+```json
+{ "key": "shirt_size", "label": "T-shirt size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" }
+```
+
+Publiser pakken, så vises feltet under **Additional info** på medlemmets [profil](../../b1-church/getting-started/editing-your-profile.md#additional-info). Hvis menigheten din har en [godkjenningsgruppe for katalogen](../profile/approving-profile-changes.md), går medlemmenes endringer til den gruppen først. Ellers lagres de med en gang.
+
+:::warning
+Et medlem ser alltid sin egen verdi i et felt du merker på denne måten, selv om du har begrenset hvilke ansatte som kan se det. Ikke merk felt som inneholder private notater fra ansatte.
+:::
+
 ## Fjerne et felt
 
 Slett feltet fra pakken (sammen med stedene det vises) og publiser. Feltet arkiveres: det forsvinner fra profiler, skjemaer og søk, men de lagrede verdiene beholdes. Å slette en hel pakke fungerer på samme måte: felt som bare den pakken definerte arkiveres, og verdiene deres beholdes. Hver pakke beholder versjonshistorikken sin, så **Historikk / Tilbakestill** henter tilbake en tidligere versjon.

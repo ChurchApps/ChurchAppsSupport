@@ -63,7 +63,7 @@ Na visualização **Tabela**, as pessoas são listadas por sobrenome e depois po
 
 O primeiro clique ordena a coluna em ordem crescente (de A a Z, do mais jovem ao mais velho, data mais antiga primeiro), e a seta ao lado do cabeçalho indica a direção. Pessoas sem valor naquela coluna sempre aparecem por último. Isso facilita encontrar pessoas em ordem alfabética, por idade ou por qualquer outra coluna visível. O B1 lembra a ordenação neste dispositivo, então a tabela continua ordenada da mesma forma depois que você atualiza a página ou volta mais tarde.
 
-## Personalizar colunas
+## Personalizar colunas {#customizing-columns}
 
 Nem toda informação precisa estar visível ao mesmo tempo. Você pode escolher quais colunas aparecem na tabela:
 
@@ -77,6 +77,7 @@ Nem toda informação precisa estar visível ao mesmo tempo. Você pode escolher
    - **Gênero**, **Série**, **Escola**, **Status de membresia**, **Número de doador**, **Campus**, **Estado civil** e **Data de casamento**
    - **Observações para o crachá**
    - **Data de cadastro** — quando o registro da pessoa foi criado
+   - **Possui login**, **E-mail de login** e **Login criado** -- se a pessoa tem uma conta no B1, o e-mail com que ela entra e a data em que criou a conta, que pode ser anterior ao dia em que entrou na sua igreja (disponível somente se você puder ver pessoas)
    - **Opção de exclusão** — adiciona um ícone de exclusão em cada linha (só é oferecida se você puder editar pessoas)
    O **Número de doador** vem desmarcado por padrão. Ative-o se a sua igreja numera seus contribuintes e clique no cabeçalho para ordenar por ele.
 3. A tabela é atualizada imediatamente de acordo com as suas escolhas. Clique em **Concluído** (ou **Fechar**) para fechar a caixa de diálogo **Selecionar colunas**. O B1 lembra suas colunas neste dispositivo.
@@ -101,7 +102,7 @@ Para consultas mais avançadas — como encontrar todas as pessoas que não comp
 
 ## Pesquisa avançada {#advanced-search}
 
-A Pesquisa avançada permite criar filtros precisos combinando condições. Abra-a clicando em **Avançado** abaixo da caixa de pesquisa na página Pessoas; em seguida, expanda uma categoria e marque os campos pelos quais deseja filtrar (você pode clicar no nome do campo ou na sua caixa de seleção), escolhendo um operador e um valor para cada um. As categorias incluem **Nomes**, **Dados demográficos** (incluindo **Série** e **Escola**), **Informações de contato**, **Membresia e grupos** (status de membresia, campus, data de cadastro, participação em grupos e categoria de grupo), **Atividade** (doações e presença) e **Campos personalizados**.
+A Pesquisa avançada permite criar filtros precisos combinando condições. Abra-a clicando em **Avançado** abaixo da caixa de pesquisa na página Pessoas; em seguida, expanda uma categoria e marque os campos pelos quais deseja filtrar (você pode clicar no nome do campo ou na sua caixa de seleção), escolhendo um operador e um valor para cada um. As categorias incluem **Nomes**, **Dados demográficos** (incluindo **Série** e **Escola**), **Informações de contato**, **Membresia e grupos** (status de membresia, campus, data de cadastro, possui login, participação em grupos e categoria de grupo), **Atividade** (doações e presença) e **Campos personalizados**.
 
 Não há botão de pesquisa: os resultados são atualizados automaticamente cerca de meio segundo depois que você altera um filtro, e as pessoas precisam corresponder a todos os filtros marcados. Os filtros ativados aparecem como chips acima das categorias — clique no **x** de um chip para removê-lo, ou em **Limpar tudo** para removê-los todos. Clique em **Avançado** novamente para ocultar o painel.
 
@@ -112,6 +113,8 @@ Não há botão de pesquisa: os resultados são atualizados automaticamente cerc
 **Mês de nascimento** e **Mês de aniversário de casamento** incluem a opção **Este mês**. Uma [lista salva](./lists.md) que usa essa opção sempre acompanha o calendário, então uma lista "Aniversariantes do mês" mostra os aniversariantes de dezembro em dezembro, sem precisar ser editada.
 
 Para encontrar pessoas novas, abra **Membresia e grupos** e marque **Data de cadastro**. O filtro começa em **nos últimos N dias** com 30 preenchido, para que você encontre todas as pessoas cadastradas no último mês com um único clique; altere o número de dias ou mude para *igual a / depois de / antes de* para escolher uma data. **Data de nascimento** e **Data de casamento** também oferecem **nos últimos N dias**. A data de cadastro só é registrada para pessoas criadas desde o final de outubro de 2026; pessoas cadastradas antes não têm data, então esse filtro não as encontra.
+
+**Possui login** (em **Membresia e grupos**) encontra pessoas que têm uma conta no B1 (**Sim**) ou que ainda não têm (**Não**). Salve a pesquisa **Não** como uma [Lista](./lists.md) para acompanhar quem ainda precisa de um convite. Ela aparece somente se você puder ver pessoas.
 
 ### Encontrar pessoas que não fizeram doações
 

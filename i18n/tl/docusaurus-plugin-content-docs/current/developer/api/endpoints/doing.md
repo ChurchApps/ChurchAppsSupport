@@ -160,6 +160,15 @@ Batayang path: `/doing/times`
 | POST | `/` | JWT | Plan edit | Gumawa o mag-update ng mga oras |
 | DELETE | `/:id` | JWT | Plan edit | Burahin ang oras |
 
+## Pagkilos para sa Isang Bata {#acting-for-a-child}
+
+Maaaring makipagtrabaho ang Head o Spouse ng isang household sa mga talaan ng paglilingkod ng mga bata sa household habang naka-sign in bilang sarili nila. Ang bata ay taong may role na Child na hindi kilalang 18 o mas matanda; hindi kwalipikado ang Head o Spouse na kilalang wala pa sa 18. Ang panuntunan ay ang `HouseholdRole` sa `Api/src/shared/helpers/`, na ipinapatupad sa pamamagitan ng `HouseholdAccess`.
+
+- **Mga listahan**: idagdag ang `?personId=` na may id ng bata sa `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (mga task na itinalaga sa bata lamang), o `/doing/tasks/cards/my`. `401` kapag hindi maaaring kumilos ang tumatawag para sa taong iyon.
+- **Mga pagbabago**: pagtanggap o pagtanggi sa isang assignment, pag-save o pagbura ng mga blockout date at scheduling preference (ipadala ang `personId` ng bata), at `POST /doing/tasks/:id/complete` sa isang card na itinalaga sa bata.
+
+Ang mga konektadong app at API key ay kumikilos lamang para sa kanilang may-ari, kaya tinatanggihan ang mga ito para sa isang bata.
+
 ## Assignments
 
 Batayang path: `/doing/assignments`
@@ -177,8 +186,8 @@ Batayang path: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Kunin ang mga takda para sa maraming plan ayon sa mga plan ID na pinaghihiwalay ng kuwit |
 | GET | `/plan/:planId` | JWT | — | Kunin ang lahat ng takda ng isang plan |
 | POST | `/` | JWT | Plan edit | Gumawa o mag-update ng mga takda (ang default na status ay "Unconfirmed") |
-| POST | `/accept/:id` | JWT | — | Tanggapin ang takda (dapat ang itinakdang tao) |
-| POST | `/decline/:id` | JWT | — | Tanggihan ang takda (dapat ang itinakdang tao) |
+| POST | `/accept/:id` | JWT | — | Tanggapin ang takda (dapat ang itinakdang tao o [ang magulang niya](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Tanggihan ang takda (dapat ang itinakdang tao o [ang magulang niya](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Mag-isyu ng bagong calendar token para sa kasalukuyang user, na nagpapatigil sa bawat link na naunang inisyu sa paggana. Nagbabalik ng `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Ilapat ang tugong dala ng token: itinatakda ang takda bilang Accepted o Declined, inaabisuhan ang mga lider ng ministry, at sa decline, iniimbak ang opsyonal na form field na `reason` (hanggang 255 character) at pinupunan ang posisyon ng kapalit kapag may `autoReplaceOnDecline` ang plan. Nagbabalik ng HTML page; kaparehong token rule at error gaya ng GET |
 | POST | `/signup` | JWT | — | Self-signup para sa isang posisyon. Body: `{ positionId }`. Dapat pinapayagan ng posisyon ang self-signup at may puwesto pa; gumagawa ng Accepted na takda. Tinatanggihan ng "Signup deadline has passed" kapag lumipas na ang signup deadline ng plan (binibilang pabalik mula sa unang service time nito, gaya ng nasa itaas) |
@@ -212,8 +221,8 @@ Batayang path: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Kunin ang maraming blockout date ayon sa mga ID na pinaghihiwalay ng kuwit |
 | GET | `/my` | JWT | — | Kunin ang mga blockout date ng kasalukuyang user |
 | GET | `/upcoming` | JWT | — | Kunin ang lahat ng paparating na blockout date ng simbahan |
-| POST | `/` | JWT | Plans.Edit or own record | Gumawa o mag-update ng mga blockout date (ang personId ay default sa kasalukuyang user kapag hindi ibinigay) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Burahin ang blockout date |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Gumawa o mag-update ng mga blockout date (ang personId ay default sa kasalukuyang user kapag hindi ibinigay) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Burahin ang blockout date |
 
 ## Scheduling Preferences
 
@@ -226,7 +235,7 @@ Isang record bawat tao, binabasa ng auto-fill ng plan: `maxPerMonth` (ang mga ta
 | GET | `/my` | JWT | — | Kunin ang scheduling preference ng kasalukuyang user |
 | GET | `/people?ids=` | JWT | — | Kunin ang mga kagustuhan ng ilang tao ayon sa mga person ID na pinaghihiwalay ng kuwit (`[]` kapag walang `ids`) |
 | GET | `/:id` | JWT | — | Kunin ang scheduling preference ayon sa ID |
-| POST | `/` | JWT | Plans.Edit or own record | Gumawa o mag-update ng mga scheduling preference (batch). Ang `personId` ay default sa kasalukuyang user. Isa ang record ng bawat tao, kaya ina-update ng pag-save ang umiiral niyang record |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Gumawa o mag-update ng mga scheduling preference (batch). Ang `personId` ay default sa kasalukuyang user. Isa ang record ng bawat tao, kaya ina-update ng pag-save ang umiiral niyang record |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Burahin ang scheduling preference |
 
 ## Tasks {#tasks}
@@ -260,7 +269,7 @@ Ang task na may `workflowId` ay isang workflow card (tingnan ang [Workflows](#wo
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Ilipat ang card sa ibang hakbang ng workflow nito. Body: `{ stepId }` (400 kapag wala sa workflow ng card ang hakbang). Ito ay manu-manong paglipat: hindi tumatakbo ang mga aksyon ng hakbang at ang `onEnter` route nito, pero nalalapat pa rin ang due date nito at, para sa card na walang nakatalaga, ang default na assignee nito |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Manu-manong ilipat ang card sa susunod na hakbang ayon sa `sort`. Ibinabalik ang card nang hindi binabago kapag walang susunod na hakbang |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Manu-manong ilipat ang card sa nakaraang hakbang. Ibinabalik ang card nang hindi binabago kapag walang nakaraang hakbang |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Kumpletuhin ang kasalukuyang hakbang ng card. Body: `{ routeId? }`. Sa id ng route sa kasalukuyang hakbang ng card, susundan ito ng card: papunta sa `targetStepId` ng route (tumatakbo ang mga aksyon at `onEnter` route ng hakbang na iyon), o, para sa `targetWorkflowId`, isinasara ang card at may bagong card na nagsisimula sa parehong subject sa workflow na iyon. Kapag walang route, o route na walang target, isinasara ang card. Ang serving confirmation card ay hindi isinasara sa ganitong paraan: nananatili itong bukas, naka-snooze hanggang sa response deadline, hanggang sumagot ang boluntaryo |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | I-complete ang kasalukuyang hakbang ng card. Body: `{ routeId? }`. Sa id ng route sa kasalukuyang hakbang ng card, susundan ito ng card: papunta sa `targetStepId` ng route (tumatakbo ang mga aksyon at `onEnter` route ng hakbang na iyon), o, para sa `targetWorkflowId`, isinasara ang card at magsisimula ang bagong card para sa parehong subject sa workflow na iyon. Kapag walang route, o route na walang target, isinasara ang card. Hindi isinasara sa ganitong paraan ang confirmation card ng paglilingkod: nananatili itong bukas, naka-snooze hanggang sa response deadline, hanggang sumagot ang boluntaryo |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Isara ang card nang hindi pinapatakbo ang mga route o aksyon, at itala ang `Removed` sa kasaysayan nito. Gamitin ito para alisin ang card sa board; tinatanggihan ng `DELETE /:id` ang mga workflow card |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Muling italaga ang card. Body: `{ assignedToType, assignedToId, assignedToLabel }`. Itinatala ang pagbabago sa kasaysayan ng card, at inaabisuhan ang bagong nakatalagang tao maliban kung siya mismo ang nagtalaga ng card sa sarili niya |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | I-pin o alisin ang pagkaka-pin ng takda ng card. Body: `{ pinned }` (default sa true). Habang naka-pin, hindi inilalapat ang default na assignee ng hakbang kapag pumasok dito ang card |

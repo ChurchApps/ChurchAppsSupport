@@ -34,6 +34,10 @@ Wenn eine Benachrichtigung zu einer Aufgabe oder Karte eintrifft – eine neue Z
 
 Wenn dir eine Workflow-Karte zugewiesen wird, erhältst du außerdem eine E-Mail mit den Details der Karte und einer Schaltfläche **Open card**, die dich an dieselbe Stelle bringt. Öffnest du einen Link zu einer Karte, die jemand anderem zugewiesen ist, wird die Karte hier geöffnet, sofern du sie ansehen darfst.
 
+### Die Karten und Aufgaben deines Kindes {#your-childs-tasks}
+
+Wenn du der **Haushaltsvorstand** oder **Ehepartner** deines Haushalts bist, enthält **Meine Aufgaben** außerdem einen Abschnitt für jedes Kind mit offenen Punkten, etwa **Für Emma**. Er listet die Karten und Aufgaben auf, die diesem Kind zugewiesen sind. Du kannst eine Karte öffnen und für das Kind auf **Abschließen** (oder den Ergebnis-Button) tippen. Zurückstellen, Notizen sowie die Zeilen **Anrufen** und **E-Mail** werden dir auf der Karte eines Kindes nicht angezeigt, und einfache Aufgaben eines Kindes sind nur lesbar. Diese Punkte erscheinen nur unter **Meine Aufgaben**, nicht auf der Startseite oder deiner Ich-Seite.
+
 ## Eine Karte bearbeiten {#working-a-card}
 
 Karten stammen aus den Workflows, die Mitarbeitende in B1 Admin eingerichtet haben (zum Beispiel ein Workflow für die Nachbetreuung von Besuchern). Tippe auf eine Karte, um sie zu öffnen. Das Blatt zeigt:

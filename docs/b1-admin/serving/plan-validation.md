@@ -34,7 +34,7 @@ If a position requires more people than are currently assigned, the validation p
 If a volunteer is assigned to two positions that overlap in time within the same plan, the validation panel flags the conflict — for example, *"Jane Smith: time conflict between Worship Leader and Children's Check-in during Sunday Service."* This catches double-bookings before they become a Sunday morning problem.
 
 ### Blockout Dates
-Volunteers can set dates they are unavailable in the B1 App. If someone is assigned to a plan that falls within one of their blockout dates, the validation panel surfaces the conflict automatically so you can find a replacement.
+Volunteers can set dates they are unavailable in the B1 App. If someone is assigned to a plan that falls within one of their blockout dates, the validation panel surfaces the conflict automatically so you can find a replacement. Parents can set these dates for a child who serves (see [When a Volunteer Is a Child](./plans.md#child-volunteers)).
 
 The same volunteers also show a red **Unavailable** badge beside their name in the position list, in the **Assign Position** dialog, and in the [Plans Overview](./plans-overview.md) grid. Staff can add block-out dates for volunteers who don't use the app from the team's **Block-out dates** card (see [Block-Out Dates](./plans.md#block-out-dates)).
 

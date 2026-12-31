@@ -34,7 +34,7 @@ Si un poste exige plus de personnes que le nombre actuellement affecté, le pann
 Si un bénévole est affecté à deux postes qui se chevauchent dans le temps au sein d'un même plan, le panneau de validation signale le conflit, par exemple *« Jane Smith : conflit d'horaire entre Responsable de la louange et Accueil des enfants pendant le service du dimanche. »* Cela permet de repérer les doubles réservations avant qu'elles ne deviennent un problème le dimanche matin.
 
 ### Dates de blocage {#blockout-dates}
-Les bénévoles peuvent indiquer les dates où ils ne sont pas disponibles dans l'application B1. Si une personne est affectée à un plan tombant pendant une de ces dates de blocage, le panneau de validation signale automatiquement le conflit afin que vous puissiez trouver un remplaçant.
+Les bénévoles peuvent indiquer les dates où ils ne sont pas disponibles dans l'application B1. Si une personne est affectée à un plan tombant pendant une de ces dates de blocage, le panneau de validation signale automatiquement le conflit afin que vous puissiez trouver un remplaçant. Les parents peuvent définir ces dates pour un enfant qui sert (voir [Lorsqu'un bénévole est un enfant](./plans.md#child-volunteers)).
 
 Les mêmes bénévoles affichent aussi une étiquette rouge **Indisponible** à côté de leur nom dans la liste des postes, dans la boîte de dialogue **Affecter un poste** et dans la grille de la [Vue d'ensemble des plans](./plans-overview.md). Le personnel peut ajouter des dates de blocage pour les bénévoles qui n'utilisent pas l'application depuis la carte **Dates de blocage** de l'équipe (voir [Dates de blocage](./plans.md#block-out-dates)).
 

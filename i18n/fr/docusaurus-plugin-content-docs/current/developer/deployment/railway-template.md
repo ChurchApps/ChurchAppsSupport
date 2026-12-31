@@ -82,6 +82,8 @@ SMTP_SECURE=false
 SUPPORT_EMAIL=noreply@votreeglise.org
 ```
 
+`SUPPORT_EMAIL` est l'adresse depuis laquelle votre serveur envoie. Elle reçoit aussi les alertes, comme la liste quotidienne des paiements en ligne qui n'ont jamais été enregistrés comme dons ; utilisez donc une boîte aux lettres que quelqu'un consulte.
+
 Trois fournisseurs à connaître :
 
 #### Resend — l'option gratuite la plus simple (100 courriels par jour)

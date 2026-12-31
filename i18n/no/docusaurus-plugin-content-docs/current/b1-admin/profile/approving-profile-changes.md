@@ -53,6 +53,7 @@ En forespørsel kan inneholde personens navn, bilde, fødselsdato, jubileumsdato
 - **New photo** viser det opplastede bildet. Når du bruker den, erstatter den personens bilde.
 - **Remove photo** vises når medlemmet trykket på **Remove photo** i appen. Når du bruker den, fjernes bildet, slik at posten deres viser standardbildet.
 - **Anniversary** viser den nye jubileumsdatoen. Når du bruker den, lagres datoen på personens post.
+- **Menighetens egendefinerte felt** vises under sine egne navn når menigheten [lar medlemmene endre dem](../settings/custom-fields.md#showing-a-field-to-members). En liste med valg skilles med komma, og et felt for ja/nei viser *Yes* eller *No*. For å godta disse må du ha tillatelse til å redigere personer. Hvis et egendefinert felt ikke kan lagres, forteller en melding hvorfor, ingenting i forespørselen blir brukt, og oppgaven forblir åpen.
 
 Oppgaven lukkes automatisk når endringene er brukt.
 

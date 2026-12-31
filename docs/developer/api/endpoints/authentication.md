@@ -63,6 +63,8 @@ Accepts one of three credential types:
 
 There is no top-level token. Each `userChurches` entry carries a `jwt` scoped to that church; send it as `Authorization: Bearer <jwt>` on subsequent requests. `user.jwt` identifies the user only (no church, no permissions), and each `apis` entry has a `jwt` of its own with the same claims as the church token plus `apiName`. All of them expire after 2 days; `user.jwt` can still be posted back to this endpoint as `jwt` for 30 days after that to get a fresh response.
 
+An entry can also carry `actFor`, the children the person may act for as `[{ id, name }]`. Use it only to decide what to show: the API checks each request itself (see [Acting for a child](./doing.md#acting-for-a-child)).
+
 If a church's data can't be read during the login, that church is left out of `userChurches` and its ID is listed in `unavailableChurchIds`. Both that field and `incompleteChurchRoleLookup` (`true` when some role lookups failed) appear only when there is a problem.
 
 The example is abbreviated. Each `church` also carries `archivedDate`, its address fields, and a `settings` array holding its logo settings; each group also has `tags`; each permission also has `contentId`; and `apis` can include a `ReportingApi` entry with an empty `permissions` list. A failed login answers `401` with `{ "errors": ["Login failed"] }`, and too many failed attempts answer `429`.

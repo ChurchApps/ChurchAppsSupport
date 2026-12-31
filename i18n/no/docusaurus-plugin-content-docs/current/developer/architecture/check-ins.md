@@ -157,6 +157,8 @@ Hentepersoner er en medlemskapsentitet, per husstand: `householdPickupPeople` (`
 
 Ved utsjekking (`B1Checkin/app/checkout.tsx`) laster kiosken husstandens hentelliste: `trusted`-oppføringer vises som trykkbare hentekort sammen med rutenettet med voksne i husstanden, og et fritt skrevet «Other»-navn sammenlignes tilnærmet (Levenshtein, `src/helpers/PickupMatchHelper.ts`) mot `notAuthorized`-oppføringer — et treff blokkerer utsjekking med et advarselsark og en ansatt-knapp **Override**. Overstyringen logges på selve besøket: den sender `checkedOutBy` som `"OVERRIDE: {name}"` gjennom den vanlige `POST /attendance/visits/checkout`, og serveren kutter verdien til 210 tegn og legger til ` [station <apiKeyId>]` (stasjonsnøkkelidentitet) eller ` [staff <userId>]`, slik at den havner i oppmøteregistreringen og `attendance.checkout`-webhooken i stedet for en egen revisjonstabell. En delt stasjon registrerer stasjonen, ikke frivilligen.
 
+Serveren kontrollerer listen på nytt, fordi kioskens kopi kan være utdatert. Med mindre `checkedOutBy` starter med `OVERRIDE: `, laster `VisitController` de ikke-autoriserte personene i hver husstand som sjekkes ut (`MembershipModuleGateway.loadNotAuthorizedPickups`), og kjører den samme matchingen (`Api/src/modules/attendance/helpers/PickupMatchHelper.ts`, som må holdes i takt med kioskens kopi). En treff gir `409` med `notAuthorized: true` og sjekker ut ingen, og kiosken (`src/hooks/usePickupReview.ts`) viser da sin vanlige advarsel med **Override**.
+
 ### Varsling av foreldre og nødkringkasting {#page-a-parent-and-emergency-broadcast}
 
 `CheckinController` (`Api/src/modules/attendance/controllers/CheckinController.ts`, `/attendance/checkin`) tilbyr to SMS-endepunkter:

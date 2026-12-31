@@ -182,7 +182,7 @@ Legg registreringslenken til på menighetens nettside, for eksempel siden «Plan
 
 B1 ser først etter personer som allerede finnes i **People**. Et familiemedlem blir koblet til en eksisterende person når nøyaktig én person har samme fornavn og samme e-postadresse eller telefonnummer. Et barn som er oppgitt uten e-post eller telefon, kobles etter fornavn innenfor den husstanden som ble funnet. Personer som finnes fra før, brukes uendret – registreringen endrer aldri detaljene, bildet eller medlemsstatusen deres – og alle nye personer blir med i den matchede husstanden.
 
-Når ingen treff, oppretter registreringen en ny husstand som får navnet til hovedkontaktens etternavn, med en personpost for hvert familiemedlem. Alle nye blir lagt til i **People** med medlemsstatusen **Visitor**, og hovedkontakten er leder av husstanden.
+Når ingen treffer, oppretter registreringen en ny husstand som får navnet til hovedkontaktens etternavn, med en personpost for hvert familiemedlem. Alle nye blir lagt til i **People** med medlemsstatusen **Visitor**, og hovedkontakten er leder av husstanden. Fordi alle kan åpne registreringssiden, kan den ikke legge til en **Ektefelle** i en familie du allerede har: den personen lagres som **Annet**, og medarbeidere kan [endre rollen](../people/adding-people.md#managing-households).
 
 Både eksisterende og nye personer blir lagt til i gruppen du valgte (hvis de ikke allerede er med), og oppmøtet deres registreres når det er slått på. Kommentarer lagres som et notat på hovedkontakten.
 

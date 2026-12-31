@@ -89,7 +89,7 @@ La stampante viene aggiunta all'elenco e selezionata. Esegui una [stampa di prov
 Le stampanti aggiunte con una scelta ZPL, TSPL o ESC/POS devono accettare la stampa di rete grezza sulla porta 9100, che è il valore predefinito più comune. Se l'etichetta di prova esce della dimensione sbagliata, prova l'altra risoluzione. Se stampa righe di codice o nulla, prova l'altro linguaggio.
 
 :::info
-Se non vedi le scelte ZPL, TSPL e ESC/POS, aggiorna B1 Church Checkin dallo store delle app.
+Le scelte ZPL, TSPL ed ESC/POS richiedono un'installazione recente di B1 Church Checkin. Un'installazione più vecchia potrebbe non elencarle, oppure potrebbe elencarle ma non riuscire a stampare. In entrambi i casi, aggiorna l'app dallo store delle app.
 :::
 
 :::tip

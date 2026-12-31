@@ -85,7 +85,7 @@ If your church has a [texting provider](../settings/church-settings.md#texting) 
 3. Type your **Message**. You can click a placeholder to insert each volunteer's name or your church name.
 4. Click **Send**. B1 reports how many texts were sent.
 
-Each volunteer assigned in the date range gets one text at the mobile number on their profile, even if they serve on several dates. People who share a phone number (such as a family phone) get only one text. Volunteers who replied STOP to an earlier text are skipped.
+Each volunteer assigned in the date range gets one text at the mobile number on their profile, even if they serve on several dates. People who share a phone number (such as a family phone) get only one text. Volunteers who replied STOP to an earlier text are skipped. When a volunteer is a child, their parents get the text too, starting with the child's name (see [When a Volunteer Is a Child](./plans.md#child-volunteers)).
 
 :::info
 Texts are sent through your church's own texting provider, so its pricing applies. If your church is out of texting credits, sending stops and the dialog tells you. A single send reaches at most 200 volunteers; narrow the date range if you have more.

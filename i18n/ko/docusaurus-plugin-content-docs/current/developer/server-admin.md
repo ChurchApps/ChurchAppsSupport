@@ -21,7 +21,15 @@ Server.Admin 권한이 있는 사용자는 B1 Admin에서 서버 관리 패널�
 
 1. [admin.b1.church](https://admin.b1.church)에 로그인하세요.
 2. [점프 메뉴](../b1-admin/introduction.md#getting-around-with-the-jump-menu)를 열고 **Settings**를 펼친 뒤 **Server Admin**을 클릭하세요. (`admin.b1.church/admin`으로 바로 이동할 수도 있습니다.)
-3. 서버 관리 패널은 왼쪽에 세 그룹으로 섹션을 나열합니다. **Directory**(Churches, Users, Impersonate User), **Operations**(Background Jobs, Commons, Usage Trends), **System**(Translation Lookups, Server Health, Database Migrations)입니다.
+3. 서버 관리 패널은 왼쪽에 세 그룹으로 섹션을 나열합니다. **Directory**(Churches, Users, Impersonate User), **Operations**(Today, Background Jobs, Commons, Scorecard), **System**(Translation Lookups, Server Health, Database Migrations)
+
+## 오늘 {#today}
+
+**Today** 섹션에는 지금 사람이 확인해야 할 내용이 표시됩니다. 현재 여섯 개의 상자 중 하나만 사용 중입니다: **Scheduled jobs**. 나머지는 **Not watched yet**이라고 표시합니다.
+
+**Scheduled jobs**에는 **All ran on time** 또는 주의가 필요한 작업 수가 표시됩니다. 중단되었거나 계속 실패하는 작업은 상자 아래에 나열되며, 각각 실행 위치(**AWS** 또는 **GitHub**)와 마지막 성공 시각이 함께 표시됩니다. 확인 자체가 실패하면 상자에 **Couldn't check** 또는 **Couldn't check GitHub**라고 표시되므로, 실패한 확인이 좋은 소식처럼 보이지 않습니다. 페이지는 5분마다 새로 고쳐집니다.
+
+GitHub 작업은 ChurchApps 프로덕션 서버에서만 확인되며, 이 서버는 작업 중 하나가 계속 성공하지 못하면 지원 팀에 한 번 이메일을 보냅니다. 데이터는 [`GET /membership/serverHealth/today`](./api/endpoints/membership.md#server-health)에서 가져옵니다.
 
 ## 2단계 로그인 초기화
 
@@ -111,6 +119,19 @@ Commons 검토는 직원만 사용할 수 있습니다. 개별 교회는 이 대
 3. 칩을 클릭하고 확인하면 교회를 승인하거나 승인을 취소할 수 있습니다.
 
 교회 직원은 B1 Admin의 이메일 보내기 대화상자에 있는 **Request review** 버튼으로 승인을 요청합니다. 요청은 지원 주소로 이메일이 발송되며, 교회 이름, ID, 등록일, 위치, 요청자가 담깁니다. 교회는 일주일에 한 번만 요청할 수 있습니다. 일일 발송 한도와 반송 및 불만에 따른 자동 일시 중지는 [교회 작성 이메일 제한](/docs/developer/architecture/notifications#church-authored-email-limits)을 참고하세요.
+
+## 스코어카드 {#scorecard}
+
+**Scorecard** 섹션은 Usage Trends를 대체했습니다. 지난 12개월 완전한 달마다 한 행이 있습니다:
+
+- **Signed In** -- 누군가 B1 Admin, B1, Lessons.church 또는 FreePlay에 로그인한 교회로, 제품별 횟수가 표시됩니다. FreePlay TV도 포함됩니다.
+- **FreeShow** -- 추정치입니다. FreeShow에는 로그인이 없기 때문입니다. Google Analytics에서 그 달에 이를 연 컴퓨터 수를 3으로 나눈 값입니다.
+- **Active Churches** -- 로그인한 교회와 FreeShow 추정치를 더한 값입니다.
+- **Countries** -- 로그인한 교회가 있는 국가입니다.
+- **New That Stayed** -- 그 달에 가입한 교회 중, 처음 90일 안에 다섯 날 이상 로그인한 교회 수입니다. 모든 교회가 90일을 채울 때까지는 비어 있습니다.
+- **Cost Per Church** 및 **Equivalent Per Church** -- 활동 중인 각 교회에 서비스를 제공하는 비용과, 비슷한 도구에 대해 평균적인 교회가 지불하는 금액을 나란히 보여 줍니다.
+
+밑줄 그은 숫자를 가리키면 계산 방법을 볼 수 있습니다. 표 아래의 **What the numbers mean**에서 각 열을 설명합니다. FreeShow에 의존하는 열은 서버에 Google Analytics가 연결될 때까지 비어 있습니다.
 
 ## 신규 교회 보고서 {#new-churches-report}
 

@@ -171,3 +171,7 @@ Les foyers vous permettent de relier les membres d'une famille entre eux. C'est 
 6. Choisissez le rôle dans le foyer de chaque nouveau membre et cliquez sur **Save** pour finaliser la configuration du foyer. Rien n'est enregistré tant que vous n'avez pas cliqué sur **Save**.
 
 Si la personne n'est pas encore dans B1, cliquez sur **Add New Person** sous la recherche à la place. En plus du nom, du titre, de l'e-mail et du téléphone mobile, la boîte de dialogue demande son **Household Role** (Head, Spouse, Child ou Other). La nouvelle personne est créée et placée dans ce foyer avec ce rôle ; cliquez sur **Save** pour terminer.
+
+:::info Ce que contrôlent les rôles dans le foyer
+Une personne ayant le rôle **Chef de famille** ou **Conjoint** peut agir pour les membres du foyer ayant le rôle **Enfant** dans l'application B1 : répondre à leurs [demandes de service](../../b1-church/plans/viewing-plans.md#your-childs-schedule), définir leurs dates de blocage et voir leurs tâches. Elle reçoit également les demandes de service et les rappels de l'enfant. Cela cesse lorsque la date de naissance de l'enfant indique qu'il a 18 ans, et ne s'applique jamais à un chef de famille ou conjoint dont la date de naissance indique moins de 18 ans. Vérifiez les rôles si un parent ne voit pas son enfant, ou si quelqu'un ne devrait pas avoir cet accès.
+:::

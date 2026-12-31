@@ -85,7 +85,7 @@ Hvis menigheten din har en [tekstmeldingsleverandør](../settings/church-setting
 3. Skriv inn **meldingen** din. Du kan klikke på en plassholder for å sette inn hver frivilligs navn eller menighetens navn.
 4. Klikk på **Send**. B1 rapporterer hvor mange tekstmeldinger som ble sendt.
 
-Hver frivillig som er tilordnet i datointervallet, får én tekstmelding på mobilnummeret som står på profilen deres, selv om de tjener på flere datoer. Personer som deler et telefonnummer (for eksempel en familietelefon), får bare én tekstmelding. Frivillige som svarte STOP på en tidligere melding, hoppes over.
+Hver frivillig som er tilordnet i datointervallet, får én tekstmelding på mobilnummeret som står på profilen, selv om de tjener på flere datoer. Personer som deler et telefonnummer (for eksempel en familietelefon), får bare én tekstmelding. Frivillige som svarte STOP på en tidligere melding, hoppes over. Når en frivillig er et barn, får foreldrene også meldingen, og den starter med barnets navn (se [Når en frivillig er et barn](./plans.md#child-volunteers)).
 
 :::info
 Tekstmeldinger sendes gjennom menighetens egen tekstmeldingsleverandør, så prisene deres gjelder. Hvis menigheten din er tom for tekstmeldingskreditt, stopper sendingen, og dialogen forteller deg det. En enkelt sending når maksimalt 200 frivillige; begrens datointervallet hvis du har flere.

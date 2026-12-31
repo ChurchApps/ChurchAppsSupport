@@ -79,7 +79,7 @@ Lumilitaw ang code sa ibaba ng nilalaman ng bawat naka-publish na post. Ang serb
 
 ### Pagpapakita Nito sa App {#showing-it-in-the-app}
 
-Bilang default, makikita lamang ang code sa iyong website. Para ipakita rin ito sa app ng iyong simbahan, lagyan ng check ang **Also show in the app** sa ilalim ng code box at i-click ang **Save**. Lilitaw ito sa ilalim ng bawat post na bubuksan ng miyembro mula sa **All news** sa app. Hindi ito ipinapakita sa preview ng post na bubuksan mula sa Home screen; ang preview na iyon ay nagtatapos sa **View on website**.
+Bilang default, makikita lamang ang code sa iyong website. Para ipakita rin ito sa app ng iyong simbahan, lagyan ng check ang **Also show in the app** sa ilalim ng code box at i-click ang **Save**. Lilitaw ito sa ilalim ng bawat post na bubuksan ng miyembro sa app, mula sa Home o sa **All news**.
 
 Ang code na isinulat para sa pahina ng website ay hindi laging kasya sa screen ng telepono, kaya buksan ang isang post sa app pagkatapos mo itong i-on.
 

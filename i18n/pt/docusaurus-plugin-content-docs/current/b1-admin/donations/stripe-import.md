@@ -30,13 +30,22 @@ O processo de importação usa um fluxo em duas etapas: primeiro você faz uma p
 3. Em **Selecione o período**, defina a **Data inicial** e a **Data final** das transações que deseja importar. O período começa em 1º de janeiro deste ano até hoje.
 4. Clique em **Pré-visualizar** para executar uma verificação de simulação. **Importar ausentes** permanece desativado até que a prévia encontre transações novas, e alterar qualquer uma das datas apaga a prévia, para que você visualize primeiro o novo período.
 
+:::info Até onde o Stripe vai no histórico
+No caso do Stripe, a lista vai até 1º de fevereiro de 2026 para doações únicas. Doações recorrentes só podem ser importadas dos últimos 30 dias aproximadamente, porque esse é o tempo que o Stripe mantém os registros de que o B1 precisa para elas. Uma cobrança recorrente mais antiga aparece como **Ignorada** mesmo que o B1 nunca a tenha registrado, então verifique o registro do doador e [adicione a doação manualmente](recording-donations.md) se ela estiver faltando.
+:::
+
 ## Revisando a prévia
 
 A prévia lista cada transação com o seu **ID do evento** (o evento do Stripe, ou o ID da transação do Kingdom Funding), o **Tipo**, o **Valor**, a **Data** e um **Status**:
 
 - **Nova** -- esta transação ainda não foi importada e será incluída se você prosseguir.
 - **Já importada** -- esta transação já existe no B1 Admin e será ignorada. O B1 faz a correspondência de três formas: o evento ou a transação já foi processado, o ID da transação está em uma doação (é assim que as doações bancárias que são compensadas dias depois são reconhecidas; a coluna **Observações** diz "Doação existente correspondida pelo ID da transação"), ou já existe uma doação com o mesmo valor, data e doador ("Doação existente correspondida por valor/data/pessoa").
-- **Ignorada** -- (somente Stripe) uma cobrança que pertence a uma doação recorrente. O Stripe informa essas cobranças duas vezes, uma como cobrança e outra como fatura paga; o B1 registra a fatura, então a cobrança é ignorada com a observação "Evento de assinatura - tratado pela invoice.paid". O Kingdom Funding informa cada cobrança recorrente uma única vez, então nada é ignorado. Estornos e cobranças com falha não aparecem na lista.
+- **Ignorada** -- esta transação não será importada. A coluna **Observações** informa o motivo:
+  - "Evento de assinatura - tratado pela invoice.paid" (somente Stripe): a cobrança pertence a uma doação recorrente. O Stripe informa essas cobranças duas vezes, uma como cobrança e outra como fatura paga, e o B1 registra a fatura.
+  - "Estornado no Stripe - não importado" ou "Contestado no Stripe - não importado": parte ou todo o valor foi devolvido, ou o banco do doador está contestando a cobrança. Se parte da doação deve contar, [adicione-a manualmente](recording-donations.md).
+  - "Pagamento de inscrição em evento": o pagamento foi para um evento, não uma doação.
+
+Cobranças com falha não aparecem na lista.
 
 Um resumo no topo mostra o **Total** de eventos e quantos são **Novos**, **Já importados** e **Ignorados**. Se algum evento não puder ser lido, aparece uma contagem de **Erros**, e a linha do evento mostra a mensagem na coluna **Observações**.
 

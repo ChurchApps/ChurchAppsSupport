@@ -160,6 +160,15 @@ Percorso base: `/doing/times`
 | POST | `/` | JWT | Plan edit | Crea o aggiorna gli orari |
 | DELETE | `/:id` | JWT | Plan edit | Elimina un orario |
 
+## Agire per un figlio {#acting-for-a-child}
+
+Il Capofamiglia o il Coniuge di un nucleo familiare può lavorare con i registri di servizio dei figli del nucleo familiare, accedendo come se stesso. Un figlio è una persona con il ruolo di Figlio che non è noto avere 18 anni o più; un Capofamiglia o un Coniuge noto per avere meno di 18 anni non si qualifica. La regola è `HouseholdRole` in `Api/src/shared/helpers/`, applicata tramite `HouseholdAccess`.
+
+- **Elenchi**: aggiungi `?personId=` con l'id del figlio a `GET /doing/assignments/my`, `/doing/blockoutDates/my`, `/doing/schedulingPreferences/my`, `/doing/tasks` (solo le attività assegnate al figlio), o `/doing/tasks/cards/my`. `401` quando il chiamante non può agire per quella persona.
+- **Modifiche**: accettare o rifiutare un incarico, salvare o eliminare date di indisponibilità e preferenze di pianificazione (invia il `personId` del figlio), e `POST /doing/tasks/:id/complete` su una scheda assegnata al figlio.
+
+Le app collegate e le chiavi API agiscono solo per il loro proprietario, quindi vengono rifiutate per un figlio.
+
 ## Assegnazioni
 
 Percorso base: `/doing/assignments`
@@ -177,8 +186,8 @@ Percorso base: `/doing/assignments`
 | GET | `/plan/ids?planIds=` | JWT | — | Ottiene le assegnazioni di più piani tramite ID di piano separati da virgole |
 | GET | `/plan/:planId` | JWT | — | Ottiene tutte le assegnazioni di un piano |
 | POST | `/` | JWT | Plan edit | Crea o aggiorna le assegnazioni (imposta lo stato su "Unconfirmed" per impostazione predefinita) |
-| POST | `/accept/:id` | JWT | — | Accetta un'assegnazione (deve essere la persona assegnata) |
-| POST | `/decline/:id` | JWT | — | Rifiuta un'assegnazione (deve essere la persona assegnata) |
+| POST | `/accept/:id` | JWT | — | Accetta un'assegnazione (deve essere la persona assegnata o [il suo genitore](#acting-for-a-child)) |
+| POST | `/decline/:id` | JWT | — | Rifiuta un'assegnazione (deve essere la persona assegnata o [il suo genitore](#acting-for-a-child)) |
 | POST | `/my/calendar/reset` | JWT | — | Emette un nuovo token di calendario per l'utente corrente, che interrompe il funzionamento di tutti i link emessi in precedenza. Restituisce `{ churchId, personId, token }` |
 | POST | `/public/respond?token=` | Public | — | Applica la risposta contenuta nel token: imposta l'assegnazione su Accepted o Declined, notifica i leader del ministero e, in caso di rifiuto, salva il campo facoltativo `reason` (fino a 255 caratteri) e riempie la posizione con una sostituzione quando il piano ha `autoReplaceOnDecline`. Restituisce una pagina HTML; stesse regole e errori del token del GET |
 | POST | `/signup` | JWT | — | Iscrizione autonoma a una posizione. Corpo: `{ positionId }`. La posizione deve consentire l'iscrizione autonoma e avere posto; crea un'assegnazione Accepted. Respinta con "Signup deadline has passed" una volta superata la scadenza di iscrizione del piano (calcolata a ritroso dal suo primo orario di culto, come sopra) |
@@ -212,8 +221,8 @@ Percorso base: `/doing/blockoutDates`
 | GET | `/ids?ids=` | JWT | — | Ottiene più date di indisponibilità tramite ID separati da virgole |
 | GET | `/my` | JWT | — | Ottiene le date di indisponibilità dell'utente corrente |
 | GET | `/upcoming` | JWT | — | Ottiene tutte le prossime date di indisponibilità della chiesa |
-| POST | `/` | JWT | Plans.Edit or own record | Crea o aggiorna le date di indisponibilità (imposta `personId` sull'utente corrente se non fornito) |
-| DELETE | `/:id` | JWT | Plans.Edit or own record | Elimina una data di indisponibilità |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Crea o aggiorna le date di indisponibilità (imposta personId sull'utente corrente se non fornito) |
+| DELETE | `/:id` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Elimina una data di indisponibilità |
 
 ## Preferenze di pianificazione
 
@@ -226,7 +235,7 @@ Un record per persona, letto dal riempimento automatico dei piani: `maxPerMonth`
 | GET | `/my` | JWT | — | Ottiene la preferenza di pianificazione dell'utente corrente |
 | GET | `/people?ids=` | JWT | — | Ottiene le preferenze di più persone tramite ID persona separati da virgole (`[]` senza `ids`) |
 | GET | `/:id` | JWT | — | Ottiene una preferenza di pianificazione per ID |
-| POST | `/` | JWT | Plans.Edit or own record | Crea o aggiorna le preferenze di pianificazione (in batch). `personId` ha come predefinito l'utente corrente. Una persona ha un solo record, quindi il salvataggio aggiorna quello esistente |
+| POST | `/` | JWT | Plans.Edit, own record, or [own child's](#acting-for-a-child) | Crea o aggiorna le preferenze di pianificazione (in batch). `personId` ha come predefinito l'utente corrente. Una persona ha un solo record, quindi il salvataggio aggiorna quello esistente |
 | DELETE | `/:id` | JWT | Plans.Edit or own record | Elimina una preferenza di pianificazione |
 
 ## Attività {#tasks}
@@ -260,7 +269,7 @@ Un'attività con un `workflowId` è una scheda di flusso di lavoro (vedi [Flussi
 | POST | `/:id/moveStep` | JWT | Tasks.Edit or card assignee | Sposta una scheda su un altro passaggio del suo flusso. Corpo: `{ stepId }` (400 quando il passaggio non è nel flusso della scheda). È uno spostamento manuale: le azioni e le route `onEnter` del passaggio non vengono eseguite, ma si applicano comunque la sua data di scadenza e, per una scheda senza assegnatario, il suo assegnatario predefinito |
 | POST | `/:id/skip` | JWT | Tasks.Edit or card assignee | Sposta manualmente una scheda sul passaggio successivo in ordine `sort`. La scheda viene restituita invariata quando non c'è un passaggio successivo |
 | POST | `/:id/sendBack` | JWT | Tasks.Edit or card assignee | Sposta manualmente una scheda sul passaggio precedente. La scheda viene restituita invariata quando non c'è un passaggio precedente |
-| POST | `/:id/complete` | JWT | Tasks.Edit or card assignee | Completa il passaggio corrente di una scheda. Corpo: `{ routeId? }`. Con l'id di una route del passaggio corrente della scheda, la scheda la segue: verso il `targetStepId` della route (eseguendo le azioni e le route `onEnter` di quel passaggio), oppure, per un `targetWorkflowId`, la scheda viene chiusa e una nuova scheda per lo stesso soggetto inizia in quel flusso. Senza route, o con una route senza destinazione, la scheda viene chiusa. Una scheda di conferma del servizio non viene chiusa in questo modo: resta aperta, posticipata fino alla scadenza della risposta, finché il volontario non risponde |
+| POST | `/:id/complete` | JWT | Tasks.Edit, card assignee, or [their parent](#acting-for-a-child) | Completa il passaggio corrente di una scheda. Corpo: `{ routeId? }`. Con l'id di una route del passaggio corrente della scheda, la scheda la segue: verso il `targetStepId` della route (eseguendo le azioni e le route `onEnter` di quel passaggio), oppure, per un `targetWorkflowId`, la scheda viene chiusa e una nuova scheda per lo stesso soggetto inizia in quel flusso. Senza route, o con una route senza destinazione, la scheda viene chiusa. Una scheda di conferma del servizio non viene chiusa in questo modo: resta aperta, posticipata fino alla scadenza della risposta, finché il volontario non risponde |
 | POST | `/:id/remove` | JWT | Tasks.Edit or card assignee | Chiude una scheda senza eseguire route o azioni, e registra `Removed` nella sua cronologia. Usalo per togliere una scheda da una bacheca; `DELETE /:id` rifiuta le schede di flusso di lavoro |
 | POST | `/:id/reassign` | JWT | Tasks.Edit or card assignee | Riassegna una scheda. Corpo: `{ assignedToType, assignedToId, assignedToLabel }`. La modifica viene registrata nella cronologia della scheda, e una persona appena assegnata riceve una notifica, a meno che non si sia assegnata la scheda da sola |
 | POST | `/:id/pin` | JWT | Tasks.Edit or card assignee | Fissa o sblocca l'assegnazione di una scheda. Corpo: `{ pinned }` (predefinito true). Finché è fissata, l'assegnatario predefinito di un passaggio non viene applicato quando la scheda vi entra |

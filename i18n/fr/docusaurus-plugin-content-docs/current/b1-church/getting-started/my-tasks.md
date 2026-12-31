@@ -34,6 +34,10 @@ Lorsqu'une notification arrive au sujet d'une tâche ou d'une fiche -- une nouve
 
 Lorsqu'une carte de flux de travail vous est assignée, vous recevez aussi un courriel contenant les détails de la carte et un bouton **Ouvrir la carte** qui vous mène au même endroit. Si vous ouvrez un lien vers une carte assignée à quelqu'un d'autre, la carte s'ouvre ici lorsque vous êtes autorisé à la consulter.
 
+### Les cartes et tâches de votre enfant {#your-childs-tasks}
+
+Si vous êtes le **Chef de famille** ou le **Conjoint** de votre foyer, **Mes tâches** comporte aussi une section pour chaque enfant ayant des éléments ouverts, comme **Pour Emma**. Elle liste les cartes et tâches assignées à cet enfant. Vous pouvez ouvrir une carte et appuyer sur **Terminer** (ou sur son bouton de résultat) à sa place. Les reports, les notes et les lignes **Appeler** et **Courriel** ne vous sont pas affichés sur la carte d'un enfant, et les tâches simples d'un enfant sont en lecture seule. Ces éléments n'apparaissent que dans **Mes tâches**, et non sur l'accueil ou sur votre page Moi.
+
 ## Traiter une fiche {#working-a-card}
 
 Les fiches proviennent des flux de travail que le personnel de l'église configure dans B1 Admin (par exemple, un flux de suivi des visiteurs). Appuyez sur une fiche pour l'ouvrir. La feuille affiche :

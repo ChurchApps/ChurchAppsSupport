@@ -106,7 +106,8 @@ Authorization: Bearer <token>
 | `groupAttendanceDownload` | 그룹 출석 다운로드 | Attendance.View | `campusId`, `serviceId`, `startDate`, `endDate`, `groupIds`, `peopleIds` |
 | `headcountTrend` | 인원수 추이 | Attendance.View | `campusId`, `serviceId`, `serviceTimeId`, `groupId` |
 | `lapsedGivers` | 이탈 헌금자 | Donations.View | `prevStart`, `prevEnd`, `currStart`, `currEnd` |
-| `usageTrends` | 사용량 추이 | Server.Admin | — |
+| `scorecard` | 스코어카드 | Server.Admin | — |
+| `usageTrends` | 사용량 추이(더 이상 B1 Admin에서 사용되지 않음) | Server.Admin | — |
 
 ## 플랫폼 엔드포인트
 

@@ -37,6 +37,10 @@ B1 Admin은 **Stripe**, **Kingdom Funding**, **Paystack**(아프리카의 교회
 Stripe Secret Key는 한 번만 표시됩니다. Stripe 대시보드를 벗어나기 전에 안전한 곳에 복사해 두세요. 잃어버리면 새 키를 생성해야 합니다.
 :::
 
+:::info
+교회 설정을 편집할 수 있는 모든 사람은 온라인 헌금이 설정되거나 계정이 바뀔 때 이메일을 받습니다. [헌금 설정 변경 시 이메일](giving-settings.md#change-alerts)을 참고하세요.
+:::
+
 ## 통화 선택하기 {#choosing-your-currency}
 
 Stripe를 제공자로 선택하면, API 키 옆에 **Currency** 드롭다운이 나타납니다. Stripe 계정의 정산 통화와 같은 통화를 고르면 헌금이 올바르게 청구됩니다.

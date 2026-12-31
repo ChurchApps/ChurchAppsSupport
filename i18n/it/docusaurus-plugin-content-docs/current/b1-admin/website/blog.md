@@ -79,7 +79,7 @@ Il codice compare sotto il contenuto di ogni articolo pubblicato. Il tuo servizi
 
 ### Mostrarlo nell'app {#showing-it-in-the-app}
 
-Per impostazione predefinita il codice viene mostrato solo sul tuo sito web. Per mostrarlo anche nell'app della tua chiesa, seleziona **Mostra anche nell'app** sotto la casella del codice e fai clic su **Salva**. Compare poi sotto ogni articolo che un membro apre da **Tutte le notizie** nell'app. L'anteprima dell'articolo che si apre dalla schermata Home non lo mostra; quell'anteprima termina con **Visualizza sul sito web**.
+Per impostazione predefinita il codice viene mostrato solo sul tuo sito web. Per mostrarlo anche nell'app della tua chiesa, seleziona **Mostra anche nell'app** sotto la casella del codice e fai clic su **Salva**. Compare poi sotto ogni articolo che un membro apre nell'app, dalla Home o da **Tutte le notizie**.
 
 Il codice scritto per una pagina del sito web non sempre si adatta allo schermo di un telefono, quindi apri un articolo nell'app dopo aver attivato questa opzione.
 
