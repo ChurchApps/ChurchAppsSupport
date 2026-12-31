@@ -39,6 +39,8 @@ Type in the **Type a message…** box at the bottom of the conversation. Tap the
 
 To make text bold or italic, or to add a list, highlight it and use the row of buttons under the message box -- the same way as in [group chat](../groups/conversations.md#formatting-your-message).
 
+If your church has connected its own storage, tap the paperclip next to the smiley-face button to send a photo or a PDF, the same way as in [group chat](../groups/conversations.md#attaching-a-file).
+
 New messages appear right away for both people while the conversation is open, and each message shows when it was sent ("now" for the last minute). A link to a picture shows the picture itself. A brand-new conversation starts with "Start the conversation with" the person's name. Tap the person's name at the top of the conversation to open their directory profile.
 
 ## Editing or Deleting Your Messages
