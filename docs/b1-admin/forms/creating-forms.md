@@ -30,7 +30,7 @@ Build custom forms to collect information from your congregation. You can create
 3. Enter a **name** for your form.
 4. Choose the form type from the **Associate With** dropdown (the helper text reads "People forms are filled in from a person's record. Choose Stand Alone to get a shareable link."):
    - **People** — Associates submissions with [people records](../people/adding-people.md) in your database. People forms are filled in from a person's record, so they don't get a shareable link.
-   - **Stand Alone** — Creates an independent form with its own public URL, ideal for external registrations. Only Stand Alone forms offer a [header photo](#adding-a-header-photo), a [QR code](#sharing-a-form-with-a-qr-code), a [linked group](#linking-a-form-to-a-group), and **Create a person record from submissions**.
+   - **Stand Alone** — Creates an independent form with its own public URL, ideal for external registrations. Only Stand Alone forms offer a [header photo](#adding-a-header-photo), a [QR code](#sharing-a-form-with-a-qr-code), a [linked group](#linking-a-form-to-a-group), and [**Create a person record from submissions**](#creating-a-person-record).
 5. For a Stand Alone form, you can fill in the rest of its [properties](#configuring-form-properties) now or later.
 6. Click **Save** to create the form.
 
@@ -117,6 +117,34 @@ Stand Alone forms have a **Form Members** tab for giving people access to just t
 
 To take someone off the form, click **Remove** on their row and confirm. For how form members compare with the church-wide **Form Admin** and **Edit Forms** permissions, and what each can see, read [Form Access & Permissions](./form-access.md).
 
+## Creating a Person Record from Submissions {#creating-a-person-record}
+
+A Stand Alone form, such as an online connect card, can add each new visitor to **People** for you. Open the form, click **Edit Form**, check **Create a person record from submissions**, and click **Save**.
+
+B1 uses the titles of your questions to decide which answers to save to the new person:
+
+| Question title | Saved as |
+|---|---|
+| **First Name** and **Last Name** (or a single **Name** question) | Name |
+| **Email** | Email |
+| **Phone** | Mobile phone |
+| **Address** (or **Street Address**) | Street address |
+| **Apartment or Suite** (or **Address Line 2**) | Second address line |
+| **City** | City |
+| **State** (or **Province**) | State |
+| **Zip** (or **Postal Code**) | Zip |
+
+Use a separate **Textbox** question for each part of the address, and title it exactly as shown. Answers to any other questions stay with the submission.
+
+A new person is created only when the submission includes an email address, so make the **Email** question required. The new person is added as a **Guest** in their own household.
+
+If someone with that email is already in B1, the submission is attached to them and their record is not changed, not even blank fields, because anyone can fill out a public form. To see what they entered, open the person in **People** and look under **Forms** (see [Managing Submissions](./managing-submissions.md)).
+
+To let staff know when someone submits the form, either:
+
+- Add them as [form members](#managing-form-members) and turn on **Email Notification**.
+- Build a workflow with a [**Form · Submitted** trigger](../serving/workflows.md#triggers) for this form and a step that has a **Create Task** action.
+
 ## Linking a Form to a Group {#linking-a-form-to-a-group}
 
 You can link any Stand Alone form to a group -- for example, a prayer request form for a small group, or a medical release for a youth trip:
@@ -170,7 +198,7 @@ The **Edit Form** settings are:
 - **Set Form Availability Timeframe** *(Stand Alone)* -- Choose **Yes** and set an **Availability Start Date** and **Availability End Date** to accept submissions only between those dates (the end date counts in full). Outside them, the form is closed, though people who manage the form can still submit it.
 - **Thank You Message** -- What people see after they submit (see below).
 - **Display Mode** -- **Standard** shows every question on one page; **Conversational (one question at a time)** steps through the questions one by one.
-- **Create a person record from submissions** *(Stand Alone)*, **Linked group**, and the follow-up email fields -- See [Linking a Form to a Group](#linking-a-form-to-a-group) and [Sending a Follow-up Email](#sending-a-follow-up-email).
+- [**Create a person record from submissions**](#creating-a-person-record) *(Stand Alone)*, **Linked group**, and the follow-up email fields -- See [Creating a Person Record from Submissions](#creating-a-person-record), [Linking a Form to a Group](#linking-a-form-to-a-group), and [Sending a Follow-up Email](#sending-a-follow-up-email).
 
 Click **Save** to keep your changes. To remove a form permanently, click **Delete** in the form's settings and confirm; to keep it but hide it from the list, [archive](./index.md#what-you-can-do) it instead.
 
