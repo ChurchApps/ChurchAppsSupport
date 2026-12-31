@@ -61,6 +61,20 @@ On a computer you can also press **Ctrl+B** (or **Cmd+B** on a Mac) for bold and
 
 The toolbar adds simple markdown to your text: `**bold**`, `_italic_`, a `- ` at the start of a line for a bulleted list, and `1. ` for a numbered list. You can type these yourself too. Everyone in the chat sees the formatted message, web links stay clickable (they open in a new tab), a link to an image (.jpg, .png, .gif, and similar) shows the picture under the message, and line breaks are kept. The same formatting works in announcements, [leader notes](./group-details.md#leader-notes), and private messages.
 
+## Attaching a File {#attaching-a-file}
+
+If your church has connected its own Google Drive, Dropbox or OneDrive, a paperclip (**Attach a file**) shows to the left of the message box. Use it to share a photo or a document:
+
+1. If you want to say something with the file, type it in the message box first.
+2. Tap the paperclip and choose one **PDF**, **JPG** or **PNG** file of up to 10 MB.
+3. The file uploads and is sent straight away, together with the text you typed.
+
+A picture shows in the conversation; tap it to open it full size. A PDF shows as its file name; tap it to open it. To send several files, send them one at a time.
+
+Attachments work in **Chat**, in **Announcements** (for leaders), and in [private messages](../community/messages.md). [Leader notes](./group-details.md#leader-notes) are text only. Files are kept in your church's own storage, and only people who can read the conversation can open them from it. (On Google Drive, B1 shares each file by link, so anyone you give that Drive link to can open it.) Deleting the message also deletes the file. "Attachment not available" means the file was removed or you don't have access to it.
+
+If you don't see the paperclip, your church hasn't connected its own storage. An administrator can do that in B1 Admin under [Settings > File Storage](/docs/b1-admin/settings/church-settings#file-storage).
+
 ## Editing or Deleting Your Messages
 
 You can edit or delete any message you have posted:
