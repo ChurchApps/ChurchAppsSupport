@@ -301,6 +301,7 @@ Fire as soon as a record changes in B1. Under **When this happens**, choose the 
 | **Person · Created** / **Person · Updated** | the person | **Membership Status**, **Gender**, **Marital Status** |
 | **Donation · Created** | the donor | **Amount**, **Method**, **First-Time Donor** (Yes/No), **Donor Membership Status**, **Fund** |
 | **Recurring gift · Created** | the donor | **Amount**, **Fund**, **Frequency** (**Weekly**, **Every 2 Weeks**, **Monthly**, **Quarterly**, **Annually**) |
+| **Recurring gift · Stopped** / **Recurring gift · Paused** | the donor | **Fund** |
 | **Group · Member Joined** / **Group · Member Left** / **Group · Join Requested** | the member | **Group**, **Group Name** |
 | **Group · Created** | the group | **Group Name**, **Category** |
 | **Form · Submitted** | the person the form is about, or else the signed-in person who submitted it. A submission tied to nobody gets a card named after the submitter or the form | **Form**, **Submitter Membership Status** |
@@ -308,13 +309,20 @@ Fire as soon as a record changes in B1. Under **When this happens**, choose the 
 | **Event · Registration Created** / **Event · Registration Cancelled** | the registrant | **Event**, **Registrant Membership Status** |
 | **List · Member Added** / **List · Member Removed** | the person | **List**, **List Name** |
 
-Some examples: add anyone whose status becomes *Visitor* or *Guest* (the status given to people who register themselves) with **Person · Updated**; add a first-time or large gift to a thank-you workflow with **Donation · Created**; thank a donor who commits to regular giving with **Recurring gift · Created** (it fires once, when the recurring gift is first set up, not when it is changed later); or turn an "I'm New" form into follow-up with **Form · Submitted**.
+Some examples: add anyone whose status becomes *Visitor* or *Guest* (the status given to people who register themselves) with **Person · Updated**; add a first-time or large gift to a thank-you workflow with **Donation · Created**; thank a donor who commits to regular giving with **Recurring gift · Created** (it fires once, when the recurring gift is first set up, not when it is changed later); have someone check in on a person whose recurring gift is stopped or paused with **Recurring gift · Stopped** and **Recurring gift · Paused** (the card shows the person's name, not the gift); or turn an "I'm New" form into follow-up with **Form · Submitted**.
 
 A **Donation · Created** trigger starts for a gift that has a donor and a completed payment:
 
 - An **Anonymous** gift starts nothing. If you later edit it and choose the donor, the trigger starts then.
 - An online gift that is still pending (a bank payment waiting to settle) or was declined starts nothing. It starts the trigger when the payment completes, including a declined gift that is retried successfully.
 - For a gift split across several funds, **Fund** *is* (or *is one of*) matches when any fund on the gift matches, **Fund** *is not* (or *is not one of*) matches only when none of its funds does, and **Amount** compares the gift's total, not one fund's share.
+
+The **Recurring gift · Stopped** and **Recurring gift · Paused** triggers follow the gift itself:
+
+- **Stopped** starts when the donor or your staff cancel the recurring gift in B1, or when the payment provider ends it, including after repeated failed payments. Changing a gift's amount or schedule does not start it.
+- **Paused** starts when a recurring gift is paused in B1. Only Stripe gifts can be paused.
+- A recurring gift set up directly at the payment provider that B1 has no record of starts neither, and neither does pausing a gift on the provider's own site.
+- With **Only once per person** on, a donor who already has a card in the workflow does not get a second one.
 
 Under **Only if**, add conditions so only matching records start a card. Each condition row is a **Field**, an **Operator**, and a **Value**: text fields offer *is*, *is not*, *contains*, *is one of*, and *is not one of*; numbers offer *is*, *is not*, *greater than*, *less than*, *at least*, and *at most*; and choice fields such as Fund, Group, or Membership Status offer *is*, *is not*, *is one of*, and *is not one of* with a dropdown of your church's values. Choose **Match ALL conditions** or **Match ANY condition** to decide how several rows combine. With no rows the trigger *"Runs for every matching event."*
 
