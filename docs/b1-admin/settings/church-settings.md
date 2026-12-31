@@ -61,6 +61,8 @@ Your logo and colors aren't set on the Settings page. Upload your church logo an
 
 The **General** section holds your **Support Contact**: the email address or contact-form link people use to reach your church. Click **Edit** in the **General** section, enter it in the **Link** field, and click **Save**. Until you set one, the section shows **Not set**.
 
+When your Support Contact is an email address, it also receives the replies to emails B1 sends for your church: [workflow emails](../serving/workflows.md#sending-email), [serving requests](../serving/workflows.md#serving-assignment-confirmations), and [form follow-up emails](../forms/creating-forms.md#sending-a-follow-up-email). If it is a link or isn't set, those replies go to ChurchApps support instead of your church.
+
 ## First Day of Week {#first-day-of-week}
 
 Choose which day your calendars start on. The **First Day of Week** dropdown on the Church Info section defaults to **Sunday**, but can be set to any day. Once changed, it's honored across calendar grids in B1 Admin and the B1.church member portal -- group calendars, curated calendars, and the event editor all lay out weeks starting on the day you choose.
