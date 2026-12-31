@@ -402,6 +402,7 @@ Group fields for a meeting room, childcare and a curriculum link. Inputs on the 
 | `required` | No | The field must be filled in on edit screens. |
 | `validation` | No | `{ min?, max?, minLength?, maxLength?, pattern?, message? }`. `pattern` is regex source (no slashes) of at most 200 characters. |
 | `permissions` | No | `{ view?, edit? }`. These are stricter than the object's [default permissions](#objects-and-native-fields) and are enforced by the API. |
+| `memberApp` | No | `"view"` or `"edit"`, on `person` fields only. Shows the field on the member's own profile in the B1 app. See [Fields members can see or update](#member-app-fields). |
 | `sort` | No | Order in generic field lists. |
 
 **Field types:** `text`, `textarea`, `number` (whole), `decimal`, `currency`, `boolean`, `date` (stored `YYYY-MM-DD`), `dateTime`, `select`, `multiSelect`, `email`, `phone`, `url`, `rating`, `personRef` / `groupRef` / `fundRef` (store a record id), and `file`.
@@ -409,6 +410,27 @@ Group fields for a meeting room, childcare and a curriculum link. Inputs on the 
 **Legacy person-field types** map to these types for migration (`LEGACY_PERSON_FIELD_TYPE_MAP`): `Textbox → text`, `Whole Number → number`, `Decimal → decimal`, `Date → date`, `Yes/No → boolean`, `Multiple Choice → select`.
 
 **`validation.pattern`** is a JavaScript regular expression source (no slashes or flags, at most 200 characters). Patterns that can backtrack catastrophically are rejected: a repeated group that contains another repeat or `|`, like `(a+)+`, `([a-z]+)*` or `(\w+\s?)+`. Write `^\w+(\s\w+)*$` instead of `^(\w+\s?)+$`.
+
+### Fields members can see or update {#member-app-fields}
+
+By default, only people with People access see custom fields. To let members keep a detail such as their skills or shirt size up to date themselves, add `memberApp` to that `person` field:
+
+```json
+"objects": {
+  "person": {
+    "fields": [
+      { "key": "shirt_size", "label": "Shirt Size", "type": "select", "choices": ["S", "M", "L", "XL"], "memberApp": "edit" },
+      { "key": "orientation_date", "label": "Orientation Completed", "type": "date", "memberApp": "view" }
+    ]
+  }
+}
+```
+
+- `"view"` shows the field, and `"edit"` also lets the member change it. Leave the key out for anything only staff should see.
+- Marked fields appear under **Additional info** on the member's own [profile page](/docs/b1-church/getting-started/editing-your-profile#additional-info). They don't appear when a parent edits a child's profile.
+- The mark applies to every member, whatever the field's `permissions` say. Those still control which staff can see and change the field.
+- If your church has a Directory Approval Group, a member's change goes through [approval](/docs/b1-admin/profile/approving-profile-changes) like their other profile changes. Otherwise it saves right away.
+- `personRef`, `groupRef`, `fundRef` and `file` fields can't be marked, and neither can fields on other objects.
 
 Publishing a pack creates or updates its fields. They appear only where the pack places them (see [the core rule](#the-core-rule-fields-defined-in-json-never-appear-automatically)). Removing a field from a pack archives the field. Its stored values are never deleted.
 

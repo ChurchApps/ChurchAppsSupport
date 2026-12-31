@@ -40,6 +40,12 @@ Make your changes in the panel and tap **Save Changes**. Photos can be PNG or JP
 If your church requires approval for directory changes, the page says "Changes to your profile go to church staff for approval." and the button reads **Submit for Approval** -- your edits are submitted as a request instead of applying immediately. See [Approving Profile Changes](/docs/b1-admin/profile/approving-profile-changes) for how your church reviews these.
 :::
 
+## Additional Info {#additional-info}
+
+If your church shares extra details with you here, such as your skills, shirt size, or when you're next available to serve, they appear in an **Additional info** section below Contact. Your church chooses what is listed, and which details you can change. If you don't see this section, your church hasn't set it up.
+
+Tap **Edit** to update the details your church lets you change, then tap **Save Changes** (or **Submit for Approval**). Details without a box in the panel are kept by church staff.
+
 ## Household
 
 The Household section shows the other people linked to your household, each with their household role (Head, Spouse, Child, and so on). Tap a household member to view their details, or tap **Edit** next to a child to update their profile (see [Editing a Child's Profile](#editing-a-childs-profile)).
