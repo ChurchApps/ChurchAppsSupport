@@ -153,7 +153,7 @@ This works even if the child has no email, phone, or login. If a child and paren
 
 ## Volunteer Reminders {#volunteer-reminders}
 
-B1 can automatically remind volunteers ahead of the services they are scheduled for, so you do not have to chase down your team each week. Reminders go to **everyone scheduled** — both those who have confirmed and those who have not yet responded. The exception is a request sent through a [confirmation workflow](./workflows.md#serving-assignment-confirmations): that volunteer gets reminders only after they accept, since the workflow handles following up until then. Each reminder email includes the volunteer's position(s), the service date, the plan notes, and your custom message.
+B1 can automatically remind volunteers ahead of the services they are scheduled for, so you do not have to chase down your team each week. Reminders go to **everyone scheduled** — both those who have confirmed and those who have not yet responded. The exception is a request sent through a [confirmation workflow](./workflows.md#serving-assignment-confirmations): that volunteer gets reminders only after they accept, since the workflow handles following up until then. Each reminder email includes the volunteer's position(s), the service date, the plan notes, and your custom message. The email shows your church's name and logo, and replies go to your church's [Support Contact](../settings/church-settings.md#general-support-contact) when it is an email address.
 
 Reminder timing and content are set per **plan type**, so each kind of service can keep its own schedule.
 
